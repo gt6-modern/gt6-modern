@@ -9,6 +9,7 @@ import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class GeneratedItemTagsTest {
@@ -29,6 +30,7 @@ class GeneratedItemTagsTest {
                     .equals(org.gt6modern.core.form.StarterMaterialForms.ORE.id());
                 var expected = new java.util.ArrayList<String>();
                 expected.add(entry.registration().itemId().toString());
+
                 if (oreTag) {
                     var family = org.gt6modern.neoforge.registration.StarterOreBlockFamilies
                         .entries().stream().filter(candidate -> candidate.material().id()
@@ -36,6 +38,10 @@ class GeneratedItemTagsTest {
                     expected.add(family.deepslateId().toString());
                     family.sedimentOreIds().forEach(id -> expected.add(id.toString()));
                     if (family.hasNetherrackOre()) expected.add(family.netherrackOreId().toString());
+                    org.gt6modern.core.worldgen.StoneLayerOreHosts.entries().stream()
+                        .filter(carrier -> !carrier.small() && carrier.material().equals(
+                            entry.registration().variant().materialId()))
+                        .map(carrier -> carrier.id().toString()).forEach(expected::add);
                 }
                 assertEquals(expected, values.asList().stream().map(value -> value.getAsString()).toList(), resource);
             }

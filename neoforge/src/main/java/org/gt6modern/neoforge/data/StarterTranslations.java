@@ -303,8 +303,24 @@ public final class StarterTranslations {
 
     private static void addStoneLayerTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            String hostPath = entry.host().path().replaceFirst("^deepslate_", "");
+            String host = entry.host().namespace().equals("minecraft")
+                ? (chinese ? "石" : "Stone")
+                : (chinese ? stoneLayerChineseName(hostPath) : stoneLayerEnglishName(hostPath));
+            String ore = entry.material().value().path();
+            String name = chinese
+                ? (entry.deepslate() ? "深层" : "") + host + "·" + (entry.small() ? "小" : "")
+                    + simplifiedChineseMaterialName(ore) + "矿石"
+                : (entry.deepslate() ? "Deepslate " : "") + host + " " + (entry.small() ? "Small " : "")
+                    + englishMaterialName(ore) + " Ore";
+            translations.put("block.gt6modern." + entry.id().path(), name);
+        }
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
+                continue;
+            }
             // D118 noDeep entries keep sulfur/lignite as semantic materials,
             // but their clean-install physical presentation is Granite.
             String path = definition.stoneBlock().path();
@@ -318,6 +334,10 @@ public final class StarterTranslations {
                 "block.gt6modern." + definition.deepslateBlock().path(),
                 chinese ? "深层" + chineseName : "Deepslate " + english
             );
+            translations.put("block.gt6modern.cobble_" + path,
+                chinese ? chineseName + "圆石" : english + " Cobblestone");
+            translations.put("block.gt6modern.mossy_" + path,
+                chinese ? "苔藓" + chineseName + "圆石" : "Mossy " + english + " Cobblestone");
         }
     }
 
@@ -331,6 +351,13 @@ public final class StarterTranslations {
             case "granite_red" -> "Red Granite"; // legacy setLocal alias, MT.java L3829
             case "granite" -> "Granite";
             case "diorite" -> "Diorite";
+            case "komatiite" -> "Komatiite";
+            case "kimberlite" -> "Kimberlite";
+            case "greenschist" -> "Green Schist";
+            case "blueschist" -> "Blue Schist";
+            case "shale" -> "Shale";
+            case "slate" -> "Slate";
+            case "quartzite" -> "Quartzite";
             default -> throw new IllegalArgumentException(
                 "Unknown stone layer rock: " + path
             );
@@ -347,6 +374,13 @@ public final class StarterTranslations {
             case "granite_red" -> "红花岗岩";
             case "granite" -> "花岗岩";
             case "diorite" -> "闪长岩";
+            case "komatiite" -> "科马提岩";
+            case "kimberlite" -> "金伯利岩";
+            case "greenschist" -> "绿片岩";
+            case "blueschist" -> "蓝片岩";
+            case "shale" -> "页岩";
+            case "slate" -> "板岩";
+            case "quartzite" -> "石英岩";
             default -> throw new IllegalArgumentException(
                 "Unknown stone layer rock: " + path
             );
@@ -2732,6 +2766,10 @@ public final class StarterTranslations {
 
     private static String simplifiedChineseMaterialName(String material) {
         String curated = ZH_CN_FORM_REVIEWED_MATERIAL_NAMES.get(material);
+        if (curated == null && org.gt6modern.core.material.CompleteStoneLayerMaterials.values()
+            .stream().anyMatch(entry -> entry.id().value().path().equals(material))) {
+            curated = ZH_CN_MATERIAL_NAMES.get(material);
+        }
         if (curated == null) {
             throw new IllegalArgumentException(
                 "Missing Simplified Chinese material name: " + material

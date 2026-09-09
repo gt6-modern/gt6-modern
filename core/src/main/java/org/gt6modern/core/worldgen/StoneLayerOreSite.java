@@ -38,13 +38,15 @@ public record StoneLayerOreSite(
     int minimumYInclusive,
     int maximumYInclusive,
     Set<StoneLayerBiomeGroup> biomes,
-    boolean generateIndicators
+    boolean generateIndicators,
+    java.util.Optional<org.gt6modern.core.registry.NamespacedId> explicitBlock
 ) {
     /** Legacy {@code U} (CS.java L120): the chance denominator. */
     public static final long CHANCE_DENOMINATOR = 648_648_000L;
 
     public StoneLayerOreSite {
         Objects.requireNonNull(material, "material");
+        Objects.requireNonNull(explicitBlock, "explicitBlock");
         Objects.requireNonNull(biomes, "biomes");
         if (chanceDivisor < 1) {
             throw new IllegalArgumentException("Chance divisor must be positive");
@@ -58,6 +60,13 @@ public record StoneLayerOreSite(
             throw new IllegalArgumentException("Y band must be normalized (min <= max)");
         }
         biomes = Set.copyOf(biomes);
+    }
+
+    public StoneLayerOreSite(MaterialId material, int chanceDivisor,
+        int minimumYInclusive, int maximumYInclusive, Set<StoneLayerBiomeGroup> biomes,
+        boolean generateIndicators) {
+        this(material, chanceDivisor, minimumYInclusive, maximumYInclusive,
+            biomes, generateIndicators, java.util.Optional.empty());
     }
 
     /**

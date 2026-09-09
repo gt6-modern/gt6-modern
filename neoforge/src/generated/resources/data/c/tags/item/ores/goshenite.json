@@ -3,6 +3,8 @@
     "gt6modern:goshenite_ore",
     "gt6modern:deepslate_goshenite_ore",
     "gt6modern:gravel_goshenite_ore",
-    "gt6modern:sand_goshenite_ore"
+    "gt6modern:sand_goshenite_ore",
+    "gt6modern:stone_layer_granite_black__goshenite_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__goshenite_ore"
   ]
 }

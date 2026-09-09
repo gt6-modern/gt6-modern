@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:spinel_ore",
-    "gt6modern:deepslate_spinel_ore"
+    "gt6modern:deepslate_spinel_ore",
+    "gt6modern:stone_layer_kimberlite__spinel_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__spinel_ore"
   ]
 }

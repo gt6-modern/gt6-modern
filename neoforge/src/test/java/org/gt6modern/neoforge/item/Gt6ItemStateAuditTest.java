@@ -45,6 +45,7 @@ class Gt6ItemStateAuditTest {
             .collect(Collectors.toSet());
         assertEquals(registered, declared);
         assertEquals(declared.size(), Gt6ItemStateAudit.declarations().size(), "No duplicate state ownership");
+
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -62,6 +63,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(expectedMaterialItems, Gt6ItemStateAudit.declarations().stream()
             .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
+
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));

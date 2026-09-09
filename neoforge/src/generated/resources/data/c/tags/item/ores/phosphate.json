@@ -3,6 +3,8 @@
     "gt6modern:phosphate_ore",
     "gt6modern:deepslate_phosphate_ore",
     "gt6modern:gravel_phosphate_ore",
-    "gt6modern:sand_phosphate_ore"
+    "gt6modern:sand_phosphate_ore",
+    "gt6modern:stone_layer_granite__phosphate_ore",
+    "gt6modern:stone_layer_deepslate_granite__phosphate_ore"
   ]
 }

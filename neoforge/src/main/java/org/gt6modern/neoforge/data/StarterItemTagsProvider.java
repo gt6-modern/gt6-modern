@@ -97,6 +97,14 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 }
             }
         }
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            var tagId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                "c", (entry.small() ? "small_ores/" : "ores/") + entry.material().value().path());
+            var itemId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path());
+            tag(net.minecraft.tags.TagKey.create(Registries.ITEM, tagId))
+                .add(ResourceKey.create(Registries.ITEM, itemId));
+        }
     }
 
     private void addCatalogTag(String encodedTag, String itemPath) {

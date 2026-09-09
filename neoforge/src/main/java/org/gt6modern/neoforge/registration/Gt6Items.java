@@ -458,7 +458,9 @@ public final class Gt6Items {
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerStoneLayerItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
-        Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> {
+        var layerBlocks = new LinkedHashMap<>(Gt6Blocks.stoneLayerBlocks());
+        layerBlocks.putAll(Gt6Blocks.stoneLayerOreBlocks());
+        layerBlocks.forEach((id, block) -> {
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
                 id.getPath(), block, new Item.Properties()
             );

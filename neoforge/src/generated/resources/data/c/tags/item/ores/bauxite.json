@@ -4,6 +4,22 @@
     "gt6modern:deepslate_bauxite_ore",
     "gt6modern:gravel_bauxite_ore",
     "gt6modern:sand_bauxite_ore",
-    "gt6modern:netherrack_bauxite_ore"
+    "gt6modern:netherrack_bauxite_ore",
+    "gt6modern:stone_layer_deepslate_stone__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_basalt__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_andesite__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_marble__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_granite__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_diorite__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_shale__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_slate__bauxite_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__bauxite_ore"
   ]
 }

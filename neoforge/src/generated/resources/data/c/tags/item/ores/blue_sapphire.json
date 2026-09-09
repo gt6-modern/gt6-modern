@@ -3,6 +3,23 @@
     "gt6modern:blue_sapphire_ore",
     "gt6modern:deepslate_blue_sapphire_ore",
     "gt6modern:gravel_blue_sapphire_ore",
-    "gt6modern:sand_blue_sapphire_ore"
+    "gt6modern:sand_blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_stone__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_basalt__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_andesite__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_marble__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_limestone__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_granite__blue_sapphire_ore",
+    "gt6modern:stone_layer_diorite__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_diorite__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_shale__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_slate__blue_sapphire_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__blue_sapphire_ore"
   ]
 }

@@ -57,67 +57,77 @@ class SmallOreAlternateHostResourcesTest {
     @Test
     void generatedCommonTagsPreserveTheDeclaredHostEnumerationOrder()
             throws IOException {
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("cooperite", List.of(
             "gt6modern:gravel_small_cooperite_ore",
             "gt6modern:sand_small_cooperite_ore",
             "gt6modern:netherrack_small_cooperite_ore",
             "gt6modern:end_stone_small_cooperite_ore"
-        ), values("/data/c/tags/item/small_ores/cooperite.json"));
+        )), values("/data/c/tags/item/small_ores/cooperite.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("copper", List.of(
             "gt6modern:small_copper_ore",
             "gt6modern:deepslate_small_copper_ore",
             "gt6modern:gravel_small_copper_ore",
             "gt6modern:sand_small_copper_ore",
             "gt6modern:netherrack_small_copper_ore"
-        ), values("/data/c/tags/item/small_ores/copper.json"));
+        )), values("/data/c/tags/item/small_ores/copper.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("endium", List.of(
             "gt6modern:gravel_small_endium_ore",
             "gt6modern:sand_small_endium_ore",
             "gt6modern:end_stone_small_endium_ore"
-        ), values("/data/c/tags/item/small_ores/endium.json"));
+        )), values("/data/c/tags/item/small_ores/endium.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("ferberite", List.of(
             "gt6modern:gravel_small_ferberite_ore",
             "gt6modern:sand_small_ferberite_ore",
             "gt6modern:netherrack_small_ferberite_ore"
-        ), values("/data/c/tags/item/small_ores/ferberite.json"));
+        )), values("/data/c/tags/item/small_ores/ferberite.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("brown_aventurine", List.of(
             "gt6modern:small_brown_aventurine_ore",
             "gt6modern:deepslate_small_brown_aventurine_ore",
             "gt6modern:gravel_small_brown_aventurine_ore",
             "gt6modern:sand_small_brown_aventurine_ore"
-        ), values("/data/c/tags/item/small_ores/brown_aventurine.json"));
+        )), values("/data/c/tags/item/small_ores/brown_aventurine.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("red_jasper", List.of(
             "gt6modern:small_red_jasper_ore",
             "gt6modern:deepslate_small_red_jasper_ore",
             "gt6modern:gravel_small_red_jasper_ore",
             "gt6modern:sand_small_red_jasper_ore"
-        ), values("/data/c/tags/item/small_ores/red_jasper.json"));
+        )), values("/data/c/tags/item/small_ores/red_jasper.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("hawk_s_eye", List.of(
             "gt6modern:small_hawk_s_eye_ore",
             "gt6modern:deepslate_small_hawk_s_eye_ore",
             "gt6modern:gravel_small_hawk_s_eye_ore",
             "gt6modern:sand_small_hawk_s_eye_ore"
-        ), values("/data/c/tags/item/small_ores/hawk_s_eye.json"));
+        )), values("/data/c/tags/item/small_ores/hawk_s_eye.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("black_eye", List.of(
             "gt6modern:small_black_eye_ore",
             "gt6modern:deepslate_small_black_eye_ore",
             "gt6modern:gravel_small_black_eye_ore",
             "gt6modern:sand_small_black_eye_ore"
-        ), values("/data/c/tags/item/small_ores/black_eye.json"));
+        )), values("/data/c/tags/item/small_ores/black_eye.json"));
 
-        assertEquals(List.of(
+        assertEquals(withLayerHosts("tiger_iron", List.of(
             "gt6modern:small_tiger_iron_ore",
             "gt6modern:deepslate_small_tiger_iron_ore",
             "gt6modern:gravel_small_tiger_iron_ore",
             "gt6modern:sand_small_tiger_iron_ore"
-        ), values("/data/c/tags/item/small_ores/tiger_iron.json"));
+        )), values("/data/c/tags/item/small_ores/tiger_iron.json"));
+    }
+
+    private static List<String> withLayerHosts(String material, List<String> ordinary) {
+        // This is a cross-consumer contract: the generated tag must contain
+        // exactly the separately source-verified host catalog, after the legacy
+        // ordinary host list. No filtering of actual resource values is allowed.
+        return java.util.stream.Stream.concat(ordinary.stream(),
+            org.gt6modern.core.worldgen.StoneLayerOreHosts.entries().stream()
+                .filter(entry -> entry.small() && entry.material().value().path().equals(material))
+                .map(entry -> entry.id().toString())).toList();
     }
 
     private static void assertTaggedOnly(

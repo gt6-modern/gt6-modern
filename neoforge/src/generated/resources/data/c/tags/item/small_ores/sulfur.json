@@ -3,6 +3,8 @@
     "gt6modern:small_sulfur_ore",
     "gt6modern:deepslate_small_sulfur_ore",
     "gt6modern:gravel_small_sulfur_ore",
-    "gt6modern:sand_small_sulfur_ore"
+    "gt6modern:sand_small_sulfur_ore",
+    "gt6modern:stone_layer_basalt__sulfur_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__sulfur_small_ore"
   ]
 }

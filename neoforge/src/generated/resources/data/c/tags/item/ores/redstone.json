@@ -4,6 +4,23 @@
     "gt6modern:deepslate_redstone_ore",
     "gt6modern:gravel_redstone_ore",
     "gt6modern:sand_redstone_ore",
-    "gt6modern:netherrack_redstone_ore"
+    "gt6modern:netherrack_redstone_ore",
+    "gt6modern:stone_layer_deepslate_stone__redstone_ore",
+    "gt6modern:stone_layer_komatiite__redstone_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__redstone_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__redstone_ore",
+    "gt6modern:stone_layer_deepslate_basalt__redstone_ore",
+    "gt6modern:stone_layer_deepslate_andesite__redstone_ore",
+    "gt6modern:stone_layer_deepslate_marble__redstone_ore",
+    "gt6modern:stone_layer_deepslate_limestone__redstone_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__redstone_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__redstone_ore",
+    "gt6modern:stone_layer_deepslate_granite__redstone_ore",
+    "gt6modern:stone_layer_deepslate_diorite__redstone_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__redstone_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__redstone_ore",
+    "gt6modern:stone_layer_deepslate_shale__redstone_ore",
+    "gt6modern:stone_layer_deepslate_slate__redstone_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__redstone_ore"
   ]
 }

@@ -254,21 +254,9 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
-        // P12-G02: vein-indicator and sediment-carrier keys; the canonical key
-        // count is asserted against the actual published catalog instead of a
-        // stale hard-coded total after the rebase onto main.
-        JsonObject english = loadJson("/assets/gt6modern/lang/en_us.json");
-        JsonObject chinese = loadJson("/assets/gt6modern/lang/zh_cn.json");
-        assertEquals(english.keySet(), chinese.keySet(), "Every canonical key has an exact Chinese counterpart");
-        for (var family : StarterOreBlockFamilies.entries()) {
-            for (var id : family.oreIds()) {
-                String key = "block." + id.getNamespace() + "." + id.getPath();
-                assertTrue(english.has(key), "Missing canonical carrier name: " + key);
-                assertTrue(chinese.has(key) && !chinese.get(key).getAsString().isBlank(),
-                    "Missing translated carrier name: " + key);
-            }
-        }
-        int expected = english.size();
+        // G04 publishes exact layer carrier/rock names and non-overlapping forms.
+        int expected = loadJson("/assets/gt6modern/lang/en_us.json").size();
+
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());

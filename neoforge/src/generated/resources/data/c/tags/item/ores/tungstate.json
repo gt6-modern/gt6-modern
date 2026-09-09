@@ -4,6 +4,8 @@
     "gt6modern:deepslate_tungstate_ore",
     "gt6modern:gravel_tungstate_ore",
     "gt6modern:sand_tungstate_ore",
-    "gt6modern:netherrack_tungstate_ore"
+    "gt6modern:netherrack_tungstate_ore",
+    "gt6modern:stone_layer_limestone__tungstate_ore",
+    "gt6modern:stone_layer_deepslate_limestone__tungstate_ore"
   ]
 }
