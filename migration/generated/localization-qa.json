@@ -1,1 +1,30 @@
-{  "schemaVersion": 1,  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules",  "missingZhCn": [],  "staleZhCn": [],  "placeholderIssues": [],  "missingBulkEnUs": [],  "missingBulkZhCn": [],  "locales": {    "en_us": {      "keyCount": 7391,      "complete": true,      "utf8": true    },    "zh_cn": {      "keyCount": 7391,      "complete": true,      "utf8": true    },    "en_ud": {      "keyCount": 3,      "canonicalKeyCount": 7391,      "complete": false,      "utf8": true    }  },  "additionalLocaleBoundary": "en_ud is a structurally distinct resource-only test locale and is intentionally partial"}
+{
+  "schemaVersion": 1,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules",
+  "missingZhCn": [],
+  "staleZhCn": [],
+  "placeholderIssues": [],
+  "missingBulkEnUs": [],
+  "missingBulkZhCn": [],
+  "locales": {
+    "en_us": {
+      "keyCount": 7391,
+      "canonicalKeyCount": 7391,
+      "complete": true,
+      "utf8": true
+    },
+    "zh_cn": {
+      "keyCount": 7391,
+      "canonicalKeyCount": 7391,
+      "complete": true,
+      "utf8": true
+    },
+    "en_ud": {
+      "keyCount": 3,
+      "canonicalKeyCount": 7391,
+      "complete": false,
+      "utf8": true
+    }
+  },
+  "additionalLocaleBoundary": "en_ud is a structurally distinct resource-only test locale and is intentionally partial"
+}
