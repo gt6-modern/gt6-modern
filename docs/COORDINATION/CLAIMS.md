@@ -12,7 +12,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
-| P12-E07 完整流体储存与输送 | codex-ten-e07 | agent/codex/ten-e07 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-E07 完整流体储存与输送 | codex-ten-e07 | agent/codex/ten-e07-complete | DONE 5bfa4041（PR #204 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（完整实现、真实客户端及修后复审） | 完整88储存身份、4既有泵与4管段；fresh test1615项零失败/错误/跳过，最终test build成功32秒；本域50 GameTests、正式双生成稳定、Cell与端点六向真实客户端通过。GPT-5.6修复、GPT-6最终定向审查0C/0I，含已验证共享前置；保留原owner工作树。等待外部审核，非COMPLETE_ON_MAIN，禁止自行合并 |
 | P12-E04 完整手工与自动工具机器 | codex-ten-e04 | agent/codex/ten-e04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-F08 完整动态配方与监听规则 | codex-ten-f08 | agent/codex/ten-f08 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | P12-F04 完整成型合金热加工木材 | codex-ten-f04 | agent/codex/ten-f04 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
