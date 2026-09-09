@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:yellow_jasper_ore",
-    "gt6modern:deepslate_yellow_jasper_ore"
+    "gt6modern:deepslate_yellow_jasper_ore",
+    "gt6modern:stone_layer_stone__yellow_jasper_ore",
+    "gt6modern:stone_layer_deepslate_stone__yellow_jasper_ore"
   ]
 }

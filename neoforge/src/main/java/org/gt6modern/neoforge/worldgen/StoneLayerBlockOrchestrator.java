@@ -15,7 +15,11 @@ final class StoneLayerBlockOrchestrator {
     enum Outcome {
         ORE_PLACED,
         STONE_REPLACED,
-        UNCHANGED
+        UNCHANGED;
+
+        boolean changed() {
+            return this != UNCHANGED;
+        }
     }
 
     @FunctionalInterface
@@ -24,6 +28,25 @@ final class StoneLayerBlockOrchestrator {
     }
 
     private StoneLayerBlockOrchestrator() {
+    }
+
+    static Outcome placeWindow(
+        StoneLayerDefinition currentLayer,
+        org.gt6modern.core.worldgen.StoneLayerWindow.Slot[] window,
+        int x, int y, int z,
+        RandomSmallGemOres.GateRollSource gateRolls,
+        RandomSmallGemOres.CandidateSelector candidateSelector,
+        Attempt normalOrInterfaceAttempt,
+        RandomSmallGemOres.SmallGemPlacement randomSmallGemAttempt,
+        Attempt hostReplacement
+    ) {
+        if (window.length != 7) {
+            throw new IllegalArgumentException("Stone-layer window must have seven slots");
+        }
+        return placeAtBoundary(currentLayer,
+            org.gt6modern.core.worldgen.StoneLayerWindow.different(window[4], window[2]),
+            x, y, z, gateRolls, candidateSelector,
+            normalOrInterfaceAttempt, randomSmallGemAttempt, hostReplacement);
     }
 
     static Outcome place(
@@ -48,12 +71,20 @@ final class StoneLayerBlockOrchestrator {
         if (window.length != 7) {
             throw new IllegalArgumentException("Stone-layer window must have seven slots");
         }
+        return placeAtBoundary(currentLayer, !window[4].equals(window[2]),
+            x, y, z, gateRolls, candidateSelector, normalOrInterfaceAttempt,
+            randomSmallGemAttempt, hostReplacement);
+    }
 
+    private static Outcome placeAtBoundary(StoneLayerDefinition currentLayer, boolean boundary,
+        int x, int y, int z, RandomSmallGemOres.GateRollSource gateRolls,
+        RandomSmallGemOres.CandidateSelector candidateSelector, Attempt normalOrInterfaceAttempt,
+        RandomSmallGemOres.SmallGemPlacement randomSmallGemAttempt, Attempt hostReplacement) {
         if (normalOrInterfaceAttempt.tryPlace()) {
             return Outcome.ORE_PLACED;
         }
         if (RandomSmallGemOres.tryPlace(
-            !window[4].equals(window[2]),
+            boundary,
             currentLayer.randomSmallGemEligible(),
             x, y, z,
             gateRolls,

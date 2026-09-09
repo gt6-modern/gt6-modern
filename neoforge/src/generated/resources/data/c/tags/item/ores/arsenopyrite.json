@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:arsenopyrite_ore",
     "gt6modern:deepslate_arsenopyrite_ore",
-    "gt6modern:netherrack_arsenopyrite_ore"
+    "gt6modern:netherrack_arsenopyrite_ore",
+    "gt6modern:stone_layer_limestone__arsenopyrite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__arsenopyrite_ore"
   ]
 }

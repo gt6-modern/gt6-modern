@@ -1,6 +1,10 @@
 {
   "values": [
     "gt6modern:apatite_ore",
-    "gt6modern:deepslate_apatite_ore"
+    "gt6modern:deepslate_apatite_ore",
+    "gt6modern:gravel_apatite_ore",
+    "gt6modern:sand_apatite_ore",
+    "gt6modern:stone_layer_granite__apatite_ore",
+    "gt6modern:stone_layer_deepslate_granite__apatite_ore"
   ]
 }

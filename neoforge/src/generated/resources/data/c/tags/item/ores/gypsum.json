@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:gypsum_ore",
-    "gt6modern:deepslate_gypsum_ore"
+    "gt6modern:deepslate_gypsum_ore",
+    "gt6modern:gravel_gypsum_ore",
+    "gt6modern:sand_gypsum_ore"
   ]
 }

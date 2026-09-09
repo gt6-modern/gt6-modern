@@ -1,6 +1,22 @@
 {
   "values": [
     "gt6modern:mithril_ore",
-    "gt6modern:deepslate_mithril_ore"
+    "gt6modern:deepslate_mithril_ore",
+    "gt6modern:stone_layer_deepslate_stone__mithril_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__mithril_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__mithril_ore",
+    "gt6modern:stone_layer_deepslate_basalt__mithril_ore",
+    "gt6modern:stone_layer_deepslate_andesite__mithril_ore",
+    "gt6modern:stone_layer_deepslate_marble__mithril_ore",
+    "gt6modern:stone_layer_deepslate_limestone__mithril_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__mithril_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__mithril_ore",
+    "gt6modern:stone_layer_deepslate_granite__mithril_ore",
+    "gt6modern:stone_layer_deepslate_diorite__mithril_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__mithril_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__mithril_ore",
+    "gt6modern:stone_layer_deepslate_shale__mithril_ore",
+    "gt6modern:stone_layer_deepslate_slate__mithril_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__mithril_ore"
   ]
 }

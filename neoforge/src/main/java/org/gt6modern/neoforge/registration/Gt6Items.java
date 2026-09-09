@@ -470,7 +470,9 @@ public final class Gt6Items {
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerStoneLayerItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
-        Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> {
+        var layerBlocks = new LinkedHashMap<>(Gt6Blocks.stoneLayerBlocks());
+        layerBlocks.putAll(Gt6Blocks.stoneLayerOreBlocks());
+        layerBlocks.forEach((id, block) -> {
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
                 id.getPath(), block, new Item.Properties()
             );
@@ -564,6 +566,10 @@ public final class Gt6Items {
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             items.put(family.stoneId(), MATERIAL_FORM_ITEMS.get(family.stoneId()));
             items.put(family.deepslateId(), DEEPSLATE_ORE_ITEMS.get(family.deepslateId()));
+            for (ResourceLocation id : family.sedimentOreIds()) {
+                items.put(id, Gt6Registries.ITEMS.registerSimpleBlockItem(
+                    id.getPath(), Gt6Blocks.oreBlocks().get(id), new Item.Properties()));
+            }
             if (family.hasSmallOre()) {
                 items.put(family.smallStoneId(), SMALL_ORE_ITEMS.get(family.smallStoneId()));
                 items.put(

@@ -621,7 +621,7 @@ $machines = @(
   @{ id='mc-bush-berry';            line=633; file=$loaderFile; sym='bush berry'; what='P12-G06 D140: persisted stage/sub-stage and128tick server growth remain; source CS.BushesGT plus MultiItemFood registers String AND eight owned berries. Natural/player identity, parent-linked side geometry, mature1+rng(2) matching product and stage-only reset are active'; dep=$null; ruling='MIGRATED_NOW'; decision='D140' },
   @{ id='mc-glowtus-light';         line=632; file=$loaderFile; sym='glowtus light'; what='T127G-W-G1 D109: all 16 legacy Glowtus colour textures/models and light value 15 are migrated'; dep=$null; ruling='MIGRATED_NOW'; decision='D109' },
   @{ id='mc-small-ore-alt-hosts';   line=800; file=$loaderFile; sym='WD.setSmallOre alt hosts'; what='T127G-MC-SMALL-ORE-ALT-HOSTS: exact vanilla Gravel and Sand small-ore carriers now cover the 94-material union of active vanilla-dimension small-ore producers, while the reviewed Netherrack and End Stone lanes remain exact'; dep=$null; ruling='MIGRATED_NOW'; decision='T127G-MC-SMALL-ORE-ALT-HOSTS' },
-  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='T127G-MC-CUSTOM-WORLDGEN-SLOTS: pure typed config model/parser/generator is ready and the empty clean-install template creates zero definitions; runtime file loading, registered-carrier adaptation and feature application remain absent'; dep='runtime config adapter + registered carrier manifest'; modelStatus='MODEL_READY'; decision='D098' }
+  @{ id='mc-custom-slot-templates'; line=775; file=$loaderFile; sym='custom-slot config templates L775/L883/L928'; what='P12-G02: the empty clean-install template creates zero custom definitions; server datapack loading, atomic reload/rejection, actual four-host carrier validation and large/small feature application are implemented and runtime-tested for biome-agnostic Overworld scope; unsupported dimensions, biome scopes and bedrock execution are explicitly rejected under D138'; dep=$null; ruling='MIGRATED_NOW'; decision='D138' }
 )
 foreach ($m in $machines) {
   $ruling = if ($null -eq $m.ruling) { 'DEFERRED-MACHINE' } else { $m.ruling }
@@ -801,17 +801,17 @@ Assert-Count 'KNO3 runtime batch migrated potassium nitrate row' @($items | Wher
 Assert-Count 'D118 replaces grouped machine-domain mNoDeep row' @($items | Where-Object {
   $_.id -eq 'mc-set-nodeep'
 }).Count 0
-Assert-Count 'custom worldgen model ready while runtime adapter remains deferred' @($items | Where-Object {
+Assert-Count 'P12-G02 executable Overworld custom worldgen runtime migrated' @($items | Where-Object {
   $_.id -eq 'mc-custom-slot-templates' -and
-  $_.ruling -eq 'DEFERRED-MACHINE' -and $_.modelStatus -eq 'MODEL_READY' -and
-  $_.decision -eq 'D098'
+  $_.ruling -eq 'MIGRATED_NOW' -and $_.decision -eq 'D138' -and
+  -not $_.Contains('deferredBatch') -and -not $_.Contains('modelStatus')
 }).Count 1
-Assert-Count 'custom worldgen runtime adapter must not be marked migrated' @($items | Where-Object {
-  $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'MIGRATED_NOW'
+Assert-Count 'P12-G02 custom worldgen runtime must not retain obsolete machine deferral' @($items | Where-Object {
+  $_.id -eq 'mc-custom-slot-templates' -and $_.ruling -eq 'DEFERRED-MACHINE'
 }).Count 0
-Assert-Count 'MIGRATED_NOW total after P12-G06 tree products' $byRuling['MIGRATED_NOW'] 81
+Assert-Count 'MIGRATED_NOW total after P12-G02 custom runtime closure' $byRuling['MIGRATED_NOW'] 81
 Assert-Count 'DEFERRED-MATERIAL total after Jasper-colour integration' $byRuling['DEFERRED-MATERIAL'] 3
-Assert-Count 'DEFERRED-MACHINE total after P12-G06 with custom runtime deferred' $byRuling['DEFERRED-MACHINE'] 1
+Assert-Count 'DEFERRED-MACHINE total after P12-G02 with only tree products deferred' $byRuling['DEFERRED-MACHINE'] 1
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End, L107-L207 audit and bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

@@ -1,0 +1,66 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "neoforge_data": {
+            "color": "FFE6CDCD"
+          },
+          "texture": "#host"
+        },
+        "east": {
+          "cullface": "east",
+          "neoforge_data": {
+            "color": "FFE6CDCD"
+          },
+          "texture": "#host"
+        },
+        "north": {
+          "cullface": "north",
+          "neoforge_data": {
+            "color": "FFE6CDCD"
+          },
+          "texture": "#host"
+        },
+        "south": {
+          "cullface": "south",
+          "neoforge_data": {
+            "color": "FFE6CDCD"
+          },
+          "texture": "#host"
+        },
+        "up": {
+          "cullface": "up",
+          "neoforge_data": {
+            "color": "FFE6CDCD"
+          },
+          "texture": "#host"
+        },
+        "west": {
+          "cullface": "west",
+          "neoforge_data": {
+            "color": "FFE6CDCD"
+          },
+          "texture": "#host"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "host": "minecraft:block/stone",
+    "particle": "minecraft:block/stone"
+  }
+}

@@ -4,6 +4,23 @@
     "gt6modern:deepslate_small_pentlandite_ore",
     "gt6modern:gravel_small_pentlandite_ore",
     "gt6modern:sand_small_pentlandite_ore",
-    "gt6modern:netherrack_small_pentlandite_ore"
+    "gt6modern:netherrack_small_pentlandite_ore",
+    "gt6modern:stone_layer_deepslate_stone__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__pentlandite_small_ore",
+    "gt6modern:stone_layer_diorite__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__pentlandite_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__pentlandite_small_ore"
   ]
 }

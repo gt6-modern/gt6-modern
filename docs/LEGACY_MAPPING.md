@@ -2,6 +2,27 @@
 
 This file is a living migration index.
 
+## P12-G04 current stone-layer mapping (D139)
+
+This package supersedes the historical partial stone-layer counts and deferrals below;
+it does not rewrite those historical audit records or the shared adjudication output.
+
+| Pinned legacy source | Classification | Modern mapping |
+|---|---|---|
+| `gregtech/loaders/b/Loader_Worldgen.java` L110-L472 and `gregapi/worldgen/StoneLayer.java` constructors | `KEEP_LOGIC` / `TRANSLATE_MODEL` | `CompleteStoneLayers` retains all 123 ordered clean-install shares and semantic/physical host distinctions. Optional provider blocks use the source fallback, not an invented layer. Repeated shares remain independent identities. |
+| `Loader_Worldgen.java` inline calls L133-L475, interface registrations L481-L571; `StoneLayerOres.java` L50-L117 | `KEEP_LOGIC` / `TRANSLATE_MODEL` | 123 clean-install inline sites and 83 site occurrences across 40 directed interfaces, plus the existing 36 deep sites and 60 random-small-gem materials. The 33 positive optional-mod inline gates remain inactive. Fourteen directions have endpoints absent from the natural 123-share list and are not claimed naturally reachable. |
+| `WorldgenStoneLayers.java` L58-L199, `StoneLayer.java` config and map L128-L155 | `KEEP_LOGIC` / `REWRITE_PLATFORM` | Seven-slot layer-identity windows, wide/narrow interface dispatch, exact layer-owned ore carriers, source cobble/mossy targets, noDeep sentinel and indicator state. `StoneLayerConfiguration` carries global enabled and directional site-disable settings into the actual feature. |
+| `Loader_Worldgen.java` L163-L173 and `CS.java` biome groups L248-L296 | `TRANSLATE_MODEL` / `INTENTIONAL_CHANGE` | Nine GT-owned vanilla-target sites use eight exact IDs, independently of the unchanged 18 removed vanilla placed features. D139 permits those exact targets only; obsolete mushroom shore resolves to the modern Mushroom Fields successor. |
+| `Loader_Rocks.java`, legacy `PrefixBlock` host/ore behavior | `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | 60 rock/cobble/mossy blocks and 5160 independently registered layer ore carriers use the approved modern temporary properties and identity-preserving self-drop policy. D139 does not claim legacy PrefixBlock tier, hardness, raw/broken drop or fortune parity. |
+
+Full test/build and directed runtime gates passed. Two fixed-seed normal 169-chunk
+worlds have equal exact digests, zero bucket deltas and no forbidden vanilla targets;
+the natural layer subset is 213859 blocks over 1751 IDs. One actual natural carrier
+also survived save/real unload/new-chunk reload and a survival harvest with one correct
+drop and no duplicate. This does not claim natural coverage of all 5160 registered IDs.
+The self-contained assembled code head also passed 1464 tests with zero failures/errors/skips.
+Exact evidence and external-review boundary: [P12-G04 report](reports/P12_G04_COMPLETE_REPORT_2026-09-08.md).
+
 Legacy baseline:
 
 - Repository: `GregTech6/gregtech6`
@@ -33,6 +54,28 @@ revision, license and modification/attribution record before commit.
 - `REWRITE_PLATFORM`
 - `DROP_PENDING`
 - `INTENTIONAL_CHANGE`
+
+## P12-G02 — Overworld exploration and mining continuation
+
+All references below use the pinned baseline above. These are clean
+reimplementations of observed behavior, not copied upstream expressions.
+
+| Pinned source and symbol | Modern consumer | Treatment |
+|---|---|---|
+| `src/main/java/gregtech/loaders/a/Loader_Worldgen.java`, Overworld `WorldgenOresLarge` registrations, L886–916 | `StarterOverworldOreVeins`: all 31 fixed entries enable their source indicator flag | `KEEP_LOGIC`; existing D055 starter surrogates remain |
+| `src/main/java/gregapi/worldgen/WorldgenOresLarge.java`, `generate`, L94–109 | `OreVeinIndicatorPlanner`, `LargeOreVeinIndicators`, actual Overworld `Gt6LargeOreVeinFeature` | `REWRITE_PLATFORM`: 1–3 local attempts, vertical contact scan, 1/3 plain rock and remaining four-role material choice; reuse existing surface/material marker blocks and payload schema |
+| `src/main/java/gregapi/util/UT.java`, `Code.select`, L1468–1476 | Four material-role selection in `OreVeinIndicatorPlanner` | `KEEP_LOGIC`: first argument is fallback, not a fifth weighted role |
+| `src/main/java/gregtech/loaders/a/Loader_Ores.java`, normal gravel/sand registration, L65–66; small counterparts L73–74 | `StarterOreBlockFamilies`, ordinary `Gt6Blocks`/`Gt6Items` registration and generated consumers | `REWRITE_PLATFORM`: 87 existing large-role materials gain 174 falling gravel/sand carriers, shovel tool families and original strengths; all existing small carriers remain |
+| `src/main/java/gregapi/worldgen/WorldgenOresLarge.java`, constructor configuration; `src/main/java/gregtech/loaders/a/Loader_Worldgen.java`, custom ore slots | Existing strict `CustomWorldgenSlotConfig` via `CustomWorldgenReloadListener` and `CustomWorldgenRuntime`; both feature catalog consumers | `REWRITE_PLATFORM`: optional server datapack TSV, atomic accepted snapshot, removal clears custom entries; unsupported dimensions/biomes/bedrock scope rejected without replacing working state |
+
+This closes the implementation deferral of large-vein markers and runtime
+custom slots in earlier worldgen entries; it does not retroactively alter
+their historical validation claims. D138 records indicator seed/height and
+runtime scope adaptations. D092/self-drop and existing seeded
+large-vein selection policy remain unchanged. Full package acceptance is
+recorded separately in `docs/reports/P12-G02_COMPLETE_REPORT_2026-09-08.md`:
+normal-world lifecycle, complete test/build and two independent fixed-seed
+audits passed for the DELIVERABLE candidate, without claiming completion on main.
 
 ## Initial seed mapping
 

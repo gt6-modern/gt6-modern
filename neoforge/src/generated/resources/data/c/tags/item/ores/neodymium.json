@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:neodymium_ore",
-    "gt6modern:deepslate_neodymium_ore"
+    "gt6modern:deepslate_neodymium_ore",
+    "gt6modern:gravel_neodymium_ore",
+    "gt6modern:sand_neodymium_ore"
   ]
 }
