@@ -1580,7 +1580,7 @@ Do not record routine implementation details.
 - **Consequences:** If an ignition-gated map gains loaded recipes before the gate exists, affected machines would run continuously instead of requiring ignition — an intentional, recorded difference, not a bug to patch silently.
 - **Tests or evidence:** `docs/reports/P12-E03-GAP-AUDIT.md` §2; no loaded recipes for BurnMixer maps on `main` at audit time.
 
-### D134 — C1 generic form blocks render untinted until a per-material block batch owns them
+### D136 — C1 generic form blocks render untinted until a per-material block batch owns them
 
 - **Status:** Accepted (P12-H02 C1-first review follow-up, 2026-09-09)
 - **Task:** P12-H02
