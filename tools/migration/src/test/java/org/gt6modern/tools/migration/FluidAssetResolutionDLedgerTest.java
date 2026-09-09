@@ -165,7 +165,7 @@ class FluidAssetResolutionDLedgerTest {
     }
 
     @Test
-    void sharedIssue38SpritesStayPinned() throws Exception {
+    void sharedIssue38SpritesStayPinnedAfterSourcePresentationUpgrade() throws Exception {
         Path sprites = ROOT.resolve(
             "neoforge/src/main/resources/assets/gt6modern/textures/block/fluid"
         );
@@ -177,9 +177,10 @@ class FluidAssetResolutionDLedgerTest {
         String runtime = Files.readString(ROOT.resolve(
             "neoforge/src/main/java/org/gt6modern/neoforge/fluid/Gt6Fluids.java"
         ), StandardCharsets.UTF_8);
-        assertTrue(runtime.contains("\"block/fluid/still\""));
-        assertTrue(runtime.contains("\"block/fluid/flowing\""));
-        assertTrue(runtime.contains("entry.definition().color()"));
+        assertTrue(runtime.contains("FluidPresentationCatalog.loadDefault()"));
+        assertTrue(runtime.contains("PRESENTATION.require(entry.id())"));
+        assertTrue(runtime.contains("appearance.texture()"));
+        assertTrue(runtime.contains("appearance.tint()"));
         assertTrue(runtime.contains("public int getTintColor()"));
     }
 

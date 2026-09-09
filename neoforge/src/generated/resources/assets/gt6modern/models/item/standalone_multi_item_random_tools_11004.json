@@ -1,6 +1,105 @@
 {
   "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_0",
+      "predicate": {
+        "gt6modern:compass_frame": 0.0
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_1",
+      "predicate": {
+        "gt6modern:compass_frame": 0.0625
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_2",
+      "predicate": {
+        "gt6modern:compass_frame": 0.125
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_3",
+      "predicate": {
+        "gt6modern:compass_frame": 0.1875
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_4",
+      "predicate": {
+        "gt6modern:compass_frame": 0.25
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_5",
+      "predicate": {
+        "gt6modern:compass_frame": 0.3125
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_6",
+      "predicate": {
+        "gt6modern:compass_frame": 0.375
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_7",
+      "predicate": {
+        "gt6modern:compass_frame": 0.4375
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_8",
+      "predicate": {
+        "gt6modern:compass_frame": 0.5
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_9",
+      "predicate": {
+        "gt6modern:compass_frame": 0.5625
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_10",
+      "predicate": {
+        "gt6modern:compass_frame": 0.625
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_11",
+      "predicate": {
+        "gt6modern:compass_frame": 0.6875
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_12",
+      "predicate": {
+        "gt6modern:compass_frame": 0.75
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_13",
+      "predicate": {
+        "gt6modern:compass_frame": 0.8125
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_14",
+      "predicate": {
+        "gt6modern:compass_frame": 0.875
+      }
+    },
+    {
+      "model": "gt6modern:item/standalone_multi_item_random_tools_11004_frame_15",
+      "predicate": {
+        "gt6modern:compass_frame": 0.9375
+      }
+    }
+  ],
   "textures": {
-    "layer0": "minecraft:item/iron_pickaxe"
+    "layer0": "gt6modern:item/legacy/standalone/gt.multiitem.randomtools/11004",
+    "layer1": "gt6modern:item/legacy/tool/iconsets/compass_n"
   }
 }

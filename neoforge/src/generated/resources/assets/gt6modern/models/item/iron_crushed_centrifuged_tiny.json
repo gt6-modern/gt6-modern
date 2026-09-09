@@ -9,7 +9,7 @@
     }
   },
   "textures": {
-    "layer0": "gt6modern:item/material/metallic/crushed_centrifuged_tiny",
-    "layer1": "gt6modern:item/material/metallic/crushed_centrifuged_tiny_overlay"
+    "layer0": "gt6modern:item/material_family/metallic/crushedcentrifugedtiny",
+    "layer1": "gt6modern:item/material_family/metallic/crushedcentrifugedtiny_overlay"
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/leaves"
+      "model": "gt6modern:block/leaves_source_0"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/crystalores"
+      "model": "gt6modern:block/crystalores_source_0"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/spikes_sharp"
+      "model": "gt6modern:block/spikes_sharp_source_0"
     }
   }
 }

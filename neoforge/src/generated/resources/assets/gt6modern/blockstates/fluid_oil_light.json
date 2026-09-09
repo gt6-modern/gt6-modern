@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/fluid_oil_light"
+      "model": "gt6modern:block/fluid_oil_light_source_0"
     }
   }
 }

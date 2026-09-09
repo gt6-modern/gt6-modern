@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/river"
+      "model": "gt6modern:block/river_source_0"
     }
   }
 }

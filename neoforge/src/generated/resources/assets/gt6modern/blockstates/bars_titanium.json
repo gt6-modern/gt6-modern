@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "gt6modern:block/bars_titanium"
+  "multipart": [
+    {
+      "apply": {
+        "model": "gt6modern:block/bars_titanium_post"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/bars_titanium_arm"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/bars_titanium_arm",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/bars_titanium_arm",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "gt6modern:block/bars_titanium_arm",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
     }
-  }
+  ]
 }

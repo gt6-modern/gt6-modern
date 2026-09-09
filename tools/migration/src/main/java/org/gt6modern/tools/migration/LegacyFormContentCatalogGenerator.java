@@ -42,6 +42,12 @@ public final class LegacyFormContentCatalogGenerator {
         "migration/resolutions/003-t127b-forms-items-blocks.json";
     private static final String REVIEWED_VARIANT_ADDITIONS =
         "migration/overrides/form-variant-additions.json";
+    // Previously reviewed worldgen acquisition proofs remain provenance after setOreStats is restored.
+    // These exact fourteen identities were independently enumerated through condition/exception logic.
+    private static final Set<String> SOURCE_DERIVED_CRYSTAL_ORES = Set.of(
+        "gt6modern:arsenopyrite", "gt6modern:chalcopyrite", "gt6modern:cinnabar", "gt6modern:cobaltite",
+        "gt6modern:galena", "gt6modern:kesterite", "gt6modern:molybdenite", "gt6modern:pyrite",
+        "gt6modern:sphalerite", "gt6modern:stannite", "gt6modern:stibnite", "gt6modern:tetrahedrite");
     private static final Pattern CAMEL_BOUNDARY = Pattern.compile("([a-z0-9])([A-Z])");
     private static final Pattern TOKEN = Pattern.compile("(?<![A-Za-z0-9_.])([A-Z][A-Z0-9_]{1,})(?![A-Za-z0-9_])");
     private static final Gson GSON = new GsonBuilder()
@@ -116,7 +122,7 @@ public final class LegacyFormContentCatalogGenerator {
             inventory.getAsJsonObject("categories").getAsJsonArray("items")
         );
         List<BlockInfo> blocks = blocks(
-            inventory.getAsJsonObject("categories").getAsJsonArray("blocks")
+            inventory.getAsJsonObject("categories").getAsJsonArray("blocks"), root
         );
 
         JsonObject catalog = catalogJson(
@@ -402,6 +408,13 @@ public final class LegacyFormContentCatalogGenerator {
             String amount = callBody(evidence, "setMaterialStats");
             String stack = callBody(evidence, "setStacksize");
             Set<String> tags = expandTokens(tokens(callBody(evidence, "add")));
+            if (!callBody(evidence, "setOreStats").isEmpty()) {
+                // OreDictPrefix174-179: the argument is weight, not material amount. All
+                // 72 pinned OP calls inherit ORES and these four tags from this helper.
+                if (condition.isEmpty()) condition = "ORES";
+                if (amount.isEmpty()) amount = "-1";
+                tags = union(tags, set("MATERIAL_BASED UNIFICATABLE ORE TOOLTIP_ENCHANTS"));
+            }
             String kind = formKind(id, tags);
             result.add(new FormInfo(
                 requiredString(candidate, "entryKey"), id, modernPath, active,
@@ -444,10 +457,18 @@ public final class LegacyFormContentCatalogGenerator {
                 boolean isBlocked = references(blocked.get(form.legacyId()), material, materialsBySymbol);
                 VariantKey key = new VariantKey(material.modernId(), form.modernPath());
                 ReviewedVariantAddition reviewedAddition = additions.remove(key);
-                boolean conditionAllows = !isBlocked && condition(
+                // setOreStats describes a host-specific legacy ore prefix. It supplies
+                // inherited form metadata, but it does not approve registering that
+                // host prefix as one item for every material with ORES capability.
+                // Those identities remain limited to force lists and reviewed additions.
+                boolean hostOrePrefix = isHostOrePrefix(form);
+                boolean conditionAllows = !isBlocked && !hostOrePrefix && condition(
                     form.condition(), material, formsByLegacy, new HashSet<>()
                 );
-                if (reviewedAddition != null && (isBlocked || isForced || conditionAllows)) {
+                boolean sourceAnnotation = reviewedAddition != null && conditionAllows && !isBlocked && !isForced
+                    && form.modernPath().equals("ore_raw") && form.condition().equals("ORES")
+                    && isSourceDerivedOreAnnotation(reviewedAddition);
+                if (reviewedAddition != null && (isBlocked || isForced || (conditionAllows && !sourceAnnotation))) {
                     throw new IllegalArgumentException(
                         "Reviewed form variant is blocked or redundant: " + key
                     );
@@ -485,6 +506,15 @@ public final class LegacyFormContentCatalogGenerator {
             );
         }
         return result.stream().sorted(Comparator.comparing(VariantInfo::registryPath)).toList();
+    }
+
+    private static boolean isSourceDerivedOreAnnotation(ReviewedVariantAddition addition) {
+        return switch (addition.batchId()) {
+            case "t127g-w-f1-surface-rocks" -> addition.materialId().equals("gt6modern:meteoric_iron");
+            case "t127g-w-i3b-nether-racks" -> addition.materialId().equals("gt6modern:ancient_debris");
+            case "t127g-w-i3c-nether-crystals" -> SOURCE_DERIVED_CRYSTAL_ORES.contains(addition.materialId());
+            default -> false;
+        };
     }
 
     private static List<ReviewedVariantAddition> reviewedVariantAdditions(
@@ -587,6 +617,11 @@ public final class LegacyFormContentCatalogGenerator {
             .replace("TD.Processing.", "");
         FormInfo referenced = forms.get(simple);
         if (referenced != null) {
+            // A storage form conditioned on a host ore prefix (oreRaw -> blockRaw,
+            // crateGtRaw -> crateGt64Raw) inherits the same registration boundary.
+            if (isHostOrePrefix(referenced)) {
+                return false;
+            }
             if (!visiting.add(simple)) {
                 throw new IllegalArgumentException("Cyclic OP condition: " + visiting);
             }
@@ -595,6 +630,10 @@ public final class LegacyFormContentCatalogGenerator {
             return result;
         }
         return material.capabilities().contains(simple);
+    }
+
+    private static boolean isHostOrePrefix(FormInfo form) {
+        return !callBody(form.evidence(), "setOreStats").isEmpty();
     }
 
     private static Map<String, Set<String>> materialExceptions(Path opPath, String method)
@@ -671,11 +710,16 @@ public final class LegacyFormContentCatalogGenerator {
                 String label = requiredString(candidate, "label");
                 String evidence = requiredString(source, "evidence");
                 String family = standaloneFamily(container);
+                // MultiItemRandomTools:64-74 alloy compounds and421-423 generator
+                // modules are not durable tools; getDefaultStackLimit697-703 returns64.
+                boolean statelessFormingItem = container.equals("MultiItemRandomTools")
+                    && (meta >= 0 && meta <= 4 || meta >= 6000 && meta <= 6002);
                 result.add(new StandaloneInfo(
                     requiredString(candidate, "entryKey"), registryPath,
                     container + ":" + meta, label, chineseStandaloneName(family, label),
                     family, evidence.contains("TD.Creative.HIDDEN") ? "HIDDEN" : "DEFERRED_RECIPE",
-                    standaloneState(family), family.equals("RANDOM_TOOL") ? 1 : 64,
+                    statelessFormingItem ? "STATELESS_STANDALONE" : standaloneState(family),
+                    statelessFormingItem ? 64 : family.equals("RANDOM_TOOL") ? 1 : 64,
                     "gt6modern:standalone/" + slug(family), line, evidence
                 ));
             }
@@ -729,9 +773,23 @@ public final class LegacyFormContentCatalogGenerator {
         return List.copyOf(values);
     }
 
-    private static List<BlockInfo> blocks(JsonArray candidates) {
+    private static List<BlockInfo> blocks(JsonArray candidates, Path root) throws IOException {
         List<BlockInfo> result = new ArrayList<>();
         Set<String> ids = new HashSet<>();
+        String slabSourcePath = "src/main/java/gregapi/block/metatype/BlockMetaType.java";
+        String slabSource = JavaSourceSanitizer.stripComments(Files.readString(
+            root.resolve("legacy-reference").resolve(slabSourcePath)));
+        String[] slabLines = slabSource.split("\\R", -1);
+        int slabLine = -1;
+        for (int index = 0; index < slabLines.length; index++) {
+            if (slabLines[index].contains("makeSlab(") && slabLines[index].contains("SIDE_DOWN")) {
+                if (slabLine != -1) throw new IllegalStateException("Ambiguous canonical wood slab factory");
+                slabLine = index + 1;
+            }
+        }
+        if (slabLine == -1 || !slabSource.contains("aName+\".slab.\"+aSlabType")) {
+            throw new IllegalStateException("Pinned canonical slab source identity is unresolved");
+        }
         for (JsonElement element : candidates) {
             JsonObject candidate = element.getAsJsonObject();
             String kind = requiredString(candidate, "kind");
@@ -754,6 +812,31 @@ public final class LegacyFormContentCatalogGenerator {
                 "gt6modern:blocks/" + slug(family),
                 source.get("line").getAsInt(), requiredString(source, "evidence")
             ));
+            // F04 reviewed narrow bridge: the four wood palettes call this inherited slab factory.
+            // The remaining BlockMetaType families are not inferred or added here.
+            if (Set.of("planks", "planks_fireproof", "planks2", "planks2_fireproof").contains(registryPath)) {
+                String expectedClass = switch (registryPath) {
+                    case "planks" -> "BlockTreePlanks";
+                    case "planks_fireproof" -> "BlockTreePlanksFireProof";
+                    case "planks2" -> "BlockTreePlanks2";
+                    case "planks2_fireproof" -> "BlockTreePlanks2FireProof";
+                    default -> throw new IllegalStateException(registryPath);
+                };
+                if (!kind.equals("block-registration:" + expectedClass)) {
+                    throw new IllegalStateException("Wood slab source class mismatch: " + kind);
+                }
+                String slabPath = registryPath + "_slab";
+                if (!ids.add(slabPath)) throw new IllegalArgumentException("Duplicate wood slab: " + slabPath);
+                boolean blueSpruce = registryPath.startsWith("planks2");
+                boolean fireproof = registryPath.endsWith("fireproof");
+                String slabName = (fireproof ? "Fireproof " : "") + (blueSpruce ? "Blue Spruce" : "Wood") + " Slab";
+                String chinese = (fireproof ? "防火" : "") + (blueSpruce ? "蓝云杉" : "木") + "台阶";
+                result.add(new BlockInfo(requiredString(candidate, "entryKey") + "/slab.0",
+                    slabPath, legacyId + ".slab.0", slabName, chinese, family,
+                    "DEFERRED_RECIPE", "BLOCK_STATE_OWNED", "gt6modern:blocks/" + slug(family), slabLine,
+                    slabSourcePath + " L" + slabLine + " makeSlab(SIDE_DOWN,this), inherited by " + expectedClass
+                        + "; source canonical .slab.0 item; six world-side variants share that drop identity"));
+            }
         }
         return result.stream().sorted(Comparator.comparing(BlockInfo::registryPath)).toList();
     }
@@ -881,7 +964,7 @@ public final class LegacyFormContentCatalogGenerator {
             form.modernPath(), form.legacyId(), Boolean.toString(form.active()),
             form.category(), form.preMaterial(), form.postMaterial(), form.condition(),
             form.amountExpression(), Integer.toString(form.stackSize()), form.kind(),
-            String.join("\u001f", form.tags()), form.sourceEntryKey()
+            String.join("\u001f", form.tags().stream().sorted().toList()), form.sourceEntryKey()
         )));
         variantsByMaterial(variants).forEach((materialId, materialVariants) -> row(
             out,

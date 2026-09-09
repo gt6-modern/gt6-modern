@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/iron_ingot"
-  }
+  "block": false,
+  "form": "compressed_stone",
+  "loader": "gt6modern:material_form"
 }

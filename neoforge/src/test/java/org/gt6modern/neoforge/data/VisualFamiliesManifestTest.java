@@ -28,7 +28,7 @@ class VisualFamiliesManifestTest {
     private static final List<String> EXPECTED_FAMILIES = List.of(
         "cross-plant", "custom-element-cutout", "liquid-fallback",
         "machine-oriented", "multipart-connection", "plain-cube",
-        "rotatable-pillar", "single-variant", "top-bottom-side"
+        "rotatable-pillar", "rotated-multi-variant", "single-variant", "top-bottom-side"
     );
 
     @Test

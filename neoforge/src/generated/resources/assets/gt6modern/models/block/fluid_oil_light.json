@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/stone"
-  }
+  "parent": "gt6modern:block/fluid_oil_light_source_0"
 }

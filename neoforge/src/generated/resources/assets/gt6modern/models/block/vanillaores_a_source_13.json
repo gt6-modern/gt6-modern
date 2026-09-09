@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "textures": {
+    "bottom": "gt6modern:block/legacy/standalone/iconsets/ore_graphite",
+    "particle": "gt6modern:block/legacy/standalone/iconsets/ore_graphite",
+    "side": "gt6modern:block/legacy/standalone/iconsets/ore_graphite",
+    "top": "gt6modern:block/legacy/standalone/iconsets/ore_graphite"
+  }
+}

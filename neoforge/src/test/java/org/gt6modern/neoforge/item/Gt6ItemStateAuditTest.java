@@ -37,7 +37,8 @@ class Gt6ItemStateAuditTest {
         // P12-F02 makes dust_div72 available for all 326 component-backed
         // material profiles and adds the direct Cinnabar gem output; every
         // added item remains stateless.
-        assertEquals(7_308 + 9 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        // P12-H02 adds four stateless wood slab BlockItems.
+        assertEquals(7_308 + 9 + 4 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -55,11 +56,14 @@ class Gt6ItemStateAuditTest {
         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
-        assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        // Source catalog ownership: MultiItemRandomTools alloy compounds 0-4
+        // and generator modules 6000-6002 are stateless identities rather
+        // than vanilla-durability stacks.
+        assertEquals(495, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
-        assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(596, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        assertEquals(146 + 9 - 2 + 4 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
         assertEquals(2, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
     }

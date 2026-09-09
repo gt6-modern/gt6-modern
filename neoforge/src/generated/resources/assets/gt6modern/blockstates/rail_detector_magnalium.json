@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rail_detector_magnalium"
+      "model": "gt6modern:block/rail_detector_magnalium_source_0"
     }
   }
 }

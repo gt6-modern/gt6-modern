@@ -22,7 +22,9 @@ public final class CatalogMaterialFormBlock extends BaseEntityBlock {
     public static final MapCodec<CatalogMaterialFormBlock> CODEC = simpleCodec(CatalogMaterialFormBlock::new);
 
     public CatalogMaterialFormBlock(BlockBehaviour.Properties properties) {
-        super(properties);
+        // Material identity lives in BE data, not in the occlusion state cache.
+        // A neighbour must remain drawable when this same block holds glass.
+        super(properties.noOcclusion());
     }
 
     @Override

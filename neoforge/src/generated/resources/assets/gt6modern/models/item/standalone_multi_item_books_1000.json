@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "minecraft:item/book"
+    "layer0": "gt6modern:item/legacy/standalone/gt.multiitem.books/1000"
   }
 }

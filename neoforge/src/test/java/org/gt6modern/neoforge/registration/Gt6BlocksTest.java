@@ -270,7 +270,8 @@ class Gt6BlocksTest {
         // dedicated tree saplings on top (3_339 + 9).
         // P12-F02 adds eight self-dropping ore carriers for its four
         // newly reviewed ORE_FORMS byproducts.
-        assertEquals(3_540 + 9, Gt6Blocks.selfDroppingBlockIds().size());
+        // P12-H02 adds four self-dropping wood slab carriers.
+        assertEquals(3_540 + 9 + 4, Gt6Blocks.selfDroppingBlockIds().size());
         for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(
@@ -298,7 +299,7 @@ class Gt6BlocksTest {
             );
         }
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
-        assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
+        assertEquals(105, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
         assertEquals(
             "transport/electric_cable/28066",

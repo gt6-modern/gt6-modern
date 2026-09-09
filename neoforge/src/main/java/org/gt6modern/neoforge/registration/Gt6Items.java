@@ -24,7 +24,6 @@ import org.gt6modern.neoforge.fluid.EmptyFixedFluidContainerHandler;
 import org.gt6modern.neoforge.fluid.FixedFluidContainerHandler;
 import org.gt6modern.neoforge.item.Gt6ItemStateAudit;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.level.block.Block;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
@@ -270,8 +269,8 @@ public final class Gt6Items {
 
     private static Item standaloneItem(StandaloneItemCatalogEntry entry) {
         if (entry.family().equals("ARMOR")) {
-            return new ArmorItem(
-                ArmorMaterials.LEATHER,
+            return new org.gt6modern.neoforge.item.CatalogHazmatArmorItem(
+                entry.legacyIdentity(),
                 armorType(entry.legacyIdentity()),
                 new Item.Properties().durability(128)
             );
@@ -354,6 +353,8 @@ public final class Gt6Items {
                     )
                     : Gt6Blocks.isThermos(entry)
                     ? new PortableFluidMachineBlockItem(block.get(), entry, new Item.Properties(), ThermosItemFluidHandler::isValidPlacementState)
+                    : entry.legacyClass().equals("MultiTileEntityCoin")
+                    ? new org.gt6modern.neoforge.machine.ToolCoinBlockItem(block.get(), entry, new Item.Properties())
                     : new MachineBlockItem(block.get(), entry, new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
@@ -374,8 +375,18 @@ public final class Gt6Items {
     private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogBlockItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            Item.Properties properties = new Item.Properties();
+            if (org.gt6modern.neoforge.block.LegacyWoodVariantBlock.handles(id.getPath())
+                || java.util.Set.of("planks", "planks_fireproof", "planks_slab", "planks_fireproof_slab")
+                    .contains(id.getPath())) {
+                properties.component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    org.gt6modern.neoforge.block.LegacyWoodVariantBlock.defaultItemState());
+            } else if (org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())) {
+                properties.component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    org.gt6modern.neoforge.block.CatalogBaleBlock.itemState(0));
+            }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
-                id.getPath(), block, new Item.Properties()
+                id.getPath(), block, properties
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate catalog BlockItem: " + id);
@@ -666,9 +677,12 @@ public final class Gt6Items {
     }
 
     private static void validateRuntimeRegistry() {
+        var expectedStandaloneBlockIds = COMPLETE_CATALOG.standaloneBlocks().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
         if (CATALOG_FORM_ITEMS.size() != 326
                 || CATALOG_STANDALONE_ITEMS.size() != 1_397
-                || CATALOG_BLOCK_ITEMS.size() != 101
+                || !CATALOG_BLOCK_ITEMS.keySet().equals(expectedStandaloneBlockIds)
                 || CATALOG_TRANSPORT_ITEMS.size() != 1_096
                 || COLORED_CLAY_PIT_ITEMS.size() != 4
                 || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()

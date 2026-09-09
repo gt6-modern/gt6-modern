@@ -1,6 +1,5 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/bucket"
-  }
+  "parent": "neoforge:item/bucket",
+  "fluid": "gt6modern:potion_coffee",
+  "loader": "neoforge:fluid_container"
 }

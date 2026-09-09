@@ -99,7 +99,7 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "host": "minecraft:block/deepslate",
-    "ore": "gt6modern:block/material/metallic/ore",
+    "ore": "gt6modern:block/material_family/stone/ore",
     "particle": "minecraft:block/deepslate"
   }
 }

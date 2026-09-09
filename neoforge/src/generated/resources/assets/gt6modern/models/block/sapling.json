@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "minecraft:block/stone"
-  }
+  "parent": "gt6modern:block/sapling_source_0"
 }

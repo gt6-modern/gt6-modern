@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rail_detector_titanium"
+      "model": "gt6modern:block/rail_detector_titanium_source_0"
     }
   }
 }

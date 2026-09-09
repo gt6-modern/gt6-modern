@@ -107,6 +107,12 @@ public final class Gt6BlockEntities {
                 RotationalPumpBlockEntity::new, Gt6Blocks.rotationalPumpBlocks(), null
             )
         );
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolCoinBlockEntity>> TOOL_COIN =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_coin", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolCoinBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolCoinBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<HandCrankBlockEntity>> HAND_CRANK =
         Gt6Registries.BLOCK_ENTITY_TYPES.register(
             "hand_crank",

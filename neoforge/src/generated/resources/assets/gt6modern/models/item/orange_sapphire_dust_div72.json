@@ -9,7 +9,7 @@
     }
   },
   "textures": {
-    "layer0": "gt6modern:item/material/metallic/tiny_dust",
-    "layer1": "gt6modern:item/material/metallic/tiny_dust_overlay"
+    "layer0": "gt6modern:item/material_family/gem_vertical/dusttiny",
+    "layer1": "gt6modern:item/material_family/gem_vertical/dusttiny_overlay"
   }
 }

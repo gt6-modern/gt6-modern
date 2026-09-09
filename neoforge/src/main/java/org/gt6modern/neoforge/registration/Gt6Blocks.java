@@ -506,6 +506,8 @@ public final class Gt6Blocks {
                 ) : isTreeHole(entry) ? new org.gt6modern.neoforge.block.TreeHoleBlock(
                     BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
                     org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
+                ) : entry.legacyClass().equals("MultiTileEntityCoin") ? new org.gt6modern.neoforge.machine.ToolCoinBlock(
+                    BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).noOcclusion()
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -776,10 +778,24 @@ public final class Gt6Blocks {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 Gt6ModernCore.MOD_ID, entry.registryPath()
             );
-            Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
-                id.getPath(),
-                BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
-            );
+            var properties = BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE);
+            if (id.getPath().equals("glass") || id.getPath().equals("glass_glow")) properties.noOcclusion();
+            Supplier<Block> block = org.gt6modern.neoforge.block.LegacyWoodVariantBlock.handles(id.getPath())
+                ? Gt6Registries.BLOCKS.register(id.getPath(), () -> new org.gt6modern.neoforge.block.LegacyWoodVariantBlock(
+                    id.getPath().endsWith("_fireproof"),
+                    org.gt6modern.neoforge.block.LegacyWoodVariantBlock.properties(id.getPath())))
+                : org.gt6modern.neoforge.block.LegacyWoodPaletteBlock.handles(id.getPath())
+                    ? Gt6Registries.BLOCKS.register(id.getPath(),
+                        () -> org.gt6modern.neoforge.block.LegacyWoodPaletteBlock.create(id.getPath()))
+                : org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())
+                    ? Gt6Registries.BLOCKS.register(id.getPath(), org.gt6modern.neoforge.block.CatalogBaleBlock::new)
+                : org.gt6modern.neoforge.data.StandaloneBlockColors.contains(id.getPath())
+                    ? Gt6Registries.BLOCKS.register(id.getPath(),
+                        () -> new org.gt6modern.neoforge.block.CatalogColoredBlock(properties))
+                : id.getPath().startsWith("bars_")
+                    ? Gt6Registries.BLOCKS.register(id.getPath(),
+                        () -> new org.gt6modern.neoforge.block.CatalogBarsBlock(properties.noOcclusion()))
+                : Gt6Registries.BLOCKS.registerSimpleBlock(id.getPath(), properties);
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
             }
@@ -1218,7 +1234,10 @@ public final class Gt6Blocks {
     }
 
     private static void validateRuntimeRegistry() {
-        if (CATALOG_FORM_BLOCKS.size() != 119 || CATALOG_STANDALONE_BLOCKS.size() != 101) {
+        var expectedStandaloneBlockIds = COMPLETE_CATALOG.standaloneBlocks().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        if (CATALOG_FORM_BLOCKS.size() != 119 || !CATALOG_STANDALONE_BLOCKS.keySet().equals(expectedStandaloneBlockIds)) {
             throw new IllegalStateException("Incomplete catalog Block registration");
         }
         validateCatalogBlocks(CATALOG_FORM_BLOCKS);

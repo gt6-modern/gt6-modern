@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/spikes_metal"
+      "model": "gt6modern:block/spikes_metal_source_0"
     }
   }
 }

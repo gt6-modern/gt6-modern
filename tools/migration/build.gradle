@@ -86,6 +86,15 @@ tasks.register('generateFluidCatalog', JavaExec) {
     args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
+tasks.register('generateFluidPresentationCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates the H02 visual-only source fluid presentation catalog.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyFluidPresentationCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 tasks.register('generateEnergyTransportCoverCatalog', JavaExec) {
     group = 'migration'
     description = 'Generates the complete T127D energy, transport and cover catalog.'
@@ -111,6 +120,15 @@ def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
     dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+def verifyFluidPresentationCatalog = tasks.register('verifyFluidPresentationCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the H02 visual-only source fluid presentation catalog.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyFluidPresentationCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
@@ -341,7 +359,8 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
 
 tasks.named('check') {
     dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
-        verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
+        verifyFormContentCatalog, verifyFluidCatalog, verifyFluidPresentationCatalog,
+        verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
         verifyProgressionReport,
         verifyOreDictRecipeRuleAudit,
@@ -383,6 +402,8 @@ def skipWithoutLegacyReference = { String taskName ->
  'verifyFormContentCatalog',
  'generateFluidCatalog',
  'verifyFluidCatalog',
+ 'generateFluidPresentationCatalog',
+ 'verifyFluidPresentationCatalog',
  'generateEnergyTransportCoverCatalog',
  'verifyEnergyTransportCoverCatalog',
  'generateMachineCatalog',
@@ -406,6 +427,7 @@ def migrationExecTasks = ['generateLegacyInventory', 'verifyLegacyInventory',
     'generateMaterialCatalog', 'verifyMaterialCatalog',
     'generateFormContentCatalog', 'verifyFormContentCatalog',
     'generateFluidCatalog', 'verifyFluidCatalog',
+    'generateFluidPresentationCatalog', 'verifyFluidPresentationCatalog',
     'generateEnergyTransportCoverCatalog', 'verifyEnergyTransportCoverCatalog',
     'generateMachineCatalog', 'verifyMachineCatalog',
     'generateRecipeCatalog', 'verifyRecipeCatalog',

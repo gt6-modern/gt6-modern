@@ -20,7 +20,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-G02 完整Overworld矿脉勘探开采 | codex-ten-g02 | agent/codex/ten-g02 | DONE 4a6999d6（PR #199 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（源码与最终证据两阶段） | 完整 test build 1446 项零失败/错误/跳过（缓存归属见永久报告）；实际开采、配置消费、自然标记真实卸载重载/采收通过；两次169区块同种子审计一致；双datagen第二次written0；独立审查0C/0I。正式custom裁定已闭合为独立81/1，tree仍待其独立PR。PR等待外部审核，不是COMPLETE_ON_MAIN，禁止自行合并 |
 | P12-G04 完整岩层与转换矿 | codex-ten-g04 | agent/codex/ten-g04 | DONE c4cf94a8（PR #200 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（完整源码、世界与整合验证） | 123层、123inline、40接口83sites及5160矿石身份；11实际GameTests含全部5160生存开采通过，双driver66契约通过；两次169区块普通世界摘要一致、禁止目标0，自然样本真实卸载重载与单份掉落通过。精确整合代码版本test build1464项零失败/错误/跳过；后续仅4文档。独立审查0C/0I，含PR198依赖。等待外部审核，非COMPLETE_ON_MAIN，禁止自行合并 |
 | P12-G06 完整树木植物地表获取 | codex-ten-g06 | agent/codex/ten-g06 | DONE cd547b8e（PR #201 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（完整获取、重启与整合验证） | 九树种、树产品、九莓果身份含String、附株、树枝与16色Glowtus；普通地形获取、实际新进程重启、工具预算与schema边界通过。精确整合代码版本test build1477项零失败/错误/跳过，含15旧模型移除；后续仅报告。正式生成重复零写入、独立审查0C/0I，含已验证材料/工具状态依赖。等待外部审核，非COMPLETE_ON_MAIN，禁止自行合并 |
-| P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02-complete | READY | 2026-09-08 | 2026-09-09 | — | current-main R5：1564/1564 tests、正式生成、实际客户端与root终审完成；待外部PR审核，不包含另一 owner 的 #203 |
 | Issue #187 世界生成审计双实现契约 | codex-ten-issue187 | agent/codex/ten-issue187 | DONE 934f1c12（PR #198 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日（2 轮修后复审） | 42 项实际双 driver 契约通过，8 类变异有效捕获；focused 10 fresh、完整 test build 1432 项零失败（缓存归属见 PR 报告）；独立复审 0C/0I。无真实大世界采样；PR 等待外部审核，禁止自行合并 |
 
 ## 2026-09-08 Survival M1 功能批次

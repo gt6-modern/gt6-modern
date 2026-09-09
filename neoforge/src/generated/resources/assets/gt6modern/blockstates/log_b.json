@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/log_b"
+      "model": "gt6modern:block/log_b_source_0"
     }
   }
 }

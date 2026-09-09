@@ -1,0 +1,61 @@
+# P12-H02 implementation completion report
+
+### Task
+
+P12-H02 — 完整材料、形态、物品与通用方块呈现。最终集成基线为
+`f08558edd8b50058f5027b22d831cc06a5a81b9a`，发布分支为
+`agent/codex/ten-h02-complete`。本文中的完成指 Codex 实现、自动测试、独立源码审查和实际客户端门完成，不代表已合并、发布或获得用户审美验收。
+
+### Changed
+
+- 完整材料目录不再压成三个占位族：41 个源 TextureSet、形态 base/overlay、颜色、透明层与发光规则由同一展示解析链消费；实际 ItemStack 与放置 BlockEntity 的 materialId 保持单一状态 owner。
+- standalone 方块、七色方块、bars、木材与 bale 采用精确源族/原生方块状态；F04 的四个真实木 slab carrier 加入完整目录，standalone block 总数由 101 增至 105。
+- 67 类工具形状、主副材料、耐久/能量帧、24 份 hazmat 装备纹理及相应物品映射、五类指南针和 coin 堆叠/刻字状态接入实际客户端显示，不新增第二份物品状态。
+- 681 个流体保留原 ID、单位与物性目录；独立视觉表按 `FL.create*` 来源选择 phase family 或 explicit icon 与 RGB。九个既有 LiquidBlock carrier 接通世界显示，681 个桶使用对应注册流体的动态容器模型。
+- 正式生成、双语覆盖、资源账本、视觉族清单与 provenance 锁随同实现更新；datagen 缓存文件不进入提交。
+
+### Legacy references
+
+固定 `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`。主要来源为
+`gregapi/old/TextureSet.java`、`gregapi/oredict/OreDictMaterial.java`、
+`gregapi/data/OP.java`、`gregapi/data/FL.java:1071-1102`、
+`gregtech/loaders/a/Loader_Fluids.java` 及工具、armor、coin、standalone 注册表。
+13 个药水颜色来自 SHA-1 校验的 Mojang 1.7.10 client `Potion` 静态构造器，SRG/MCP 映射只用于命名字段，不从现代 Potion 猜值。逐资产来源记录于
+`docs/topics/ASSET_PROVENANCE.md`。
+
+### Behavior preserved
+
+- 材料、形态、流体身份、数量、相态、温度、密度、黏度及能力不变；展示层只读取既有状态。
+- material phase 流体使用源 molten/gas/plasma family 与 phase RGB；explicit 流体保留源 icon；null RGBA 显示为不着色。源 alpha 留在 PNG，NeoForge tint 仅投影 opaque RGB。
+- generic form slab/stair/pane 仍是展示模板，不冒充缺失的碰撞、合并或放置行为。F04 木 slab 则使用其真实六半状态。
+- 旧 T128 六张兼容 PNG 与 SHA 字节锁保留；只是生成模型 consumer 改读完整 `material_family` 路径。
+
+### Intentional differences
+
+D141 记录现代语义模板边界：外部模组拥有原图的形态使用明确的现代模板；无 GT 自有表面的外部矿物 host 使用中性 stone-host；薄连接器使用体积模型，源未注册的 cableGt16 使用全直径模板。未知但语法有效的工具材质显示 magenta NONE fallback，不修改保存状态或赋予能力。
+
+### Validation
+
+- 流体视觉 generator、verify 与稳定性门覆盖全部 681 ID；source、explicit molten、1.7.10 Potion、world-block association 精确回归均通过。681 个 resolved sprite 文件存在、tint 为 opaque，且视觉结果有至少 255 个 distinct 组合。
+- owner palette 与既有七色 creative palette 共 4/4 通过；四个木 slab 旋转资源门通过。正式 runData 两轮第二轮 `written0/removed0`，桶模型 681 项全部由动态 fluid-container loader 生成。
+- 当前 main 冻结源码的实际客户端完成 40 个 item family、39 个 block family、七个 tool state、两个 coin state、九个 fluid carrier、五个 filled bucket 与一个 empty bucket，以及两次 F3+T reload；清除 coin display 遮挡后所有桶均为标准轮廓且颜色可辨。客户端正常保存并停止。
+- root 对完整源码、两处 current-main 合并冲突、流体/creative 窄增量及最终 oracle 差异定向审查均为 0 Critical / 0 Important。
+- 最终 current-main R5 正式 `generateReviewedContent` 成功，完整 `test build` 成功：408 suites、**1564 tests / failures0 / errors0 / skipped0**（core 656、NeoForge 670、migration 235、localization 3）。正式生成仅更新 reconciliation、localization QA 与 reviewed-content manifest 三份派生文件；视觉清单正式 derive/check 无差异。
+
+### Documentation updated
+
+新增 D141，更新 `LEGACY_MAPPING.md`、`PARITY_MATRIX.md`、本报告及
+`docs/topics/MATERIAL_PRESENTATION.md`；最终认领与 Phase 12 状态只标记 H02，不修改另一 owner 的 #203 认领行，也不宣称 F04/F05/E04 包完成。
+
+### Risks / TODO
+
+客户端日志仍报告主线既有 `gt6modern:nether_rock_indicator` 三个 variant
+`ancient_debris_rock`、`basalt_rock`、`ancient_debris_raw_ore` 的 vanilla texture 引用缺失；基线 `851369c`、稳定 Surface pin 与本包对此三份 model 字节无差异，因此它不是 H02 新增缺口。本文只声明本包新增/修改范围无 missing asset，不声明全局零缺失。
+
+共享依赖边界：F04 提供真实 wood/slab carrier 与纠正后的 78,669 variant/105 block catalog；F05 提供 bale carrier；E04 提供 tool/coin state owner；F08 提供完整材料求值与共享目录生成前置。H02 只完成展示消费与必要接线，不将这些能力包据为本包成果。
+
+Codex 的自动测试与实际客户端观察不代替用户对美术观感的验收。PR 等待外部审核，不自行合并。
+
+### Next task
+
+停止扩展 H02；由 root 完成最终提交、推送和 PR，等待用户/外部审查。

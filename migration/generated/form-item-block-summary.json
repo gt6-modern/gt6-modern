@@ -7,7 +7,7 @@
   "materialFormVariantCount": 78669,
   "reviewedVariantAdditionCount": 14,
   "standaloneItemCount": 1397,
-  "standaloneBlockCount": 101,
+  "standaloneBlockCount": 105,
   "variantKindCounts": {
     "ARMOR": 2515,
     "BLOCK": 10062,
@@ -29,6 +29,6 @@
     "FLUID": 9,
     "ORE": 3,
     "TRANSPORT": 33,
-    "WORLD_CONTENT": 34
+    "WORLD_CONTENT": 38
   }
 }

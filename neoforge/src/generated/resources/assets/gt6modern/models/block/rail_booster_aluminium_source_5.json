@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_rail_raised_sw",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "gt6modern:block/legacy/standalone/iconsets/rail_booster_aluminium",
+    "rail": "gt6modern:block/legacy/standalone/iconsets/rail_booster_aluminium"
+  }
+}

@@ -254,7 +254,8 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
-        int expected = 7_019 + 326 + 1 + 9 + 4 + 16
+        // P12-H02 adds the four approved wood slab carrier identities.
+        int expected = 7_019 + 326 + 1 + 9 + 4 + 16 + 4
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
@@ -614,11 +615,9 @@ class GeneratedStarterResourcesTest {
             String path = entry.id().value().path();
             String bucket = path + "_bucket";
             JsonObject model = loadJson("/assets/gt6modern/models/item/" + bucket + ".json");
-            assertEquals("minecraft:item/generated", model.get("parent").getAsString());
-            assertEquals(
-                "minecraft:item/bucket",
-                model.getAsJsonObject("textures").get("layer0").getAsString()
-            );
+            assertEquals("neoforge:fluid_container", model.get("loader").getAsString());
+            assertEquals("neoforge:item/bucket", model.get("parent").getAsString());
+            assertEquals("gt6modern:" + path, model.get("fluid").getAsString());
             assertTrue(enUs.has("fluid_type.gt6modern." + path));
             assertTrue(zhCn.has("fluid_type.gt6modern." + path));
             assertTrue(enUs.has("item.gt6modern." + bucket));

@@ -1,0 +1,804 @@
+{
+  "variants": {
+    "facing=down,variant=0,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0"
+    },
+    "facing=down,variant=0,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0"
+    },
+    "facing=down,variant=1,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1"
+    },
+    "facing=down,variant=1,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1"
+    },
+    "facing=down,variant=10,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10"
+    },
+    "facing=down,variant=10,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10"
+    },
+    "facing=down,variant=11,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11"
+    },
+    "facing=down,variant=11,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11"
+    },
+    "facing=down,variant=12,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12"
+    },
+    "facing=down,variant=12,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12"
+    },
+    "facing=down,variant=13,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13"
+    },
+    "facing=down,variant=13,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13"
+    },
+    "facing=down,variant=14,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14"
+    },
+    "facing=down,variant=14,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14"
+    },
+    "facing=down,variant=15,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15"
+    },
+    "facing=down,variant=15,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15"
+    },
+    "facing=down,variant=2,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2"
+    },
+    "facing=down,variant=2,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2"
+    },
+    "facing=down,variant=3,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3"
+    },
+    "facing=down,variant=3,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3"
+    },
+    "facing=down,variant=4,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4"
+    },
+    "facing=down,variant=4,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4"
+    },
+    "facing=down,variant=5,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5"
+    },
+    "facing=down,variant=5,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5"
+    },
+    "facing=down,variant=6,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6"
+    },
+    "facing=down,variant=6,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6"
+    },
+    "facing=down,variant=7,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7"
+    },
+    "facing=down,variant=7,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7"
+    },
+    "facing=down,variant=8,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8"
+    },
+    "facing=down,variant=8,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8"
+    },
+    "facing=down,variant=9,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9"
+    },
+    "facing=down,variant=9,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9"
+    },
+    "facing=east,variant=0,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=0,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=1,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=1,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=10,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=10,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=11,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=11,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=12,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=12,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=13,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=13,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=14,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=14,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=15,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=15,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=2,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=2,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=3,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=3,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=4,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=4,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=5,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=5,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=6,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=6,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=7,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=7,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=8,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=8,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=9,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 270,
+      "y": 90
+    },
+    "facing=east,variant=9,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 270,
+      "y": 90
+    },
+    "facing=north,variant=0,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 270
+    },
+    "facing=north,variant=0,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 270
+    },
+    "facing=north,variant=1,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 270
+    },
+    "facing=north,variant=1,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 270
+    },
+    "facing=north,variant=10,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 270
+    },
+    "facing=north,variant=10,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 270
+    },
+    "facing=north,variant=11,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 270
+    },
+    "facing=north,variant=11,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 270
+    },
+    "facing=north,variant=12,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 270
+    },
+    "facing=north,variant=12,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 270
+    },
+    "facing=north,variant=13,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 270
+    },
+    "facing=north,variant=13,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 270
+    },
+    "facing=north,variant=14,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 270
+    },
+    "facing=north,variant=14,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 270
+    },
+    "facing=north,variant=15,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 270
+    },
+    "facing=north,variant=15,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 270
+    },
+    "facing=north,variant=2,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 270
+    },
+    "facing=north,variant=2,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 270
+    },
+    "facing=north,variant=3,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 270
+    },
+    "facing=north,variant=3,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 270
+    },
+    "facing=north,variant=4,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 270
+    },
+    "facing=north,variant=4,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 270
+    },
+    "facing=north,variant=5,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 270
+    },
+    "facing=north,variant=5,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 270
+    },
+    "facing=north,variant=6,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 270
+    },
+    "facing=north,variant=6,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 270
+    },
+    "facing=north,variant=7,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 270
+    },
+    "facing=north,variant=7,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 270
+    },
+    "facing=north,variant=8,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 270
+    },
+    "facing=north,variant=8,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 270
+    },
+    "facing=north,variant=9,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 270
+    },
+    "facing=north,variant=9,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 270
+    },
+    "facing=south,variant=0,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 90
+    },
+    "facing=south,variant=0,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 90
+    },
+    "facing=south,variant=1,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 90
+    },
+    "facing=south,variant=1,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 90
+    },
+    "facing=south,variant=10,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 90
+    },
+    "facing=south,variant=10,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 90
+    },
+    "facing=south,variant=11,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 90
+    },
+    "facing=south,variant=11,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 90
+    },
+    "facing=south,variant=12,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 90
+    },
+    "facing=south,variant=12,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 90
+    },
+    "facing=south,variant=13,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 90
+    },
+    "facing=south,variant=13,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 90
+    },
+    "facing=south,variant=14,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 90
+    },
+    "facing=south,variant=14,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 90
+    },
+    "facing=south,variant=15,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 90
+    },
+    "facing=south,variant=15,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 90
+    },
+    "facing=south,variant=2,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 90
+    },
+    "facing=south,variant=2,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 90
+    },
+    "facing=south,variant=3,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 90
+    },
+    "facing=south,variant=3,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 90
+    },
+    "facing=south,variant=4,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 90
+    },
+    "facing=south,variant=4,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 90
+    },
+    "facing=south,variant=5,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 90
+    },
+    "facing=south,variant=5,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 90
+    },
+    "facing=south,variant=6,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 90
+    },
+    "facing=south,variant=6,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 90
+    },
+    "facing=south,variant=7,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 90
+    },
+    "facing=south,variant=7,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 90
+    },
+    "facing=south,variant=8,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 90
+    },
+    "facing=south,variant=8,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 90
+    },
+    "facing=south,variant=9,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 90
+    },
+    "facing=south,variant=9,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 90
+    },
+    "facing=up,variant=0,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 180
+    },
+    "facing=up,variant=0,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 180
+    },
+    "facing=up,variant=1,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 180
+    },
+    "facing=up,variant=1,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 180
+    },
+    "facing=up,variant=10,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 180
+    },
+    "facing=up,variant=10,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 180
+    },
+    "facing=up,variant=11,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 180
+    },
+    "facing=up,variant=11,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 180
+    },
+    "facing=up,variant=12,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 180
+    },
+    "facing=up,variant=12,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 180
+    },
+    "facing=up,variant=13,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 180
+    },
+    "facing=up,variant=13,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 180
+    },
+    "facing=up,variant=14,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 180
+    },
+    "facing=up,variant=14,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 180
+    },
+    "facing=up,variant=15,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 180
+    },
+    "facing=up,variant=15,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 180
+    },
+    "facing=up,variant=2,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 180
+    },
+    "facing=up,variant=2,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 180
+    },
+    "facing=up,variant=3,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 180
+    },
+    "facing=up,variant=3,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 180
+    },
+    "facing=up,variant=4,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 180
+    },
+    "facing=up,variant=4,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 180
+    },
+    "facing=up,variant=5,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 180
+    },
+    "facing=up,variant=5,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 180
+    },
+    "facing=up,variant=6,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 180
+    },
+    "facing=up,variant=6,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 180
+    },
+    "facing=up,variant=7,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 180
+    },
+    "facing=up,variant=7,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 180
+    },
+    "facing=up,variant=8,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 180
+    },
+    "facing=up,variant=8,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 180
+    },
+    "facing=up,variant=9,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 180
+    },
+    "facing=up,variant=9,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 180
+    },
+    "facing=west,variant=0,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=0,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_0",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=1,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=1,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_1",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=10,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=10,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_10",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=11,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=11,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_11",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=12,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=12,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_12",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=13,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=13,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_13",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=14,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=14,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_14",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=15,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=15,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_15",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=2,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=2,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_2",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=3,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=3,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_3",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=4,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=4,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_4",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=5,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=5,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_5",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=6,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=6,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_6",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=7,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=7,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_7",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=8,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=8,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_8",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=9,waterlogged=false": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 270,
+      "y": 270
+    },
+    "facing=west,variant=9,waterlogged=true": {
+      "model": "gt6modern:block/planks_fireproof_slab_source_9",
+      "x": 270,
+      "y": 270
+    }
+  }
+}

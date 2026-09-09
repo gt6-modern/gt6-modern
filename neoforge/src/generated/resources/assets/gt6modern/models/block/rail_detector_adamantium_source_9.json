@@ -1,0 +1,21 @@
+{
+  "parent": "minecraft:block/rail_flat",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "gt6modern:block/legacy/standalone/iconsets/rail_detector_active_adamantium",
+    "rail": "gt6modern:block/legacy/standalone/iconsets/rail_detector_active_adamantium"
+  },
+  "transform": {
+    "origin": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "rotation": [
+      0.0,
+      -0.70710677,
+      0.0,
+      0.70710677
+    ]
+  }
+}

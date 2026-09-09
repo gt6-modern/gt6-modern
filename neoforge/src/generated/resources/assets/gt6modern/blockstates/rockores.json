@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rockores"
+      "model": "gt6modern:block/rockores_source_0"
     }
   }
 }

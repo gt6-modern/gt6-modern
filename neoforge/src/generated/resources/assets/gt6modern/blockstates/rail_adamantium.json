@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rail_adamantium"
+      "model": "gt6modern:block/rail_adamantium_source_0"
     }
   }
 }

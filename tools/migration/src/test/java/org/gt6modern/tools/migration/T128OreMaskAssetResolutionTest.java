@@ -203,7 +203,10 @@ class T128OreMaskAssetResolutionTest {
         );
         JsonObject textures = model.getAsJsonObject("textures");
         assertEquals(host, textures.get("host").getAsString());
-        assertEquals(mask.modelTexture(), textures.get("ore").getAsString());
+        assertEquals(
+            mask.modelTexture().replace("block/material/", "block/material_family/"),
+            textures.get("ore").getAsString()
+        );
         JsonArray elements = model.getAsJsonArray("elements");
         assertEquals(2, elements.size());
         JsonObject oreFaces = elements.get(1).getAsJsonObject().getAsJsonObject("faces");

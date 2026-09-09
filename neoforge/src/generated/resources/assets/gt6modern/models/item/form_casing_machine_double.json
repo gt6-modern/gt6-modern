@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "minecraft:item/iron_ingot"
-  }
+  "parent": "minecraft:block/block",
+  "block": false,
+  "form": "casing_machine_double",
+  "loader": "gt6modern:material_form"
 }

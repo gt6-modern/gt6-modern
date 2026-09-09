@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/beam_c"
+      "model": "gt6modern:block/beam_c_source_0"
     }
   }
 }

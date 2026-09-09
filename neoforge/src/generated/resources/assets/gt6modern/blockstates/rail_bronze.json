@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rail_bronze"
+      "model": "gt6modern:block/rail_bronze_source_0"
     }
   }
 }

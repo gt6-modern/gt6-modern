@@ -1,3 +1,23 @@
 {
-  "parent": "gt6modern:block/beam_1"
+  "parent": "gt6modern:block/beam_1_source_0",
+  "overrides": [
+    {
+      "model": "gt6modern:block/beam_1_source_1",
+      "predicate": {
+        "gt6modern:variant": 0.0625
+      }
+    },
+    {
+      "model": "gt6modern:block/beam_1_source_2",
+      "predicate": {
+        "gt6modern:variant": 0.125
+      }
+    },
+    {
+      "model": "gt6modern:block/beam_1_source_3",
+      "predicate": {
+        "gt6modern:variant": 0.1875
+      }
+    }
+  ]
 }

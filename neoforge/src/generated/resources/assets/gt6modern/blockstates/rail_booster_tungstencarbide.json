@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rail_booster_tungstencarbide"
+      "model": "gt6modern:block/rail_booster_tungstencarbide_source_0"
     }
   }
 }

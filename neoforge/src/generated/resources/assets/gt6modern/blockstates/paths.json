@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/paths"
+      "model": "gt6modern:block/paths_source_0"
     }
   }
 }

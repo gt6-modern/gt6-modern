@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/sands"
+      "model": "gt6modern:block/sands_source_0"
     }
   }
 }
