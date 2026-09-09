@@ -1,17 +1,1 @@
-{
-<<<<<<< HEAD
-  "canonical_keys": 7375,
-=======
-  "canonical_keys": 7387,
->>>>>>> origin/main
-  "canonical_locale": "en_us",
-  "extra_keys": [],
-  "locale": "zh_cn",
-  "missing_keys": [],
-  "schema": 1,
-<<<<<<< HEAD
-  "translated_keys": 7375
-=======
-  "translated_keys": 7387
->>>>>>> origin/main
-}
+{  "canonical_keys": 7391,  "canonical_locale": "en_us",  "extra_keys": [],  "locale": "zh_cn",  "missing_keys": [],  "schema": 1,  "translated_keys": 7391}
