@@ -599,9 +599,15 @@ class GeneratedStarterResourcesTest {
             String bucket = path + "_bucket";
             JsonObject model = loadJson("/assets/gt6modern/models/item/" + bucket + ".json");
             assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+            // P12-H02 B2-B: shape template x content tint replaces the vanilla
+            // bucket placeholder (see FluidContainerIconTest for the full lock).
             assertEquals(
-                "minecraft:item/bucket",
+                "gt6modern:item/form_shape/bucket",
                 model.getAsJsonObject("textures").get("layer0").getAsString()
+            );
+            assertEquals(
+                "gt6modern:item/form_shape/bucket_fill",
+                model.getAsJsonObject("textures").get("layer1").getAsString()
             );
             assertTrue(enUs.has("fluid_type.gt6modern." + path));
             assertTrue(zhCn.has("fluid_type.gt6modern." + path));

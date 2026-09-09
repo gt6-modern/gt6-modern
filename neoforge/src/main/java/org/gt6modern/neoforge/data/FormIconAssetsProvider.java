@@ -180,9 +180,13 @@ public final class FormIconAssetsProvider implements DataProvider {
                 case "plank" -> plank(image);
                 case "plant" -> plant(image);
                 case "chunk" -> chunk(image);
+                case "bottle", "bottle_fill" -> bottle(image, shape.endsWith("_fill"));
+                case "bucket", "bucket_fill" -> bucket(image, shape.endsWith("_fill"));
                 default -> throw new IllegalArgumentException("Unknown form shape: " + shape);
             }
-            outline(image);
+            if (!shape.endsWith("_fill")) {
+                outline(image);
+            }
             try (ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
                 if (!ImageIO.write(image, "png", bytes)) {
                     throw new IllegalStateException("No PNG writer for form shape " + shape);
@@ -295,6 +299,43 @@ public final class FormIconAssetsProvider implements DataProvider {
                         image.setRGB(x, y, FILL);
                     }
                 }
+            }
+        }
+
+        /**
+         * B2-B vessel silhouette. {@code fillOnly} draws just the interior
+         * content region, which the item model tints with the fluid color.
+         */
+        /** Neutral white fill used by tintable content masks. */
+        private static final int MASK = 0xFFFFFFFF;
+
+        private static void maskFill(BufferedImage image, int x, int y, int w, int h) {
+            for (int py = y; py < y + h; py++) {
+                for (int px = x; px < x + w; px++) {
+                    image.setRGB(px, py, MASK);
+                }
+            }
+        }
+
+        private static void bottle(BufferedImage image, boolean fillOnly) {
+            if (fillOnly) {
+                maskFill(image, 5, 7, 6, 6);
+                return;
+            }
+            fill(image, 6, 1, 4, 3);
+            fill(image, 4, 4, 8, 10);
+            clear(image, 5, 7, 6, 6);
+        }
+
+        private static void bucket(BufferedImage image, boolean fillOnly) {
+            if (fillOnly) {
+                maskFill(image, 4, 5, 8, 8);
+                return;
+            }
+            fill(image, 3, 3, 10, 10);
+            clear(image, 4, 5, 8, 8);
+            for (int x = 4; x < 12; x++) {
+                pixel(image, x, 4, EDGE);
             }
         }
 
