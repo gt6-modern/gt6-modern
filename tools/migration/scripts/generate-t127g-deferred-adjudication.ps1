@@ -812,6 +812,7 @@ Assert-Count 'P12-G02 custom worldgen runtime must not retain obsolete machine d
 Assert-Count 'MIGRATED_NOW total after P12-G02 custom runtime closure' $byRuling['MIGRATED_NOW'] 81
 Assert-Count 'DEFERRED-MATERIAL total after Jasper-colour integration' $byRuling['DEFERRED-MATERIAL'] 3
 Assert-Count 'DEFERRED-MACHINE total after P12-G02 with only tree products deferred' $byRuling['DEFERRED-MACHINE'] 1
+
 Assert-Count 'PHASE_13_COMPAT total after D099 trio flip, D118, D123 center.*, D122 End, L107-L207 audit and bedrock-flower Wastelands split' $byRuling['PHASE_13_COMPAT'] 130
 Assert-Count 'INTENTIONAL_DROP total (D123 center.*)' $byRuling['INTENTIONAL_DROP'] 5
 Assert-Count 'DEFERRED-STRUCTURE total (D123 DungeonGT)' $byRuling['DEFERRED-STRUCTURE'] 1

@@ -280,6 +280,7 @@ class Gt6BlocksTest {
         // hard-coded total after the rebase onto main.
         assertTrue(Gt6Blocks.selfDroppingBlockIds().containsAll(Gt6Blocks.oreBlocks().keySet()));
 
+
         for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(

@@ -36,6 +36,7 @@ public class MachineBlockItem extends BlockItem {
         }
         if (entry.legacyId() == 1102) return Component.translatable("machine.gt6modern.solid_bronze");
         if (entry.legacyId() == 1202) return Component.translatable("machine.gt6modern.boiler_bronze");
+
         return Component.translatable(
             "machine.gt6modern." + familyKey(entry.family()),
             Component.literal(String.valueOf(entry.legacyId()))

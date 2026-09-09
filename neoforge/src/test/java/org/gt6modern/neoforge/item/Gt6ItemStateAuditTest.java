@@ -47,6 +47,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(registered, declared);
         assertEquals(declared.size(), Gt6ItemStateAudit.declarations().size(), "No duplicate state ownership");
 
+
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));

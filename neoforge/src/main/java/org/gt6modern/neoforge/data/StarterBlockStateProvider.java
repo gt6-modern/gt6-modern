@@ -61,12 +61,45 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     )
                 );
             });
-        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
-            block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
-        ));
-        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
-            block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
-        ));
+        // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
+        // blockstate + item model here, while FormOreHostModelProvider owns
+        // the host-aware ore block model (D136 untinted mask).
+        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> {
+            if (FormOreHostCatalog.isFormOreBlock(id.getPath())) {
+                simpleBlockWithItem(
+                    block.get(),
+                    new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
+                );
+                return;
+            }
+            // P12-H02 C1-first (T-H02-17): form blocks with a direct legacy
+            // METALLIC shape match use the exact imported CC0 texture; the
+            // remaining forms keep the iron placeholder until their batch.
+            String texture = FormBlockShapeCatalog.legacyShapeTexture(id.getPath());
+            simpleBlockWithItem(
+                block.get(),
+                models().cubeAll(
+                    id.getPath(),
+                    texture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(texture)
+                        : mcLoc("block/iron_block")
+                )
+            );
+        });
+        // P12-H02 C1-second (T-H02-20): standalone blocks covered by
+        // WorldBlockTextureCatalog use exact imported legacy iconsets textures.
+        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
+            simpleBlockWithItem(
+                block.get(),
+                models().cubeAll(
+                    id.getPath(),
+                    worldTexture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
+                        : mcLoc("block/stone")
+                )
+            );
+        });
         // T127G-W-F2b (D105): exact imported legacy clay textures.
         Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), modLoc("block/" + id.getPath()))
@@ -183,8 +216,15 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
                 // TreePlantAssetsProvider owns every berry/age/attachment variant and item.
             } else {
+                // P12-H02 C1-second (T-H02-20): covered decor blocks use
+                // exact imported legacy iconsets textures.
+                String worldTexture = WorldBlockTextureCatalog.worldTexture(path);
                 simpleBlockWithItem(
-                    block.get(), models().cubeAll(path, mcLoc("block/stone"))
+                    block.get(), models().cubeAll(path,
+                        worldTexture != null
+                            ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
+                            : mcLoc("block/stone")
+                    )
                 );
             }
         });

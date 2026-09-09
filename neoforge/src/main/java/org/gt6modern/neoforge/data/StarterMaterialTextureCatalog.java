@@ -101,6 +101,43 @@ public final class StarterMaterialTextureCatalog {
         };
     }
 
+    /**
+     * P12-H02 B2-A: true when a content-catalog form path has an exact
+     * METALLIC/COPPER/SHINY template texture (base and overlay both present).
+     */
+    public static boolean isStaticFormTextureName(String formPath) {
+        return switch (formPath) {
+            case "crushed", "crushed_tiny", "crushed_purified", "crushed_purified_tiny",
+                "crushed_centrifuged", "crushed_centrifuged_tiny", "dust", "small_dust",
+                "tiny_dust", "ingot", "nugget" -> true;
+            case "gem" -> true;
+            default -> false;
+        };
+    }
+
+    /** METALLIC is the established D081 placeholder set for template reuse. */
+    public static ResourceLocation templateBaseTexture(String textureName) {
+        return texture("item/material/metallic/" + textureName);
+    }
+
+    public static ResourceLocation templateOverlayTexture(String textureName) {
+        return texture("item/material/metallic/" + textureName + "_overlay");
+    }
+
+    /**
+     * P12-H02 B2-A: resolves a content-catalog material name to the reviewed
+     * starter profile color when the name matches a starter material id.
+     */
+    public static java.util.Optional<String> tintForMaterialName(String materialName) {
+        try {
+            MaterialId id = MaterialId.gt6Modern(materialName.toLowerCase(Locale.ROOT));
+            Profile profile = PROFILES.get(id);
+            return java.util.Optional.ofNullable(profile).map(Profile::colorHex);
+        } catch (RuntimeException ignored) {
+            return java.util.Optional.empty();
+        }
+    }
+
     private static Map<MaterialId, Profile> buildProfiles() {
         Map<MaterialId, Profile> profiles = new LinkedHashMap<>();
         for (Material material : StarterMaterials.createRegistry().values()) {
