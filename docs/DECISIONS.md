@@ -1569,3 +1569,33 @@ Do not record routine implementation details.
 - **Legacy behavior:** GT6 1.7.10 selected veins from registration-ordered lists; a given roll could map to a different vein than the modern catalog does.
 - **Consequences:** Roll-to-vein mapping intentionally differs from legacy ordering wherever ID order != registration order. Changing the order later would invalidate the locked audit digests and must go through a new decision.
 - **Tests or evidence:** `WorldgenAuditPolicyTest` digest goldens; `OreVeinCatalog` selection interval tests.
+
+### D132 — Ignition-gated basic-processing rows are deferred until their recipes and the igniter interaction exist
+
+- **Status:** Accepted (P12-E03 gap audit, 2026-09-04)
+- **Task:** P12-E03
+- **Context:** The gap audit of merged P12-E03 (`d5e9d0bd`) against the pinned legacy found one unmodeled semantic: legacy machines registered with `NBT_NEEDS_IGNITION` (for example BurnMixer, legacy MTE IDs 20521–20524) refuse to apply a recipe until an igniter tool lights them (`MultiTileEntityBasicMachine.java` L724/L737 gating, igniter handling L373–379, registrations in `Loader_MultiTileEntities.java` L1595–1598). Modern `MachineCatalogEntry` carries no ignition field and the shared consumer has no ignition state.
+- **Decision:** Defer ignition modeling. Full parity requires a T127E catalog generator field, a player igniter interaction (P12-E04 tool territory) and an ignition state in GUI/persistence exit gates (P12-E10). Until then, ignition rows start without ignition. This is safe today because P12-E03 adds no recipes (D130) and no BurnMixer recipes are loaded, so those machines stay idle. Any F-domain task that introduces recipes for an ignition-gated map must first implement the ignition gate or revise this decision.
+- **Legacy behavior:** `NBT_NEEDS_IGNITION` rows skip recipe application while unlit (`aApplyRecipe = (!mRequiresIgnition || mIgnited > 0 || mActive)`), and the igniter tool sets a 40-tick ignited window.
+- **Consequences:** If an ignition-gated map gains loaded recipes before the gate exists, affected machines would run continuously instead of requiring ignition — an intentional, recorded difference, not a bug to patch silently.
+- **Tests or evidence:** `docs/reports/P12-E03-GAP-AUDIT.md` §2; no loaded recipes for BurnMixer maps on `main` at audit time.
+
+### D133 — P12-F02 Crusher omits the legacy guaranteed stone-dust prefix byproduct and its duration term until a Stone material exists
+
+- **Status:** Accepted (T2 independent review finding F02-R1, repair option (b); 2026-09-09)
+- **Task:** P12-F02 (repair t11)
+- **Context:** `RecipeMapHandlerCrushing.java` L127-136 appends, for every ore-prefix byproduct, a guaranteed (chance 10000) dust of the byproduct's `mTargetCrushing` material plus a duration term `UT.Code.units(mAmount, U, 64*max(1, byproductToolQuality+1), T)`. For the stone ore prefixes (`OP.java` L659 `oreVanillastone.mByProducts = Stone, dust.mAmount * 4`, with `dust.mAmount = U` from `OP.java` L154), that is 4 Stone dust per ore crushed and +256 ticks. The modern catalog has no Stone material at all (no `stone` entry in the material registry, no Stone dust form), so restoring the byproduct in code would require registering a new material, item form and content rows — a T127E/T127G content task, not an ore-recipe repair.
+- **Decision:** Keep the current 8 Crusher rows (main output at chance 10000, Gold's Cinnabar gem, durations 128 × primary-count × (tq+1)) without the stone-dust output and without the +256 duration term. Restoring both is deferred to the task that first registers the Stone material and its dust form, which must also generalize the byproduct loop over ore-prefix byproducts. Until then this is a recorded INTENTIONAL_CHANGE, not silent drift.
+- **Legacy behavior:** `RecipeMapHandlerCrushing.java` L127-137; `OP.java` L659 (`oreVanillastone` 4U Stone) and L713 (`oreNormal` 2U Stone); `OP.java` L154 (`dust.mAmount = U`); `OreDictMaterial.java` L284 (`mTargetCrushing = OM.stack(this, U)`).
+- **Intentional differences:** Crusher yields no stone dust and runs 256 ticks faster than legacy per crushed ore; no other Crusher semantic differs.
+- **Tests or evidence:** `OreProcessingRuleCatalogTest.expandsDeterministicallyAndPreservesExactReviewedCrusherRows` and `OreProcessingRecipeChainTest` lock the current reviewed Crusher rows; this decision is the recorded rationale for their values.
+
+### D134 — P12-F02 scopes the Crusher Cinnabar chance to the Cinnabar-byproduct term and the wash capability sets to the eight reviewed profiles
+
+- **Status:** Accepted (T2 independent review finding F02-R3, repair option (b); 2026-09-09)
+- **Task:** P12-F02 (repair t11)
+- **Context:** Legacy composes the Crusher Cinnabar-gem chance additively (`RecipeMapHandlerCrushing.java` L111-125: +2500 if the ore material carries `TD.Processing.PULVERIZING_CINNABAR`, +1000 if byproducts contain Hg, +500 if byproducts contain Cinnabar, +500 if byproducts contain Redstone) and selects wash targets from the open-ended `WASHING_MERCURY`/`WASHING_PERSULFATE`/`WASHING_FIRESTONE` material tags (the `WASHING_MERCURY` set also spans the silver/zinc/lithium/platinum families, `MT.java` L385-386, L419, L436, L467). The modern generator instead hardcodes chance 500 when the profile byproducts contain Cinnabar, and the capability sets MERCURY {gold, sperrylite}, PERSULFATE {cobaltite}, FIRESTONE {ilmenite, zircon, molybdenite}, verified term-by-term against the pinned tags for the eight reviewed profiles.
+- **Decision:** Keep the hardcoded scope for the current eight profiles. It is exactly equivalent for them (only Gold carries the Cinnabar byproduct → 500; no profile carries a PULVERIZING_CINNABAR/Hg-byproduct/Redstone-byproduct Crusher term; the wash sets match the pinned tags). Any future ore profile must either extend `OreProcessingProfile` with the chance composition and capability-tag data or fail closed — silently reusing these constants for new materials is prohibited. A missing capable wash target already throws `IllegalArgumentException` (fail closed, accepted).
+- **Legacy behavior:** `RecipeMapHandlerCrushing.java` L111-125; `Loader_Recipes_Ores.java` L399-404; `MT.java` L385-386, L419, L436, L467.
+- **Intentional differences:** None for the eight reviewed profiles; future profiles with Hg/Redstone byproducts or PULVERIZING_CINNABAR, and wash-capable materials outside the recorded sets, are deferred until their profiles are authored.
+- **Tests or evidence:** `OreProcessingRuleCatalogTest.goldCrusherKeepsTheLegacyFivePercentCinnabarGemByproduct` and `OreProcessingRuleCatalogTest.specialWashesAreProfileGatedAndKeepLegacyInputsOutputs` lock the current semantics.
