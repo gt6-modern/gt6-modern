@@ -253,13 +253,29 @@ class GeneratedStarterResourcesTest {
         // P12-F02 publishes dustDiv72 plus the reviewed ore-byproduct/reagent
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
+        // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
         // P12-E07 adds 17 bilingual death/container/barrel/pipeline keys.
-        int expected = 7_019 + 326 + 1 + 17
+        int expected = 7_019 + 326 + 1 + 9 + 4 + 16 + 17
             + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+        var plantKeys = new java.util.TreeSet<String>();
+        for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
+                "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
+            plantKeys.add("block.gt6modern." + species + "_beam");
+        }
+        for (int id : new int[] {32736, 32760, 32761, 32762}) plantKeys.add("machine.gt6modern.tree_product." + id);
+        for (int variant = 0; variant < 16; variant++) plantKeys.add("block.gt6modern.glowtus.variant." + variant);
+        assertEquals(29, plantKeys.size());
+        for (String locale : new String[] {"en_us", "zh_cn"}) {
+            JsonObject translations = loadJson("/assets/gt6modern/lang/" + locale + ".json");
+            for (String key : plantKeys) {
+                assertTrue(translations.has(key), locale + ":" + key);
+                assertFalse(translations.get(key).getAsString().isBlank(), locale + ":" + key);
+            }
+        }
     }
 
     @Test

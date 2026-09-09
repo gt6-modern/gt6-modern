@@ -35,6 +35,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         MachineCatalog catalog = MachineCatalog.loadDefault();
         for (MachineCatalogEntry entry : catalog.entries()) {
+            if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );

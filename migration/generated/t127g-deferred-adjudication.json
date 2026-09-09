@@ -3821,20 +3821,20 @@
     },
     {
       "category": "machine-domain",
-      "deferredBatch": "tree product interaction batch",
+      "decision": "D140",
       "id": "mc-tree-products",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
         "file": "src/main/java/gregapi/tileentity/misc/MultiTileEntityTreeHole.java",
         "line": 42,
-        "symbol": "tree holes/tree tap/resin/maple sap products"
+        "symbol": "tree holes/SapBag/resin/maple and rainbow sap products"
       },
-      "rationale": "Tree-hole BlockEntities, tap harvest sessions and resin/maple-sap production remain absent; sapling growth deliberately emits the registered plain log at those product slots",
-      "ruling": "DEFERRED-MACHINE"
+      "rationale": "P12-G06 D140: existing PLACEABLE32760-32762 tree-hole endpoints regenerate on source600loaded-tick phase; a new loaded instance starts phase0 while readiness and exact remaining products persist. Rubber growth creates resin holes, Maple/Rainbowood horizontal drilling creates sap holes, exact existing products use facing-only once-consumption, automatic SapBag32736 and the explicitly modern transactional Tap/portable-container adapters; nine species beams, source leaf lottery/decay and bark/fruit acquisition are active",
+      "ruling": "MIGRATED_NOW"
     },
     {
       "category": "machine-domain",
-      "decision": "T127G-MC-BUSH-BERRY",
+      "decision": "D140",
       "id": "mc-bush-berry",
       "legacyRef": {
         "commit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
@@ -3842,7 +3842,7 @@
         "line": 633,
         "symbol": "bush berry"
       },
-      "rationale": "T127G-MC-BUSH-BERRY: the existing gt6modern:bush identity now persists the legacy stage/sub-stage counters, grows server-side on the 128-tick cadence, world-generates mature, and gives 1+rng(2) clean-install String berries before resetting only its stage",
+      "rationale": "P12-G06 D140: persisted stage/sub-stage and128tick server growth remain; source CS.BushesGT plus MultiItemFood registers String AND eight owned berries. Natural/player identity, parent-linked side geometry, mature1+rng(2) matching product and stage-only reset are active",
       "ruling": "MIGRATED_NOW"
     },
     {
@@ -3930,11 +3930,11 @@
       "vanilla-style-ore": 35
     },
     "byRuling": {
-      "DEFERRED-MACHINE": 2,
+      "DEFERRED-MACHINE": 1,
       "DEFERRED-MATERIAL": 3,
       "DEFERRED-STRUCTURE": 1,
       "INTENTIONAL_DROP": 5,
-      "MIGRATED_NOW": 80,
+      "MIGRATED_NOW": 81,
       "PHASE_13_COMPAT": 130
     },
     "totalItems": 221

@@ -432,7 +432,9 @@ public final class Gt6Items {
     private static Map<ResourceLocation, Supplier<? extends Item>> registerDecorItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.decorBlocks().forEach((id, block) -> {
-            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+            Supplier<? extends Item> item = id.getPath().equals("glowtus")
+                ? Gt6Registries.ITEMS.register(id.getPath(), () -> new org.gt6modern.neoforge.item.GlowtusBlockItem(block.get(), new Item.Properties()))
+                : Gt6Registries.ITEMS.registerSimpleBlockItem(
                 id.getPath(), block, new Item.Properties()
             );
             if (items.putIfAbsent(id, item) != null) {

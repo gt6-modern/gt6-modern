@@ -279,7 +279,7 @@ class ToolsCraftBAuditTest {
         try (var files = Files.walk(data)) {
             for (Path file : files.filter(Files::isRegularFile)
                     .filter(path -> path.toString().endsWith(".json")).toList()) {
-                String normalized = file.toString().replace('\\', '/');
+                String normalized = data.relativize(file).toString().replace('\\', '/');
                 if (normalized.contains("/recipe/")
                         || normalized.contains("/recipes/")
                         || normalized.contains("_recipes/")) {

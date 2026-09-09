@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "gt6modern:block/tree/beam_top_rainbowood",
+    "side": "gt6modern:block/tree/beam_side_rainbowood"
+  }
+}

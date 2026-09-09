@@ -207,7 +207,8 @@ public final class HandlerRecipeRuleAuditGenerator {
             require(lines.add(line), "duplicate reviewed line " + line);
             require(keys.add(key), "duplicate reviewed key " + key);
         }
-        require(lines.size() == 38, "expected 38 reviewed runtime rules");
+        require(lines.size() == HandlerCraftingRuleCatalog.runtimeRules().size(),
+            "reviewed runtime rule count differs from executable catalog");
         return Set.copyOf(lines);
     }
 

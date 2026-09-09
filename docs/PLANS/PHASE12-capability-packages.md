@@ -55,7 +55,7 @@
 |---|---|---|---|
 | P12-E01 | 1,354 个机器/多方块身份、26 行为族、注册、资源骨架和语义目录 | `COMPLETE_ON_MAIN` | T127E 目录报告；`machines`、`multitile_registrations` 已终态。身份完成不代表行为完成 |
 | P12-E02 | 通用机器库存/槽位、tank、原子事务、版本化保存、区块生命周期和服务端权限 | `PARTIAL` | Crusher、容器、流体附件等已有真实切片；尚未覆盖全部需要这些能力的族 |
-| P12-E03 | `basic_processing` 全族真实配方消费、并行、堵塞输出和能源约束 | `PARTIAL` | Crusher 纵切片已在 main；其余处理器需按共享运行时成组完成 |
+| P12-E03 | `basic_processing` 全族真实配方消费、并行、堵塞输出和能源约束 | `COMPLETE_ON_MAIN` | PR #159 已合并（`d5e9d0bd`，2026-09-04）：247 行全部接入一个事务性消费者，双配方索引、selector、chance 输出、普通/parallelDuration 批次、堵塞输出保留、schema-2 持久化（D130）；缺口审计（`docs/reports/P12-E03-GAP-AUDIT.md`）逐条核对 legacy 语义，点火档按 D132 推迟。E10 退出门（完整 GUI/side mask/多人/区块）仍开放 |
 | P12-E04 | `tool_machine` 与 `autotool` 全族工具/玩家交互、耐久、权限和事务语义 | `PARTIAL` | Tap/Funnel/Nozzle/Hand Crank 等已有切片；不得再按单 ID 建项目任务 |
 | P12-E05 | burning box、boiler、steam engine、generator 与热/蒸汽生产链 | `PARTIAL` | Bronze Steam Engine 与通用能量壳存在；全族生产、损耗、排放和保存未闭合 |
 | P12-E06 | battery、converter、charger、gear/laser/nuclear 能量存储与转换族 | `PARTIAL` | 目录和通用状态机存在；receive-to-convert、真实世界端点及全族测试未闭合 |
@@ -97,7 +97,7 @@
 | ID | 能力与整包验收边界 | 当前状态 | 当前证据/剩余边界 |
 |---|---|---|---|
 | P12-H01 | 当前完整注册表的 blockstate/model/item model/lang 结构覆盖锁 | `COMPLETE_ON_MAIN` | PR #48 已合入；新增内容必须持续满足同一门禁 |
-| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `PARTIAL` | PR #134–#153 等提供多个资源/裁定切片；须按视觉族整合，不再按几十 key 分片 |
+| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `PARTIAL` | agents-steam B0-C4 批次链完成并逐批独立审查 pass：B0 族基线重锁 9 族/3,717；B1 已合并流体裁定吸收复核 640/337；B2 物品图标规则+152 容器 tint+681 流体桶双层 model（零导入，833 生成）；B3 方块宿主复核无缺口；C1 金属占位 19+72 替换（46 张 pinned CC0 逐文件 SHA 入 provenance，D136 记录 untinted 路线）；C2 石质 27 导入+11 defer 甄别；C3 尾部 84 项全部 by-design；C4 整包 Docker 收口核验全绿（runData 双跑 708/0）。剩余：machine/ 1,350 归 H03；12 nether_crystal D107 推迟；C1 余量约 1,128+defer 11；D136 材料 tint/overlay 批；H06 真实客户端门未开。分支 agent/agents-steam/p12-h02-visual-consolidation @6087a14fa 已开 PR #203 待合并 |
 | P12-H03 | 机器、多方块、运输、覆板的模型、状态、GUI、动画和声音 | `PARTIAL` | Crusher/Steam/Cover 有部分锁定；1,354 机器不能按单机器切任务 |
 | P12-H04 | 世界内容、植物、树、矿物、实体和环境视觉/声音 | `PARTIAL` | Glowtus、粘土等已有资产；需随 G02–G08 完整覆盖 |
 | P12-H05 | 全部玩家文本的 `en_us`/`zh_cn`、术语一致性、参数兼容和字体白名单 | `PARTIAL` | PR #49/#50/#54 已合入并清理材料术语；未来 E/F/G 内容及非材料文本仍需最终闭合 |
@@ -119,7 +119,7 @@
 | P12-X01 | 自动化候选门：全量 test/build、双 datagen、GameTest、专服、保存/区块/多人、性能基线 | `GATED` | R03 完成后在同一候选提交执行 |
 | P12-X02 | 真实客户端/服务端最终验收，记录 exact JAR、commit、ledger digest 和回滚点 | `GATED` | X01 通过后执行；这是 Phase 12 唯一完成声明门 |
 
-当前 40 包状态：`COMPLETE_ON_MAIN` 6、`PARTIAL` 24、`OPEN` 3、`GATED` 7。这里的 15% 是能力包管理状态，不是游戏内容百分比。
+当前 40 包状态：`COMPLETE_ON_MAIN` 7、`PARTIAL` 23、`OPEN` 3、`GATED` 7。这里的 15% 是能力包管理状态，不是游戏内容百分比。
 
 ## 5. 认领与并行规则
 

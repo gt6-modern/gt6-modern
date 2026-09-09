@@ -233,9 +233,26 @@ public final class StarterTranslations {
         put(translations, chinese, "bluespruce_log", "Blue Spruce Log", "蓝云杉原木");
         put(translations, chinese, "bluespruce_leaves", "Blue Spruce Leaves", "蓝云杉树叶");
         put(translations, chinese, "bluespruce_sapling", "Blue Spruce Sapling", "蓝云杉树苗");
+        put(translations, chinese, "rubber_beam", "Rubber Beam", "橡胶木梁");
+        translations.put("machine.gt6modern.tree_product.32736", chinese ? "采胶袋" : "Sap Bag");
+        translations.put("machine.gt6modern.tree_product.32760", chinese ? "虹木树液孔" : "Rainbowood Sap Hole");
+        translations.put("machine.gt6modern.tree_product.32761", chinese ? "枫树树液孔" : "Maple Sap Hole");
+        translations.put("machine.gt6modern.tree_product.32762", chinese ? "橡胶树脂孔" : "Rubber Resin Hole");
+        put(translations, chinese, "maple_beam", "Maple Beam", "枫木梁");
+        put(translations, chinese, "willow_beam", "Willow Beam", "柳木梁");
+        put(translations, chinese, "bluemahoe_beam", "Blue Mahoe Beam", "蓝槿木梁");
+        put(translations, chinese, "hazel_beam", "Hazel Beam", "榛木梁");
+        put(translations, chinese, "cinnamon_beam", "Cinnamon Beam", "桂皮木梁");
+        put(translations, chinese, "coconut_beam", "Coconut Beam", "椰木梁");
+        put(translations, chinese, "rainbowood_beam", "Rainbowood Beam", "虹木梁");
+        put(translations, chinese, "bluespruce_beam", "Blue Spruce Beam", "蓝云杉木梁");
         // Plants.
         put(translations, chinese, "sticks", "Sticks", "树枝");
         put(translations, chinese, "glowtus", "Glowtus", "发光莲花");
+        String[] lilyEnglish = {"Black", "Red", "Green", "Brown", "Blue", "Purple", "Cyan", "Light Gray", "Gray", "Pink", "Lime", "Yellow", "Light Blue", "Magenta", "Orange", "White"};
+        String[] lilyChinese = {"黑色", "红色", "绿色", "棕色", "蓝色", "紫色", "青色", "淡灰色", "灰色", "粉色", "黄绿色", "黄色", "淡蓝色", "品红色", "橙色", "白色"};
+        for (int color = 0; color < 16; color++) translations.put("block.gt6modern.glowtus.variant." + color,
+            chinese ? lilyChinese[color] + "发光莲花" : lilyEnglish[color] + " Glowtus");
         put(translations, chinese, "fluid_spring_indicator_grass", "Fluid Spring Indicator Grass", "流体泉指示草");
         put(translations, chinese, "bush", "Bush", "灌木丛");
     }

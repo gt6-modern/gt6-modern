@@ -37,6 +37,13 @@ public final class Gt6BlockEntities {
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.CatalogFluidStorageBlockEntity>> CATALOG_FLUID_STORAGE =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("catalog_fluid_storage", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.CatalogFluidStorageBlockEntity::new, Gt6Blocks.catalogFluidStorageBlocks(), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.SapBagBlockEntity>> SAP_BAG =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("sap_bag", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.SapBagBlockEntity::new,
+            Set.of(org.gt6modern.neoforge.block.SapBagBlock.registered()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.TreeHoleBlockEntity>> TREE_HOLE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tree_hole", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.TreeHoleBlockEntity::new, Gt6Blocks.treeHoleBlocks(), null));
     public static final Supplier<BlockEntityType<StoneLayerIndicatorRockBlockEntity>>
         STONE_LAYER_INDICATOR_ROCK = Gt6Registries.BLOCK_ENTITY_TYPES.register(
             Gt6Blocks.STONE_LAYER_INDICATOR_ROCK_ID.getPath(),

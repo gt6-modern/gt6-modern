@@ -30,6 +30,10 @@ public class MachineBlockItem extends BlockItem {
 
     @Override
     public Component getName(ItemStack stack) {
+        if (entry.family() == MachineFamily.PLACEABLE
+                && (entry.legacyId() == 32736 || entry.legacyId() >= 32760 && entry.legacyId() <= 32762)) {
+            return Component.translatable("machine.gt6modern.tree_product." + entry.legacyId());
+        }
         return Component.translatable(
             "machine.gt6modern." + familyKey(entry.family()),
             Component.literal(String.valueOf(entry.legacyId()))
