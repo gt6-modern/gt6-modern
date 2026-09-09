@@ -820,10 +820,10 @@ public final class Gt6Blocks {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 Gt6ModernCore.MOD_ID, entry.registryPath()
             );
-            Supplier<Block> block = Gt6Registries.BLOCKS.registerSimpleBlock(
-                id.getPath(),
-                BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
-            );
+            Supplier<Block> block = org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())
+                ? Gt6Registries.BLOCKS.register(id.getPath(), org.gt6modern.neoforge.block.CatalogBaleBlock::new)
+                : Gt6Registries.BLOCKS.registerSimpleBlock(id.getPath(),
+                    BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE));
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
             }
@@ -1288,7 +1288,12 @@ public final class Gt6Blocks {
     }
 
     private static void validateRuntimeRegistry() {
-        if (CATALOG_FORM_BLOCKS.size() != 119 || CATALOG_STANDALONE_BLOCKS.size() != 101) {
+        var expectedStandaloneBlockIds = COMPLETE_CATALOG.standaloneBlocks().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        if (CATALOG_FORM_BLOCKS.size() != 119
+                || !CATALOG_STANDALONE_BLOCKS.keySet().equals(expectedStandaloneBlockIds)) {
             throw new IllegalStateException("Incomplete catalog Block registration");
         }
         validateCatalogBlocks(CATALOG_FORM_BLOCKS);

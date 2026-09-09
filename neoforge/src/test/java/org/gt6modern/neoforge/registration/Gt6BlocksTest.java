@@ -308,7 +308,7 @@ class Gt6BlocksTest {
             );
         }
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
-        assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
+        assertEquals(101 + 4, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
         assertEquals(
             "transport/electric_cable/28066",

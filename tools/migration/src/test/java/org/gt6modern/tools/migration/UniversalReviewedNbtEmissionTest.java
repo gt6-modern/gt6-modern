@@ -14,14 +14,30 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class UniversalReviewedNbtEmissionTest {
+    private static final String RESOURCE =
+        "neoforge/src/generated/resources/data/gt6modern/gt6modern/universal_recipes/f08/nbt_codec_fixture.json";
     @TempDir Path root;
     @Test void resourceEmitterPreservesExplicitWholeCompoundConstraint() {
-        var resource=JsonParser.parseString(generated().get(
-            "neoforge/src/generated/resources/data/gt6modern/gt6modern/universal_recipes/f08/nbt_codec_fixture.json"))
-            .getAsJsonObject();
+        var resource=JsonParser.parseString(generated().get(RESOURCE)).getAsJsonObject();
         var selector=resource.getAsJsonArray("item_inputs").get(0).getAsJsonObject().getAsJsonObject("selector");
         assertTrue(selector.has("legacy_nbt"));
         assertEquals(JsonParser.parseString("{\"x\":1}"),selector.get("legacy_nbt"));
+    }
+    @Test void resourceEmitterUsesTheRuntimeDefaultFieldPolicy() {
+        String emitted=generated().get(RESOURCE);
+        assertTrue(emitted.startsWith("{\n"));
+        var resource=JsonParser.parseString(emitted).getAsJsonObject();
+        assertEquals(0,resource.get("selector").getAsInt());
+        assertFalse(resource.getAsJsonArray("item_inputs").get(0).getAsJsonObject()
+            .has("return_container"));
+
+        var row=fixture();
+        row.getAsJsonArray("itemInputs").get(0).getAsJsonObject()
+            .addProperty("returnContainer",true);
+        var retained=JsonParser.parseString(UniversalReviewedRecipes.generate(List.of(row)).get(RESOURCE))
+            .getAsJsonObject();
+        assertTrue(retained.getAsJsonArray("item_inputs").get(0).getAsJsonObject()
+            .get("return_container").getAsBoolean());
     }
     @Test void emittedJavaActuallyConstructsTheSameLegacyConstraint() throws Exception {
         var file=root.resolve("GeneratedReviewedUniversalRecipes.java");
@@ -60,15 +76,17 @@ class UniversalReviewedNbtEmissionTest {
         }
     }
     private static Map<String,String> generated() {
+        return UniversalReviewedRecipes.generate(List.of(fixture()));
+    }
+    private static com.google.gson.JsonObject fixture() {
         // Deliberate serialization-shape fixture, not a claimed reviewed/pinned source recipe.
         // Real source-key validation is independently covered by UniversalReviewedGenerationTest.
-        var row=JsonParser.parseString("""
+        return JsonParser.parseString("""
             {"modernId":"gt6modern:f08/nbt_codec_fixture","sourceEntryKey":"codec-fixture","legacyProvenance":{},
-             "recipeMap":"gt6modern:mortar","itemInputs":[{"count":1,"selector":{
+             "recipeMap":"gt6modern:mortar","itemInputs":[{"count":1,"returnContainer":false,"selector":{
                 "kind":"item","id":"minecraft:stone","legacyNbt":{"x":1}}}],
              "outputs":[{"item":"minecraft:apple","count":1}],"durationTicks":16,
              "energyType":"gt6modern:kinetic_push","energyUnitsPerTick":16}
             """).getAsJsonObject();
-        return UniversalReviewedRecipes.generate(List.of(row));
     }
 }

@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.recipe;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonParser;
@@ -12,9 +13,11 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 class UniversalRecipeSerializationTest {
+    private static final RegistryAccess REGISTRIES =
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+
     @Test
     void realItemCatalystAndComponentRemovalRoundTripWithAllRecipeFlags() {
-        var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         var id = ResourceLocation.parse("gt6modern:f08/universal_resource");
         var json = JsonParser.parseString("""
             {"schema_version":2, "recipe_map":"gt6modern:mortar",
@@ -25,7 +28,7 @@ class UniversalRecipeSerializationTest {
              "special_value":2,
              "flags":{"needs_empty_output":true,"no_nbt_checks":false,"can_be_buffered":false}}
             """);
-        var recipe = UniversalProcessingRecipeJson.decode(id, json, registries);
+        var recipe = UniversalProcessingRecipeJson.decode(id, json, REGISTRIES);
         assertEquals(0, recipe.itemInputs().getFirst().itemCount());
         assertEquals(5000, recipe.outputChances().getFirst());
         assertEquals(2, recipe.specialValue());
@@ -33,6 +36,42 @@ class UniversalRecipeSerializationTest {
         assertTrue(recipe.itemOutputs().getFirst().componentPatch().removed()
             .contains(NamespacedId.parse("minecraft:food")));
         assertEquals(recipe, UniversalProcessingRecipeJson.decode(id,
-            UniversalProcessingRecipeJson.encode(recipe, registries), registries));
+            UniversalProcessingRecipeJson.encode(recipe, REGISTRIES), REGISTRIES));
+    }
+
+    @Test
+    void semanticOutputCountMaySpanMultipleActualStacks() {
+        var id = ResourceLocation.parse("gt6modern:f08/oversize_descriptor");
+        var recipe = UniversalProcessingRecipeJson.decode(id, JsonParser.parseString(
+            json("minecraft:wooden_shovel", 9, "")), REGISTRIES);
+        assertEquals(9, recipe.itemOutputs().getFirst().itemCount());
+        assertEquals(recipe, UniversalProcessingRecipeJson.decode(id,
+            UniversalProcessingRecipeJson.encode(recipe, REGISTRIES), REGISTRIES));
+    }
+
+    @Test
+    void semanticStackCountsDoNotRelaxOutputIdentityValidation() {
+        var id = ResourceLocation.parse("gt6modern:f08/oversize_negative");
+        assertThrows(IllegalArgumentException.class, () -> UniversalProcessingRecipeJson.decode(
+            id, JsonParser.parseString(json("missingmod:missing_item", 9, "")), REGISTRIES));
+        assertThrows(IllegalArgumentException.class, () -> UniversalProcessingRecipeJson.decode(
+            id, JsonParser.parseString(json("minecraft:wooden_shovel", 9,
+                ",\"components\":{\"minecraft:damage\":\"bad\"}")), REGISTRIES));
+        assertThrows(IllegalArgumentException.class, () -> UniversalProcessingRecipeJson.decode(
+            id, JsonParser.parseString(json("minecraft:wooden_shovel", 9,
+                ",\"material_form\":{\"material\":\"gt6modern:copper\",\"form\":\"gt6modern:dust\"}")), REGISTRIES));
+        assertThrows(IllegalArgumentException.class, () -> UniversalProcessingRecipeJson.decode(
+            id, JsonParser.parseString(json("minecraft:wooden_shovel", 0, "")), REGISTRIES));
+        assertThrows(IllegalArgumentException.class, () -> UniversalProcessingRecipeJson.decode(
+            id, JsonParser.parseString(json("minecraft:wooden_shovel", -1, "")), REGISTRIES));
+    }
+
+    private static String json(String item, int count, String extraOutputFields) {
+        return """
+            {"schema_version":2,"recipe_map":"gt6modern:extruder",
+             "item_inputs":[{"selector":{"kind":"item","id":"minecraft:stick"},"count":1}],
+             "outputs":[{"item":"%s","count":%d%s}],
+             "duration_ticks":16,"energy_type":"gt6modern:electricity","energy_units_per_tick":16}
+            """.formatted(item, count, extraOutputFields);
     }
 }

@@ -41,6 +41,7 @@ public final class StarterTranslations {
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
+        FoodCannedNameTranslations.addTo(translations, locale);
         return Collections.unmodifiableMap(translations);
     }
 

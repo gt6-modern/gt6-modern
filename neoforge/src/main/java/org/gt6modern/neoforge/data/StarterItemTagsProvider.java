@@ -31,6 +31,12 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        for (var binding : org.gt6modern.core.food.FoodItemTagBindings.all()) {
+            tag(net.minecraft.tags.TagKey.create(Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.parse(binding.tag().toString())))
+                .add(ResourceKey.create(Registries.ITEM,
+                    net.minecraft.resources.ResourceLocation.parse(binding.item().toString())));
+        }
         CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
         catalog.activeForms().forEach(form -> {
             var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(

@@ -49,7 +49,7 @@ class ReviewedContentGeneratorTest {
             "batch-002-ore-processing",
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
-        assertEquals(3, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        assertEquals(4, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
         assertEquals(
             "batch-003-chem-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
@@ -62,14 +62,18 @@ class ReviewedContentGeneratorTest {
             "batch-007-food-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(2).getAsString()
         );
+        assertEquals(
+            "batch-018-food-fluids",
+            manifest.getAsJsonArray("fluidRecipeBatchIds").get(3).getAsString()
+        );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(123, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(246, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
-        assertEquals(8, manifest.get("batchCount").getAsInt());
-        assertEquals(27, manifest.get("generalizedRecipeCount").getAsInt());
-        assertEquals(2, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
+        assertEquals(11, manifest.get("batchCount").getAsInt());
+        assertEquals(39, manifest.get("generalizedRecipeCount").getAsInt());
+        assertEquals(3, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(0).getAsString()
@@ -78,6 +82,11 @@ class ReviewedContentGeneratorTest {
             "batch-005-coke-oven",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(1).getAsString()
         );
+        assertEquals(
+            "batch-018-food-crops-potions-materials",
+            manifest.getAsJsonArray("generalizedRecipeBatchIds").get(2).getAsString()
+        );
+        assertEquals(374, manifest.get("universalRecipeCount").getAsInt());
         assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("batchIds").get(3).getAsString()
@@ -509,7 +518,7 @@ class ReviewedContentGeneratorTest {
         )).getAsJsonObject();
         batch2.getAsJsonArray("fluidRecipes").get(0).getAsJsonObject()
             .getAsJsonArray("fluidInputs").get(0).getAsJsonObject()
-            .addProperty("fluid", "minecraft:water");
+            .addProperty("fluid", "minecraft:lava");
         batch2.addProperty("batchId", "batch-005-broken-fluid-id");
         Files.writeString(
             reviewed.resolve("batch-005-broken-fluid-id.json"),

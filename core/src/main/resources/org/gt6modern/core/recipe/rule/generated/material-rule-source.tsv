@@ -998,6 +998,23 @@ late	Constantan	addAlloyingRecipe(new OreDictConfigurationComponent( 2, OM.stack
 late	YttriumBariumCuprate	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(AnnealedCopper , 3*U), OM.stack(Ba , 2*U), OM.stack(Y, U)))
 late	YttriumBariumCuprate	addAlloyingRecipe(new OreDictConfigurationComponent( 6, OM.stack(Cu , 3*U), OM.stack(Ba , 2*U), OM.stack(Y, U)))
 late	Li2Fe2O4	addAlloyingRecipe(new OreDictConfigurationComponent( 8, OM.stack(Fe2O3 , 5*U), OM.stack(Li2O , 3*U)))
+late	Aredrite	setGenerifying(Ardite)
+late	Orichalcum	setGenerifying(Brass)
+late	Oilshale	setGenerifying(MT.STONES.Shale)
+late-any	Ash	setGenerifying(MT.Ash)
+late-any	Diamond	setGenerifying(MT.Diamond)
+late-any	Sapphire	setGenerifying(MT.Sapphire)
+late-any	Emerald	setGenerifying(MT.Emerald)
+late-any	Jasper	setGenerifying(MT.Jasper)
+late-any	TigerEye	setGenerifying(MT.TigerEyeYellow)
+late-any	CaF2	setGenerifying(MT.CaF2)
+late-any	Rubber	setGenerifying(MT.Rubber)
+late-any	Plastic	setGenerifying(MT.Plastic)
+late-any	Wood	setGenerifying(MT.Wood)
+late-any	Wax	setGenerifying(MT.Wax)
+late-any	Phosphorus	setGenerifying(MT.Phosphorus)
+late-any	Clay	setGenerifying(MT.Clay)
+late-any	Si	setGenerifying(MT.Si)
 form-byproduct	pipeRestrictiveTiny	ANY.Steel , ring.mAmount
 form-byproduct	pipeRestrictiveSmall	ANY.Steel , ring.mAmount * 2
 form-byproduct	pipeRestrictiveMedium	ANY.Steel , ring.mAmount * 3

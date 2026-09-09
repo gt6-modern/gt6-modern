@@ -26,8 +26,10 @@ public final class Gt6ProcessingRecipes {
             .map(entry->ProcessingRecipeJson.decode(entry.getKey(),entry.getValue())).toList();
         var decodedFluids=fluidResources.entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
             .map(entry->FluidProcessingRecipeJson.decode(entry.getKey(),entry.getValue())).toList();
+        var universalContext=UniversalProcessingRecipeJson.context(registries);
         var decodedUniversal=universalResources.entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
-            .map(entry->UniversalProcessingRecipeJson.decode(entry.getKey(),entry.getValue(),registries)).toList();
+            .map(entry->UniversalProcessingRecipeJson.decode(
+                entry.getKey(),entry.getValue(),universalContext)).toList();
         universal.replaceAll(ProcessingRecipeManager.prepare(decodedMaterials),
             FluidProcessingRecipeManager.prepare(decodedFluids),decodedUniversal,registries);
     }

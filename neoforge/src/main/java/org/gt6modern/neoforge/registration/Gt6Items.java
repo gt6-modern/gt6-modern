@@ -299,7 +299,10 @@ public final class Gt6Items {
         } else {
             properties.stacksTo(entry.stackSize());
         }
-        return new Item(properties);
+        var food = org.gt6modern.core.food.FoodItemDefinitions.find(
+            org.gt6modern.core.registry.NamespacedId.parse(Gt6ModernCore.MOD_ID + ":" + entry.registryPath()));
+        return food.<Item>map(definition -> new org.gt6modern.neoforge.item.CatalogFoodItem(properties, definition))
+            .orElseGet(() -> new Item(properties));
     }
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerFluidBuckets() {
@@ -386,8 +389,13 @@ public final class Gt6Items {
     private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogBlockItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            var properties = new Item.Properties();
+            if (org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())) {
+                properties.component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    org.gt6modern.neoforge.block.CatalogBaleBlock.itemState(0));
+            }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
-                id.getPath(), block, new Item.Properties()
+                id.getPath(), block, properties
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate catalog BlockItem: " + id);
@@ -696,9 +704,17 @@ public final class Gt6Items {
     }
 
     private static void validateRuntimeRegistry() {
+        var expectedStandaloneItemIds = COMPLETE_CATALOG.standaloneItems().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        var expectedStandaloneBlockIds = COMPLETE_CATALOG.standaloneBlocks().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
         if (CATALOG_FORM_ITEMS.size() != 326
-                || CATALOG_STANDALONE_ITEMS.size() != 1_397
-                || CATALOG_BLOCK_ITEMS.size() != 101
+                || !CATALOG_STANDALONE_ITEMS.keySet().equals(expectedStandaloneItemIds)
+                || !CATALOG_BLOCK_ITEMS.keySet().equals(expectedStandaloneBlockIds)
                 || CATALOG_TRANSPORT_ITEMS.size() != 1_096
                 || COLORED_CLAY_PIT_ITEMS.size() != 4
                 || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()

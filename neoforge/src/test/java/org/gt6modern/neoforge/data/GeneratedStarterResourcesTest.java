@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
@@ -23,6 +25,8 @@ import org.gt6modern.neoforge.recipe.ProcessingRecipeJson;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
 import org.gt6modern.neoforge.recipe.FluidProcessingRecipeJson;
+import org.gt6modern.core.recipe.generated.GeneratedReviewedUniversalRecipes;
+import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
@@ -254,11 +258,24 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
-        // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
+        // P12-G02: vein-indicator and sediment-carrier keys; the canonical key
+        // count is asserted against the actual published catalog instead of a
+        // stale hard-coded total after the rebase onto main.
         // P12-E07 adds 17 bilingual death/container/barrel/pipeline keys.
         // P12-E05 Survival M1 adds two machine names, fuel guidance and boiler status.
         // G04 publishes exact layer carrier/rock names and non-overlapping forms.
-        int expected = loadJson("/assets/gt6modern/lang/en_us.json").size();
+        JsonObject english = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject chinese = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals(english.keySet(), chinese.keySet(), "Every canonical key has an exact Chinese counterpart");
+        for (var family : StarterOreBlockFamilies.entries()) {
+            for (var id : family.oreIds()) {
+                String key = "block." + id.getNamespace() + "." + id.getPath();
+                assertTrue(english.has(key), "Missing canonical carrier name: " + key);
+                assertTrue(chinese.has(key) && !chinese.get(key).getAsString().isBlank(),
+                    "Missing translated carrier name: " + key);
+            }
+        }
+        int expected = english.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
@@ -268,8 +285,12 @@ class GeneratedStarterResourcesTest {
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             plantKeys.add("block.gt6modern." + species + "_beam");
         }
-        for (int id : new int[] {32736, 32760, 32761, 32762}) plantKeys.add("machine.gt6modern.tree_product." + id);
-        for (int variant = 0; variant < 16; variant++) plantKeys.add("block.gt6modern.glowtus.variant." + variant);
+        for (int id : new int[] {32736, 32760, 32761, 32762}) {
+            plantKeys.add("machine.gt6modern.tree_product." + id);
+        }
+        for (int variant = 0; variant < 16; variant++) {
+            plantKeys.add("block.gt6modern.glowtus.variant." + variant);
+        }
         assertEquals(29, plantKeys.size());
         for (String locale : new String[] {"en_us", "zh_cn"}) {
             JsonObject translations = loadJson("/assets/gt6modern/lang/" + locale + ".json");
@@ -904,6 +925,25 @@ class GeneratedStarterResourcesTest {
                 FluidProcessingRecipeJson.decode(
                     net.minecraft.resources.ResourceLocation.parse(expected.id().toString()),
                     loadJson(resourcePath)
+                )
+            );
+        }
+    }
+
+    @Test
+    void everyReviewedUniversalRecipeHasEquivalentGeneratedData() throws IOException {
+        var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var reviewed = GeneratedReviewedUniversalRecipes.all();
+        assertEquals(374, reviewed.size(), "The frozen batch018 universal snapshot must be complete");
+        for (var expected : reviewed) {
+            String resourcePath = "/data/" + expected.id().value().namespace()
+                + "/gt6modern/universal_recipes/" + expected.id().value().path() + ".json";
+            assertEquals(
+                expected,
+                UniversalProcessingRecipeJson.decode(
+                    ResourceLocation.parse(expected.id().toString()),
+                    loadJson(resourcePath),
+                    registries
                 )
             );
         }

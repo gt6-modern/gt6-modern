@@ -19,6 +19,11 @@ public final class CatalogRecipeFormResolver {
         java.util.Objects.requireNonNull(material);
         java.util.Objects.requireNonNull(modernFormPath);
         if(count<=0) throw new IllegalArgumentException("Nonpositive catalog form count");
+        // LoaderUnificationTargets1303/1304: these two Glass prefixes target the native pane.
+        if(material.equals(MaterialId.gt6Modern("glass"))
+                && (modernFormPath.equals("plate")||modernFormPath.equals("plate_gem")))
+            return Optional.of(new RecipeItemStack(NamespacedId.parse("minecraft:glass_pane"),count,
+                Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
         // MultiTileEntityWireElectric72+: native transport registration is the preferred OP target.
         var wire=Catalogs.TRANSPORT.find(TransportKind.ELECTRIC_WIRE,material,modernFormPath);
         if(wire.isPresent()) return Optional.of(new RecipeItemStack(wire.orElseThrow().id(),count,

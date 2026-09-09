@@ -40,7 +40,7 @@ class UniversalReviewedGenerationTest {
                "fluidOutputs":[{"fluid":"gt6modern:potion_awkward","amountMb":750}],
                "durationTicks":48,"energyType":"gt6modern:heat","energyUnitsPerTick":16,
                "legacyProvenance":{"legacyFile":"legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
-                 "legacyLines":"35","legacySymbol":"RM.Distillery.addRecipe1",
+                 "legacyLines":"35,36","legacySymbol":"RM.Distillery.addRecipe1",
                  "legacyCommit":"3703e40308c8c030763fd6297dea8b210d2a77b1"}}]}
             """);
         var generated = ReviewedContentGenerator.generate(root, reviewed);
@@ -59,6 +59,12 @@ class UniversalReviewedGenerationTest {
         assertEquals(0, javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null,
             "-classpath", coreClasses, "-d", classes.toString(), emitted.toString()));
         String valid = Files.readString(reviewed);
+        for (String invalidLines : List.of("35,,36", "35,999999", "34,36")) {
+            Files.writeString(reviewed, valid.replace(
+                "\"legacyLines\":\"35,36\"", "\"legacyLines\":\"" + invalidLines + "\""));
+            assertThrows(IllegalArgumentException.class, () -> ReviewedContentGenerator.generate(root, reviewed),
+                "Malformed, out-of-range, or unselected gap lines must not join source provenance: " + invalidLines);
+        }
         Files.writeString(reviewed, valid.replace(
             "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-35-c16-addrecipe1-494a1f6234da0769",
             "potion-nether-wart-source"));
