@@ -389,7 +389,7 @@ public final class Gt6Blocks {
                 || isRotationalPump(entry)
                 || isHandCrank(entry)
                 || isFluidTap(entry) || isFluidNozzle(entry) || isFluidFunnel(entry)
-                || isFluidCapNozzle(entry)) continue;
+                || isFluidCapNozzle(entry) || isTreeHole(entry) || isSapBag(entry)) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
@@ -501,6 +501,11 @@ public final class Gt6Blocks {
                         .sound(SoundType.METAL)
                         .noOcclusion(),
                     entry
+                ) : isSapBag(entry) ? new org.gt6modern.neoforge.block.SapBagBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion()
+                ) : isTreeHole(entry) ? new org.gt6modern.neoforge.block.TreeHoleBlock(
+                    BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
+                    org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -521,6 +526,24 @@ public final class Gt6Blocks {
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {
         return entry.family() == MachineFamily.FLUID_TANK
             && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
+    }
+
+    public static boolean isTreeHole(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE
+            && entry.legacyId() >= 32760 && entry.legacyId() <= 32762;
+    }
+
+    public static boolean isSapBag(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.PLACEABLE && entry.legacyId() == 32736;
+    }
+
+    public static Set<Block> treeHoleBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (var type : org.gt6modern.core.worldgen.TreeProductRules.Type.values()) {
+            result.add(machineBlocks().get(ResourceLocation.parse(
+                "gt6modern:machine/placeable/" + type.legacyId())).get());
+        }
+        return result;
     }
 
     public static boolean isBarometerGasCylinder(MachineCatalogEntry entry) {
@@ -917,17 +940,26 @@ public final class Gt6Blocks {
             BlockBehaviour.Properties.of().strength(0.5F, 0.5F).sound(SoundType.GRAVEL));
         // The four ground logs (BlocksGT.Log1 metas 0-3).
         for (var variant : org.gt6modern.core.worldgen.OverworldGroundLogs.VARIANTS) {
-            registerLogDecor(blocks, variant.blockId().path());
+            blocks.put(ResourceLocation.parse(variant.blockId().toString()), Gt6Registries.BLOCKS.register(
+                variant.blockId().path(), () -> new org.gt6modern.neoforge.block.GroundLogBlock(
+                    BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.WOOD), variant)));
         }
         // The nine tree log/leaves pairs (BlocksGT.LogA/B/C + Leaves).
         for (var species : org.gt6modern.core.worldgen.OverworldTrees.SPECIES) {
-            registerLogDecor(blocks, species.logBlock().path());
-            registerSimpleDecor(blocks, species.leavesBlock().path(),
-                BlockBehaviour.Properties.of().strength(0.2F, 0.2F)
+            blocks.put(ResourceLocation.parse(species.logBlock().toString()),
+                Gt6Registries.BLOCKS.register(species.logBlock().path(),
+                    () -> new org.gt6modern.neoforge.block.Gt6TreeLogBlock(
+                        BlockBehaviour.Properties.of().strength(2.0F, 2.0F).sound(SoundType.WOOD), species)));
+            registerLogDecor(blocks, org.gt6modern.neoforge.block.Gt6TreeLogBlock.beamId(species).path());
+            blocks.put(ResourceLocation.fromNamespaceAndPath(
+                species.leavesBlock().namespace(), species.leavesBlock().path()),
+                Gt6Registries.BLOCKS.register(species.leavesBlock().path(),
+                () -> new org.gt6modern.neoforge.block.Gt6LeavesBlock(
+                BlockBehaviour.Properties.of().strength(0.2F, 0.2F).randomTicks()
                     .sound(SoundType.GRASS).noOcclusion().isValidSpawn(
                         (state, level, pos, entity) -> false
                     ).isSuffocating((state, level, pos) -> false)
-                    .isViewBlocking((state, level, pos) -> false));
+                    .isViewBlocking((state, level, pos) -> false), species)));
             Supplier<Block> sapling = Gt6Registries.BLOCKS.register(
                 species.saplingBlock().path(),
                 () -> new org.gt6modern.neoforge.block.Gt6SaplingBlock(
@@ -946,16 +978,16 @@ public final class Gt6Blocks {
                 );
             }
         }
-        // Sticks (MTE 32756 equivalent; drops the vanilla stick).
-        registerSimpleDecor(blocks, "sticks",
-            BlockBehaviour.Properties.of().strength(0.1F, 0.1F)
-                .sound(SoundType.WOOD).noOcclusion());
+        // Existing MTE32756 clean surface stick: thin shape, pickup and biome material drops.
+        blocks.put(ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "sticks"),
+            Gt6Registries.BLOCKS.register("sticks", () -> new org.gt6modern.neoforge.block.SurfaceStickBlock(
+                BlockBehaviour.Properties.of().strength(0.25F, 0.0F).sound(SoundType.WOOD).noCollission().noOcclusion())));
         // Glowtus (16-variant property block).
         Supplier<Block> glowtus = Gt6Registries.BLOCKS.register(
             "glowtus",
             () -> new org.gt6modern.neoforge.block.GlowtusBlock(
                 BlockBehaviour.Properties.of().strength(0.0F, 0.0F)
-                    .sound(SoundType.GRASS).noCollission().noOcclusion()
+                    .sound(SoundType.GRASS).noOcclusion()
                     // BlockGlowtus.java L51-L52: no opacity, light value 15.
                     .lightLevel(state -> 15)
             )
@@ -1280,9 +1312,9 @@ public final class Gt6Blocks {
         // (prismarine 2, sands 3, peat 1, red clay 1, ground logs 4, tree
         // logs+leaves 18, saplings 9, plants 3) + 3 surface-water fluid blocks (no
         // BlockItems).
-        if (DECOR_BLOCKS.size() != 41) {
+        if (DECOR_BLOCKS.size() != 50) {
             throw new IllegalStateException(
-                "Expected 41 decoration Blocks, found " + DECOR_BLOCKS.size()
+                "Expected 50 decoration Blocks, found " + DECOR_BLOCKS.size()
             );
         }
         if (SURFACE_WATER_BLOCKS.size() != 3) {

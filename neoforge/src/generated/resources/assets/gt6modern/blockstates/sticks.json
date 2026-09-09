@@ -1,7 +1,274 @@
 {
   "variants": {
-    "": {
-      "model": "gt6modern:block/sticks"
+    "along_z=false,long_offset=0,short_offset=0": {
+      "model": "gt6modern:block/tree/stick_false_0_0"
+    },
+    "along_z=false,long_offset=0,short_offset=1": {
+      "model": "gt6modern:block/tree/stick_false_1_0"
+    },
+    "along_z=false,long_offset=0,short_offset=10": {
+      "model": "gt6modern:block/tree/stick_false_10_0"
+    },
+    "along_z=false,long_offset=0,short_offset=11": {
+      "model": "gt6modern:block/tree/stick_false_11_0"
+    },
+    "along_z=false,long_offset=0,short_offset=12": {
+      "model": "gt6modern:block/tree/stick_false_12_0"
+    },
+    "along_z=false,long_offset=0,short_offset=13": {
+      "model": "gt6modern:block/tree/stick_false_13_0"
+    },
+    "along_z=false,long_offset=0,short_offset=14": {
+      "model": "gt6modern:block/tree/stick_false_14_0"
+    },
+    "along_z=false,long_offset=0,short_offset=2": {
+      "model": "gt6modern:block/tree/stick_false_2_0"
+    },
+    "along_z=false,long_offset=0,short_offset=3": {
+      "model": "gt6modern:block/tree/stick_false_3_0"
+    },
+    "along_z=false,long_offset=0,short_offset=4": {
+      "model": "gt6modern:block/tree/stick_false_4_0"
+    },
+    "along_z=false,long_offset=0,short_offset=5": {
+      "model": "gt6modern:block/tree/stick_false_5_0"
+    },
+    "along_z=false,long_offset=0,short_offset=6": {
+      "model": "gt6modern:block/tree/stick_false_6_0"
+    },
+    "along_z=false,long_offset=0,short_offset=7": {
+      "model": "gt6modern:block/tree/stick_false_7_0"
+    },
+    "along_z=false,long_offset=0,short_offset=8": {
+      "model": "gt6modern:block/tree/stick_false_8_0"
+    },
+    "along_z=false,long_offset=0,short_offset=9": {
+      "model": "gt6modern:block/tree/stick_false_9_0"
+    },
+    "along_z=false,long_offset=1,short_offset=0": {
+      "model": "gt6modern:block/tree/stick_false_0_1"
+    },
+    "along_z=false,long_offset=1,short_offset=1": {
+      "model": "gt6modern:block/tree/stick_false_1_1"
+    },
+    "along_z=false,long_offset=1,short_offset=10": {
+      "model": "gt6modern:block/tree/stick_false_10_1"
+    },
+    "along_z=false,long_offset=1,short_offset=11": {
+      "model": "gt6modern:block/tree/stick_false_11_1"
+    },
+    "along_z=false,long_offset=1,short_offset=12": {
+      "model": "gt6modern:block/tree/stick_false_12_1"
+    },
+    "along_z=false,long_offset=1,short_offset=13": {
+      "model": "gt6modern:block/tree/stick_false_13_1"
+    },
+    "along_z=false,long_offset=1,short_offset=14": {
+      "model": "gt6modern:block/tree/stick_false_14_1"
+    },
+    "along_z=false,long_offset=1,short_offset=2": {
+      "model": "gt6modern:block/tree/stick_false_2_1"
+    },
+    "along_z=false,long_offset=1,short_offset=3": {
+      "model": "gt6modern:block/tree/stick_false_3_1"
+    },
+    "along_z=false,long_offset=1,short_offset=4": {
+      "model": "gt6modern:block/tree/stick_false_4_1"
+    },
+    "along_z=false,long_offset=1,short_offset=5": {
+      "model": "gt6modern:block/tree/stick_false_5_1"
+    },
+    "along_z=false,long_offset=1,short_offset=6": {
+      "model": "gt6modern:block/tree/stick_false_6_1"
+    },
+    "along_z=false,long_offset=1,short_offset=7": {
+      "model": "gt6modern:block/tree/stick_false_7_1"
+    },
+    "along_z=false,long_offset=1,short_offset=8": {
+      "model": "gt6modern:block/tree/stick_false_8_1"
+    },
+    "along_z=false,long_offset=1,short_offset=9": {
+      "model": "gt6modern:block/tree/stick_false_9_1"
+    },
+    "along_z=false,long_offset=2,short_offset=0": {
+      "model": "gt6modern:block/tree/stick_false_0_2"
+    },
+    "along_z=false,long_offset=2,short_offset=1": {
+      "model": "gt6modern:block/tree/stick_false_1_2"
+    },
+    "along_z=false,long_offset=2,short_offset=10": {
+      "model": "gt6modern:block/tree/stick_false_10_2"
+    },
+    "along_z=false,long_offset=2,short_offset=11": {
+      "model": "gt6modern:block/tree/stick_false_11_2"
+    },
+    "along_z=false,long_offset=2,short_offset=12": {
+      "model": "gt6modern:block/tree/stick_false_12_2"
+    },
+    "along_z=false,long_offset=2,short_offset=13": {
+      "model": "gt6modern:block/tree/stick_false_13_2"
+    },
+    "along_z=false,long_offset=2,short_offset=14": {
+      "model": "gt6modern:block/tree/stick_false_14_2"
+    },
+    "along_z=false,long_offset=2,short_offset=2": {
+      "model": "gt6modern:block/tree/stick_false_2_2"
+    },
+    "along_z=false,long_offset=2,short_offset=3": {
+      "model": "gt6modern:block/tree/stick_false_3_2"
+    },
+    "along_z=false,long_offset=2,short_offset=4": {
+      "model": "gt6modern:block/tree/stick_false_4_2"
+    },
+    "along_z=false,long_offset=2,short_offset=5": {
+      "model": "gt6modern:block/tree/stick_false_5_2"
+    },
+    "along_z=false,long_offset=2,short_offset=6": {
+      "model": "gt6modern:block/tree/stick_false_6_2"
+    },
+    "along_z=false,long_offset=2,short_offset=7": {
+      "model": "gt6modern:block/tree/stick_false_7_2"
+    },
+    "along_z=false,long_offset=2,short_offset=8": {
+      "model": "gt6modern:block/tree/stick_false_8_2"
+    },
+    "along_z=false,long_offset=2,short_offset=9": {
+      "model": "gt6modern:block/tree/stick_false_9_2"
+    },
+    "along_z=true,long_offset=0,short_offset=0": {
+      "model": "gt6modern:block/tree/stick_true_0_0"
+    },
+    "along_z=true,long_offset=0,short_offset=1": {
+      "model": "gt6modern:block/tree/stick_true_1_0"
+    },
+    "along_z=true,long_offset=0,short_offset=10": {
+      "model": "gt6modern:block/tree/stick_true_10_0"
+    },
+    "along_z=true,long_offset=0,short_offset=11": {
+      "model": "gt6modern:block/tree/stick_true_11_0"
+    },
+    "along_z=true,long_offset=0,short_offset=12": {
+      "model": "gt6modern:block/tree/stick_true_12_0"
+    },
+    "along_z=true,long_offset=0,short_offset=13": {
+      "model": "gt6modern:block/tree/stick_true_13_0"
+    },
+    "along_z=true,long_offset=0,short_offset=14": {
+      "model": "gt6modern:block/tree/stick_true_14_0"
+    },
+    "along_z=true,long_offset=0,short_offset=2": {
+      "model": "gt6modern:block/tree/stick_true_2_0"
+    },
+    "along_z=true,long_offset=0,short_offset=3": {
+      "model": "gt6modern:block/tree/stick_true_3_0"
+    },
+    "along_z=true,long_offset=0,short_offset=4": {
+      "model": "gt6modern:block/tree/stick_true_4_0"
+    },
+    "along_z=true,long_offset=0,short_offset=5": {
+      "model": "gt6modern:block/tree/stick_true_5_0"
+    },
+    "along_z=true,long_offset=0,short_offset=6": {
+      "model": "gt6modern:block/tree/stick_true_6_0"
+    },
+    "along_z=true,long_offset=0,short_offset=7": {
+      "model": "gt6modern:block/tree/stick_true_7_0"
+    },
+    "along_z=true,long_offset=0,short_offset=8": {
+      "model": "gt6modern:block/tree/stick_true_8_0"
+    },
+    "along_z=true,long_offset=0,short_offset=9": {
+      "model": "gt6modern:block/tree/stick_true_9_0"
+    },
+    "along_z=true,long_offset=1,short_offset=0": {
+      "model": "gt6modern:block/tree/stick_true_0_1"
+    },
+    "along_z=true,long_offset=1,short_offset=1": {
+      "model": "gt6modern:block/tree/stick_true_1_1"
+    },
+    "along_z=true,long_offset=1,short_offset=10": {
+      "model": "gt6modern:block/tree/stick_true_10_1"
+    },
+    "along_z=true,long_offset=1,short_offset=11": {
+      "model": "gt6modern:block/tree/stick_true_11_1"
+    },
+    "along_z=true,long_offset=1,short_offset=12": {
+      "model": "gt6modern:block/tree/stick_true_12_1"
+    },
+    "along_z=true,long_offset=1,short_offset=13": {
+      "model": "gt6modern:block/tree/stick_true_13_1"
+    },
+    "along_z=true,long_offset=1,short_offset=14": {
+      "model": "gt6modern:block/tree/stick_true_14_1"
+    },
+    "along_z=true,long_offset=1,short_offset=2": {
+      "model": "gt6modern:block/tree/stick_true_2_1"
+    },
+    "along_z=true,long_offset=1,short_offset=3": {
+      "model": "gt6modern:block/tree/stick_true_3_1"
+    },
+    "along_z=true,long_offset=1,short_offset=4": {
+      "model": "gt6modern:block/tree/stick_true_4_1"
+    },
+    "along_z=true,long_offset=1,short_offset=5": {
+      "model": "gt6modern:block/tree/stick_true_5_1"
+    },
+    "along_z=true,long_offset=1,short_offset=6": {
+      "model": "gt6modern:block/tree/stick_true_6_1"
+    },
+    "along_z=true,long_offset=1,short_offset=7": {
+      "model": "gt6modern:block/tree/stick_true_7_1"
+    },
+    "along_z=true,long_offset=1,short_offset=8": {
+      "model": "gt6modern:block/tree/stick_true_8_1"
+    },
+    "along_z=true,long_offset=1,short_offset=9": {
+      "model": "gt6modern:block/tree/stick_true_9_1"
+    },
+    "along_z=true,long_offset=2,short_offset=0": {
+      "model": "gt6modern:block/tree/stick_true_0_2"
+    },
+    "along_z=true,long_offset=2,short_offset=1": {
+      "model": "gt6modern:block/tree/stick_true_1_2"
+    },
+    "along_z=true,long_offset=2,short_offset=10": {
+      "model": "gt6modern:block/tree/stick_true_10_2"
+    },
+    "along_z=true,long_offset=2,short_offset=11": {
+      "model": "gt6modern:block/tree/stick_true_11_2"
+    },
+    "along_z=true,long_offset=2,short_offset=12": {
+      "model": "gt6modern:block/tree/stick_true_12_2"
+    },
+    "along_z=true,long_offset=2,short_offset=13": {
+      "model": "gt6modern:block/tree/stick_true_13_2"
+    },
+    "along_z=true,long_offset=2,short_offset=14": {
+      "model": "gt6modern:block/tree/stick_true_14_2"
+    },
+    "along_z=true,long_offset=2,short_offset=2": {
+      "model": "gt6modern:block/tree/stick_true_2_2"
+    },
+    "along_z=true,long_offset=2,short_offset=3": {
+      "model": "gt6modern:block/tree/stick_true_3_2"
+    },
+    "along_z=true,long_offset=2,short_offset=4": {
+      "model": "gt6modern:block/tree/stick_true_4_2"
+    },
+    "along_z=true,long_offset=2,short_offset=5": {
+      "model": "gt6modern:block/tree/stick_true_5_2"
+    },
+    "along_z=true,long_offset=2,short_offset=6": {
+      "model": "gt6modern:block/tree/stick_true_6_2"
+    },
+    "along_z=true,long_offset=2,short_offset=7": {
+      "model": "gt6modern:block/tree/stick_true_7_2"
+    },
+    "along_z=true,long_offset=2,short_offset=8": {
+      "model": "gt6modern:block/tree/stick_true_8_2"
+    },
+    "along_z=true,long_offset=2,short_offset=9": {
+      "model": "gt6modern:block/tree/stick_true_9_2"
     }
   }
 }

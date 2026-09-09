@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "gt6modern:block/tree/log_top_maple",
+    "east": "gt6modern:block/tree/log_side_maple",
+    "north": "gt6modern:block/tree/hole_maple_ready",
+    "particle": "gt6modern:block/tree/log_side_maple",
+    "south": "gt6modern:block/tree/log_side_maple",
+    "up": "gt6modern:block/tree/log_top_maple",
+    "west": "gt6modern:block/tree/log_side_maple"
+  }
+}

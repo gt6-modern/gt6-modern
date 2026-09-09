@@ -14,6 +14,17 @@ import org.junit.jupiter.api.Test;
 
 class Gt6ItemStateAuditTest {
     @Test
+    void bushAndGlowtusDeclareTheirRealVanillaItemData() {
+        for (String path : new String[] {"bush", "glowtus"}) {
+            var id = net.minecraft.resources.ResourceLocation.parse("gt6modern:" + path);
+            var declaration = Gt6ItemStateAudit.declarations().stream()
+                .filter(candidate -> candidate.itemId().equals(id)).findFirst().orElseThrow();
+            assertEquals("VANILLA_CUSTOM_DATA", declaration.ownership().name(), path);
+            assertFalse(declaration.ownership().customDataComponentRequired(), path);
+        }
+    }
+
+    @Test
     void everyCurrentItemHasAnExplicitStateOwner() {
         Gt6ItemStateAudit.validateRuntime();
         // D100 (W-I2): 6,159 + 30 forms + 84 carriers - 5 normal-stone IDs
@@ -26,7 +37,7 @@ class Gt6ItemStateAuditTest {
         // P12-F02 makes dust_div72 available for all 326 component-backed
         // material profiles and adds the direct Cinnabar gem output; every
         // added item remains stateless.
-        assertEquals(7_308 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
+        assertEquals(7_308 + 9 + NetherCrystalCatalog.MATERIAL_IDS.size(), Gt6ItemStateAudit.declarations().size());
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -48,7 +59,9 @@ class Gt6ItemStateAuditTest {
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(146 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(2, Gt6ItemStateAudit.declarations().stream()
+            .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
     }
 
     @Test

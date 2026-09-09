@@ -12,6 +12,7 @@ public enum ItemStateOwnership {
     VANILLA_DURABILITY(false),
     VANILLA_BOOK_COMPONENT(false),
     VANILLA_CONTAINER_COMPONENT(false),
+    VANILLA_CUSTOM_DATA(false),
     STATELESS_STANDALONE(false),
     STATELESS_BLOCK(false),
     ITEM_OWNED(true);

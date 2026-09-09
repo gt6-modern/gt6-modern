@@ -49,6 +49,16 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
         catalog.standaloneBlocks().forEach(entry -> addCatalogTag(
             entry.commonTag(), entry.registryPath()
         ));
+        // P12-G06 natural tree/bush products; F05 consumes these legacy crop bindings.
+        addCatalogTag("gt6modern:legacy_oredict/crop_hazelnut", "standalone_multi_item_food_260");
+        addCatalogTag("gt6modern:legacy_oredict/crop_cinnamon", "standalone_multi_item_food_280");
+        addCatalogTag("gt6modern:legacy_oredict/crop_coconut", "standalone_multi_item_food_290");
+        for (var berry : org.gt6modern.core.worldgen.BushBerryCatalog.ENTRIES) {
+            if (!berry.cropTag().isEmpty()) {
+                addCatalogTag("gt6modern:legacy_oredict/" + berry.cropTag(),
+                    berry.itemId().substring("gt6modern:".length()));
+            }
+        }
         for (MaterialFormItemTag entry : StarterMaterialFormTags.entries()) {
             tag(entry.tag()).add(
                 ResourceKey.create(Registries.ITEM, entry.registration().itemId())
