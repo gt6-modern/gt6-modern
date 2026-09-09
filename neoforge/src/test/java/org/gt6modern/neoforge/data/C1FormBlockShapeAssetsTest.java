@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -24,7 +25,17 @@ class C1FormBlockShapeAssetsTest {
         "crateGtPlate", "crateGtPlateGem", "crateGtRaw"
     };
 
-    private static Path legacyReference() {
+    private static Path legacyReferenceRoot;
+
+    @BeforeAll
+    static void assumePinnedLegacyCheckout() {
+        // Same guard as the other byte-identical asset tests: CI checkouts
+        // without the legacy-reference submodule skip instead of failing.
+        org.junit.jupiter.api.Assumptions.assumeTrue(findLegacyReferenceRoot() != null);
+        legacyReferenceRoot = findLegacyReferenceRoot();
+    }
+
+    private static Path findLegacyReferenceRoot() {
         Path current = Path.of("").toAbsolutePath();
         while (current != null) {
             if (Files.isDirectory(current.resolve("legacy-reference/src"))) {
@@ -32,7 +43,15 @@ class C1FormBlockShapeAssetsTest {
             }
             current = current.getParent();
         }
-        throw new IllegalStateException("Could not locate populated legacy-reference");
+        return null;
+    }
+
+    private static Path legacyReference() {
+        Path found = findLegacyReferenceRoot();
+        if (found == null) {
+            throw new IllegalStateException("Could not locate populated legacy-reference");
+        }
+        return found;
     }
 
     /** Modern resource paths must be lowercase; legacy names are CamelCase. */
@@ -61,7 +80,7 @@ class C1FormBlockShapeAssetsTest {
                     + legacyFileName(shape) + ".png"
             );
             byte[] legacy = Files.readAllBytes(
-                legacyReference().resolve(
+                legacyReferenceRoot.resolve(
                     "src/main/resources/assets/gregtech/textures/blocks/materialicons/METALLIC/"
                         + shape + ".png"
                 )

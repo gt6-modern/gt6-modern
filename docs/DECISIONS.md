@@ -1579,3 +1579,13 @@ Do not record routine implementation details.
 - **Legacy behavior:** `NBT_NEEDS_IGNITION` rows skip recipe application while unlit (`aApplyRecipe = (!mRequiresIgnition || mIgnited > 0 || mActive)`), and the igniter tool sets a 40-tick ignited window.
 - **Consequences:** If an ignition-gated map gains loaded recipes before the gate exists, affected machines would run continuously instead of requiring ignition — an intentional, recorded difference, not a bug to patch silently.
 - **Tests or evidence:** `docs/reports/P12-E03-GAP-AUDIT.md` §2; no loaded recipes for BurnMixer maps on `main` at audit time.
+
+### D134 — C1 generic form blocks render untinted until a per-material block batch owns them
+
+- **Status:** Accepted (P12-H02 C1-first review follow-up, 2026-09-09)
+- **Task:** P12-H02
+- **Context:** The C1-first batch (T-H02-17) replaces the `iron_block` placeholder for 19 catalog form blocks (block dust/gem/ingot/plate/plate_gem/raw/solid and the crate_gt/crate_gt64 series) with exact byte-identical legacy `materialicons/METALLIC` shape textures. These blocks are single material-less generic identities — the content catalog rows carry no material binding, so the reviewed per-material color catalog has no value to tint them with, and the legacy `*_OVERLAY` detail layers were authored for per-material tinting.
+- **Decision:** Ship C1-first as untinted grayscale METALLIC shapes and defer tint/overlay to the future per-material block presentation batch, which must (a) register per-material block variants, (b) apply the reviewed core catalog colors through the established layered-model discipline, and (c) import the matching `*_OVERLAY` textures with per-file provenance rows.
+- **Legacy behavior:** GT6 renders these block forms as one gray shape template tinted per material at draw time.
+- **Consequences:** Until the per-material batch, these 19 blocks are visually indistinguishable from each other. This is an intentional recorded difference, not a placeholder regression; the imported base textures remain correct and reusable as the tint mask.
+- **Tests or evidence:** `C1FormBlockShapeAssetsTest` byte-identical locks; census rows annotated in `docs/reports/data/P12-H02-B3-VANILLA-CENSUS.tsv`.
