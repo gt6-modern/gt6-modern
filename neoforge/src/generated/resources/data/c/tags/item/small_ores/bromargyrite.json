@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:small_bromargyrite_ore",
-    "gt6modern:deepslate_small_bromargyrite_ore"
+    "gt6modern:deepslate_small_bromargyrite_ore",
+    "gt6modern:stone_layer_andesite__bromargyrite_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__bromargyrite_small_ore"
   ]
 }

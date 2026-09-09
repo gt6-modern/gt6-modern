@@ -28,6 +28,11 @@ import org.gt6modern.core.registry.NamespacedId;
 
 /** Dedicated small, non-solid placed form of legacy Ceramic Jug 32740. */
 public final class CeramicJugBlock extends BaseEntityBlock {
+    @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(
+        Level level, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type
+    ) {
+        return level.isClientSide ? null : FluidContainerRain::tick;
+    }
     public static final MapCodec<CeramicJugBlock> CODEC = simpleCodec(CeramicJugBlock::new);
     private static final VoxelShape SHAPE = box(3, 0, 3, 13, 14, 13);
     private final NamespacedId machineId;
@@ -62,9 +67,19 @@ public final class CeramicJugBlock extends BaseEntityBlock {
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
         InteractionHand hand, BlockHitResult hit
     ) {
+        if (stack.isEmpty()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        var tool = FluidContainerToolInteraction.use(level, pos, stack, player, hand);
+        if (tool != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return tool;
         if (level.isClientSide) return ItemInteractionResult.sidedSuccess(true);
         FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection());
         return ItemInteractionResult.sidedSuccess(false);
+    }
+
+    @Override protected net.minecraft.world.InteractionResult useWithoutItem(BlockState state, Level level,
+        BlockPos pos, Player player, BlockHitResult hit) {
+        if (hit.getDirection() != net.minecraft.core.Direction.UP) return net.minecraft.world.InteractionResult.PASS;
+        return level.getBlockEntity(pos) instanceof CeramicJugBlockEntity jug
+            ? DrinkFluidConsumption.interact(jug.fluidHandler(hit.getDirection()), player) : net.minecraft.world.InteractionResult.PASS;
     }
 
     @Override public void setPlacedBy(

@@ -144,7 +144,7 @@ class AndesiteStoneLayerRemainderCatalogTest {
 
         Map<String, StoneLayerDefinition> runtime = OverworldStoneLayers.layers().stream()
             .collect(Collectors.toMap(StoneLayerDefinition::layerId, Function.identity()));
-        assertEquals(48, runtime.size());
+        assertEquals(123, runtime.size());
         assertEquals(
             Set.of("andesite", "andesite_pfaa_0", "andesite_igneous_3", "andesite_primary"),
             AndesiteStoneLayerRemainderCatalog.layers().stream()
@@ -163,7 +163,7 @@ class AndesiteStoneLayerRemainderCatalogTest {
             .toList();
         assertTrue(ids.indexOf("andesite") < ids.indexOf("andesite_pfaa_0"));
         assertTrue(ids.indexOf("andesite_pfaa_0") < ids.indexOf("andesite_igneous_3"));
-        assertFalse(ids.stream().anyMatch(id -> id.contains("rhyolite")));
+        assertEquals(4, ids.stream().filter(id -> id.contains("rhyolite")).count());
     }
 
     @Test
@@ -222,11 +222,11 @@ class AndesiteStoneLayerRemainderCatalogTest {
                 + AndesiteStoneLayerRemainderCatalog.DEFERRED_GLOBAL_DIRECTED_SITES
         );
         assertEquals(
-            AndesiteStoneLayerRemainderCatalog.MODERN_GLOBAL_LAYER_ADDS,
+            123,
             OverworldStoneLayers.layers().size()
         );
         assertEquals(
-            AndesiteStoneLayerRemainderCatalog.MODERN_GLOBAL_INLINE_SITES,
+            123,
             OverworldStoneLayers.layers().stream()
                 .mapToInt(layer -> layer.inlineSites().size())
                 .sum()

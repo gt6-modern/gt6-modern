@@ -39,6 +39,11 @@ public final class RuleMaterialSourceGenerator {
         int techEnd = material.indexOf("public static class", techStart);
         if (techEnd < 0) techEnd = material.length();
         appendMutations(result, material.substring(techStart, techEnd), "late");
+        String prefixes = Files.readString(legacy.resolve("OP.java"));
+        var byproduct = Pattern.compile(
+            "(?m)^\\s*(\\w+)\\s*\\.mByProducts\\.add\\(OM\\.stack\\(([^;]+)\\)\\);\\s*$").matcher(prefixes);
+        while (byproduct.find()) result.append("form-byproduct\t").append(byproduct.group(1)).append('\t')
+            .append(normalize(byproduct.group(2))).append('\n');
         Path output = Path.of(args[1]).resolve(
             "core/src/main/resources/org/gt6modern/core/recipe/rule/generated/material-rule-source.tsv");
         String data = result.toString();

@@ -18,7 +18,7 @@
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
-      "members": 1023,
+      "members": 6423,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "bronze_steam_engine",
       "blockstate": "assets/gt6modern/blockstates/bronze_steam_engine.json",
-      "members": 6,
+      "members": 7,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -50,7 +50,7 @@
       "family": "plain-cube",
       "representative": "asphalt",
       "blockstate": "assets/gt6modern/blockstates/asphalt.json",
-      "members": 2624,
+      "members": 2587,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -66,7 +66,7 @@
       "family": "single-variant",
       "representative": "machine/fluid_tank/32077",
       "blockstate": "assets/gt6modern/blockstates/machine/fluid_tank/32077.json",
-      "members": 4,
+      "members": 44,
       "screenshot": null,
       "status": "pending-real-client"
     },

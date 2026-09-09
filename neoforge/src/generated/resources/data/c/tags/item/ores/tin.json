@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:tin_ore",
-    "gt6modern:deepslate_tin_ore"
+    "gt6modern:deepslate_tin_ore",
+    "gt6modern:gravel_tin_ore",
+    "gt6modern:sand_tin_ore"
   ]
 }

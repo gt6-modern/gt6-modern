@@ -3,6 +3,23 @@
     "gt6modern:small_garnierite_ore",
     "gt6modern:deepslate_small_garnierite_ore",
     "gt6modern:gravel_small_garnierite_ore",
-    "gt6modern:sand_small_garnierite_ore"
+    "gt6modern:sand_small_garnierite_ore",
+    "gt6modern:stone_layer_deepslate_stone__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__garnierite_small_ore",
+    "gt6modern:stone_layer_diorite__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__garnierite_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__garnierite_small_ore"
   ]
 }

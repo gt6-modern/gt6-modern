@@ -143,7 +143,7 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
         );
         List<String> required = List.of(
             "ENERGY.ELECTRICITY", "ENERGY.KINETIC_ROTATION", "ENERGY.KINETIC_PUSH",
-            "ENERGY.HEAT", "ALL_NEGATIVE_ALLOWED", "ALL_EXPLODING",
+            "ENERGY.HEAT", "ENERGY.CRYO", "ENERGY.VIS_IGNIS", "ENERGY.LIGHT", "ALL_NEGATIVE_ALLOWED", "ALL_EXPLODING",
             "ALL_ALTERNATING", "ALL_SIZE_IRRELEVANT"
         );
         required.forEach(token -> {
@@ -156,8 +156,16 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
     private static List<EnergyInfo> energies() {
         return List.of(
             new EnergyInfo(
+                "gt6modern:cryo", "CU", "IRRELEVANT", "COLD",
+                false, true, false, false, false, 108
+            ),
+            new EnergyInfo(
                 "gt6modern:electricity", "EU", "VOLTAGE", "AMPERAGE",
                 true, false, false, true, false, 137
+            ),
+            new EnergyInfo(
+                "gt6modern:light", "LU", "BEAM_STRENGTH", "FREQUENCY",
+                false, false, false, true, false, 116
             ),
             new EnergyInfo(
                 "gt6modern:kinetic_rotation", "RU", "ROTATION_SPEED", "POWER",
@@ -170,6 +178,10 @@ public final class LegacyEnergyTransportCoverCatalogGenerator {
             new EnergyInfo(
                 "gt6modern:heat", "HU", "IRRELEVANT", "HEAT",
                 false, true, false, true, false, 170
+            ),
+            new EnergyInfo(
+                "gt6modern:vis_ignis", "VIS_IGNIS", "IRRELEVANT", "MILLI_VIS",
+                false, true, false, false, false, 186
             )
         );
     }

@@ -10,6 +10,29 @@ application {
     mainClass = 'org.gt6modern.tools.migration.LegacyInventoryGenerator'
 }
 
+def drinkLegacySourceDirectory = rootProject.layout.projectDirectory.dir('legacy-reference/src').asFile
+
+tasks.register('generateDrinkFluidCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates E07 pinned drink rules and complete source/compatibility audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyDrinkFluidCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    onlyIf { drinkLegacySourceDirectory.isDirectory() }
+}
+
+def verifyDrinkFluidCatalog = tasks.register('verifyDrinkFluidCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies deterministic E07 drink rules and source coverage.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyDrinkFluidCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    onlyIf { drinkLegacySourceDirectory.isDirectory() }
+}
+tasks.named('check') { dependsOn verifyDrinkFluidCatalog }
+
 dependencies {
     implementation project(':core')
     implementation 'com.google.code.gson:gson:2.11.0'

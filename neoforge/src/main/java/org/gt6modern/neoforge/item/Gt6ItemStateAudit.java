@@ -65,6 +65,9 @@ public final class Gt6ItemStateAudit {
 
     private static List<ItemStateDeclaration> buildDeclarations() {
         List<ItemStateDeclaration> declarations = new ArrayList<>();
+        Gt6Items.LONG_DISTANCE_FLUID_SEGMENT_ITEMS.keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(id, ItemStateOwnership.STATELESS_TRANSPORT_BLOCK, TRANSPORT_RATIONALE)
+        ));
         Gt6Items.materialFormItems().keySet().forEach(id -> declarations.add(
             new ItemStateDeclaration(
                 id,

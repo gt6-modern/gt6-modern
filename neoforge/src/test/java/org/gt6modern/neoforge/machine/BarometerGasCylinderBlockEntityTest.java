@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -14,6 +16,8 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
 class BarometerGasCylinderBlockEntityTest {
+    private static final RegistryAccess REGISTRIES =
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
     @Test
     void realCatalogGasPolicyAndAllPhysicalFacesAreBoundToTheSteelVariant() {
         BarometerGasCylinderBlockEntity cylinder = cylinder(32055);
@@ -52,17 +56,17 @@ class BarometerGasCylinderBlockEntityTest {
             "a second fluid cannot replace existing contents");
         tungsten.state().setLimit(100);
         CompoundTag saved = new CompoundTag();
-        tungsten.saveAdditional(saved, null);
+        tungsten.saveAdditional(saved, REGISTRIES);
 
         BarometerGasCylinderBlockEntity restored = cylinder(32057);
-        restored.loadAdditional(saved, null);
+        restored.loadAdditional(saved, REGISTRIES);
         assertEquals(100, restored.state().limitMb());
         assertEquals(1_000, restored.fluidHandler(Direction.DOWN).getFluidInTank(0).getAmount());
 
         CompoundTag wrongMachine = saved.copy();
         wrongMachine.getCompound("gt6modern_barometer_gas_cylinder")
             .putString("machine_id", "gt6modern:machine/fluid_tank/32055");
-        restored.loadAdditional(wrongMachine, null);
+        restored.loadAdditional(wrongMachine, REGISTRIES);
         assertEquals(100, restored.state().limitMb());
         assertEquals(1_000, restored.fluidHandler(Direction.DOWN).getFluidInTank(0).getAmount());
     }

@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:silver_ore",
-    "gt6modern:deepslate_silver_ore"
+    "gt6modern:deepslate_silver_ore",
+    "gt6modern:gravel_silver_ore",
+    "gt6modern:sand_silver_ore"
   ]
 }

@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:huebnerite_ore",
     "gt6modern:deepslate_huebnerite_ore",
-    "gt6modern:netherrack_huebnerite_ore"
+    "gt6modern:netherrack_huebnerite_ore",
+    "gt6modern:stone_layer_limestone__huebnerite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__huebnerite_ore"
   ]
 }

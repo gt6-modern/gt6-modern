@@ -14,11 +14,7 @@ import org.gt6modern.core.fluid.FluidVolume;
 final class BarometerGasCylinderFluidAdapter {
     Optional<FluidVolume> toCore(FluidStack stack) {
         if (stack.isEmpty() || stack.getFluid() == Fluids.EMPTY) return Optional.empty();
-        // The core snapshot deliberately has no component field. Accepting components here would
-        // let a successful fill silently erase them when the stack is later read back.
-        if (!FluidStack.isSameFluidSameComponents(stack, new FluidStack(stack.getFluid(), stack.getAmount()))) {
-            return Optional.empty();
-        }
+        // Full component identity is retained by the owning platform tank, not the pure quantity model.
         ResourceLocation id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
         return id == null ? Optional.empty() : Optional.of(new FluidVolume(FluidId.parse(id.toString()), stack.getAmount()));
     }

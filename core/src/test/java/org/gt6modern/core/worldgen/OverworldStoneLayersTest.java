@@ -13,49 +13,22 @@ import org.gt6modern.core.material.StarterMaterials;
 import org.junit.jupiter.api.Test;
 
 /**
- * T127G task 7 (D093) + task 9 (D096) + W-D3 plus the chalky remainder: the
- * 48-entry Overworld stone-layer slice locked as a two-slice concatenation with per-family legacy order
- * kept inside each slice, plus regression locks for the verbatim legacy
- * noise port (NoiseGenerator.java) and the task-9 inline ore tables.
+ * Complete source-share invariants plus the established verbatim noise and
+ * representative inline-site regressions. Full source order is independently
+ * exercised through natural selection by CompleteStoneLayerSourceParityTest.
  */
 class OverworldStoneLayersTest {
 
     @Test
-    void sliceLocksLegacyFirstAppearanceOrderAndIdentities() {
+    void completeSharesKeepUniqueIdsAndLegalPhysicalHostPairs() {
         List<StoneLayerDefinition> layers = OverworldStoneLayers.layers();
-        // Task 7 first slice (8 entries, legacy first own-identity
-        // appearances L231/L259/L278/L297/L342/L357/L367/L384) + task 9
-        // Diorite L385 clean-install fallback share + task 9 inline-ore slice
-        // (19 entries, per-family legacy order; fix-round
-        // I-2 adds limestone_sedimentary_5/L299). The composite is a
-        // two-slice concatenation, not the absolute legacy list order
-        // (review M-1).
-        assertEquals(48, layers.size());
-        assertEquals(
-            List.of(
-                "basalt", "andesite", "marble", "limestone",
-                "granite_black", "granite_black_igneous_9", "granite_red", "granite_red_min_granite", "diorite",
-                "diorite_mineralogy",
-                "basalt_hbm", "basalt_igneous_5", "basalt_primary",
-                "andesite_pfaa_0", "andesite_igneous_3", "andesite_primary",
-                "marble_ub", "marble_primary",
-                "limestone_sedimentary_5",
-                "limestone_pfaa_medium_0", "limestone_min",
-                "limestone_eb_3", "limestone_bop_rocks",
-                "limestone_chsl", "limestone_sedimentary_0",
-                "limestone_primary", "limestone_tungsten",
-                "granite_black_primary", "granite_red_primary",
-                "granite_sulfur", "granite_kno3", "granite_lignite",
-                "granite_topaz", "granite_apatite",
-                "diorite_primary", "diorite_sapphire", "diorite_nickel",
-                "marble_talc", "marble_rc", "marble_pr_exploration",
-                "marble_bp", "marble_eb", "marble_pfaa", "basalt_projectred_exploration", "basalt_bluepower", "basalt_pfaa_strong_1", "basalt_min", "basalt_enhanced_biomes"
-            ),
-            layers.stream().map(StoneLayerDefinition::layerId).toList()
-        );
+        assertEquals(123, layers.size());
+        assertEquals(123, layers.stream().map(StoneLayerDefinition::layerId).distinct().count());
         for (StoneLayerDefinition layer : layers) {
             String hostPath = layer.stoneBlock().path();
-            assertEquals("gt6modern:deepslate_" + hostPath, layer.deepslateBlock().toString());
+            String expected = layer.stoneBlock().namespace().equals("minecraft")
+                ? "minecraft:deepslate" : "gt6modern:deepslate_" + hostPath;
+            assertEquals(expected, layer.deepslateBlock().toString());
         }
     }
 
@@ -141,9 +114,11 @@ class OverworldStoneLayersTest {
         assertEquals("gt6modern:deepslate_limestone", dolomite.deepslateBlock().toString());
         assertFalse(dolomite.noDeep());
 
-        // Every task-9 site carries generateIndicators = T (the legacy
-        // 4-arg inline constructor, StoneLayerOres.java L50-52).
-        for (StoneLayerDefinition layer : OverworldStoneLayers.layers()) {
+        // These original task-9 sites use the indicator-enabled constructor;
+        // the complete source also has explicitly disabled sites, covered by
+        // CompleteStoneLayerSiteParityTest's independent per-call fixture.
+        for (StoneLayerDefinition layer : List.of(graniteRed, marble, limestone,
+            graniteBlack, andesite, basaltHbm)) {
             for (StoneLayerOreSite site : layer.inlineSites()) {
                 assertTrue(site.generateIndicators());
             }
@@ -151,13 +126,13 @@ class OverworldStoneLayersTest {
     }
 
     @Test
-    void migratedInlineSiteCountMatchesTheLegacySlice() {
+    void migratedInlineSitesIncludeBoneAndAllCleanInstallSourceCalls() {
         // Sites per migrated entry, counted from Loader_Worldgen.java:
         // basalt_hbm 3 (L239 white_fluorite activated), basalt_igneous_5 3,
         // basalt_primary 4, andesite_igneous_3 1,
         // andesite_primary 2, marble_ub 2,
-        // marble_primary 6, limestone_sedimentary_5 0 (bone deferred,
-        // fix-round I-2), limestone_chsl 1, limestone_sedimentary_0 3,
+        // marble_primary 6, limestone_sedimentary_5 1 (Bone now live),
+        // limestone_chsl 1, limestone_sedimentary_0 3,
         // limestone_primary 9, limestone_tungsten 9,
         // granite_black_primary 10, granite_red_primary 5,
         // granite_topaz 2, granite_apatite 4, diorite_primary 0,
@@ -170,7 +145,7 @@ class OverworldStoneLayersTest {
         assertEquals(2, byId("andesite_primary").inlineSites().size());
         assertEquals(2, byId("marble_ub").inlineSites().size());
         assertEquals(6, byId("marble_primary").inlineSites().size());
-        assertEquals(0, byId("limestone_sedimentary_5").inlineSites().size());
+        assertEquals(1, byId("limestone_sedimentary_5").inlineSites().size());
         assertEquals(1, byId("limestone_chsl").inlineSites().size());
         assertEquals(3, byId("limestone_sedimentary_0").inlineSites().size());
         assertEquals(9, byId("limestone_primary").inlineSites().size());
@@ -185,17 +160,19 @@ class OverworldStoneLayersTest {
         int total = OverworldStoneLayers.layers().stream()
             .mapToInt(layer -> layer.inlineSites().size())
             .sum();
-        assertEquals(77, total);
+        assertEquals(123, total);
     }
 
     @Test
-    void everyNoiseIndexIsReachableAndBoundedForTheSlice() {
+    void everyNoiseIndexIsReachableAndBoundedForTheCompleteSourceOrder() {
         StoneLayerNoise noise = new StoneLayerNoise(602214076000L, 0);
         int layerCount = OverworldStoneLayers.layers().size();
         Set<Integer> reached = new HashSet<>();
-        for (int x = 0; x < 512; x++) {
-            for (int z = 0; z < 256; z += 3) {
-                for (int y = -60; y < 128; y += 5) {
+        // Spatially separated cells, not millions of highly correlated
+        // samples from a narrow region, exercise the complete 123-share set.
+        for (int x = -8192; x < 8192; x += 97) {
+            for (int z = -8192; z < 8192; z += 179) {
+                for (int y = -60; y < 128; y += 31) {
                     int index = noise.index(x, y, z, layerCount);
                     assertTrue(index >= 0 && index < layerCount, () -> "index out of bounds: " + index);
                     reached.add(index);

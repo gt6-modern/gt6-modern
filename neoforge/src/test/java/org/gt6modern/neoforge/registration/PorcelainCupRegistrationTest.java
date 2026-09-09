@@ -23,8 +23,7 @@ class PorcelainCupRegistrationTest {
         var block = Gt6Blocks.machineBlocks().get(id).get();
         assertInstanceOf(PorcelainCupBlock.class, block);
         assertTrue(Gt6BlockEntities.PORCELAIN_CUP.get().isValid(block.defaultBlockState()));
-        assertFalse(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK)
-            .isValid(block.defaultBlockState()));
+        assertNull(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK));
         assertEquals(1, Gt6Blocks.porcelainCupBlocks().size());
         var item = Gt6Items.catalogMachineBlockItems().get(id).get();
         assertInstanceOf(PortableFluidMachineBlockItem.class, item);

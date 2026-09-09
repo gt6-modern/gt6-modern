@@ -489,13 +489,15 @@ public final class OreProcessingRuleCatalog {
     ) {
         requireMaterial(materials, MaterialId.gt6Modern("mercury"), "mercury reagent");
         requireFluid(fluids, MERCURY);
+        // Loader_Recipes_Ores423-424 use MT.Hg.liquid(U/U9,T), not literal mB.
+        long mercuryPerUnit = fluids.get(MERCURY).orElseThrow().amountPerMaterialUnitMb();
         putCandidate(recipes, bathRecipe(
             RecipeId.gt6Modern(
                 "bath/ore_" + path(source.id()) + "_mercury_mercury_no_water_crushed"
             ),
             List.of(stack(source, "crushed", 1, forms, content)),
             washOutputs(source, washTarget, false, forms, content),
-            List.of(new FluidVolume(MERCURY, 1_000)),
+            List.of(new FluidVolume(MERCURY, mercuryPerUnit)),
             List.of(),
             144
         ));
@@ -505,7 +507,7 @@ public final class OreProcessingRuleCatalog {
             ),
             List.of(stack(source, "crushed_tiny", 1, forms, content)),
             washOutputs(source, washTarget, true, forms, content),
-            List.of(new FluidVolume(MERCURY, divideRoundingUp(1_000, 9))),
+            List.of(new FluidVolume(MERCURY, divideRoundingUp(mercuryPerUnit, 9))),
             List.of(),
             16
         ));

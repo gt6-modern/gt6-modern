@@ -1,6 +1,8 @@
 {
   "values": [
     "gt6modern:small_alexandrite_ore",
-    "gt6modern:deepslate_small_alexandrite_ore"
+    "gt6modern:deepslate_small_alexandrite_ore",
+    "gt6modern:stone_layer_diorite__alexandrite_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__alexandrite_small_ore"
   ]
 }

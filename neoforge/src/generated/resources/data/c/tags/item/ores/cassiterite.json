@@ -2,6 +2,23 @@
   "values": [
     "gt6modern:cassiterite_ore",
     "gt6modern:deepslate_cassiterite_ore",
-    "gt6modern:netherrack_cassiterite_ore"
+    "gt6modern:netherrack_cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_stone__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_basalt__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_andesite__cassiterite_ore",
+    "gt6modern:stone_layer_marble__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_marble__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_granite__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_diorite__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_shale__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_slate__cassiterite_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__cassiterite_ore"
   ]
 }

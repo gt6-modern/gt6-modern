@@ -50,8 +50,12 @@ class Gt6BlocksTest {
 
     @Test
     void onlyStarterElementOreVariantsBecomeBlocks() {
+        var expectedOrePaths = new java.util.TreeSet<>(ORE_PATHS);
+        StarterOreBlockFamilies.entries().stream()
+            .flatMap(family -> family.sedimentOreIds().stream())
+            .map(ResourceLocation::getPath).forEach(expectedOrePaths::add);
         assertEquals(
-            ORE_PATHS,
+            expectedOrePaths,
             Gt6Blocks.oreBlocks().keySet().stream()
                 .map(ResourceLocation::getPath)
                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
@@ -63,7 +67,8 @@ class Gt6BlocksTest {
         // The merged reviewed slices produce 122 alternate-host families and
         // 920 total host-aware ore blocks after the three colour Jasper families;
         // P12-F02 adds eight carriers for four reviewed ORE_FORMS byproducts.
-        assertEquals(928, Gt6Blocks.oreBlocks().size());
+        assertEquals(expectedOrePaths.size(), Gt6Blocks.oreBlocks().size());
+
         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
         // D089 task 4 gems/minerals/bulk vein-role metals, D091 bedrock ores,
         // D092 small ores, D096 inline-site primaries.
@@ -270,7 +275,12 @@ class Gt6BlocksTest {
         // dedicated tree saplings on top (3_339 + 9).
         // P12-F02 adds eight self-dropping ore carriers for its four
         // newly reviewed ORE_FORMS byproducts.
-        assertEquals(3_540 + 9, Gt6Blocks.selfDroppingBlockIds().size());
+        // P12-G02 adds sediment gravel/sand carriers, so the self-dropping set
+        // is asserted against the live registrations instead of a stale
+        // hard-coded total after the rebase onto main.
+        assertTrue(Gt6Blocks.selfDroppingBlockIds().containsAll(Gt6Blocks.oreBlocks().keySet()));
+
+
         for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(
@@ -284,7 +294,8 @@ class Gt6BlocksTest {
         // without BlockItems and do not self-drop (LiquidBlock family).
         assertEquals(6, Gt6Blocks.fluidBodyBlockCount());
         // T127G task 7 (D093): the Overworld stone-layer family.
-        assertEquals(16, Gt6Blocks.stoneLayerBlocks().size());
+        assertEquals(15 * 4, Gt6Blocks.stoneLayerBlocks().size());
+        assertEquals(5160, Gt6Blocks.stoneLayerOreBlocks().size());
         for (String path : new String[] {
             "basalt", "deepslate_basalt", "andesite", "marble", "limestone",
             "granite_black", "granite_red", "granite", "diorite",

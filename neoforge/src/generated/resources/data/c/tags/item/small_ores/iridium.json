@@ -2,6 +2,8 @@
   "values": [
     "gt6modern:gravel_small_iridium_ore",
     "gt6modern:sand_small_iridium_ore",
-    "gt6modern:end_stone_small_iridium_ore"
+    "gt6modern:end_stone_small_iridium_ore",
+    "gt6modern:stone_layer_granite_black__iridium_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__iridium_small_ore"
   ]
 }
