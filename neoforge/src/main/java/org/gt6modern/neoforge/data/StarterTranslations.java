@@ -2006,6 +2006,10 @@ public final class StarterTranslations {
                 translations.put("block.gt6modern.brass_item_pipe", "Brass Item Pipe");
                 translations.put("block.gt6modern.bronze_fluid_pipe", "Bronze Fluid Pipe");
                 translations.put("block.gt6modern.bronze_steam_engine", "Bronze Steam Engine");
+                translations.put("machine.gt6modern.solid_bronze", "Burning Box (Solid, Bronze)");
+                translations.put("machine.gt6modern.boiler_bronze", "Steam Boiler Tank (Bronze)");
+                translations.put("message.gt6modern.solid_bronze.fuel_hint", "Fuel: Coal or Charcoal. Insert and ignite at the front; keep air access and empty the ashes.");
+                translations.put("message.gt6modern.boiler_bronze.status", "Water: %1$s / 4000 L; Steam: %2$s / 480000 L. For the Crusher, stop the engine to build pressure, then resume near 460000 L. Full pressure explodes!");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
                 translations.put(
                     "block.gt6modern.stone_layer_indicator_rock",
@@ -2242,6 +2246,10 @@ public final class StarterTranslations {
                 translations.put("fluid_type.gt6modern.molten_bronze", "熔融青铜");
                 translations.put("item.gt6modern.molten_bronze_bucket", "熔融青铜桶");
                 translations.put("block.gt6modern.bronze_steam_engine", "青铜蒸汽机");
+                translations.put("machine.gt6modern.solid_bronze", "青铜固体燃烧箱");
+                translations.put("machine.gt6modern.boiler_bronze", "青铜蒸汽锅炉");
+                translations.put("message.gt6modern.solid_bronze.fuel_hint", "燃料：煤炭、木炭。正面投入并点火，保持进气畅通并清理灰烬。");
+                translations.put("message.gt6modern.boiler_bronze.status", "水：%1$s / 4000 L；蒸汽：%2$s / 480000 L。驱动粉碎机时先停蒸汽机蓄压，接近 460000 L 后开机；满压会爆炸！");
                 // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",
