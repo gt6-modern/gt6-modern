@@ -81,7 +81,10 @@ class T127gStoneSiteAdjudicationTest {
         assertEquals("D138", customSlots.get("decision").getAsString());
         assertFalse(customSlots.has("modelStatus"));
         assertFalse(customSlots.has("deferredBatch"));
-        assertEquals("DEFERRED-MACHINE", require(items, "mc-tree-products").get("ruling").getAsString());
+        JsonObject treeProducts = require(items, "mc-tree-products");
+        assertEquals("MIGRATED_NOW", treeProducts.get("ruling").getAsString());
+        assertEquals("D140", treeProducts.get("decision").getAsString());
+        assertFalse(treeProducts.has("deferredBatch"));
 
         JsonObject summary = ledger.getAsJsonObject("summary").getAsJsonObject("byRuling");
         assertEquals(81, summary.get("MIGRATED_NOW").getAsInt());
