@@ -1,4 +1,4 @@
-model_path	vanilla_texture	source_class	legacy_candidate_path	note
+model_path	vanilla_texture	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
 asphalt	stone	A-legacy-imported	iconsets/ASPHALT.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 bale_crop	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 bale_grass	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -20,43 +20,43 @@ beam_b_fireproof	stone	B-review		stone-host family; confirm by-design host lanes
 beam_b	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 beam_c_fireproof	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 beam_c	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-bedrock_ore	bedrock	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bedrock_small_ore	bedrock	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+bedrock_ore	bedrock	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+bedrock_small_ore	bedrock	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
 bluemahoe_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-bluemahoe_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bluemahoe_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bluemahoe_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+bluemahoe_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+bluemahoe_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+bluemahoe_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 bluespruce_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-bluespruce_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bluespruce_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bluespruce_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_arm_down	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_arm_east	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_arm_north	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_arm_south	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_arm_up	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_arm_west	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe_center	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-brass_item_pipe	yellow_terracotta+yellow_terracotta	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_arm_down	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_arm_east	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_arm_north	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_arm_south	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_arm_up	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_arm_west	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe_center	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-bronze_fluid_pipe	cut_copper+cut_copper	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+bluespruce_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+bluespruce_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+bluespruce_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+brass_item_pipe_arm_down	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe_arm_east	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe_arm_north	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe_arm_south	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe_arm_up	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe_arm_west	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe_center	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+brass_item_pipe	yellow_terracotta+yellow_terracotta	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_arm_down	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_arm_east	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_arm_north	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_arm_south	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_arm_up	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_arm_west	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe_center	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
+bronze_fluid_pipe	cut_copper+cut_copper	by-design		T085-documented - project-original generated multipart models with documented vanilla texture refs (T085); owner P12-H03
 bush	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 cfoam_fresh	stone	A-legacy-imported	iconsets/CFOAM_FRESH.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
-cfoam	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+cfoam	stone	deferred		C1-second defer: legacy has CFOAM_FRESH/_OWNED/CFOAM_HARDENED/_OWNED variants - mapping needs block-semantics check (fresh vs hardened vs owned state) at next batch
 cinnamon_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-cinnamon_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-cinnamon_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-cinnamon_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+cinnamon_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+cinnamon_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+cinnamon_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 coconut_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-coconut_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-coconut_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-coconut_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+coconut_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+coconut_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+coconut_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 concrete_reinforced	stone	A-legacy-imported	iconsets/CONCRETE_REINFORCED.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 concrete	stone	A-legacy-imported	iconsets/CONCRETE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 crystalores	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -68,10 +68,10 @@ fluid_oil_extraheavy	stone	B-review		stone-host family; confirm by-design host l
 fluid_oil_heavy	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 fluid_oil_light	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 fluid_oil_medium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-fluid_spring_indicator_grass_brown	coarse_dirt+dirt+dirt	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-fluid_spring_indicator_grass_green	dirt+grass_block_side+grass_block_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-fluid_spring_indicator_grass_yellow	dirt+sand+sandstone	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-fluid_spring	bedrock	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+fluid_spring_indicator_grass_brown	coarse_dirt+dirt+dirt	by-design		by-design - shared fluid fallback infrastructure (issue #38/#39 line, D-recorded)
+fluid_spring_indicator_grass_green	dirt+grass_block_side+grass_block_top	by-design		by-design - shared fluid fallback infrastructure (issue #38/#39 line, D-recorded)
+fluid_spring_indicator_grass_yellow	dirt+sand+sandstone	by-design		by-design - shared fluid fallback infrastructure (issue #38/#39 line, D-recorded)
+fluid_spring	bedrock	by-design		by-design - shared fluid fallback infrastructure (issue #38/#39 line, D-recorded)
 fluid_water_geothermal	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 form_beam	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
 form_block_bamboo	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
@@ -195,11 +195,11 @@ form_tree_sapling	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/
 glass_glow	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 glass	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 grass	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-gt_liquid_body	water_still	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+gt_liquid_body	water_still	by-design		by-design - shared fluid fallback infrastructure (issue #38/#39 line, D-recorded)
 hazel_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-hazel_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-hazel_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-hazel_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+hazel_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+hazel_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+hazel_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 leaves_cd	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 lilypad_glowtus	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -211,14 +211,14 @@ log_b_fireproof	stone	B-review		stone-host family; confirm by-design host lanes 
 log_b	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 log_c_fireproof	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 log_c	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-log_dry_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_dry	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_frozen_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_frozen	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_mossy_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_mossy	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_rotten_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-log_rotten	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+log_dry_top	oak_log_top	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_dry	oak_log	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_frozen_top	oak_log_top	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_frozen	oak_log	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_mossy_top	oak_log_top	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_mossy	oak_log	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_rotten_top	oak_log_top	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
+log_rotten	oak_log	by-design		G06-accepted - world/decor block; G06 merged presentation; final art P12-H04
 longdistpipe_01	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 longdistwire_01	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 machine/autotool/15001	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
@@ -1576,31 +1576,31 @@ machine/transport/27056	iron_block	A-legacy-candidate	assets/gregtech/textures/b
 machine/transport/27500	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
 machine/transport/27506	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
 maple_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-maple_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-maple_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-maple_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_arsenopyrite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_chalcopyrite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_cinnabar	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_cobaltite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_galena	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_kesterite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_molybdenite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_pyrite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_sphalerite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_stannite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_stibnite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_crystal_tetrahedrite	amethyst_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_ancient_debris_raw_ore	ancient_debris+ancient_debris	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_ancient_debris_rock	ancient_debris+ancient_debris	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_basalt_rock	basalt+basalt	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_blackstone_rock	blackstone+blackstone	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_empty	netherrack+netherrack	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_flint	deepslate+deepslate	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_gloomstone_gem	soul_sand+soul_sand	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_glowstone_gem	glowstone+glowstone	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_nether_quartz_gem	nether_quartz_ore+nether_quartz_ore	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-nether_rock_indicator_obsidian_rock	obsidian+obsidian	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+maple_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+maple_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+maple_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+nether_crystal_arsenopyrite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_chalcopyrite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_cinnabar	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_cobaltite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_galena	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_kesterite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_molybdenite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_pyrite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_sphalerite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_stannite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_stibnite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_crystal_tetrahedrite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
+nether_rock_indicator_ancient_debris_raw_ore	ancient_debris+ancient_debris	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_ancient_debris_rock	ancient_debris+ancient_debris	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_basalt_rock	basalt+basalt	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_blackstone_rock	blackstone+blackstone	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_empty	netherrack+netherrack	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_flint	deepslate+deepslate	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_gloomstone_gem	soul_sand+soul_sand	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_glowstone_gem	glowstone+glowstone	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_nether_quartz_gem	nether_quartz_ore+nether_quartz_ore	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_obsidian_rock	obsidian+obsidian	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
 ocean	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 paths	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 peat	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
@@ -1610,8 +1610,8 @@ planks2_fireproof	stone	B-review		stone-host family; confirm by-design host lane
 planks2	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 prismarine_dark	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 prismarine_light	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_adamantium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_aluminium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+rail_adamantium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_ADAMANTIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_ADAMANTIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_aluminium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_ALUMINIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_ALUMINIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
 rail_booster_adamantium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_ADAMANTIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_aluminium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_ALUMINIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_bronze	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_BRONZE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
@@ -1622,7 +1622,7 @@ rail_booster_titanium	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TITANIUM.png
 rail_booster_tungsten	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTEN.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTENCARBIDE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_booster_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_BOOSTER_TUNGSTENSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
-rail_bronze	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+rail_bronze	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_BRONZE.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_BRONZE.png (verified in pinned iconsets); import with SHA provenance at next batch
 rail_detector_adamantium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_ADAMANTIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_aluminium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_ALUMINIUM.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_bronze	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_BRONZE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
@@ -1633,26 +1633,26 @@ rail_detector_titanium	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TITANIUM.p
 rail_detector_tungsten	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTEN.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_tungstencarbide	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTENCARBIDE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 rail_detector_tungstensteel	stone	A-legacy-imported	iconsets/RAIL_DETECTOR_TUNGSTENSTEEL.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
-rail_magnalium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_road	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_stainlesssteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_steel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_titanium	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_tungsten	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_tungstencarbide	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rail_tungstensteel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
+rail_magnalium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_MAGNALIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_MAGNALIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_road	stone	deferred	iconsets/RAIL_ROAD_STRIPE.png | iconsets/RAIL_ROAD_REFLECTOR.png	C1-second defer: two legacy variants (stripe/reflector) - variant mapping needs block-state semantics check at next batch
+rail_stainlesssteel	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_STAINLESSSTEEL.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_STAINLESSSTEEL.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_steel	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_STEEL.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_STEEL.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_titanium	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TITANIUM.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TITANIUM.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_tungsten	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TUNGSTEN.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TUNGSTEN.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_tungstencarbide	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TUNGSTENCARBIDE.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TUNGSTENCARBIDE.png (verified in pinned iconsets); import with SHA provenance at next batch
+rail_tungstensteel	stone	deferred-A-candidate	iconsets/RAIL_STRAIGHT_TUNGSTENSTEEL.png	C1-second defer: plain rail maps to RAIL_STRAIGHT_TUNGSTENSTEEL.png (verified in pinned iconsets); import with SHA provenance at next batch
 rainbowood_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rainbowood_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-rainbowood_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-rainbowood_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+rainbowood_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+rainbowood_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+rainbowood_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 red_clay	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 river_adv	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 river	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rockores	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 rubber_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-rubber_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-rubber_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-rubber_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+rubber_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+rubber_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+rubber_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 sand_basaltic_mineral	stone	A-legacy-imported	iconsets/SAND_BASALT_MAGNETITE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 sand_granitic_mineral	stone	A-legacy-imported	iconsets/SAND_GRANITE_MAGNETITE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
 sand_magnetite	stone	A-legacy-imported	iconsets/SAND_MAGNETITE.png	C1-second imported (byte-identical, SHA in ASSET_PROVENANCE)
@@ -1665,10 +1665,10 @@ spikes_sharp	stone	B-review		stone-host family; confirm by-design host lanes (D0
 spikes_steel	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 spikes_super	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 sticks	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-surface_rock_flint	deepslate+deepslate	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-surface_rock_meteoric_iron_raw_ore	raw_iron_block+raw_iron_block	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-surface_rock_meteoric_iron_rock	iron_ore+iron_ore	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-surface_rock_stone_rock	stone+stone	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+surface_rock_flint	deepslate+deepslate	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+surface_rock_meteoric_iron_raw_ore	raw_iron_block+raw_iron_block	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+surface_rock_meteoric_iron_rock	iron_ore+iron_ore	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+surface_rock_stone_rock	stone+stone	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
 swamp	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 transport/electric_cable/28066	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
 transport/electric_cable/28067	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
@@ -2768,6 +2768,6 @@ transport/rotational_axle/24892	iron_block	A-legacy-candidate	assets/gregtech/te
 transport/rotational_axle/24893	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
 vanillaores_a	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 willow_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-willow_log_top	oak_log_top	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-willow_log	oak_log	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
-willow_sapling	oak_sapling	B-review		tail cluster; most are by-design vanilla hosts (D091/D099/D100/D122 worldgen lanes); confirm at batch
+willow_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+willow_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+willow_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
