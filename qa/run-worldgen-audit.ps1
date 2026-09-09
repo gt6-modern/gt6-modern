@@ -240,6 +240,12 @@ foreach ($label in @('run-a', 'run-b')) {
 if ($first.configuration_digest -ne $second.configuration_digest) {
     throw 'Repeated worldgen configuration digests differ'
 }
+if ($first.configuration_digest -ne $configurationDigest) {
+    throw 'run-a worldgen configuration digest does not match the driver configuration'
+}
+if ($second.configuration_digest -ne $configurationDigest) {
+    throw 'run-b worldgen configuration digest does not match the driver configuration'
+}
 $exactDigestMatch = $first.deterministic_digest -eq $second.deterministic_digest
 
 # Bucket comparison through ORDINAL key sets (see header note).
@@ -373,8 +379,11 @@ if ($AuditMode -eq 'vanilla_baseline') {
 }
 
 $secondTotals = Get-TotalMap $second
-foreach ($key in @($totals.Keys)) {
-    $firstCount = $totals[$key]
+$totalKeys = [System.Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)
+foreach ($key in $totals.Keys) { [void]$totalKeys.Add($key) }
+foreach ($key in $secondTotals.Keys) { [void]$totalKeys.Add($key) }
+foreach ($key in $totalKeys) {
+    $firstCount = if ($totals.ContainsKey($key)) { $totals[$key] } else { [long]0 }
     $secondCount = if ($secondTotals.ContainsKey($key)) { $secondTotals[$key] } else { [long]0 }
     $delta = [Math]::Abs($firstCount - $secondCount)
     $largest = [Math]::Max($firstCount, $secondCount)
@@ -393,6 +402,7 @@ $totalRelativeDelta = $totalDelta / [double]$first.observed_ore_blocks
 $combined = [ordered]@{
     status = 'passed'
     seed = $first.seed
+    configuration_text = $configurationText
     configuration_digest = $first.configuration_digest
     first_deterministic_digest = $first.deterministic_digest
     second_deterministic_digest = $second.deterministic_digest
