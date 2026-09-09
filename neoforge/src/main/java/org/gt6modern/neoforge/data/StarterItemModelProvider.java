@@ -20,8 +20,11 @@ public final class StarterItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
+        // P12-H02 B2-A (T-H02-10): ITEM-kind form icons moved to
+        // FormIconAssetsProvider (project-original shape + tint rule).
         catalog.activeForms().stream()
             .filter(form -> form.kind() != ContentKind.BLOCK)
+            .filter(form -> form.kind() != ContentKind.ITEM)
             .forEach(form -> withExistingParent(form.registryPath(), mcLoc("item/generated"))
                 .texture("layer0", formTexture(form.kind())));
         catalog.standaloneItems().forEach(entry -> withExistingParent(
