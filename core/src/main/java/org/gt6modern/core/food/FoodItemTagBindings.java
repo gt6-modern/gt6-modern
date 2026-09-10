@@ -69,8 +69,33 @@ public final class FoodItemTagBindings {
             "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 440),
         new Binding(NamespacedId.parse("minecraft:beef"), NamespacedId.parse("gt6modern:legacy_oredict/list_allbeefraw"),
             "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 494),
+        new Binding(NamespacedId.parse("minecraft:porkchop"), NamespacedId.parse("gt6modern:legacy_oredict/list_allporkraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 496),
+        new Binding(NamespacedId.parse("minecraft:chicken"), NamespacedId.parse("gt6modern:legacy_oredict/list_allchickenraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 498),
         new Binding(NamespacedId.parse("minecraft:cod"), NamespacedId.parse("gt6modern:legacy_oredict/list_allfishraw"),
-            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 501)
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 501),
+        new Binding(NamespacedId.parse("minecraft:salmon"), NamespacedId.parse("gt6modern:legacy_oredict/list_allfishraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 501),
+        new Binding(NamespacedId.parse("minecraft:tropical_fish"), NamespacedId.parse("gt6modern:legacy_oredict/list_allfishraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 501),
+        new Binding(NamespacedId.parse("minecraft:pufferfish"), NamespacedId.parse("gt6modern:legacy_oredict/list_allfishraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderItemData.java", 501),
+        // LoaderOreDictReRegistrations.java:743/745/747/751 connect the individual raw tags into listAllmeatraw.
+        new Binding(NamespacedId.parse("minecraft:beef"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 743),
+        new Binding(NamespacedId.parse("minecraft:porkchop"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 751),
+        new Binding(NamespacedId.parse("minecraft:chicken"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 745),
+        new Binding(NamespacedId.parse("minecraft:cod"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747),
+        new Binding(NamespacedId.parse("minecraft:salmon"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747),
+        new Binding(NamespacedId.parse("minecraft:tropical_fish"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747),
+        new Binding(NamespacedId.parse("minecraft:pufferfish"), NamespacedId.parse("gt6modern:legacy_oredict/list_allmeatraw"),
+            "legacy-reference/src/main/java/gregapi/load/LoaderOreDictReRegistrations.java", 747)
     );
     private FoodItemTagBindings() {}
     public static List<Binding> all() { return ENTRIES; }

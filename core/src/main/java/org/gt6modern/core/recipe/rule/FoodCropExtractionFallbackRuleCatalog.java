@@ -35,6 +35,8 @@ final class FoodCropExtractionFallbackRuleCatalog {
             int squeezeLine, String squeezeKey, int juiceLine, String juiceKey) {}
     private record Fallback(String name, int remains, int shredChance, int mortarChance,
             boolean suppressMaterialData, int shredLine, String shredKey, int mortarLine, String mortarKey) {}
+    private record Distillation(String name, String fluidIn, long inAmount, String fluidOut,
+            long outAmount, int durationTicks, int line, String sourceKey) {}
 
     private static final List<Extraction> EXTRACTIONS = List.of(
         extraction("cropFlax", "lubricant", 30, 20, item(12100, 1), 3000, 4000,
@@ -62,6 +64,10 @@ final class FoodCropExtractionFallbackRuleCatalog {
         fallback("treeSapling", 2, 6000, 3000, false, 923,
             "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-923-c20-addrecipe1-96899498898beee3",
             924, "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-924-c20-addrecipe1-a5be6bb31f6b7502"));
+    // Crops L338: unconditional cropIvy Distillery route.
+    private static final List<Distillation> DISTILLATIONS = List.of(
+        distillation("cropIvy", "potion_awkward", 750, "potion_poison", 750, 48, 338,
+            "recipes/src-main-java-gregtech-loaders-c-loader_recipes_crops.java-338-c20-addrecipe1-4ac17f2275a1fc8b"));
 
     private FoodCropExtractionFallbackRuleCatalog() {}
 
@@ -78,6 +84,10 @@ final class FoodCropExtractionFallbackRuleCatalog {
                 registry.register(String.format(java.util.Locale.ROOT, "%08d", ordinal++) + "/" + row.name(),
                     row.name(), stack);
             }
+            for (var row : DISTILLATIONS) if (stack.tags().contains(FoodCropRuleCatalog.tag(row.name()))) {
+                registry.register(String.format(java.util.Locale.ROOT, "%08d", ordinal++) + "/" + row.name(),
+                    row.name(), stack);
+            }
         }
         for (var row : EXTRACTIONS) registry.listen("f05_crop_extract_l" + row.squeezeLine(),
             List.of(row.name()), event -> {
@@ -90,6 +100,8 @@ final class FoodCropExtractionFallbackRuleCatalog {
                 addFallback(recipes, sources, event.stack(), event.name(), row, false);
                 addFallback(recipes, sources, event.stack(), event.name(), row, true);
             });
+        for (var row : DISTILLATIONS) registry.listen("f05_crop_distill_l" + row.line(),
+            List.of(row.name()), event -> addDistillation(recipes, sources, event.stack(), event.name(), row));
     }
 
     private static boolean hasReviewedMaterialData(RecipeItemStack input) {
@@ -117,6 +129,27 @@ final class FoodCropExtractionFallbackRuleCatalog {
             mortar ? StarterEnergyTypes.KINETIC_PUSH : StarterEnergyTypes.KINETIC_ROTATION,
             mortar ? row.mortarLine() : row.shredLine(), mortar ? row.mortarKey() : row.shredKey(),
             List.of(item(12100, row.remains())), mortar ? row.mortarChance() : row.shredChance(), List.of());
+    }
+
+    private static void addDistillation(Map<RecipeId, UniversalProcessingRecipe> recipes,
+            Map<RecipeId, FoodRecipeSource> sources, RecipeItemStack input, String name, Distillation row) {
+        String identity = input.itemId().toString().replace(':', '_') + (input.components().isEmpty() ? ""
+            : "_" + java.util.HexFormat.of().formatHex(new java.util.TreeMap<>(input.components()).toString()
+                .getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        RecipeId id = RecipeId.gt6Modern(StarterRecipeMaps.DISTILLERY.value().path() + "/f05_crop_l" + row.line()
+            + "_" + FoodCropRuleCatalog.tag(name).path().replace('/', '_') + "_" + identity);
+        var recipe = new UniversalProcessingRecipe(id, StarterRecipeMaps.DISTILLERY,
+            List.of(new RecipeIngredient(new RecipeItemSelector.Item(input.itemId(), input.components()), 1)),
+            List.of(), List.of(),
+            List.of(new FluidVolume(FluidId.gt6Modern(row.fluidIn()), row.inAmount())),
+            List.of(new FluidVolume(FluidId.gt6Modern(row.fluidOut()), row.outAmount())),
+            row.durationTicks(), new EnergyRequirement(StarterEnergyTypes.HEAT, 16), 0,
+            new RecipeFlags(false, true, true));
+        var previous = recipes.putIfAbsent(id, recipe);
+        if (previous != null && !previous.equals(recipe)) throw new IllegalArgumentException("Conflicting crop distillation " + id);
+        sources.put(id, new FoodRecipeSource(row.sourceKey(),
+            "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Crops.java",
+            Integer.toString(row.line()), "RM.Distillery.addRecipe1", FoodRecipeSource.PINNED_COMMIT));
     }
 
     private static void add(Map<RecipeId, UniversalProcessingRecipe> recipes,
@@ -151,6 +184,10 @@ final class FoodCropExtractionFallbackRuleCatalog {
             boolean suppress, int shredLine, String shredKey, int mortarLine, String mortarKey) {
         return new Fallback(name, remains, shredChance, mortarChance, suppress,
             shredLine, shredKey, mortarLine, mortarKey);
+    }
+    private static Distillation distillation(String name, String fluidIn, long inAmount, String fluidOut,
+            long outAmount, int durationTicks, int line, String sourceKey) {
+        return new Distillation(name, fluidIn, inAmount, fluidOut, outAmount, durationTicks, line, sourceKey);
     }
     private static RecipeItemStack item(int metadata, long count) {
         return new RecipeItemStack(NamespacedId.parse("gt6modern:standalone_multi_item_food_" + metadata),

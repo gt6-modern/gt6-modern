@@ -231,8 +231,9 @@ public final class MachineBlockEntity extends BlockEntity {
         }
         if (basicProcessing != null) {
             basicProcessing.tick(
-                ProcessingRecipeManager.instance().index(),
-                FluidProcessingRecipeManager.instance().index()
+                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                    .index(level.registryAccess()),
+                level.registryAccess()
             );
             return;
         }

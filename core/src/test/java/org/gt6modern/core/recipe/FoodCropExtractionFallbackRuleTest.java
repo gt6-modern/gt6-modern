@@ -33,6 +33,23 @@ class FoodCropExtractionFallbackRuleTest {
     }
 
     @Test
+    void cropIvyAlsoDistillsAwkwardPotionIntoPoisonWithoutSolidOutput() {
+        // Loader_Recipes_Crops.java:338 adds the Distillery route for every cropIvy registration.
+        var input = item("example:cropivy", "cropIvy", 1);
+        var index = new UniversalRecipeIndex(FoodCropRuleCatalog.expand(List.of(input)));
+        var recipe = index.find(StarterRecipeMaps.DISTILLERY, 0, List.of(input),
+            List.of(new FluidVolume(FluidId.gt6Modern("potion_awkward"), 750)),
+            StarterEnergyTypes.HEAT, 16).orElseThrow().recipe();
+        assertEquals(List.of(new FluidVolume(FluidId.gt6Modern("potion_awkward"), 750)),
+            recipe.fluidInputs());
+        assertEquals(List.of(new FluidVolume(FluidId.gt6Modern("potion_poison"), 750)),
+            recipe.fluidOutputs());
+        assertEquals(List.of(), recipe.itemOutputs(), "crop distill route has no solid output");
+        assertEquals(List.of(), recipe.outputChances());
+        assertEquals(48, recipe.durationTicks());
+    }
+
+    @Test
     void genericCropFlowerLeafAndSaplingFallbacksKeepExactRemainCountsAndChances() {
         for (var site : List.of(
                 new Fallback("crop", 1, 9000, 4500),

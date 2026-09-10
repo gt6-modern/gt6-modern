@@ -57,7 +57,10 @@ public record SourceCraftingRecipe(List<String> pattern, Map<String, SourceCraft
         return placement(input).isPresent() ? result.copy() : ItemStack.EMPTY;
     }
     @Override public ItemStack getResultItem(HolderLookup.Provider registries) { return result.copy(); }
-    @Override public boolean canCraftInDimensions(int width, int height) { return width > 0 && height > 0 && width <= 3 && height <= 3; }
+    @Override public boolean canCraftInDimensions(int width, int height) {
+        return width > 0 && height > 0 && width <= 3 && height <= 3
+            && width >= pattern.getFirst().length() && height >= pattern.size();
+    }
     @Override public CraftingBookCategory category() { return CraftingBookCategory.MISC; }
     @Override public RecipeSerializer<?> getSerializer() { return Gt6RecipeSerializers.SOURCE_CRAFTING.get(); }
 
