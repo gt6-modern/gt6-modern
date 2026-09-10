@@ -281,7 +281,7 @@ public final class MachineBlockEntity extends BlockEntity {
             Gt6EnergyHandler receiver = level.getCapability(
                 Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, getBlockPos().relative(facing()), facing().getOpposite()
             );
-            if (receiver != null && receiver.energyType().equals(energyType(entry.energyEmitted()))) {
+            if (receiver != null && receiver.acceptsEnergyType(energyType(entry.energyEmitted()))) {
                 emitted = receiver.receive(new EnergyPacket(energyType(entry.energyEmitted()), offered, 1), false)
                     .acceptedPackets() > 0;
             }
@@ -347,7 +347,7 @@ public final class MachineBlockEntity extends BlockEntity {
     static long probeDemand(java.util.List<Gt6EnergyHandler> receivers, EnergyTypeId emitted) {
         long demand = 0;
         for (Gt6EnergyHandler receiver : receivers) {
-            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            if (receiver == null || !receiver.acceptsEnergyType(emitted)) continue;
             demand += receiver.receive(
                 new EnergyPacket(emitted, 1, PROBE_PACKET_COUNT), true
             ).acceptedPackets();
@@ -367,7 +367,7 @@ public final class MachineBlockEntity extends BlockEntity {
         long remaining = units;
         for (Gt6EnergyHandler receiver : receivers) {
             if (remaining <= 0) break;
-            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            if (receiver == null || !receiver.acceptsEnergyType(emitted)) continue;
             long accepted = receiver.receive(
                 new EnergyPacket(emitted, 1, remaining), false
             ).acceptedPackets();

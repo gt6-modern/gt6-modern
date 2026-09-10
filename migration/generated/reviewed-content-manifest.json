@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-universal",
-  "batchCount": 11,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-universal",
+  "batchCount": 12,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -11,6 +11,7 @@
     "batch-006-potions-fluids",
     "batch-007-food-fluids",
     "batch-014-handler-rules",
+    "batch-017-forming-thermal-wood-vanilla",
     "batch-018-food-crops-potions-materials",
     "batch-018-food-fluids",
     "batch-018-potions-universal"
@@ -22,10 +23,10 @@
   "oreProfileCount": 8,
   "fluidRecipeCount": 246,
   "generalizedRecipeCount": 39,
-  "universalRecipeCount": 374,
+  "universalRecipeCount": 375,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "489ccb100a67c6a3f95e96d3e87c7b1fdb8e1ca20d0a8cc4ea76bb999d9f2843",
+  "payloadDigest": "78da5ff2369b598042fd15fa70a30e65091aaa893d9bca4150a8c3d0643ca1f6",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],

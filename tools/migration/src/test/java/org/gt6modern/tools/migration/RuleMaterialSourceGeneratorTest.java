@@ -44,6 +44,35 @@ class RuleMaterialSourceGeneratorTest {
     }
 
     @Test
+    void lateGenerifyingOverrideIsNotDropped() throws Exception {
+        Path legacy = temporary.resolve("legacy");
+        Path data = legacy.resolve("src/main/java/gregapi/data");
+        Files.createDirectories(data);
+        Files.writeString(data.resolve("TD.java"), "");
+        Files.writeString(data.resolve("ANY.java"), "");
+        Files.writeString(data.resolve("OP.java"), "");
+        Files.writeString(data.resolve("MT.java"), """
+            class MT {
+                Object TitaniumAluminide;
+                static {
+                }
+                public static class TECH {
+                    static void init() {
+                        Oilshale.setGenerifying(MT.STONES.Shale);
+                    }
+                }
+                public static class AFTER {}
+            }
+            """);
+        Path outputRoot = temporary.resolve("output");
+        RuleMaterialSourceGenerator.main(new String[] {legacy.toString(), outputRoot.toString()});
+        String generated = Files.readString(outputRoot.resolve(
+            "core/src/main/resources/org/gt6modern/core/recipe/rule/generated/material-rule-source.tsv"));
+        assertTrue(generated.lines().anyMatch(line ->
+            line.equals("late\tOilshale\tsetGenerifying(MT.STONES.Shale)")));
+    }
+
+    @Test
     void verifyAcceptsCurrentDataAndRejectsStaleDataWithoutWriting() throws Exception {
         Path legacy = temporary.resolve("legacy");
         Path data = legacy.resolve("src/main/java/gregapi/data");

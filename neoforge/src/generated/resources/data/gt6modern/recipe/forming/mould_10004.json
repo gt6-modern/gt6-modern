@@ -1,0 +1,29 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_10000"
+      }
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "   ",
+    " P ",
+    " x "
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_10004"
+  },
+  "source": {
+    "legacyLines": "223",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L223#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

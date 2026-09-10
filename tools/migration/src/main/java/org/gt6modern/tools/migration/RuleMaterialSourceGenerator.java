@@ -64,7 +64,7 @@ public final class RuleMaterialSourceGenerator {
             var mutation = Pattern.compile("^\\s*([A-Za-z_][\\w.]*)\\s*\\.(.*);\\s*$").matcher(line);
             if (!mutation.matches()) continue;
             String calls = mutation.group(2);
-            if (!Pattern.compile("\\b(put|remove|setCrushing|setDensity|setSmelting|setSolidifying|setOreMultiplier|heat|qual|steal|addAlloyingRecipe)\\s*\\(")
+            if (!Pattern.compile("\\b(put|remove|setCrushing|setDensity|setSmelting|setSolidifying|setOreMultiplier|setGenerifying|heat|qual|steal|addAlloyingRecipe)\\s*\\(")
                     .matcher(calls).find()) continue;
             // The two Glowstone-loop calls are separately expanded after ANY initialization.
             String kind = calls.contains("tMat") ? "late-glowstone" : phase;

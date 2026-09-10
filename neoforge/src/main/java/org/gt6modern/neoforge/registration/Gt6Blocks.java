@@ -24,6 +24,11 @@ import org.gt6modern.neoforge.machine.FluidNozzleBlock;
 import org.gt6modern.neoforge.machine.FluidFunnelBlock;
 import org.gt6modern.neoforge.machine.FluidCapNozzleBlock;
 import org.gt6modern.neoforge.machine.MachineBlock;
+import org.gt6modern.neoforge.machine.MortarBlock;
+import org.gt6modern.neoforge.machine.ToolAnvilBlock;
+import org.gt6modern.neoforge.machine.ToolCraftingTableBlock;
+import org.gt6modern.neoforge.machine.ToolSmelteryBlock;
+import org.gt6modern.neoforge.machine.AutoToolBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.CeramicJugBlock;
@@ -535,6 +540,72 @@ public final class Gt6Blocks {
                 ) : isTreeHole(entry) ? new org.gt6modern.neoforge.block.TreeHoleBlock(
                     BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
                     org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
+                ) : org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.handles(entry)
+                    ? new org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock(
+                        BlockBehaviour.Properties.of()
+                            .strength(
+                                parseFloat(entry.hardness(), 4.0F),
+                                parseFloat(entry.resistance(), 6.0F)
+                            )
+                            .sound(SoundType.METAL),
+                        entry
+                    ) : entry.family() == MachineFamily.AUTOTOOL ? new AutoToolBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
+                ) : (entry.legacyClass().equals("MultiTileEntityAdvancedCraftingTable")
+                    || entry.legacyClass().equals("MultiTileEntityChargingCraftingTable")) ? new ToolCraftingTableBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
+                ) : entry.legacyClass().equals("MultiTileEntityCoin") ? new org.gt6modern.neoforge.machine.ToolCoinBlock(
+                    BlockBehaviour.Properties.of().strength(1.0F).sound(SoundType.METAL).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntityMold") ? new org.gt6modern.neoforge.machine.ToolMoldBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntityBasin") ? new org.gt6modern.neoforge.machine.ToolBasinBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntityFaucet") ? new org.gt6modern.neoforge.machine.ToolFaucetBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntitySmeltery") ? new ToolSmelteryBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 5.0F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntityAnvil") ? new ToolAnvilBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.ANVIL).noOcclusion(), entry
+                ) : entry.legacyClass().equals("MultiTileEntityMoldCoinage") ? new org.gt6modern.neoforge.machine.ToolCoinageBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntitySiftingTable") ? new org.gt6modern.neoforge.machine.ToolSiftingBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.WOOD).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntityJuicer") ? new org.gt6modern.neoforge.machine.ToolJuicerBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL).noOcclusion()
+                ) : (entry.legacyClass().equals("MultiTileEntityMixingBowl")
+                    || entry.legacyClass().equals("MultiTileEntityMixingBowlTable"))
+                    ? new org.gt6modern.neoforge.machine.ToolMixingBowlBlock(
+                        BlockBehaviour.Properties.of()
+                            .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 5.0F))
+                            .sound(SoundType.STONE).noOcclusion(), entry
+                ) : entry.legacyClass().equals("MultiTileEntityGrindStone") ? new org.gt6modern.neoforge.machine.ToolGrindstoneBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.STONE).noOcclusion()
+                ) : entry.legacyClass().equals("MultiTileEntityMortar") ? new MortarBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.STONE).noOcclusion()
                 ) : new MachineBlock(
                     BlockBehaviour.Properties.of()
                         .strength(
@@ -822,8 +893,18 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())
                 ? Gt6Registries.BLOCKS.register(id.getPath(), org.gt6modern.neoforge.block.CatalogBaleBlock::new)
-                : Gt6Registries.BLOCKS.registerSimpleBlock(id.getPath(),
-                    BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE));
+                : org.gt6modern.neoforge.block.LegacyGrassVariantBlock.handles(id.getPath())
+                    ? Gt6Registries.BLOCKS.register(id.getPath(), org.gt6modern.neoforge.block.LegacyGrassVariantBlock::create)
+                : org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())
+                    ? Gt6Registries.BLOCKS.register(id.getPath(),
+                        () -> org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.create(id.getPath()))
+                : org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
+                    ? Gt6Registries.BLOCKS.register(id.getPath(),
+                        () -> org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.create(id.getPath()))
+                : Gt6Registries.BLOCKS.registerSimpleBlock(
+                    id.getPath(),
+                    BlockBehaviour.Properties.of().strength(2.0F, 6.0F).sound(SoundType.STONE)
+                );
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate catalog standalone Block: " + id);
             }

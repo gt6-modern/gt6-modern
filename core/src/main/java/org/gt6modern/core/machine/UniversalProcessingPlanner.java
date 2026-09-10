@@ -28,7 +28,7 @@ public final class UniversalProcessingPlanner {
         return new UniversalProcessingRecipe(recipe.id(),recipe.recipeMapId(),recipe.itemInputs(),recipe.itemOutputs(),
             recipe.outputChances(),recipe.fluidInputs(),recipe.fluidOutputs(),recipe.durationTicks(),
             new org.gt6modern.core.recipe.EnergyRequirement(config.acceptedEnergyType(),recipe.energy().unitsPerTick()),
-            recipe.specialValue(),recipe.flags(),recipe.selector());
+            recipe.specialValue(),recipe.flags(),recipe.selector(),recipe.energyProfile());
     }
     public static int maximumBatch(BasicProcessingConfig config, UniversalProcessingRecipe recipe,
             List<RecipeItemStack> items, List<FluidVolume> fluids) {
@@ -37,6 +37,7 @@ public final class UniversalProcessingPlanner {
         java.util.Objects.requireNonNull(items);
         java.util.Objects.requireNonNull(fluids);
         if (!config.recipeMapId().equals(recipe.recipeMapId())) throw new IllegalArgumentException("Wrong recipe map");
+        if (!recipe.energyProfile().isStandard()) return 0;
         long rate=recipe.energy().unitsPerTick();
         if (rate>0 && !recipe.energy().energyType().equals(config.acceptedEnergyType())) return 0;
         if (!config.timeUnit() && rate>config.maximumInputUnits()) return 0;
@@ -91,7 +92,7 @@ public final class UniversalProcessingPlanner {
             Math.multiplyExact(input.itemCount(),batch),input.returnContainer())).toList();
         var scaled=new UniversalProcessingRecipe(recipe.id(),recipe.recipeMapId(),scaledInputs,recipe.itemOutputs(),
             recipe.outputChances(),scaleFluids(recipe.fluidInputs(),batch),recipe.fluidOutputs(),recipe.durationTicks(),
-            recipe.energy(),recipe.specialValue(),recipe.flags(),recipe.selector());
+            recipe.energy(),recipe.specialValue(),recipe.flags(),recipe.selector(),recipe.energyProfile());
         return UniversalRecipeMatcher.match(scaled,items,fluids);
     }
     private static List<FluidVolume> scaleFluids(List<FluidVolume> fluids,int batch) {

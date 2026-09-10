@@ -376,13 +376,15 @@ schema-1 basic shells used a generic emitted-heat placeholder even for non-HU
 machines; that mismatched energy is dropped on migration instead of being
 silently converted into KU/EU/RU.
 
-T113 audits UI reuse at the end of the first vertical slice. Only
-`CrusherScreen` is a real modern container screen; the Bronze Steam Engine has
-no menu and is not given one merely to manufacture a second example. Therefore
-there is currently no shared machine-screen superclass or widget library.
-`verifyMachineUiExtractionGate` fails `check` when the screen inventory changes,
-forcing the next real UI to compare its layout, progress, tank and energy needs
-against the Crusher before any reusable contract is extracted.
+T113 audits UI reuse at the end of the first vertical slice. `CrusherScreen` and
+`ToolCraftingTableScreen` are the two reviewed modern container screens; the
+former presents process progress and energy, while the latter presents a
+variable source/storage slot grid. That comparison proves no shared GT6 widget
+contract beyond Minecraft's container-screen lifecycle, so there is currently
+no shared machine-screen superclass or widget library. The Bronze Steam Engine
+still has no invented menu. `verifyMachineUiExtractionGate` fails `check` when
+the reviewed screen inventory changes, forcing another comparison of layout,
+progress, tank and energy needs before any reusable contract is extracted.
 
 Separate:
 - processing rules;

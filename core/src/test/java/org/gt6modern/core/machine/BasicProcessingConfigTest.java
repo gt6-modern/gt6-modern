@@ -62,6 +62,18 @@ class BasicProcessingConfigTest {
     }
 
     @Test
+    void pressureWasherCatalogSpellingNormalizesToLoadedRecipeMap() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING)
+            .stream()
+            .filter(candidate -> candidate.recipeMapId().equals("gt6modern:recipe_map/pressurewasher"))
+            .findFirst()
+            .orElseThrow();
+
+        assertEquals("gt6modern:pressure_washer",
+            BasicProcessingConfig.fromCatalog(entry).recipeMapId().toString());
+    }
+
+    @Test
     void everyLoadedFluidOnlyRecipeHasACompatibleBasicMachineConsumer() {
         java.util.List<FluidProcessingRecipe> recipes = StarterFluidProcessingRecipes.all();
         java.util.List<FluidProcessingRecipe> originalRecipes = recipes.stream()

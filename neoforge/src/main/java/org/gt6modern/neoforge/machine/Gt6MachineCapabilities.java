@@ -27,6 +27,32 @@ public final class Gt6MachineCapabilities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BOILER_TANK),
             MachineBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.TOOL_JUICER.get(), (juicer, side) -> juicer.fluidHandler());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.TOOL_MIXING_BOWL.get(), ToolMixingBowlBlockEntity::fluidHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.TOOL_MOLD.get(), ToolMoldBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.TOOL_BASIN.get(), ToolMoldBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.TOOL_MOLD.get(), ToolMoldBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.TOOL_BASIN.get(), ToolMoldBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.TOOL_MOLD.get(), ToolMoldBlockEntity::itemHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.TOOL_BASIN.get(), ToolMoldBlockEntity::itemHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.TOOL_COINAGE.get(), ToolCoinageBlockEntity::itemHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.TOOL_SMELTERY.get(), ToolSmelteryBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.AUTO_TOOL.get(), AutoToolBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::itemHandler);
         event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),

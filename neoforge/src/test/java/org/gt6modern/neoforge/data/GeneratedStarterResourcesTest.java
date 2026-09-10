@@ -15,6 +15,8 @@ import java.nio.charset.StandardCharsets;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
 import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
@@ -26,6 +28,8 @@ import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
 import org.gt6modern.neoforge.recipe.FluidProcessingRecipeJson;
 import org.gt6modern.core.recipe.generated.GeneratedReviewedUniversalRecipes;
+import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
 import org.gt6modern.core.content.CompleteContentCatalog;
@@ -453,8 +457,24 @@ class GeneratedStarterResourcesTest {
         for (var block : catalog.standaloneBlocks()) {
             String id = "gt6modern:" + block.registryPath();
             assertNotNull(loadJson("/assets/gt6modern/models/item/" + block.registryPath() + ".json"));
-            assertNotNull(loadJson("/assets/gt6modern/models/block/" + block.registryPath() + ".json"));
-            assertNotNull(loadJson("/assets/gt6modern/blockstates/" + block.registryPath() + ".json"));
+            JsonObject blockstate = loadJson("/assets/gt6modern/blockstates/" + block.registryPath() + ".json");
+            if (java.util.Set.of(
+                    "asphalt", "glass", "glass_glow", "grass",
+                    "asphalt_slab", "glass_slab", "glass_glow_slab", "cfoam_slab",
+                    "concrete_slab", "concrete_reinforced_slab"
+                ).contains(block.registryPath())) {
+                var variants = blockstate.getAsJsonObject("variants");
+                assertFalse(variants.isEmpty(), "Variant carrier must publish at least one model: " + id);
+                for (var variant : variants.entrySet()) {
+                    ResourceLocation model = ResourceLocation.parse(
+                        variant.getValue().getAsJsonObject().get("model").getAsString()
+                    );
+                    assertNotNull(loadJson("/assets/" + model.getNamespace() + "/models/"
+                        + model.getPath() + ".json"));
+                }
+            } else {
+                assertNotNull(loadJson("/assets/gt6modern/models/block/" + block.registryPath() + ".json"));
+            }
             assertNotNull(loadJson("/data/gt6modern/loot_table/blocks/" + block.registryPath() + ".json"));
             assertTagContains("item", tagPath(block.commonTag()), id);
             assertTagContains(
@@ -940,12 +960,27 @@ class GeneratedStarterResourcesTest {
     void everyReviewedUniversalRecipeHasEquivalentGeneratedData() throws IOException {
         var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         var reviewed = GeneratedReviewedUniversalRecipes.all();
-        assertEquals(374, reviewed.size(), "The frozen batch018 universal snapshot must be complete");
+        var adapter = new ItemStackRecipeAdapter();
+        assertEquals(375, reviewed.size(), "The reviewed universal snapshot must be complete");
         for (var expected : reviewed) {
             String resourcePath = "/data/" + expected.id().value().namespace()
                 + "/gt6modern/universal_recipes/" + expected.id().value().path() + ".json";
+            var runtimeExpected = expected;
+            if (expected.id().toString().equals("gt6modern:mortar/vanilla_gravel_to_flint")) {
+                assertEquals(1, expected.itemOutputs().size());
+                var rawOutput = expected.itemOutputs().getFirst();
+                assertEquals("minecraft:flint", rawOutput.itemId().toString());
+                assertEquals(1L, rawOutput.itemCount());
+                assertTrue(rawOutput.tags().isEmpty());
+                assertTrue(rawOutput.components().isEmpty());
+                assertTrue(rawOutput.componentPatch().added().isEmpty());
+                assertTrue(rawOutput.componentPatch().removed().isEmpty());
+                assertTrue(rawOutput.materialForm().isEmpty());
+                runtimeExpected = withOutputs(expected, java.util.List.of(adapter.toRecipeInput(
+                    new ItemStack(Items.FLINT, 1), registries).orElseThrow()));
+            }
             assertEquals(
-                expected,
+                runtimeExpected,
                 UniversalProcessingRecipeJson.decode(
                     ResourceLocation.parse(expected.id().toString()),
                     loadJson(resourcePath),
@@ -953,6 +988,15 @@ class GeneratedStarterResourcesTest {
                 )
             );
         }
+    }
+
+    private static UniversalProcessingRecipe withOutputs(
+            UniversalProcessingRecipe recipe,
+            java.util.List<org.gt6modern.core.recipe.RecipeItemStack> outputs) {
+        return new UniversalProcessingRecipe(recipe.id(), recipe.recipeMapId(),
+            recipe.itemInputs(), outputs, recipe.outputChances(), recipe.fluidInputs(),
+            recipe.fluidOutputs(), recipe.durationTicks(), recipe.energy(),
+            recipe.specialValue(), recipe.flags(), recipe.selector(), recipe.energyProfile());
     }
 
     private static JsonObject loadJson(String path) throws IOException {

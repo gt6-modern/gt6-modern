@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 709,
-  "progressionModeledRecipeTotal": 664,
+  "migratedRecipeTotal": 710,
+  "progressionModeledRecipeTotal": 665,
   "runtimeCarrierCount": 1,
   "runtimeRuleCount": 45,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 660,
+  "unreachableRecipeCount": 661,
   "progressionUnmodeledRuntimeRuleCount": 45,
   "assumptions": {
     "initialItems": {
@@ -30,7 +30,7 @@
     }
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 657,
+    "no-producer": 658,
     "unreachable-producers": 512
   },
   "deadEndCount": 5,
@@ -2956,6 +2956,19 @@
         },
         {
           "input": "fluid:gt6modern:milk",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "gt6modern:mortar/vanilla_gravel_to_flint": {
+      "batch": "batch-017-forming-thermal-wood-vanilla",
+      "recipeMap": "gt6modern:mortar",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java L681",
+      "blockingInputs": [
+        {
+          "input": "item:minecraft:gravel",
           "status": "no-producer",
           "producerRecipes": []
         }

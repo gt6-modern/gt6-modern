@@ -9,5 +9,8 @@ import org.gt6modern.core.energy.EnergyTypeId;
 public interface Gt6EnergyHandler {
     EnergyTypeId energyType();
 
+    /** Existing single-family handlers retain their exact admission by default. */
+    default boolean acceptsEnergyType(EnergyTypeId offered) { return energyType().equals(offered); }
+
     EnergyReception receive(EnergyPacket packet, boolean simulate);
 }

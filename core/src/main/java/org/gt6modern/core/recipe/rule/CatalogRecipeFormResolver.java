@@ -5,8 +5,13 @@ import java.util.Optional;
 import java.util.Map;
 import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.form.MaterialFormId;
+import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
+import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.transport.CompleteTransportCatalog;
@@ -15,6 +20,26 @@ import org.gt6modern.core.transport.TransportKind;
 /** Actual catalog form descriptors, including source-owned native electric-wire targets. */
 public final class CatalogRecipeFormResolver {
     private CatalogRecipeFormResolver() {}
+
+    /** Input-only bridge for starter material forms that are not content-catalog outputs. */
+    public static Optional<RecipeItemSelector> resolveInputSelector(
+            MaterialId material, String modernFormPath, long count) {
+        java.util.Objects.requireNonNull(material);
+        java.util.Objects.requireNonNull(modernFormPath);
+        if (count <= 0) throw new IllegalArgumentException("Nonpositive catalog form count");
+        var starterMaterial = Catalogs.STARTER_MATERIALS.get(material);
+        var starterForm = Catalogs.STARTER_FORMS.get(MaterialFormId.gt6Modern(modernFormPath));
+        Optional<RecipeItemSelector> starterSelector = starterMaterial.flatMap(actualMaterial ->
+            starterForm.filter(form -> form.supports(actualMaterial))
+                .<RecipeItemSelector>map(form -> new RecipeItemSelector.Material(
+                    new MaterialFormVariant(actualMaterial, form)
+                ))
+        );
+        if (starterSelector.isPresent()) return starterSelector;
+        return resolve(material, modernFormPath, count).map(stack ->
+            new RecipeItemSelector.Item(stack.itemId(), stack.components()));
+    }
+
     public static Optional<RecipeItemStack> resolve(MaterialId material, String modernFormPath, long count) {
         java.util.Objects.requireNonNull(material);
         java.util.Objects.requireNonNull(modernFormPath);
@@ -36,5 +61,9 @@ public final class CatalogRecipeFormResolver {
     private static final class Catalogs {
         private static final CompleteContentCatalog CONTENT=CompleteContentCatalog.loadDefault();
         private static final CompleteTransportCatalog TRANSPORT=CompleteTransportCatalog.loadDefault();
+        private static final org.gt6modern.core.material.MaterialRegistry STARTER_MATERIALS =
+            StarterMaterials.createRegistry();
+        private static final org.gt6modern.core.form.MaterialFormRegistry STARTER_FORMS =
+            StarterMaterialForms.createRegistry();
     }
 }
