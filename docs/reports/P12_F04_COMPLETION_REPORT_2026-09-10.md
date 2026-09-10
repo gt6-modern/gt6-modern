@@ -2,7 +2,18 @@
 
 ## Task
 
-Complete `P12-F04`, the reviewed forming/native/material-rule package, in the atomic E04 + F04 runnable publication built on the F05 `b4079dc` baseline. Preserve source identity and conditional availability; publish the required NeoForge carriers and generated resources without inventing unavailable legacy inventory identities. E04 and F04 retain separate capability ownership, source denominators and completion reports even though they are submitted in one PR.
+Status: **PARTIAL — under review, changes requested (2026-09-11)**. The original 2026-09-10 completion claim below is preserved as a historical snapshot of the b49 candidate and is **not** current-head acceptance. Not all review findings are resolved.
+
+Original claim: Complete `P12-F04`, the reviewed forming/native/material-rule package, in the atomic E04 + F04 runnable publication built on the F05 `b4079dc` baseline. Preserve source identity and conditional availability; publish the required NeoForge carriers and generated resources without inventing unavailable legacy inventory identities. E04 and F04 retain separate capability ownership, source denominators and completion reports even though they are submitted in one PR.
+
+## 2026-09-11 review followup
+
+- Published `75783dc9a` scope: capacity/dimensions/faucet corrections — full gate GREEN.
+- This followup includes EmptySlot, manual worn-break, per-item output chances, fixed Vanilla F04 domain registration, and native Lava corrections.
+- First 4 GameTests GREEN; per-item output-chance RED 2/2, then final combined 6/6 GameTests GREEN in 3m6s.
+- The original full 763-test gate had 3 legitimate fixture collisions (test gravel input matched the real `source_0681` gravel→flint mortar recipes); the barrier fixture preserves rollback/cache checks, and the final test build is GREEN in 7m56s (56 tasks: 9 executed, 47 up-to-date).
+- Not closed: runtime publication of the remaining other/wood executable catalogs. The fixed Vanilla F04 domain is not ALL-F04 completion; no full source parity claim is made.
+- The Validation section below is the 2026-09-10 historical snapshot, not current head acceptance.
 
 ## Changed
 

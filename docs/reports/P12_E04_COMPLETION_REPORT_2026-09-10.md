@@ -4,7 +4,16 @@
 
 `P12-E04 — Complete manual and automatic tool machines`
 
-Status: **E04+F04 joint production candidate has passed the complete 206-GameTest gate and the final joint full build**. E04 is complete within the authorized atomic E04+F04 review PR. F08 remains a separate PR with its own final gate.
+Status: **PARTIAL — under review, changes requested (2026-09-11)**. The original 2026-09-10 status below claimed the complete 206-GameTest gate and final joint build; that claim is preserved in this report as a historical snapshot of the b49 candidate and is **not** current-head acceptance. Not all review findings are resolved.
+
+## 2026-09-11 review followup
+
+- Published `75783dc9a` scope: capacity/dimensions/faucet corrections — full gate GREEN.
+- This followup includes EmptySlot, manual worn-break, per-item output chances, fixed Vanilla F04 domain, and native Lava corrections.
+- First 4 GameTests GREEN; per-item output-chance RED 2/2, then final combined 6/6 GameTests GREEN in 3m6s.
+- The original full 763-test gate had 3 legitimate fixture collisions (test gravel input matched the real `source_0681` gravel→flint mortar recipes); the barrier fixture preserves rollback/cache checks, and the final test build is GREEN in 7m56s (56 tasks: 9 executed, 47 up-to-date).
+- Not closed: remaining side/bending mapping and fatigue suggestions.
+- The Validation section below is the 2026-09-10 historical snapshot, not current head acceptance.
 
 E04 owns 214 approved identities across 16 legacy classes: 204 `tool_machine` identities and 10 `autotool` identities. The 16 classes are Anvil, Basin, Faucet, Mold, Smeltery, Mortar, GrindStone, Juicer, MixingBowl, MixingBowlTable, MoldCoinage, SiftingTable, AdvancedCraftingTable, ChargingCraftingTable, AutoToolHammer and AutoToolIgniter. The automatic denominator is exactly four Hammer plus six Igniter variants; no seventeenth source class was invented.
 

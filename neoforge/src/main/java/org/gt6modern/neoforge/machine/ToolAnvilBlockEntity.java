@@ -84,7 +84,9 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         var adapter = new ItemStackRecipeAdapter();
         var inputs = new java.util.ArrayList<org.gt6modern.core.recipe.RecipeItemStack>();
         for (int slot = 0; slot < 2; slot++) {
-            var input = adapter.toRecipeInput(inventory.getStackInSlot(slot), level.registryAccess());
+            var stack = inventory.getStackInSlot(slot);
+            if (stack.isEmpty()) { inputs.add(org.gt6modern.core.recipe.RecipeItemStack.emptySlot()); continue; }
+            var input = adapter.toRecipeInput(stack, level.registryAccess());
             if (input.isEmpty()) return;
             inputs.add(input.get());
         }
@@ -104,9 +106,10 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         var prepared = org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.prepareUse(
             tool, "hammer", actionWork, level.random);
         if (prepared.isEmpty()) return;
-        var outputs = new java.util.ArrayList<ItemStack>();
-        try { for (var output : match.recipe().itemOutputs()) outputs.add(adapter.toMinecraftOutput(output, level.registryAccess())); }
+        var resolved = new java.util.ArrayList<ItemStack>();
+        try { for (var output : match.recipe().itemOutputs()) resolved.add(adapter.toMinecraftOutput(output, level.registryAccess())); }
         catch (RuntimeException invalid) { return; }
+        var outputs = rolledOutputs(match.recipe(), resolved);
         for (var allocation : match.itemAllocations()) {
             ItemStack stack = inventory.getStackInSlot(allocation.slotIndex());
             if (allocation.consumedCount() > stack.getCount()) return;
@@ -115,8 +118,54 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         for (ItemStack output : outputs) if (!player.addItem(output.copy())) Block.popResource(level, worldPosition.above(), output.copy());
         org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.write(tool, prepared.orElseThrow());
         durability -= actionWork;
+        if (durability <= 0) breakWornAnvil();
         player.causeFoodExhaustion(work / 5000.0F);
         setChanged();
+    }
+
+    /**
+     * Legacy MultiTileEntityAnvil.java127 drops {@code mMaterial.mTargetSmashing} scraps. Every
+     * registered anvil material keeps OreDictMaterial.java288's identity default: MT.java only
+     * overrides smashing for WoodTreated/WoodPolished/Ceramic/Brick/Porcelain/IronMagnetic/
+     * SteelMagnetic/NeodymiumMagnetic/TungstenSintered/RefinedGlowstone/RefinedObsidian/RefinedIron,
+     * and the ANY.Steel/BlackSteel/BlueSteel/RedSteel/W aliases copy the identity smashing of their
+     * concrete MT material (ANY.java120-124), which the catalog maps to the entry's material id.
+     */
+    private void breakWornAnvil() {
+        var material = org.gt6modern.core.material.MaterialId.parse(
+            ((ToolAnvilBlock) getBlockState().getBlock()).entry().materialId());
+        Block.popResource(level, worldPosition, org.gt6modern.neoforge.item.MaterialFormStacks.create(
+            material, "scrap_gt", 48 + level.random.nextInt(16)));
+        level.removeBlock(worldPosition, false);
+    }
+
+    /**
+     * Modern chance contract (ToolRecipeTransaction.java69-88): 10000 guarantees the full
+     * count without RNG, 0 skips it without RNG, and a partial 1..9999 rolls per resolved
+     * output item (legacy Recipe.java749-766 rolls per item, not per output stack).
+     * Every output is resolved and allocation-validated before any consumption; rolling
+     * only decides which resolved stacks are emitted.
+     */
+    private java.util.List<ItemStack> rolledOutputs(org.gt6modern.core.recipe.UniversalProcessingRecipe recipe,
+            java.util.List<ItemStack> resolved) {
+        var chances = recipe.outputChances();
+        var rolled = new java.util.ArrayList<ItemStack>();
+        for (int index = 0; index < resolved.size(); index++) {
+            int chance = chances.get(index);
+            var stack = resolved.get(index);
+            if (chance >= 10000) { rolled.add(stack); continue; }
+            if (chance <= 0) continue;
+            int kept = 0;
+            for (int item = 0; item < stack.getCount(); item++) {
+                if (level.random.nextInt(10000) < chance) kept++;
+            }
+            if (kept > 0) {
+                var produced = stack.copy();
+                produced.setCount(kept);
+                rolled.add(produced);
+            }
+        }
+        return rolled;
     }
 
     long hammerAutomatically(long availableToolWork) {
@@ -124,7 +173,9 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         var adapter = new ItemStackRecipeAdapter();
         var inputs = new java.util.ArrayList<org.gt6modern.core.recipe.RecipeItemStack>();
         for (int slot = 0; slot < 2; slot++) {
-            var input = adapter.toRecipeInput(inventory.getStackInSlot(slot), level.registryAccess());
+            var stack = inventory.getStackInSlot(slot);
+            if (stack.isEmpty()) { inputs.add(org.gt6modern.core.recipe.RecipeItemStack.emptySlot()); continue; }
+            var input = adapter.toRecipeInput(stack, level.registryAccess());
             if (input.isEmpty()) return 0;
             inputs.add(input.get());
         }
@@ -139,12 +190,13 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
                 match.recipe().durationTicks(), match.recipe().energy().unitsPerTick());
             actionWork = org.gt6modern.core.machine.tool.ToolAnvilRules.actionWork(work, 1, 1);
         } catch (ArithmeticException invalid) { return 0; }
-        var outputs = new java.util.ArrayList<ItemStack>();
+        var resolved = new java.util.ArrayList<ItemStack>();
         try {
             for (var output : match.recipe().itemOutputs()) {
-                outputs.add(adapter.toMinecraftOutput(output, level.registryAccess()));
+                resolved.add(adapter.toMinecraftOutput(output, level.registryAccess()));
             }
         } catch (RuntimeException invalid) { return 0; }
+        var outputs = rolledOutputs(match.recipe(), resolved);
         for (var allocation : match.itemAllocations()) {
             if (allocation.consumedCount() > inventory.getStackInSlot(allocation.slotIndex()).getCount()) return 0;
         }
@@ -153,6 +205,7 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         }
         for (ItemStack output : outputs) Block.popResource(level, worldPosition.above(), output.copy());
         durability -= actionWork;
+        if (durability <= 0) breakWornAnvil();
         setChanged();
         return actionWork;
     }
