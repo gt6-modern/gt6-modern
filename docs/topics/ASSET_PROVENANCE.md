@@ -126,3 +126,57 @@ The pinned GT6 license files are available under `legacy-reference/`:
 
 - `LICENSE.assets` and `COPYING.assets`: CC0 1.0 default asset terms.
 - `LICENSE.logos` and `COPYING.logos`: CC BY-NC 4.0 logo terms.
+
+## P12-H02 complete material/standalone/fluid import — directory aggregation (2026-09-11 follow-up)
+
+Pinned source revision: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`
+(verified read-only: the `Y:/repo/legacy-reference` checkout HEAD equals this
+commit). Path bases: in the table, legacy source paths are relative to the legacy
+repository's `src/main/resources`, and every modern destination path is relative
+to `neoforge/src/main/resources/assets/gt6modern`.
+
+License status: the source `LICENSE.assets` / `COPYING.assets` establishes only a
+non-logo CC0 1.0 default, and `LICENSE.logos` / `COPYING.logos` is CC BY-NC 4.0
+for logo and logo-derivative files. That default does **not** stand in for
+screening. Per-path logo detection and license-exception screening for this
+import has **not** been completed, so no row below is asserted as logo-free or as
+free of third-party/other-license bytes, and review finding B1 cannot be closed
+on this document. Every row's license is therefore **待核实** until that screening
+is done.
+
+This is a directory-level aggregation. AGENTS.md does **not** explicitly
+authorize directory-level aggregation; this PR's reviewer permitted it for this
+import on the condition that every file in a directory share one
+source/revision/license. The table records only what is provable from the
+repository's own locks/generators plus a read-only legacy `ls-tree` listing. Rows
+marked **待核实** are NOT proven at file granularity and must not be treated as
+verified. No file in this import was hashed and no PNG was visually inspected
+during this follow-up.
+
+| Destination directory (under `neoforge/src/main/resources/assets/gt6modern`) | Legacy source directory (3703e403, under legacy `src/main/resources`) | Dest/source count | Case & rename rule | Evidence | License / logo boundary |
+|---|---|---|---|---|---|
+| `textures/item/material_family/<set>/` (41 sets) | `assets/gregtech/textures/items/materialicons/<SET>/` | 210/set | `<SET>` uppercased → lowercase `<set>`; leaf file names are unified-lowercased with **no** word splitting (`dustSmall`→`dustsmall`, `dustTiny`→`dusttiny`, `crushedPurified`→`crushedpurified`); `_OVERLAY`→`_overlay` | legacy listing shows exactly the 41 uppercase set dirs; `StarterMaterialTextureCatalog.legacyTextureName`/`itemTexture`; `MaterialFormVisuals`; root `git ls-tree` check `METALLIC/dustSmall.png`→`metallic/dustsmall.png` (overlay only lowercased). The pre-existing three-family (`metallic`/`copper`/`shiny`) SHA-256 locks are **not** proof of this 41-family mapping | **待核实** |
+| `textures/block/material_family/<set>/` | `assets/gregtech/textures/blocks/materialicons/<SET>/` | per-file **待核实** | same `<SET>` lowercase rule; ore-mask leaf names unified-lowercased with no splitting | legacy listing shows the same 41 set dirs; `StarterMaterialTextureCatalog.oreTexture`; 3 masks already recorded above (T110/D058) | **待核实** |
+| `textures/item/legacy/standalone/gt.multiitem.<class>/` | `assets/gregtech/textures/items/gt.multiitem.<class>/` | technological 322/330, food 271/272, bottles 218/221; books/cans **待核实** | directory name unchanged; leaf names are decimal metadata IDs | `StandaloneMetaItemTextures.base` class→dir map (Loader_Items.java:41-46) | **待核实** |
+| `textures/block/legacy/standalone/iconsets/` | `assets/gregtech/textures/blocks/iconsets/` | 324/399 | leaf file names lowercased only | `StandaloneBlockVisuals.icon()` (`.toLowerCase(Locale.ROOT)`); `CompleteStandaloneBlockPresentationTest`, `StandaloneBlockVisualsTest`; CLAY/GLOWTUS rows above | **待核实** |
+| `textures/block/legacy/standalone/fluids/` and `textures/block/fluid/source/` | `assets/gregtech/textures/blocks/fluids/` | 497/686 | source id preserved; selection is catalog-driven, not a rename | `LegacyFluidPresentationCatalogGenerator.SOURCE_TEXTURES`; INPUT `migration/generated/fluid-catalog.json`; `FluidPresentationCatalog` | **待核实** |
+| `textures/armor/legacy/hazard_<set>/` and `textures/item/legacy/armor/hazard_<set>/` (6 sets) | `assets/gregtech/textures/armor/hazard_<set>/` and `assets/gregtech/textures/items/armor/hazard_<set>/` | 6 sets ×4 slots | insert `legacy/` segment; legacy `insect` → modern `insects`; slot by ordinal 0..3 | legacy listing shows both `textures/armor/hazard_*` and `textures/items/armor/hazard_*`; `StandaloneMetaItemTextures` (insect→insects); `CompletePresentationResourcesTest`; `CatalogHazmatArmorItem` maps item path → `textures/armor/legacy/...` | **待核实** |
+| `textures/item/legacy/tool/iconsets/` | not confirmed this round | 152/**待核实** | lowercased leaf names | `StandaloneToolVisuals`; `CoinModels` references `block/legacy/standalone/iconsets/coin*` | **待核实**（source dir 亦待核实） |
+| `textures/block/legacy/stone_hosts/gt.stone.<name>/` (18 dirs) | not verified this round | dest 18 dirs | target segment mirrors legacy stone identity `gt.stone.<name>` | `MaterialFormVisuals` (`block/legacy/stone_hosts/gt.stone.<nativeStone>/stone`), `CompleteMaterialAppearance` (`.../smooth`) | **待核实**（actual legacy source path 亦待核实） |
+
+Open gaps that must be closed before this row set is fully verified:
+
+- Per-path logo detection and license-exception screening for this import has not
+  been performed. Until it is, no directory row may be presented as logo-free or
+  as license-verified, and review finding B1 remains open.
+- File-level byte identity for `material_family` (210/set), `block/material_family`
+  ore masks beyond metallic/copper/shiny, the fluid 497 subset, the iconsets 324
+  subset, and the multiitem count deltas is not asserted here.
+- `textures/block/legacy/stone_hosts/*` source path and license were not proven
+  by an actual legacy listing this round.
+- The per-file SHA-256 locks recorded above (T110/D058, T127F/D2, T127G/D087,
+  D105, D109, D047, P12-F02) cover only their own named files; they do not verify
+  the directories in this aggregation and were not re-derived.
+
+This appendix adds directory-level provenance for the H02 import; it does not
+supersede or restate the "Required record format" table above.

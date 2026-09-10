@@ -60,3 +60,22 @@ Codex 的自动测试与实际客户端观察不代替用户对美术观感的�
 ### Next task
 
 停止扩展 H02；由 root 更新 PR #205 的 current-main 集成结果并等待外部审查，不自行合并。
+
+### Provenance documentation correction (2026-09-11 follow-up)
+
+This section corrects two inaccurate statements above. The "Legacy references"
+claim that per-asset sources are recorded in `docs/topics/ASSET_PROVENANCE.md`,
+and the "Documentation updated" claim that a provenance lock was updated with the
+implementation, are **wrong**: H02 itself added no per-asset provenance entries
+to `docs/topics/ASSET_PROVENANCE.md`, and the PR #205 diff for that file was empty
+(review finding B1). H02 only changed derived locks/tests, not the provenance
+document.
+
+The follow-up on this branch appends a directory-level aggregation table to
+`docs/topics/ASSET_PROVENANCE.md` → "P12-H02 complete material/standalone/fluid
+import — directory aggregation (2026-09-11 follow-up)", pinned to legacy
+`3703e40308c8c030763fd6297dea8b210d2a77b1`, covering the material_family
+item/block families, `item/legacy/standalone`, `block/legacy/standalone`
+iconsets/fluids, `block/fluid/source`, the hazard armor equipment/item textures
+and stone_hosts, with explicit **待核实** rows for every file-level gap. This
+correction changes no decision record, no rendering code and no merge state.
