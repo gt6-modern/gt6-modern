@@ -41,7 +41,9 @@ public final class NativeRecipeEditBootstrap {
         if (level == null) return;
         var manager = server.getRecipeManager();
         if (deduplicateManager && published.get() == manager) return;
+        var preparedBooks = OreDictionaryBookRegistry.prepare(level.registryAccess());
         UniversalProcessingRecipeManager.instance().refreshTagDomains(level.registryAccess());
+        OreDictionaryBookRegistry.publish(preparedBooks);
         // Failure propagates to the initiating load/reload. apply stages on this manager and
         // leaves its pre-edit snapshot intact; it never restores old resources or old tags.
         // Processing and native publication are separate transactions: a native failure does

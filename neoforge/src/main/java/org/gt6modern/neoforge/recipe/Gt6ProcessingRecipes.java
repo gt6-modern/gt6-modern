@@ -10,6 +10,9 @@ public final class Gt6ProcessingRecipes {
     }
 
     public static void bootstrap() {
+        OreDictionaryProcessingDomain.register();
+        OreDictionaryFurnaceNativeDomain.register();
+        OreDictionaryWoodNativeDomain.register();
         NeoForge.EVENT_BUS.addListener(Gt6ProcessingRecipes::onAddReloadListener);
     }
 

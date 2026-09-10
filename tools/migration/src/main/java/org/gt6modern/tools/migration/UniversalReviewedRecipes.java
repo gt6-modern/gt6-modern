@@ -18,7 +18,6 @@ import java.util.function.Function;
 /** Reviewed concrete universal rows; dynamic source expansion is owned by domain rules. */
 final class UniversalReviewedRecipes {
     private static final Gson JSON = new GsonBuilder().disableHtmlEscaping().create();
-    private static final Gson RESOURCE_JSON = new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create();
     private UniversalReviewedRecipes() {}
 
     static void validate(Path root, List<JsonObject> rows, String commit, JsonObject inventory) throws IOException {
@@ -159,9 +158,6 @@ final class UniversalReviewedRecipes {
             entry.addProperty("sourceEntryKey", text(row, "sourceEntryKey"));
             entry.add("legacyProvenance", row.get("legacyProvenance").deepCopy());
             provenance.add(entry);
-            files.put("neoforge/src/generated/resources/data/" + text(row, "modernId")
-                .replace(":", "/gt6modern/universal_recipes/") + ".json",
-                RESOURCE_JSON.toJson(resource(row)));
         }
         files.put("migration/generated/reviewed-universal-provenance.json", JSON.toJson(provenance) + "\n");
         return files;
@@ -228,46 +224,6 @@ final class UniversalReviewedRecipes {
     private static String fluids(JsonObject row, String key) {
         return list(array(row, key), value -> "new FluidVolume(FluidId.parse(" + quote(id(value.getAsJsonObject(), "fluid"))
             + "), " + number(value.getAsJsonObject(), "amountMb") + "L)");
-    }
-    private static JsonObject resource(JsonObject row) {
-        var result = new JsonObject();
-        result.addProperty("schema_version", 2);
-        result.addProperty("selector", row.has("selector") ? number(row, "selector") : 0);
-        for (var mapping : Map.of("recipeMap", "recipe_map", "itemInputs", "item_inputs", "outputs", "outputs",
-            "outputChances", "output_chances", "fluidInputs", "fluid_inputs", "fluidOutputs", "fluid_outputs",
-            "durationTicks", "duration_ticks", "energyType", "energy_type", "energyUnitsPerTick", "energy_units_per_tick",
-            "specialValue", "special_value").entrySet()) {
-            if (row.has(mapping.getKey())) result.add(mapping.getValue(), row.get(mapping.getKey()).deepCopy());
-        }
-        for (var input : array(result, "item_inputs")) {
-            var inputObject = input.getAsJsonObject();
-            if (inputObject.has("returnContainer") && !inputObject.get("returnContainer").getAsBoolean()) {
-                inputObject.remove("returnContainer");
-            } else {
-                rename(inputObject, "returnContainer", "return_container");
-            }
-            var selector = inputObject.getAsJsonObject("selector");
-            rename(selector, "legacyNbt", "legacy_nbt");
-            rename(selector, "formPath", "form");
-        }
-        for (var output : array(result, "outputs")) {
-            rename(output.getAsJsonObject(), "removedComponents", "removed_components");
-            rename(output.getAsJsonObject(), "materialForm", "material_form");
-        }
-        for (String side : List.of("fluid_inputs", "fluid_outputs")) {
-            for (var volume : array(result, side)) rename(volume.getAsJsonObject(), "amountMb", "amount_mb");
-        }
-        if (row.has("flags")) {
-            var flags = row.getAsJsonObject("flags").deepCopy();
-            rename(flags, "needsEmptyOutput", "needs_empty_output");
-            rename(flags, "noNBTChecks", "no_nbt_checks");
-            rename(flags, "canBeBuffered", "can_be_buffered");
-            result.add("flags", flags);
-        }
-        return canonical(result).getAsJsonObject();
-    }
-    private static void rename(JsonObject value, String oldKey, String newKey) {
-        if (value.has(oldKey)) value.add(newKey, value.remove(oldKey));
     }
     private static String list(JsonArray values, Function<JsonElement, String> mapper) {
         return "List.of(" + values.asList().stream().map(mapper).reduce((a, b) -> a + ", " + b).orElse("") + ")";

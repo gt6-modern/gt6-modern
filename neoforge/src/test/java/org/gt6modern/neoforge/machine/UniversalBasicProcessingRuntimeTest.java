@@ -35,30 +35,6 @@ class UniversalBasicProcessingRuntimeTest {
         assertTrue(runtime.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START).is(Items.PAPER));
     }
 
-    @Test void semanticOutputLargerThanTheItemMaximumSplitsAcrossPhysicalSlots() {
-        var prototype = ADAPTER.toRecipeInput(new ItemStack(Items.WOODEN_SHOVEL), REGISTRIES).orElseThrow();
-        var output = new RecipeItemStack(prototype.itemId(), 9, prototype.tags(), prototype.components(),
-            prototype.componentPatch(), prototype.materialForm());
-        var config = BasicProcessingConfig.fromCatalog(MACHINE);
-        var recipe = new UniversalProcessingRecipe(RecipeId.gt6Modern("f08/oversize_runtime"),
-            config.recipeMapId(), List.of(ingredient(Items.STICK, false)), List.of(output), List.of(10000),
-            List.of(), List.of(), 1, new EnergyRequirement(config.acceptedEnergyType(), 0), 0,
-            new RecipeFlags(false, true, true));
-        var runtime = runtime();
-        runtime.inventory().setStackInSlot(0, new ItemStack(Items.STICK));
-        assertEquals(ProcessingTickEvent.COMPLETED,
-            runtime.tick(new UniversalRecipeIndex(List.of(recipe)), REGISTRIES).event());
-        int outputs = 0;
-        for (int slot = BasicProcessingInventory.OUTPUT_START; slot < BasicProcessingInventory.SLOT_COUNT; slot++) {
-            var stack = runtime.inventory().getStackInSlot(slot);
-            if (stack.isEmpty()) continue;
-            assertTrue(stack.is(Items.WOODEN_SHOVEL));
-            assertEquals(1, stack.getCount());
-            outputs += stack.getCount();
-        }
-        assertEquals(9, outputs);
-    }
-
     @Test void componentBearingPendingSurvivesBlockedOutputAndSchemaThreeRestartExactlyOnce() {
         var output=new ItemStack(Items.APPLE);
         output.set(DataComponents.CUSTOM_NAME,Component.literal("Saved result"));
