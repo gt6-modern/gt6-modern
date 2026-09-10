@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.neoforge.network;
+package org.gt6modern.core.network;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

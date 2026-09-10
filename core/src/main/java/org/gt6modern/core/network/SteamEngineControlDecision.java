@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.neoforge.network;
+package org.gt6modern.core.network;
 
 /** Ordered result of validating one client request against server facts. */
 public enum SteamEngineControlDecision {
