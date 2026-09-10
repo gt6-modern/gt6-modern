@@ -108,6 +108,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/amethyst_block"))
         ));
+        // ISSUE-182: the two connection pipes (bronze_fluid_pipe /
+        // brass_item_pipe) are NOT part of this catalog — their blockstates
+        // and models are owned solely by TransportConnectionModelProvider.
+        // Model names keep the "block/" + path convention, which resolves
+        // under models/block/ (no double-layer block/block/ path).
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));
