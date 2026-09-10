@@ -81,6 +81,67 @@ class ItemPipeRoutingTest {
         );
     }
 
+    @Test
+    void zeroCostEdgesDoNotCreatePredecessorCycles() {
+        TransportNodeId source = node(0, 0);
+        TransportNodeId east = node(1, 0);
+        TransportNodeId south = node(0, 1);
+        TransportNodeId far = node(1, 1);
+
+        var routes = ItemPipeRouting.routes(
+            source,
+            set(source, east, south, far),
+            edgeSet(
+                TransportEdge.between(source, east),
+                TransportEdge.between(source, south),
+                TransportEdge.between(east, far),
+                TransportEdge.between(south, far)
+            ),
+            Map.of(source, 0L, east, 0L, south, 0L, far, 0L)
+        );
+
+        assertEquals(4, routes.size());
+        for (var route : routes) {
+            assertEquals(source, route.path().getFirst(), "paths must start at the source");
+            assertEquals(route.destination(), route.path().getLast(), "paths must end at destination");
+            assertEquals(0L, route.cost());
+        }
+        assertEquals(java.util.List.of(source), routes.getFirst().path());
+        // Every node is visited at most once on each returned path: a predecessor cycle would
+        // previously loop forever while materializing the path here.
+        for (var route : routes) {
+            assertEquals(route.path().stream().distinct().count(), route.path().size());
+        }
+    }
+
+    @Test
+    void positiveCostTieBreakStillPrefersTheLowerNodeIdentity() {
+        TransportNodeId source = node(0, 0);
+        TransportNodeId south = node(0, 1);
+        TransportNodeId east = node(1, 0);
+        TransportNodeId corner = node(1, 1);
+
+        var routes = ItemPipeRouting.routes(
+            source,
+            set(source, south, east, corner),
+            edgeSet(
+                TransportEdge.between(source, south),
+                TransportEdge.between(source, east),
+                TransportEdge.between(south, corner),
+                TransportEdge.between(east, corner)
+            ),
+            Map.of(source, 1L, south, 1L, east, 1L, corner, 1L)
+        );
+
+        var cornerRoute = routes.stream()
+            .filter(route -> route.destination().equals(corner))
+            .findFirst()
+            .orElseThrow();
+        assertEquals(3L, cornerRoute.cost());
+        // Tie between the two equal-cost predecessors resolves to the lower node identity.
+        assertEquals(java.util.List.of(source, south, corner), cornerRoute.path());
+    }
+
     private static TransportNodeId node(int x, int z) {
         return new TransportNodeId(DIMENSION, x, 0, z);
     }

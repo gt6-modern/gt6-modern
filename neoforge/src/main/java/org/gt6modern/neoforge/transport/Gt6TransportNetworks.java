@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -39,7 +40,7 @@ public final class Gt6TransportNetworks {
 
     private static void onBlockPlaced(BlockEvent.EntityPlaceEvent event) {
         if (!event.isCanceled() && event.getLevel() instanceof ServerLevel level) {
-            refreshNeighborhoodFromWorld(level, event.getPos());
+            queueNeighborhoodRefresh(level, event.getPos());
         }
     }
 
@@ -54,7 +55,7 @@ public final class Gt6TransportNetworks {
 
     private static void onNeighborNotify(BlockEvent.NeighborNotifyEvent event) {
         if (!event.isCanceled() && event.getLevel() instanceof ServerLevel level) {
-            refreshNeighborhoodFromWorld(level, event.getPos());
+            queueNeighborhoodRefresh(level, event.getPos());
         }
     }
 
@@ -84,10 +85,27 @@ public final class Gt6TransportNetworks {
             return;
         }
         LevelState state = LEVELS.get(level);
-        if (state == null || state.pendingChunkLoads.isEmpty()) {
+        if (state == null
+            || (state.pendingChunkLoads.isEmpty() && state.pendingRefreshes.isEmpty())) {
             return;
         }
 
+        // Flush neighborhood refreshes queued by block events during this tick. Positions
+        // queued by both EntityPlaceEvent and NeighborNotifyEvent in the same tick are
+        // refreshed once; the refresh always observes the current world state, so merging
+        // the duplicates preserves the semantics of both event paths.
+        if (!state.pendingRefreshes.isEmpty()) {
+            List<Long> refreshPositions = new ArrayList<>(state.pendingRefreshes);
+            state.pendingRefreshes.clear();
+            refreshPositions.sort(Long::compare);
+            for (Long position : refreshPositions) {
+                refreshNeighborhoodFromWorld(level, BlockPos.of(position));
+            }
+        }
+
+        if (state.pendingChunkLoads.isEmpty()) {
+            return;
+        }
         List<LevelChunk> chunks = new ArrayList<>(state.pendingChunkLoads.values());
         state.pendingChunkLoads.clear();
         chunks.sort(Comparator.comparingLong(chunk -> chunk.getPos().toLong()));
@@ -103,6 +121,11 @@ public final class Gt6TransportNetworks {
         if (event.getLevel() instanceof ServerLevel level) {
             LEVELS.remove(level);
         }
+    }
+
+    /** Queues one per-tick neighborhood refresh; duplicates within the tick collapse into one. */
+    private static void queueNeighborhoodRefresh(ServerLevel level, BlockPos position) {
+        state(level).pendingRefreshes.add(position.asLong());
     }
 
     private static void refreshNeighborhoodFromWorld(ServerLevel level, BlockPos center) {
@@ -176,6 +199,7 @@ public final class Gt6TransportNetworks {
 
     private static final class LevelState {
         private final Map<Long, LevelChunk> pendingChunkLoads = new ConcurrentHashMap<>();
+        private final Set<Long> pendingRefreshes = ConcurrentHashMap.newKeySet();
         private TransportLevelGraph network;
 
         private TransportLevelGraph network(ServerLevel level) {

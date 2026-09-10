@@ -66,11 +66,18 @@ public final class ItemPipeRouting {
                 );
                 long known = distances.getOrDefault(neighbor, Long.MAX_VALUE);
                 TransportNodeId knownPrevious = previous.get(neighbor);
-                if (candidate < known || (candidate == known
-                    && (knownPrevious == null || current.node().compareTo(knownPrevious) < 0))) {
+                if (candidate < known) {
                     distances.put(neighbor, candidate);
                     previous.put(neighbor, current.node());
                     queue.add(new Distance(neighbor, candidate));
+                } else if (candidate == known && knownPrevious != null
+                    && current.node().compareTo(knownPrevious) < 0
+                    // Guard against predecessor cycles: rewriting the predecessor is only safe
+                    // when the neighbor is not already on the candidate's predecessor chain.
+                    // With strictly positive step costs this never triggers (the chain from
+                    // current has strictly smaller distances), so existing behavior is kept.
+                    && !chainReaches(current.node(), neighbor, previous)) {
+                    previous.put(neighbor, current.node());
                 }
             }
         }
@@ -106,6 +113,22 @@ public final class ItemPipeRouting {
         }
         java.util.Collections.reverse(reversed);
         return List.copyOf(reversed);
+    }
+
+    /** Walks the predecessor chain from {@code from} and reports whether it reaches {@code target}. */
+    private static boolean chainReaches(
+        TransportNodeId from,
+        TransportNodeId target,
+        Map<TransportNodeId, TransportNodeId> previous
+    ) {
+        TransportNodeId current = from;
+        while (current != null) {
+            if (current.equals(target)) {
+                return true;
+            }
+            current = previous.get(current);
+        }
+        return false;
     }
 
     private static long requireStepCost(long cost, TransportNodeId node) {

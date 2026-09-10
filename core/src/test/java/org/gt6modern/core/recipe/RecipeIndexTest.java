@@ -277,6 +277,29 @@ class RecipeIndexTest {
         ).orElseThrow());
     }
 
+    @Test
+    void duplicateCandidateAcrossInputBucketsIsMatchedOnlyOnceAndInStableOrder() {
+        ProcessingRecipe zRecipe = generalized("crusher/z_dup", 8);
+        ProcessingRecipe aRecipe = generalized("crusher/a_dup", 8);
+        RecipeIndex index = new RecipeIndex(List.of(zRecipe, aRecipe));
+
+        MaterialFormStack one = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
+        MaterialFormStack many = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 9);
+        // Both stacks key the same bucket: the merged candidate stream must stay deduplicated
+        // and ordered by stable recipe ID regardless of input order.
+        assertEquals(aRecipe, index.find(
+            StarterRecipeMaps.CRUSHER, List.of(many, one), List.of(), 8
+        ).orElseThrow());
+        assertEquals(aRecipe, index.find(
+            StarterRecipeMaps.CRUSHER, List.of(one, many), List.of(), 8
+        ).orElseThrow());
+        // Order invariance across registration order for the same merged lookup.
+        RecipeIndex reverse = new RecipeIndex(List.of(aRecipe, zRecipe));
+        assertEquals(aRecipe, reverse.find(
+            StarterRecipeMaps.CRUSHER, List.of(many, one), List.of(), 8
+        ).orElseThrow());
+    }
+
     private static MaterialFormVariant ironOreVariant() {
         return new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.ORE);
     }
