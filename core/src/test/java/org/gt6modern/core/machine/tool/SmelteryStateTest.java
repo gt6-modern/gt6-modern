@@ -173,6 +173,20 @@ class SmelteryStateTest {
         assertThrows(IllegalArgumentException.class, () -> state.restore(new SmelteryState.Snapshot(2, 999, 300, 0, 0, false, List.of(), false)));
         assertEquals(before, state.snapshot());
     }
+    @Test void restoreAcceptsSnapshotExactlyAtCapacity() {
+        var state = smeltery(300);
+        state.restore(new SmelteryState.Snapshot(1, 300, 300, 0, 0, false,
+            List.of(new MoltenMaterialState(METAL, MaterialAmount.ofWholeFraction(16, 1))), false));
+        assertEquals(List.of(new MoltenMaterialState(METAL, MaterialAmount.ofWholeFraction(16, 1))), state.contents());
+    }
+    @Test void restoreRejectsOverCapacitySnapshotWithoutReplacingLiveContents() {
+        var state = smeltery(300);
+        state.add(List.of(new MoltenMaterialState(METAL, MaterialAmount.ONE_WHOLE)), 300);
+        var before = state.snapshot();
+        assertThrows(IllegalArgumentException.class, () -> state.restore(new SmelteryState.Snapshot(1, 300, 300, 0, 0,
+            false, List.of(new MoltenMaterialState(METAL, MaterialAmount.ofWholeFraction(17, 1))), false)));
+        assertEquals(before, state.snapshot());
+    }
     @Test void phaseChangeOccursFollowingHeatTickAndOnlyOnce() {
         var target = MaterialId.gt6Modern("test_target");
         var source = material(METAL, 500, 4000, 8, Set.of(), target, MaterialAmount.ofWholeFraction(2, 1));

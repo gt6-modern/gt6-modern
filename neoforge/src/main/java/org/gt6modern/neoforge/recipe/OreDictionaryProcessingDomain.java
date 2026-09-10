@@ -115,7 +115,9 @@ public final class OreDictionaryProcessingDomain {
             OreDictionaryProcessingDomain::resolveSlimeItem,
             (large, small) -> List.of(
                 new FluidVolume(FluidId.parse("minecraft:water"), large),
-                requiredFluid("distilled_water", small)),
+                requiredFluid("potion_mineralwater", large),
+                requiredFluid("distilled_water", small),
+                requiredFluid("spectral_dew", large)),
             OreDictionaryProcessingDomain::requiredFluid,
             OreDictionaryProcessingDomain::slimeEnergyType,
             ignored -> {}, emission -> recipes.add(emission.recipe()));

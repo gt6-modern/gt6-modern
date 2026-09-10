@@ -275,6 +275,7 @@ public final class SmelteryState {
             total = Math.addExact(total, stack.amount().units());
         }
         if (snapshot.destroyed() && !restored.isEmpty()) throw new IllegalArgumentException("Destroyed crucible retains content");
+        if (total > CAPACITY_UNITS) throw new IllegalArgumentException("Crucible snapshot exceeds capacity");
         content.clear();
         content.putAll(restored);
         temperature = snapshot.temperatureKelvin();

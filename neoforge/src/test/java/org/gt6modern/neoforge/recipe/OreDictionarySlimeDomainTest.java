@@ -32,7 +32,7 @@ class OreDictionarySlimeDomainTest {
                 && item.itemId().equals(expectedInput))
             .map(recipe -> Integer.parseInt(recipe.id().value().path().split("/")[2]))
             .sorted().toList();
-        assertEquals(List.of(113, 114, 116, 117, 119, 124, 124, 125, 126, 127, 128), lines);
+        assertEquals(List.of(113, 114, 116, 117, 119, 124, 124, 124, 124, 125, 126, 127, 128), lines);
         var drying = recipes.stream().filter(recipe -> recipe.id().value().path()
             .startsWith("oredict/slime/128/")).findFirst().orElseThrow();
         assertEquals(50, drying.fluidOutputs().getFirst().amountMb());
