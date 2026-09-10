@@ -1,18 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+
+import org.gt6modern.core.Gt6ModernCore;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ChunkPos;
+
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
+
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
+
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
 import org.gt6modern.core.worldgen.NetherCrystalCatalog;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.core.registry.NamespacedId;
@@ -44,7 +52,7 @@ public final class Gt6NetherCrystalsFeature extends Feature<NoneFeatureConfigura
     }
     static Block crystal(int meta) {
         String material = NetherCrystalCatalog.materialAt(meta);
-        var supplier = Gt6Blocks.netherCrystalBlocks().get(ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_crystal_" + material));
+        var supplier = Gt6Blocks.netherCrystalBlocks().get(ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "nether_crystal_" + material));
         return supplier == null ? null : supplier.get();
     }
     static boolean isCrystal(Block block) {

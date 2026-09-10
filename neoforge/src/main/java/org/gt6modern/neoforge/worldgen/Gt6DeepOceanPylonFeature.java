@@ -1,20 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+
+import org.gt6modern.core.Gt6ModernCore;
 import java.util.List;
 import java.util.Random;
+
 import java.util.function.BiPredicate;
 import net.minecraft.core.BlockPos;
+
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
+
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
+
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.gt6modern.core.registry.NamespacedId;
+
 import org.gt6modern.core.worldgen.DeepOceanPylonPlanner;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -141,7 +150,7 @@ public final class Gt6DeepOceanPylonFeature extends Feature<NoneFeatureConfigura
     static BlockState resolveOreTarget(boolean dark) {
         String path = dark ? "garnierite_ore" : "pyrolusite_ore";
         java.util.function.Supplier<Block> supplier = Gt6Blocks.oreBlocks().get(
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", path)
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, path)
         );
         return supplier == null ? null : supplier.get().defaultBlockState();
     }
