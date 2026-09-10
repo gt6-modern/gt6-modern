@@ -26,8 +26,8 @@ The direct-registration census is closed with no unclassified gap.
 | --- | ---: | ---: | ---: | ---: |
 | Potions | 352 | 348 | 4 | 0 |
 | Food | 304 | 284 | 20 | 0 |
-| Crops | 133 | 109 | 24 | 0 |
-| **Total** | **789** | **741** | **48** | **0** |
+| Crops | 133 | 110 | 23 | 0 |
+| **Total** | **789** | **742** | **47** | **0** |
 
 The counts were produced from the three complete loader call inventories, not
 from the number of modern catalog rules. One modern rule can preserve several
@@ -43,13 +43,25 @@ and no synthetic carrier is created for them.
 | --- | --- | --- |
 | Potions | 159, 274, 311, 402 | optional `FL.Poison` fluid |
 | Food | 307, 309, 311, 394–397, 575, 647, 649, 655, 674–676, 679, 681, 684, 686, 689, 691 | optional hot-water, sludge, wine, Blood, slime or external-mod products; L575 has no registered `sap` fluid and the legacy Distillery rejects the insufficient-input remainder |
-| Crops | 83, 86, 94, 97, 105, 108, 116, 119, 145, 148, 294, 295, 323, 324, 338, 742, 881, 884, 895, 898, 907, 910, 918, 921 | absent IC2/HBM/HarvestCraft outputs or Canola fluid |
+| Crops | 83, 86, 94, 97, 105, 108, 116, 119, 145, 148, 294, 295, 323, 324, 742, 881, 884, 895, 898, 907, 910, 918, 921 | absent IC2/HBM/HarvestCraft outputs or Canola fluid |
 
 These are source-condition deferrals, not general “compatibility” escape
 hatches. When the corresponding clean-install identity exists, the rule is
 migrated and tested. Crops L310, for example, resolves to the existing machine
 item `gt6modern:machine/placeable/32011`; F05 migrates its Loom output without
 claiming Rope world behavior.
+
+Food L536/L537 are migrated through their clean-install behavior: the 100 mB
+honey fluid route is retained. The optional Forestry `FR_Propolis` solid output
+is an external/Phase-13 integration that is absent from the clean target. That
+absence is an output-level boundary inside those two registered source calls,
+not two wholly deferred source calls, so both lines count as migrated while the
+external propolis product itself remains deferred.
+
+The added Crops L338 route registers the unconditional cropIvy Distillery
+conversion (`potion_awkward` 750 mB → `potion_poison` 750 mB) alongside the
+existing Squeezer/Juicer extraction, which is why Crops L338 moved from the
+deferral list into the migrated count.
 
 ## Changed
 
@@ -102,6 +114,13 @@ output after the invalid fluid side is removed.
 
 Optional legacy integrations listed in the deferral table are not replaced by
 invented vanilla or GT-owned identities.
+
+Crops L772 (generic juice fallback) is not an intentional gameplay deviation.
+The pinned source `gregapi/data/RM.java` L772-773 uses
+`(aFluid.exists() ? aFluid : FL.Juice)`, and `FL.Juice_Date` is unregistered in
+the clean legacy install exactly as its modern counterpart is absent, so the
+generic `FL.Juice` fallback is the preserved source behavior. No `datejuice`
+fluid is fabricated.
 
 ## Validation
 
@@ -187,6 +206,27 @@ The final publication delta relative to b49 is 836 added paths, 65 modified
 paths and zero deleted paths; 743 paths are generated resources. The Sluice
 validation archive SHA256 is
 `749a0bcb71b6db4152a0cab5ac52a786f2643fdd2fc353303a7ed9f66d1ee193`.
+
+### Review follow-up (2026-09-11)
+
+Scoped corrections were made against the external review. The new Food unit
+suite first ran RED at 8 tests / 4 failures (three tag-binding assertions plus
+the missing Crops L338 cropIvy Distillery route); after the two production
+fixes, focused `:core:test --tests *Food*` is GREEN and `runData` is GREEN. The
+`runData` generated tree was diffed against the original `b4079dc5` output and
+differs only in four raw-food tag JSON files.
+
+The new `FoodMachineTickGameTests` machine-tick test reproduced RED on the live
+seam (the mixer rejected the rice input) and the same test is GREEN after the
+one-call seam fix, completing with an exact output of `gt6modern:ricewater`
+250 mB.
+
+The full test build passed after supplying the server's existing Node toolchain
+on the process PATH (nothing installed): BUILD SUCCESSFUL, 55 tasks (26
+executed, 29 up-to-date), with all `verify` gates passing. This is a full test
+build result only; it does not assert that the entire GameTest suite or manual
+in-game acceptance has passed. Root will update PR #206 with these changes and
+will not merge.
 
 ## Review
 
