@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.item;
 
+
+import org.gt6modern.core.Gt6ModernCore;
 import java.util.Objects;
 import net.minecraft.resources.ResourceLocation;
+
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
+
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
@@ -22,7 +27,7 @@ public final class MaterialFormStacks {
         if (!CATALOG.supports(materialId, formPath)) {
             throw new IllegalArgumentException("Unsupported material/form variant: " + materialId + "/" + formPath);
         }
-        ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath("gt6modern", "form_" + formPath);
+        ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "form_" + formPath);
         Item item = Gt6Items.catalogFormItems().get(itemId).get();
         ItemStack stack = new ItemStack(item, count);
         stack.set(Gt6DataComponents.MATERIAL_ID.get(), materialId.toString());

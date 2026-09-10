@@ -881,7 +881,7 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
-            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
+            if (!definition.stoneBlock().namespace().equals(Gt6ModernCore.MOD_ID)) {
                 continue;
             }
             registerStoneLayerBlock(
@@ -897,7 +897,7 @@ public final class Gt6Blocks {
             );
             for (String prefix : java.util.List.of("cobble_", "mossy_")) {
                 registerStoneLayerBlock(blocks, ResourceLocation.fromNamespaceAndPath(
-                    "gt6modern", prefix + definition.stoneBlock().path()));
+                    Gt6ModernCore.MOD_ID, prefix + definition.stoneBlock().path()));
             }
         }
         return Collections.unmodifiableMap(blocks);
@@ -941,7 +941,7 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (var spring : org.gt6modern.core.worldgen.OverworldFluidSprings.springs()) {
             var fluidId = spring.bodyFluid();
-            if (!"gt6modern".equals(fluidId.value().namespace())) {
+            if (!Gt6ModernCore.MOD_ID.equals(fluidId.value().namespace())) {
                 continue;
             }
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
@@ -1372,7 +1372,7 @@ public final class Gt6Blocks {
                         "cobble_" + layer.stoneBlock().path()),
                     new org.gt6modern.core.registry.NamespacedId(layer.stoneBlock().namespace(),
                         "mossy_" + layer.stoneBlock().path())))
-                .filter(id -> id.namespace().equals("gt6modern"))
+                .filter(id -> id.namespace().equals(Gt6ModernCore.MOD_ID))
                 .distinct().count();
         if (STONE_LAYER_BLOCKS.size() != expectedStoneLayerBlocks) {
             throw new IllegalStateException(
