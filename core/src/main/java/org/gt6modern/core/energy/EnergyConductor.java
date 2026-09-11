@@ -7,6 +7,7 @@ import java.util.Optional;
 /** One EU wire/cable or RU axle segment with legacy packet loss and per-tick bandwidth. */
 public final class EnergyConductor {
     private final EnergyTypeId family;
+    /** Catalog limits kept for the deferred wire burn-counter implementation (D142). */
     private final long maximumPacketSize;
     private final long packetBandwidth;
     private final long perSegmentLoss;
@@ -29,17 +30,16 @@ public final class EnergyConductor {
 
     public EnergyConductionResult transfer(EnergyPacket packet, boolean simulate) {
         Objects.requireNonNull(packet, "packet");
-        if (!packet.energyType().equals(family)) return result(0, Optional.empty(), false);
+        if (!packet.energyType().equals(family)) return result(Optional.empty());
         long absoluteSize = packet.absoluteSize();
-        if (absoluteSize <= perSegmentLoss) return result(0, Optional.empty(), false);
+        if (absoluteSize <= perSegmentLoss) return result(Optional.empty());
         long nextCount = Math.addExact(packetsThisTick, packet.packetCount());
-        boolean overloaded = absoluteSize > maximumPacketSize || nextCount > packetBandwidth;
         long outputSize = absoluteSize - perSegmentLoss;
         long signedOutput = packet.signedSize() < 0 ? -outputSize : outputSize;
         EnergyPacket output = new EnergyPacket(family, signedOutput, packet.packetCount());
         if (!simulate) packetsThisTick = nextCount;
         return new EnergyConductionResult(
-            packet.packetCount(), Optional.of(output), overloaded,
+            Optional.of(output),
             simulate ? packetsThisTick : nextCount
         );
     }
@@ -48,7 +48,7 @@ public final class EnergyConductor {
     public EnergyTypeId family() { return family; }
     public long packetsThisTick() { return packetsThisTick; }
 
-    private EnergyConductionResult result(long count, Optional<EnergyPacket> output, boolean overloaded) {
-        return new EnergyConductionResult(count, output, overloaded, packetsThisTick);
+    private EnergyConductionResult result(Optional<EnergyPacket> output) {
+        return new EnergyConductionResult(output, packetsThisTick);
     }
 }

@@ -2,7 +2,6 @@
 package org.gt6modern.core.energy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
@@ -22,11 +21,8 @@ class EnergyConductorTest {
         EnergyConductionResult first = wire.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, -32, 3), false
         );
-        assertFalse(first.overloaded());
+        assertEquals(-30, first.output().orElseThrow().signedSize());
         assertEquals(3, wire.packetsThisTick());
-        assertTrue(wire.transfer(
-            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 2), false
-        ).overloaded());
         wire.beginTick();
         assertEquals(0, wire.packetsThisTick());
     }
@@ -45,8 +41,36 @@ class EnergyConductorTest {
         assertTrue(lossy.transfer(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 4, 1), false
         ).output().isEmpty());
-        assertTrue(axle.transfer(
+    }
+
+    /**
+     * Legacy GT6 segments never degrade or stop an over-limit packet at the
+     * conduction level (MultiTileEntityWireElectric.transferElectricity only
+     * applies per-segment loss); overload is a wire burn-counter concern, so
+     * the conductor result carries no overload flag (D142).
+     */
+    @Test
+    void overLimitPacketsStillConductWithSegmentLossOnly() {
+        EnergyConductor axle = new EnergyConductor(
+            StarterEnergyTypes.KINETIC_ROTATION, 64, 8, 0
+        );
+        EnergyConductionResult oversized = axle.transfer(
             new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION, 65, 1), false
-        ).overloaded());
+        );
+        assertEquals(65, oversized.output().orElseThrow().absoluteSize());
+
+        EnergyConductor wire = new EnergyConductor(
+            StarterEnergyTypes.ELECTRICITY, 128, 4, 2
+        );
+        wire.beginTick();
+        assertEquals(3, wire.transfer(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, -32, 3), false
+        ).packetsThisTick());
+        // Beyond the per-tick packet bandwidth the packet still conducts.
+        EnergyConductionResult beyond = wire.transfer(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 2), false
+        );
+        assertEquals(30, beyond.output().orElseThrow().absoluteSize());
+        assertEquals(5, beyond.packetsThisTick());
     }
 }
