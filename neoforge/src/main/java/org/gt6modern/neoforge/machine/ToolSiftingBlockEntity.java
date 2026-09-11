@@ -100,7 +100,7 @@ public final class ToolSiftingBlockEntity extends BlockEntity {
             return;
         }
         int haste = player.hasEffect(MobEffects.DIG_SPEED) ? player.getEffect(MobEffects.DIG_SPEED).getAmplifier() + 2 : 1;
-        int fatigue = player.hasEffect(MobEffects.DIG_SLOWDOWN) ? player.getEffect(MobEffects.DIG_SLOWDOWN).getAmplifier() + 2 : 1;
+        int fatigue = player.hasEffect(MobEffects.DIG_SLOWDOWN) ? player.getEffect(MobEffects.DIG_SLOWDOWN).getAmplifier() + 3 : 2;
         if (table.progress.advance(haste, fatigue, player.getAbilities().instabuild, table.outputsEmpty())) {
             table.complete(player);
         }

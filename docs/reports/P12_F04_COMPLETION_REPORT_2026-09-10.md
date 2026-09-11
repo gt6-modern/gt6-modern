@@ -12,7 +12,7 @@ Original claim: Complete `P12-F04`, the reviewed forming/native/material-rule pa
 - This followup includes EmptySlot, manual worn-break, per-item output chances, fixed Vanilla F04 domain registration, and native Lava corrections.
 - First 4 GameTests GREEN; per-item output-chance RED 2/2, then final combined 6/6 GameTests GREEN in 3m6s.
 - The original full 763-test gate had 3 legitimate fixture collisions (test gravel input matched the real `source_0681` gravel→flint mortar recipes); the barrier fixture preserves rollback/cache checks, and the final test build is GREEN in 7m56s (56 tasks: 9 executed, 47 up-to-date).
-- Not closed: runtime publication of the remaining other/wood executable catalogs. The fixed Vanilla F04 domain is not ALL-F04 completion; no full source parity claim is made.
+- Closed: 15 ordinary other/wood catalog families are registered and pass 15 first-real-materializable representative exact-ID probes (representative probe coverage, not every recipe/machine execution). The easy billet rolling suggestion was a false premise against pinned legacy (rolling 32/3 = 10); unchanged.
 - The Validation section below is the 2026-09-10 historical snapshot, not current head acceptance.
 
 ## Changed
@@ -82,3 +82,9 @@ All source assets are pinned to `3703e40308c8c030763fd6297dea8b210d2a77b1`, rema
 ## Next task
 
 After all gates are green, create the already authorized atomic E04 + F04 review PR on top of F05 `b4079dc`. Leave it open for independent review and do not merge it automatically. F08 remains a separate successor PR and keeps its remaining dynamic-domain and book-registry implementation.
+
+## 2026-09-11 F04 ordinary publication status (review followup)
+
+- 15 ordinary standard-profile families are wired in `FormingRecipeBootstrap` via `registerDomain` (Coke `additional24` only); runtime 15 first-real-materializable representative exact-ID probes passed (representative probe coverage, not every recipe or machine execution).
+- Fusion (`OtherFusionProcessingRecipes`) is intentionally nonstandard (`specialValueIsStartupEnergy`, production 8192 EU/t) and has no dedicated startup-energy/production consumer; the ordinary index excludes it by design. Consumer OPEN — F04 is not complete.
+- Final PR207 combined evidence on 192.168.88.9 Docker: 33/33 required focused GameTests GREEN 4m33s; full test build GREEN 18m27s (56 tasks: 46 executed, 3 from cache, 7 up-to-date); 2,145 tests (core 1,081 + NeoForge 763 + migration 298 + localization 3), 0 fail/error/skip. Logs `pr207-final-games.log` and `pr207-final-full.log` under `/home/danyi/gt6-ten-tasks-20260908/pr-review-20260911/`. This focused 33 is distinct from the historical 206 gate and is not user/client/full-source acceptance. PR208's separate integration gate (2,236 tests + 3 GameTests) is not E04/F04 coverage.

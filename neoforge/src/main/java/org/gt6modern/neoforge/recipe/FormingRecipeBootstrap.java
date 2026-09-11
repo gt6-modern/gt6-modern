@@ -5,9 +5,29 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
+import org.gt6modern.core.recipe.rule.OtherCokeOvenRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherEarlyMachineRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherEarlyResidualRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherExplosivePressRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherImplosionRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherLateSpecialtyRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherMassfabRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherMidBathRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherMiscMixerRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherNanofabRuleDefinitions;
+import org.gt6modern.core.recipe.rule.OtherReplicatorRuleDefinitions;
+import org.gt6modern.core.recipe.rule.VanillaExplosivePressRuleDefinitions;
 import org.gt6modern.core.recipe.rule.VanillaFixedMachineRuleDefinitions;
+import org.gt6modern.core.recipe.rule.WoodBeamProcessingRuleDefinitions;
+import org.gt6modern.core.recipe.rule.WoodLogProcessingRuleDefinitions;
+import org.gt6modern.core.recipe.rule.WoodPlankProcessingRuleDefinitions;
 
-/** Publishes the immutable forming domain and the reviewed F04 vanilla machine domain through the shared consumer. */
+/**
+ * Publishes the immutable forming domain and the reviewed F04 executable-catalog domains through
+ * the shared consumer. The nonstandard Fusion domain is intentionally not published here: it has
+ * no ordinary machine-driven consumer yet (see {@code core/rule/OtherFusionProcessingRecipesTest}
+ * for its startup-energy profile semantics).
+ */
 @EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
 public final class FormingRecipeBootstrap {
     private FormingRecipeBootstrap() {
@@ -19,6 +39,23 @@ public final class FormingRecipeBootstrap {
             UniversalProcessingRecipeManager.registerDomain("forming", FormingRuleCatalog::all);
             UniversalProcessingRecipeManager.registerDomain("f04_vanilla_fixed_machine",
                 VanillaFixedMachineRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_coke_oven_additional",
+                OtherCokeOvenRuleDefinitions::additional24);
+            UniversalProcessingRecipeManager.registerDomain("f04_wood_log", WoodLogProcessingRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_wood_beam", WoodBeamProcessingRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_wood_plank", WoodPlankProcessingRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_early_machine", OtherEarlyMachineRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_early_residual", OtherEarlyResidualRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_mid_bath", OtherMidBathRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_late_specialty", OtherLateSpecialtyRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_explosive_press", OtherExplosivePressRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_implosion", OtherImplosionRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_massfab", OtherMassfabRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_misc_mixer", OtherMiscMixerRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_nanofab", OtherNanofabRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_replicator", OtherReplicatorRuleDefinitions::all);
+            UniversalProcessingRecipeManager.registerDomain("f04_vanilla_explosive_press",
+                VanillaExplosivePressRuleDefinitions::all);
         });
     }
 }

@@ -95,7 +95,8 @@ public final class AutoToolBlockEntity extends BlockEntity {
             try { availableWork = Math.multiplyExact(snapshot.energy(), 10); }
             catch (ArithmeticException unrepresentableWork) { return; }
             if (server.getBlockEntity(target) instanceof ToolAnvilBlockEntity anvil
-                && anvil.hammerAutomatically(availableWork) > 0) {
+                && anvil.hammerAutomatically(availableWork,
+                    getBlockState().getValue(BlockStateProperties.FACING).getOpposite(), 0.5, 0.5) > 0) {
                 server.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 1, 1);
             }
             return; // Tool callback owns anvils, never mining fallback.

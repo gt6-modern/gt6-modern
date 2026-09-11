@@ -38,14 +38,24 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
 
     void interact(Player player, InteractionHand hand, BlockHitResult hit) {
         if (level == null || level.isClientSide) return;
-        if (hit.getDirection() != Direction.UP) { split(player); return; }
+        Direction side = hit.getDirection();
+        ItemStack held = player.getItemInHand(hand);
+        boolean hammering = org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.supportsAction(held, "hammer");
+        if (side != Direction.UP) {
+            if (!hammering) { split(player); return; }
+            if (side == Direction.DOWN) return;
+            Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+            hammer(player, hand, held, bendMap(facing, side,
+                hit.getLocation().x - worldPosition.getX(),
+                hit.getLocation().z - worldPosition.getZ()));
+            return;
+        }
         Direction facing = getBlockState().getValue(HorizontalDirectionalBlock.FACING);
         double coordinate = facing.getAxis() == Direction.Axis.Z
             ? hit.getLocation().x - worldPosition.getX() : hit.getLocation().z - worldPosition.getZ();
         int slot = coordinate < 0.5 ? 0 : 1;
-        ItemStack held = player.getItemInHand(hand);
-        if (org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.supportsAction(held, "hammer")) {
-            hammer(player, hand, held);
+        if (hammering) {
+            hammer(player, hand, held, MAPS.get(0));
             return;
         }
         if (!held.isEmpty()) {
@@ -60,6 +70,33 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
             if (!output.isEmpty()) player.setItemInHand(hand, output);
         }
         setChanged();
+    }
+
+    /**
+     * Legacy MultiTileEntityAnvil.java99-129: one map per struck side. UP uses the normal anvil
+     * map; along-axis horizontal sides use the perpendicular hit coordinate with strict &lt; or
+     * &gt; .5 selecting Small and exactly .5 selecting Big; perpendicular sides use the Small
+     * pairs WEST+NORTH, EAST+SOUTH, NORTH+WEST, SOUTH+EAST and Big otherwise.
+     */
+    private static RecipeMapId bendMap(Direction facing, Direction side, double hitX, double hitZ) {
+        if (side.getAxis() == Direction.Axis.Y) return MAPS.get(0);
+        if (facing.getAxis() == side.getAxis()) {
+            return switch (facing) {
+                case WEST -> hitZ < 0.5 ? MAPS.get(1) : MAPS.get(2);
+                case EAST -> hitZ > 0.5 ? MAPS.get(1) : MAPS.get(2);
+                case NORTH -> hitX < 0.5 ? MAPS.get(1) : MAPS.get(2);
+                case SOUTH -> hitX > 0.5 ? MAPS.get(1) : MAPS.get(2);
+                default -> MAPS.get(0);
+            };
+        }
+        boolean small = switch (facing) {
+            case WEST -> side == Direction.NORTH;
+            case EAST -> side == Direction.SOUTH;
+            case NORTH -> side == Direction.WEST;
+            case SOUTH -> side == Direction.EAST;
+            default -> false;
+        };
+        return small ? MAPS.get(1) : MAPS.get(2);
     }
 
     private void split(Player player) {
@@ -80,7 +117,7 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         setChanged();
     }
 
-    private void hammer(Player player, InteractionHand hand, ItemStack tool) {
+    private void hammer(Player player, InteractionHand hand, ItemStack tool, RecipeMapId map) {
         var adapter = new ItemStackRecipeAdapter();
         var inputs = new java.util.ArrayList<org.gt6modern.core.recipe.RecipeItemStack>();
         for (int slot = 0; slot < 2; slot++) {
@@ -91,16 +128,20 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
             inputs.add(input.get());
         }
         var found = UniversalProcessingRecipeManager.instance().index(level.registryAccess())
-            .findManual(MAPS.getFirst(), inputs, List.of(), Long.MAX_VALUE);
+            .findManual(map, inputs, List.of(), Long.MAX_VALUE);
         if (found.isEmpty() || !found.get().recipe().fluidInputs().isEmpty()
             || !found.get().recipe().fluidOutputs().isEmpty()) return;
         var match = found.get();
+        int fatigueFactor = player.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN)
+            ? player.getEffect(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN).getAmplifier() + 2 : 1;
+        int hasteFactor = player.hasEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED)
+            ? player.getEffect(net.minecraft.world.effect.MobEffects.DIG_SPEED).getAmplifier() + 2 : 1;
         long work;
         long actionWork;
         try {
             work = org.gt6modern.core.machine.tool.ToolWork.total(
                 match.recipe().durationTicks(), match.recipe().energy().unitsPerTick());
-            actionWork = org.gt6modern.core.machine.tool.ToolAnvilRules.actionWork(work, 1, 1);
+            actionWork = org.gt6modern.core.machine.tool.ToolAnvilRules.actionWork(work, fatigueFactor, hasteFactor);
         }
         catch (ArithmeticException invalid) { return; }
         var prepared = org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.prepareUse(
@@ -119,7 +160,7 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.write(tool, prepared.orElseThrow());
         durability -= actionWork;
         if (durability <= 0) breakWornAnvil();
-        player.causeFoodExhaustion(work / 5000.0F);
+        player.causeFoodExhaustion(work / 5000.0F * fatigueFactor);
         setChanged();
     }
 
@@ -168,7 +209,12 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
         return rolled;
     }
 
+    /** Top-adapter retained for package tests: a null-player automatic strike defaults to the normal map. */
     long hammerAutomatically(long availableToolWork) {
+        return hammerAutomatically(availableToolWork, Direction.UP, 0.5, 0.5);
+    }
+
+    long hammerAutomatically(long availableToolWork, Direction side, double hitX, double hitZ) {
         if (level == null || level.isClientSide || availableToolWork <= 0) return 0;
         var adapter = new ItemStackRecipeAdapter();
         var inputs = new java.util.ArrayList<org.gt6modern.core.recipe.RecipeItemStack>();
@@ -179,8 +225,9 @@ public final class ToolAnvilBlockEntity extends BlockEntity {
             if (input.isEmpty()) return 0;
             inputs.add(input.get());
         }
+        RecipeMapId map = bendMap(getBlockState().getValue(HorizontalDirectionalBlock.FACING), side, hitX, hitZ);
         var found = UniversalProcessingRecipeManager.instance().index(level.registryAccess())
-            .findManual(MAPS.getFirst(), inputs, List.of(), Long.MAX_VALUE);
+            .findManual(map, inputs, List.of(), Long.MAX_VALUE);
         if (found.isEmpty() || !found.get().recipe().fluidInputs().isEmpty()
             || !found.get().recipe().fluidOutputs().isEmpty()) return 0;
         var match = found.get();
