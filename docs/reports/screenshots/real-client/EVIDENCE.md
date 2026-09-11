@@ -31,3 +31,33 @@
 3. `SoundEngine`：`item.goat_horn.play`、`entity.goat.screaming.horn_break` 缺失音效（vanilla 资产不在 dev 资源加载路径，与 H02 无关）。
 
 以上缺口均为既有占位/引用问题，属于后续内容批次的待办，不属于本批视觉验收通过范围。
+---
+
+# T-H06-3 B2 图标线视觉验证扩展（2026-09-11）
+
+## 新增截图（docs/reports/screenshots/real-client/）
+
+| 文件 | 内容 | manifest/产线归属 |
+|---|---|---|
+| b2-buckets-row.png | 10 个代表性流体桶物品实体（steam/aerotheum/aqua_regia/ammonia/applesmoothie/argon/bbqsauce/bawls/air/buoybell），可见桶剪影 + bucket_fill 内容层与各族流体 tint 着色 | B2-B 流体桶双层模型（681 个 `<fluid>_bucket` 抽样） |
+| b2-bottles-row.png | 10 个 standalone_multi_item_bottles 容器物品实体（#0/1/2/3/4/5/6/7/10/20），bottle 剪影 + bottle_fill 内容层 tint | B2-B 容器 tint 层（152 个 standalone_multi_item_bottles_* 抽样） |
+| b2-bucket-tint-close.png | 桶排近景：不同流体 tint 颜色差异清晰可辨（teal/magenta/purple/dark-green 等） | 同上，tint 层颜色正确性证据 |
+| b2-shape-blocks-row.png | 15 形状模板对应形状方块墙一排（blockDust/blockGem/blockIngot/blockPlate/blockRaw 等确定性纹理） | B2-A 材料形态图标/形状模板（15 PNG）+ C1 形状方块 |
+| b2-shapes-close.png | 形状方块近景（blockDust/blockGem 颗粒纹理、blockIngot 立体、crate 纹理可见） | 同上 |
+
+物品以 `summon minecraft:item` 实体摆放（PickupDelay:32747s + Age:-32768s 永不拾取/过期），`tp ... facing` 定点视角。
+
+## 资源重载证据（RCON /reload 前后）
+
+- 前：缺失纹理 5 条（form_ore_basalt ×2、nether_rock_indicator ×3 —— 已知占位缺口，见上节）。
+- /reload 后：仍为同 5 条，**集合一致，无新增缺失**。
+
+## 已知占位缺口（延续 t46，不冒充通过）
+
+1. `gt6modern:form_ore_basalt`（2 模型）引用 vanilla basalt。
+2. `gt6modern:nether_rock_indicator`（3 variant）引用 vanilla ancient_debris/basalt。
+3. dev 环境 vanilla 音效缺失（goat_horn 等），与本批无关。
+
+## 方法与运行时
+
+同 P12-H06-REAL-CLIENT-PLAN.md：`runVisualQaClient`（VisualQA，1280x720，quickPlayMultiplayer → 本地 `acceptanceServer`）+ RCON 25596 驱动 + HWND_TOPMOST CopyFromScreen 截屏。本轮经验：物品实体用 `Age:-32768s` 永不过期；服务器重启后需重新 summon；`tp ... facing` 俯仰以脚位基准计算，定点俯仰用显式 `yaw pitch` 参数更可控。
