@@ -6,9 +6,11 @@ script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repository_root="$(cd -- "$script_directory/.." && pwd)"
 audit_root="$repository_root/neoforge/build/worldgen-audit"
 report_root="$audit_root/report"
+# ISSUE-188: the old default 25585 collided with the acceptance lane's RCON
+# port (25585); the audit server now defaults to 25590.
 rcon_host='127.0.0.1'
 rcon_port="${GT6_WORLDGEN_AUDIT_RCON_PORT:-25595}"
-server_port="${GT6_WORLDGEN_AUDIT_SERVER_PORT:-25585}"
+server_port="${GT6_WORLDGEN_AUDIT_SERVER_PORT:-25590}"
 audit_seed="${GT6_WORLDGEN_AUDIT_SEED:-602214076000}"
 minimum_chunk="${GT6_WORLDGEN_AUDIT_MIN_CHUNK:-64}"
 maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-76}"
@@ -43,37 +45,27 @@ case "$audit_mode" in
 esac
 rcon_password='gt6-worldgen-audit-local-only'
 server_pid=''
+# ISSUE-188: shared lane boilerplate (log/fail/rcon/stop-server).
+GT6_LANE_SCRIPT_DIRECTORY="$script_directory"
+GT6_LANE_LABEL='worldgen audit'
+source "$script_directory/lane-common.sh"
 
 log() {
-    printf '[GT6 worldgen audit] %s\n' "$*"
+    gt6_lane_log "$*"
 }
 
 fail() {
-    printf '[GT6 worldgen audit] ERROR: %s\n' "$*" >&2
-    return 1
+    gt6_lane_fail "$*"
 }
 
 rcon() {
-    perl "$script_directory/rcon.pl" \
-        "$rcon_host" "$rcon_port" "$rcon_password" "$1"
+    gt6_lane_rcon "$rcon_host" "$rcon_port" "$rcon_password" "$1"
 }
 
 stop_server() {
-    if [[ -z $server_pid ]]; then
-        return 0
-    fi
-    rcon 'stop' >/dev/null 2>&1 || true
-    for _ in $(seq 1 60); do
-        if ! kill -0 "$server_pid" 2>/dev/null; then
-            wait "$server_pid" 2>/dev/null || true
-            server_pid=''
-            return 0
-        fi
-        sleep 1
-    done
-    kill "$server_pid" 2>/dev/null || true
-    wait "$server_pid" 2>/dev/null || true
-    server_pid=''
+    GT6_LANE_SERVER_PID="$server_pid"
+    gt6_lane_stop_server
+    server_pid="$GT6_LANE_SERVER_PID"
 }
 
 on_exit() {
@@ -173,10 +165,8 @@ run_audit() {
     fail "Worldgen audit $run_name timed out"
 }
 
-case "$audit_root" in
-    "$repository_root"/neoforge/build/worldgen-audit) ;;
-    *) fail "Unsafe worldgen audit directory: $audit_root" ;;
-esac
+# ISSUE-188: the former "Unsafe worldgen audit directory" case was always
+# true — audit_root is composed from repository_root, never user input.
 rm -rf -- "$audit_root"
 mkdir -p "$report_root"
 
