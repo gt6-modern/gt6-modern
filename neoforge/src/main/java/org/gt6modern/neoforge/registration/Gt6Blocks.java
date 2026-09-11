@@ -400,8 +400,177 @@ public final class Gt6Blocks {
         return Collections.unmodifiableMap(immutable);
     }
 
+    /**
+     * ISSUE-180: ordered machine-block shape table replacing the former
+     * 120-line conditional chain. First matching shape wins; the fallback is
+     * the generic MachineBlock. Order is behavior - do not reorder.
+     */
+    private record MachineBlockShape(
+        java.util.function.Predicate<MachineCatalogEntry> predicate,
+        java.util.function.Function<MachineCatalogEntry, Block> factory
+    ) {
+    }
+
+    private static java.util.List<MachineBlockShape> machineBlockShapes() {
+        return java.util.List.of(
+            new MachineBlockShape(
+                entry -> entry.legacyId() == 10061,
+                entry -> new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
+                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
+                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isCatalogFluidStorage,
+                entry -> new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 0.5F : parseFloat(entry.hardness(), 1.0F),
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 6.0F : parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL).noOcclusion(), entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isMeasuringPot,
+                entry -> new MeasuringPotBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isPorcelainCup,
+                entry -> new PorcelainCupBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isCeramicJug,
+                entry -> new CeramicJugBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isThermos,
+                entry -> new ThermosBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isBronzeDrum,
+                entry -> new BronzeDrumBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL), entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isBarometerGasCylinder,
+                entry -> new BarometerGasCylinderBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isRotationalPump,
+                entry -> new RotationalPumpBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isHandCrank,
+                entry -> new HandCrankBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isFluidTap,
+                entry -> new FluidTapBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isFluidNozzle,
+                entry -> new FluidNozzleBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isFluidFunnel,
+                entry -> new FluidFunnelBlock(
+                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL).noOcclusion(), entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isFluidCapNozzle,
+                entry -> new FluidCapNozzleBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isSapBag,
+                entry -> new org.gt6modern.neoforge.block.SapBagBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion()
+                )
+            ),
+            new MachineBlockShape(
+                Gt6Blocks::isTreeHole,
+                entry -> new org.gt6modern.neoforge.block.TreeHoleBlock(
+                    BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
+                    org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
+                )
+            )
+        );
+    }
+
+    /** Fallback for every entry no specialized shape claims. */
+    private static Block genericMachineBlock(MachineCatalogEntry entry) {
+        return new MachineBlock(
+            BlockBehaviour.Properties.of()
+                .strength(
+                    parseFloat(entry.hardness(), 4.0F),
+                    parseFloat(entry.resistance(), 6.0F)
+                )
+                .sound(SoundType.METAL),
+            entry
+        );
+    }
+
     private static Map<ResourceLocation, Supplier<Block>> registerMachineBlocks() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
+        java.util.List<MachineBlockShape> shapes = machineBlockShapes();
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : catalog.entries()) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
@@ -409,118 +578,14 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = Gt6Registries.BLOCKS.register(
                 id.getPath(),
-                () -> entry.legacyId() == 10061 ? new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
-                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
-                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
-                ) : isCatalogFluidStorage(entry) ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
-                    BlockBehaviour.Properties.of().strength(
-                        entry.legacyClass().equals("MultiTileEntityCell") ? 0.5F : parseFloat(entry.hardness(), 1.0F),
-                        entry.legacyClass().equals("MultiTileEntityCell") ? 6.0F : parseFloat(entry.resistance(), 6.0F)
-                    ).sound(SoundType.METAL).noOcclusion(), entry
-                ) : isMeasuringPot(entry) ? new MeasuringPotBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 4.0F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                ) : isPorcelainCup(entry) ? new PorcelainCupBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 0.5F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.STONE)
-                        .noOcclusion(),
-                    entry
-                ) : isCeramicJug(entry) ? new CeramicJugBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 0.5F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.STONE)
-                        .noOcclusion(),
-                    entry
-                ) : isThermos(entry) ? new ThermosBlock(
-                    BlockBehaviour.Properties.of().strength(0.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), entry
-                ) : isBronzeDrum(entry) ? new BronzeDrumBlock(
-                    BlockBehaviour.Properties.of().strength(
-                        parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F)
-                    ).sound(SoundType.METAL), entry
-                ) : isBarometerGasCylinder(entry) ? new BarometerGasCylinderBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 0.5F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                ) : isRotationalPump(entry) ? new RotationalPumpBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 4.0F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.METAL),
-                    entry
-                ) : isHandCrank(entry) ? new HandCrankBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 1.0F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                ) : isFluidTap(entry) ? new FluidTapBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 0.5F),
-                            parseFloat(entry.resistance(), 5.0F)
-                        )
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                ) : isFluidNozzle(entry) ? new FluidNozzleBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 0.5F),
-                            parseFloat(entry.resistance(), 5.0F)
-                        )
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                ) : isFluidFunnel(entry) ? new FluidFunnelBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
-                        .sound(SoundType.METAL).noOcclusion(), entry
-                ) : isFluidCapNozzle(entry) ? new FluidCapNozzleBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 0.5F),
-                            parseFloat(entry.resistance(), 5.0F)
-                        )
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                ) : isSapBag(entry) ? new org.gt6modern.neoforge.block.SapBagBlock(
-                    BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion()
-                ) : isTreeHole(entry) ? new org.gt6modern.neoforge.block.TreeHoleBlock(
-                    BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
-                    org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
-                ) : new MachineBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 4.0F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.METAL),
-                    entry
-                )
+                () -> {
+                    for (MachineBlockShape shape : shapes) {
+                        if (shape.predicate().test(entry)) {
+                            return shape.factory().apply(entry);
+                        }
+                    }
+                    return genericMachineBlock(entry);
+                }
             );
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate machine Block: " + id);
