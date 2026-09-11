@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -29,11 +30,12 @@ public final class ToolAutomaticAnvilGameTests {
     @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 30)
     public void negativeReturnStrokeInvokesTheActualAnvilCallbackAndSpendsBothMachines(GameTestHelper helper) {
         BlockPos anvilRelative = new BlockPos(3, 1, 3);
-        BlockPos hammerRelative = anvilRelative.south();
+        BlockPos hammerRelative = anvilRelative.above();
         helper.setBlock(anvilRelative, BuiltInRegistries.BLOCK.get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/32028")));
         helper.setBlock(hammerRelative, BuiltInRegistries.BLOCK.get(
-            ResourceLocation.parse("gt6modern:machine/autotool/15001")));
+            ResourceLocation.parse("gt6modern:machine/autotool/15001")).defaultBlockState()
+            .setValue(BlockStateProperties.FACING, Direction.DOWN));
         BlockPos anvil = helper.absolutePos(anvilRelative);
         var player = helper.makeMockServerPlayerInLevel();
         player.setGameMode(GameType.SURVIVAL);
@@ -47,7 +49,7 @@ public final class ToolAutomaticAnvilGameTests {
             require(player.getMainHandItem().isEmpty(), "automatic-anvil fixture did not fill both source slots");
         }
         var energy = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
-            helper.absolutePos(hammerRelative), Direction.SOUTH);
+            helper.absolutePos(hammerRelative), Direction.UP);
         require(energy != null, "automatic hammer rear KU capability missing");
         var positive = energy.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, 8, 1), false);
         require(positive.acceptedPackets() == 1 && !positive.overcharged() && positive.storedUnits() == 8,

@@ -23,24 +23,24 @@ import org.gt6modern.neoforge.item.MaterialFormStacks;
 public final class ToolSiftingBehaviorGameTests {
     private static final BlockPos RELATIVE = new BlockPos(3, 1, 3);
 
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 45)
-    public void presentPlayerCompletesTheSourceFourWorkStepsAndSideCollectsAllOutputs(GameTestHelper helper) {
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 60)
+    public void presentPlayerCompletesTheSourceEightWorkStepsAndSideCollectsAllOutputs(GameTestHelper helper) {
         Fixture fixture = placeAndActivate(helper);
-        helper.startSequence().thenIdle(30).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             fixture.player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             use(fixture, Direction.EAST, new Vec3(fixture.pos.getX() + 1, fixture.pos.getY() + .5, fixture.pos.getZ() + .5));
             ItemStack expected = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "dust", 1);
             int dust = fixture.player.getInventory().items.stream()
                 .filter(stack -> ItemStack.isSameItemSameComponents(stack, expected)).mapToInt(ItemStack::getCount).sum();
-            require(dust == 3, "source sifting did not turn one copper pebbles into exactly three dust after four player work steps");
+            require(dust == 3, "source sifting did not turn one copper pebbles into exactly three dust after eight player work steps");
         }).thenSucceed();
     }
 
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 45)
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 60)
     public void departedTargetCannotAdvanceContinuousSiftingWork(GameTestHelper helper) {
         Fixture fixture = placeAndActivate(helper);
         fixture.player.setPos(fixture.pos.getX() + 8, fixture.pos.getY(), fixture.pos.getZ());
-        helper.startSequence().thenIdle(30).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             var saved = helper.getLevel().getBlockEntity(fixture.pos)
                 .saveWithoutMetadata(helper.getLevel().registryAccess()).getCompound("gt6modern_sifting");
             ItemStack retained = ItemStack.parse(helper.getLevel().registryAccess(), saved.getCompound("input"))

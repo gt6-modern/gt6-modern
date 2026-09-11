@@ -65,7 +65,7 @@ public final class ToolSiftingLastInteractionGameTests {
     }
 
     private static void assertStillLoadedAfterTargetChange(GameTestHelper helper, Fixture fixture, String message) {
-        helper.startSequence().thenIdle(35).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             var data = helper.getLevel().getBlockEntity(fixture.pos).saveWithoutMetadata(helper.getLevel().registryAccess())
                 .getCompound("gt6modern_sifting");
             require(ItemStack.parse(helper.getLevel().registryAccess(), data.getCompound("input"))

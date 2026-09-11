@@ -27,13 +27,13 @@ public final class ToolSiftingLifecycleGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final BlockPos RELATIVE = new BlockPos(3, 1, 3);
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 50)
+    @GameTest(template = TEMPLATE, timeoutTicks = 65)
     public void heldTopStartsWorkAndHeldSideReturnsOutputsWithoutConsumingHeldItem(GameTestHelper helper) {
         Fixture f = place(helper);
         admit(f, 1);
         f.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
         use(f, Direction.UP);
-        helper.startSequence().thenIdle(30).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             use(f, Direction.EAST);
             require(f.player.getMainHandItem().is(Items.STICK), "held sifting interaction consumed its unrelated held item");
             require(f.player.getInventory().items.stream().anyMatch(stack -> stack.is(
@@ -50,7 +50,7 @@ public final class ToolSiftingLifecycleGameTests {
         use(f, Direction.UP);
         f.player.setPos(f.pos.getX() + 8, f.pos.getY(), f.pos.getZ());
         helper.startSequence().thenIdle(10).thenExecute(() -> f.player.setPos(
-            f.pos.getX() + 2, f.pos.getY(), f.pos.getZ())).thenIdle(35).thenExecute(() -> {
+            f.pos.getX() + 2, f.pos.getY(), f.pos.getZ())).thenIdle(45).thenExecute(() -> {
             var data = helper.getLevel().getBlockEntity(f.pos).saveWithoutMetadata(helper.getLevel().registryAccess())
                 .getCompound("gt6modern_sifting");
             require(ItemStack.parse(helper.getLevel().registryAccess(), data.getCompound("input")).orElse(ItemStack.EMPTY).getCount() == 1,
@@ -71,13 +71,13 @@ public final class ToolSiftingLifecycleGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 50)
+    @GameTest(template = TEMPLATE, timeoutTicks = 65)
     public void partialInventoryAcceptanceDropsOnlyTheExactOutputRemainder(GameTestHelper helper) {
         Fixture f = place(helper);
         admit(f, 1);
         f.player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         use(f, Direction.UP);
-        helper.startSequence().thenIdle(30).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             ItemStack dust = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "dust", 1);
             for (int slot = 0; slot < f.player.getInventory().items.size(); slot++)
                 f.player.getInventory().items.set(slot, new ItemStack(Items.STONE, 64));
@@ -93,7 +93,7 @@ public final class ToolSiftingLifecycleGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 50)
+    @GameTest(template = TEMPLATE, timeoutTicks = 65)
     public void removedRecipeReturnsItsLoadedInputToTheOutputPath(GameTestHelper helper) {
         Fixture f = place(helper);
         var saved = f.helper.getLevel().getBlockEntity(f.pos).saveWithoutMetadata(f.helper.getLevel().registryAccess());
@@ -104,7 +104,7 @@ public final class ToolSiftingLifecycleGameTests {
         f.helper.getLevel().getBlockEntity(f.pos).loadWithComponents(saved, f.helper.getLevel().registryAccess());
         f.player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STICK));
         use(f, Direction.UP);
-        helper.startSequence().thenIdle(30).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             use(f, Direction.EAST);
             long returned = f.player.getInventory().items.stream().filter(stack -> stack.is(Items.COBBLESTONE))
                 .mapToLong(ItemStack::getCount).sum();
@@ -122,7 +122,7 @@ public final class ToolSiftingLifecycleGameTests {
         helper.setBlock(new BlockPos(5, 1, 3), net.minecraft.world.level.block.Blocks.STONE);
         first.player.gameMode.useItemOn(first.player, helper.getLevel(), first.player.getMainHandItem(),
             InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(other).add(0, .5, 0), Direction.UP, other, false));
-        helper.startSequence().thenIdle(35).thenExecute(() -> {
+        helper.startSequence().thenIdle(45).thenExecute(() -> {
             var data = helper.getLevel().getBlockEntity(first.pos).saveWithoutMetadata(helper.getLevel().registryAccess())
                 .getCompound("gt6modern_sifting");
             require(ItemStack.parse(helper.getLevel().registryAccess(), data.getCompound("input"))

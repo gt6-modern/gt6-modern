@@ -281,7 +281,8 @@ public final class UniversalProcessingRecipeJson {
         for (var value : array(root, key)) {
             var row = value.getAsJsonObject();
             var id = FluidId.parse(row.get("fluid").getAsString());
-            if(id.equals(org.gt6modern.core.fluid.StarterFluids.WATER)) {
+            if(id.equals(org.gt6modern.core.fluid.StarterFluids.WATER)
+                    || id.equals(FluidId.parse("minecraft:lava"))) {
                 var nativeKey=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.FLUID,
                     ResourceLocation.parse(id.toString()));
                 if(registries.lookupOrThrow(net.minecraft.core.registries.Registries.FLUID).get(nativeKey).isEmpty())

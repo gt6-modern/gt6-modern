@@ -4,7 +4,18 @@
 
 `P12-E04 — Complete manual and automatic tool machines`
 
-Status: **E04+F04 joint production candidate has passed the complete 206-GameTest gate and the final joint full build**. E04 is complete within the authorized atomic E04+F04 review PR. F08 remains a separate PR with its own final gate.
+Status: **PARTIAL — under review, changes requested (2026-09-11)**. The original 2026-09-10 status below claimed the complete 206-GameTest gate and final joint build; that claim is preserved in this report as a historical snapshot of the b49 candidate and is **not** current-head acceptance. Not all review findings are resolved.
+
+## 2026-09-11 review followup
+
+- Published `75783dc9a` scope: capacity/dimensions/faucet corrections — full gate GREEN.
+- This followup includes EmptySlot, manual worn-break, per-item output chances, fixed Vanilla F04 domain, and native Lava corrections.
+- First 4 GameTests GREEN; per-item output-chance RED 2/2, then final combined 6/6 GameTests GREEN in 3m6s.
+- The original full 763-test gate had 3 legitimate fixture collisions (test gravel input matched the real `source_0681` gravel→flint mortar recipes); the barrier fixture preserves rollback/cache checks, and the final test build is GREEN in 7m56s (56 tasks: 9 executed, 47 up-to-date).
+- Closed: anvil directional bending / manual hammer admission (actual auto impact side fixed), manual anvil fatigue/haste work+exhaustion, and sifting fatigue baseline2/amp+3 (baseline8 advances). Juicer and easy billet rolling suggestions were false premises against pinned legacy (rolling 32/3 = 10); unchanged.
+- Final PR207 combined evidence on 192.168.88.9 Docker: 33/33 required focused GameTests GREEN 4m33s; full test build GREEN 18m27s (56 tasks: 46 executed, 3 from cache, 7 up-to-date); 2,145 tests (core 1,081 + NeoForge 763 + migration 298 + localization 3), 0 fail/error/skip. Logs `pr207-final-games.log` and `pr207-final-full.log` under `/home/danyi/gt6-ten-tasks-20260908/pr-review-20260911/`. This focused 33 is distinct from the historical 206 gate and is not user/client/full-source acceptance.
+- PR208's separate integration gate (2,236 tests + 3 GameTests) is not E04/F04 coverage.
+- The Validation section below is the 2026-09-10 historical snapshot, not current head acceptance.
 
 E04 owns 214 approved identities across 16 legacy classes: 204 `tool_machine` identities and 10 `autotool` identities. The 16 classes are Anvil, Basin, Faucet, Mold, Smeltery, Mortar, GrindStone, Juicer, MixingBowl, MixingBowlTable, MoldCoinage, SiftingTable, AdvancedCraftingTable, ChargingCraftingTable, AutoToolHammer and AutoToolIgniter. The automatic denominator is exactly four Hammer plus six Igniter variants; no seventeenth source class was invented.
 
