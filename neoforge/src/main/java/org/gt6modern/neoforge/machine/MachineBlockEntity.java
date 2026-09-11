@@ -27,6 +27,7 @@ import org.gt6modern.core.machine.EnergyMachineState;
 import org.gt6modern.core.machine.EnergyTickResult;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MachineEnergySides;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
@@ -177,10 +178,21 @@ public final class MachineBlockEntity extends BlockEntity {
     /**
      * Native GT packet receiver boundary.  Generic catalog machines retain their
      * family-wide receive handler; solar panels are active emitters and expose none.
+     * Catalog rows that declare an {@code energyAcceptedSides} mask expose the
+     * handler only on the masked sides relative to the machine facing
+     * (ISSUE-178); rows without a mask keep the six-sided placeholder.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (survivalSteam != null) return survivalSteam.energy();
-        if (basicProcessing != null) return nativeHandler;
+        if (basicProcessing != null) {
+            if (side != null && !MachineEnergySides.sideAllowed(
+                MachineEnergySides.parseLegacyMask(entry.energyAcceptedSides()),
+                facing().ordinal(), side.ordinal()
+            )) {
+                return null;
+            }
+            return nativeHandler;
+        }
         if (!isEnergyFamily(entry.family())) return null;
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.
