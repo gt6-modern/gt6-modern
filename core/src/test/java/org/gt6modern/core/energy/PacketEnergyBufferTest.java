@@ -30,10 +30,10 @@ class PacketEnergyBufferTest {
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, -32, 4), false
         ).acceptedPackets());
         assertEquals(96, buffer.storedUnits());
-        assertEquals(-1, buffer.lastSign());
+        assertEquals(-1, buffer.snapshot().lastSign());
         assertFalse(buffer.consumeExact(97, false));
         assertTrue(buffer.consumeExact(96, false));
-        assertEquals(0, buffer.lastSign());
+        assertEquals(0, buffer.snapshot().lastSign());
     }
 
     @Test
