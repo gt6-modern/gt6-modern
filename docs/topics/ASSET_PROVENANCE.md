@@ -161,8 +161,8 @@ during this follow-up.
 | `textures/block/legacy/standalone/iconsets/` | `assets/gregtech/textures/blocks/iconsets/` | 324/399 | leaf file names lowercased only | `StandaloneBlockVisuals.icon()` (`.toLowerCase(Locale.ROOT)`); `CompleteStandaloneBlockPresentationTest`, `StandaloneBlockVisualsTest`; CLAY/GLOWTUS rows above | **待核实** |
 | `textures/block/legacy/standalone/fluids/` and `textures/block/fluid/source/` | `assets/gregtech/textures/blocks/fluids/` | 497/686 | source id preserved; selection is catalog-driven, not a rename | `LegacyFluidPresentationCatalogGenerator.SOURCE_TEXTURES`; INPUT `migration/generated/fluid-catalog.json`; `FluidPresentationCatalog` | **待核实** |
 | `textures/armor/legacy/hazard_<set>/` and `textures/item/legacy/armor/hazard_<set>/` (6 sets) | `assets/gregtech/textures/armor/hazard_<set>/` and `assets/gregtech/textures/items/armor/hazard_<set>/` | 6 sets ×4 slots | insert `legacy/` segment; legacy `insect` → modern `insects`; slot by ordinal 0..3 | legacy listing shows both `textures/armor/hazard_*` and `textures/items/armor/hazard_*`; `StandaloneMetaItemTextures` (insect→insects); `CompletePresentationResourcesTest`; `CatalogHazmatArmorItem` maps item path → `textures/armor/legacy/...` | **待核实** |
-| `textures/item/legacy/tool/iconsets/` | not confirmed this round | 152/**待核实** | lowercased leaf names | `StandaloneToolVisuals`; `CoinModels` references `block/legacy/standalone/iconsets/coin*` | **待核实**（source dir 亦待核实） |
-| `textures/block/legacy/stone_hosts/gt.stone.<name>/` (18 dirs) | not verified this round | dest 18 dirs | target segment mirrors legacy stone identity `gt.stone.<name>` | `MaterialFormVisuals` (`block/legacy/stone_hosts/gt.stone.<nativeStone>/stone`), `CompleteMaterialAppearance` (`.../smooth`) | **待核实**（actual legacy source path 亦待核实） |
+| `textures/item/legacy/tool/iconsets/` | `assets/gregtech/textures/items/iconsets/` | 152/188 | leaf names lowercased only (`_OVERLAY`→`_overlay`); the 36 non-imported source files are `COMPASS_00..31` (32 numeric frames), `RENDERING_ERROR`, `SICKLE` (each with its `_OVERLAY` pair) | legacy `ls-tree` lists 188 source files; dest `ls-tree` lists 152; `StandaloneToolVisuals.Layer.texture` maps `icon:<NAME>`→`item/legacy/tool/iconsets/<name>`(+`_overlay`); the 16 named `COMPASS_N/E/NE/…` frames map to `compass_n/…` (lowercase) | **待核实** |
+| `textures/block/legacy/stone_hosts/gt.stone.<name>/` (17 dirs) | `assets/gregtech/textures/blocks/stones/gt.stone.<name>/` | 17 dirs / 35 files | directory name preserved (`gt.stone.<name>` unchanged); leaf names lowercased only (`STONE`→`stone`, `SMOOTH`→`smooth`, `BRICKS`→`bricks`); per-dir subset (stone+smooth; basalt adds bricks) | legacy `ls-tree` lists 17 matching `stones/gt.stone.*` dirs; dest `ls-tree` lists 17 dirs / 35 files; `MaterialFormVisuals` (`.../stone`), `CompleteMaterialAppearance` (`.../smooth`) | **待核实** |
 
 Open gaps that must be closed before this row set is fully verified:
 
@@ -172,8 +172,9 @@ Open gaps that must be closed before this row set is fully verified:
 - File-level byte identity for `material_family` (210/set), `block/material_family`
   ore masks beyond metallic/copper/shiny, the fluid 497 subset, the iconsets 324
   subset, and the multiitem count deltas is not asserted here.
-- `textures/block/legacy/stone_hosts/*` source path and license were not proven
-  by an actual legacy listing this round.
+- `textures/block/legacy/stone_hosts/*` source path is now confirmed via legacy
+  `ls-tree` (`assets/gregtech/textures/blocks/stones/gt.stone.<name>/`, 17 dirs);
+  its logo/license screening remains open and is covered by the first bullet.
 - The per-file SHA-256 locks recorded above (T110/D058, T127F/D2, T127G/D087,
   D105, D109, D047, P12-F02) cover only their own named files; they do not verify
   the directories in this aggregation and were not re-derived.
