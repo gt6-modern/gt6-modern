@@ -34,6 +34,7 @@ import org.gt6modern.neoforge.machine.HandCrankBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.core.machine.MachineLegacyIdGroup;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlock;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
@@ -91,32 +92,8 @@ public final class Gt6Blocks {
         );
     private static final Map<ResourceLocation, Supplier<Block>> BEDROCK_ORE_FLOOR_BLOCKS =
         bedrockOreFloorBlocksInLegacyOrder();
-    private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
-        32738, 32743, 32744, 32077
-    );
-    private static final java.util.Set<Integer> BAROMETER_GAS_CYLINDER_LEGACY_IDS =
-        java.util.Set.of(32055, 32056, 32057, 32078);
-    private static final java.util.Set<Integer> PORCELAIN_CUP_LEGACY_IDS = java.util.Set.of(32739);
-    private static final java.util.Set<Integer> CERAMIC_JUG_LEGACY_IDS = java.util.Set.of(32740);
-    private static final java.util.Set<Integer> THERMOS_LEGACY_IDS = java.util.Set.of(32737);
-    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS =
-        java.util.Set.of(32102, 32064, 32716);
-    private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
-        16001, 16002, 16003, 16004
-    );
-    private static final java.util.Set<Integer> HAND_CRANK_LEGACY_IDS = java.util.Set.of(32111);
-    private static final java.util.Set<Integer> FLUID_TAP_LEGACY_IDS = java.util.Set.of(
-        32080, 32728, 32729, 32730, 32731, 32732
-    );
-    private static final java.util.Set<Integer> FLUID_NOZZLE_LEGACY_IDS = java.util.Set.of(
-        32079, 32746, 32747, 32748, 32749, 32750
-    );
-    private static final java.util.Set<Integer> FLUID_FUNNEL_LEGACY_IDS = java.util.Set.of(
-        32081, 32723, 32724, 32725, 32726, 32727
-    );
-    private static final java.util.Set<Integer> FLUID_CAP_NOZZLE_LEGACY_IDS = java.util.Set.of(
-        32058, 32059, 32060, 32061, 32062, 32082
-    );
+    // ISSUE-180: the 12 specialized legacy-id groups moved to core
+    // (org.gt6modern.core.machine.MachineLegacyIdGroup).
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
     private static final CompleteTransportCatalog COMPLETE_TRANSPORT_CATALOG =
@@ -559,17 +536,11 @@ public final class Gt6Blocks {
     }
 
     public static Set<Block> catalogFluidStorageBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isCatalogFluidStorage(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path())).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isCatalogFluidStorage);
     }
 
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.FLUID_TANK
-            && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.MEASURING_POT.matches(entry);
     }
 
     public static boolean isTreeHole(MachineCatalogEntry entry) {
@@ -591,142 +562,92 @@ public final class Gt6Blocks {
     }
 
     public static boolean isBarometerGasCylinder(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.FLUID_TANK
-            && BAROMETER_GAS_CYLINDER_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.BAROMETER_GAS_CYLINDER.matches(entry);
     }
 
     public static boolean isPorcelainCup(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.FLUID_TANK
-            && PORCELAIN_CUP_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.PORCELAIN_CUP.matches(entry);
     }
 
     public static boolean isCeramicJug(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.FLUID_TANK
-            && CERAMIC_JUG_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.CERAMIC_JUG.matches(entry);
     }
-    public static boolean isThermos(MachineCatalogEntry entry) { return entry.family() == MachineFamily.FLUID_TANK && THERMOS_LEGACY_IDS.contains(entry.legacyId()); }
+    public static boolean isThermos(MachineCatalogEntry entry) { return MachineLegacyIdGroup.THERMOS.matches(entry); }
     public static boolean isBronzeDrum(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.FLUID_TANK
-            && BRONZE_DRUM_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.BRONZE_DRUM.matches(entry);
     }
 
     public static boolean isRotationalPump(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.FLUID_PUMP
-            && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.ROTATIONAL_PUMP.matches(entry);
     }
 
     public static boolean isHandCrank(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.PLACEABLE
-            && HAND_CRANK_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.HAND_CRANK.matches(entry);
     }
 
     public static boolean isFluidTap(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.PLACEABLE
-            && FLUID_TAP_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.FLUID_TAP.matches(entry);
     }
     public static boolean isFluidFunnel(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.PLACEABLE
-            && FLUID_FUNNEL_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.FLUID_FUNNEL.matches(entry);
     }
 
     public static boolean isFluidCapNozzle(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.PLACEABLE
-            && FLUID_CAP_NOZZLE_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.FLUID_CAP_NOZZLE.matches(entry);
     }
 
     public static boolean isFluidNozzle(MachineCatalogEntry entry) {
-        return entry.family() == MachineFamily.PLACEABLE
-            && FLUID_NOZZLE_LEGACY_IDS.contains(entry.legacyId());
+        return MachineLegacyIdGroup.FLUID_NOZZLE.matches(entry);
     }
 
-    public static Set<Block> rotationalPumpBlocks() {
+    /**
+     * ISSUE-180: the single generic accessor behind every specialized
+     * {@code xxxBlocks()} set — collect the machine blocks whose catalog
+     * entries satisfy the predicate.
+     */
+    private static Set<Block> machineBlocksMatching(
+        java.util.function.Predicate<MachineCatalogEntry> predicate
+    ) {
         Set<Block> result = new java.util.LinkedHashSet<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isRotationalPump(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
-    }
-
-    public static Set<Block> handCrankBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isHandCrank(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
-    }
-
-    public static Set<Block> measuringPotBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isMeasuringPot(entry)) {
-                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                    entry.id().namespace(), entry.id().path()
-                );
-                result.add(MACHINE_BLOCKS.get(id).get());
+            if (predicate.test(entry)) {
+                result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                    entry.id().namespace(), entry.id().path())).get());
             }
         }
         return Set.copyOf(result);
     }
 
+    public static Set<Block> rotationalPumpBlocks() {
+        return machineBlocksMatching(Gt6Blocks::isRotationalPump);
+    }
+
+    public static Set<Block> handCrankBlocks() {
+        return machineBlocksMatching(Gt6Blocks::isHandCrank);
+    }
+
+    public static Set<Block> measuringPotBlocks() {
+        return machineBlocksMatching(Gt6Blocks::isMeasuringPot);
+    }
+
     public static Set<Block> barometerGasCylinderBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isBarometerGasCylinder(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isBarometerGasCylinder);
     }
 
     public static Set<Block> porcelainCupBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isPorcelainCup(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isPorcelainCup);
     }
 
     public static Set<Block> ceramicJugBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isCeramicJug(entry)) continue;
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            );
-            result.add(MACHINE_BLOCKS.get(id).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isCeramicJug);
     }
+
     public static Set<Block> thermosBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (!isThermos(entry)) continue;
-            result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
-                entry.id().namespace(), entry.id().path()
-            )).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isThermos);
     }
+
     public static Set<Block> bronzeDrumBlocks() {
-        Set<Block> result = new java.util.LinkedHashSet<>();
-        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isBronzeDrum(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get());
-        }
-        return Set.copyOf(result);
+        return machineBlocksMatching(Gt6Blocks::isBronzeDrum);
     }
 
     private static float parseFloat(String value, float fallback) {
