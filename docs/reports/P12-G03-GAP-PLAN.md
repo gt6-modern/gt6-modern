@@ -18,8 +18,8 @@
 ## 2. 缺口清单（优先级降序）
 
 1. **抽取交互（"抽取交互"标题项，最高优先）**：~~初版锚定 MultiItemTool.java:225——经逐行核实该处为基岩防破坏逻辑（onBlockBreakSpeedEvent），非抽取~~。复核 legacy：BlockFlowersA/B（指示花本体）无 break/interaction 覆写，花为纯标记物；GT6 的样本/抽取语义实际经由小矿石（Small Ore）掉落与探矿工具（Prospector）路径，main 的 Gt6BedrockOreFeature 只做生成，玩家抽取交互仍未移植。S1 需先在 legacy 中定位样本掉落语义（小矿石掉落与 Prospector 工具），再实施。
-2. **nether_rock_indicator 3 块 vanilla 纹理占位**（t46 H06 证据：`nether_rock_indicator`×3 引用 vanilla 纹理）——需对照 legacy `iconsets` 定位对应贴图（A 类候选，同 C 系列流程）。
-3. **form_ore_basalt ×2 占位**（t46 同证据）——玄武岩宿主矿石变体贴图。
+2. ~~nether_rock_indicator 3 块 vanilla 纹理占位~~（复核撤销：vanilla 贴图即语义——指示石标注的就是所指示的 vanilla 材料，census 已标 by-design）。
+3. ~~form_ore_basalt 占位~~（复核撤销：与全部 form_ore_<host> 块相同的 vanilla 宿主设计呈现）。
 4. 其余零散：石层指示石的掉落/采样产物面（与缺口 1 同交互域）。
 
 ## 3. 首批切片（建议 = 缺口 1 的第一个可验证子片）

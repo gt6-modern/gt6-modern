@@ -101,7 +101,7 @@ form_crate_gt64_plate	iron_block	A-legacy-candidate	assets/gregtech/textures/blo
 form_crate_gt64_raw	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	C1-first imported (A-class, byte-identical legacy METALLIC shape); untinted gray is intentional for material-less generic blocks - per-material tint/overlay deferred to the per-material block presentation batch (DECISIONS D136)
 form_log	iron_block	A-legacy-candidate	assets/gregtech/textures/blocks/materialicons/<SET>/<shape>.png	shape class + SET resolved per material at batch implementation; SHA-256 locked into ASSET_PROVENANCE then
 form_ore_andesite	iron_block	A-design	host-aware ore presentation (vanilla stone-family host + untinted GT6 ore mask)	C1-second (T-H02-20): host-aware ore models per D136 untinted route; vanilla host is the designed presentation
-form_ore_basalt	iron_block	A-design	host-aware ore presentation (vanilla stone-family host + untinted GT6 ore mask)	C1-second (T-H02-20): host-aware ore models per D136 untinted route; vanilla host is the designed presentation
+form_ore_basalt	iron_block	by-design	vanilla basalt host + gt6modern ore mask	by-design: identical host-aware presentation as all form_ore_<host> blocks (C1-second)
 form_ore_bedrock	iron_block	A-design	host-aware ore presentation (vanilla stone-family host + untinted GT6 ore mask)	C1-second (T-H02-20): host-aware ore models per D136 untinted route; vanilla host is the designed presentation
 form_ore_betweenstone	iron_block	A-design	host-aware ore presentation (vanilla stone-family host + untinted GT6 ore mask)	C1-second (T-H02-20): host-aware ore models per D136 untinted route; vanilla host is the designed presentation
 form_ore_blackgranite	iron_block	A-design	host-aware ore presentation (vanilla stone-family host + untinted GT6 ore mask)	C1-second (T-H02-20): host-aware ore models per D136 untinted route; vanilla host is the designed presentation
@@ -1591,16 +1591,16 @@ nether_crystal_sphalerite	amethyst_block	by-design		D107-deferred - D107: tempor
 nether_crystal_stannite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
 nether_crystal_stibnite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
 nether_crystal_tetrahedrite	amethyst_block	by-design		D107-deferred - D107: temporary project-owned amethyst presentation; final crystal art owned by P12-H02/H06 follow-up batch
-nether_rock_indicator_ancient_debris_raw_ore	ancient_debris+ancient_debris	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_ancient_debris_rock	ancient_debris+ancient_debris	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_basalt_rock	basalt+basalt	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_blackstone_rock	blackstone+blackstone	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_empty	netherrack+netherrack	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_flint	deepslate+deepslate	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_gloomstone_gem	soul_sand+soul_sand	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_glowstone_gem	glowstone+glowstone	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_nether_quartz_gem	nether_quartz_ore+nether_quartz_ore	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
-nether_rock_indicator_obsidian_rock	obsidian+obsidian	by-design		by-design - indicator/rock vanilla host is the designed presentation (D091/D100/D122 lanes)
+nether_rock_indicator_ancient_debris_raw_ore	ancient_debris+ancient_debris	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_ancient_debris_rock	ancient_debris+ancient_debris	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_basalt_rock	basalt+basalt	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_blackstone_rock	blackstone+blackstone	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_empty	netherrack+netherrack	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_flint	deepslate+deepslate	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_gloomstone_gem	soul_sand+soul_sand	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_glowstone_gem	glowstone+glowstone	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_nether_quartz_gem	nether_quartz_ore+nether_quartz_ore	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
+nether_rock_indicator_obsidian_rock	obsidian+obsidian	by-design	vanilla host marker	by-design: the vanilla texture IS the semantic; no legacy CC0 counterpart exists in pinned iconsets/nature
 ocean	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 paths	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 peat	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
