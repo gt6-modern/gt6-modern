@@ -37,8 +37,6 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.PacketEnergyNbt;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
-import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
-import org.gt6modern.neoforge.recipe.FluidProcessingRecipeManager;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */

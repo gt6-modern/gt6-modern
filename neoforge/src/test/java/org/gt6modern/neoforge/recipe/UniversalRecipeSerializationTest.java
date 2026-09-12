@@ -66,6 +66,27 @@ class UniversalRecipeSerializationTest {
             id, JsonParser.parseString(json("minecraft:wooden_shovel", -1, "")), REGISTRIES));
     }
 
+    @Test
+    void startupAndProductionEnergyProfileRoundTripsWithoutChangingLegacyEnergyInput() {
+        var id = ResourceLocation.parse("gt6modern:f08/fusion_profile");
+        var json = JsonParser.parseString("""
+            {"schema_version":2,"recipe_map":"gt6modern:fusion","selector":1,
+             "item_inputs":[{"selector":{"kind":"item","id":"minecraft:stick"},"count":1}],
+             "outputs":[{"item":"minecraft:apple","count":1}],
+             "duration_ticks":730,"energy_type":"gt6modern:electricity","energy_units_per_tick":0,
+             "special_value":95682560,
+             "energy_profile":{"special_value_is_startup_energy":true,
+               "production":{"energy_type":"gt6modern:electricity","units_per_tick":8192}}}
+            """);
+        var recipe = UniversalProcessingRecipeJson.decode(id, json, REGISTRIES);
+        assertEquals(0, recipe.energy().unitsPerTick());
+        assertEquals(95682560, recipe.specialValue());
+        assertTrue(recipe.energyProfile().specialValueIsStartupEnergy());
+        assertEquals(8192, recipe.energyProfile().production().orElseThrow().unitsPerTick());
+        assertEquals(recipe, UniversalProcessingRecipeJson.decode(id,
+            UniversalProcessingRecipeJson.encode(recipe, REGISTRIES), REGISTRIES));
+    }
+
     private static String json(String item, int count, String extraOutputFields) {
         return """
             {"schema_version":2,"recipe_map":"gt6modern:extruder",
