@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "batchId": "batch-017-forming-thermal-wood-vanilla",
+  "kind": "universal-recipes",
+  "domain": "P12-F04 forming, thermal, alloy, wood and vanilla source definitions",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "universalRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_vanilla.java-681-c19-addrecipe1-d787f14500fcbc33",
+      "modernId": "gt6modern:mortar/vanilla_gravel_to_flint",
+      "recipeMap": "gt6modern:mortar",
+      "itemInputs": [
+        { "selector": { "kind": "item", "id": "minecraft:gravel", "components": {} }, "count": 1 }
+      ],
+      "outputs": [
+        { "item": "minecraft:flint", "count": 1, "components": {}, "removedComponents": [] }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [],
+      "durationTicks": 32,
+      "energyType": "gt6modern:kinetic_push",
+      "energyUnitsPerTick": 16,
+      "specialValue": 0,
+      "flags": { "needsEmptyOutput": false, "noNBTChecks": true, "canBeBuffered": true },
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Vanilla.java",
+        "legacyLines": "681",
+        "legacySymbol": "addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1"
+      }
+    }
+  ]
+}
+

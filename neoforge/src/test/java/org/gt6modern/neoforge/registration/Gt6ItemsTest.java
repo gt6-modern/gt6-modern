@@ -53,8 +53,9 @@ class Gt6ItemsTest {
         );
         assertEquals(326, Gt6Items.catalogFormItems().size());
         assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
-        // F05 adds the four wood-slab catalog BlockItems.
-        assertEquals(101 + 4, Gt6Items.catalogBlockItems().size());
+        // F05 adds four wood slabs; the reviewed world-material family adds
+        // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
+        assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
         assertEquals(1_354, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());

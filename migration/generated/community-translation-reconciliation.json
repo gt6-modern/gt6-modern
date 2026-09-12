@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-universal",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-universal",
   "communitySourceAvailable": false,
   "communitySourceBoundary": "Pinned CC-BY-NC-SA source is not bundled; reviewed key remaps are generated without values",
   "exactMatches": [],
@@ -515,5 +515,5 @@
     "issueCount": 0,
     "issues": []
   },
-  "canonicalZhValuesAvailable": 13004
+  "canonicalZhValuesAvailable": 13052
 }

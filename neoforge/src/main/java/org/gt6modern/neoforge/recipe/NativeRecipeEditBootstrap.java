@@ -20,19 +20,27 @@ public final class NativeRecipeEditBootstrap {
     @SubscribeEvent public static void onTagsUpdated(TagsUpdatedEvent event) {
         if (event.getUpdateCause() != TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) return;
         var server = ServerLifecycleHooks.getCurrentServer();
-        if (server != null) publish(server);
+        if (server != null) publishTagsUpdated(server);
     }
 
     @SubscribeEvent public static void onServerStarted(ServerStartedEvent event) {
         // Initial tag binding precedes world construction; source matches require a real Level.
-        publish(event.getServer());
+        publishServerStarted(event.getServer());
     }
 
-    private static void publish(MinecraftServer server) {
+    static void publishTagsUpdated(MinecraftServer server) {
+        publish(server, false);
+    }
+
+    static void publishServerStarted(MinecraftServer server) {
+        publish(server, true);
+    }
+
+    private static void publish(MinecraftServer server, boolean deduplicateManager) {
         var level = server.getLevel(Level.OVERWORLD);
         if (level == null) return;
         var manager = server.getRecipeManager();
-        if (published.get() == manager) return;
+        if (deduplicateManager && published.get() == manager) return;
         UniversalProcessingRecipeManager.instance().refreshTagDomains(level.registryAccess());
         // Failure propagates to the initiating load/reload. apply stages on this manager and
         // leaves its pre-edit snapshot intact; it never restores old resources or old tags.

@@ -1,0 +1,548 @@
+schemaVersion	1
+418	boxinator	minecraft:chest*1;minecraft:minecart*1	minecraft:chest_minecart*1	16	16
+418	unboxinator	minecraft:chest_minecart*1	minecraft:chest*1;minecraft:minecart*1	16	16
+419	boxinator	minecraft:furnace*1;minecraft:minecart*1	minecraft:furnace_minecart*1	16	16
+419	unboxinator	minecraft:furnace_minecart*1	minecraft:furnace*1;minecraft:minecart*1	16	16
+420	boxinator	minecraft:hopper*1;minecraft:minecart*1	minecraft:hopper_minecart*1	16	16
+420	unboxinator	minecraft:hopper_minecart*1	minecraft:hopper*1;minecraft:minecart*1	16	16
+421	boxinator	minecraft:tnt*1;minecraft:minecart*1	minecraft:tnt_minecart*1	16	16
+421	unboxinator	minecraft:tnt_minecart*1	minecraft:tnt*1;minecraft:minecart*1	16	16
+424	boxinator	@MT.Wood/tool_head_sword*1;minecraft:stick*1	minecraft:wooden_sword*1	16	16
+424	unboxinator	minecraft:wooden_sword*1	@MT.Wood/tool_head_sword*1;minecraft:stick*1	16	16
+425	boxinator	@MT.Stone/tool_head_sword*1;minecraft:stick*1	minecraft:stone_sword*1	16	16
+425	unboxinator	minecraft:stone_sword*1	@MT.Stone/tool_head_sword*1;minecraft:stick*1	16	16
+426	boxinator	@MT.Fe/tool_head_sword*1;minecraft:stick*1	minecraft:iron_sword*1	16	16
+426	unboxinator	minecraft:iron_sword*1	@MT.Fe/tool_head_sword*1;minecraft:stick*1	16	16
+427	boxinator	@MT.Au/tool_head_sword*1;minecraft:stick*1	minecraft:golden_sword*1	16	16
+427	unboxinator	minecraft:golden_sword*1	@MT.Au/tool_head_sword*1;minecraft:stick*1	16	16
+428	boxinator	@MT.Diamond/tool_head_sword*1;minecraft:stick*1	minecraft:diamond_sword*1	16	16
+428	unboxinator	minecraft:diamond_sword*1	@MT.Diamond/tool_head_sword*1;minecraft:stick*1	16	16
+431	boxinator	@MT.Wood/tool_head_pickaxe*1;minecraft:stick*2	minecraft:wooden_pickaxe*1	16	16
+431	unboxinator	minecraft:wooden_pickaxe*1	@MT.Wood/tool_head_pickaxe*1;minecraft:stick*2	16	16
+432	boxinator	@MT.Stone/tool_head_pickaxe*1;minecraft:stick*2	minecraft:stone_pickaxe*1	16	16
+432	unboxinator	minecraft:stone_pickaxe*1	@MT.Stone/tool_head_pickaxe*1;minecraft:stick*2	16	16
+433	boxinator	@MT.Fe/tool_head_pickaxe*1;minecraft:stick*2	minecraft:iron_pickaxe*1	16	16
+433	unboxinator	minecraft:iron_pickaxe*1	@MT.Fe/tool_head_pickaxe*1;minecraft:stick*2	16	16
+434	boxinator	@MT.Au/tool_head_pickaxe*1;minecraft:stick*2	minecraft:golden_pickaxe*1	16	16
+434	unboxinator	minecraft:golden_pickaxe*1	@MT.Au/tool_head_pickaxe*1;minecraft:stick*2	16	16
+435	boxinator	@MT.Diamond/tool_head_pickaxe*1;minecraft:stick*2	minecraft:diamond_pickaxe*1	16	16
+435	unboxinator	minecraft:diamond_pickaxe*1	@MT.Diamond/tool_head_pickaxe*1;minecraft:stick*2	16	16
+438	boxinator	@MT.Wood/tool_head_shovel*1;minecraft:stick*2	minecraft:wooden_shovel*1	16	16
+438	unboxinator	minecraft:wooden_shovel*1	@MT.Wood/tool_head_shovel*1;minecraft:stick*2	16	16
+439	boxinator	@MT.Stone/tool_head_shovel*1;minecraft:stick*2	minecraft:stone_shovel*1	16	16
+439	unboxinator	minecraft:stone_shovel*1	@MT.Stone/tool_head_shovel*1;minecraft:stick*2	16	16
+440	boxinator	@MT.Fe/tool_head_shovel*1;minecraft:stick*2	minecraft:iron_shovel*1	16	16
+440	unboxinator	minecraft:iron_shovel*1	@MT.Fe/tool_head_shovel*1;minecraft:stick*2	16	16
+441	boxinator	@MT.Au/tool_head_shovel*1;minecraft:stick*2	minecraft:golden_shovel*1	16	16
+441	unboxinator	minecraft:golden_shovel*1	@MT.Au/tool_head_shovel*1;minecraft:stick*2	16	16
+442	boxinator	@MT.Diamond/tool_head_shovel*1;minecraft:stick*2	minecraft:diamond_shovel*1	16	16
+442	unboxinator	minecraft:diamond_shovel*1	@MT.Diamond/tool_head_shovel*1;minecraft:stick*2	16	16
+445	boxinator	@MT.Wood/tool_head_axe*1;minecraft:stick*2	minecraft:wooden_axe*1	16	16
+445	unboxinator	minecraft:wooden_axe*1	@MT.Wood/tool_head_axe*1;minecraft:stick*2	16	16
+446	boxinator	@MT.Stone/tool_head_axe*1;minecraft:stick*2	minecraft:stone_axe*1	16	16
+446	unboxinator	minecraft:stone_axe*1	@MT.Stone/tool_head_axe*1;minecraft:stick*2	16	16
+447	boxinator	@MT.Fe/tool_head_axe*1;minecraft:stick*2	minecraft:iron_axe*1	16	16
+447	unboxinator	minecraft:iron_axe*1	@MT.Fe/tool_head_axe*1;minecraft:stick*2	16	16
+448	boxinator	@MT.Au/tool_head_axe*1;minecraft:stick*2	minecraft:golden_axe*1	16	16
+448	unboxinator	minecraft:golden_axe*1	@MT.Au/tool_head_axe*1;minecraft:stick*2	16	16
+449	boxinator	@MT.Diamond/tool_head_axe*1;minecraft:stick*2	minecraft:diamond_axe*1	16	16
+449	unboxinator	minecraft:diamond_axe*1	@MT.Diamond/tool_head_axe*1;minecraft:stick*2	16	16
+452	boxinator	@MT.Wood/tool_head_hoe*1;minecraft:stick*2	minecraft:wooden_hoe*1	16	16
+452	unboxinator	minecraft:wooden_hoe*1	@MT.Wood/tool_head_hoe*1;minecraft:stick*2	16	16
+453	boxinator	@MT.Stone/tool_head_hoe*1;minecraft:stick*2	minecraft:stone_hoe*1	16	16
+453	unboxinator	minecraft:stone_hoe*1	@MT.Stone/tool_head_hoe*1;minecraft:stick*2	16	16
+454	boxinator	@MT.Fe/tool_head_hoe*1;minecraft:stick*2	minecraft:iron_hoe*1	16	16
+454	unboxinator	minecraft:iron_hoe*1	@MT.Fe/tool_head_hoe*1;minecraft:stick*2	16	16
+455	boxinator	@MT.Au/tool_head_hoe*1;minecraft:stick*2	minecraft:golden_hoe*1	16	16
+455	unboxinator	minecraft:golden_hoe*1	@MT.Au/tool_head_hoe*1;minecraft:stick*2	16	16
+456	boxinator	@MT.Diamond/tool_head_hoe*1;minecraft:stick*2	minecraft:diamond_hoe*1	16	16
+456	unboxinator	minecraft:diamond_hoe*1	@MT.Diamond/tool_head_hoe*1;minecraft:stick*2	16	16
+556	hammer	minecraft:bricks*1	minecraft:brick*3	16	16
+558	hammer	minecraft:brick_stairs*1	minecraft:brick*2	16	16
+559	hammer	minecraft:brick_slab*1	minecraft:brick*1	16	16
+560	crusher	minecraft:bricks*1	minecraft:brick*1@10000;minecraft:brick*1@9000;minecraft:brick*1@8000;minecraft:brick*1@7000	16	64
+562	crusher	minecraft:brick_stairs*1	minecraft:brick*1@10000;minecraft:brick*1@9000;minecraft:brick*1@8000	16	64
+563	crusher	minecraft:brick_slab*1	minecraft:brick*1@10000;minecraft:brick*1@8000	16	32
+565	hammer	minecraft:nether_bricks*1	minecraft:nether_brick*3	16	16
+567	hammer	minecraft:nether_brick_stairs*1	minecraft:nether_brick*2	16	16
+568	hammer	minecraft:nether_brick_fence*1	minecraft:nether_brick*2	16	16
+569	hammer	minecraft:nether_brick_slab*1	minecraft:nether_brick*1	16	16
+570	crusher	minecraft:nether_bricks*1	minecraft:nether_brick*1@10000;minecraft:nether_brick*1@9000;minecraft:nether_brick*1@8000;minecraft:nether_brick*1@7000	16	64
+572	crusher	minecraft:nether_brick_stairs*1	minecraft:nether_brick*1@10000;minecraft:nether_brick*1@9000;minecraft:nether_brick*1@8000	16	64
+573	crusher	minecraft:nether_brick_fence*1	minecraft:nether_brick*1@10000;minecraft:nether_brick*1@9000;minecraft:nether_brick*1@8000	16	64
+574	crusher	minecraft:nether_brick_slab*1	minecraft:nether_brick*1@10000;minecraft:nether_brick*1@8000	16	32
+520	sharpening	minecraft:flint*1	@MT.Flint/tool_head_arrow*8;@MT.Flint/dust_tiny*1	16	64
+521	sharpening	minecraft:glass_pane*1	@MT.Glass/lens*1	16	64
+523	lathe	minecraft:glass_pane*1	@MT.Glass/lens*1;@MT.Glass/dust_small*1	16	16
+524	lathe	minecraft:stone*1	@MT.Stone/stick_long*1	16	16
+525	lathe	gt6modern:standalone_multi_item_random_tools_6000*0	@MT.Stone/stick_long*1	16	32
+526	lathe	gt6modern:standalone_multi_item_random_tools_6001*0	@MT.STONES.Basalt/stick_long*1	16	32
+527	lathe	gt6modern:standalone_multi_item_random_tools_6002*0	@MT.STONES.Blackstone/stick_long*1	16	32
+529	extruder	gt6modern:standalone_multi_item_random_tools_6000*0;minecraft:redstone*1	minecraft:obsidian*1	16	32
+152	boxinator	@MT.Stone/rock_gt*4	minecraft:cobblestone*1	16	16	4
+153	boxinator	@MT.Netherrack/rock_gt*4	minecraft:netherrack*1	16	16	4
+154	boxinator	@MT.Endstone/rock_gt*4	minecraft:end_stone*1	16	16	4
+967	boxinator	minecraft:brick*2	minecraft:brick_slab*1	16	16	2
+968	boxinator	minecraft:brick*3	minecraft:brick_stairs*1	16	16	3
+969	boxinator	minecraft:brick*4	minecraft:bricks*1	16	16	4
+971	boxinator	minecraft:nether_brick*2	minecraft:nether_brick_slab*1	16	16	2
+972	boxinator	minecraft:nether_brick*3	minecraft:nether_brick_stairs*1	16	16	3
+973	boxinator	minecraft:nether_brick*4	minecraft:nether_bricks*1	16	16	4
+531	hammer	minecraft:brown_mushroom_block*1	minecraft:brown_mushroom*1	16	16
+531	crusher	minecraft:brown_mushroom_block*1	minecraft:brown_mushroom*1	16	32
+532	hammer	minecraft:red_mushroom_block*1	minecraft:red_mushroom*1	16	16
+532	crusher	minecraft:red_mushroom_block*1	minecraft:red_mushroom*1	16	32
+533	hammer	minecraft:quartz_block*1	minecraft:quartz*4	16	16
+533	crusher	minecraft:quartz_block*1	minecraft:quartz*4	16	32
+535	hammer	minecraft:quartz_stairs*1	minecraft:quartz*6	16	16
+535	crusher	minecraft:quartz_stairs*1	minecraft:quartz*6	16	32
+536	hammer	minecraft:quartz_slab*1	minecraft:quartz*2	16	16
+536	crusher	minecraft:quartz_slab*1	minecraft:quartz*2	16	32
+537	hammer	minecraft:stone_bricks*1	minecraft:cracked_stone_bricks*1	16	16
+537	crusher	minecraft:stone_bricks*1	minecraft:cracked_stone_bricks*1	16	32
+538	hammer	minecraft:mossy_stone_bricks*1	minecraft:cobblestone*1	16	16
+538	crusher	minecraft:mossy_stone_bricks*1	minecraft:cobblestone*1	16	32
+539	hammer	minecraft:cracked_stone_bricks*1	minecraft:cobblestone*1	16	16
+539	crusher	minecraft:cracked_stone_bricks*1	minecraft:cobblestone*1	16	32
+540	hammer	minecraft:chiseled_stone_bricks*1	minecraft:cobblestone*1	16	16
+540	crusher	minecraft:chiseled_stone_bricks*1	minecraft:cobblestone*1	16	32
+541	hammer	minecraft:stone*1	minecraft:cobblestone*1	16	16
+541	crusher	minecraft:stone*1	minecraft:cobblestone*1	16	32
+542	hammer	gt6modern:standalone_multi_item_random_tools_6000*0	minecraft:cobblestone*1	16	16
+542	crusher	gt6modern:standalone_multi_item_random_tools_6000*0	minecraft:cobblestone*1	16	32
+545	hammer	minecraft:cobblestone*1	minecraft:gravel*1	16	16
+545	crusher	minecraft:cobblestone*1	minecraft:gravel*1	16	32
+546	hammer	minecraft:sandstone*1	minecraft:sand*1	16	16
+546	crusher	minecraft:sandstone*1	minecraft:sand*1	16	32
+547	hammer	minecraft:ice*1	@MT.Ice/dust*1	16	16
+547	crusher	minecraft:ice*1	@MT.Ice/dust*1	16	32
+548	hammer	minecraft:packed_ice*1	@MT.Ice/dust*2	16	16
+548	crusher	minecraft:packed_ice*1	@MT.Ice/dust*2	16	32
+549	hammer	minecraft:terracotta*1	@MT.Clay/dust*2	16	16
+549	crusher	minecraft:terracotta*1	@MT.Clay/dust*2	16	32
+551	hammer	minecraft:glass*1	@MT.Glass/dust*9	16	16
+551	crusher	minecraft:glass*1	@MT.Glass/dust*9	16	32
+553	hammer	minecraft:glass_pane*1	@MT.Glass/dust*1	16	16
+553	crusher	minecraft:glass_pane*1	@MT.Glass/dust*1	16	32
+644	compressor	minecraft:ice*2	minecraft:packed_ice*1	64	32
+645	compressor	@MT.Ice/dust*1	minecraft:ice*1	16	32
+646	compressor	@MT.Ice/dust_small*1	@MT.Ice/gem_chipped*1	16	16
+647	compressor	@MT.Ice/gem_chipped*4	minecraft:ice*1	16	16
+648	compressor	@MT.Ice/gem_flawed*2	minecraft:ice*1	16	16
+649	compressor	@MT.Ice/gem*1	minecraft:ice*1	16	16
+650	compressor	minecraft:snow_block*1	minecraft:ice*1	16	32
+651	compressor	minecraft:snowball*4	minecraft:snow_block*1	16	32
+652	compressor	minecraft:quartz*4	minecraft:quartz_block*1	16	16
+654	compressor	minecraft:sand*4	minecraft:sandstone*1	16	32
+655	compressor	@MT.Lapis/dust*1	@MT.Lapis/plate_gem*1	16	32
+656	compressor	@MT.Asbestos/dust*1	@MT.Asbestos/plate*1	16	32
+657	compressor	@MT.Lazurite/dust*1	@MT.Lazurite/plate_gem*1	16	32
+658	compressor	@MT.Sodalite/dust*1	@MT.Sodalite/plate_gem*1	16	32
+674	mortar	minecraft:glass*1	@MT.Glass/dust*9	16	32
+676	mortar	minecraft:glass_pane*1	@MT.Glass/dust*1	16	32
+678	mortar	minecraft:bone*1	minecraft:bone_meal*2	16	32
+680	mortar	minecraft:flint*1	@MT.Flint/dust*1	16	16
+681	mortar	minecraft:gravel*1	minecraft:flint*1	16	32
+682	mortar	minecraft:coal*1	@MT.Coal/dust*1	16	16
+683	mortar	minecraft:charcoal*1	@MT.Charcoal/dust*1	16	16
+688	shredder	minecraft:flint*1	@MT.Flint/dust*1	16	16
+689	shredder	minecraft:gravel*1	minecraft:sand*1	16	16
+690	shredder	minecraft:cobweb*1	minecraft:string*1	16	16
+692	shredder	minecraft:cobblestone*1	@MT.Stone/dust*9	16	16
+693	shredder	minecraft:stone*1	@MT.Stone/dust*9	16	16
+694	shredder	gt6modern:standalone_multi_item_random_tools_6000*0	@MT.Stone/dust*1	16	16
+695	shredder	gt6modern:standalone_multi_item_random_tools_6001*0	@MT.STONES.Basalt/dust*1	16	16
+696	shredder	gt6modern:standalone_multi_item_random_tools_6002*0	@MT.STONES.Blackstone/dust*1	16	16
+697	shredder	minecraft:bone*1	minecraft:bone_meal*4@6000	16	32
+772	chisel	minecraft:stone*1	minecraft:chiseled_stone_bricks*1	16	16
+773	chisel	minecraft:stone_bricks*1	minecraft:cracked_stone_bricks*1	16	16
+590	sawing	minecraft:glass*1	minecraft:glass_pane*9	16	32	-	-	regular	50
+593	sawing	minecraft:stone_slab*1	@MT.Stone/plate*4;@MT.Stone/dust_small*2	16	16	-	-	regular	100
+594	sawing	minecraft:stone*1	minecraft:stone_slab*2	16	16	-	-	regular	100
+595	sawing	gt6modern:standalone_multi_item_random_tools_6000*0	minecraft:stone_slab*1	16	16	-	-	regular	100
+596	sawing	gt6modern:standalone_multi_item_random_tools_6001*0	minecraft:stone_slab*1	16	16	-	-	regular	100
+597	sawing	gt6modern:standalone_multi_item_random_tools_6002*0	minecraft:stone_slab*1	16	16	-	-	regular	100
+598	sawing	minecraft:sandstone*1	minecraft:sandstone_slab*2	16	16	-	-	regular	100
+599	sawing	minecraft:cobblestone*1	minecraft:cobblestone_slab*2	16	16	-	-	regular	100
+600	sawing	minecraft:bricks*1	minecraft:brick_slab*2	16	16	-	-	regular	100
+601	sawing	minecraft:stone_bricks*1	minecraft:stone_brick_slab*2	16	16	-	-	regular	100
+602	sawing	minecraft:nether_bricks*1	minecraft:nether_brick_slab*2	16	16	-	-	regular	100
+603	sawing	minecraft:quartz_block*1	minecraft:quartz_slab*2	16	16	-	-	regular	100
+621	sawing	minecraft:melon*1	minecraft:melon_slice*8;minecraft:melon_seeds*1	16	16	-	-	food	50
+880	mixer	minecraft:melon_slice*1;minecraft:gold_nugget*8	minecraft:glistering_melon_slice*1	16	16
+889	mixer	@MT.EnderPearl/dust*1;@MT.Blaze/dust_tiny*1	@MT.EnderEye/dust*1	16	16
+890	mixer	@MT.EnderPearl/block_dust*1;@MT.Blaze/dust*1	@MT.EnderEye/block_dust*1	16	144
+891	mixer	@MT.Sugar/dust*1;minecraft:spider_eye*1;minecraft:brown_mushroom*1	minecraft:fermented_spider_eye*1	16	16
+892	mixer	@MT.Sugar/gem_chipped*4;minecraft:spider_eye*1;minecraft:brown_mushroom*1	minecraft:fermented_spider_eye*1	16	16
+893	mixer	@MT.Coal/dust*1;@MT.Blaze/dust_tiny*1;minecraft:gunpowder*1	minecraft:fire_charge*3	16	16
+894	mixer	@MT.Charcoal/dust*1;@MT.Blaze/dust_tiny*1;minecraft:gunpowder*1	minecraft:fire_charge*3	16	16
+895	mixer	@MT.CoalCoke/dust*1;@MT.Blaze/dust_tiny*1;minecraft:gunpowder*1	minecraft:fire_charge*3	16	16
+896	mixer	@MT.LigniteCoke/dust*1;@MT.Blaze/dust_tiny*1;minecraft:gunpowder*1	minecraft:fire_charge*3	16	16
+899	electrolyzer	minecraft:sand*1	@MT.SiO2/block_dust*1	64	576	0
+900	electrolyzer	@MT.Sand/dust*1	@MT.SiO2/dust*1	64	64	0
+578	pressurewash	minecraft:cobblestone*1	minecraft:mossy_cobblestone*1	16	64	-	-	regular	200
+579	pressurewash	minecraft:stone_bricks*1	minecraft:mossy_stone_bricks*1	16	64	-	-	regular	200
+662	freezer_water	-	-	16	16	250	ice*250	0	water
+663	freezer_water	-	minecraft:snowball*1	16	16	250	-	1	water
+664	freezer_water	-	minecraft:snow*1	16	32	500	-	2	water
+665	freezer_water	-	minecraft:snow_block*1	16	64	1000	-	3	water
+666	freezer_water	-	minecraft:ice*1	16	128	1000	-	4	water
+667	freezer_water	-	@MT.Snow/dust*1	16	64	1000	-	9	water
+668	freezer_water	-	@MT.Ice/dust*1	16	128	1000	-	8	water
+669	freezer_water	-	@MT.Ice/gem_chipped*1	16	32	250	-	5	water
+670	freezer_water	-	@MT.Ice/gem_flawed*1	16	64	500	-	6	water
+671	freezer_water	-	@MT.Ice/gem*1	16	128	1000	-	7	water
+877	fluid_recipe	minecraft:golden_apple*1	minecraft:enchanted_golden_apple*1	0	128	molten.gold*9216	-	0	bath
+878	fluid_recipe	minecraft:carrot*1	minecraft:golden_carrot*1	0	16	molten.gold*128	-	0	bath
+879	fluid_recipe	minecraft:melon_slice*1	minecraft:glistering_melon_slice*1	0	16	molten.gold*128	-	0	bath
+902	fluid_recipe	@MT.SlimyBone/dust*1	@MT.Bone/dust*1	16	16	-	slime*250	0	centrifuge
+903	fluid_recipe	minecraft:magma_cream*1	minecraft:blaze_powder*1	16	16	-	slime*125	0	centrifuge
+684	mortar	minecraft:rotten_flesh*1	@MT.MeatRotten/dust*1	16	16
+705	material_group	@{M}/stick*1	@{M}/dust_tiny*3	16	32	-	-	Blaze	mortar
+706	material_group	@{M}/stick_long*1	@{M}/dust_tiny*6	16	64	-	-	Blaze	mortar
+707	material_group	@{M}/stick*1	@{M}/dust_small*2	16	32	-	-	Blaze	shredder
+708	material_group	@{M}/stick_long*1	@{M}/dust*1	16	64	-	-	Blaze	shredder
+709	material_group	@{M}/dust*1	@{M}/plate*1	16	32	-	-	Blaze	compressor
+710	material_group	@{M}/dust_small*4	@{M}/plate*1	16	32	-	-	Blaze	compressor
+711	material_group	@{M}/dust_tiny*9	@{M}/plate*1	16	32	-	-	Blaze	compressor
+744	loom	minecraft:string*4	minecraft:white_wool*1	16	16	0
+745	loom	minecraft:string*4	minecraft:cobweb*1	16	64	1
+746	loom	minecraft:sugar_cane*1	minecraft:paper*1	16	16	0
+757	loom	minecraft:leather*5	minecraft:leather_helmet*1	16	128	4
+758	loom	minecraft:leather*8	minecraft:leather_chestplate*1	16	128	5
+759	loom	minecraft:leather*7	minecraft:leather_leggings*1	16	128	6
+760	loom	minecraft:leather*4	minecraft:leather_boots*1	16	128	7
+752	loom	minecraft:leather*6;@MT.Au/plate*8	minecraft:golden_horse_armor*1	64	128
+753	loom	minecraft:leather*6;@MT.Diamond/plate_gem*8	minecraft:diamond_horse_armor*1	64	128
+965	unboxinator	minecraft:bookshelf*1	minecraft:book*3;!state:gt6modern:planks#9*3	16	16
+638	slicer	minecraft:leather_helmet*1;gt6modern:standalone_multi_item_technological_10905*0	minecraft:leather*1	16	16
+639	slicer	minecraft:leather_chestplate*1;gt6modern:standalone_multi_item_technological_10905*0	minecraft:leather*2	16	16
+640	slicer	minecraft:leather_leggings*1;gt6modern:standalone_multi_item_technological_10905*0	minecraft:leather*2	16	16
+641	slicer	minecraft:leather_boots*1;gt6modern:standalone_multi_item_technological_10905*0	minecraft:leather*1	16	16
+642	slicer	minecraft:melon*1;gt6modern:standalone_multi_item_technological_10903*0	minecraft:melon_slice*8;minecraft:melon_seeds*1	16	16
+802	squeezer	minecraft:melon*1	gt6modern:standalone_multi_item_food_12101*9	16	128	-	melonjuice*2250	0	melon	6000
+803	squeezer	minecraft:poppy*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.red*288	0	poppy	2000
+804	squeezer	minecraft:blue_orchid*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightblue*288	0	blue_orchid	2000
+805	squeezer	minecraft:allium*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.magenta*288	0	allium	2000
+806	squeezer	minecraft:azure_bluet*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightgray*288	0	azure_bluet	2000
+807	squeezer	minecraft:red_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.red*288	0	red_tulip	2000
+808	squeezer	minecraft:orange_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.orange*288	0	orange_tulip	2000
+809	squeezer	minecraft:white_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightgray*288	0	white_tulip	2000
+810	squeezer	minecraft:pink_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.pink*288	0	pink_tulip	2000
+811	squeezer	minecraft:oxeye_daisy*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightgray*288	0	oxeye_daisy	2000
+812	squeezer	minecraft:dandelion*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.yellow*288	0	dandelion	2000
+813	squeezer	minecraft:lilac*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.magenta*432	0	lilac	4000
+814	squeezer	minecraft:rose_bush*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.red*432	0	rose_bush	4000
+815	squeezer	minecraft:peony*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.pink*432	0	peony	4000
+816	squeezer	minecraft:sunflower*1	minecraft:yellow_dye*2	16	16	-	sunfloweroil*100	0	sunflower	10000
+817	squeezer	minecraft:cactus*1	minecraft:green_dye*2	16	16	-	cactuswater*100	0	cactus	7000
+818	squeezer	minecraft:sugar_cane*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	reedwater*100	0	sugar_cane	4000
+819	squeezer	@MT.Ice/dust_tiny*1	-	16	64	-	ice*111	0	ice_dust_tiny	10000
+820	squeezer	@MT.Ice/dust_small*1	-	16	64	-	ice*250	0	ice_dust_small	10000
+821	squeezer	@MT.Ice/dust*1	-	16	64	-	ice*1000	0	ice_dust	10000
+822	squeezer	@MT.Ice/gem_chipped*1	-	16	64	-	ice*250	0	ice_gem_chipped	10000
+823	squeezer	@MT.Ice/gem_flawed*1	-	16	64	-	ice*500	0	ice_gem_flawed	10000
+824	squeezer	@MT.Ice/gem*1	-	16	64	-	ice*1000	0	ice_gem	10000
+825	squeezer	minecraft:ice*1	-	16	64	-	ice*1000	0	ice_block	10000
+826	squeezer	minecraft:packed_ice*1	-	16	128	-	ice*2000	0	packed_ice	10000
+827	squeezer	@MT.Snow/dust_tiny*1	-	16	64	-	ice*111	0	snow_dust_tiny	10000
+828	squeezer	@MT.Snow/dust_small*1	-	16	64	-	ice*250	0	snow_dust_small	10000
+829	squeezer	@MT.Snow/dust*1	-	16	64	-	ice*1000	0	snow_dust	10000
+830	squeezer	minecraft:snowball*1	-	16	64	-	ice*250	0	snowball	10000
+831	squeezer	minecraft:snow_block*1	-	16	64	-	ice*1000	0	snow_block	10000
+832	squeezer	minecraft:red_mushroom*1	-	16	16	-	potion.poison*250	0	red_mushroom	10000
+833	squeezer	minecraft:poisonous_potato*1	-	16	16	-	potion.poison*250	0	poisonous_potato	10000
+834	squeezer	minecraft:spider_eye*1	@MT.MeatRaw/dust_small*2	16	16	-	potion.poison*250	0	spider_eye	10000
+835	squeezer	minecraft:pufferfish*1	@MT.FishRaw/dust*1	16	32	-	potion.poison.strong*250	0	pufferfish	10000
+836	squeezer	minecraft:enchanted_golden_apple*1	@MT.Au/dust*18	16	128	-	potion.idunsapplejuice*250	0	enchanted_golden_apple	10000
+837	squeezer	minecraft:golden_apple*1	@MT.Au/dust*2	16	128	-	potion.goldenapplejuice*250	0	golden_apple	10000
+838	squeezer	minecraft:golden_carrot*1	@MT.Au/dust_tiny*2	16	128	-	goldencarrotjuice*250	0	golden_carrot	10000
+839	squeezer	minecraft:ink_sac*1	-	16	16	-	squidink*288	0	ink_sac	10000
+841	juicer	minecraft:poppy*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.red*144	0	poppy	3000
+842	juicer	minecraft:blue_orchid*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightblue*144	0	blue_orchid	3000
+843	juicer	minecraft:allium*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.magenta*144	0	allium	3000
+844	juicer	minecraft:azure_bluet*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightgray*144	0	azure_bluet	3000
+845	juicer	minecraft:red_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.red*144	0	red_tulip	3000
+846	juicer	minecraft:orange_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.orange*144	0	orange_tulip	3000
+847	juicer	minecraft:white_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightgray*144	0	white_tulip	3000
+848	juicer	minecraft:pink_tulip*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.pink*144	0	pink_tulip	3000
+849	juicer	minecraft:oxeye_daisy*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.lightgray*144	0	oxeye_daisy	3000
+850	juicer	minecraft:dandelion*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.yellow*144	0	dandelion	3000
+851	juicer	minecraft:lilac*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.magenta*288	0	lilac	6000
+852	juicer	minecraft:rose_bush*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.red*288	0	rose_bush	6000
+853	juicer	minecraft:peony*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	dye.flower.pink*288	0	peony	6000
+854	juicer	minecraft:sunflower*1	minecraft:yellow_dye*2	16	16	-	sunfloweroil*75	0	sunflower	10000
+855	juicer	minecraft:cactus*1	minecraft:green_dye*2	16	16	-	cactuswater*75	0	cactus	9000
+856	juicer	minecraft:sugar_cane*1	gt6modern:standalone_multi_item_food_12100*1	16	16	-	reedwater*75	0	sugar_cane	5000
+857	juicer	@MT.Ice/dust_tiny*1	-	16	64	-	ice*111	0	ice_dust_tiny	10000
+858	juicer	@MT.Ice/dust_small*1	-	16	64	-	ice*250	0	ice_dust_small	10000
+859	juicer	@MT.Ice/dust*1	-	16	64	-	ice*1000	0	ice_dust	10000
+860	juicer	@MT.Ice/gem_chipped*1	-	16	64	-	ice*250	0	ice_gem_chipped	10000
+861	juicer	@MT.Ice/gem_flawed*1	-	16	64	-	ice*500	0	ice_gem_flawed	10000
+862	juicer	@MT.Ice/gem*1	-	16	64	-	ice*1000	0	ice_gem	10000
+863	juicer	minecraft:ice*1	-	16	64	-	ice*1000	0	ice_block	10000
+864	juicer	minecraft:packed_ice*1	-	16	128	-	ice*2000	0	packed_ice	10000
+865	juicer	@MT.Snow/dust_tiny*1	-	16	64	-	ice*111	0	snow_dust_tiny	10000
+866	juicer	@MT.Snow/dust_small*1	-	16	64	-	ice*250	0	snow_dust_small	10000
+867	juicer	@MT.Snow/dust*1	-	16	64	-	ice*1000	0	snow_dust	10000
+868	juicer	minecraft:snowball*1	-	16	64	-	ice*250	0	snowball	10000
+869	juicer	minecraft:snow_block*1	-	16	64	-	ice*1000	0	snow_block	10000
+870	juicer	minecraft:red_mushroom*1	-	16	16	-	potion.poison*125	0	red_mushroom	10000
+871	juicer	minecraft:poisonous_potato*1	-	16	16	-	potion.poison*125	0	poisonous_potato	10000
+872	juicer	minecraft:spider_eye*1	@MT.MeatRaw/dust_small*2	16	16	-	potion.poison*125	0	spider_eye	10000
+873	juicer	minecraft:pufferfish*1	@MT.FishRaw/dust*1	16	32	-	potion.poison.strong*125	0	pufferfish	10000
+874	juicer	minecraft:ink_sac*1	-	16	16	-	squidink*216	0	ink_sac	10000
+653	compressor	minecraft:wheat*9	minecraft:hay_block*1	16	16
+691	shredder	minecraft:sugar_cane*1	gt6modern:standalone_multi_item_food_12100*1	16	16
+699	shredder	minecraft:melon*1	gt6modern:standalone_multi_item_food_12101*9@6000	16	128
+604	sawing	minecraft:oak_button*1	minecraft:oak_planks*1	16	16	-	-	regular	100
+605	sawing	minecraft:oak_pressure_plate*1	minecraft:oak_planks*2	16	32	-	-	regular	100
+607	sawing	minecraft:oak_door*1	minecraft:oak_planks*2	16	32	-	-	regular	100
+608	sawing	minecraft:oak_fence_gate*1	minecraft:oak_planks*2;@MT.Wood/dust*2	16	32	-	-	regular	100
+609	sawing	minecraft:oak_trapdoor*1	minecraft:oak_planks*3	16	48	-	-	regular	100
+610	sawing	minecraft:red_bed*1	minecraft:oak_planks*3;minecraft:white_wool*3	16	48	-	-	regular	100
+611	sawing	minecraft:crafting_table*1	minecraft:oak_planks*4	16	64	-	-	regular	100
+612	sawing	minecraft:oak_boat*1	minecraft:oak_planks*5	16	80	-	-	regular	100
+613	sawing	minecraft:bookshelf*1	minecraft:oak_planks*6;minecraft:book*3	16	96	-	-	regular	100
+614	sawing	minecraft:chest*1	minecraft:oak_planks*8	16	128	-	-	regular	100
+615	sawing	minecraft:trapped_chest*1	minecraft:oak_planks*8;minecraft:tripwire_hook*1	16	128	-	-	regular	100
+616	sawing	minecraft:note_block*1	minecraft:oak_planks*8;minecraft:redstone*1	16	128	-	-	regular	100
+617	sawing	minecraft:jukebox*1	minecraft:oak_planks*8;minecraft:diamond*1	16	128	-	-	regular	100
+618	sawing	minecraft:painting*1	minecraft:stick*8	16	64	-	-	regular	100
+619	sawing	minecraft:item_frame*1	minecraft:stick*8	16	64	-	-	regular	100
+748	water_recipe	minecraft:sugar_cane*1	minecraft:paper*1	0	16	-	-	125,100	bath
+882	water_recipe	-	minecraft:obsidian*1	16	16	lava*1000	-	50	mixer
+576	boxinator	@MT.Glowstone/dust*4	minecraft:glowstone*1	16	16	4
+576	compressor	@MT.Glowstone/dust*4	minecraft:glowstone*1	16	16
+576	hammer	minecraft:glowstone*1	@MT.Glowstone/dust*4	16	16
+576	crusher	minecraft:glowstone*1	@MT.Glowstone/dust*4	16	32
+576	boxinator	@MT.Glowstone/gem*4	minecraft:glowstone*1	16	16	4
+576	compressor	@MT.Glowstone/gem*4	minecraft:glowstone*1	16	16
+576	sawing	minecraft:glowstone*1	@MT.Glowstone/plate_gem*4	16	64	-	-	regular	25
+576	lathe	minecraft:glowstone*1	@MT.Glowstone/stick_long*2;@MT.Glowstone/dust*2	16	64
+550	hammer	minecraft:white_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:white_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:white_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:white_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:white_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:white_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:white_stained_glass*1	minecraft:white_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:white_wool*2	minecraft:white_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:white_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:white_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:orange_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:orange_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:orange_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:orange_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:orange_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:orange_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:orange_stained_glass*1	minecraft:orange_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:orange_wool*2	minecraft:orange_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:orange_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:orange_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:magenta_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:magenta_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:magenta_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:magenta_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:magenta_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:magenta_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:magenta_stained_glass*1	minecraft:magenta_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:magenta_wool*2	minecraft:magenta_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:magenta_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:magenta_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:light_blue_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:light_blue_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:light_blue_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:light_blue_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:light_blue_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:light_blue_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:light_blue_stained_glass*1	minecraft:light_blue_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:light_blue_wool*2	minecraft:light_blue_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:light_blue_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:light_blue_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:yellow_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:yellow_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:yellow_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:yellow_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:yellow_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:yellow_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:yellow_stained_glass*1	minecraft:yellow_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:yellow_wool*2	minecraft:yellow_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:yellow_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:yellow_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:lime_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:lime_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:lime_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:lime_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:lime_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:lime_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:lime_stained_glass*1	minecraft:lime_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:lime_wool*2	minecraft:lime_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:lime_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:lime_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:pink_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:pink_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:pink_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:pink_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:pink_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:pink_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:pink_stained_glass*1	minecraft:pink_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:pink_wool*2	minecraft:pink_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:pink_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:pink_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:gray_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:gray_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:gray_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:gray_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:gray_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:gray_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:gray_stained_glass*1	minecraft:gray_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:gray_wool*2	minecraft:gray_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:gray_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:gray_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:light_gray_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:light_gray_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:light_gray_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:light_gray_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:light_gray_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:light_gray_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:light_gray_stained_glass*1	minecraft:light_gray_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:light_gray_wool*2	minecraft:light_gray_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:light_gray_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:light_gray_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:cyan_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:cyan_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:cyan_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:cyan_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:cyan_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:cyan_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:cyan_stained_glass*1	minecraft:cyan_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:cyan_wool*2	minecraft:cyan_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:cyan_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:cyan_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:purple_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:purple_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:purple_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:purple_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:purple_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:purple_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:purple_stained_glass*1	minecraft:purple_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:purple_wool*2	minecraft:purple_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:purple_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:purple_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:blue_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:blue_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:blue_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:blue_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:blue_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:blue_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:blue_stained_glass*1	minecraft:blue_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:blue_wool*2	minecraft:blue_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:blue_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:blue_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:brown_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:brown_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:brown_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:brown_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:brown_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:brown_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:brown_stained_glass*1	minecraft:brown_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:brown_wool*2	minecraft:brown_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:brown_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:brown_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:green_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:green_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:green_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:green_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:green_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:green_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:green_stained_glass*1	minecraft:green_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:green_wool*2	minecraft:green_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:green_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:green_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:red_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:red_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:red_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:red_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:red_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:red_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:red_stained_glass*1	minecraft:red_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:red_wool*2	minecraft:red_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:red_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:red_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+550	hammer	minecraft:black_terracotta*1	@MT.Clay/dust*2	16	16
+550	crusher	minecraft:black_terracotta*1	@MT.Clay/dust*2	16	32
+552	hammer	minecraft:black_stained_glass*1	@MT.Glass/dust*9	16	16
+552	crusher	minecraft:black_stained_glass*1	@MT.Glass/dust*9	16	32
+554	hammer	minecraft:black_stained_glass_pane*1	@MT.Glass/dust*1	16	16
+554	crusher	minecraft:black_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+587	sawing	minecraft:black_stained_glass*1	minecraft:black_stained_glass_pane*9	16	32	-	-	regular	50
+588	sawing	minecraft:black_wool*2	minecraft:black_carpet*3	16	32	-	-	regular	50
+675	mortar	minecraft:black_stained_glass*1	@MT.Glass/dust*9	16	32
+677	mortar	minecraft:black_stained_glass_pane*1	@MT.Glass/dust*1	16	32
+543	hammer	gt6modern:standalone_multi_item_random_tools_6001*0	!state:gt6modern:basalt#1*1	16	16
+543	crusher	gt6modern:standalone_multi_item_random_tools_6001*0	!state:gt6modern:basalt#1*1	16	32
+544	hammer	gt6modern:standalone_multi_item_random_tools_6002*0	!state:gt6modern:basalt#1*1	16	16
+544	crusher	gt6modern:standalone_multi_item_random_tools_6002*0	!state:gt6modern:basalt#1*1	16	32
+885	water_recipe	-	!state:gt6modern:basalt#0*1	16	16	ic2pahoehoelava*1000	-	50	mixer
+888	water_recipe	@MT.STONES.Redrock/dust*1	gt6modern:standalone_multi_item_food_12311*4	16	16	-	-	3000	mixer
+606	sawing	minecraft:oak_sign*1	minecraft:oak_planks*2;@MT.Wood/dust_div72*12	16	32	-	-	regular	100
+620	sawing	minecraft:ladder*1	minecraft:stick*2;@MT.Wood/dust_div72*12	16	40	-	-	regular	100
+729	dye_bath	minecraft:white_wool*1	-	0	16	-	-	wool:1:16:15	bath
+730	dye_bath	minecraft:white_carpet*1	-	0	16	-	-	carpet:1:32:15	bath
+732	dye_bath	minecraft:terracotta*1	-	0	16	-	-	terracotta:1:16:16	bath
+733	dye_bath	minecraft:glass*1	-	0	16	-	-	glass:1:16:16	bath
+734	dye_bath	minecraft:glass_pane*1	-	0	16	-	-	glass_pane:3:128:16	bath
+723	colored_bleach	-	minecraft:white_wool*1	0	16	chlorine*50	-	wool:15	bath
+724	colored_bleach	-	minecraft:white_carpet*1	0	16	chlorine*25	-	carpet:15	bath
+739	colored_bleach	-	minecraft:terracotta*1	0	16	chlorine*50	-	terracotta:16	bath
+740	colored_bleach	-	minecraft:glass*1	0	16	chlorine*50	-	glass:16	bath
+741	colored_bleach	-	minecraft:glass_pane*1	0	16	chlorine*20	-	glass_pane:16	bath
+583	material_sawing	@{M}/stick*1	@{M}/bolt*4	16	16	-	-	Wood	3
+584	material_sawing	@{M}/stick_long*1	@{M}/stick*2	16	16	-	-	Wood	1
+719	shredder	minecraft:white_wool*1	minecraft:string*4@9000	16	16
+736	loom	@MT.White/plant_gt_fiber*4	minecraft:white_wool*1	16	16	0
+719	shredder	minecraft:orange_wool*1	@MT.Orange/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Orange/plant_gt_fiber*4	minecraft:orange_wool*1	16	16	0
+719	shredder	minecraft:magenta_wool*1	@MT.Magenta/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Magenta/plant_gt_fiber*4	minecraft:magenta_wool*1	16	16	0
+719	shredder	minecraft:light_blue_wool*1	@MT.LightBlue/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.LightBlue/plant_gt_fiber*4	minecraft:light_blue_wool*1	16	16	0
+719	shredder	minecraft:yellow_wool*1	@MT.Yellow/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Yellow/plant_gt_fiber*4	minecraft:yellow_wool*1	16	16	0
+719	shredder	minecraft:lime_wool*1	@MT.Lime/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Lime/plant_gt_fiber*4	minecraft:lime_wool*1	16	16	0
+719	shredder	minecraft:pink_wool*1	@MT.Pink/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Pink/plant_gt_fiber*4	minecraft:pink_wool*1	16	16	0
+719	shredder	minecraft:gray_wool*1	@MT.Gray/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Gray/plant_gt_fiber*4	minecraft:gray_wool*1	16	16	0
+719	shredder	minecraft:light_gray_wool*1	@MT.LightGray/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.LightGray/plant_gt_fiber*4	minecraft:light_gray_wool*1	16	16	0
+719	shredder	minecraft:cyan_wool*1	@MT.Cyan/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Cyan/plant_gt_fiber*4	minecraft:cyan_wool*1	16	16	0
+719	shredder	minecraft:purple_wool*1	@MT.Purple/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Purple/plant_gt_fiber*4	minecraft:purple_wool*1	16	16	0
+719	shredder	minecraft:blue_wool*1	@MT.Blue/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Blue/plant_gt_fiber*4	minecraft:blue_wool*1	16	16	0
+719	shredder	minecraft:brown_wool*1	@MT.Brown/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Brown/plant_gt_fiber*4	minecraft:brown_wool*1	16	16	0
+719	shredder	minecraft:green_wool*1	@MT.Green/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Green/plant_gt_fiber*4	minecraft:green_wool*1	16	16	0
+719	shredder	minecraft:red_wool*1	@MT.Red/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Red/plant_gt_fiber*4	minecraft:red_wool*1	16	16	0
+719	shredder	minecraft:black_wool*1	@MT.Black/plant_gt_fiber*4@9000	16	16
+736	loom	@MT.Black/plant_gt_fiber*4	minecraft:black_wool*1	16	16	0
+743	loom	@MT.Cu/plant_gt_fiber*4	minecraft:orange_wool*1	16	16	0
+751	material_group	minecraft:leather*6;@{M}/plate*8	minecraft:iron_horse_armor*1	64	128	-	-	Iron!Enori	loom
+751	loom	minecraft:leather*6;@MT.Enori/plate_gem*8	minecraft:iron_horse_armor*1	64	128
+755	material_group	minecraft:leather*6;@{M}/ring*2;@{M}/stick*3	minecraft:saddle*1	64	128	-	-	Steel	loom
+763	material_group	@{M}/ring*5	minecraft:chainmail_helmet*1	96	128	-	-	Steel#4	loom
+764	material_group	@{M}/ring*8	minecraft:chainmail_chestplate*1	96	128	-	-	Steel#5	loom
+765	material_group	@{M}/ring*7	minecraft:chainmail_leggings*1	96	128	-	-	Steel#6	loom
+766	material_group	@{M}/ring*4	minecraft:chainmail_boots*1	96	128	-	-	Steel#7	loom
+770	material_group	@{M}/plate_curved*3	minecraft:bucket*1	16	256	-	-	Fe!Enori	roll_bender
+905	fluid_recipe	-	-	16	16	slime*250;carbondioxide*250	bawls*250	0	injector
+906	fluid_recipe	-	-	16	64	slime*250	latex*72;glue*250	0	centrifuge
+907	fluid_recipe	@MT.Blaze/dust_tiny*1	minecraft:magma_cream*1	16	16	slime*250	-	0	mixer
+908	fluid_recipe	@MT.Blaze/dust*1	minecraft:magma_cream*9	16	144	slime*2250	-	0	mixer
+

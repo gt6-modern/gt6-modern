@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 3,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "gt6modern:material_id": "gt6modern:barium"
+    },
+    "items": "gt6modern:form_rock_gt",
+    "strict": false
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:barium"
+    },
+    "count": 9,
+    "id": "gt6modern:form_chunk_gt"
+  }
+}

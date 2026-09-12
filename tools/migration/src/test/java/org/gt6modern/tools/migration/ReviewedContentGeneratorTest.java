@@ -71,7 +71,7 @@ class ReviewedContentGeneratorTest {
         assertEquals(246, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
-        assertEquals(11, manifest.get("batchCount").getAsInt());
+        assertEquals(12, manifest.get("batchCount").getAsInt());
         assertEquals(39, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(3, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
@@ -86,7 +86,7 @@ class ReviewedContentGeneratorTest {
             "batch-018-food-crops-potions-materials",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(2).getAsString()
         );
-        assertEquals(374, manifest.get("universalRecipeCount").getAsInt());
+        assertEquals(375, manifest.get("universalRecipeCount").getAsInt());
         assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("batchIds").get(3).getAsString()
@@ -106,6 +106,10 @@ class ReviewedContentGeneratorTest {
         assertEquals(
             "batch-014-handler-rules",
             manifest.getAsJsonArray("batchIds").get(7).getAsString()
+        );
+        assertEquals(
+            "batch-017-forming-thermal-wood-vanilla",
+            manifest.getAsJsonArray("batchIds").get(8).getAsString()
         );
         assertEquals(45, manifest.get("handlerRuleCount").getAsInt());
         assertEquals(1, manifest.getAsJsonArray("handlerRuleBatchIds").size());

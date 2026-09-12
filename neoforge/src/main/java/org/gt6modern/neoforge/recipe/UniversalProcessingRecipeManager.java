@@ -74,6 +74,43 @@ public final class UniversalProcessingRecipeManager {
             }
         }
     }
+
+    /**
+     * Validate a complete prospective managed-domain replacement without publishing it.
+     * Native recipe edits use this before their own commit; the two managers remain
+     * deliberately separate transactions.
+     */
+    public synchronized Map<String, List<UniversalProcessingRecipe>> validateReloadingDomains(
+            Map<String, ? extends Collection<UniversalProcessingRecipe>> replacements,
+            HolderLookup.Provider registries) {
+        java.util.Objects.requireNonNull(replacements, "replacements");
+        java.util.Objects.requireNonNull(registries, "registries");
+        var normalized = new TreeMap<String, List<UniversalProcessingRecipe>>();
+        for (var entry : replacements.entrySet()) {
+            normalized.put(entry.getKey(), validateDomain(entry.getValue(), registries));
+        }
+        synchronized (ProcessingRecipePublication.LOCK) {
+            synchronized (UniversalProcessingRecipeManager.class) {
+                for (String id : normalized.keySet()) {
+                    if (!TAG_PRODUCERS.containsKey(id)) {
+                        throw new IllegalArgumentException(
+                            "Unknown managed recipe domain: " + id);
+                    }
+                }
+                var proposed = new TreeMap<>(tagSnapshots);
+                proposed.putAll(normalized);
+                var domains = new ArrayList<Collection<UniversalProcessingRecipe>>();
+                for (var entry : DOMAINS.entrySet()) {
+                    domains.add(TAG_PRODUCERS.containsKey(entry.getKey())
+                        ? proposed.getOrDefault(entry.getKey(), List.of())
+                        : java.util.Objects.requireNonNull(entry.getValue().get()));
+                }
+                build(registries, recipes, materialRecipes.recipes(), fluidRecipes.recipes(),
+                    List.copyOf(domains));
+            }
+        }
+        return java.util.Collections.unmodifiableMap(normalized);
+    }
     public UniversalProcessingRecipeManager() {
         this(ProcessingRecipeManager.instance(), FluidProcessingRecipeManager.instance());
         recipes = List.copyOf(org.gt6modern.core.recipe.generated.GeneratedReviewedUniversalRecipes.all());
@@ -196,7 +233,9 @@ public final class UniversalProcessingRecipeManager {
             normalized.energy().equals(recipe.energy()) ? recipe.energy() : normalized.energy(),
             normalized.specialValue(),
             normalized.flags().equals(recipe.flags()) ? recipe.flags() : normalized.flags(),
-            normalized.selector());
+            normalized.selector(),
+            normalized.energyProfile().equals(recipe.energyProfile())
+                ? recipe.energyProfile() : normalized.energyProfile());
     }
     private static <T> List<T> shareEqualElements(List<T> original, List<T> normalized) {
         if (normalized.equals(original)) return original;

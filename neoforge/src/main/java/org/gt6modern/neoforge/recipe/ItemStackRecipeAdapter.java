@@ -8,14 +8,27 @@ import java.util.function.Supplier;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.form.MaterialFormId;
+import org.gt6modern.core.form.MaterialFormRegistry;
 import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.MaterialFormVariant;
+import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.MaterialRegistry;
+import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.neoforge.item.MaterialFormItem;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.RegistryNames;
 import org.gt6modern.neoforge.tag.MaterialFormTagResolver;
 
 /** Translates live Minecraft item/tag state to and from pure-core recipe stacks. */
 public final class ItemStackRecipeAdapter {
+    private static final CompleteContentCatalog CONTENT = CompleteContentCatalog.loadDefault();
+    private static final MaterialRegistry STARTER_MATERIALS = StarterMaterials.createRegistry();
+    private static final MaterialFormRegistry STARTER_FORMS = StarterMaterialForms.createRegistry();
+
     public Optional<org.gt6modern.core.recipe.RecipeItemStack> toRecipeInput(
             ItemStack stack, net.minecraft.core.HolderLookup.Provider registries) {
         Objects.requireNonNull(registries, "registries");
@@ -114,13 +127,36 @@ public final class ItemStackRecipeAdapter {
     }
 
     private static Optional<MaterialFormVariant> resolveMaterialIdentity(ItemStack stack) {
+        if (stack.isEmpty()) return Optional.empty();
+        if (stack.getItem() instanceof MaterialFormItem genericForm) {
+            return resolveGenericMaterialIdentity(stack, genericForm);
+        }
         var tagged = MaterialFormTagResolver.resolve(stack);
-        if (tagged.isPresent() || stack.isEmpty()) return tagged;
+        if (tagged.isPresent()) return tagged;
         var itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
         return org.gt6modern.neoforge.tag.StarterMaterialFormTags.entries().stream()
             .map(org.gt6modern.neoforge.tag.MaterialFormItemTag::registration)
             .filter(registration -> registration.itemId().equals(itemId))
             .map(org.gt6modern.neoforge.registration.MaterialFormRegistration::variant).findFirst();
+    }
+
+    private static Optional<MaterialFormVariant> resolveGenericMaterialIdentity(
+            ItemStack stack, MaterialFormItem genericForm) {
+        String encodedMaterial = stack.get(Gt6DataComponents.MATERIAL_ID.get());
+        if (encodedMaterial == null) return Optional.empty();
+        final MaterialId materialId;
+        try {
+            materialId = MaterialId.parse(encodedMaterial);
+        } catch (IllegalArgumentException exception) {
+            return Optional.empty();
+        }
+        String formPath = genericForm.form().path();
+        if (!CONTENT.supports(materialId, formPath)) return Optional.empty();
+        return STARTER_MATERIALS.get(materialId).flatMap(material ->
+            STARTER_FORMS.get(MaterialFormId.gt6Modern(formPath))
+                .filter(form -> form.supports(material))
+                .map(form -> new MaterialFormVariant(material, form))
+        );
     }
 
     ItemStackRecipeAdapter(

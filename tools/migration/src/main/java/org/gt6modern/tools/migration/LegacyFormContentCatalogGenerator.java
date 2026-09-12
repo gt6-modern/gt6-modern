@@ -837,6 +837,38 @@ public final class LegacyFormContentCatalogGenerator {
                     slabSourcePath + " L" + slabLine + " makeSlab(SIDE_DOWN,this), inherited by " + expectedClass
                         + "; source canonical .slab.0 item; six world-side variants share that drop identity"));
             }
+            if (Set.of("glass", "glass_glow", "asphalt", "cfoam", "concrete", "concrete_reinforced")
+                    .contains(registryPath)) {
+                String expectedClass = switch (registryPath) {
+                    case "glass" -> "BlockGlassClear";
+                    case "glass_glow" -> "BlockGlassGlow";
+                    case "asphalt" -> "BlockAsphalt";
+                    case "cfoam" -> "BlockCFoam";
+                    case "concrete" -> "BlockConcrete";
+                    case "concrete_reinforced" -> "BlockConcreteReinforced";
+                    default -> throw new IllegalStateException(registryPath);
+                };
+                if (!kind.equals("block-registration:" + expectedClass)) {
+                    throw new IllegalStateException("Colored slab source class mismatch: " + kind);
+                }
+                String slabPath = registryPath + "_slab";
+                if (!ids.add(slabPath)) throw new IllegalArgumentException("Duplicate colored slab: " + slabPath);
+                String slabName = title(registryPath) + " Slab";
+                String chinese = switch (registryPath) {
+                    case "glass" -> "玻璃台阶";
+                    case "glass_glow" -> "发光玻璃台阶";
+                    case "asphalt" -> "沥青台阶";
+                    case "cfoam" -> "建筑泡沫台阶";
+                    case "concrete" -> "混凝土台阶";
+                    case "concrete_reinforced" -> "钢筋混凝土台阶";
+                    default -> throw new IllegalStateException(registryPath);
+                };
+                result.add(new BlockInfo(requiredString(candidate, "entryKey") + "/slab.0",
+                    slabPath, legacyId + ".slab.0", slabName, chinese, family,
+                    "DEFERRED_RECIPE", "BLOCK_STATE_OWNED", "gt6modern:blocks/" + slug(family), slabLine,
+                    slabSourcePath + " L" + slabLine + " makeSlab(SIDE_DOWN,this), inherited by " + expectedClass
+                        + "; source canonical .slab.0 item; color and six world-side variants share that identity"));
+            }
         }
         return result.stream().sorted(Comparator.comparing(BlockInfo::registryPath)).toList();
     }

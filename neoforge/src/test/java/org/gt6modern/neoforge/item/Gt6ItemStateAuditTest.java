@@ -77,7 +77,9 @@ class Gt6ItemStateAuditTest {
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         assertEquals(588 + 8, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4,
+        // Four wood slabs plus the six reviewed world-material slabs are
+        // catalog BlockItems. Basalt bricks use their independent BlockItem.
+        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1,
             counts.get(ItemStateOwnership.STATELESS_BLOCK));
         assertEquals(2, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());

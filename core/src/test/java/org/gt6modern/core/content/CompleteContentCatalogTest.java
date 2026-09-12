@@ -16,9 +16,9 @@ class CompleteContentCatalogTest {
 
         assertEquals(452, catalog.forms().size());
         assertEquals(326, catalog.activeForms().size());
-        assertEquals(78_669, catalog.variantCount());
+        assertEquals(78_682, catalog.variantCount());
         assertEquals(1_397, catalog.standaloneItems().size());
-        assertEquals(105, catalog.standaloneBlocks().size());
+        assertEquals(111, catalog.standaloneBlocks().size());
         assertTrue(catalog.supports(MaterialId.gt6Modern("copper"), "ingot"));
         assertFalse(catalog.supports(MaterialId.gt6Modern("water"), "ingot"));
         assertTrue(catalog.variantCount() < 1_373L * catalog.activeForms().size());

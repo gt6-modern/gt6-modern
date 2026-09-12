@@ -53,30 +53,35 @@ class WorldBlockTextureCatalogTest {
 
     @Test
     void importedTexturesAreByteIdenticalToPinnedLegacy() throws IOException {
+        assertLegacyTexture(
+            "asphalt",
+            "/assets/gt6modern/textures/block/legacy/standalone/iconsets/asphalt.png"
+        );
         for (String block : new String[] {
-            "asphalt", "cfoam_fresh", "concrete", "concrete_reinforced",
+            "cfoam_fresh", "concrete", "concrete_reinforced",
             "sand_magnetite", "sand_basaltic_mineral", "sand_granitic_mineral",
             "rail_booster_steel", "rail_detector_tungstensteel"
         }) {
-            String legacyName = WorldBlockTextureCatalog.legacySource(block);
-            byte[] modern = classpathResource(
-                "/assets/gt6modern/textures/block/world/" + block + ".png"
-            );
-            byte[] legacy = Files.readAllBytes(
-                legacyReferenceRoot.resolve(
-                    "src/main/resources/assets/gregtech/textures/blocks/iconsets/"
-                        + legacyName + ".png"
-                )
-            );
-            assertTrue(java.util.Arrays.equals(modern, legacy),
-                "imported texture drifted from pinned legacy: " + block);
+            assertLegacyTexture(block, "/assets/gt6modern/textures/block/world/" + block + ".png");
         }
     }
 
     @Test
     void coveredBlockModelsUseTheImportedTexture() throws IOException {
+        String asphaltState = new String(classpathResource(
+            "/assets/gt6modern/blockstates/asphalt.json"
+        ), StandardCharsets.UTF_8);
+        for (int variant = 0; variant < 16; variant++) {
+            assertTrue(asphaltState.contains("gt6modern:block/asphalt_variant_" + variant));
+            String asphaltModel = new String(classpathResource(
+                "/assets/gt6modern/models/block/asphalt_variant_" + variant + ".json"
+            ), StandardCharsets.UTF_8);
+            assertTrue(asphaltModel.contains("gt6modern:block/legacy/standalone/iconsets/asphalt"));
+            assertFalse(asphaltModel.contains("minecraft:block/stone"));
+        }
+
         for (String block : new String[] {
-            "asphalt", "cfoam_fresh", "concrete", "concrete_reinforced",
+            "cfoam_fresh", "concrete", "concrete_reinforced",
             "sand_magnetite", "sand_basaltic_mineral", "sand_granitic_mineral",
             "rail_booster_adamantium", "rail_booster_tungstencarbide",
             "rail_detector_bronze", "rail_detector_tungstensteel"
@@ -90,5 +95,15 @@ class WorldBlockTextureCatalogTest {
             assertFalse(json.contains("minecraft:block/stone"),
                 "vanilla placeholder survived for " + block);
         }
+    }
+
+    private static void assertLegacyTexture(String block, String modernPath) throws IOException {
+        String legacyName = WorldBlockTextureCatalog.legacySource(block);
+        byte[] modern = classpathResource(modernPath);
+        byte[] legacy = Files.readAllBytes(legacyReferenceRoot.resolve(
+            "src/main/resources/assets/gregtech/textures/blocks/iconsets/" + legacyName + ".png"
+        ));
+        assertTrue(java.util.Arrays.equals(modern, legacy),
+            "imported texture drifted from pinned legacy: " + block);
     }
 }

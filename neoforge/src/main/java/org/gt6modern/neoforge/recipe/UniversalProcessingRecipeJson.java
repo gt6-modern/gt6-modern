@@ -82,7 +82,8 @@ public final class UniversalProcessingRecipeJson {
                 new EnergyRequirement(org.gt6modern.core.energy.EnergyTypeId.parse(root.get("energy_type").getAsString()),
                     number(root, "energy_units_per_tick")), root.has("special_value") ? number(root, "special_value") : 0,
                 new RecipeFlags(flag(flags, "needs_empty_output", false), flag(flags, "no_nbt_checks", false),
-                    flag(flags, "can_be_buffered", true)), root.has("selector") ? Math.toIntExact(number(root, "selector")) : 0);
+                    flag(flags, "can_be_buffered", true)), root.has("selector") ? Math.toIntExact(number(root, "selector")) : 0,
+                energyProfile(root));
         } catch (RuntimeException failure) {
             throw new IllegalArgumentException("Invalid universal recipe " + id + ": " + failure.getMessage(), failure);
         }
@@ -210,6 +211,18 @@ public final class UniversalProcessingRecipeJson {
         json.addProperty("energy_units_per_tick", recipe.energy().unitsPerTick());
         json.addProperty("special_value", recipe.specialValue());
         json.addProperty("selector", recipe.selector());
+        if (!recipe.energyProfile().isStandard()) {
+            var profile = new JsonObject();
+            profile.addProperty("special_value_is_startup_energy",
+                recipe.energyProfile().specialValueIsStartupEnergy());
+            recipe.energyProfile().production().ifPresent(production -> {
+                var value = new JsonObject();
+                value.addProperty("energy_type", production.energyType().toString());
+                value.addProperty("units_per_tick", production.unitsPerTick());
+                profile.add("production", value);
+            });
+            json.add("energy_profile", profile);
+        }
         var flags = new JsonObject();
         flags.addProperty("needs_empty_output", recipe.flags().needsEmptyOutput());
         flags.addProperty("no_nbt_checks", recipe.flags().noNBTChecks());
@@ -226,6 +239,20 @@ public final class UniversalProcessingRecipeJson {
     }
     private static boolean flag(JsonObject root, String key, boolean fallback) {
         return root.has(key) ? root.get(key).getAsBoolean() : fallback;
+    }
+    private static RecipeEnergyProfile energyProfile(JsonObject root) {
+        if (!root.has("energy_profile")) return RecipeEnergyProfile.STANDARD;
+        var json = root.getAsJsonObject("energy_profile");
+        Optional<RecipeEnergyProfile.Production> production = Optional.empty();
+        if (json.has("production")) {
+            var value = json.getAsJsonObject("production");
+            production = Optional.of(new RecipeEnergyProfile.Production(
+                org.gt6modern.core.energy.EnergyTypeId.parse(
+                    value.get("energy_type").getAsString()),
+                number(value, "units_per_tick")));
+        }
+        return new RecipeEnergyProfile(production,
+            flag(json, "special_value_is_startup_energy", false));
     }
     private static Map<NamespacedId, String> componentMap(JsonObject root, String key,
             com.mojang.serialization.DynamicOps<JsonElement> ops) {
@@ -254,7 +281,8 @@ public final class UniversalProcessingRecipeJson {
         for (var value : array(root, key)) {
             var row = value.getAsJsonObject();
             var id = FluidId.parse(row.get("fluid").getAsString());
-            if(id.equals(org.gt6modern.core.fluid.StarterFluids.WATER)) {
+            if(id.equals(org.gt6modern.core.fluid.StarterFluids.WATER)
+                    || id.equals(FluidId.parse("minecraft:lava"))) {
                 var nativeKey=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.FLUID,
                     ResourceLocation.parse(id.toString()));
                 if(registries.lookupOrThrow(net.minecraft.core.registries.Registries.FLUID).get(nativeKey).isEmpty())
