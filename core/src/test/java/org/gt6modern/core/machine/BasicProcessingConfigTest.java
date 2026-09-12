@@ -56,7 +56,7 @@ class BasicProcessingConfigTest {
         java.util.List<MachineCatalogEntry> machines = MachineCatalog.loadDefault()
             .ofFamily(MachineFamily.BASIC_PROCESSING);
 
-        assertEquals(130, recipes.size());
+        assertEquals(132, recipes.size());
         for (FluidProcessingRecipe recipe : recipes) {
             assertTrue(machines.stream().map(BasicProcessingConfig::fromCatalog).anyMatch(config ->
                 config.recipeMapId().equals(recipe.recipeMapId())

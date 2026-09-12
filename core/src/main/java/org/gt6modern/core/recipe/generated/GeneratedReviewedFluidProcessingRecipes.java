@@ -36,6 +36,15 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("centrifuge/sluice_juice"),
+                StarterRecipeMaps.CENTRIFUGE,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:sluicejuice"), 100)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 50)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("centrifuge/uf6_enrichment"),
                 StarterRecipeMaps.CENTRIFUGE,
                 0,
@@ -60,6 +69,15 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:potion_mineralwater"), 10)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 8)),
                 16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("drying/sluice_juice"),
+                StarterRecipeMaps.DRYING,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:sluicejuice"), 100)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 50)),
+                100,
                 new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-009-sluice-juice-processing",
+  "kind": "fluid-processing-recipes",
+  "domain": "P12-F03 slice: sluice-juice processing (Drying + Centrifuge, Loader_Recipes_Ores.java L49-L50)",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "materials": [],
+  "forms": [],
+  "fluidResolution": {
+    "basis": "D080 + D129 runtime join: both rows consume the P12-F02 sluice-juice byproduct (100 mB per pass). Drying L49 yields 50 mB distilled water + 1 U9 sluice-sand dust, guaranteed outputs, EUt 16 as HU on the catalog Drying machines. Centrifuge L50 yields vanilla water plus six tiny dusts; the legacy per-output chances are {9640, 100x6} and the modern fluid-model rule is that fluid outputs are guaranteed, so the 96.4%-water roll is recorded as an intentional change (D143): water is guaranteed and the six 1% dust chances are kept verbatim. Water is emitted as the vanilla minecraft:water fluid, which the modern recipe runtime resolves without a catalog identity; the same family's Mix-back rows (L46-L48) need vanilla minecraft:water as an INPUT and stay deferred with the salt/brine family."
+  },
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-49-c23-addrecipe0-eb550738730ce320",
+      "modernId": "drying/sluice_juice",
+      "recipeMap": "drying",
+      "selector": 0,
+      "fluidInputs": [
+        { "fluid": "gt6modern:sluicejuice", "amountMb": 100 }
+      ],
+      "fluidOutputs": [
+        { "fluid": "gt6modern:distilled_water", "amountMb": 50 }
+      ],
+      "item_outputs": [
+        { "material": "sluice_sand", "form": "tiny_dust", "count": 1 }
+      ],
+      "item_output_chances": [10000],
+      "durationTicks": 100,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Ores.java L49: RM.Drying.addRecipe0(T, 16, 100, FL.Sluice.make(100), FL.DistW.make(50), OM.dust(MT.SluiceSand, U9)); 100 mB sluice juice -> 50 mB distilled water + 1 U9 sluice-sand dust (tiny_dust), 100 ticks, legacy EUt 16 consumed as HU by the catalog Drying machines (D130 correction).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
+        "legacyLines": "49",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_ores.java-50-c23-addrecipe0-ca585384379fb338",
+      "modernId": "centrifuge/sluice_juice",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [
+        { "fluid": "gt6modern:sluicejuice", "amountMb": 100 }
+      ],
+      "fluidOutputs": [
+        { "fluid": "minecraft:water", "amountMb": 50 }
+      ],
+      "item_outputs": [
+        { "material": "stone", "form": "tiny_dust", "count": 1 },
+        { "material": "copper", "form": "tiny_dust", "count": 2 },
+        { "material": "tin", "form": "tiny_dust", "count": 1 },
+        { "material": "zinc", "form": "tiny_dust", "count": 1 },
+        { "material": "antimony", "form": "tiny_dust", "count": 1 },
+        { "material": "chromium", "form": "tiny_dust", "count": 1 }
+      ],
+      "item_output_chances": [100, 100, 100, 100, 100, 100],
+      "durationTicks": 16,
+      "energyType": "kinetic_rotation",
+      "energyUnitsPerTick": 64,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Ores.java L50: RM.Centrifuge.addRecipe0(T, 64, 16, {9640,100,100,100,100,100,100}, FL.Sluice.make(100), FL.Water.make(50), dustTiny Stone 1 / Cu 2 / Sn 1 / Zn 1 / Sb 1 / Cr 1); 16 ticks, legacy EUt 64 consumed as RU by the catalog Centrifuge machines. Water is emitted as the vanilla minecraft:water runtime fluid (D143 adjudication: guaranteed instead of 96.4%); the six 1% dust chances are kept verbatim.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java",
+        "legacyLines": "50",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    }
+  ]
+}

@@ -408,6 +408,14 @@ public final class StarterMaterialTextureCatalog {
                 throw new IllegalStateException("Duplicate complete-layer texture: " + material.id());
             }
         }
+        // P12-F03: Sluice Sand (MT.SluiceSand 8102, legacy SET_SAND placeholder
+        // fallback; exact source RGBA remains in the core material).
+        for (Material material
+                : org.gt6modern.core.material.SluiceSandMaterial.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException("Duplicate sluice-sand texture set: " + material.id());
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {

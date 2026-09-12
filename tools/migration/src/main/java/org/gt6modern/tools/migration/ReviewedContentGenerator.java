@@ -84,7 +84,7 @@ public final class ReviewedContentGenerator {
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
         "potassium_aluminate", "sodium_aluminate",
         "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
-        "hematite", "cinnabar"
+        "hematite", "cinnabar", "sluice_sand"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(
@@ -661,7 +661,8 @@ public final class ReviewedContentGenerator {
     private static void validateFluidVolumes(List<FluidVolumeDef> volumes, String modernId) {
         Set<String> seen = new HashSet<>();
         for (FluidVolumeDef volume : volumes) {
-            if (!FLUID_ID.matcher(volume.fluid()).matches()) {
+            if (!FLUID_ID.matcher(volume.fluid()).matches()
+                && !"minecraft:water".equals(volume.fluid())) {
                 throw new IllegalArgumentException(
                     "Fluid id must be a gt6modern identity: " + volume.fluid()
                 );
