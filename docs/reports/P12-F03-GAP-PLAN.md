@@ -69,9 +69,18 @@ material 121，circuit-selector 38，form 5，fluid-not-in-catalog 15，item-inp
 | S5 | Centrifuge generalized 扩展（sluice juice 等） | 生成器 ALLOWED_GENERALIZED_RECIPE_MAPS 增加 centrifuge + 矿粉物料核对 |
 | S6 | CryoMixer / Fusion | cryotheum / 聚合流体目录 |
 
-## 4. 本次执行记录
+## 4. 执行更正与首批交付（同任务第二轮，2026-09-11）
 
-- S1 的水电解切片已尝试实施：产物 oxygen 流体缺失（阻断证据见上），无法在“纯数据批次 +
-  现有目录”内完成且不破坏 fail-closed 纪律。按验收要求如实记录：**首批切片被目录前置缺陷阻断**，
-  建议紧接着的独立任务做 "oxygen/deuterium/tritium 流体目录裁决 + 生成链修复"，随后 S1 可在
-  一个批次内落地（批处理 JSON 结构已按 batch-003 模式备好，见本分支工作记录）。
+- **更正**：初版 §2 S1 的"oxygen 流体缺失"结论是**探针误报**——通过运行时
+  `CompleteFluidCatalog` 探针证实 `gt6modern:oxygen` / `deuterium` / `tritium` / `fuel` 均
+  已在目录（此前基于 TSV 文本解码的检查不可靠；issue #228 据此可关闭）。真正缺失的是
+  `minecraft:water` 本体（现代 reviewed 目录仅收 GT6 自有流体）与 boiling/hot/cold 水变体、
+  SaltWater/Brine、石油家族（fuel 之外的 diesel/lube 等仍缺）。
+- **首批交付（S1 落地）**：`migration/reviewed/batch-008-electrolyzer-water.json`（6 条，
+  fluid-processing-recipes，selector 0，EUt 16 ELECTRICITY，3840t）：
+  electrolyzer/{potion_mineralwater, distilled_water, spectral_dew, watergeothermal,
+  heavy_water, tritiated_water} 各 3000 mB → 2 U 氢/氘/氚气体 + 1 U 氧气。
+  vanilla `minecraft:water` 成员暂缓（管道 gt6modern-only，需目录裁决）。
+- 生成物与门禁：`generateReviewedContent` 重跑（manifest 129 条流体配方）；GeneratedReviewed
+  123→129、Starter 124→130；D130 兼容机器行 26→31（电解槽机器首次承接负载）；datagen 生成
+  6 个 JSON 且双跑 written:0；:core/:neoforge/:localization 测试全绿。

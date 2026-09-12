@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-008-electrolyzer-water",
+  "kind": "fluid-processing-recipes",
+  "domain": "P12-F03 first slice: Electrolyzer water/heavy-water electrolysis family (Loader_Recipes_Chem.java L311-L319)",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "materials": [],
+  "forms": [],
+  "fluidResolution": {
+    "basis": "D080 + D129 runtime join: each row electrolyzes one reviewed catalog fluid into 2 U hydrogen gas + 1 U oxygen gas at 1000 mB per material unit. The FL.waters(3000) loop (L311-312) expands to the four reviewed water-family fluids (water, potion_mineralwater, distilled_water, spectral_dew); L313 adds geothermal water 3000 mB; the boiling/hot/cold variants (L314-317) and Tropics/Ocean/Brine rows (L319-325) stay deferred because those fluids are not in the modern catalog. L318/L319 electrolyze 3 U heavy water / tritiated water into 2 U deuterium / tritium gas + 1 U oxygen. Every electrolyzer catalog machine accepts the legacy EUt 16 as ELECTRICITY. ST.tag(0) is the sole non-consuming item-like discriminator and becomes selector 0 under D128 without creating or consuming a programmable-circuit item."
+  },
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-312-c19-addrecipe1-c6a683983386fb5e",
+      "modernId": "electrolyzer/potion_mineralwater",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mineralwater",
+          "amountMb": 3000
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:hydrogen",
+          "amountMb": 2000
+        },
+        {
+          "fluid": "gt6modern:oxygen",
+          "amountMb": 1000
+        }
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: FL.waters(3000) electrolysis mineral-water member, 3000 mB -> 2 U hydrogen gas + 1 U oxygen gas, 3840 ticks, EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "311-312",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-312-c19-addrecipe1-c6a683983386fb5e",
+      "modernId": "electrolyzer/distilled_water",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 3000
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:hydrogen",
+          "amountMb": 2000
+        },
+        {
+          "fluid": "gt6modern:oxygen",
+          "amountMb": 1000
+        }
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: FL.waters(3000) electrolysis distilled-water member, 3000 mB -> 2 U hydrogen gas + 1 U oxygen gas, 3840 ticks, EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "311-312",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-312-c19-addrecipe1-c6a683983386fb5e",
+      "modernId": "electrolyzer/spectral_dew",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:spectral_dew",
+          "amountMb": 3000
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:hydrogen",
+          "amountMb": 2000
+        },
+        {
+          "fluid": "gt6modern:oxygen",
+          "amountMb": 1000
+        }
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: FL.waters(3000) electrolysis spectral-dew member, 3000 mB -> 2 U hydrogen gas + 1 U oxygen gas, 3840 ticks, EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "311-312",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-313-c19-addrecipe1-7097a79c9ef12a57",
+      "modernId": "electrolyzer/watergeothermal",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:watergeothermal",
+          "amountMb": 3000
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:hydrogen",
+          "amountMb": 2000
+        },
+        {
+          "fluid": "gt6modern:oxygen",
+          "amountMb": 1000
+        }
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: geothermal water electrolysis, 3000 mB -> 2 U hydrogen gas + 1 U oxygen gas, 3840 ticks, EUt 16 bound to ELECTRICITY. The boiling/hot/cold-water variants of the same family stay deferred (fluids not in the modern catalog).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "313",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-318-c19-addrecipe1-339b6ff1c5a8e89f",
+      "modernId": "electrolyzer/heavy_water",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:heavy_water",
+          "amountMb": 3000
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:deuterium",
+          "amountMb": 2000
+        },
+        {
+          "fluid": "gt6modern:oxygen",
+          "amountMb": 1000
+        }
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: 3 U heavy water (D2O, 3000 mB) -> 2 U deuterium gas (2000 mB) + 1 U oxygen gas (1000 mB), 3840 ticks, EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "318",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-319-c19-addrecipe1-44701f3b80ec870a",
+      "modernId": "electrolyzer/tritiated_water",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:tritiated_water",
+          "amountMb": 3000
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:tritium",
+          "amountMb": 2000
+        },
+        {
+          "fluid": "gt6modern:oxygen",
+          "amountMb": 1000
+        }
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: 3 U tritiated water (T2O, 3000 mB) -> 2 U tritium gas (2000 mB) + 1 U oxygen gas (1000 mB), 3840 ticks, EUt 16 bound to ELECTRICITY.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "319",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
+    }
+  ]
+}
