@@ -93,3 +93,43 @@
 ## 本批附带的 datagen 产物
 
 - `processing_recipes/sluice/` 下 16 个 json 由合并后 rule catalog datagen 补齐（与 main 316 口径一致）。后续根据 F 域线裁定归属。
+---
+
+# T-H06-5 H06 截图批次 3——C1 三批纹理 + 三光照对比（2026-09-12）
+
+## 方法
+
+- 分支 agent/agents-steam/p12-h06-real-client，rebase 到 main 3b593c581（含 #229 E06 battery + #230 F03 chem）
+- acceptanceServer 超平坦世界（RCON 25596 驱动）
+- runVisualQaClient（VisualQA，1280x720，静音 options.txt soundCategory_master:0.0）
+- 截屏：SwitchToThisWindow + keybd_event F2（绕过前台锁）
+
+## 新增截图
+
+| 文件 | 内容 |
+|---|---|
+| c1-metallic-noon.png | C1-first 金属形状方块墙正午（blockDust/Gem/Ingot/Plate/Raw 等 13 张 CC0 metallic 纹理） |
+| c1-crate-noon.png | crate 系列（form_crate_gt_* ×6 + form_crate_gt64_* ×6 = 12 块）正午 |
+| c1-form-ore-noon.png | form_ore host 方块（72 块使用 vanilla stone 纹理）正午 |
+| lighting-noon.png | 正午光照全景 |
+| lighting-night.png | 夜晚光照（无 NV，月亮自然光） |
+| lighting-night-nv.png | 夜晚+夜视（infinite night_vision） |
+
+以上截图均以 F2 截取（MC 内建截图功能），1280x720，保存于客户端 screenshots/ 后复制到本目录。
+
+## 三光照对比结论
+
+- 正午：全亮，色温正常，纹理细节清晰可见。
+- 夜晚（无 NV）：月亮光照显著变暗但不至于全黑（1.21.1 光照引擎修复了旧版全黑问题）；方块轮廓可辨但纹理细节难以区分。
+- 夜晚+夜视：夜视效果使场景接近全亮，但色温偏绿。三种光照条件下均无额外缺失纹理出现。
+
+## 资源重载证据（RCON /reload 前后）
+
+- 前：缺失纹理集合 = 1 条 gt6modern 命名空间告警（已知占位缺口，form_ore_basalt/nether_rock_indicator）。
+- /reload 后：同为 1 条，**无新增缺失**。
+
+## 已知占位缺口（延续之前批次）
+
+1. `gt6modern:form_ore_basalt`（2 模型）
+2. `gt6modern:nether_rock_indicator`（3 variant）
+3. C1-third stones 9 张 + generic_block 5 项 **不在本分支**（issue-183 未合并入 main）——待该分支合并后补充验证。
