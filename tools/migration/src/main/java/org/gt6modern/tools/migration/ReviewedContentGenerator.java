@@ -71,7 +71,9 @@ public final class ReviewedContentGenerator {
     );
     /** Maps allowed for reviewed generalized (item+fluid, chance-bearing) recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
-        "autoclave", "coke_oven", "distillery"
+        "autoclave", "coke_oven", "distillery",
+        // P12-F03: Mixer hydration and Drying salt-family slices.
+        "mixer", "drying"
     );
     private static final Set<String> ALLOWED_ORE_PROCESSING_WASHES = Set.of(
         "MERCURY", "PERSULFATE", "FIRESTONE"
@@ -84,7 +86,11 @@ public final class ReviewedContentGenerator {
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
         "potassium_aluminate", "sodium_aluminate",
         "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
-        "hematite", "cinnabar", "sluice_sand"
+        "hematite", "cinnabar", "sluice_sand",
+        // P12-F03 salt-family (SaltFamilyMaterials).
+        "sodium", "potassium", "silicon", "manganese_dioxide", "lithium_hydroxide",
+        "magnesium_chloride", "bischofite", "calcium_sulfate", "sodium_sulfate",
+        "sodium_carbonate"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(

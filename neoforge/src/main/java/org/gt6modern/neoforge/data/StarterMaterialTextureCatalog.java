@@ -416,6 +416,16 @@ public final class StarterMaterialTextureCatalog {
                 throw new IllegalStateException("Duplicate sluice-sand texture set: " + material.id());
             }
         }
+        // P12-F03: salt-family dust materials. Their legacy SET_ROUGH/
+        // SET_COPPER/SET_DULL/SET_CUBE/SET_FINE shape sets are not ported
+        // yet (same D081 placeholder policy), so they use METALLIC while
+        // preserving core RGBA.
+        for (Material material
+                : org.gt6modern.core.material.SaltFamilyMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException("Duplicate salt-family texture set: " + material.id());
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {
