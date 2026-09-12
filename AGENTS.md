@@ -304,3 +304,43 @@ Only unresolved items relevant to the completed task.
 Name the next task from the plan, but **do not implement it**.
 
 Then stop.
+
+## 构建与容器环境（wslc MCP）
+
+**使用 `mcp__wslc__*` MCP 工具执行所有构建/测试/Datagen，不使用 Docker Desktop、不使用本地 JDK。**
+
+### 镜像
+
+`gt6-builder:21-jdk-node`（Ubuntu 26.04 + JDK 21 + Node.js，600MB）。
+
+### 持久开发容器
+
+```json
+// mcp__wslc__container_run
+{
+  "image": "gt6-builder:21-jdk-node",
+  "name": "gt6-dev",
+  "command": "/bin/sleep 2147483647",
+  "detach": true,
+  "volume": ["/mnt/e/src/gt6-modern:/work"]
+}
+```
+
+### 构建命令（container_exec）
+
+```json
+// mcp__wslc__container_exec
+{
+  "containerId": "<container_id>",
+  "command": "bash -c 'cd /work && ./gradlew --no-daemon --console=plain test 2>&1 | tail -20'"
+}
+```
+
+### 要点
+
+- volume 挂载用 WSL 路径 `/mnt/e/src/gt6-modern:/work`（不是 Windows 路径）
+- JDK 21 预装（`/opt/java/openjdk`），无需额外配置
+- Gradle wrapper `./gradlew` 在 /work 下可直接调用
+- 长时间构建建议设置 `GRADLE_USER_HOME=/tmp/gradle-home` 避免缓存膨胀
+- 容器用 `sleep infinity` 保活，通过 `container_exec` 执行命令
+- 完成后 `container_stop` + `container_remove` 清理
