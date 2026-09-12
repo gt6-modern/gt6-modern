@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.attachment.AttachmentRegistry;
+import org.gt6modern.core.attachment.SideAttachmentSet;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
@@ -63,6 +66,26 @@ public final class MachineBlockEntity extends BlockEntity {
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
+    private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
+
+    private static volatile AttachmentRegistry sharedAttachmentRegistry;
+
+    private static AttachmentRegistry attachmentRegistry() {
+        if (sharedAttachmentRegistry == null) {
+            synchronized (MachineBlockEntity.class) {
+                if (sharedAttachmentRegistry == null) {
+                    sharedAttachmentRegistry = org.gt6modern.core.attachment.CompleteAttachmentCatalog
+                        .loadDefault().createBehaviorRegistry();
+                }
+            }
+        }
+        return sharedAttachmentRegistry;
+    }
+
+    private static AttachmentSide toAttachmentSide(Direction direction) {
+        return AttachmentSide.parse(direction.getName());
+    }
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -160,6 +183,9 @@ public final class MachineBlockEntity extends BlockEntity {
         if (basicProcessing == null) {
             return null;
         }
+        var policy = sideAttachments.accessPolicy(
+            toAttachmentSide(side), attachmentRegistry());
+        if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
         return side == Direction.DOWN
             ? basicProcessing.inventory().outputView()
             : basicProcessing.inventory().inputView();
@@ -170,6 +196,9 @@ public final class MachineBlockEntity extends BlockEntity {
         if (basicProcessing == null) {
             return null;
         }
+        var policy = sideAttachments.accessPolicy(
+            toAttachmentSide(side), attachmentRegistry());
+        if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
         return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
             : basicProcessing.fluids().inputView();
@@ -206,6 +235,18 @@ public final class MachineBlockEntity extends BlockEntity {
         solar.setStopped(stopped);
         setChanged();
         return true;
+    }
+
+    /** ISSUE-178 S1b: installs a cover attachment on the given face. */
+    public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
+        sideAttachments.install(toAttachmentSide(side), attachment, attachmentRegistry());
+        setChanged();
+    }
+
+    /** ISSUE-178 S1b: removes the cover attachment on the given face. */
+    public void removeCover(Direction side) {
+        sideAttachments.remove(toAttachmentSide(side));
+        setChanged();
     }
 
     /** Invalidates the legacy top-sky cache after a neighbouring block changes. */
