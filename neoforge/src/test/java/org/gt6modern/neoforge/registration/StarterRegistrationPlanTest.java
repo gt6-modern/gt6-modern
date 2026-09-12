@@ -24,8 +24,8 @@ class StarterRegistrationPlanTest {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
         // Eleven new site materials each expose the seven approved ore/dust forms.
-        assertEquals(1535 + 11 * 7 + 8 /* P12-F03: sluice_sand + stone dust-form variants (dust, small_dust, tiny_dust, block_dust each) */ + 10 * 4 /* P12-F03 salt-family dust variants */, entries.size());
-        assertEquals(1535 + 11 * 7 + 8 /* P12-F03: sluice_sand + stone dust-form variants (dust, small_dust, tiny_dust, block_dust each) */ + 10 * 4 /* P12-F03 salt-family dust variants */, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        assertEquals(1535 + 11 * 7 + 8 /* sluice_sand + stone */ + 28 /* P12-F03 salt-family: 7 materials x 4 dust forms */, entries.size());
+        assertEquals(1535 + 11 * 7 + 8 /* sluice_sand + stone */ + 28 /* P12-F03 salt-family: 7 materials x 4 dust forms */, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()
