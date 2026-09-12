@@ -235,21 +235,46 @@ class Gt6BlocksTest {
 
     @Test
     void catalogTransportSentinelHasSeparateBlockAndItemModels() throws Exception {
-        assertResourceContains(
-            "assets/gt6modern/blockstates/transport/electric_cable/28066.json",
-            "\"model\": \"gt6modern:block/transport/electric_cable/28066\""
+        // ISSUE-184: structured JsonParser assertions replace the former
+        // substring contains checks, field by field.
+        com.google.gson.JsonObject blockstate = loadJson(
+            "assets/gt6modern/blockstates/transport/electric_cable/28066.json"
         );
-        assertResourceContains(
-            "assets/gt6modern/models/block/transport/electric_cable/28066.json",
-            "\"all\": \"minecraft:block/iron_block\""
+        assertEquals(
+            "gt6modern:block/transport/electric_cable/28066",
+            blockstate.getAsJsonObject("variants").getAsJsonObject("")
+                .get("model").getAsString(),
+            "blockstate variant model reference"
         );
-        assertResourceContains(
-            "assets/gt6modern/models/item/transport/electric_cable/28066.json",
-            "\"parent\": \"gt6modern:block/transport/electric_cable/28066\""
+
+        com.google.gson.JsonObject blockModel = loadJson(
+            "assets/gt6modern/models/block/transport/electric_cable/28066.json"
         );
-        assertResourceContains(
-            "data/gt6modern/loot_table/blocks/transport/electric_cable/28066.json",
-            "\"name\": \"gt6modern:transport/electric_cable/28066\""
+        assertEquals(
+            "minecraft:block/iron_block",
+            blockModel.getAsJsonObject("textures").get("all").getAsString(),
+            "block model textures.all"
+        );
+
+        com.google.gson.JsonObject itemModel = loadJson(
+            "assets/gt6modern/models/item/transport/electric_cable/28066.json"
+        );
+        assertEquals(
+            "gt6modern:block/transport/electric_cable/28066",
+            itemModel.get("parent").getAsString(),
+            "item model parent"
+        );
+
+        com.google.gson.JsonObject lootTable = loadJson(
+            "data/gt6modern/loot_table/blocks/transport/electric_cable/28066.json"
+        );
+        com.google.gson.JsonArray lootEntries = lootTable.getAsJsonArray("pools")
+            .get(0).getAsJsonObject().getAsJsonArray("entries");
+        assertEquals(1, lootEntries.size(), "loot table entry count");
+        assertEquals(
+            "gt6modern:transport/electric_cable/28066",
+            lootEntries.get(0).getAsJsonObject().get("name").getAsString(),
+            "loot table entry name"
         );
     }
 
@@ -328,16 +353,13 @@ class Gt6BlocksTest {
         );
     }
 
-    private void assertResourceContains(String resource, String expected) throws Exception {
+    private com.google.gson.JsonObject loadJson(String resource) throws Exception {
         try (InputStream input = getClass().getClassLoader().getResourceAsStream(resource)) {
             if (input == null) {
                 throw new AssertionError("Missing generated resource: " + resource);
             }
             String json = new String(input.readAllBytes(), StandardCharsets.UTF_8);
-            org.junit.jupiter.api.Assertions.assertTrue(
-                json.contains(expected),
-                () -> resource + " does not contain " + expected
-            );
+            return com.google.gson.JsonParser.parseString(json).getAsJsonObject();
         }
     }
 
