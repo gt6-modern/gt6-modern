@@ -73,7 +73,8 @@ class StarterMaterialTextureCatalogTest {
         // D099 adds Efrine; D100 adds five Nether bedrock primaries.
         // T127G-W-END (D122; renumbers the void predeclared D103): +4 End materials.
         // P12-F02 adds five special ore-washing reagents.
-        assertEquals(211 + 34, StarterMaterialTextureCatalog.profiles().size());
+        // P12-F03 adds ten salt-family materials (METALLIC placeholder).
+        assertEquals(211 + 44, StarterMaterialTextureCatalog.profiles().size());
         assertProfile(AmazoniteOpalMaterials.OPAL, StaticMaterialTextureSet.METALLIC, "7F0000FF");
         assertProfile(AmazoniteOpalMaterials.AMAZONITE, StaticMaterialTextureSet.METALLIC, "FF47F1AA");
         assertProfile(TigerEyeAMaterials.TIGER_EYE, StaticMaterialTextureSet.METALLIC, "C88E743D");
