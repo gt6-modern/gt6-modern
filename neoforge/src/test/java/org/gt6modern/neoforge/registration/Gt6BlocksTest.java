@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.transport.CompleteTransportCatalog;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.SoundType;
 import org.gt6modern.neoforge.block.SurfaceRockBlock;
@@ -310,7 +311,7 @@ class Gt6BlocksTest {
         }
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
-        assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
+        assertEquals(CompleteTransportCatalog.loadDefault().entries().size(), Gt6Blocks.catalogTransportBlocks().size());
         assertEquals(
             "transport/electric_cable/28066",
             Gt6Blocks.catalogTransportBlocks().keySet().stream()
