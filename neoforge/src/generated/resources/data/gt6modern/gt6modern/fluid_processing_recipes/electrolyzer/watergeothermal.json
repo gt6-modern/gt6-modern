@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 3840,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 3000,
+      "fluid": "gt6modern:watergeothermal"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 2000,
+      "fluid": "gt6modern:hydrogen"
+    },
+    {
+      "amount_mb": 1000,
+      "fluid": "gt6modern:oxygen"
+    }
+  ],
+  "recipe_map": "gt6modern:electrolyzer",
+  "selector": 0
+}
