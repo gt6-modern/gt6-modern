@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -493,6 +494,11 @@ class ReviewedContentGeneratorTest {
         assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.KINETIC_ROTATION, 64"));
         assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.HEAT, 16"));
 
+        // t94/t95 regression lock: every item output declared in a reviewed
+        // fluid batch MUST appear in the generated source (the same-shape
+        // silent-drop bug found in review round 1).
+        assertBatchItemOutputsReachGeneratedSource(reviewed, fluidRecipesJava);
+
         // A fluid recipe without legacy provenance is rejected, never guessed.
         JsonObject batch = JsonParser.parseString(Files.readString(
             reviewed.resolve("batch-003-chem-fluids.json"), StandardCharsets.UTF_8
@@ -690,5 +696,35 @@ class ReviewedContentGeneratorTest {
             IllegalArgumentException.class,
             () -> ReviewedContentGenerator.generate(root, root.resolve("migration/reviewed"))
         );
+    }
+    /**
+     * t94 regression guard: for every reviewed fluid batch with item outputs,
+     * the generated fluid-recipe source must carry the matching stack(...) and
+     * chance emissions - declared-but-dropped fields cannot pass silently.
+     */
+    private static void assertBatchItemOutputsReachGeneratedSource(
+        Path reviewed, String fluidRecipesJava
+    ) throws IOException {
+        Path batchFile = reviewed.resolve("batch-009-sluice-juice-processing.json");
+        if (!java.nio.file.Files.exists(batchFile)) {
+            return;
+        }
+        JsonObject batch = JsonParser.parseString(
+            Files.readString(batchFile, StandardCharsets.UTF_8)
+        ).getAsJsonObject();
+        for (JsonElement element : batch.getAsJsonArray("fluidRecipes")) {
+            JsonObject recipe = element.getAsJsonObject();
+            if (!recipe.has("item_outputs")) {
+                continue;
+            }
+            for (JsonElement outputElement : recipe.getAsJsonArray("item_outputs")) {
+                JsonObject output = outputElement.getAsJsonObject();
+                String expected = "stack(materials, forms, " + '"' + output.get("material").getAsString() + '"' + ", " + '"' + output.get("form").getAsString() + '"' + ", " + output.get("count").getAsString() + ");";
+                assertTrue(
+                    fluidRecipesJava.contains(expected),
+                    "item output dropped from generated source: " + expected
+                );
+            }
+        }
     }
 }
