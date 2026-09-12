@@ -59,6 +59,12 @@ public final class EnergyConverterLogic {
         return value * to / from;
     }
 
+    /** Legacy {@code UT.Code.units(x, from, to, T)}: ceil division (conservative up-rounding). */
+    public static long unitsCeil(long value, long from, long to) {
+        if (from <= 0 || to <= 0) return 0;
+        return (value * to + from - 1) / from;
+    }
+
     /**
      * One conversion pass over the storage energy. Faithful to legacy
      * {@code TE_Behavior_Energy_Converter.doConversion}.
@@ -83,16 +89,17 @@ public final class EnergyConverterLogic {
             } else if (timer > 2) {
                 return new ConversionResult(output, storageEnergy, true, true);
             } else {
-                // Legacy startup dump: storage = 0, NOT overloaded.
-                return new ConversionResult(output, 0, false, false);
+                // Legacy startup dump: storage = 0. canEmit was already true
+                // (set before the max check); NOT overloaded.
+                return new ConversionResult(output, 0, true, false);
             }
         }
         // Legacy: if mWasteEnergy → drain the input maximum per pass
-        // (units(inMax, 16, 16-aMode, T)). This runs after the emit gate,
-        // outside the canEmit check.
+        // (unitsCeil(inMax, 16, 16-aMode)) — ceil per legacy T flag.
+        // This runs after the emit gate, outside the canEmit check.
         long storage = storageEnergy;
         if (wasteEnergy) {
-            storage = Math.max(0, storage - units(inputMaximum, 16, 16 - mode));
+            storage = Math.max(0, storage - unitsCeil(inputMaximum, 16, 16 - mode));
         }
         return new ConversionResult(
             canEmit ? output : 0, storage, canEmit, false
@@ -102,10 +109,12 @@ public final class EnergyConverterLogic {
     /**
      * Storage deduction after {@code packets} were emitted at {@code output}
      * units each. Legacy:
-     * {@code units(emittedPackets * tOutput, outRec * mult, inRec, T)}.
+     * {@code units(emittedPackets * tOutput, outRec * mult, inRec, T)} — the
+     * {@code T} flag means conservative ceil rounding to prevent sub-unit
+     * residual energy gain per pass.
      */
     public long storageDeduction(long packets, long output) {
-        return units(packets * output, outputRecommended * multiplier, inputRecommended);
+        return unitsCeil(packets * output, outputRecommended * multiplier, inputRecommended);
     }
 
     public long multiplier() {

@@ -109,4 +109,21 @@ class EnergyConverterLogicTest {
         assertEquals(0, result.storageEnergy());
         assertFalse(result.canEmit());
     }
+
+    @Test
+    void storageDeductionUsesCeilWhenNonIntegral() {
+        // inRec=3, outRec=2, mult=1: deduction(1, 1) = ceil(1*1*2/3) = ceil(2/3) = 1.
+        // Floor would give 0; ceil rounds up per the legacy T flag.
+        EnergyConverterLogic nonIntegral = new EnergyConverterLogic(3, 2, 1, 512, 1, false, false);
+        assertEquals(2, nonIntegral.storageDeduction(1, 1));
+    }
+
+    @Test
+    void wasteDrainUsesCeilWhenNonIntegral() {
+        // inRec=5, inMax=10, mode=8: waste = ceil(10*8/16) = ceil(5) = 5.
+        // Use mode=4: ceil(10*12/16) = ceil(7.5) = 8. Floor would be 7.
+        EnergyConverterLogic waster = new EnergyConverterLogic(5, 2, 1, 512, 1, false, true);
+        ConversionResult result = waster.convert(100, 4, 1);
+        assertEquals(100 - 8, result.storageEnergy());
+    }
 }
