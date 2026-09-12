@@ -183,9 +183,12 @@ public final class MachineBlockEntity extends BlockEntity {
         if (basicProcessing == null) {
             return null;
         }
-        var policy = sideAttachments.accessPolicy(
-            toAttachmentSide(side), attachmentRegistry());
-        if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
+        // ISSUE-184: null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
+        }
         return side == Direction.DOWN
             ? basicProcessing.inventory().outputView()
             : basicProcessing.inventory().inputView();
@@ -196,9 +199,12 @@ public final class MachineBlockEntity extends BlockEntity {
         if (basicProcessing == null) {
             return null;
         }
-        var policy = sideAttachments.accessPolicy(
-            toAttachmentSide(side), attachmentRegistry());
-        if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
+        // ISSUE-184: null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
+        }
         return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
             : basicProcessing.fluids().inputView();
