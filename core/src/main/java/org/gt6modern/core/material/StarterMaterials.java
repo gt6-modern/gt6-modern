@@ -203,6 +203,11 @@ public final class StarterMaterials {
         for (Material material : PotassiumNitrateMaterial.values()) {
             registry.register(material);
         }
+        // P12-F03: the legacy Sluice Sand byproduct (MT.SluiceSand, id 8102),
+        // resolving the Drying/Centrifuge sluice-juice dust outputs.
+        for (Material material : SluiceSandMaterial.values()) {
+            registry.register(material);
+        }
         // T127G-W-END End-dimension extension (D122; renumbers the void
         // predeclared D103): the End small-ore / large-vein primaries
         // (naquadah, trinium, endium, sugilite).

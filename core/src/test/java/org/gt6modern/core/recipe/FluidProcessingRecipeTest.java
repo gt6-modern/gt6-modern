@@ -81,7 +81,7 @@ class FluidProcessingRecipeTest {
             15
         ).isPresent());
         // Starter Bronze + 23 reviewed chem/fluid + 99 T128 Potions + the T128 Food L742 slice.
-        assertEquals(130, index.size());
+        assertEquals(132, index.size());
         assertTrue(index.findById(StarterFluidProcessingRecipes.MOLTEN_BRONZE.id()).isPresent());
     }
 

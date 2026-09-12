@@ -2559,6 +2559,8 @@ public final class StarterTranslations {
             Map.entry("gold", "金"),
             Map.entry("iron", "铁"),
             Map.entry("tin", "锡"),
+            // P12-F03: Sluice Sand (MT.SluiceSand 8102).
+            Map.entry("sluice_sand", "淘洗砂"),
             // T127F batch D2 chemistry/ore extension.
             Map.entry("bauxite", "铝土矿"),
             Map.entry("ilmenite", "钛铁矿"),
