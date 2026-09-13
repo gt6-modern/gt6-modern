@@ -88,9 +88,9 @@ public final class ReviewedContentGenerator {
         "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
         "hematite", "cinnabar", "sluice_sand",
         // P12-F03 salt-family (SaltFamilyMaterials).
-        "sodium", "potassium", "silicon", "manganese_dioxide", "lithium_hydroxide",
+        "manganese_dioxide", "lithium_hydroxide",
         "magnesium_chloride", "bischofite", "calcium_sulfate", "sodium_sulfate",
-        "sodium_carbonate"
+        "sodium_carbonate", "gypsum", "mirabilite", "trona"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(

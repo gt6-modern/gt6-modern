@@ -42,7 +42,7 @@ class AutoclaveGeneralizedRecipeBatchTest {
             .toList();
         // T127G added the batch-005 CokeOven slice (15 rows, own test); the generated
         // aggregate now carries 27 recipes — only the autoclave map belongs here.
-        assertEquals(27, GeneratedReviewedGeneralizedRecipes.all().size());
+        assertEquals(43, GeneratedReviewedGeneralizedRecipes.all().size());
         assertEquals(12, autoclave.size());
         Set<String> ids = autoclave.stream()
             .map(recipe -> recipe.id().toString())
