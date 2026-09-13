@@ -90,7 +90,7 @@ public final class ReviewedContentGenerator {
         // P12-F03 salt-family (SaltFamilyMaterials).
         "manganese_dioxide", "lithium_hydroxide",
         "magnesium_chloride", "bischofite", "calcium_sulfate", "sodium_sulfate",
-        "sodium_carbonate"
+        "sodium_carbonate", "gypsum", "mirabilite", "trona"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(

@@ -18,6 +18,10 @@ import java.util.Set;
  * ChemistryMaterialsTest). Form capability is deliberately restricted to
  * {@code DUST_FORMS} (4 dust variants each) per the reviewed registration
  * plan; legacy INGOTS/G_INGOT carriers stay out until their own form batch.
+ *
+ * <p>Na/K/Si elemental materials ARE in GeneratedBulkMaterials (verified by
+ * t87 probe) and are registered there; this class only holds the salt
+ * compounds that are genuinely absent from the bulk generation.
  */
 public final class SaltFamilyMaterials {
     // MT.java L1090: MnO2 = oredustdcmp( 9126, "Pyrolusite", SET_DULL, 50, 50, 70,
