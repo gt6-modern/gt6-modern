@@ -22,6 +22,16 @@ public final class AttachmentRegistry {
         }
     }
 
+    /** ISSUE-184: replaces an existing behavior or registers a new one (handwritten overrides). */
+    public void replace(AttachmentBehavior behavior) {
+        Objects.requireNonNull(behavior, "behavior");
+        if (!behavior.id().equals(behavior.defaultAttachment().id())) {
+            throw new IllegalArgumentException("Default attachment identity does not match behavior");
+        }
+        behavior.validate(behavior.defaultAttachment());
+        behaviors.put(behavior.id(), behavior);
+    }
+
     public Optional<AttachmentBehavior> behavior(AttachmentId id) {
         return Optional.ofNullable(behaviors.get(Objects.requireNonNull(id, "id")));
     }

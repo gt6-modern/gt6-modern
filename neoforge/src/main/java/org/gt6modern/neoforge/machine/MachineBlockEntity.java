@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.attachment.AttachmentRegistry;
+import org.gt6modern.core.attachment.SideAttachmentSet;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
@@ -63,6 +66,26 @@ public final class MachineBlockEntity extends BlockEntity {
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
+    private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
+
+    private static volatile AttachmentRegistry sharedAttachmentRegistry;
+
+    private static AttachmentRegistry attachmentRegistry() {
+        if (sharedAttachmentRegistry == null) {
+            synchronized (MachineBlockEntity.class) {
+                if (sharedAttachmentRegistry == null) {
+                    sharedAttachmentRegistry = org.gt6modern.core.attachment.CompleteAttachmentCatalog
+                        .loadDefault().createBehaviorRegistry();
+                }
+            }
+        }
+        return sharedAttachmentRegistry;
+    }
+
+    private static AttachmentSide toAttachmentSide(Direction direction) {
+        return AttachmentSide.parse(direction.getName());
+    }
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -160,6 +183,12 @@ public final class MachineBlockEntity extends BlockEntity {
         if (basicProcessing == null) {
             return null;
         }
+        // ISSUE-184: null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
+        }
         return side == Direction.DOWN
             ? basicProcessing.inventory().outputView()
             : basicProcessing.inventory().inputView();
@@ -169,6 +198,12 @@ public final class MachineBlockEntity extends BlockEntity {
         if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
             return null;
+        }
+        // ISSUE-184: null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
         }
         return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
@@ -194,6 +229,14 @@ public final class MachineBlockEntity extends BlockEntity {
             return nativeHandler;
         }
         if (!isEnergyFamily(entry.family())) return null;
+        // ISSUE-178 S1c: cover access policy gates the native energy handler
+        // (allowsConnection flag); solar panels still never expose a receiver.
+        // Null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsConnection()) return null;
+        }
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.
         if (solar != null) return null;
@@ -206,6 +249,18 @@ public final class MachineBlockEntity extends BlockEntity {
         solar.setStopped(stopped);
         setChanged();
         return true;
+    }
+
+    /** ISSUE-178 S1b: installs a cover attachment on the given face. */
+    public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
+        sideAttachments.install(toAttachmentSide(side), attachment, attachmentRegistry());
+        setChanged();
+    }
+
+    /** ISSUE-178 S1b: removes the cover attachment on the given face. */
+    public void removeCover(Direction side) {
+        sideAttachments.remove(toAttachmentSide(side));
+        setChanged();
     }
 
     /** Invalidates the legacy top-sky cache after a neighbouring block changes. */
@@ -441,6 +496,17 @@ public final class MachineBlockEntity extends BlockEntity {
             solarTag.putBoolean("sky_visible", state.skyVisible());
             machine.put(SOLAR, solarTag);
         }
+        // ISSUE-178 S1c: persist cover attachment side assignments.
+        if (!sideAttachments.attachments().isEmpty()) {
+            net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
+            sideAttachments.attachments().forEach((attachmentSide, sideAttachment) -> {
+                CompoundTag entry = new CompoundTag();
+                entry.putString("side", attachmentSide.serializedName());
+                entry.putString("id", sideAttachment.id().toString());
+                coverList.add(entry);
+            });
+            machine.put("covers", coverList);
+        }
         tag.put(MACHINE_DATA, machine);
     }
 
@@ -511,6 +577,29 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar = new SolarPanelState(expectedSolarOutput(entry));
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // ISSUE-178 S1c: restore cover attachment side assignments.
+        if (machine.contains("covers", Tag.TAG_LIST)) {
+            try {
+                net.minecraft.nbt.ListTag coverList = machine.getList("covers", Tag.TAG_COMPOUND);
+                var registry = attachmentRegistry();
+                for (int i = 0; i < coverList.size(); i++) {
+                    CompoundTag coverEntry = coverList.getCompound(i);
+                    var attachmentSide = AttachmentSide.parse(coverEntry.getString("side"));
+                    var attachmentId = org.gt6modern.core.attachment.AttachmentId.parse(
+                        coverEntry.getString("id")
+                    );
+                    var behavior = registry.require(attachmentId);
+                    sideAttachments.install(
+                        attachmentSide,
+                        org.gt6modern.core.attachment.SideAttachment.emptyState(attachmentId),
+                        registry
+                    );
+                }
+            } catch (Exception exception) {
+                LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
+                    entry.id(), exception.getMessage());
             }
         }
     }
