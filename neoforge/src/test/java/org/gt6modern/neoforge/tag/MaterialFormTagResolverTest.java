@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 class MaterialFormTagResolverTest {
     @Test
     void catalogUsesStableCommonTagsWithoutCollisions() {
-        assertEquals(1535 + 11 * 7 + 8 /* P12-F03: sluice_sand + stone dust-form variants (dust, small_dust, tiny_dust, block_dust each) */ + 10 * 4 /* P12-F03 salt-family dust variants */, StarterMaterialFormTags.entries().size());
+        assertEquals(1535 + 11 * 7 + 8 /* sluice_sand + stone */ + 40 /* P12-F03 salt-family */, StarterMaterialFormTags.entries().size());
         assertEquals(
-            1535 + 11 * 7 + 8 /* P12-F03: sluice_sand + stone dust-form variants (dust, small_dust, tiny_dust, block_dust each) */ + 10 * 4 /* P12-F03 salt-family dust variants */,
+            1535 + 11 * 7 + 8 /* sluice_sand + stone */ + 40 /* P12-F03 salt-family */,
             new HashSet<>(StarterMaterialFormTags.entries().stream()
                 .map(MaterialFormItemTag::tag)
                 .toList()).size()

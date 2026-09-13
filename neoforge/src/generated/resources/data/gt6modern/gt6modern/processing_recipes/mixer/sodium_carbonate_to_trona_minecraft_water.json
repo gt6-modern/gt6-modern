@@ -1,0 +1,35 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 1000,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "form": "gt6modern:dust",
+    "material": "gt6modern:sodium_carbonate"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:sodium_carbonate"
+    }
+  ],
+  "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:trona"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer"
+}

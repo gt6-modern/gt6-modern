@@ -13,6 +13,8 @@ import org.junit.jupiter.api.Test;
  * heat = boiling 2x melting), the dust/dustdcmp/dustelec/oredustdcmp factory
  * tag chains (G_DUST + MORTAR, DECOMPOSABLE), and the deliberate dust-only
  * form capability of the reviewed registration plan.
+ *
+ * <p>All 10 materials including Na/K/Si elements are verified here.
  */
 class SaltFamilyMaterialsTest {
     @Test

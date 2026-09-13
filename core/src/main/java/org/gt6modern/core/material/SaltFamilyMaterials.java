@@ -18,6 +18,9 @@ import java.util.Set;
  * ChemistryMaterialsTest). Form capability is deliberately restricted to
  * {@code DUST_FORMS} (4 dust variants each) per the reviewed registration
  * plan; legacy INGOTS/G_INGOT carriers stay out until their own form batch.
+ *
+ * <p>Na/K/Si elemental materials are in this class because the t87 runtime
+ * probe confirmed they are NOT in GeneratedBulkMaterials.
  */
 public final class SaltFamilyMaterials {
     // MT.java L399: Na = alkali( 110, "Sodium", "Na", 11, 11, 370, 1156, 0.971,
