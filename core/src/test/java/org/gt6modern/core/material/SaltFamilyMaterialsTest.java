@@ -14,19 +14,28 @@ import org.junit.jupiter.api.Test;
  * tag chains (G_DUST + MORTAR, DECOMPOSABLE), and the deliberate dust-only
  * form capability of the reviewed registration plan.
  *
- * <p>SODIUM/POTASSIUM/SILICON elements are already registered by
- * GeneratedBulkMaterials and are intentionally NOT duplicated here.
+ * <p>All 10 materials including Na/K/Si elements are verified here.
  */
 class SaltFamilyMaterialsTest {
     @Test
-    void allSevenSaltMaterialsAreRegisteredWithDustForms() {
+    void allTenSaltMaterialsAreRegisteredWithDustForms() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
-        assertEquals(7, SaltFamilyMaterials.values().size());
+        assertEquals(10, SaltFamilyMaterials.values().size());
         for (Material material : SaltFamilyMaterials.values()) {
             assertEquals(material, registry.get(material.id()).orElseThrow());
             assertTrue(material.hasTag(MaterialTags.DUST_FORMS),
                 () -> "salt material must carry DUST_FORMS: " + material.id());
         }
+    }
+
+    @Test
+    void elementalSaltPropertiesMatchThePinnedMtJavaEntries() {
+        assertElement(SaltFamilyMaterials.SODIUM, "Na", 11, 11, 370, 1156,
+            new RgbaColor(0, 0, 150, 255));
+        assertElement(SaltFamilyMaterials.POTASSIUM, "K", 19, 20, 336, 1032,
+            new RgbaColor(250, 250, 250, 255));
+        assertElement(SaltFamilyMaterials.SILICON, "Si", 14, 14, 1687, 3538,
+            new RgbaColor(60, 60, 80, 255));
     }
 
     @Test
@@ -57,7 +66,8 @@ class SaltFamilyMaterialsTest {
     @Test
     void mortarGrindabilityFollowsTheLegacyMortarFlags() {
         // dust()/dustdcmp()/dustelec() chains and the explicit MORTAR entries
-        // are grindable.
+        // are grindable; alkali metals, metalloid silicon and the MgCl2
+        // oredustdcmp chain have no MORTAR.
         for (Material material : SaltFamilyMaterials.values()) {
             boolean expected = switch (material.id().value().path()) {
                 case "manganese_dioxide", "lithium_hydroxide", "bischofite",
@@ -67,7 +77,7 @@ class SaltFamilyMaterialsTest {
             assertEquals(expected, material.hasTag(MaterialTags.MORTAR_GRINDABLE),
                 () -> "MORTAR_GRINDABLE mismatch: " + material.id());
         }
-        // The dcmp family is DECOMPOSABLE.
+        // The dcmp family is DECOMPOSABLE; the elements are not.
         assertTrue(SaltFamilyMaterials.MANGANESE_DIOXIDE.hasTag(MaterialTags.DECOMPOSABLE));
         assertTrue(SaltFamilyMaterials.LITHIUM_HYDROXIDE.hasTag(MaterialTags.DECOMPOSABLE));
         assertTrue(SaltFamilyMaterials.MAGNESIUM_CHLORIDE.hasTag(MaterialTags.DECOMPOSABLE));
@@ -75,6 +85,9 @@ class SaltFamilyMaterialsTest {
         assertTrue(SaltFamilyMaterials.CALCIUM_SULFATE.hasTag(MaterialTags.DECOMPOSABLE));
         assertTrue(SaltFamilyMaterials.SODIUM_SULFATE.hasTag(MaterialTags.DECOMPOSABLE));
         assertTrue(SaltFamilyMaterials.SODIUM_CARBONATE.hasTag(MaterialTags.DECOMPOSABLE));
+        assertFalse(SaltFamilyMaterials.SODIUM.hasTag(MaterialTags.DECOMPOSABLE));
+        assertFalse(SaltFamilyMaterials.POTASSIUM.hasTag(MaterialTags.DECOMPOSABLE));
+        assertFalse(SaltFamilyMaterials.SILICON.hasTag(MaterialTags.DECOMPOSABLE));
     }
 
     @Test
@@ -85,5 +98,20 @@ class SaltFamilyMaterialsTest {
             assertFalse(material.hasTag(MaterialTags.ORE_FORMS),
                 () -> "salt materials never place world ores: " + material.id());
         }
+    }
+
+    private static void assertElement(
+        Material material,
+        String symbol,
+        int protons,
+        int neutrons,
+        long meltingPoint,
+        long boilingPoint,
+        RgbaColor color
+    ) {
+        assertEquals(MaterialKind.ELEMENT, material.kind());
+        assertEquals(new ElementStats(symbol, protons, neutrons), material.elementStats().orElseThrow());
+        assertEquals(new ThermalProperties(meltingPoint, boilingPoint), material.thermalProperties());
+        assertEquals(color, material.solidColor());
     }
 }

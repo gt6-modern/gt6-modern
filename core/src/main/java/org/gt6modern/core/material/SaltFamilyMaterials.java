@@ -19,11 +19,41 @@ import java.util.Set;
  * {@code DUST_FORMS} (4 dust variants each) per the reviewed registration
  * plan; legacy INGOTS/G_INGOT carriers stay out until their own form batch.
  *
- * <p>Na/K/Si elemental materials ARE in GeneratedBulkMaterials (verified by
- * t87 probe) and are registered there; this class only holds the salt
- * compounds that are genuinely absent from the bulk generation.
+ * <p>Na/K/Si elemental materials are in this class because the t87 runtime
+ * probe confirmed they are NOT in GeneratedBulkMaterials.
  */
 public final class SaltFamilyMaterials {
+    // MT.java L399: Na = alkali( 110, "Sodium", "Na", 11, 11, 370, 1156, 0.971,
+    // SET_ROUGH, 0, 0, 150); alkali puts METAL + MOLTEN.
+    public static final Material SODIUM = Material.element(
+        MaterialId.gt6Modern("sodium"),
+        new ElementStats("Na", 11, 11),
+        new ThermalProperties(370, 1156),
+        new RgbaColor(0, 0, 150, 255),
+        Set.of(MaterialTags.METAL, MaterialTags.DUST_FORMS, MaterialTags.MOLTEN)
+    );
+
+    // MT.java L407: K = alkali( 190, "Potassium", "K", 19, 20, 336, 1032, 0.862,
+    // SET_ROUGH, 250, 250, 250); alkali puts METAL + MOLTEN.
+    public static final Material POTASSIUM = Material.element(
+        MaterialId.gt6Modern("potassium"),
+        new ElementStats("K", 19, 20),
+        new ThermalProperties(336, 1032),
+        new RgbaColor(250, 250, 250, 255),
+        Set.of(MaterialTags.METAL, MaterialTags.DUST_FORMS, MaterialTags.MOLTEN)
+    );
+
+    // MT.java L402: Si = metalloid( 140, "Silicon", "Si", 14, 14, 1687, 3538,
+    // 2.3296, SET_COPPER, 60, 60, 80, 255, ..., CRYSTALLOGEN); metalloid puts
+    // MOLTEN and grants MORTAR only when meltingPoint <= 1200 (1687 > 1200).
+    public static final Material SILICON = Material.element(
+        MaterialId.gt6Modern("silicon"),
+        new ElementStats("Si", 14, 14),
+        new ThermalProperties(1687, 3538),
+        new RgbaColor(60, 60, 80, 255),
+        Set.of(MaterialTags.METAL, MaterialTags.DUST_FORMS, MaterialTags.MOLTEN)
+    );
+
     // MT.java L1090: MnO2 = oredustdcmp( 9126, "Pyrolusite", SET_DULL, 50, 50, 70,
     // 255, MELTING, INGOTS, MORTAR, MAGNETIC_PASSIVE).setSmelting(Mn, 3*U4).heat( 808, 2334).
     public static final Material MANGANESE_DIOXIDE = Material.simple(
@@ -102,7 +132,7 @@ public final class SaltFamilyMaterials {
     }
 
     public static List<Material> values() {
-        return List.of(MANGANESE_DIOXIDE, LITHIUM_HYDROXIDE,
+        return List.of(SODIUM, POTASSIUM, SILICON, MANGANESE_DIOXIDE, LITHIUM_HYDROXIDE,
             MAGNESIUM_CHLORIDE, BISCHOFITE, CALCIUM_SULFATE, SODIUM_SULFATE, SODIUM_CARBONATE);
     }
 }
