@@ -66,6 +66,8 @@ public final class MachineBlockEntity extends BlockEntity {
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
+    private SensorRuntime sensor;
     /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
     private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
 
@@ -125,6 +127,7 @@ public final class MachineBlockEntity extends BlockEntity {
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING) {
@@ -281,6 +284,29 @@ public final class MachineBlockEntity extends BlockEntity {
         return solar == null ? null : solar.snapshot();
     }
 
+    /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
+    public int sensorRedstoneOn(Direction side) {
+        if (sensor == null) return 0;
+        // Legacy isProvidingWeakPower2: no output toward the connected neighbour.
+        return side == facing() ? 0 : sensor.state().redstone();
+    }
+
+    /** Current sensor runtime state, or null for non-sensor machines. */
+    public org.gt6modern.core.machine.sensor.SensorState sensorState() {
+        return sensor == null ? null : sensor.state();
+    }
+
+    /** Server-authoritative empty-hand interaction: cycle the sensor mode. */
+    public boolean cycleSensorModeByPlayer() {
+        if (sensor == null) return false;
+        sensor.state().cycleMode();
+        setChanged();
+        if (getLevel() != null && !getLevel().isClientSide) {
+            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
+        return true;
+    }
+
     public static void serverTick(
         Level level,
         BlockPos pos,
@@ -292,6 +318,13 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (sensor != null) {
+            if (sensor.tick(level, getBlockPos(), facing())) {
+                setChanged();
+                level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            }
+            return;
+        }
         if (survivalSteam != null) {
             survivalSteam.tick(level, getBlockPos(), facing());
             return;
@@ -496,6 +529,14 @@ public final class MachineBlockEntity extends BlockEntity {
             solarTag.putBoolean("sky_visible", state.skyVisible());
             machine.put(SOLAR, solarTag);
         }
+        // P12-E08 S2: persist sensor mode/set point; redstone is re-derived on load.
+        if (sensor != null) {
+            CompoundTag sensorTag = new CompoundTag();
+            sensorTag.putInt(SCHEMA, 1);
+            sensorTag.putInt("mode", sensor.state().mode().legacyByte());
+            sensorTag.putInt("set_point", sensor.state().setPoint());
+            machine.put("sensor", sensorTag);
+        }
         // ISSUE-178 S1c: persist cover attachment side assignments.
         if (!sideAttachments.attachments().isEmpty()) {
             net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
@@ -577,6 +618,19 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar = new SolarPanelState(expectedSolarOutput(entry));
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E08 S2: restore sensor mode/set point (fail closed like the solar state).
+        if (sensor != null && machine.contains("sensor", Tag.TAG_COMPOUND)) {
+            try {
+                CompoundTag sensorTag = machine.getCompound("sensor");
+                if (sensorTag.getInt(SCHEMA) != 1) throw new IllegalArgumentException("unsupported sensor schema");
+                sensor.load(
+                    org.gt6modern.core.machine.sensor.SensorMode.ofLegacyByte(sensorTag.getInt("mode")),
+                    sensorTag.getInt("set_point")
+                );
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
             }
         }
         // ISSUE-178 S1c: restore cover attachment side assignments.
