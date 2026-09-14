@@ -40,7 +40,7 @@
   - `BumbleCombat`：纯伤害计算（base 1+tier；family 9×2、6×4、3×2+火 (1+tier)*10 tick、军用 105/200-203 ×10 且跳过玩家、8 无攻击；骨架/雪傀儡/铁傀儡免疫；防蜂服免疫）。
   - 单元测试全表锁定。
 - **S1 平台件**：`gt6modern:bumble` damage type JSON + `bypasses_armor` tag + 中英死亡消息（`StarterTranslations`）；`BumbleDamage` 帮助类（NeoForge `DamageSource` 构造，死亡消息 key `death.attack.gt6modern.bumble`）。
-- **S2（后续）**：蜂物品注册（89 物种目录、Data Components 版本化基因、creative tab、翻译键）。
+- **S2（后续）**：蜂物品注册（80 物种目录（勘误：盘点稿写 89，实际 pinned 源 `addItems` 为 20 科 × 4 阶级 = 80）、Data Components 版本化基因、creative tab、翻译键）。S2 已实施：物种/阶级/扫描态以 Data Components 承载（D144）。
 - **S3（后续）**：蜂分析仪机器 + bumblelyzer 配方装载。
 - **S4（后续）**：Bumbliary/Advanced 养蜂机（36 槽、环境校验、蜂群激怒）。
 - **S5（后续）**：蜂巢方块实体 + `WorldgenHives` 世界生成（维度/宿主/染色/基因注入）。

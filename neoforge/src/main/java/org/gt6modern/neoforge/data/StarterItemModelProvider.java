@@ -43,6 +43,12 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         Gt6Blocks.catalogTransportBlocks().keySet().forEach(id -> withExistingParent(
             "item/" + id.getPath(), modLoc("block/" + id.getPath())
         ));
+        // P12-G08 S2: bumblebee caste items (placeholder icon; legacy overlay art is a
+        // provenance follow-up).
+        for (String caste : new String[] {"drone", "princess", "queen", "dead"}) {
+            withExistingParent("bumble_" + caste, mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/honeycomb"));
+        }
         withExistingParent(
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")
