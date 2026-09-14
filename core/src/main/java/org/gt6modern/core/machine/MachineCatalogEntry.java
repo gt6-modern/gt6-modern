@@ -54,6 +54,15 @@ public record MachineCatalogEntry(
         Objects.requireNonNull(localisedName, "localisedName");
     }
 
+    /**
+     * True when the catalog carries a literal legacy display name for this variant.
+     * Concatenation expressions ({@code aMat.getLocal() + " ..."}) are material
+     * parameterized and must not be surfaced as a literal name (P12-H05 S1).
+     */
+    public boolean hasStaticLocalizedName() {
+        return localisedName.indexOf('+') < 0;
+    }
+
     @Override
     public int compareTo(MachineCatalogEntry other) {
         return id.compareTo(other.id());

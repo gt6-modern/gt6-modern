@@ -37,10 +37,24 @@ public class MachineBlockItem extends BlockItem {
         if (entry.legacyId() == 1102) return Component.translatable("machine.gt6modern.solid_bronze");
         if (entry.legacyId() == 1202) return Component.translatable("machine.gt6modern.boiler_bronze");
 
+        // P12-H05 S1: entries whose catalog row carries a literal legacy name resolve a
+        // per-variant key (the generated catalogs guarantee the key exists in both
+        // en_us and zh_cn). All other variants keep the family-template + legacy-id
+        // placeholder until the material-parameterized name slice (G2) lands.
+        if (entry.hasStaticLocalizedName()) {
+            return Component.translatable(variantKey(entry));
+        }
+
         return Component.translatable(
             "machine.gt6modern." + familyKey(entry.family()),
             Component.literal(String.valueOf(entry.legacyId()))
         );
+    }
+
+    /** Stable per-variant key derived from the modern catalog id, not the localized text. */
+    public static String variantKey(MachineCatalogEntry variant) {
+        return "machine.gt6modern.variant."
+            + variant.id().path().replace('/', '.');
     }
 
     @Override
