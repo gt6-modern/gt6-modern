@@ -164,7 +164,7 @@ class T128SteamEngineAssetResolutionTest {
         ));
 
         String bands = Files.readString(root().resolve(
-            "neoforge/src/main/java/org/gt6modern/neoforge/machine/"
+            "core/src/main/java/org/gt6modern/core/machine/"
                 + "SteamEngineVisualBands.java"
         ), StandardCharsets.UTF_8);
         assertTrue(bands.contains("BAND_COUNT = 32"));

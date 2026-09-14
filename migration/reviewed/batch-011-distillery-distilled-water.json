@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-011-distillery-distilled-water",
+  "kind": "fluid-processing-recipes",
+  "domain": "P12-F03 slice: Distillery water-family -> distilled-water rows from Loader_Recipes_Chem.java L534-L537 (registration site RM.Distillery)",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "materials": [],
+  "forms": [],
+  "recipes": [],
+  "oreProfiles": [],
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-534-c19-addrecipe1-088b6b1d0cecaedb",
+      "modernId": "distillery/water_to_distilled",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "minecraft:water",
+          "amountMb": 10
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 8
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L534: RM.Distillery.addRecipe1(T, 16, 16, ST.tag(0), FL.Water.make(10) -> FL.DistW.make(8)). EUt 16 bound to the catalog consumer family HU (machine 20191-20194) as heat per D129; ST.tag(0) circuit input ported as selector 0.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "534",
+        "registrationSite": "RM.Distillery"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-535-c19-addrecipe1-5e9bf1761c38a38f",
+      "modernId": "distillery/spectral_dew_to_distilled",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:spectral_dew",
+          "amountMb": 10
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 8
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L535: RM.Distillery.addRecipe1(T, 16, 16, ST.tag(0), FL.SpDew.make(10) -> FL.DistW.make(8)). EUt 16 bound to HU consumer family as heat per D129; ST.tag(0) ported as selector 0.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "535",
+        "registrationSite": "RM.Distillery"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-536-c19-addrecipe1-f2304a75c3e2d325",
+      "modernId": "distillery/potion_mineralwater_to_distilled",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mineralwater",
+          "amountMb": 10
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 8
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L536: RM.Distillery.addRecipe1(T, 16, 16, ST.tag(0), FL.MnWtr.make(10) -> FL.DistW.make(8)). EUt 16 bound to HU consumer family as heat per D129; ST.tag(0) ported as selector 0.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "536",
+        "registrationSite": "RM.Distillery"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-537-c19-addrecipe1-d5360d17938fd216",
+      "modernId": "distillery/watergeothermal_to_distilled",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:watergeothermal",
+          "amountMb": 25
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 20
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L537: RM.Distillery.addRecipe1(T, 16, 16, ST.tag(0), FL.Water_Geothermal.make(25) -> FL.DistW.make(20)). EUt 16 bound to HU consumer family as heat per D129; ST.tag(0) ported as selector 0.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "537",
+        "registrationSite": "RM.Distillery"
+      }
+    }
+  ]
+}
