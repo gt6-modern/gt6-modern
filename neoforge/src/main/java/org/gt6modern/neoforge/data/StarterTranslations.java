@@ -2950,6 +2950,7 @@ public final class StarterTranslations {
                     "GT6 Modern 语言资源已启用。"
                 );
                 addMachineTranslations(translations, locale);
+        addBumbleTranslations(translations, locale);
             }
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         }
@@ -3352,5 +3353,41 @@ public final class StarterTranslations {
                 "Missing Simplified Chinese form name: " + form
             );
         };
+    }
+
+    private static void addBumbleTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("item.gt6modern.bumble_drone", chinese ? "雄蜂" : "Bumblebee Drone");
+        translations.put("item.gt6modern.bumble_princess", chinese ? "公主蜂" : "Bumblebee Princess");
+        translations.put("item.gt6modern.bumble_queen", chinese ? "蜂后" : "Bumblebee Queen");
+        translations.put("item.gt6modern.bumble_dead", chinese ? "死亡熊蜂" : "Bumblebee (Dead)");
+        for (org.gt6modern.core.bee.BumbleSpecies species : org.gt6modern.core.bee.BumbleSpeciesCatalog.all()) {
+            String en = species.name();
+            String zh = ZH_CN_BUMBLE_SPECIES_NAMES.get(species.id());
+            if (chinese) {
+                if (zh == null) {
+                    throw new IllegalArgumentException(
+                        "Missing Simplified Chinese bumblebee species name for id " + species.id()
+                    );
+                }
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone", zh + "雄蜂");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess", zh + "公主蜂");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen", zh + "蜂后");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead", zh + "（死亡）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone_scanned", zh + "雄蜂（已扫描）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess_scanned", zh + "公主蜂（已扫描）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen_scanned", zh + "蜂后（已扫描）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead_scanned", zh + "（死亡且已扫描）");
+            } else {
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone", en + " Drone");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess", en + " Princess");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen", en + " Queen");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead", en + " (Dead)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone_scanned", en + " Drone (Scanned)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess_scanned", en + " Princess (Scanned)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen_scanned", en + " Queen (Scanned)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead_scanned", en + " (Dead & Scanned)");
+            }
+        }
     }
 }
