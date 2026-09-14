@@ -91,6 +91,50 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/potion_mineralwater_to_distilled"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_mineralwater"), 10)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 8)),
+                List.of(),
+                List.of(),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/spectral_dew_to_distilled"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:spectral_dew"), 10)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 8)),
+                List.of(),
+                List.of(),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/water_to_distilled"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 10)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 8)),
+                List.of(),
+                List.of(),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/watergeothermal_to_distilled"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:watergeothermal"), 25)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 20)),
+                List.of(),
+                List.of(),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("drying/potion_mineralwater"),
                 StarterRecipeMaps.DRYING,
                 0,
