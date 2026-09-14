@@ -6682,6 +6682,7 @@
   "block.gt6modern.zinc_ore": "Zinc Ore",
   "block.gt6modern.zircon_ore": "Zircon Ore",
   "death.attack.gt6modern.alcohol": "%1$s died from alcohol poisoning",
+  "death.attack.gt6modern.bumble": "%1$s was allergic to Bumblebees",
   "death.attack.gt6modern.caffeine": "%1$s overdosed on caffeine",
   "death.attack.gt6modern.dehydration": "%1$s took more than the deadly dose of Salt",
   "death.attack.gt6modern.exploded": "%1$s exploded",
