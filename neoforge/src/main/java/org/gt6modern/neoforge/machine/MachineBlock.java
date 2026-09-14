@@ -119,8 +119,33 @@ public final class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (isSensor()) {
+            if (!level.isClientSide && player.mayBuild()
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+                machine.cycleSensorModeByPlayer();
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
+    }
+
+    /**
+     * P12-E08 S2: weak redstone output for SENSOR-family machines. Legacy
+     * {@code isProvidingWeakPower2} emits the sensor level on every side except
+     * the connection side (here: the block facing), and nothing otherwise.
+     */
+    @Override
+    public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+        net.minecraft.core.Direction direction) {
+        if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            return machine.sensorRedstoneOn(direction);
+        }
+        return super.getSignal(state, level, pos, direction);
+    }
+
+    private boolean isSensor() {
+        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.SENSOR;
     }
 
     @Override
