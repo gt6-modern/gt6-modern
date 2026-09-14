@@ -57,6 +57,8 @@ public final class StarterTranslations {
         translations.put("death.attack.gt6modern.fat", chinese
             ? "%1$s 心脏病发作了" : "%1$s got a Heart Attack");
         translations.put("death.attack.gt6modern.exploded", chinese ? "%1$s 炸开了" : "%1$s exploded");
+        translations.put("death.attack.gt6modern.bumble", chinese
+            ? "%1$s 对熊蜂过敏" : "%1$s was allergic to Bumblebees");
         translations.put("message.gt6modern.pipeline.is_target", chinese ? "此端点是接收目标" : "Is the target");
         translations.put("message.gt6modern.pipeline.has_target", chinese ? "已找到目标" : "Has target");
         translations.put("message.gt6modern.pipeline.no_target", chinese ? "没有已加载的目标" : "Has no loaded target");
