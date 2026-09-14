@@ -105,6 +105,15 @@ are validated and packaged like normal resources. A second datagen run must not
 change their content. Translation-only resource packs can still override them
 through Minecraft's standard resource system.
 
+P12-H05 slice S1 adds per-variant machine display names. Catalog rows that carry
+a literal legacy name (450 rows; material-parameterized Java concatenation
+expressions stay on the 26 family templates until legacy evidence lands) resolve
+`machine.gt6modern.variant.<catalog id path>` keys in both `en_us` (canonical
+legacy name) and `zh_cn` (reviewed `ZH_CN_MACHINE_VARIANT_NAMES` table, reusing
+the reviewed material terminology). Keys are derived from the modern catalog id,
+never from localized text; the reviewed zh table fails datagen closed when a
+static catalog name lacks a review entry.
+
 ## Modern resource format
 
 Use Minecraft's standard layout:
