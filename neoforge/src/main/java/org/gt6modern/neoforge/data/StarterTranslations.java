@@ -3831,6 +3831,7 @@ public final class StarterTranslations {
     );
     private static void addBumbleTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
+        translations.put("block.gt6modern.bumble_hive", chinese ? "大黄蜂巢" : "Bumblebee Hive");
         translations.put("item.gt6modern.bumble_drone", chinese ? "雄蜂" : "Bumblebee Drone");
         translations.put("item.gt6modern.bumble_princess", chinese ? "公主蜂" : "Bumblebee Princess");
         translations.put("item.gt6modern.bumble_queen", chinese ? "蜂后" : "Bumblebee Queen");
