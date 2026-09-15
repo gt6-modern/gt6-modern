@@ -58,28 +58,10 @@ public final class BarometerGasCylinderBlock extends BaseEntityBlock {
         return machineId == null ? null : new BarometerGasCylinderBlockEntity(pos, state);
     }
 
-    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state,
-        net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
-        super.setPlacedBy(level, pos, state, placer, stack);
-        if (level.getBlockEntity(pos) instanceof BarometerGasCylinderBlockEntity cylinder) cylinder.loadFromItem(stack);
-    }
-    @Override public ItemStack getCloneItemStack(net.minecraft.world.level.LevelReader level, BlockPos pos, BlockState state) {
-        var stack = new ItemStack(this);
-        if (level.getBlockEntity(pos) instanceof BarometerGasCylinderBlockEntity cylinder) cylinder.writeToItem(stack);
-        return stack;
-    }
-    @Override protected java.util.List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
-        var stack = new ItemStack(this);
-        var entity = builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY);
-        if (entity instanceof BarometerGasCylinderBlockEntity cylinder) cylinder.writeToItem(stack);
-        return java.util.List.of(stack);
-    }
     @Override protected ItemInteractionResult useItemOn(
         ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
         InteractionHand hand, BlockHitResult hit
     ) {
-        var tool = FluidContainerToolInteraction.use(level, pos, stack, player, hand);
-        if (tool != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return tool;
         return heldFluidInteraction(level.isClientSide, () -> FluidUtil.interactWithFluidHandler(
             player, hand, level, pos, hit.getDirection()
         ));

@@ -100,58 +100,6 @@ class HandlerCraftingRuleCatalogTest {
     }
 
     @Test
-    void runtimeAddsExactlyTheSevenUnambiguousDirectOneToYFamilies() {
-        Map<Integer, PrefixConversion> conversions = HandlerCraftingRuleCatalog.runtimeRules().stream()
-            .filter(rule -> rule.legacyShape() == LegacyShape.ADVANCED_CRAFTING_1_TO_Y)
-            .collect(Collectors.toMap(
-                MaterialFormConversionRule::legacySourceLine,
-                rule -> rule.resolvePrefixConversions(CONTENT).getFirst()
-            ));
-
-        assertEquals(Map.of(
-            562, new PrefixConversion("billet", 1, "nugget", 6),
-            565, new PrefixConversion("dust_tiny", 1, "dust_div72", 8),
-            566, new PrefixConversion("dust_small", 1, "dust_div72", 18),
-            567, new PrefixConversion("block_raw", 1, "ore_raw", 9),
-            572, new PrefixConversion("block_gem", 1, "gem", 9),
-            573, new PrefixConversion("block_plate", 1, "plate", 9),
-            574, new PrefixConversion("block_plate_gem", 1, "plate_gem", 9)
-        ), conversions);
-        assertEquals(45, HandlerCraftingRuleCatalog.runtimeRules().size());
-    }
-
-    @Test
-    void everyDirectOneToYPrefixWithMultipleSourceOutputsRemainsExcluded() {
-        Set<String> ambiguousInputs = Set.of(
-            "ore_raw", "crushed", "crushed_purified", "crushed_centrifuged",
-            "ingot", "dust", "block_dust", "block_ingot"
-        );
-
-        Set<String> runtimeOneToYInputs = HandlerCraftingRuleCatalog.runtimeRules().stream()
-            .filter(rule -> rule.legacyShape() == LegacyShape.ADVANCED_CRAFTING_1_TO_Y)
-            .flatMap(rule -> rule.resolvePrefixConversions(CONTENT).stream())
-            .map(PrefixConversion::inputForm)
-            .collect(Collectors.toSet());
-
-        assertTrue(java.util.Collections.disjoint(ambiguousInputs, runtimeOneToYInputs));
-        assertFalse(runtimeOneToYInputs.stream().anyMatch(input -> input.startsWith("wire_gt")));
-    }
-
-    @Test
-    void rawGemAndPlatePackingPairsConserveOneBlockWorthOfMaterial() {
-        Map<Integer, PrefixConversion> conversions = HandlerCraftingRuleCatalog.rules().stream()
-            .filter(rule -> Set.of(567, 572, 573, 604, 606, 607).contains(rule.legacySourceLine()))
-            .collect(Collectors.toMap(
-                MaterialFormConversionRule::legacySourceLine,
-                rule -> rule.resolvePrefixConversions(CONTENT).getFirst()
-            ));
-
-        assertConservingRoundTrip(conversions.get(604), conversions.get(567));
-        assertConservingRoundTrip(conversions.get(606), conversions.get(572));
-        assertConservingRoundTrip(conversions.get(607), conversions.get(573));
-    }
-
-    @Test
     void invalidPlansFailClosed() {
         assertThrows(IllegalArgumentException.class, () -> new PrefixConversion(
             "ingot", 0, "nugget", 9
@@ -168,12 +116,5 @@ class HandlerCraftingRuleCatalogTest {
             false
         );
         assertThrows(IllegalStateException.class, () -> missingForm.expand(CONTENT));
-    }
-
-
-    private static void assertConservingRoundTrip(PrefixConversion pack, PrefixConversion unpack) {
-        assertEquals(pack.outputForm(), unpack.inputForm());
-        assertEquals(pack.inputForm(), unpack.outputForm());
-        assertEquals(pack.inputCount() * unpack.inputCount(), pack.outputCount() * unpack.outputCount());
     }
 }

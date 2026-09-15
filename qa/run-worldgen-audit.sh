@@ -6,11 +6,9 @@ script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repository_root="$(cd -- "$script_directory/.." && pwd)"
 audit_root="$repository_root/neoforge/build/worldgen-audit"
 report_root="$audit_root/report"
-# ISSUE-188: the old default 25585 collided with the acceptance lane's RCON
-# port (25585); the audit server now defaults to 25590.
 rcon_host='127.0.0.1'
 rcon_port="${GT6_WORLDGEN_AUDIT_RCON_PORT:-25595}"
-server_port="${GT6_WORLDGEN_AUDIT_SERVER_PORT:-25590}"
+server_port="${GT6_WORLDGEN_AUDIT_SERVER_PORT:-25585}"
 audit_seed="${GT6_WORLDGEN_AUDIT_SEED:-602214076000}"
 minimum_chunk="${GT6_WORLDGEN_AUDIT_MIN_CHUNK:-64}"
 maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-76}"
@@ -45,27 +43,37 @@ case "$audit_mode" in
 esac
 rcon_password='gt6-worldgen-audit-local-only'
 server_pid=''
-# ISSUE-188: shared lane boilerplate (log/fail/rcon/stop-server).
-GT6_LANE_SCRIPT_DIRECTORY="$script_directory"
-GT6_LANE_LABEL='worldgen audit'
-source "$script_directory/lane-common.sh"
 
 log() {
-    gt6_lane_log "$*"
+    printf '[GT6 worldgen audit] %s\n' "$*"
 }
 
 fail() {
-    gt6_lane_fail "$*"
+    printf '[GT6 worldgen audit] ERROR: %s\n' "$*" >&2
+    return 1
 }
 
 rcon() {
-    gt6_lane_rcon "$rcon_host" "$rcon_port" "$rcon_password" "$1"
+    perl "$script_directory/rcon.pl" \
+        "$rcon_host" "$rcon_port" "$rcon_password" "$1"
 }
 
 stop_server() {
-    GT6_LANE_SERVER_PID="$server_pid"
-    gt6_lane_stop_server
-    server_pid="$GT6_LANE_SERVER_PID"
+    if [[ -z $server_pid ]]; then
+        return 0
+    fi
+    rcon 'stop' >/dev/null 2>&1 || true
+    for _ in $(seq 1 60); do
+        if ! kill -0 "$server_pid" 2>/dev/null; then
+            wait "$server_pid" 2>/dev/null || true
+            server_pid=''
+            return 0
+        fi
+        sleep 1
+    done
+    kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    server_pid=''
 }
 
 on_exit() {
@@ -165,8 +173,10 @@ run_audit() {
     fail "Worldgen audit $run_name timed out"
 }
 
-# ISSUE-188: the former "Unsafe worldgen audit directory" case was always
-# true — audit_root is composed from repository_root, never user input.
+case "$audit_root" in
+    "$repository_root"/neoforge/build/worldgen-audit) ;;
+    *) fail "Unsafe worldgen audit directory: $audit_root" ;;
+esac
 rm -rf -- "$audit_root"
 mkdir -p "$report_root"
 
@@ -199,9 +209,7 @@ perl -MJSON::PP - \
     "$maximum_total_ms" \
     "$maximum_chunk_ms" \
     "$audit_mode" \
-    "$audit_dimension" \
-    "$configuration_text" \
-    "$configuration_digest" <<'PERL'
+    "$audit_dimension" <<'PERL'
 use strict;
 use warnings;
 use utf8;
@@ -216,8 +224,7 @@ sub read_json {
 }
 
 my ($first_path, $second_path, $output_path, $markdown_path,
-    $maximum_total_ms, $maximum_chunk_ms, $expected_mode, $audit_dimension,
-    $configuration_text, $expected_configuration_digest) = @ARGV;
+    $maximum_total_ms, $maximum_chunk_ms, $expected_mode, $audit_dimension) = @ARGV;
 my $is_overworld_audit = ($audit_dimension // 'minecraft:overworld') eq 'minecraft:overworld' ? 1 : 0;
 my $first = read_json($first_path);
 my $second = read_json($second_path);
@@ -246,10 +253,6 @@ for my $entry (['run-a', $first], ['run-b', $second]) {
 
 die "Repeated worldgen configuration digests differ\n"
     unless $first->{configuration_digest} eq $second->{configuration_digest};
-die "run-a worldgen configuration digest does not match the driver configuration\n"
-    unless $first->{configuration_digest} eq $expected_configuration_digest;
-die "run-b worldgen configuration digest does not match the driver configuration\n"
-    unless $second->{configuration_digest} eq $expected_configuration_digest;
 
 my $exact_digest_match =
     $first->{deterministic_digest} eq $second->{deterministic_digest};
@@ -291,21 +294,7 @@ my @vanilla_ids = (
     'minecraft:raw_iron_block',
 );
 my $vanilla = 0;
-$vanilla += $totals{$_} // 0 for @vanilla_ids;
-# D139, pinned Loader_Worldgen L163-L173: these exact source targets may
-# occur in GT6 stone layers, not through restored vanilla placed features.
-# Only their intersection with the existing tracked IDs is subtracted.
-my %source_vanilla_targets = map { $_ => 1 } (
-    'minecraft:emerald_ore', 'minecraft:diamond_ore', 'minecraft:lapis_ore',
-    'minecraft:redstone_ore', 'minecraft:gold_ore', 'minecraft:iron_ore',
-    'minecraft:coal_ore', 'minecraft:infested_stone',
-);
-my $allowed_source_tracked = 0;
-if ($expected_mode eq 'gt6_replacement' && $is_overworld_audit) {
-    $allowed_source_tracked += $totals{$_} // 0
-        for grep { $source_vanilla_targets{$_} } @vanilla_ids;
-}
-my $forbidden_tracked = $vanilla - $allowed_source_tracked;
+$vanilla += $totals{$_} for @vanilla_ids;
 my @spring_fluid_ids = (
     'gt6modern:liquid_extra_heavy_oil', 'gt6modern:liquid_heavy_oil',
     'gt6modern:liquid_medium_oil', 'gt6modern:liquid_light_oil',
@@ -354,8 +343,7 @@ if ($expected_mode eq 'vanilla_baseline') {
         unless !$is_overworld_audit || $vanilla > 0;
     die "Vanilla baseline unexpectedly contains GT6 ore\n" unless $gt6 == 0;
 } else {
-    die "GT6 replacement still contains forbidden vanilla Overworld ore\n"
-        unless $forbidden_tracked == 0;
+    die "GT6 replacement still contains vanilla Overworld ore\n" unless $vanilla == 0;
     die "GT6 replacement contains no GT6 ore\n" unless $gt6 > 0;
     die "GT6 replacement contains no vein identities\n"
         unless !$is_overworld_audit || @{$first->{veins}};
@@ -377,10 +365,9 @@ if ($expected_mode eq 'vanilla_baseline') {
             eq $json->encode($second_surface->{rocks});
 }
 my %second_totals = map { $_->{block} => $_->{count} } @{$second->{block_totals}};
-my %total_keys = map { $_ => 1 } (keys %totals, keys %second_totals);
-for my $block (keys %total_keys) {
-    my $first_count = $totals{$block} // 0;
-    my $second_count = $second_totals{$block} // 0;
+for my $block (keys %totals) {
+    my $first_count = $totals{$block};
+    my $second_count = $second_totals{$block};
     my $delta = abs($first_count - $second_count);
     my $largest = $first_count > $second_count ? $first_count : $second_count;
     my $relative_allowance = int($largest * 0.005 + 0.999999);
@@ -400,7 +387,6 @@ my $total_relative_delta = $total_delta / $first->{observed_ore_blocks};
 my $combined = {
     status => 'passed',
     seed => $first->{seed},
-    configuration_text => $configuration_text,
     configuration_digest => $first->{configuration_digest},
     first_deterministic_digest => $first->{deterministic_digest},
     second_deterministic_digest => $second->{deterministic_digest},
@@ -412,8 +398,6 @@ my $combined = {
     maximum_bucket_delta => $maximum_bucket_delta,
     chunk_count => $first->{bounds}->{chunk_count},
     vanilla_tracked_ore_blocks => $vanilla,
-    allowed_source_tracked_ore_blocks => $allowed_source_tracked,
-    forbidden_tracked_ore_blocks => $forbidden_tracked,
     gt6_ore_blocks => $gt6,
     spring_fluid_body_blocks => $spring_fluid_bodies,
     decor_blocks => $decor_blocks,
@@ -446,8 +430,6 @@ print {$markdown} "- 两次逐块摘要完全一致："
 print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_relative_delta）\n";
 print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
 print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
-print {$markdown} "- D139 源明确允许的已跟踪方块数：$allowed_source_tracked\n";
-print {$markdown} "- 禁止的已跟踪原版方块数：$forbidden_tracked\n";
 print {$markdown} "- GT6 自有矿石方块数：$gt6\n";
 print {$markdown} "- 流体泉体方块数（task 9 D096，单独计）：$spring_fluid_bodies\n";
 print {$markdown} "- 装饰方块数（task 10 D097，单独计）：$decor_blocks\n";
@@ -457,8 +439,8 @@ if ($expected_mode eq 'gt6_replacement') {
     print {$markdown} "- 两次地表岩石摘要完全一致：是\n";
 }
 print {$markdown} $expected_mode eq 'vanilla_baseline'
-    ? "- 替代模式禁止原版矿石门：此为原版基线，不适用\n"
-    : "- 替代模式硬门：禁止的已跟踪原版方块为零、GT6 矿石非空、适用维度矿脉检查及两次精确一致，全部通过\n";
+    ? "- 替代模式零原版矿石门：等待 T103 执行\n"
+    : "- 替代模式硬门：零原版目标矿石、非空 GT6 矿石/矿脉、两次精确一致，全部通过\n";
 print {$markdown} "- Amulet：未执行；只读图形检查仍需兼容且已授权的版本\n";
 close $markdown;
 PERL

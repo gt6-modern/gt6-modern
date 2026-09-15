@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:palladium_ore",
-    "gt6modern:deepslate_palladium_ore",
-    "gt6modern:gravel_palladium_ore",
-    "gt6modern:sand_palladium_ore"
+    "gt6modern:deepslate_palladium_ore"
   ]
 }

@@ -1,0 +1,1120 @@
+70100a7 Generalize core ProcessingRecipe value model for T127F batch A
+ .../gt6modern/core/recipe/ProcessingRecipe.java    | 213 ++++++++++++++++++++-
+ .../gt6modern/core/recipe/RecipeEnergyBinding.java |  81 ++++++++
+ .../org/gt6modern/core/recipe/RecipeFlags.java     |  31 +++
+ .../org/gt6modern/core/recipe/RecipeIndex.java     |  94 +++++++--
+ .../org/gt6modern/core/recipe/RecipeItemInput.java |  40 ++++
+ .../core/recipe/ProcessingRecipeTest.java          | 143 ++++++++++++++
+ .../core/recipe/RecipeEnergyBindingTest.java       |  93 +++++++++
+ .../org/gt6modern/core/recipe/RecipeIndexTest.java | 158 +++++++++++++++
+ docs/DECISIONS.md                                  |  11 ++
+ 9 files changed, 849 insertions(+), 15 deletions(-)
+diff --git a/core/src/main/java/org/gt6modern/core/recipe/ProcessingRecipe.java b/core/src/main/java/org/gt6modern/core/recipe/ProcessingRecipe.java
+index 1701477..6e9d785 100644
+--- a/core/src/main/java/org/gt6modern/core/recipe/ProcessingRecipe.java
++++ b/core/src/main/java/org/gt6modern/core/recipe/ProcessingRecipe.java
+@@ -1,39 +1,244 @@
+ // SPDX-License-Identifier: AGPL-3.0-or-later
+ package org.gt6modern.core.recipe;
+ 
++import java.util.HashSet;
+ import java.util.List;
+ import java.util.Objects;
++import java.util.Set;
++import org.gt6modern.core.energy.StarterEnergyTypes;
++import org.gt6modern.core.fluid.FluidId;
++import org.gt6modern.core.fluid.FluidVolume;
+ import org.gt6modern.core.form.MaterialFormStack;
+ 
+ /**
+- * Immutable item-only processing recipe for the first GT6 Crusher slice.
++ * Generalized immutable processing-recipe value model for the T127F recipe migration.
+  *
+- * <p>The model intentionally has one material/form input, no fluids and no chance outputs. Those
+- * concepts are added only when an inspected recipe requires them.</p>
++ * <p>Legacy reference: {@code gregapi/recipes/Recipe.java} L662–714 — {@code mInputs/mOutputs},
++ * {@code mFluidInputs/mFluidOutputs}, {@code mChances} in basis points (10000 = 100%),
++ * {@code mDuration/mEUt/mSpecialValue}, and the flag fields. The first six components and the
++ * six-argument constructor preserve the original single-input Crusher surface used by existing
++ * callers; the appended components default to legacy-compatible values.</p>
++ *
++ * <p>Model rules:
++ * <ul>
++ *   <li>{@link #input} is the primary consumed input and must equal the first entry of
++ *   {@link #itemInputs}; template (0-count) inputs may only follow it.</li>
++ *   <li>{@link #requiredPower} is the legacy-compat kinetic rate alias; {@link #energy} is the
++ *   generalized family-qualified requirement and must declare the same per-tick rate. The energy
++ *   family is bound to the recipe map (see {@link RecipeEnergyBinding}).</li>
++ *   <li>{@link #specialValue} carries a map-typed number (Crucible temperature K, Fusion startup
++ *   LU, BlastFurnace heat); its semantic unit is declared by the recipe map, mirroring the legacy
++ *   {@code mSpecialValue} plus {@code mNEISpecialValuePre/Post/Multiplier}.</li>
++ * </ul>
++ * </p>
+  */
+ public record ProcessingRecipe(
+     RecipeId id,
+     RecipeMapId recipeMapId,
+     MaterialFormStack input,
+     List<MaterialFormStack> outputs,
+     long durationTicks,
+-    KineticPowerRequirement requiredPower
++    KineticPowerRequirement requiredPower,
++    List<RecipeItemInput> itemInputs,
++    List<Integer> outputChances,
++    List<FluidVolume> fluidInputs,
++    List<FluidVolume> fluidOutputs,
++    EnergyRequirement energy,
++    long specialValue,
++    RecipeFlags flags
+ ) {
++    /** Basis points denominator of the legacy chance system: 10000 = 100%. */
++    public static final int MAX_CHANCE_BASIS_POINTS = 10000;
++    /** Legacy unset chance value; a stored 0 behaves as a guaranteed output (see L756–767). */
++    public static final int UNSET_CHANCE = 0;
++    public static final int FULL_CHANCE = MAX_CHANCE_BASIS_POINTS;
++    /** Legacy unset {@code mSpecialValue}. */
++    public static final long NO_SPECIAL_VALUE = 0;
++
++    /**
++     * Legacy single-input constructor. Keeps the original Crusher surface: one consumed input,
++     * guaranteed outputs, no fluids, no special value, and default flags. The generalized energy
++     * requirement defaults to the Crusher slice's kinetic-push family (D025).
++     */
++    public ProcessingRecipe(
++        RecipeId id,
++        RecipeMapId recipeMapId,
++        MaterialFormStack input,
++        List<MaterialFormStack> outputs,
++        long durationTicks,
++        KineticPowerRequirement requiredPower
++    ) {
++        this(
++            id,
++            recipeMapId,
++            input,
++            outputs,
++            durationTicks,
++            requiredPower,
++            List.of(RecipeItemInput.of(input)),
++            null,
++            List.of(),
++            List.of(),
++            new EnergyRequirement(
++                StarterEnergyTypes.KINETIC_PUSH,
++                requiredPower.unitsPerTick()
++            ),
++            NO_SPECIAL_VALUE,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++    }
++
++    /**
++     * Generalized factory. The primary consumed input is derived from the first item input, which
++     * therefore must not be a template.
++     */
++    public static ProcessingRecipe generalized(
++        RecipeId id,
++        RecipeMapId recipeMapId,
++        List<RecipeItemInput> itemInputs,
++        List<MaterialFormStack> outputs,
++        List<Integer> outputChances,
++        List<FluidVolume> fluidInputs,
++        List<FluidVolume> fluidOutputs,
++        long durationTicks,
++        EnergyRequirement energy,
++        long specialValue,
++        RecipeFlags flags
++    ) {
++        Objects.requireNonNull(itemInputs, "itemInputs");
++        if (itemInputs.isEmpty() || itemInputs.getFirst().isTemplate()) {
++            throw new IllegalArgumentException(
++                "Generalized recipe requires a consumed primary item input"
++            );
++        }
++        RecipeItemInput primary = itemInputs.getFirst();
++        MaterialFormStack primaryStack = new MaterialFormStack(
++            primary.variant(),
++            primary.itemCount()
++        );
++        return new ProcessingRecipe(
++            id,
++            recipeMapId,
++            primaryStack,
++            outputs,
++            durationTicks,
++            new KineticPowerRequirement(energy.unitsPerTick()),
++            itemInputs,
++            outputChances,
++            fluidInputs,
++            fluidOutputs,
++            energy,
++            specialValue,
++            flags
++        );
++    }
++
+     public ProcessingRecipe {
+         Objects.requireNonNull(id, "id");
+         Objects.requireNonNull(recipeMapId, "recipeMapId");
+         Objects.requireNonNull(input, "input");
+         Objects.requireNonNull(outputs, "outputs");
+         Objects.requireNonNull(requiredPower, "requiredPower");
++        Objects.requireNonNull(energy, "energy");
++        Objects.requireNonNull(itemInputs, "itemInputs");
++        Objects.requireNonNull(fluidInputs, "fluidInputs");
++        Objects.requireNonNull(fluidOutputs, "fluidOutputs");
++        Objects.requireNonNull(flags, "flags");
+         outputs = List.copyOf(outputs);
++        itemInputs = List.copyOf(itemInputs);
++        fluidInputs = List.copyOf(fluidInputs);
++        fluidOutputs = List.copyOf(fluidOutputs);
++
+         if (outputs.isEmpty()) {
+             throw new IllegalArgumentException("Processing recipe must have at least one output");
+         }
+         if (outputs.stream().anyMatch(Objects::isNull)) {
+             throw new IllegalArgumentException("Processing recipe outputs must not contain null");
+         }
+         if (durationTicks <= 0) {
+             throw new IllegalArgumentException("Processing duration must be positive");
+         }
++
++        // Chance outputs: parallel to outputs, basis points, 0 = legacy unset (guaranteed).
++        outputChances = outputChances == null
++            ? List.copyOf(java.util.Collections.nCopies(outputs.size(), FULL_CHANCE))
++            : List.copyOf(outputChances);
++        if (outputChances.size() != outputs.size()) {
++            throw new IllegalArgumentException(
++                "Output chance count must match output count: "
++                    + outputChances.size() + " != " + outputs.size()
++            );
++        }
++        for (int chance : outputChances) {
++            if (chance < UNSET_CHANCE || chance > MAX_CHANCE_BASIS_POINTS) {
++                throw new IllegalArgumentException(
++                    "Output chance must be within [0, 10000] basis points: " + chance
++                );
++            }
++        }
++
++        // Multi item inputs: non-empty, first entry mirrors the primary consumed input.
++        if (itemInputs.isEmpty()) {
++            throw new IllegalArgumentException("Processing recipe must have at least one item input");
++        }
++        if (itemInputs.stream().anyMatch(Objects::isNull)) {
++            throw new IllegalArgumentException("Processing recipe item inputs must not contain null");
++        }
++        RecipeItemInput primary = itemInputs.getFirst();
++        if (primary.isTemplate()
++            || !primary.variant().equals(input.variant())
++            || primary.itemCount() != input.itemCount()) {
++            throw new IllegalArgumentException(
++                "First item input must be the consumed primary input"
++            );
++        }
++        Set<org.gt6modern.core.form.MaterialFormVariant> inputVariants = new HashSet<>();
++        for (RecipeItemInput itemInput : itemInputs) {
++            if (!inputVariants.add(itemInput.variant())) {
++                throw new IllegalArgumentException(
++                    "Duplicate item input variant: " + itemInput.variant().formId()
++                );
++            }
++        }
++
++        validateFluids("input", fluidInputs);
++        validateFluids("output", fluidOutputs);
++
++        // The generalized energy requirement must agree with the legacy kinetic rate alias.
++        if (energy.unitsPerTick() != requiredPower.unitsPerTick()) {
++            throw new IllegalArgumentException(
++                "Energy requirement rate must match required kinetic power rate: "
++                    + energy.unitsPerTick() + " != " + requiredPower.unitsPerTick()
++            );
++        }
++
++        if (specialValue < 0) {
++            throw new IllegalArgumentException("Special value must not be negative");
++        }
++    }
++
++    private static void validateFluids(String kind, List<FluidVolume> volumes) {
++        Set<FluidId> ids = new HashSet<>();
++        for (FluidVolume volume : volumes) {
++            if (!ids.add(volume.fluidId())) {
++                throw new IllegalArgumentException("Duplicate fluid " + kind + " identity: "
++                    + volume.fluidId());
++            }
++        }
++    }
++
++    /**
++     * Effective chance of the output at {@code index} in basis points, 10000 = 100%.
++     * A stored 0 keeps the legacy behavior of an unset chance: the output is guaranteed.
++     */
++    public int outputChanceBasisPoints(int index) {
++        int chance = outputChances.get(index);
++        return chance == UNSET_CHANCE ? FULL_CHANCE : chance;
++    }
++
++    /** True when this recipe declares any non-guaranteed (probability &lt; 100%) output. */
++    public boolean hasChanceOutputs() {
++        return outputChances.stream().anyMatch(chance -> chance != UNSET_CHANCE
++            && chance != FULL_CHANCE);
+     }
+ }
+diff --git a/core/src/main/java/org/gt6modern/core/recipe/RecipeEnergyBinding.java b/core/src/main/java/org/gt6modern/core/recipe/RecipeEnergyBinding.java
+new file mode 100644
+index 0000000..f3b5ae0
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/recipe/RecipeEnergyBinding.java
+@@ -0,0 +1,81 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.recipe;
++
++import java.util.HashMap;
++import java.util.Map;
++import java.util.Objects;
++import java.util.Optional;
++import java.util.Set;
++import java.util.TreeSet;
++import org.gt6modern.core.energy.EnergyTypeId;
++import org.gt6modern.core.energy.StarterEnergyTypes;
++import org.gt6modern.core.machine.MachineCatalog;
++
++/**
++ * Binds a recipe's energy family to its recipe map, mirroring the legacy scheme where the single
++ * {@code mEUt} rate is interpreted through the map's {@code mPower} tier and the machine's
++ * accepted energy units (legacy {@code NBT_ENERGY_ACCEPTED}).
++ *
++ * <p>The join table is the generated T127E machine catalog: catalog rows whose
++ * {@code recipeMapId} is {@code gt6modern:recipe_map/<map path>} declare which legacy unit codes
++ * (RU, KU, EU, HU, …) that map's machines accept. A recipe's {@link EnergyRequirement} family is
++ * valid for its map when its legacy unit code appears in that union.</p>
++ */
++public final class RecipeEnergyBinding {
++    /** Prefix of catalog recipe-map identifiers relative to the core {@link RecipeMapId} path. */
++    public static final String CATALOG_RECIPE_MAP_PREFIX = "recipe_map/";
++
++    private static final Map<EnergyTypeId, String> LEGACY_UNIT_CODES = buildLegacyUnitCodes();
++
++    private RecipeEnergyBinding() {
++    }
++
++    /** The legacy unit code carried by a core energy family, if it has one yet. */
++    public static Optional<String> legacyUnitCode(EnergyTypeId energyType) {
++        Objects.requireNonNull(energyType, "energyType");
++        return Optional.ofNullable(LEGACY_UNIT_CODES.get(energyType));
++    }
++
++    /**
++     * All legacy unit codes accepted by machines serving {@code recipeMapId}; empty when the
++     * catalog has no machine rows for the map (nothing to join against).
++     */
++    public static Set<String> acceptedLegacyUnitCodes(MachineCatalog catalog, RecipeMapId recipeMapId) {
++        Objects.requireNonNull(catalog, "catalog");
++        Objects.requireNonNull(recipeMapId, "recipeMapId");
++        String catalogMapId = recipeMapId.value().namespace() + ":" + CATALOG_RECIPE_MAP_PREFIX
++            + recipeMapId.value().path();
++        Set<String> codes = new TreeSet<>();
++        catalog.entries().forEach(entry -> {
++            if (catalogMapId.equals(entry.recipeMapId()) && !entry.energyAccepted().isBlank()) {
++                codes.add(entry.energyAccepted());
++            }
++        });
++        return codes;
++    }
++
++    /**
++     * True when the recipe's energy family is accepted by its map's machines. Maps without
++     * catalog rows cannot be validated and pass; families without a known legacy unit code fail
++     * loudly instead of silently binding.
++     */
++    public static boolean isEnergyTypeAccepted(MachineCatalog catalog, ProcessingRecipe recipe) {
++        Objects.requireNonNull(recipe, "recipe");
++        Set<String> accepted = acceptedLegacyUnitCodes(catalog, recipe.recipeMapId());
++        if (accepted.isEmpty()) {
++            return true;
++        }
++        return legacyUnitCode(recipe.energy().energyType())
++            .map(accepted::contains)
++            .orElse(false);
++    }
++
++    private static Map<EnergyTypeId, String> buildLegacyUnitCodes() {
++        Map<EnergyTypeId, String> codes = new HashMap<>();
++        codes.put(StarterEnergyTypes.KINETIC_ROTATION, "RU");
++        codes.put(StarterEnergyTypes.KINETIC_PUSH, "KU");
++        codes.put(StarterEnergyTypes.ELECTRICITY, "EU");
++        codes.put(StarterEnergyTypes.HEAT, "HU");
++        return Map.copyOf(codes);
++    }
++}
+diff --git a/core/src/main/java/org/gt6modern/core/recipe/RecipeFlags.java b/core/src/main/java/org/gt6modern/core/recipe/RecipeFlags.java
+new file mode 100644
+index 0000000..48e5113
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/recipe/RecipeFlags.java
+@@ -0,0 +1,31 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.recipe;
++
++/**
++ * Behavioral flags of a processing recipe, aligned with the legacy defaults in
++ * {@code gregapi/recipes/Recipe.java} L679–683: {@code mCanBeBuffered = T},
++ * {@code mNeedsEmptyOutput = F}, {@code mNoNBTChecks = F}.
++ */
++public record RecipeFlags(
++    boolean needsEmptyOutput,
++    boolean noNBTChecks,
++    boolean canBeBuffered
++) {
++    /** Legacy default: outputs may merge into non-empty slots, NBT is checked, buffering works. */
++    public static final RecipeFlags LEGACY_DEFAULTS = new RecipeFlags(false, false, true);
++
++    /** The legacy {@code setNeedEmptyOut()} chain setter. */
++    public RecipeFlags withNeedsEmptyOutput() {
++        return new RecipeFlags(true, noNBTChecks, canBeBuffered);
++    }
++
++    /** The legacy {@code setNoNBTChecks()} chain setter. */
++    public RecipeFlags withNoNBTChecks() {
++        return new RecipeFlags(needsEmptyOutput, true, canBeBuffered);
++    }
++
++    /** The legacy {@code setNoBuffering()} chain setter. */
++    public RecipeFlags withNoBuffering() {
++        return new RecipeFlags(needsEmptyOutput, noNBTChecks, false);
++    }
++}
+diff --git a/core/src/main/java/org/gt6modern/core/recipe/RecipeIndex.java b/core/src/main/java/org/gt6modern/core/recipe/RecipeIndex.java
+index 15f4996..75d2d36 100644
+--- a/core/src/main/java/org/gt6modern/core/recipe/RecipeIndex.java
++++ b/core/src/main/java/org/gt6modern/core/recipe/RecipeIndex.java
+@@ -5,25 +5,34 @@ import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.Comparator;
+ import java.util.HashSet;
+ import java.util.LinkedHashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Objects;
+ import java.util.Optional;
+ import java.util.Set;
+ import java.util.TreeMap;
++import java.util.TreeSet;
++import org.gt6modern.core.fluid.FluidVolume;
+ import org.gt6modern.core.form.MaterialFormId;
+ import org.gt6modern.core.form.MaterialFormStack;
++import org.gt6modern.core.form.MaterialFormVariant;
+ import org.gt6modern.core.material.MaterialId;
+ 
+-/** Immutable, deterministic processing-recipe index keyed by map, material and form. */
++/**
++ * Immutable, deterministic processing-recipe index keyed by map, material and form.
++ *
++ * <p>Matching supports the generalized model: multi item inputs (including 0-count template
++ * inputs that must be present but are not consumed) and fluid inputs. Candidates are always
++ * returned in ascending stable recipe-ID order regardless of registration order.</p>
++ */
+ public final class RecipeIndex {
+     private static final Comparator<ProcessingRecipe> RECIPE_ORDER =
+         Comparator.comparing(ProcessingRecipe::id);
+ 
+     private final Map<InputKey, List<ProcessingRecipe>> recipesByInput;
+     private final Map<RecipeId, ProcessingRecipe> recipesById;
+     private final int size;
+ 
+     public RecipeIndex(Collection<ProcessingRecipe> recipes) {
+         Objects.requireNonNull(recipes, "recipes");
+@@ -46,43 +55,106 @@ public final class RecipeIndex {
+         mutableIndex.forEach((key, candidates) -> {
+             candidates.sort(RECIPE_ORDER);
+             immutableIndex.put(key, List.copyOf(candidates));
+         });
+         recipesByInput = Map.copyOf(immutableIndex);
+         recipesById = Map.copyOf(mutableById);
+         size = recipeCount;
+     }
+ 
+     /**
+-     * Finds the lowest stable recipe ID in the matching input bucket that has enough items and KU/t.
++     * Finds the lowest stable recipe ID matching the single available input and kinetic power.
++     * Recipes that need additional consumed item inputs or any fluid input cannot match.
+      */
+     public Optional<ProcessingRecipe> find(
+         RecipeMapId recipeMapId,
+         MaterialFormStack availableInput,
+         long availableKineticPowerPerTick
+     ) {
+-        Objects.requireNonNull(recipeMapId, "recipeMapId");
+         Objects.requireNonNull(availableInput, "availableInput");
+-        if (availableKineticPowerPerTick < 0) {
+-            throw new IllegalArgumentException("Available kinetic power must not be negative");
++        return find(recipeMapId, List.of(availableInput), List.of(), availableKineticPowerPerTick);
++    }
++
++    /**
++     * Deterministic generalized lookup: the first recipe (by stable ID) whose consumed item
++     * inputs, template item inputs, fluid inputs and per-tick power are all satisfied.
++     */
++    public Optional<ProcessingRecipe> find(
++        RecipeMapId recipeMapId,
++        List<MaterialFormStack> availableInputs,
++        List<FluidVolume> availableFluids,
++        long availableUnitsPerTick
++    ) {
++        Objects.requireNonNull(recipeMapId, "recipeMapId");
++        Objects.requireNonNull(availableInputs, "availableInputs");
++        Objects.requireNonNull(availableFluids, "availableFluids");
++        if (availableUnitsPerTick < 0) {
++            throw new IllegalArgumentException("Available power must not be negative");
++        }
++        for (MaterialFormStack availableInput : availableInputs) {
++            Objects.requireNonNull(availableInput, "availableInputs element");
++        }
++        for (FluidVolume availableFluid : availableFluids) {
++            Objects.requireNonNull(availableFluid, "availableFluids element");
+         }
+ 
+-        List<ProcessingRecipe> candidates = recipesByInput.getOrDefault(
+-            InputKey.of(recipeMapId, availableInput),
+-            List.of()
+-        );
++        // Gather candidates from every bucket a available variant could key on, deduplicated
++        // and ordered by stable recipe ID.
++        Set<ProcessingRecipe> candidates = new TreeSet<>(RECIPE_ORDER);
++        for (MaterialFormStack availableInput : availableInputs) {
++            candidates.addAll(recipesByInput.getOrDefault(
++                InputKey.of(recipeMapId, availableInput),
++                List.of()
++            ));
++        }
+         return candidates.stream()
+-            .filter(recipe -> availableInput.itemCount() >= recipe.input().itemCount())
+-            .filter(recipe -> availableKineticPowerPerTick >= recipe.requiredPower().unitsPerTick())
++            .filter(recipe -> matchesItems(recipe, availableInputs))
++            .filter(recipe -> matchesFluids(recipe, availableFluids))
++            .filter(recipe -> availableUnitsPerTick >= recipe.requiredPower().unitsPerTick())
+             .findFirst();
+     }
+ 
++    /** Consumed inputs need sufficient counts; template inputs only need presence. */
++    private static boolean matchesItems(ProcessingRecipe recipe, List<MaterialFormStack> available) {
++        for (RecipeItemInput required : recipe.itemInputs()) {
++            long availableCount = countOf(available, required.variant());
++            if (required.isConsumed()) {
++                if (availableCount < required.itemCount()) {
++                    return false;
++                }
++            } else if (availableCount < 1) {
++                return false;
++            }
++        }
++        return true;
++    }
++
++    private static boolean matchesFluids(ProcessingRecipe recipe, List<FluidVolume> available) {
++        for (FluidVolume required : recipe.fluidInputs()) {
++            long availableAmount = available.stream()
++                .filter(volume -> volume.fluidId().equals(required.fluidId()))
++                .mapToLong(FluidVolume::amountMb)
++                .sum();
++            if (availableAmount < required.amountMb()) {
++                return false;
++            }
++        }
++        return true;
++    }
++
++    private static long countOf(List<MaterialFormStack> available, MaterialFormVariant variant) {
++        return available.stream()
++            .filter(stack -> stack.variant().equals(variant))
++            .mapToLong(MaterialFormStack::itemCount)
++            .sum();
++    }
++
+     public int size() {
+         return size;
+     }
+ 
+     public Optional<ProcessingRecipe> findById(RecipeId recipeId) {
+         Objects.requireNonNull(recipeId, "recipeId");
+         return Optional.ofNullable(recipesById.get(recipeId));
+     }
+ 
+     int candidateCount(RecipeMapId recipeMapId, MaterialFormStack input) {
+diff --git a/core/src/main/java/org/gt6modern/core/recipe/RecipeItemInput.java b/core/src/main/java/org/gt6modern/core/recipe/RecipeItemInput.java
+new file mode 100644
+index 0000000..d7c698d
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/recipe/RecipeItemInput.java
+@@ -0,0 +1,40 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.recipe;
++
++import java.util.Objects;
++import org.gt6modern.core.form.MaterialFormStack;
++import org.gt6modern.core.form.MaterialFormVariant;
++
++/**
++ * One item input of a generalized processing recipe.
++ *
++ * <p>A count of {@code 0} keeps the legacy {@code IL.X.get(0)} template semantics: the variant
++ * must be present in the machine for the recipe to match, but it is not consumed. Legacy source:
++ * {@code gregapi/recipes/Recipe.java} treats zero-size inputs as match-only containers.</p>
++ */
++public record RecipeItemInput(MaterialFormVariant variant, long itemCount) {
++    /** Chance basis point for a 0-count template input (never consumed). */
++    public static final long TEMPLATE_COUNT = 0;
++
++    public RecipeItemInput {
++        Objects.requireNonNull(variant, "variant");
++        if (itemCount < 0) {
++            throw new IllegalArgumentException("Recipe item input count must not be negative");
++        }
++    }
++
++    public static RecipeItemInput of(MaterialFormStack stack) {
++        Objects.requireNonNull(stack, "stack");
++        return new RecipeItemInput(stack.variant(), stack.itemCount());
++    }
++
++    /** True when this input only has to be present and is never consumed. */
++    public boolean isTemplate() {
++        return itemCount == TEMPLATE_COUNT;
++    }
++
++    /** True when this input is consumed by the process. */
++    public boolean isConsumed() {
++        return itemCount > TEMPLATE_COUNT;
++    }
++}
+diff --git a/core/src/test/java/org/gt6modern/core/recipe/ProcessingRecipeTest.java b/core/src/test/java/org/gt6modern/core/recipe/ProcessingRecipeTest.java
+index c54eec2..06cf7b8 100644
+--- a/core/src/test/java/org/gt6modern/core/recipe/ProcessingRecipeTest.java
++++ b/core/src/test/java/org/gt6modern/core/recipe/ProcessingRecipeTest.java
+@@ -1,33 +1,40 @@
+ // SPDX-License-Identifier: AGPL-3.0-or-later
+ package org.gt6modern.core.recipe;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
++import org.gt6modern.core.energy.StarterEnergyTypes;
++import org.gt6modern.core.fluid.FluidVolume;
++import org.gt6modern.core.fluid.StarterFluids;
+ import org.gt6modern.core.form.MaterialFormStack;
+ import org.gt6modern.core.form.MaterialFormVariant;
+ import org.gt6modern.core.form.StarterMaterialForms;
+ import org.gt6modern.core.material.StarterMaterials;
+ import org.junit.jupiter.api.Test;
+ 
+ class ProcessingRecipeTest {
+     private static final MaterialFormStack IRON_ORE = new MaterialFormStack(
+         new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.ORE),
+         1
+     );
+     private static final MaterialFormStack IRON_DUST = new MaterialFormStack(
+         new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.DUST),
+         2
+     );
++    private static final MaterialFormVariant COPPER_ORE_VARIANT = new MaterialFormVariant(
++        StarterMaterials.COPPER, StarterMaterialForms.ORE
++    );
+ 
+     @Test
+     void representsTheInspectedCrusherRecipeWithoutMinecraftTypes() {
+         ProcessingRecipe recipe = recipe(List.of(IRON_DUST), 384, 16);
+ 
+         assertEquals(RecipeId.gt6Modern("crusher/iron_ore"), recipe.id());
+         assertEquals(StarterRecipeMaps.CRUSHER, recipe.recipeMapId());
+         assertEquals(IRON_ORE, recipe.input());
+         assertEquals(List.of(IRON_DUST), recipe.outputs());
+         assertEquals(384, recipe.durationTicks());
+@@ -51,20 +58,156 @@ class ProcessingRecipeTest {
+         assertThrows(NullPointerException.class, () -> new ProcessingRecipe(
+             null, StarterRecipeMaps.CRUSHER, IRON_ORE, List.of(IRON_DUST), 384,
+             new KineticPowerRequirement(16)
+         ));
+         assertThrows(IllegalArgumentException.class, () -> recipe(List.of(), 384, 16));
+         assertThrows(NullPointerException.class, () -> recipe(null, 384, 16));
+         assertThrows(IllegalArgumentException.class, () -> recipe(List.of(IRON_DUST), 0, 16));
+         assertThrows(IllegalArgumentException.class, () -> recipe(List.of(IRON_DUST), 384, 0));
+     }
+ 
++    @Test
++    void legacyConstructorKeepsLegacyCompatibleDefaults() {
++        ProcessingRecipe recipe = recipe(List.of(IRON_DUST), 384, 16);
++
++        assertEquals(
++            List.of(new RecipeItemInput(IRON_ORE.variant(), IRON_ORE.itemCount())),
++            recipe.itemInputs()
++        );
++        assertEquals(List.of(ProcessingRecipe.FULL_CHANCE), recipe.outputChances());
++        assertEquals(List.of(), recipe.fluidInputs());
++        assertEquals(List.of(), recipe.fluidOutputs());
++        assertEquals(StarterEnergyTypes.KINETIC_PUSH, recipe.energy().energyType());
++        assertEquals(16, recipe.energy().unitsPerTick());
++        assertEquals(ProcessingRecipe.NO_SPECIAL_VALUE, recipe.specialValue());
++        assertEquals(RecipeFlags.LEGACY_DEFAULTS, recipe.flags());
++        assertEquals(ProcessingRecipe.FULL_CHANCE, recipe.outputChanceBasisPoints(0));
++        assertTrue(!recipe.hasChanceOutputs());
++    }
++
++    @Test
++    void generalizedModelCarriesMultiInputChanceFluidAndSpecialValueSemantics() {
++        RecipeItemInput copperTemplate = new RecipeItemInput(COPPER_ORE_VARIANT, 0);
++        assertTrue(copperTemplate.isTemplate());
++        assertTrue(!copperTemplate.isConsumed());
++
++        ProcessingRecipe recipe = ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("crusher/iron_ore"),
++            StarterRecipeMaps.CRUSHER,
++            List.of(RecipeItemInput.of(IRON_ORE), copperTemplate),
++            List.of(IRON_DUST),
++            List.of(2500),
++            List.of(new FluidVolume(StarterFluids.STEAM, 100)),
++            List.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 50)),
++            384,
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
++            1500,
++            RecipeFlags.LEGACY_DEFAULTS.withNeedsEmptyOutput()
++        );
++
++        assertEquals(IRON_ORE, recipe.input());
++        assertEquals(2, recipe.itemInputs().size());
++        assertEquals(2500, recipe.outputChanceBasisPoints(0));
++        assertTrue(recipe.hasChanceOutputs());
++        assertEquals(List.of(new FluidVolume(StarterFluids.STEAM, 100)), recipe.fluidInputs());
++        assertEquals(
++            List.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 50)),
++            recipe.fluidOutputs()
++        );
++        assertEquals(1500, recipe.specialValue());
++        assertTrue(recipe.flags().needsEmptyOutput());
++        assertTrue(recipe.flags().canBeBuffered());
++    }
++
++    @Test
++    void unsetChanceBehavesAsGuaranteedLikeLegacy() {
++        ProcessingRecipe recipe = ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("crusher/iron_ore"),
++            StarterRecipeMaps.CRUSHER,
++            List.of(RecipeItemInput.of(IRON_ORE)),
++            List.of(IRON_DUST),
++            List.of(ProcessingRecipe.UNSET_CHANCE),
++            List.of(),
++            List.of(),
++            384,
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
++            ProcessingRecipe.NO_SPECIAL_VALUE,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++
++        assertEquals(ProcessingRecipe.FULL_CHANCE, recipe.outputChanceBasisPoints(0));
++        assertTrue(!recipe.hasChanceOutputs());
++    }
++
++    @Test
++    void rejectsMalformedGeneralizedRecipes() {
++        EnergyRequirement energy = new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16);
++        RecipeItemInput primary = RecipeItemInput.of(IRON_ORE);
++
++        // Template cannot be the primary input.
++        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
++            List.of(new RecipeItemInput(IRON_ORE.variant(), 0)), List.of(IRON_DUST),
++            List.of(10000), List.of(), List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
++        ));
++        // Chance out of range and mismatched chance count.
++        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
++            List.of(primary), List.of(IRON_DUST), List.of(10001),
++            List.of(), List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
++        ));
++        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
++            List.of(primary), List.of(IRON_DUST), List.of(),
++            List.of(), List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
++        ));
++        // Duplicate item input variants.
++        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
++            List.of(primary, RecipeItemInput.of(IRON_ORE)), List.of(IRON_DUST),
++            List.of(10000), List.of(), List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
++        ));
++        // Duplicate fluid input identity.
++        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
++            List.of(primary), List.of(IRON_DUST), List.of(10000),
++            List.of(new FluidVolume(StarterFluids.STEAM, 1), new FluidVolume(StarterFluids.STEAM, 2)),
++            List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
++        ));
++        // Negative special value.
++        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
++            List.of(primary), List.of(IRON_DUST), List.of(10000),
++            List.of(), List.of(), 384, energy, -1, RecipeFlags.LEGACY_DEFAULTS
++        ));
++    }
++
++    @Test
++    void energyRateMustMatchLegacyKineticAlias() {
++        RecipeItemInput primary = RecipeItemInput.of(IRON_ORE);
++        assertThrows(IllegalArgumentException.class, () -> new ProcessingRecipe(
++            RecipeId.gt6Modern("r"),
++            StarterRecipeMaps.CRUSHER,
++            IRON_ORE,
++            List.of(IRON_DUST),
++            384,
++            new KineticPowerRequirement(16),
++            List.of(primary),
++            List.of(10000),
++            List.of(),
++            List.of(),
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 32),
++            0,
++            RecipeFlags.LEGACY_DEFAULTS
++        ));
++    }
++
+     private static ProcessingRecipe recipe(
+         List<MaterialFormStack> outputs,
+         long duration,
+         long kineticPower
+     ) {
+         return new ProcessingRecipe(
+             RecipeId.gt6Modern("crusher/iron_ore"),
+             StarterRecipeMaps.CRUSHER,
+             IRON_ORE,
+             outputs,
+diff --git a/core/src/test/java/org/gt6modern/core/recipe/RecipeEnergyBindingTest.java b/core/src/test/java/org/gt6modern/core/recipe/RecipeEnergyBindingTest.java
+new file mode 100644
+index 0000000..c7c3199
+--- /dev/null
++++ b/core/src/test/java/org/gt6modern/core/recipe/RecipeEnergyBindingTest.java
+@@ -0,0 +1,93 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.recipe;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.util.List;
++import java.util.Optional;
++import org.gt6modern.core.energy.StarterEnergyTypes;
++import org.gt6modern.core.form.MaterialFormStack;
++import org.gt6modern.core.form.MaterialFormVariant;
++import org.gt6modern.core.form.StarterMaterialForms;
++import org.gt6modern.core.machine.MachineCatalog;
++import org.gt6modern.core.material.StarterMaterials;
++import org.junit.jupiter.api.Test;
++
++class RecipeEnergyBindingTest {
++    @Test
++    void coreEnergyFamiliesCarryLegacyUnitCodes() {
++        assertEquals(Optional.of("RU"),
++            RecipeEnergyBinding.legacyUnitCode(StarterEnergyTypes.KINETIC_ROTATION));
++        assertEquals(Optional.of("KU"),
++            RecipeEnergyBinding.legacyUnitCode(StarterEnergyTypes.KINETIC_PUSH));
++        assertEquals(Optional.of("EU"),
++            RecipeEnergyBinding.legacyUnitCode(StarterEnergyTypes.ELECTRICITY));
++        assertEquals(Optional.of("HU"),
++            RecipeEnergyBinding.legacyUnitCode(StarterEnergyTypes.HEAT));
++    }
++
++    @Test
++    void catalogJoinResolvesAcceptedUnitCodesPerMap() {
++        MachineCatalog catalog = MachineCatalog.loadDefault();
++
++        assertEquals(
++            new java.util.TreeSet<>(List.of("KU", "RU")),
++            RecipeEnergyBinding.acceptedLegacyUnitCodes(catalog, StarterRecipeMaps.CRUSHER)
++        );
++        // Maps without catalog rows have nothing to join against.
++        assertTrue(RecipeEnergyBinding.acceptedLegacyUnitCodes(
++            catalog, RecipeMapId.gt6Modern("other")).isEmpty());
++    }
++
++    @Test
++    void recipeEnergyFamilyMustBeAcceptedByItsMap() {
++        MachineCatalog catalog = MachineCatalog.loadDefault();
++
++        // Crusher machines accept RU and KU: the kinetic-push Crusher recipe binds.
++        assertTrue(RecipeEnergyBinding.isEnergyTypeAccepted(catalog, crusherRecipe(
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16))));
++        // Mixer machines accept RU and EU but not KU.
++        assertFalse(RecipeEnergyBinding.isEnergyTypeAccepted(catalog, mixerRecipe(
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16))));
++        assertTrue(RecipeEnergyBinding.isEnergyTypeAccepted(catalog, mixerRecipe(
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16))));
++        // A map without catalog rows cannot be validated and passes.
++        assertTrue(RecipeEnergyBinding.isEnergyTypeAccepted(catalog, otherMapRecipe(
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16))));
++    }
++
++    private static ProcessingRecipe crusherRecipe(EnergyRequirement energy) {
++        return itemRecipe(StarterRecipeMaps.CRUSHER, energy);
++    }
++
++    private static ProcessingRecipe mixerRecipe(EnergyRequirement energy) {
++        return itemRecipe(StarterRecipeMaps.MIXER, energy);
++    }
++
++    private static ProcessingRecipe otherMapRecipe(EnergyRequirement energy) {
++        return itemRecipe(RecipeMapId.gt6Modern("other"), energy);
++    }
++
++    private static ProcessingRecipe itemRecipe(RecipeMapId map, EnergyRequirement energy) {
++        MaterialFormStack input = new MaterialFormStack(
++            new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.ORE), 1
++        );
++        return ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("binding/" + map.value().path()),
++            map,
++            List.of(RecipeItemInput.of(input)),
++            List.of(new MaterialFormStack(
++                new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.DUST), 2
++            )),
++            List.of(ProcessingRecipe.FULL_CHANCE),
++            List.of(),
++            List.of(),
++            128,
++            energy,
++            0,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++    }
++}
+diff --git a/core/src/test/java/org/gt6modern/core/recipe/RecipeIndexTest.java b/core/src/test/java/org/gt6modern/core/recipe/RecipeIndexTest.java
+index 5ea8895..7af226a 100644
+--- a/core/src/test/java/org/gt6modern/core/recipe/RecipeIndexTest.java
++++ b/core/src/test/java/org/gt6modern/core/recipe/RecipeIndexTest.java
+@@ -1,18 +1,21 @@
+ // SPDX-License-Identifier: AGPL-3.0-or-later
+ package org.gt6modern.core.recipe;
+ 
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+ import java.util.List;
++import org.gt6modern.core.energy.StarterEnergyTypes;
++import org.gt6modern.core.fluid.FluidVolume;
++import org.gt6modern.core.fluid.StarterFluids;
+ import org.gt6modern.core.form.MaterialForm;
+ import org.gt6modern.core.form.MaterialFormStack;
+ import org.gt6modern.core.form.MaterialFormVariant;
+ import org.gt6modern.core.form.StarterMaterialForms;
+ import org.gt6modern.core.material.Material;
+ import org.gt6modern.core.material.StarterMaterials;
+ import org.junit.jupiter.api.Test;
+ 
+ class RecipeIndexTest {
+     private static final RecipeMapId OTHER_MAP = RecipeMapId.gt6Modern("other");
+@@ -108,20 +111,175 @@ class RecipeIndexTest {
+     void duplicateRecipeIdsAreRejected() {
+         ProcessingRecipe recipe = recipe("crusher/iron", StarterMaterials.IRON,
+             StarterMaterialForms.ORE, 1, 16);
+         IllegalArgumentException failure = assertThrows(
+             IllegalArgumentException.class,
+             () -> new RecipeIndex(List.of(recipe, recipe))
+         );
+         assertEquals("Duplicate recipe ID: gt6modern:crusher/iron", failure.getMessage());
+     }
+ 
++    @Test
++    void templateInputMatchesWhenPresentButIsNotConsumed() {
++        MaterialFormVariant copperOre = new MaterialFormVariant(
++            StarterMaterials.COPPER, StarterMaterialForms.ORE
++        );
++        ProcessingRecipe withTemplate = ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("crusher/template"),
++            StarterRecipeMaps.CRUSHER,
++            List.of(
++                new RecipeItemInput(ironOreVariant(), 1),
++                new RecipeItemInput(copperOre, 0)
++            ),
++            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
++            List.of(ProcessingRecipe.FULL_CHANCE),
++            List.of(),
++            List.of(),
++            128,
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
++            0,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++        RecipeIndex index = new RecipeIndex(List.of(withTemplate));
++
++        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
++        MaterialFormStack oneCopper = stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 1);
++        MaterialFormStack twoCopper = stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 2);
++
++        // Template absent -> no match even though the consumed input suffices.
++        assertTrue(index.find(StarterRecipeMaps.CRUSHER, List.of(ironOre), List.of(), 16).isEmpty());
++        // Template present -> match; only one copper is needed for presence, none consumed.
++        assertEquals(withTemplate, index.find(
++            StarterRecipeMaps.CRUSHER, List.of(ironOre, oneCopper), List.of(), 16
++        ).orElseThrow());
++        assertEquals(withTemplate, index.find(
++            StarterRecipeMaps.CRUSHER, List.of(ironOre, twoCopper), List.of(), 16
++        ).orElseThrow());
++        // Consumed primary still enforces its count.
++        assertTrue(index.find(
++            StarterRecipeMaps.CRUSHER, List.of(ironOre, oneCopper), List.of(), 16
++        ).isPresent());
++    }
++
++    @Test
++    void multiConsumedInputsRequireEveryVariant() {
++        ProcessingRecipe dual = ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("crusher/dual"),
++            StarterRecipeMaps.CRUSHER,
++            List.of(
++                new RecipeItemInput(ironOreVariant(), 1),
++                new RecipeItemInput(new MaterialFormVariant(
++                    StarterMaterials.COPPER, StarterMaterialForms.ORE), 2)
++            ),
++            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
++            List.of(ProcessingRecipe.FULL_CHANCE),
++            List.of(),
++            List.of(),
++            128,
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
++            0,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++        RecipeIndex index = new RecipeIndex(List.of(dual));
++
++        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
++        // Missing copper, or too little copper -> no match.
++        assertTrue(index.find(StarterRecipeMaps.CRUSHER, List.of(ironOre), List.of(), 16).isEmpty());
++        assertTrue(index.find(
++            StarterRecipeMaps.CRUSHER,
++            List.of(ironOre, stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 1)),
++            List.of(),
++            16
++        ).isEmpty());
++        // Both inputs sufficient -> match.
++        assertEquals(dual, index.find(
++            StarterRecipeMaps.CRUSHER,
++            List.of(ironOre, stack(StarterMaterials.COPPER, StarterMaterialForms.ORE, 2)),
++            List.of(),
++            16
++        ).orElseThrow());
++    }
++
++    @Test
++    void fluidInputsGateGeneralizedMatching() {
++        ProcessingRecipe steamed = ProcessingRecipe.generalized(
++            RecipeId.gt6Modern("crusher/steamed"),
++            StarterRecipeMaps.CRUSHER,
++            List.of(new RecipeItemInput(ironOreVariant(), 1)),
++            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
++            List.of(ProcessingRecipe.FULL_CHANCE),
++            List.of(new FluidVolume(StarterFluids.STEAM, 100)),
++            List.of(new FluidVolume(StarterFluids.DISTILLED_WATER, 50)),
++            128,
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, 16),
++            0,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++        RecipeIndex index = new RecipeIndex(List.of(steamed));
++
++        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
++        // The legacy single-input lookup can never satisfy a fluid-requiring recipe.
++        assertTrue(index.find(StarterRecipeMaps.CRUSHER, ironOre, 16).isEmpty());
++        // Insufficient fluid -> no match.
++        assertTrue(index.find(
++            StarterRecipeMaps.CRUSHER, List.of(ironOre),
++            List.of(new FluidVolume(StarterFluids.STEAM, 99)), 16
++        ).isEmpty());
++        // Sufficient fluid -> match.
++        assertEquals(steamed, index.find(
++            StarterRecipeMaps.CRUSHER, List.of(ironOre),
++            List.of(new FluidVolume(StarterFluids.STEAM, 100)), 16
++        ).orElseThrow());
++        // Split fluid sources of the same identity add up.
++        assertEquals(steamed, index.find(
++            StarterRecipeMaps.CRUSHER, List.of(ironOre),
++            List.of(new FluidVolume(StarterFluids.STEAM, 40), new FluidVolume(StarterFluids.STEAM, 60)),
++            16
++        ).orElseThrow());
++    }
++
++    @Test
++    void generalizedCandidatesStayDeterministicAcrossRegistrationOrder() {
++        ProcessingRecipe zRecipe = generalized("crusher/z_gen", 16);
++        ProcessingRecipe aRecipe = generalized("crusher/a_gen", 8);
++
++        RecipeIndex forward = new RecipeIndex(List.of(zRecipe, aRecipe));
++        RecipeIndex reverse = new RecipeIndex(List.of(aRecipe, zRecipe));
++
++        MaterialFormStack ironOre = stack(StarterMaterials.IRON, StarterMaterialForms.ORE, 1);
++        for (RecipeIndex index : List.of(forward, reverse)) {
++            assertEquals(aRecipe, index.find(
++                StarterRecipeMaps.CRUSHER, List.of(ironOre), List.of(), 16
++            ).orElseThrow());
++        }
++    }
++
++    private static MaterialFormVariant ironOreVariant() {
++        return new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.ORE);
++    }
++
++    private static ProcessingRecipe generalized(String path, long power) {
++        return ProcessingRecipe.generalized(
++            RecipeId.gt6Modern(path),
++            StarterRecipeMaps.CRUSHER,
++            List.of(new RecipeItemInput(ironOreVariant(), 1)),
++            List.of(stack(StarterMaterials.IRON, StarterMaterialForms.CRUSHED, 2)),
++            List.of(ProcessingRecipe.FULL_CHANCE),
++            List.of(),
++            List.of(),
++            128,
++            new EnergyRequirement(StarterEnergyTypes.KINETIC_PUSH, power),
++            0,
++            RecipeFlags.LEGACY_DEFAULTS
++        );
++    }
++
+     private static ProcessingRecipe recipe(
+         String path,
+         Material material,
+         MaterialForm form,
+         long inputCount,
+         long power
+     ) {
+         return new ProcessingRecipe(
+             RecipeId.gt6Modern(path),
+             StarterRecipeMaps.CRUSHER,
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 212bd1e..7caec1e 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -426,10 +426,21 @@ Do not record routine implementation details.
+ ### D076 — Energy-family machine shells emit via probe/commit with return-undelivered
+ 
+ - **Status:** Accepted
+ - **Date:** 2026-08-21
+ - **Task:** T127E follow-up
+ - **Context:** The initial T127E shell ticked with a fixed zero demand, so production could only be discarded or stored. Before T127F wires real consumers, catalog shells need deterministic, conservation-safe emission: whole-packet receivers can accept less than a probed offer, and naive "deduct then emit" would create deficits or duplication.
+ - **Decision:** Each server tick the shell (1) gathers adjacent `NATIVE_PACKET_ENERGY` receivers, (2) probes their demand with simulated reception (type-mismatched receivers skipped), (3) runs the core `EnergyMachineState.tick` against that summed demand, (4) commits whole packets in receiver order, and (5) credits any undelivered units back via `returnUndelivered` — capped at buffer capacity, with the excess recorded as explicit `overflowDiscarded`. Committed emission consumes the packet units plus conversion loss from the buffer; when the buffer cannot cover both, emission and loss are scaled down so `emit + loss == stored` (full consumption, no deficit). Conversion loss is never refunded. Production overflow accumulates in `overflowDiscarded` across ticks. `receivePacket` rejects size×count arithmetic overflow instead of wrapping. Machine save data whose schema version is unsupported is skipped with a server warning and the shell starts from its default empty buffer rather than failing the chunk load. `MachineCatalog.loadDefault()` caches the immutable catalog for the process lifetime.
+ - **Legacy behavior:** Legacy GT6 emitters deducted their output when emitted and could lose output no receiver accepted; machine conversions consumed declared efficiency losses. The T053 Bronze Steam Engine slice deliberately preserves the spend-even-if-unaccepted parity rule.
+ - **Intentional differences:** Catalog shells never spend energy no receiver accepts: undelivered units return to the buffer. Unsupported machine save schemas degrade to an empty machine instead of crashing the chunk, keeping the schema version as the forward-compatibility surface (the Crusher's fail-closed restore under D033 remains unchanged). Sided routing and real fuel/inventory input remain placeholders until T127F.
+ - **Tests or evidence:** `EnergyMachineStateTest` covers loss-from-buffer emission, full-drain and scaled-back emission, accumulated overflow, return-undelivered crediting/capping/no-ops, accounting reset and overflow-safe packet math; `MachineBlockEntityTest` covers probe demand summation, type-mismatch skipping, ordered distribution, probe-then-commit consistency and unsupported-schema load tolerance; `MachineBlockAssetsProviderTest` pins the object-map blockstate format; `MachineCatalogTest` pins singleton caching.
++
++### D077 — Generalized recipe value model binds energy family to the recipe map
++
++- **Status:** Accepted
++- **Date:** 2026-08-22
++- **Task:** T127F (batch A)
++- **Context:** `ProcessingRecipe` was a single-input, fluid-less, chance-less Crusher slice. The T127F recipe migration needs the legacy `Recipe.java` value surface: `mInputs`/`mFluidInputs`/`mChances`(万分比)/`mSpecialValue`/flags, and a single `mEUt` rate whose meaning is determined by the map's machines, not by the recipe.
++- **Decision:** Extend `ProcessingRecipe` as an immutable record with appended defaulted components: `itemInputs` (`RecipeItemInput`, where count 0 = template that must be present but is never consumed, matching legacy `IL.X.get(0)`), `outputChances` (basis points, 10000 = 100%, stored 0 = legacy unset and behaves as guaranteed per L756–767), `fluidInputs`/`fluidOutputs` reusing `FluidVolume`/`FluidId` from the T127C fluid model, `energy` (generalized `EnergyRequirement`), `specialValue` (unit declared by the map, mirroring `mNEISpecialValuePre/Post`) and `flags` (`needsEmptyOutput/noNBTChecks/canBeBuffered` defaulting to legacy `F/F/T`). The legacy six-argument constructor stays source-compatible and defaults `energy` to `KINETIC_PUSH` (the D025 Crusher slice) with a rate that must equal `requiredPower`. The recipe's energy family is validated against its map by `RecipeEnergyBinding`, which joins the T127E machine catalog's `energyAccepted` legacy unit codes (RU/KU/EU/HU/…) per `recipeMapId`; maps without catalog rows pass unvalidated. `RecipeIndex` gains a generalized deterministic lookup over multi item inputs (consumed counts summed across stacks) and fluid inputs, while the legacy single-input `find` never matches recipes requiring extra inputs or fluids.
++- **Legacy behavior:** Field semantics and defaults from `gregapi/recipes/Recipe.java` L662–714; chance basis 10000; per-item Bernoulli output rolls stay a machine-side concern (the model stores the rate only). Special-value units (Crucible K, Fusion LU, BlastFurnace heat) are declared per map as in legacy NEI metadata.
++- **Intentional differences:** Recipes are validated immutable value objects that reject malformed shapes (negative counts, chance out of `[0,10000]`, duplicate item/fluid input identities, mismatched chance arrays, energy/kinetic rate disagreement) at construction instead of relying on runtime guards; the energy family is an explicit identity rather than implicit global unit arithmetic; chance rolls are not implemented in this batch (model only).
++- **Tests or evidence:** `ProcessingRecipeTest` (legacy defaults, generalized semantics, malformed rejection), `RecipeIndexTest` (template presence, multi-input, fluid gating, determinism), `RecipeEnergyBindingTest` (unit codes, catalog join, per-map acceptance incl. Mixer rejecting KU).

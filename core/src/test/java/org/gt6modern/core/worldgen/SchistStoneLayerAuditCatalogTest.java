@@ -145,47 +145,93 @@ class SchistStoneLayerAuditCatalogTest {
     }
 
     @Test
-    void completeRuntimeHasAllTwelveSchistSharesAndOnlyCleanInstallSites() {
+    void currentMainHasNoExecutableSchistLayerOrInlineSite() {
         var registry = StarterMaterials.createRegistry();
         var assessments = SchistStoneLayerAuditCatalog.assess(registry);
         var summary = SchistStoneLayerAuditCatalog.summarize(registry);
+
         assertEquals(12, summary.layerEntries());
         assertEquals(0, summary.interfaceDirections());
         assertEquals(8, summary.inlineSites());
         assertEquals(6, summary.cleanInstallInlineSites());
         assertEquals(2, summary.externalGatedInlineSites());
         assertEquals(7, summary.currentOreCarriers());
-        assertEquals(12, summary.runtimeReadyLayers());
-        assertEquals(6, summary.runtimeExecutableInlineSites());
-        assertTrue(assessments.stream().allMatch(
-            SchistStoneLayerAuditCatalog.LayerAssessment::runtimeReady));
-        assertEquals(12, OverworldStoneLayers.layers().stream().filter(layer ->
+        assertEquals(0, summary.runtimeReadyLayers());
+        assertEquals(0, summary.runtimeExecutableInlineSites());
+        assertEquals(123, 48 + SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER);
+        assertEquals(
+            40,
+            9 + SchistStoneLayerAuditCatalog.GROUPED_INTERFACE_DIRECTION_REMAINDER
+        );
+        assertEquals(156, 72 + SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER);
+        assertEquals(63, SchistStoneLayerAuditCatalog.GROUPED_LAYER_ADD_REMAINDER - 12);
+        assertEquals(76, SchistStoneLayerAuditCatalog.GROUPED_INLINE_SITE_REMAINDER - 8);
+        assertEquals(6, assessments.stream().filter(assessment ->
+            assessment.ruling()
+                == SchistStoneLayerAuditCatalog.LayerRuling
+                    .MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH
+        ).count());
+        assertTrue(assessments.subList(0, 6).stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::materialHostModelSupported
+        ));
+        assertEquals(6, assessments.stream().filter(assessment ->
+            assessment.ruling()
+                == SchistStoneLayerAuditCatalog.LayerRuling.DEFERRED_MATERIAL_AND_HOST
+        ).count());
+        assertTrue(assessments.stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::runtimeReady
+        ));
+
+        var runtimeLayers = OverworldStoneLayers.layers();
+        assertEquals(48, runtimeLayers.size());
+        assertTrue(runtimeLayers.stream().noneMatch(layer ->
             List.of("gneiss", "pinkschist", "grayschist", "greenschist", "blueschist")
-                .contains(layer.material().value().path())).count());
+                .contains(layer.material().value().path())
+        ));
     }
 
     @Test
-    void supportedVanillaFallbackDoesNotEnableTheTwoAbsentHbmSites() {
-        var assessments = SchistStoneLayerAuditCatalog.assess(StarterMaterials.createRegistry());
+    void vanillaStoneFallbackRemainsFailClosedAfterSemanticMaterialsRegister() {
+        var registry = StarterMaterials.createRegistry();
+        for (String id : List.of("gneiss", "pinkschist", "grayschist")) {
+            registry.register(Material.simple(
+                MaterialId.gt6Modern(id),
+                new ThermalProperties(1000, 3000),
+                new RgbaColor(1, 2, 3, 255),
+                Set.of()
+            ));
+        }
+
+        var assessments = SchistStoneLayerAuditCatalog.assess(registry);
         var vanillaFallbacks = assessments.subList(0, 6);
         assertTrue(vanillaFallbacks.stream().allMatch(
-            SchistStoneLayerAuditCatalog.LayerAssessment::materialRegistered));
+            SchistStoneLayerAuditCatalog.LayerAssessment::materialRegistered
+        ));
         assertTrue(vanillaFallbacks.stream().allMatch(
-            SchistStoneLayerAuditCatalog.LayerAssessment::hostReady));
-        assertTrue(vanillaFallbacks.stream().allMatch(
-            SchistStoneLayerAuditCatalog.LayerAssessment::materialHostModelSupported));
-        assertTrue(vanillaFallbacks.stream().allMatch(
-            SchistStoneLayerAuditCatalog.LayerAssessment::runtimeReady));
+            SchistStoneLayerAuditCatalog.LayerAssessment::hostReady
+        ));
+        assertTrue(vanillaFallbacks.stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::materialHostModelSupported
+        ));
+        assertTrue(vanillaFallbacks.stream().allMatch(assessment ->
+            assessment.ruling()
+                == SchistStoneLayerAuditCatalog.LayerRuling
+                    .MODEL_UNSUPPORTED_MATERIAL_HOST_MISMATCH
+        ));
+        assertTrue(vanillaFallbacks.stream().noneMatch(
+            SchistStoneLayerAuditCatalog.LayerAssessment::runtimeReady
+        ));
+        assertTrue(vanillaFallbacks.stream()
+            .flatMap(assessment -> assessment.inlineSites().stream())
+            .noneMatch(site -> site.executableThroughParentLayer()));
         assertEquals(
             List.of("gneiss_methane_hbm", "gneiss_uraninite_hbm"),
             vanillaFallbacks.stream()
                 .flatMap(assessment -> assessment.inlineSites().stream())
                 .filter(site -> !site.cleanInstallEnabled())
-                .map(site -> site.site().id()).toList());
-        assertTrue(vanillaFallbacks.stream()
-            .flatMap(assessment -> assessment.inlineSites().stream())
-            .filter(site -> !site.cleanInstallEnabled())
-            .noneMatch(site -> site.executableThroughParentLayer()));
+                .map(site -> site.site().id())
+                .toList()
+        );
     }
 
     @Test

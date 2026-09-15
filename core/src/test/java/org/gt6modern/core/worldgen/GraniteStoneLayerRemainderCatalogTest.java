@@ -146,11 +146,10 @@ class GraniteStoneLayerRemainderCatalogTest {
             .sum();
         assertEquals(
             AndesiteStoneLayerRemainderCatalog.LEGACY_GLOBAL_LAYER_ADDS,
-            migratedLayers
+            migratedLayers + AndesiteStoneLayerRemainderCatalog.DEFERRED_GLOBAL_LAYER_ADDS
         );
-        assertEquals(40, migratedInterfaces);
-        // All 33 remaining source calls require absent optional providers.
-        assertEquals(156, migratedInlineSites + 33);
+        assertEquals(40, migratedInterfaces + 31);
+        assertEquals(156, migratedInlineSites + 79);
     }
 
     private static long countLayers(MigrationStatus status) {

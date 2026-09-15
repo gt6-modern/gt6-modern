@@ -23,7 +23,8 @@ class CeramicJugRegistrationTest {
         var block = Gt6Blocks.machineBlocks().get(id).get();
         assertInstanceOf(CeramicJugBlock.class, block);
         assertTrue(Gt6BlockEntities.CERAMIC_JUG.get().isValid(block.defaultBlockState()));
-        assertNull(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK));
+        assertFalse(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK)
+            .isValid(block.defaultBlockState()));
         assertEquals(1, Gt6Blocks.ceramicJugBlocks().size());
         var item = Gt6Items.catalogMachineBlockItems().get(id).get();
         assertInstanceOf(PortableFluidMachineBlockItem.class, item);

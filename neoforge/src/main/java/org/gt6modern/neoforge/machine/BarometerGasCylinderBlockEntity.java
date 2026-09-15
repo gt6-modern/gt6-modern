@@ -37,14 +37,6 @@ public final class BarometerGasCylinderBlockEntity extends BlockEntity {
     }
 
     public NamespacedId machineId() { return machineId; }
-    public void writeToItem(net.minecraft.world.item.ItemStack stack) {
-        AdjustableContainerItemFluidHandler.write(stack, this, DATA, machineId.toString(), tank.save(), state.contents().isPresent());
-    }
-    public boolean loadFromItem(net.minecraft.world.item.ItemStack stack) {
-        boolean loaded = AdjustableContainerItemFluidHandler.read(stack, DATA, "gt6modern:barometer_gas_cylinder", machineId.toString(), tank::load);
-        if (loaded) setChanged();
-        return loaded;
-    }
     public BarometerGasCylinderDefinition definition() { return definition; }
     public BarometerGasCylinderState state() { return state; }
     /** All physical faces are usable; unsided automation remains deliberately unavailable. */
@@ -59,7 +51,7 @@ public final class BarometerGasCylinderBlockEntity extends BlockEntity {
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        CompoundTag data = tank.save(registries);
+        CompoundTag data = tank.save();
         data.putString(MACHINE_ID, machineId.toString());
         tag.put(DATA, data);
     }
@@ -73,7 +65,7 @@ public final class BarometerGasCylinderBlockEntity extends BlockEntity {
                 || !machineId.toString().equals(data.getString(MACHINE_ID))) {
                 throw new IllegalArgumentException("Wrong barometer gas cylinder machine id");
             }
-            tank.load(data, registries);
+            tank.load(data);
         } catch (IllegalArgumentException ignored) {
             // Fail closed: keep the freshly constructed or current valid state untouched.
         }

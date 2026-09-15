@@ -14,11 +14,13 @@ import org.gt6modern.core.material.MaterialTags;
  * Machine-checkable adjudication of the pinned Schist paragraph in
  * {@code Loader_Worldgen.java} L406-L434.
  *
- * <p>This independent source audit is not consumed by {@link OverworldStoneLayers}.
- * The complete layer package now registers the five semantic materials, both
- * GT Schist hosts and the exact vanilla Stone/Deepslate fallback model. Runtime
- * readiness still checks the supplied material registry and clean-install site
- * gates; registering a parent never enables the two HBM-only ore sites.</p>
+ * <p>This catalog is deliberately not consumed by {@link OverworldStoneLayers}.
+ * Current main registers none of the five layer materials, and it has no modern
+ * equivalent of {@code BlocksGT.SchistGreen} or {@code BlocksGT.SchistBlue}.
+ * In addition, the current {@link StoneLayerDefinition} model cannot represent
+ * a distinct Schist/Gneiss semantic material on a vanilla-stone host. Ready ore
+ * carriers therefore remain blocked by their parent layer instead of treating
+ * a legacy fallback as model support or manufacturing a speculative host.</p>
  */
 public final class SchistStoneLayerAuditCatalog {
     public static final String LEGACY_COMMIT =
@@ -37,9 +39,9 @@ public final class SchistStoneLayerAuditCatalog {
 
     /** The block selected by the legacy constructors when optional mods are absent. */
     public enum CleanInstallHost {
-        VANILLA_STONE("minecraft:stone", true, true),
-        LEGACY_SCHIST_GREEN("BlocksGT.SchistGreen", true, true),
-        LEGACY_SCHIST_BLUE("BlocksGT.SchistBlue", true, true);
+        VANILLA_STONE("minecraft:stone", true, false),
+        LEGACY_SCHIST_GREEN("BlocksGT.SchistGreen", false, true),
+        LEGACY_SCHIST_BLUE("BlocksGT.SchistBlue", false, true);
 
         private final String legacyIdentity;
         private final boolean currentModernHostReady;

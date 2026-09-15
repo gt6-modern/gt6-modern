@@ -34,7 +34,6 @@ import org.gt6modern.neoforge.machine.HandCrankBlock;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
-import org.gt6modern.core.machine.MachineLegacyIdGroup;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlock;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlock;
 import org.gt6modern.neoforge.transport.CatalogTransportBlock;
@@ -92,8 +91,32 @@ public final class Gt6Blocks {
         );
     private static final Map<ResourceLocation, Supplier<Block>> BEDROCK_ORE_FLOOR_BLOCKS =
         bedrockOreFloorBlocksInLegacyOrder();
-    // ISSUE-180: the 12 specialized legacy-id groups moved to core
-    // (org.gt6modern.core.machine.MachineLegacyIdGroup).
+    private static final java.util.Set<Integer> MEASURING_POT_LEGACY_IDS = java.util.Set.of(
+        32738, 32743, 32744, 32077
+    );
+    private static final java.util.Set<Integer> BAROMETER_GAS_CYLINDER_LEGACY_IDS =
+        java.util.Set.of(32055, 32056, 32057, 32078);
+    private static final java.util.Set<Integer> PORCELAIN_CUP_LEGACY_IDS = java.util.Set.of(32739);
+    private static final java.util.Set<Integer> CERAMIC_JUG_LEGACY_IDS = java.util.Set.of(32740);
+    private static final java.util.Set<Integer> THERMOS_LEGACY_IDS = java.util.Set.of(32737);
+    private static final java.util.Set<Integer> BRONZE_DRUM_LEGACY_IDS =
+        java.util.Set.of(32102, 32064, 32716);
+    private static final java.util.Set<Integer> ROTATIONAL_PUMP_LEGACY_IDS = java.util.Set.of(
+        16001, 16002, 16003, 16004
+    );
+    private static final java.util.Set<Integer> HAND_CRANK_LEGACY_IDS = java.util.Set.of(32111);
+    private static final java.util.Set<Integer> FLUID_TAP_LEGACY_IDS = java.util.Set.of(
+        32080, 32728, 32729, 32730, 32731, 32732
+    );
+    private static final java.util.Set<Integer> FLUID_NOZZLE_LEGACY_IDS = java.util.Set.of(
+        32079, 32746, 32747, 32748, 32749, 32750
+    );
+    private static final java.util.Set<Integer> FLUID_FUNNEL_LEGACY_IDS = java.util.Set.of(
+        32081, 32723, 32724, 32725, 32726, 32727
+    );
+    private static final java.util.Set<Integer> FLUID_CAP_NOZZLE_LEGACY_IDS = java.util.Set.of(
+        32058, 32059, 32060, 32061, 32062, 32082
+    );
     private static final CompleteContentCatalog COMPLETE_CATALOG =
         CompleteContentCatalog.loadDefault();
     private static final CompleteTransportCatalog COMPLETE_TRANSPORT_CATALOG =
@@ -234,26 +257,6 @@ public final class Gt6Blocks {
             () -> new org.gt6modern.neoforge.block.BumbleHiveBlock(
                 org.gt6modern.neoforge.block.BumbleHiveBlock.buildProperties()
             )
-        );
-
-    // P12-G08 S4: Bumbliary machines (legacy MTE 32741 = basic, 32007 = advanced).
-    // Placeholder machine material properties; legacy painted-steel look is an asset
-    // provenance follow-up.
-    public static final ResourceLocation BUMBLIARY_ID =
-        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumbliary");
-    public static final ResourceLocation BUMBLIARY_ADVANCED_ID =
-        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumbliary_advanced");
-    public static final Supplier<org.gt6modern.neoforge.block.BumbliaryBlock> BUMBLIARY =
-        Gt6Registries.BLOCKS.register(
-            BUMBLIARY_ID.getPath(),
-            () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
-                org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), false)
-        );
-    public static final Supplier<org.gt6modern.neoforge.block.BumbliaryBlock> BUMBLIARY_ADVANCED =
-        Gt6Registries.BLOCKS.register(
-            BUMBLIARY_ADVANCED_ID.getPath(),
-            () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
-                org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), true)
         );
 
     private Gt6Blocks() {
@@ -431,177 +434,8 @@ public final class Gt6Blocks {
         return Collections.unmodifiableMap(immutable);
     }
 
-    /**
-     * ISSUE-180: ordered machine-block shape table replacing the former
-     * 120-line conditional chain. First matching shape wins; the fallback is
-     * the generic MachineBlock. Order is behavior - do not reorder.
-     */
-    private record MachineBlockShape(
-        java.util.function.Predicate<MachineCatalogEntry> predicate,
-        java.util.function.Function<MachineCatalogEntry, Block> factory
-    ) {
-    }
-
-    private static java.util.List<MachineBlockShape> machineBlockShapes() {
-        return java.util.List.of(
-            new MachineBlockShape(
-                entry -> entry.legacyId() == 10061,
-                entry -> new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
-                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
-                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isCatalogFluidStorage,
-                entry -> new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
-                    BlockBehaviour.Properties.of().strength(
-                        entry.legacyClass().equals("MultiTileEntityCell") ? 0.5F : parseFloat(entry.hardness(), 1.0F),
-                        entry.legacyClass().equals("MultiTileEntityCell") ? 6.0F : parseFloat(entry.resistance(), 6.0F)
-                    ).sound(SoundType.METAL).noOcclusion(), entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isMeasuringPot,
-                entry -> new MeasuringPotBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isPorcelainCup,
-                entry -> new PorcelainCupBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.STONE)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isCeramicJug,
-                entry -> new CeramicJugBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.STONE)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isThermos,
-                entry -> new ThermosBlock(
-                    BlockBehaviour.Properties.of().strength(0.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isBronzeDrum,
-                entry -> new BronzeDrumBlock(
-                    BlockBehaviour.Properties.of().strength(
-                        parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F)
-                    ).sound(SoundType.METAL), entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isBarometerGasCylinder,
-                entry -> new BarometerGasCylinderBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isRotationalPump,
-                entry -> new RotationalPumpBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isHandCrank,
-                entry -> new HandCrankBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isFluidTap,
-                entry -> new FluidTapBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isFluidNozzle,
-                entry -> new FluidNozzleBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isFluidFunnel,
-                entry -> new FluidFunnelBlock(
-                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
-                        .sound(SoundType.METAL).noOcclusion(), entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isFluidCapNozzle,
-                entry -> new FluidCapNozzleBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
-                        .sound(SoundType.METAL)
-                        .noOcclusion(),
-                    entry
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isSapBag,
-                entry -> new org.gt6modern.neoforge.block.SapBagBlock(
-                    BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion()
-                )
-            ),
-            new MachineBlockShape(
-                Gt6Blocks::isTreeHole,
-                entry -> new org.gt6modern.neoforge.block.TreeHoleBlock(
-                    BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
-                    org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
-                )
-            )
-        );
-    }
-
-    /** Fallback for every entry no specialized shape claims. */
-    private static Block genericMachineBlock(MachineCatalogEntry entry) {
-        return new MachineBlock(
-            BlockBehaviour.Properties.of()
-                .strength(
-                    parseFloat(entry.hardness(), 4.0F),
-                    parseFloat(entry.resistance(), 6.0F)
-                )
-                .sound(SoundType.METAL),
-            entry
-        );
-    }
-
     private static Map<ResourceLocation, Supplier<Block>> registerMachineBlocks() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
-        java.util.List<MachineBlockShape> shapes = machineBlockShapes();
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : catalog.entries()) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
@@ -609,14 +443,118 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = Gt6Registries.BLOCKS.register(
                 id.getPath(),
-                () -> {
-                    for (MachineBlockShape shape : shapes) {
-                        if (shape.predicate().test(entry)) {
-                            return shape.factory().apply(entry);
-                        }
-                    }
-                    return genericMachineBlock(entry);
-                }
+                () -> entry.legacyId() == 10061 ? new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
+                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
+                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
+                ) : isCatalogFluidStorage(entry) ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 0.5F : parseFloat(entry.hardness(), 1.0F),
+                        entry.legacyClass().equals("MultiTileEntityCell") ? 6.0F : parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL).noOcclusion(), entry
+                ) : isMeasuringPot(entry) ? new MeasuringPotBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isPorcelainCup(entry) ? new PorcelainCupBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                    entry
+                ) : isCeramicJug(entry) ? new CeramicJugBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.STONE)
+                        .noOcclusion(),
+                    entry
+                ) : isThermos(entry) ? new ThermosBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F, 6.0F).sound(SoundType.METAL).noOcclusion(), entry
+                ) : isBronzeDrum(entry) ? new BronzeDrumBlock(
+                    BlockBehaviour.Properties.of().strength(
+                        parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 6.0F)
+                    ).sound(SoundType.METAL), entry
+                ) : isBarometerGasCylinder(entry) ? new BarometerGasCylinderBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isRotationalPump(entry) ? new RotationalPumpBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL),
+                    entry
+                ) : isHandCrank(entry) ? new HandCrankBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 1.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isFluidTap(entry) ? new FluidTapBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 5.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isFluidNozzle(entry) ? new FluidNozzleBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 5.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isFluidFunnel(entry) ? new FluidFunnelBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 0.5F), parseFloat(entry.resistance(), 5.0F))
+                        .sound(SoundType.METAL).noOcclusion(), entry
+                ) : isFluidCapNozzle(entry) ? new FluidCapNozzleBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 0.5F),
+                            parseFloat(entry.resistance(), 5.0F)
+                        )
+                        .sound(SoundType.METAL)
+                        .noOcclusion(),
+                    entry
+                ) : isSapBag(entry) ? new org.gt6modern.neoforge.block.SapBagBlock(
+                    BlockBehaviour.Properties.of().strength(0.5F).sound(SoundType.WOOL).noCollission().noOcclusion()
+                ) : isTreeHole(entry) ? new org.gt6modern.neoforge.block.TreeHoleBlock(
+                    BlockBehaviour.Properties.of().strength(2.0F, 5.0F).sound(SoundType.WOOD),
+                    org.gt6modern.core.worldgen.TreeProductRules.Type.forLegacyId(entry.legacyId())
+                ) : new MachineBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(
+                            parseFloat(entry.hardness(), 4.0F),
+                            parseFloat(entry.resistance(), 6.0F)
+                        )
+                        .sound(SoundType.METAL),
+                    entry
+                )
             );
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate machine Block: " + id);
@@ -632,11 +570,17 @@ public final class Gt6Blocks {
     }
 
     public static Set<Block> catalogFluidStorageBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isCatalogFluidStorage);
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isCatalogFluidStorage(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path())).get());
+        }
+        return Set.copyOf(result);
     }
 
     public static boolean isMeasuringPot(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.MEASURING_POT.matches(entry);
+        return entry.family() == MachineFamily.FLUID_TANK
+            && MEASURING_POT_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isTreeHole(MachineCatalogEntry entry) {
@@ -658,92 +602,142 @@ public final class Gt6Blocks {
     }
 
     public static boolean isBarometerGasCylinder(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.BAROMETER_GAS_CYLINDER.matches(entry);
+        return entry.family() == MachineFamily.FLUID_TANK
+            && BAROMETER_GAS_CYLINDER_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isPorcelainCup(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.PORCELAIN_CUP.matches(entry);
+        return entry.family() == MachineFamily.FLUID_TANK
+            && PORCELAIN_CUP_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isCeramicJug(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.CERAMIC_JUG.matches(entry);
+        return entry.family() == MachineFamily.FLUID_TANK
+            && CERAMIC_JUG_LEGACY_IDS.contains(entry.legacyId());
     }
-    public static boolean isThermos(MachineCatalogEntry entry) { return MachineLegacyIdGroup.THERMOS.matches(entry); }
+    public static boolean isThermos(MachineCatalogEntry entry) { return entry.family() == MachineFamily.FLUID_TANK && THERMOS_LEGACY_IDS.contains(entry.legacyId()); }
     public static boolean isBronzeDrum(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.BRONZE_DRUM.matches(entry);
+        return entry.family() == MachineFamily.FLUID_TANK
+            && BRONZE_DRUM_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isRotationalPump(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.ROTATIONAL_PUMP.matches(entry);
+        return entry.family() == MachineFamily.FLUID_PUMP
+            && ROTATIONAL_PUMP_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isHandCrank(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.HAND_CRANK.matches(entry);
+        return entry.family() == MachineFamily.PLACEABLE
+            && HAND_CRANK_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isFluidTap(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.FLUID_TAP.matches(entry);
+        return entry.family() == MachineFamily.PLACEABLE
+            && FLUID_TAP_LEGACY_IDS.contains(entry.legacyId());
     }
     public static boolean isFluidFunnel(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.FLUID_FUNNEL.matches(entry);
+        return entry.family() == MachineFamily.PLACEABLE
+            && FLUID_FUNNEL_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isFluidCapNozzle(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.FLUID_CAP_NOZZLE.matches(entry);
+        return entry.family() == MachineFamily.PLACEABLE
+            && FLUID_CAP_NOZZLE_LEGACY_IDS.contains(entry.legacyId());
     }
 
     public static boolean isFluidNozzle(MachineCatalogEntry entry) {
-        return MachineLegacyIdGroup.FLUID_NOZZLE.matches(entry);
+        return entry.family() == MachineFamily.PLACEABLE
+            && FLUID_NOZZLE_LEGACY_IDS.contains(entry.legacyId());
     }
 
-    /**
-     * ISSUE-180: the single generic accessor behind every specialized
-     * {@code xxxBlocks()} set — collect the machine blocks whose catalog
-     * entries satisfy the predicate.
-     */
-    private static Set<Block> machineBlocksMatching(
-        java.util.function.Predicate<MachineCatalogEntry> predicate
-    ) {
+    public static Set<Block> rotationalPumpBlocks() {
         Set<Block> result = new java.util.LinkedHashSet<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (predicate.test(entry)) {
-                result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
-                    entry.id().namespace(), entry.id().path())).get());
+            if (!isRotationalPump(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
+    }
+
+    public static Set<Block> handCrankBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isHandCrank(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
+    }
+
+    public static Set<Block> measuringPotBlocks() {
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isMeasuringPot(entry)) {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                    entry.id().namespace(), entry.id().path()
+                );
+                result.add(MACHINE_BLOCKS.get(id).get());
             }
         }
         return Set.copyOf(result);
     }
 
-    public static Set<Block> rotationalPumpBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isRotationalPump);
-    }
-
-    public static Set<Block> handCrankBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isHandCrank);
-    }
-
-    public static Set<Block> measuringPotBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isMeasuringPot);
-    }
-
     public static Set<Block> barometerGasCylinderBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isBarometerGasCylinder);
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isBarometerGasCylinder(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
     }
 
     public static Set<Block> porcelainCupBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isPorcelainCup);
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isPorcelainCup(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
     }
 
     public static Set<Block> ceramicJugBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isCeramicJug);
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isCeramicJug(entry)) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            );
+            result.add(MACHINE_BLOCKS.get(id).get());
+        }
+        return Set.copyOf(result);
     }
-
     public static Set<Block> thermosBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isThermos);
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (!isThermos(entry)) continue;
+            result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path()
+            )).get());
+        }
+        return Set.copyOf(result);
     }
-
     public static Set<Block> bronzeDrumBlocks() {
-        return machineBlocksMatching(Gt6Blocks::isBronzeDrum);
+        Set<Block> result = new java.util.LinkedHashSet<>();
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isBronzeDrum(entry)) result.add(MACHINE_BLOCKS.get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get());
+        }
+        return Set.copyOf(result);
     }
 
     private static float parseFloat(String value, float fallback) {
@@ -898,7 +892,7 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
-            if (!definition.stoneBlock().namespace().equals(Gt6ModernCore.MOD_ID)) {
+            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
                 continue;
             }
             registerStoneLayerBlock(
@@ -914,7 +908,7 @@ public final class Gt6Blocks {
             );
             for (String prefix : java.util.List.of("cobble_", "mossy_")) {
                 registerStoneLayerBlock(blocks, ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, prefix + definition.stoneBlock().path()));
+                    "gt6modern", prefix + definition.stoneBlock().path()));
             }
         }
         return Collections.unmodifiableMap(blocks);
@@ -958,7 +952,7 @@ public final class Gt6Blocks {
         Map<ResourceLocation, Supplier<Block>> blocks = new LinkedHashMap<>();
         for (var spring : org.gt6modern.core.worldgen.OverworldFluidSprings.springs()) {
             var fluidId = spring.bodyFluid();
-            if (!Gt6ModernCore.MOD_ID.equals(fluidId.value().namespace())) {
+            if (!"gt6modern".equals(fluidId.value().namespace())) {
                 continue;
             }
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
@@ -1389,7 +1383,7 @@ public final class Gt6Blocks {
                         "cobble_" + layer.stoneBlock().path()),
                     new org.gt6modern.core.registry.NamespacedId(layer.stoneBlock().namespace(),
                         "mossy_" + layer.stoneBlock().path())))
-                .filter(id -> id.namespace().equals(Gt6ModernCore.MOD_ID))
+                .filter(id -> id.namespace().equals("gt6modern"))
                 .distinct().count();
         if (STONE_LAYER_BLOCKS.size() != expectedStoneLayerBlocks) {
             throw new IllegalStateException(

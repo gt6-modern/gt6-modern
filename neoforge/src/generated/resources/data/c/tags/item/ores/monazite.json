@@ -2,10 +2,6 @@
   "values": [
     "gt6modern:monazite_ore",
     "gt6modern:deepslate_monazite_ore",
-    "gt6modern:gravel_monazite_ore",
-    "gt6modern:sand_monazite_ore",
-    "gt6modern:netherrack_monazite_ore",
-    "gt6modern:stone_layer_basalt__monazite_ore",
-    "gt6modern:stone_layer_deepslate_basalt__monazite_ore"
+    "gt6modern:netherrack_monazite_ore"
   ]
 }

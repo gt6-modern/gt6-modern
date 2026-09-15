@@ -1,27 +1,7 @@
 {
   "variants": {
-    "facing=down": {
-      "model": "gt6modern:block/machine/fluid_tank/10061",
-      "x": 90
-    },
-    "facing=east": {
-      "model": "gt6modern:block/machine/fluid_tank/10061",
-      "y": 90
-    },
-    "facing=north": {
+    "": {
       "model": "gt6modern:block/machine/fluid_tank/10061"
-    },
-    "facing=south": {
-      "model": "gt6modern:block/machine/fluid_tank/10061",
-      "y": 180
-    },
-    "facing=up": {
-      "model": "gt6modern:block/machine/fluid_tank/10061",
-      "x": 270
-    },
-    "facing=west": {
-      "model": "gt6modern:block/machine/fluid_tank/10061",
-      "y": 270
     }
   }
 }

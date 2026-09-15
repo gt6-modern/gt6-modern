@@ -23,7 +23,7 @@ import org.gt6modern.neoforge.registration.RegistryNames;
 import org.gt6modern.neoforge.registration.StarterRegistrationPlan;
 import org.gt6modern.neoforge.tag.MaterialFormTagResolver;
 
-/** Runtime unambiguous slice of the D086 handler crafting rule catalog. */
+/** Runtime X-to-Y slice of the D086 handler crafting rule catalog. */
 public final class HandlerMaterialConversionRecipe extends CustomRecipe {
     private static final CompleteContentCatalog CONTENT = CompleteContentCatalog.loadDefault();
     private static final Map<InputKey, RuntimeConversion> CONVERSIONS = conversions();

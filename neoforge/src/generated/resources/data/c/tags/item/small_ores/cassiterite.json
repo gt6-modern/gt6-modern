@@ -4,23 +4,6 @@
     "gt6modern:deepslate_small_cassiterite_ore",
     "gt6modern:gravel_small_cassiterite_ore",
     "gt6modern:sand_small_cassiterite_ore",
-    "gt6modern:netherrack_small_cassiterite_ore",
-    "gt6modern:stone_layer_deepslate_stone__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_basalt__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_andesite__cassiterite_small_ore",
-    "gt6modern:stone_layer_marble__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_marble__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_limestone__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_diorite__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_shale__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_slate__cassiterite_small_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__cassiterite_small_ore"
+    "gt6modern:netherrack_small_cassiterite_ore"
   ]
 }

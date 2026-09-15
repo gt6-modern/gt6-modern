@@ -1,44 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.registration;
 
-
-import org.gt6modern.core.Gt6ModernCore;
 import java.util.Map;
 import java.util.Set;
-
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-
 import org.gt6modern.neoforge.machine.CrusherBlockEntity;
 import org.gt6modern.neoforge.machine.BarometerGasCylinderBlockEntity;
-
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
-
 import org.gt6modern.neoforge.machine.MeasuringPotBlockEntity;
 import org.gt6modern.neoforge.machine.PorcelainCupBlockEntity;
-
 import org.gt6modern.neoforge.machine.CeramicJugBlockEntity;
 import org.gt6modern.neoforge.machine.ThermosBlockEntity;
-
 import org.gt6modern.neoforge.machine.BronzeDrumBlockEntity;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
-
 import org.gt6modern.neoforge.machine.HandCrankBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
-
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
-
 import org.gt6modern.neoforge.block.CatalogMaterialFormBlockEntity;
 import org.gt6modern.neoforge.block.BushBlockEntity;
-
 import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
@@ -51,7 +37,6 @@ public final class Gt6BlockEntities {
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.CatalogFluidStorageBlockEntity>> CATALOG_FLUID_STORAGE =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("catalog_fluid_storage", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.CatalogFluidStorageBlockEntity::new, Gt6Blocks.catalogFluidStorageBlocks(), null));
-
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.SapBagBlockEntity>> SAP_BAG =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("sap_bag", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.block.SapBagBlockEntity::new,
@@ -195,13 +180,6 @@ public final class Gt6BlockEntities {
         Gt6Registries.BLOCK_ENTITY_TYPES.register("bumble_hive", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.block.BumbleHiveBlockEntity::new, Set.of(Gt6Blocks.BUMBLE_HIVE.get()), null));
 
-    // P12-G08 S4: one BE type serves both Bumbliary variants; the advanced flag comes
-    // from the block instance.
-    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbliaryBlockEntity>>
-        BUMBLIARY = Gt6Registries.BLOCK_ENTITY_TYPES.register("bumbliary", () -> new BlockEntityType<>(
-            org.gt6modern.neoforge.block.BumbliaryBlockEntity::new,
-            Set.of(Gt6Blocks.BUMBLIARY.get(), Gt6Blocks.BUMBLIARY_ADVANCED.get()), null));
-
     private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
         FAMILY_TYPES = registerFamilyTypes();
 
@@ -248,7 +226,7 @@ public final class Gt6BlockEntities {
     private static void onCommonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "bedrock_ore_floor"
+                    "gt6modern", "bedrock_ore_floor"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
                     BEDROCK_ORE_FLOOR.get()
                 ))) {
@@ -257,32 +235,32 @@ public final class Gt6BlockEntities {
                 );
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "catalog_transport"
+                    "gt6modern", "catalog_transport"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_TRANSPORT.get()))) {
                 throw new IllegalStateException("Catalog transport BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "catalog_material_form"
+                    "gt6modern", "catalog_material_form"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CATALOG_MATERIAL_FORM.get()))) {
                 throw new IllegalStateException("Catalog material-form BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "measuring_pot"
+                    "gt6modern", "measuring_pot"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(MEASURING_POT.get()))) {
                 throw new IllegalStateException("Measuring Pot BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "porcelain_cup"
+                    "gt6modern", "porcelain_cup"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(PORCELAIN_CUP.get()))) {
                 throw new IllegalStateException("Porcelain Cup BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "ceramic_jug"
+                    "gt6modern", "ceramic_jug"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(CERAMIC_JUG.get()))) {
                 throw new IllegalStateException("Ceramic Jug BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "barometer_gas_cylinder"
+                    "gt6modern", "barometer_gas_cylinder"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(
                     BAROMETER_GAS_CYLINDER.get()
                 ))) {
@@ -291,12 +269,12 @@ public final class Gt6BlockEntities {
                 );
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "rotational_pump"
+                    "gt6modern", "rotational_pump"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(ROTATIONAL_PUMP.get()))) {
                 throw new IllegalStateException("Rotational Pump BlockEntity registry mismatch");
             }
             if (!net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, "hand_crank"
+                    "gt6modern", "hand_crank"
                 ).equals(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(HAND_CRANK.get()))) {
                 throw new IllegalStateException("Hand Crank BlockEntity registry mismatch");
             }

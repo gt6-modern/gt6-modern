@@ -2,8 +2,6 @@
   "values": [
     "gt6modern:gravel_small_niter_ore",
     "gt6modern:sand_small_niter_ore",
-    "gt6modern:netherrack_small_niter_ore",
-    "gt6modern:stone_layer_quartzite__niter_small_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__niter_small_ore"
+    "gt6modern:netherrack_small_niter_ore"
   ]
 }

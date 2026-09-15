@@ -171,20 +171,6 @@ public final class BasicProcessingPlanner {
         List<FluidVolume> availableFluids,
         int batchCount
     ) {
-        return plan(
-            config, recipe, availableFluids, batchCount, roll -> ProcessingRecipe.FULL_CHANCE
-        );
-    }
-
-    /** P12-F03: fluid plans may carry chance-bearing item outputs. */
-    public static BasicProcessingPlan plan(
-        BasicProcessingConfig config,
-        FluidProcessingRecipe recipe,
-        List<FluidVolume> availableFluids,
-        int batchCount,
-        IntUnaryOperator chanceRoll
-    ) {
-        Objects.requireNonNull(chanceRoll, "chanceRoll");
         int maximum = maximumBatch(config, recipe, availableFluids);
         if (batchCount <= 0 || batchCount > maximum) {
             throw new IllegalArgumentException(
@@ -199,41 +185,17 @@ public final class BasicProcessingPlanner {
         if (!config.parallelDuration()) {
             energyRate = Math.multiplyExact(energyRate, batchCount);
         }
-        List<MaterialFormStack> pendingItems = new java.util.ArrayList<>();
-        for (int index = 0; index < recipe.itemOutputs().size(); index++) {
-            MaterialFormStack output = recipe.itemOutputs().get(index);
-            int chance = recipe.itemOutputChanceBasisPoints(index);
-            for (int unit = 0; unit < batchCount; unit++) {
-                if (chanceRoll.applyAsInt(index) < chance) {
-                    pendingItems.add(output);
-                }
-            }
-        }
         return new BasicProcessingPlan(
             recipe.id(),
             batchCount,
             List.of(),
             scaleFluids(recipe.fluidInputs(), batchCount),
-            List.copyOf(pendingItems),
+            List.of(),
             scaleFluids(recipe.fluidOutputs(), batchCount),
             duration,
             energyRate,
             false
         );
-    }
-
-    /** P12-F03: worst-case item outputs of a fluid recipe for capacity checks. */
-    public static List<MaterialFormStack> potentialItemOutputs(
-        FluidProcessingRecipe recipe,
-        int batchCount
-    ) {
-        Objects.requireNonNull(recipe, "recipe");
-        requireBatch(batchCount);
-        return recipe.itemOutputs().stream()
-            .map(output -> new MaterialFormStack(
-                output.variant(), Math.multiplyExact(output.itemCount(), batchCount)
-            ))
-            .toList();
     }
 
     public static List<FluidVolume> potentialFluidOutputs(

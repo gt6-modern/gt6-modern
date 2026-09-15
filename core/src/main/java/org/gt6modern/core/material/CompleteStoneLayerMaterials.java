@@ -14,12 +14,10 @@ public final class CompleteStoneLayerMaterials {
     private CompleteStoneLayerMaterials() {}
 
     private static final List<Material> VALUES = List.of(
-        // MT.Stone, MT.java L1631, legacy id 8500. P12-F03: DUST_FORMS is the
-        // legacy stone-dust capability (dustTiny.mat(MT.Stone, ...)) that the
-        // Crusher/Drying/Centrifuge byproducts resolve against.
+        // MT.Stone, MT.java L1631, legacy id 8500
         Material.simple(MaterialId.gt6Modern("stone"),
             new ThermalProperties(1100, 2200), new RgbaColor(205, 205, 205, 255),
-            Set.of(MaterialTags.DUST_FORMS)),
+            Set.of()),
         // MT.STONES.Chert, MT.java L3839, legacy id 9186
         Material.simple(MaterialId.gt6Modern("chert"),
             new ThermalProperties(1000, 3000), new RgbaColor(105, 10, 10, 255),

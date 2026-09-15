@@ -22,9 +22,7 @@ class BarometerGasCylinderStateTest {
         ), BarometerGasCylinderDefinition.all().stream()
             .map(BarometerGasCylinderDefinition::id).toList());
         assertEquals(1_996, BarometerGasCylinderDefinition.STEEL.maximumTemperatureKelvin());
-        // Loader_MultiTileEntities:2102 uses StainlessSteel.mMeltingPoint - 50;
-        // the fixed material profile resolves 1943 K, so the inclusive limit is 1893 K.
-        assertEquals(1_893, BarometerGasCylinderDefinition.STAINLESS_STEEL.maximumTemperatureKelvin());
+        assertEquals(950, BarometerGasCylinderDefinition.STAINLESS_STEEL.maximumTemperatureKelvin());
         assertEquals(3_645, BarometerGasCylinderDefinition.TUNGSTEN.maximumTemperatureKelvin());
         assertEquals(4_213, BarometerGasCylinderDefinition.TANTALUM_HAFNIUM_CARBIDE.maximumTemperatureKelvin());
         assertFalse(BarometerGasCylinderDefinition.STEEL.acidProof());

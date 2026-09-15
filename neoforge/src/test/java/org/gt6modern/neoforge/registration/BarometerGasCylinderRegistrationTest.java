@@ -32,11 +32,10 @@ class BarometerGasCylinderRegistrationTest {
                 assertInstanceOf(BarometerGasCylinderBlock.class, block);
                 assertTrue(Gt6BlockEntities.BAROMETER_GAS_CYLINDER.get()
                     .isValid(block.defaultBlockState()));
-                assertNull(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK));
+                assertFalse(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK)
+                    .isValid(block.defaultBlockState()));
             } else if (!Gt6Blocks.isMeasuringPot(entry) && !Gt6Blocks.isPorcelainCup(entry)
-                    && !Gt6Blocks.isCeramicJug(entry) && !Gt6Blocks.isThermos(entry)
-                    && !Gt6Blocks.isBronzeDrum(entry) && !Gt6Blocks.isCatalogFluidStorage(entry)
-                    && entry.legacyId() != 10061) {
+                    && !Gt6Blocks.isCeramicJug(entry) && !Gt6Blocks.isThermos(entry) && !Gt6Blocks.isBronzeDrum(entry)) {
                 assertInstanceOf(MachineBlock.class, block);
                 assertFalse(Gt6BlockEntities.BAROMETER_GAS_CYLINDER.get()
                     .isValid(block.defaultBlockState()));

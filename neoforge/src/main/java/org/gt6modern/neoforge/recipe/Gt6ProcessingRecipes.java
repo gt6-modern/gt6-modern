@@ -13,22 +13,8 @@ public final class Gt6ProcessingRecipes {
         NeoForge.EVENT_BUS.addListener(Gt6ProcessingRecipes::onAddReloadListener);
     }
 
-    static void onAddReloadListener(AddReloadListenerEvent event) {
-        event.addListener(new CombinedProcessingRecipeReloadListener(event.getRegistryAccess()));
-    }
-
-    static void reload(ProcessingRecipeManager materials, FluidProcessingRecipeManager fluids,
-            UniversalProcessingRecipeManager universal, net.minecraft.core.HolderLookup.Provider registries,
-            java.util.Map<net.minecraft.resources.ResourceLocation, com.google.gson.JsonElement> materialResources,
-            java.util.Map<net.minecraft.resources.ResourceLocation, com.google.gson.JsonElement> fluidResources,
-            java.util.Map<net.minecraft.resources.ResourceLocation, com.google.gson.JsonElement> universalResources) {
-        var decodedMaterials=materialResources.entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
-            .map(entry->ProcessingRecipeJson.decode(entry.getKey(),entry.getValue())).toList();
-        var decodedFluids=fluidResources.entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
-            .map(entry->FluidProcessingRecipeJson.decode(entry.getKey(),entry.getValue())).toList();
-        var decodedUniversal=universalResources.entrySet().stream().sorted(java.util.Map.Entry.comparingByKey())
-            .map(entry->UniversalProcessingRecipeJson.decode(entry.getKey(),entry.getValue(),registries)).toList();
-        universal.replaceAll(ProcessingRecipeManager.prepare(decodedMaterials),
-            FluidProcessingRecipeManager.prepare(decodedFluids),decodedUniversal,registries);
+    private static void onAddReloadListener(AddReloadListenerEvent event) {
+        event.addListener(new ProcessingRecipeReloadListener());
+        event.addListener(new FluidProcessingRecipeReloadListener());
     }
 }

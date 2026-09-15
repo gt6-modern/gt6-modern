@@ -259,7 +259,6 @@ class GeneratedStarterResourcesTest {
         // P12-E05 Survival M1 adds two machine names, fuel guidance and boiler status.
         // G04 publishes exact layer carrier/rock names and non-overlapping forms.
         int expected = loadJson("/assets/gt6modern/lang/en_us.json").size();
-
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
@@ -619,15 +618,9 @@ class GeneratedStarterResourcesTest {
             String bucket = path + "_bucket";
             JsonObject model = loadJson("/assets/gt6modern/models/item/" + bucket + ".json");
             assertEquals("minecraft:item/generated", model.get("parent").getAsString());
-            // P12-H02 B2-B: shape template x content tint replaces the vanilla
-            // bucket placeholder (see FluidContainerIconTest for the full lock).
             assertEquals(
-                "gt6modern:item/form_shape/bucket",
+                "minecraft:item/bucket",
                 model.getAsJsonObject("textures").get("layer0").getAsString()
-            );
-            assertEquals(
-                "gt6modern:item/form_shape/bucket_fill",
-                model.getAsJsonObject("textures").get("layer1").getAsString()
             );
             assertTrue(enUs.has("fluid_type.gt6modern." + path));
             assertTrue(zhCn.has("fluid_type.gt6modern." + path));

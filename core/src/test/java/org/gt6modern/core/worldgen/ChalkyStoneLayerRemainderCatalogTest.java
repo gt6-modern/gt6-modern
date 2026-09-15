@@ -70,13 +70,13 @@ class ChalkyStoneLayerRemainderCatalogTest {
         MaterialRegistry registry = StarterMaterials.createRegistry();
         for (var layer : ChalkyStoneLayerRemainderCatalog.layers()) {
             boolean registered = registry.get(layer.material()).isPresent();
-            assertTrue(registered, layer.layerId());
+            assertEquals(layer.ruling() != Ruling.DEFERRED_MATERIAL, registered, layer.layerId());
         }
         for (var site : ChalkyStoneLayerRemainderCatalog.inlineSites()) {
             boolean registered = registry.get(site.material()).isPresent();
             assertEquals(site.ruling() != Ruling.DEFERRED_MATERIAL, registered, site.material().toString());
         }
-        assertTrue(registry.get(MaterialId.gt6Modern("chalk")).isPresent());
+        assertFalse(registry.get(MaterialId.gt6Modern("chalk")).isPresent());
         assertTrue(registry.get(MaterialId.gt6Modern("dioptase")).isPresent());
         assertTrue(registry.get(MaterialId.gt6Modern("talc")).isPresent());
         assertTrue(registry.get(MaterialId.gt6Modern("marble")).isPresent());

@@ -2,8 +2,6 @@
   "values": [
     "gt6modern:gravel_small_bastnasite_ore",
     "gt6modern:sand_small_bastnasite_ore",
-    "gt6modern:netherrack_small_bastnasite_ore",
-    "gt6modern:stone_layer_basalt__bastnasite_small_ore",
-    "gt6modern:stone_layer_deepslate_basalt__bastnasite_small_ore"
+    "gt6modern:netherrack_small_bastnasite_ore"
   ]
 }

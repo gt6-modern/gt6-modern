@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:tiger_eye_ore",
-    "gt6modern:deepslate_tiger_eye_ore",
-    "gt6modern:stone_layer_stone__tiger_eye_ore",
-    "gt6modern:stone_layer_deepslate_stone__tiger_eye_ore"
+    "gt6modern:deepslate_tiger_eye_ore"
   ]
 }

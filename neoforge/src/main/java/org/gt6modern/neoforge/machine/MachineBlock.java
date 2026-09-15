@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -30,14 +29,6 @@ import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
 /** Catalog-driven world shell for every T127E machine variant. */
 public final class MachineBlock extends BaseEntityBlock {
     public static final MapCodec<MachineBlock> CODEC = simpleCodec(MachineBlock::new);
-    /**
-     * H03 S2: generic server-owned running/overlay_active channel. Generated catalog
-     * blockstates keep the catch-all default variant, so machines opt in per texture
-     * batch by emitting {@code machine_state=} variants; untouched machines are
-     * unaffected visually.
-     */
-    public static final EnumProperty<MachineVisualState> VISUAL_STATE =
-        EnumProperty.create("machine_state", MachineVisualState.class);
     private final NamespacedId machineId;
     private final MachineCatalogEntry entry;
 
@@ -52,9 +43,7 @@ public final class MachineBlock extends BaseEntityBlock {
         this.machineId = null;
         this.entry = null;
         registerDefaultState(
-            stateDefinition.any()
-                .setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
-                .setValue(VISUAL_STATE, MachineVisualState.IDLE)
+            stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
         );
     }
 
@@ -63,9 +52,7 @@ public final class MachineBlock extends BaseEntityBlock {
         this.machineId = entry.id();
         this.entry = entry;
         registerDefaultState(
-            stateDefinition.any()
-                .setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
-                .setValue(VISUAL_STATE, MachineVisualState.IDLE)
+            stateDefinition.any().setValue(HorizontalDirectionalBlock.FACING, net.minecraft.core.Direction.NORTH)
         );
     }
 
@@ -99,7 +86,7 @@ public final class MachineBlock extends BaseEntityBlock {
     protected void createBlockStateDefinition(
         StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
     ) {
-        builder.add(HorizontalDirectionalBlock.FACING, VISUAL_STATE);
+        builder.add(HorizontalDirectionalBlock.FACING);
     }
 
     @Override
@@ -132,33 +119,8 @@ public final class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
-        if (isSensor()) {
-            if (!level.isClientSide && player.mayBuild()
-                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-                machine.cycleSensorModeByPlayer();
-            }
-            return InteractionResult.sidedSuccess(level.isClientSide);
-        }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
-    }
-
-    /**
-     * P12-E08 S2: weak redstone output for SENSOR-family machines. Legacy
-     * {@code isProvidingWeakPower2} emits the sensor level on every side except
-     * the connection side (here: the block facing), and nothing otherwise.
-     */
-    @Override
-    public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
-        net.minecraft.core.Direction direction) {
-        if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-            return machine.sensorRedstoneOn(direction);
-        }
-        return super.getSignal(state, level, pos, direction);
-    }
-
-    private boolean isSensor() {
-        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.SENSOR;
     }
 
     @Override

@@ -1,10 +1,6 @@
 {
   "values": [
     "gt6modern:tetrahedrite_ore",
-    "gt6modern:deepslate_tetrahedrite_ore",
-    "gt6modern:gravel_tetrahedrite_ore",
-    "gt6modern:sand_tetrahedrite_ore",
-    "gt6modern:stone_layer_limestone__tetrahedrite_ore",
-    "gt6modern:stone_layer_deepslate_limestone__tetrahedrite_ore"
+    "gt6modern:deepslate_tetrahedrite_ore"
   ]
 }

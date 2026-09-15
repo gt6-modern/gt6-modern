@@ -1,10 +1,6 @@
 {
   "values": [
     "gt6modern:spessartine_ore",
-    "gt6modern:deepslate_spessartine_ore",
-    "gt6modern:gravel_spessartine_ore",
-    "gt6modern:sand_spessartine_ore",
-    "gt6modern:stone_layer_blueschist__spessartine_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__spessartine_ore"
+    "gt6modern:deepslate_spessartine_ore"
   ]
 }

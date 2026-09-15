@@ -1,10 +1,6 @@
 {
   "values": [
     "gt6modern:uvarovite_ore",
-    "gt6modern:deepslate_uvarovite_ore",
-    "gt6modern:gravel_uvarovite_ore",
-    "gt6modern:sand_uvarovite_ore",
-    "gt6modern:stone_layer_basalt__uvarovite_ore",
-    "gt6modern:stone_layer_deepslate_basalt__uvarovite_ore"
+    "gt6modern:deepslate_uvarovite_ore"
   ]
 }

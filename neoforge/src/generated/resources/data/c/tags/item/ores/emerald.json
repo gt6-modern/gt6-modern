@@ -1,25 +1,6 @@
 {
   "values": [
     "gt6modern:emerald_ore",
-    "gt6modern:deepslate_emerald_ore",
-    "gt6modern:gravel_emerald_ore",
-    "gt6modern:sand_emerald_ore",
-    "gt6modern:stone_layer_deepslate_stone__emerald_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__emerald_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__emerald_ore",
-    "gt6modern:stone_layer_deepslate_basalt__emerald_ore",
-    "gt6modern:stone_layer_deepslate_andesite__emerald_ore",
-    "gt6modern:stone_layer_deepslate_marble__emerald_ore",
-    "gt6modern:stone_layer_deepslate_limestone__emerald_ore",
-    "gt6modern:stone_layer_granite_black__emerald_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__emerald_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__emerald_ore",
-    "gt6modern:stone_layer_deepslate_granite__emerald_ore",
-    "gt6modern:stone_layer_deepslate_diorite__emerald_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__emerald_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__emerald_ore",
-    "gt6modern:stone_layer_deepslate_shale__emerald_ore",
-    "gt6modern:stone_layer_deepslate_slate__emerald_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__emerald_ore"
+    "gt6modern:deepslate_emerald_ore"
   ]
 }

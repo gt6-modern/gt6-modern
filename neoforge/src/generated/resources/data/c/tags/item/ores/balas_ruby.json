@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:balas_ruby_ore",
-    "gt6modern:deepslate_balas_ruby_ore",
-    "gt6modern:stone_layer_kimberlite__balas_ruby_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__balas_ruby_ore"
+    "gt6modern:deepslate_balas_ruby_ore"
   ]
 }

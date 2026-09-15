@@ -115,7 +115,7 @@ class WorldgenAuditPolicyTest {
     }
 
     @Test
-    void replacementRejectsNonSourceVanillaDeepCoalWhileTrackingTheCoalFamilyVeinOres() {
+    void replacementRejectsVanillaCoalOreWhileTrackingTheCoalFamilyVeinOres() {
         // T127G W-A1 (D088): vanilla coal features are removed, so their blocks must
         // be absent; the GT6 coal-family/bauxite/ilmenite ore blocks are tracked and
         // satisfy the replacement gate.
@@ -164,7 +164,7 @@ class WorldgenAuditPolicyTest {
             1,
             16,
             0,
-            NamespacedId.parse("minecraft:deepslate_coal_ore"),
+            NamespacedId.parse("minecraft:coal_ore"),
             PLAINS
         );
         IllegalStateException exception = assertThrows(
@@ -247,25 +247,10 @@ class WorldgenAuditPolicyTest {
         // registers four missing ore-processing byproducts with ORE_FORMS
         // (Kaolinite, Alumina, Arsenic, Aluminium Hydroxide), adding two host
         // blocks each and bringing the total to 928.
-        // Complete stone-layer materials extend the normal ore domain. Check
-        // their actual audited carrier identities rather than freezing the
-        // unrelated normal-family registry's aggregate size.
-        for (String material : java.util.List.of("chalk", "bone", "dominican_amber",
-            "perlite", "diatomite", "alunite", "mirabilite", "trona",
-            "vermiculite", "mica", "biotite")) {
-            assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
-                NamespacedId.parse("gt6modern:" + material + "_ore")));
-            assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
-                NamespacedId.parse("gt6modern:deepslate_" + material + "_ore")));
-        }
-        for (var vein : org.gt6modern.core.worldgen.StarterOverworldOreVeins.catalog().definitions()) {
-            for (var material : vein.materials().distinctMaterials()) {
-                for (String host : java.util.List.of("", "deepslate_", "gravel_", "sand_")) {
-                    assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
-                        NamespacedId.parse("gt6modern:" + host + material.value().path() + "_ore")));
-                }
-            }
-        }
+        org.junit.jupiter.api.Assertions.assertEquals(
+            928,
+            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
+        );
         assertTrue(WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
             NamespacedId.parse("gt6modern:sand_small_onyx_black_ore")
         ));
@@ -360,7 +345,7 @@ class WorldgenAuditPolicyTest {
             1,
             0,
             0,
-            NamespacedId.parse("minecraft:deepslate_lapis_ore"),
+            NamespacedId.parse("minecraft:lapis_ore"),
             PLAINS
         );
         IllegalStateException exception = assertThrows(

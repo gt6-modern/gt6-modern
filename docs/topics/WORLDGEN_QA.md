@@ -69,47 +69,6 @@ distribution drift; it does not mislabel upstream vanilla overlap ordering as
 GT6 output. GT6's own planner has the stronger rule: reversed chunk traversal
 must produce exactly the same digest, count buckets and vein identities.
 
-## Driver contract regression
-
-Issue #187 adds a lightweight contract gate for the Bash and PowerShell audit
-drivers:
-
-```bash
-bash qa/test-worldgen-audit-driver-contract.sh
-```
-
-The gate executes both production drivers against the same complete summary,
-surface-rock and CSV fixtures. A fake Gradle boundary supplies only the
-otherwise expensive disposable-world/server artifacts; configuration text,
-SHA-256 binding, classification, tolerance comparison, rejection and combined
-report output all remain the real driver paths. The test requires `bash`,
-`perl`, `pwsh` and `sha256sum`; CI checks each executable explicitly and fails
-rather than skipping the contract.
-
-The 42 assertions cover zero drift; vanilla bucket and block-total tolerances
-while their absolute minima dominate; non-integral relative allowances and
-their ceiling boundaries; exact-boundary acceptance and one-past rejection;
-strict zero drift in replacement mode; a block appearing only in the second
-run; equal-but-wrong and unequal configuration digests; byte-exact Overworld,
-Nether and End configuration text/digests; and unsupported dimensions. The
-configuration text used by a successful audit is recorded in the combined
-`summary.json` beside its digest.
-
-The 2026-09-08 remote validation ran the Bash driver with GNU Bash
-5.1.16(1)-release on x86_64 Linux and the PowerShell driver with PowerShell
-7.6.5/Linux. All 42 assertions passed. Six
-mutations applied only to disposable copies were rejected by the revised
-matrix: fixed rather than relative bucket/block allowances, floor rather than
-ceiling, removal of the expected configuration binding, and leaking baseline
-tolerance into replacement mode. Two further mutations lowering the absolute
-minimum from 16 to 15 and from 32 to 31 were also rejected. Every mutant's
-unchanged replacement control passed, so infrastructure failures were not
-counted as kills.
-
-This contract run does not generate or scan a real Minecraft world and does not
-replace the full worldgen audit commands above. It verifies the comparison and
-configuration drivers only.
-
 ## T103 replacement result
 
 Run the activated replacement gate with:

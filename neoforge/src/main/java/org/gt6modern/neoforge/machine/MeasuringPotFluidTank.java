@@ -22,9 +22,7 @@ final class MeasuringPotFluidTank implements IFluidHandler {
     private final MeasuringPotState state;
     private final Runnable changed;
     private final BooleanSupplier externalAccessAllowed;
-    private final java.util.function.Predicate<FluidStack> acceptedFluid;
     private final MeasuringPotFluidAdapter adapter = new MeasuringPotFluidAdapter();
-    private FluidStack identity = FluidStack.EMPTY;
 
     MeasuringPotFluidTank(MeasuringPotState state, Runnable changed) {
         this(state, changed, () -> true);
@@ -35,21 +33,15 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         Runnable changed,
         BooleanSupplier externalAccessAllowed
     ) {
-        this(state, changed, externalAccessAllowed, stack -> CeramicJugFluidPolicy.classify(stack)
-            .filter(fluid -> fluid.phase() == org.gt6modern.core.machine.CeramicJugFluid.Phase.LIQUID).isPresent());
-    }
-    MeasuringPotFluidTank(MeasuringPotState state, Runnable changed, BooleanSupplier externalAccessAllowed,
-                          java.util.function.Predicate<FluidStack> acceptedFluid) {
         this.state = state;
         this.changed = changed;
         this.externalAccessAllowed = externalAccessAllowed;
-        this.acceptedFluid = acceptedFluid;
     }
 
     @Override public int getTanks() { return 1; }
     @Override public FluidStack getFluidInTank(int index) {
         requireTank(index);
-        return state.contents().map(value -> identity.copyWithAmount(Math.toIntExact(value.amountMb()))).orElse(FluidStack.EMPTY);
+        return state.contents().map(adapter::toPlatform).orElse(FluidStack.EMPTY);
     }
     @Override public int getTankCapacity(int index) {
         requireTank(index);
@@ -57,23 +49,17 @@ final class MeasuringPotFluidTank implements IFluidHandler {
     }
     @Override public boolean isFluidValid(int index, FluidStack stack) {
         requireTank(index);
-        return adapter.toCore(stack).isPresent()
-            && acceptedFluid.test(stack)
-            && (state.contents().isEmpty() || FluidStack.isSameFluidSameComponents(identity, stack));
+        return adapter.toCore(stack).isPresent();
     }
     @Override public int fill(FluidStack stack, FluidAction action) {
         if (!externalAccessAllowed.getAsBoolean()) return 0;
         return fillInternal(stack, action);
     }
     int fillInternal(FluidStack stack, FluidAction action) {
-        if (!isFluidValid(0, stack)) return 0;
         Optional<FluidVolume> volume = adapter.toCore(stack);
         if (volume.isEmpty()) return 0;
         int accepted = Math.toIntExact(state.insert(volume.orElseThrow(), action == FluidAction.SIMULATE));
-        if (accepted > 0 && action == FluidAction.EXECUTE) {
-            identity = stack.copyWithAmount(1);
-            changed.run();
-        }
+        if (accepted > 0 && action == FluidAction.EXECUTE) changed.run();
         return accepted;
     }
     @Override public FluidStack drain(FluidStack stack, FluidAction action) {
@@ -81,16 +67,12 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         return drainInternal(stack, action);
     }
     private FluidStack drainInternal(FluidStack stack, FluidAction action) {
-        if (!FluidStack.isSameFluidSameComponents(identity, stack)) return FluidStack.EMPTY;
         Optional<FluidVolume> requested = adapter.toCore(stack);
         if (requested.isEmpty()) return FluidStack.EMPTY;
         FluidVolume volume = requested.orElseThrow();
         long drained = state.extract(volume.fluidId(), volume.amountMb(), action == FluidAction.SIMULATE);
-        FluidStack result = drained == 0 ? FluidStack.EMPTY : identity.copyWithAmount(Math.toIntExact(drained));
-        if (drained > 0 && action == FluidAction.EXECUTE) {
-            if (state.contents().isEmpty()) identity = FluidStack.EMPTY;
-            changed.run();
-        }
+        FluidStack result = drained == 0 ? FluidStack.EMPTY : adapter.toPlatform(volume.withAmount(drained));
+        if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
         return result;
     }
     @Override public FluidStack drain(int maxDrain, FluidAction action) {
@@ -103,12 +85,9 @@ final class MeasuringPotFluidTank implements IFluidHandler {
         long requested = Math.min(maxDrain, contents.amountMb());
         // Resolve the returned platform stack before mutating core state: a bad identity may fail,
         // but it must never turn a successful drain into an empty result after deleting contents.
-        FluidStack result = identity.copyWithAmount(Math.toIntExact(requested));
+        FluidStack result = adapter.toPlatform(contents.withAmount(requested));
         long drained = state.extract(contents.fluidId(), requested, action == FluidAction.SIMULATE);
-        if (drained > 0 && action == FluidAction.EXECUTE) {
-            if (state.contents().isEmpty()) identity = FluidStack.EMPTY;
-            changed.run();
-        }
+        if (drained > 0 && action == FluidAction.EXECUTE) changed.run();
         return drained == 0 ? FluidStack.EMPTY : result;
     }
 
@@ -152,14 +131,10 @@ final class MeasuringPotFluidTank implements IFluidHandler {
             state.limitMb(),
             Optional.of(volume.withAmount(restoredAmount))
         ));
-        identity = stack.copyWithAmount(1);
         changed.run();
     }
 
     CompoundTag save() {
-        return save(AdjustableFluidIdentity.registries());
-    }
-    CompoundTag save(net.minecraft.core.HolderLookup.Provider registries) {
         MeasuringPotSnapshot snapshot = state.snapshot();
         CompoundTag tag = new CompoundTag();
         tag.putInt(SCHEMA, snapshot.schemaVersion());
@@ -168,34 +143,23 @@ final class MeasuringPotFluidTank implements IFluidHandler {
             tag.putString(FLUID, volume.fluidId().toString());
             tag.putLong(AMOUNT, volume.amountMb());
         });
-        AdjustableFluidIdentity.save(tag, identity, registries);
         return tag;
     }
 
     void load(CompoundTag tag) {
-        load(tag, AdjustableFluidIdentity.registries());
-    }
-    void load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         if (!tag.contains(SCHEMA, Tag.TAG_INT) || !tag.contains(LIMIT, Tag.TAG_LONG)) {
             throw new IllegalArgumentException("Incomplete measuring pot persistent state");
         }
-        boolean hasFluid = tag.contains(FLUID);
-        boolean hasAmount = tag.contains(AMOUNT);
+        boolean hasFluid = tag.contains(FLUID, Tag.TAG_STRING);
+        boolean hasAmount = tag.contains(AMOUNT, Tag.TAG_LONG);
         if (hasFluid != hasAmount) throw new IllegalArgumentException("Incomplete measuring pot fluid state");
-        if (hasFluid && (!tag.contains(FLUID, Tag.TAG_STRING) || !tag.contains(AMOUNT, Tag.TAG_LONG))) {
-            throw new IllegalArgumentException("Wrong measuring pot fluid field type");
-        }
         Optional<FluidVolume> contents = hasFluid
             ? Optional.of(new FluidVolume(FluidId.parse(tag.getString(FLUID)), tag.getLong(AMOUNT)))
             : Optional.empty();
         if (contents.isPresent() && !adapter.isResolvable(contents.orElseThrow().fluidId())) {
             throw new IllegalArgumentException("Unknown measuring pot fluid");
         }
-        var restoredIdentity = AdjustableFluidIdentity.read(tag, contents.orElse(null),
-            contents.map(volume -> adapter.toPlatform(volume.withAmount(1))).orElse(FluidStack.EMPTY), registries);
-        if (!restoredIdentity.isEmpty() && !acceptedFluid.test(restoredIdentity)) throw new IllegalArgumentException("Disallowed measuring pot fluid");
         state.restore(new MeasuringPotSnapshot(tag.getInt(SCHEMA), tag.getLong(LIMIT), contents));
-        identity = restoredIdentity;
     }
 
     private static void requireTank(int index) {

@@ -1,15 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "loader": "neoforge:item_layers",
-  "neoforge_data": {
-    "layers": {
-      "1": {
-        "color": "FF7684A5"
-      }
-    }
-  },
   "textures": {
-    "layer0": "gt6modern:item/form_shape/bucket",
-    "layer1": "gt6modern:item/form_shape/bucket_fill"
+    "layer0": "minecraft:item/bucket"
   }
 }

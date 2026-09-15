@@ -2,8 +2,6 @@
   "values": [
     "gt6modern:ferberite_ore",
     "gt6modern:deepslate_ferberite_ore",
-    "gt6modern:netherrack_ferberite_ore",
-    "gt6modern:stone_layer_limestone__ferberite_ore",
-    "gt6modern:stone_layer_deepslate_limestone__ferberite_ore"
+    "gt6modern:netherrack_ferberite_ore"
   ]
 }

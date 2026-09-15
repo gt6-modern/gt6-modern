@@ -191,7 +191,7 @@ class StarterOverworldOreVeinsTest {
         assertEquals(density, definition.density());
         assertEquals(size, definition.horizontalSizeBlocks());
         assertEquals(16, definition.minimumDistanceFromSpawnBlocks());
-        org.junit.jupiter.api.Assertions.assertTrue(definition.indicatorRocks());
+        assertFalse(definition.indicatorRocks());
         assertEquals(
             OreVeinMaterials.of(
                 MaterialId.gt6Modern(top),

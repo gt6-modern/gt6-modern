@@ -19,7 +19,7 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.RegistryNames;
 import org.junit.jupiter.api.Test;
 
-/** Runtime parity checks for the non-ambiguous Handler crafting slice. */
+/** Runtime parity checks for the non-ambiguous AdvancedCraftingXToY slice. */
 class HandlerMaterialConversionRecipeTest {
     private final HandlerMaterialConversionRecipe recipe =
         new HandlerMaterialConversionRecipe(CraftingBookCategory.MISC);
@@ -102,49 +102,6 @@ class HandlerMaterialConversionRecipeTest {
     }
 
     @Test
-    void componentBackedBilletUnpacksInOneOccupiedSlotAndPreservesMaterial() {
-        CraftingInput input = input(
-            ItemStack.EMPTY,
-            stack("abyssalnite", "billet"),
-            ItemStack.EMPTY
-        );
-
-        var match = HandlerMaterialConversionRecipe.findMatch(input).orElseThrow();
-        assertEquals(562, match.sourceLine());
-        assertEquals(MaterialId.gt6Modern("abyssalnite"), match.materialId());
-        assertEquals("nugget", match.outputForm());
-        assertEquals(6, match.outputCount());
-        ItemStack output = recipe.assemble(input, null);
-        assertEquals(6, output.getCount());
-        assertEquals(MaterialId.gt6Modern("abyssalnite"), MaterialFormStacks.material(output));
-    }
-
-    @Test
-    void componentBackedGemAndPlateBlocksRoundTripWithoutChangingMaterial() {
-        assertRuntimeRoundTrip("alexandrite", "gem", "block_gem", 606, 572);
-        assertRuntimeRoundTrip("abyssalnite", "plate", "block_plate", 607, 573);
-    }
-
-    @Test
-    void componentBackedSingleInputFamiliesKeepExactLegacyRatios() {
-        assertUnpacks("abyssal_oat", "dust_tiny", 565, "dust_div72", 8);
-        assertUnpacks("abyssal_oat", "dust_small", 566, "dust_div72", 18);
-        assertUnpacks("alexandrite", "block_plate_gem", 574, "plate_gem", 9);
-    }
-
-    @Test
-    void twoOccupiedSlotsAndMixedMaterialsCannotTriggerSingleInputUnpacking() {
-        assertFalse(recipe.matches(input(
-            stack("alexandrite", "block_gem"),
-            stack("alexandrite", "block_gem")
-        ), null));
-        assertFalse(recipe.matches(input(
-            stack("alexandrite", "block_gem"),
-            stack("almandine", "block_gem")
-        ), null));
-    }
-
-    @Test
     void mismatchedMaterialsAndAuditOnlyOneToYRulesFailClosed() {
         assertFalse(recipe.matches(input(
             stack("copper", "ingot"),
@@ -156,50 +113,8 @@ class HandlerMaterialConversionRecipeTest {
     }
 
     @Test
-    void runtimeSliceContainsThirtyEightXToYAndSevenUnambiguousOneToYRules() {
-        assertEquals(45, HandlerMaterialConversionRecipe.runtimeRuleCount());
-    }
-
-    private void assertUnpacks(
-        String material,
-        String inputForm,
-        int sourceLine,
-        String outputForm,
-        int outputCount
-    ) {
-        CraftingInput input = input(stack(material, inputForm));
-        var match = HandlerMaterialConversionRecipe.findMatch(input).orElseThrow();
-        assertEquals(sourceLine, match.sourceLine());
-        assertEquals(MaterialId.gt6Modern(material), match.materialId());
-        assertEquals(outputForm, match.outputForm());
-        assertEquals(outputCount, match.outputCount());
-        ItemStack output = recipe.assemble(input, null);
-        assertEquals(outputCount, output.getCount());
-        assertEquals(MaterialId.gt6Modern(material), MaterialFormStacks.material(output));
-    }
-
-    private void assertRuntimeRoundTrip(
-        String material,
-        String smallForm,
-        String blockForm,
-        int packLine,
-        int unpackLine
-    ) {
-        ItemStack[] ingredients = new ItemStack[9];
-        java.util.Arrays.setAll(ingredients, ignored -> stack(material, smallForm));
-        CraftingInput packedInput = input(ingredients);
-        var packedMatch = HandlerMaterialConversionRecipe.findMatch(packedInput).orElseThrow();
-        assertEquals(packLine, packedMatch.sourceLine());
-        ItemStack block = recipe.assemble(packedInput, null);
-        assertEquals(1, block.getCount());
-        assertEquals(MaterialId.gt6Modern(material), MaterialFormStacks.material(block));
-
-        CraftingInput unpackedInput = input(block);
-        var unpackedMatch = HandlerMaterialConversionRecipe.findMatch(unpackedInput).orElseThrow();
-        assertEquals(unpackLine, unpackedMatch.sourceLine());
-        ItemStack unpacked = recipe.assemble(unpackedInput, null);
-        assertEquals(9, unpacked.getCount());
-        assertEquals(MaterialId.gt6Modern(material), MaterialFormStacks.material(unpacked));
+    void runtimeSliceContainsOnlyTheThirtyEightXToYSourceRules() {
+        assertEquals(38, HandlerMaterialConversionRecipe.runtimeRuleCount());
     }
 
     private static ItemStack stack(String material, String form) {

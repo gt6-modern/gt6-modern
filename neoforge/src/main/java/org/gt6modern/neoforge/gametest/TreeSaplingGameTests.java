@@ -27,34 +27,6 @@ public final class TreeSaplingGameTests {
     private static final Method RANDOM_TICK = randomTickMethod();
 
     @GameTest(template = EMPTY_TEMPLATE)
-    public void everyOwnedSpeciesStillGrowsItsOwnLogsLeavesAndOnlyRubberInjectsAHole(GameTestHelper helper) {
-        BlockPos base = new BlockPos(7, 2, 7);
-        for (var species : OverworldTrees.SPECIES) {
-            for (int x = -6; x <= 6; x++) for (int y = 0; y <= 20; y++) for (int z = -6; z <= 6; z++) helper.setBlock(base.offset(x, y, z), Blocks.AIR);
-            helper.setBlock(base.below(), Blocks.DIRT);
-            var sapling = sapling(species); helper.setBlock(base, sapling);
-            var random = RandomSource.create(6);
-            for (int n = 0; n < 2; n++) if (!sapling.advanceTree(helper.getLevel(), helper.absolutePos(base), helper.getBlockState(base), random)) {
-                throw new GameTestAssertException("owned species growth regressed: " + species + " trigger=" + n);
-            }
-            helper.assertBlockPresent(Gt6Blocks.decorBlock(species.logBlock()), base);
-            int leaves = 0; int holes = 0;
-            for (int x = -6; x <= 6; x++) for (int y = 0; y <= 20; y++) for (int z = -6; z <= 6; z++) {
-                var pos = helper.absolutePos(base.offset(x, y, z)); var state = helper.getLevel().getBlockState(pos);
-                if (state.is(Gt6Blocks.decorBlock(species.leavesBlock()))) {
-                    if (state.getValue(org.gt6modern.neoforge.block.Gt6LeavesBlock.PERSISTENT)) throw new GameTestAssertException("grown leaves incorrectly persistent: " + species);
-                    leaves++;
-                }
-                if (helper.getLevel().getBlockEntity(pos) instanceof org.gt6modern.neoforge.block.TreeHoleBlockEntity) holes++;
-            }
-            if (leaves == 0 || holes != (species == OverworldTrees.Species.RUBBER ? 1 : 0)) {
-                throw new GameTestAssertException("species outputs incomplete or spontaneous drilled hole: " + species + " leaves=" + leaves + " holes=" + holes);
-            }
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = EMPTY_TEMPLATE)
     public void acceptedTriggersStageThenConsumeSaplingIntoRegisteredHazelOutputs(
         GameTestHelper helper
     ) {
@@ -224,7 +196,7 @@ public final class TreeSaplingGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = EMPTY_TEMPLATE, timeoutTicks = 120)
+    @GameTest(template = EMPTY_TEMPLATE, timeoutTicks = 40)
     public void realRandomTickHonorsLightAndOneInSevenGate(GameTestHelper helper) {
         Gt6SaplingBlock sapling = sapling(OverworldTrees.Species.HAZEL);
         helper.setBlock(SAPLING.below(), Blocks.DIRT);
@@ -244,14 +216,13 @@ public final class TreeSaplingGameTests {
             );
             assertSaplingStage(helper, sapling, TreeGrowthCycle.NEW_STAGE, "low light");
             helper.setBlock(SAPLING.above(2), Blocks.GLOWSTONE);
-        }).thenWaitUntil(() -> {
+        }).thenIdle(2).thenExecute(() -> {
             int brightLight = helper.getLevel().getMaxLocalRawBrightness(absolute.above());
             if (brightLight < TreeGrowthCycle.REQUIRED_LIGHT) {
                 throw new GameTestAssertException(
                     "bright random-tick setup has light " + brightLight
                 );
             }
-        }).thenExecute(() -> {
             invokeRandomTick(
                 sapling, helper, sapling.defaultBlockState(), randomTickRandom(false)
             );

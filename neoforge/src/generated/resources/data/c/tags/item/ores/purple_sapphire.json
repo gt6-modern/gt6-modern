@@ -1,10 +1,6 @@
 {
   "values": [
     "gt6modern:purple_sapphire_ore",
-    "gt6modern:deepslate_purple_sapphire_ore",
-    "gt6modern:gravel_purple_sapphire_ore",
-    "gt6modern:sand_purple_sapphire_ore",
-    "gt6modern:stone_layer_diorite__purple_sapphire_ore",
-    "gt6modern:stone_layer_deepslate_diorite__purple_sapphire_ore"
+    "gt6modern:deepslate_purple_sapphire_ore"
   ]
 }

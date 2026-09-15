@@ -23,7 +23,6 @@ public final class Gt6Modern {
         Gt6ProcessingRecipes.bootstrap();
         Gt6TransportNetworks.bootstrap();
         Gt6WorldgenAudit.bootstrap();
-        org.gt6modern.neoforge.worldgen.CustomWorldgenReloadListener.bootstrap();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             Gt6Client.bootstrap(modEventBus);
         }

@@ -32,26 +32,17 @@ class BushBlockEntityTest {
     }
 
     @Test
-    void generatedBlockstateMapsAllAgesIdentitiesAndParentFaces() throws Exception {
+    void generatedBlockstateMapsEveryPersistentAgeToTheExistingModel() throws Exception {
         try (var input = getClass().getClassLoader().getResourceAsStream(
                 "assets/gt6modern/blockstates/bush.json")) {
             var variants = JsonParser.parseString(
                 new String(java.util.Objects.requireNonNull(input).readAllBytes())
             ).getAsJsonObject().getAsJsonObject("variants");
-            var expected = new java.util.TreeSet<String>();
-            for (int age = 0; age < 4; age++) for (boolean attached : new boolean[] {false, true}) {
-                for (String berry : new String[] {"empty", "string", "blueberry", "candleberry", "cranberry",
-                        "currants_black", "currants_white", "currants_red", "blackberry", "raspberry"}) {
-                    for (String facing : new String[] {"down", "up", "north", "south", "west", "east"}) {
-                        String key = "age=" + age + ",attached=" + attached + ",berry=" + berry + ",facing=" + facing;
-                        expected.add(key);
-                        assertEquals("gt6modern:block/tree/bush_" + berry + "_" + age + "_" + (attached ? facing : "core"),
-                            variants.getAsJsonObject(key).get("model").getAsString(), key);
-                    }
-                }
-            }
-            assertEquals(480, expected.size());
-            assertEquals(expected, variants.keySet());
+            assertEquals(Set.of("age=0", "age=1", "age=2", "age=3"), variants.keySet());
+            variants.entrySet().forEach(entry -> assertEquals(
+                "gt6modern:block/bush",
+                entry.getValue().getAsJsonObject().get("model").getAsString()
+            ));
         }
     }
 

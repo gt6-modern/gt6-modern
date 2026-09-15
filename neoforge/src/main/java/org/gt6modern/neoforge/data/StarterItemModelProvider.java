@@ -10,7 +10,6 @@ import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
-import org.gt6modern.core.fluid.CompleteFluidCatalog;
 
 /** Generates non-material inventory models; T110 owns material-form models. */
 public final class StarterItemModelProvider extends ItemModelProvider {
@@ -21,40 +20,17 @@ public final class StarterItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
-        // P12-H02 B2-A (T-H02-10): ITEM-kind form icons moved to
-        // FormIconAssetsProvider (project-original shape + tint rule).
         catalog.activeForms().stream()
             .filter(form -> form.kind() != ContentKind.BLOCK)
-            .filter(form -> form.kind() != ContentKind.ITEM)
             .forEach(form -> withExistingParent(form.registryPath(), mcLoc("item/generated"))
                 .texture("layer0", formTexture(form.kind())));
-        // P12-H02 B2-B (T-H02-11): fixed fluid containers and fluid buckets
-        // moved to FluidContainerIconProvider (shape template x content tint).
-        var fluidCatalog = CompleteFluidCatalog.loadDefault();
-        catalog.standaloneItems().stream()
-            .filter(entry -> fluidCatalog
-                .fixedContainer(org.gt6modern.core.registry.NamespacedId.parse(
-                    "gt6modern:" + entry.registryPath()
-                ))
-                .isEmpty())
-            .forEach(entry -> withExistingParent(
-                entry.registryPath(), mcLoc("item/generated")
-            ).texture("layer0", standaloneTexture(entry.family(), entry.legacyIdentity())));
+        catalog.standaloneItems().forEach(entry -> withExistingParent(
+            entry.registryPath(), mcLoc("item/generated")
+        ).texture("layer0", standaloneTexture(entry.family(), entry.legacyIdentity())));
         Gt6Blocks.catalogTransportBlocks().keySet().forEach(id -> withExistingParent(
             "item/" + id.getPath(), modLoc("block/" + id.getPath())
         ));
-        // P12-G08 S2: bumblebee caste items (placeholder icon; legacy overlay art is a
-        // provenance follow-up).
-        for (String caste : new String[] {"drone", "princess", "queen", "dead"}) {
-            withExistingParent("bumble_" + caste, mcLoc("item/generated"))
-                .texture("layer0", mcLoc("item/honeycomb"));
-        }
-        // P12-G08 S4: comb product items (placeholder icon; legacy comb art is a
-        // provenance follow-up).
-        for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
-            withExistingParent("comb_" + comb.id(), mcLoc("item/generated"))
-                .texture("layer0", mcLoc("item/honeycomb"));
-        }
+        Gt6Items.fluidBuckets().keySet().forEach(this::bucketModel);
         withExistingParent(
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")
@@ -105,4 +81,5 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         withExistingParent(id.getPath(), mcLoc("item/generated"))
             .texture("layer0", mcLoc("item/bucket"));
     }
+
 }

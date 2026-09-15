@@ -155,7 +155,7 @@ class OtherStoneLayerRemainderCatalogTest {
     }
 
     @Test
-    void formerlyDeferredParentMaterialsAndHostIdentitiesAreNowRegistered() {
+    void parentLayerMaterialsAndHostIdentitiesAreNotRegisteredOnCurrentMain() {
         MaterialRegistry registry = StarterMaterials.createRegistry();
         List<MaterialId> requiredMaterials = OtherStoneLayerRemainderCatalog.entries().stream()
             .map(LayerEntry::semanticMaterial)
@@ -173,18 +173,18 @@ class OtherStoneLayerRemainderCatalogTest {
             requiredMaterials
         );
         for (MaterialId material : requiredMaterials) {
-            assertTrue(
+            assertFalse(
                 registry.get(material).isPresent(),
-                () -> "Full layer migration must register its semantic material: " + material
+                () -> "Audit must be revisited after material registration: " + material
             );
         }
 
         var migratedHosts = OverworldStoneLayers.layers().stream()
             .map(layer -> layer.stoneBlock().path())
             .collect(Collectors.toSet());
-        assertTrue(migratedHosts.contains("shale"));
-        assertTrue(migratedHosts.contains("slate"));
-        assertTrue(migratedHosts.contains("quartzite"));
+        assertFalse(migratedHosts.contains("shale"));
+        assertFalse(migratedHosts.contains("slate"));
+        assertFalse(migratedHosts.contains("quartzite"));
     }
 
     @Test

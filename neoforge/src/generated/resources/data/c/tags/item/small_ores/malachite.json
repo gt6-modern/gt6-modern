@@ -3,23 +3,6 @@
     "gt6modern:small_malachite_ore",
     "gt6modern:deepslate_small_malachite_ore",
     "gt6modern:gravel_small_malachite_ore",
-    "gt6modern:sand_small_malachite_ore",
-    "gt6modern:stone_layer_deepslate_stone__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_basalt__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_andesite__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_marble__malachite_small_ore",
-    "gt6modern:stone_layer_limestone__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_limestone__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_diorite__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_shale__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_slate__malachite_small_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__malachite_small_ore"
+    "gt6modern:sand_small_malachite_ore"
   ]
 }

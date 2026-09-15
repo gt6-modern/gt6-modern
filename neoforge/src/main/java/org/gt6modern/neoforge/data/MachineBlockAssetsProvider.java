@@ -15,7 +15,6 @@ import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
-import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /**
@@ -43,32 +42,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             String path = id.getPath(); // e.g. machine/autotool/15001
             writes.add(DataProvider.saveStable(
                 cache,
-                basicProcessingTexture(id) != null
-                    ? facingMachineStateBlockstateJson(id)
-                    : entry.family() == MachineFamily.FLUID_PUMP
-                        ? facingBlockstateJson(id) : blockstateJson(id),
+                blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
             ));
-            if (basicProcessingTexture(id) != null) {
-                String tex = basicProcessingTexture(id);
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    basicMachineJson(tex, false),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + ".json")
-                ));
-                writes.add(DataProvider.saveStable(
-                    cache,
-                    basicMachineJson(tex, true),
-                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
-                        .resolve("models/block").resolve(path + "_active.json")
-                ));
-            } else
             writes.add(DataProvider.saveStable(
                 cache,
-                entry.family() == MachineFamily.FLUID_PUMP ? fluidPumpJson()
-                    : entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
+                entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
                     : entry.legacyId() == 10061 ? pipelineEndpointJson()
                     : Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
@@ -147,163 +127,6 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + texture);
                 face.addProperty("cullface", side);
                 if (!overlay) face.addProperty("tintindex", 0);
-                faces.add(side, face);
-            }
-            element.add("faces", faces); elements.add(element);
-        }
-        root.add("elements", elements);
-        return root;
-    }
-
-    /**
-     * Six-direction facing variants mirroring the reviewed pipeline-endpoint scheme:
-     * the pump model's north face is its legacy front, so horizontal facings rotate
-     * with Y and vertical facings rotate with X. Source: MultiTileEntityPump
-     * (TileEntityBase09FacingSingle) with machines/pump/rotation textures.
-     */
-    static JsonObject facingBlockstateJson(ResourceLocation id) {
-        JsonObject root = new JsonObject();
-        JsonObject variants = new JsonObject();
-        for (String side : List.of("north", "south", "west", "east", "up", "down")) {
-            JsonObject facing = new JsonObject();
-            facing.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
-            switch (side) {
-                case "south" -> facing.addProperty("y", 180);
-                case "west" -> facing.addProperty("y", 270);
-                case "east" -> facing.addProperty("y", 90);
-                case "up" -> facing.addProperty("x", 270);
-                case "down" -> facing.addProperty("x", 90);
-                default -> { }
-            }
-            variants.add("facing=" + side, facing);
-        }
-        root.add("variants", variants);
-        return root;
-    }
-
-    /**
-     * Legacy rotational-pump look: colored base plus static overlay on every face,
-     * from the CC0 machines/pump/rotation set. The animated overlay_active layer is
-     * deferred until the running state has a client-visible blockstate channel.
-     */
-    private static JsonObject fluidPumpJson() {
-        JsonObject root = new JsonObject();
-        root.addProperty("render_type", "minecraft:cutout_mipped");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", "#side");
-        for (String side : List.of("front", "back", "side")) {
-            textures.addProperty(side, "gt6modern:block/machine/fluid_pump/colored/" + side);
-            textures.addProperty("overlay_" + side, "gt6modern:block/machine/fluid_pump/overlay/" + side);
-        }
-        root.add("textures", textures);
-        JsonArray elements = new JsonArray();
-        for (boolean overlay : new boolean[]{false, true}) {
-            JsonObject element = new JsonObject();
-            JsonArray from = new JsonArray(), to = new JsonArray();
-            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
-            element.add("from", from); element.add("to", to);
-            JsonObject faces = new JsonObject();
-            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
-                String texture = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
-                JsonObject face = new JsonObject();
-                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + texture);
-                face.addProperty("cullface", side);
-                faces.add(side, face);
-            }
-            element.add("faces", faces); elements.add(element);
-        }
-        root.add("elements", elements);
-        return root;
-    }
-
-    /**
-     * H03 S8 batch 1: catalog id -> legacy basicmachines texture family, anchored at the
-     * pinned legacy source. Loader_MultiTileEntities.java registers each tier with
-     * {@code NBT_TEXTURE, "<family>"}; MultiTileEntityBasicMachine.java:177-197 maps that
-     * family to machines/basicmachines/<family>/{colored,overlay,overlay_active}/...
-     * Batches: oven 20001-20004, shredder 20011-20014, lathe 20041-20044,
-     * squeezer 20071-20074, centrifuge 20081-20084.
-     */
-    private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
-        Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
-        Map.entry(20011, "shredder"), Map.entry(20012, "shredder"), Map.entry(20013, "shredder"), Map.entry(20014, "shredder"),
-        Map.entry(20041, "lathe"), Map.entry(20042, "lathe"), Map.entry(20043, "lathe"), Map.entry(20044, "lathe"),
-        Map.entry(20071, "squeezer"), Map.entry(20072, "squeezer"), Map.entry(20073, "squeezer"), Map.entry(20074, "squeezer"),
-        Map.entry(20081, "centrifuge"), Map.entry(20082, "centrifuge"), Map.entry(20083, "centrifuge"), Map.entry(20084, "centrifuge")
-    );
-
-    private static String basicProcessingTexture(ResourceLocation id) {
-        String path = id.getPath();
-        String tail = path.substring(path.lastIndexOf('/') + 1);
-        try {
-            return BASIC_PROCESSING_TEXTURES.get(Integer.valueOf(tail));
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
-    /**
-     * Horizontal facing x machine_state variants (D145 channel). The model's north face is
-     * the legacy front texture, so horizontal facings rotate with Y. idle -> overlay,
-     * active -> overlay_active (animated).
-     */
-    static JsonObject facingMachineStateBlockstateJson(ResourceLocation id) {
-        JsonObject root = new JsonObject();
-        JsonObject variants = new JsonObject();
-        for (String facing : List.of("north", "south", "west", "east")) {
-            for (String state : List.of("idle", "active")) {
-                JsonObject variant = new JsonObject();
-                variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath()
-                    + ("idle".equals(state) ? "" : "_active"));
-                switch (facing) {
-                    case "south" -> variant.addProperty("y", 180);
-                    case "west" -> variant.addProperty("y", 270);
-                    case "east" -> variant.addProperty("y", 90);
-                    default -> { }
-                }
-                variants.add("facing=" + facing + ",machine_state=" + state, variant);
-            }
-        }
-        root.add("variants", variants);
-        return root;
-    }
-
-    /**
-     * Legacy basic-machine look (MultiTileEntityBasicMachine): colored base layer plus an
-     * overlay layer on every face. {@code active} swaps the static overlay for the animated
-     * overlay_active front/side strip. The legacy third layer overlay_running is not
-     * ported: D145 exposes exactly two presentation states.
-     */
-    private static JsonObject basicMachineJson(String texture, boolean active) {
-        String base = "gt6modern:block/machine/basicmachines/" + texture + "/";
-        JsonObject root = new JsonObject();
-        root.addProperty("render_type", "minecraft:cutout_mipped");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", base + "colored/front");
-        textures.addProperty("bottom", base + "colored/bottom");
-        textures.addProperty("top", base + "colored/top");
-        textures.addProperty("front", base + "colored/front");
-        textures.addProperty("back", base + "colored/back");
-        textures.addProperty("left", base + "colored/left");
-        textures.addProperty("right", base + "colored/right");
-        for (String side : List.of("bottom", "top", "front", "back", "left", "right")) {
-            textures.addProperty("overlay_" + side, base + (active ? "overlay_active" : "overlay") + "/" + side);
-        }
-        root.add("textures", textures);
-        JsonArray elements = new JsonArray();
-        for (boolean overlay : new boolean[]{false, true}) {
-            JsonObject element = new JsonObject();
-            JsonArray from = new JsonArray(), to = new JsonArray();
-            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
-            element.add("from", from); element.add("to", to);
-            JsonObject faces = new JsonObject();
-            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
-                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
-                    : side.equals("up") ? "top" : side.equals("down") ? "bottom"
-                    : side.equals("east") ? "left" : "right";
-                JsonObject face = new JsonObject();
-                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
-                face.addProperty("cullface", side);
                 faces.add(side, face);
             }
             element.add("faces", faces); elements.add(element);

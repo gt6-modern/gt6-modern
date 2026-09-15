@@ -162,7 +162,6 @@ public final class FluidTapTransfer {
     private static OptionalLong allowedLimit(FluidTapDefinition tap, FluidStack offered) {
         if (!isAllowed(tap, offered)) return OptionalLong.empty();
         if (offered.is(Fluids.LAVA)) return OptionalLong.of(1_000);
-        if (isLegacyWater(offered)) return OptionalLong.of(250);
         OptionalLong materialUnitAmount = materialUnitAmount(offered);
         return materialUnitAmount.isPresent() ? materialUnitAmount : OptionalLong.of(250);
     }
@@ -193,7 +192,6 @@ public final class FluidTapTransfer {
     private static OptionalLong materialUnitAmount(FluidStack stack) {
         return Gt6Fluids.idOf(stack.getFluid())
             .flatMap(id -> CompleteFluidCatalog.loadDefault().get(id))
-            .filter(entry -> !entry.materialId().isBlank())
             .map(entry -> OptionalLong.of(entry.amountPerMaterialUnitMb()))
             .orElseGet(OptionalLong::empty);
     }

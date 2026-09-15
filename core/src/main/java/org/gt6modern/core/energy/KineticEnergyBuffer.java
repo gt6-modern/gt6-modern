@@ -5,7 +5,12 @@ import java.util.Objects;
 import java.util.Optional;
 
 /** Whole-packet KU receiver with explicit packet window, capacity and phase. */
-public final class KineticEnergyBuffer extends AbstractWholePacketEnergyBuffer {
+public final class KineticEnergyBuffer {
+    private final long minimumPacketSize;
+    private final long recommendedPacketSize;
+    private final long maximumPacketSize;
+    private final long capacity;
+    private long storedUnits;
     private KineticPhase lastPhase;
 
     public KineticEnergyBuffer(
@@ -14,8 +19,34 @@ public final class KineticEnergyBuffer extends AbstractWholePacketEnergyBuffer {
         long maximumPacketSize,
         long capacity
     ) {
-        super(minimumPacketSize, recommendedPacketSize, maximumPacketSize, capacity,
-            "Invalid kinetic receiver limits");
+        if (minimumPacketSize <= 0 || recommendedPacketSize < minimumPacketSize
+            || maximumPacketSize < recommendedPacketSize || capacity <= 0) {
+            throw new IllegalArgumentException("Invalid kinetic receiver limits");
+        }
+        this.minimumPacketSize = minimumPacketSize;
+        this.recommendedPacketSize = recommendedPacketSize;
+        this.maximumPacketSize = maximumPacketSize;
+        this.capacity = capacity;
+    }
+
+    public long minimumPacketSize() {
+        return minimumPacketSize;
+    }
+
+    public long recommendedPacketSize() {
+        return recommendedPacketSize;
+    }
+
+    public long maximumPacketSize() {
+        return maximumPacketSize;
+    }
+
+    public long capacity() {
+        return capacity;
+    }
+
+    public long storedUnits() {
+        return storedUnits;
     }
 
     public Optional<KineticPhase> lastPhase() {
@@ -32,22 +63,29 @@ public final class KineticEnergyBuffer extends AbstractWholePacketEnergyBuffer {
         if (packetSize < minimumPacketSize || packetSize > maximumPacketSize) {
             return 0;
         }
-        long accepted = acceptWholePackets(packetSize, packet.packetCount(), simulate);
-        if (!simulate && accepted > 0) {
+        long acceptedPackets = Math.min(
+            packet.packetCount(),
+            (capacity - storedUnits) / packetSize
+        );
+        if (!simulate && acceptedPackets > 0) {
+            storedUnits = Math.addExact(
+                storedUnits,
+                Math.multiplyExact(packetSize, acceptedPackets)
+            );
             lastPhase = KineticPhase.fromSignedSize(packet.signedSize());
         }
-        return accepted;
+        return acceptedPackets;
     }
 
     public boolean consumeExact(long requestedUnits, boolean simulate) {
         if (requestedUnits <= 0) {
             throw new IllegalArgumentException("Consumed KU must be positive");
         }
-        if (!hasUnits(requestedUnits)) {
+        if (storedUnits < requestedUnits) {
             return false;
         }
         if (!simulate) {
-            removeUnits(requestedUnits);
+            storedUnits -= requestedUnits;
         }
         return true;
     }
@@ -73,7 +111,7 @@ public final class KineticEnergyBuffer extends AbstractWholePacketEnergyBuffer {
                 "Unsupported energy family for KU buffer: " + snapshot.energyType()
             );
         }
-        if (snapshot.storedUnits() > capacityUnits()) {
+        if (snapshot.storedUnits() > capacity) {
             throw new IllegalArgumentException(
                 "Saved KU exceeds receiver capacity: " + snapshot.storedUnits()
             );

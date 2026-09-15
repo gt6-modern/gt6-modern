@@ -15,9 +15,9 @@ import org.junit.jupiter.api.Test;
 
 /**
  * T127G task 6 (D092) + task 11 (D098) + the stone-site material slice: the
- * 99 Overworld unconditional
+ * 91 Overworld unconditional
  * small-ore definitions (37 fixed registrations of Loader_Worldgen.java
- * L800-L835, L848 plus the L875 nikolite entry and the 61 registered
+ * L800-L835, L848 plus the L875 nikolite entry and the 53 registered
  * GEN_GEMS loop expansions of L878) locked
  * verbatim with the D092
  * Y remap, plus the per-chunk planning semantics.

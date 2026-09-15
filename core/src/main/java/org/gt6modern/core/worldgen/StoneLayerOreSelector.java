@@ -50,46 +50,16 @@ import org.gt6modern.core.material.MaterialId;
  * D095. Task 9 (D096) fills the interior branch: the migrated inline
  * in-layer tables run exactly like the legacy {@code tScan[3].mOres}
  * iteration (wide-window small/normal decision, no band-edge rule);
- * P12-G04 supplies every clean-install inline table. Source shares without
- * inline sites keep empty tables and fall through to stone replacement.</p>
+ * entries without migrated sites keep empty tables and fall through to
+ * stone replacement.</p>
  */
 public final class StoneLayerOreSelector {
     private StoneLayerOreSelector() {
     }
 
-    /** Exact source-share window; material identity is used only for interface table lookup. */
-    public static Optional<OreChoice> selectWindow(boolean deepslateSites,
-        StoneLayerWindow.Slot[] window, List<StoneLayerOreSite> inlineSites, int y,
-        Predicate<StoneLayerBiomeGroup> biomeMatches, Random random, OrePlacement placement) {
-        return selectWindow(deepslateSites, window, inlineSites, y, biomeMatches,
-            random, placement, StoneLayerOreSettings.DEFAULT);
-    }
-
-    public static Optional<OreChoice> selectWindow(boolean deepslateSites,
-        StoneLayerWindow.Slot[] window, List<StoneLayerOreSite> inlineSites, int y,
-        Predicate<StoneLayerBiomeGroup> biomeMatches, Random random, OrePlacement placement,
-        StoneLayerOreSettings settings) {
-        boolean wideSame = !StoneLayerWindow.different(window[0], window[6]);
-        if (deepslateSites) {
-            var selected = runSites(settings.deepslateSites(), wideSame, false,
-                y, biomeMatches, random, placement);
-            if (selected.isPresent()) return selected;
-        }
-        if (!StoneLayerWindow.different(window[1], window[5])) {
-            return runSites(inlineSites, wideSame, false, y, biomeMatches, random, placement);
-        }
-        return runSites(settings.interfaceSites(window[5].material(), window[1].material()),
-            wideSame, true, y, biomeMatches, random, placement);
-    }
-
     /** The host-side placement callback; false = placement failed, keep iterating. */
     public interface OrePlacement {
         boolean place(MaterialId material, boolean small);
-
-        /** Site-aware runtime path; old callers keep material-only behavior. */
-        default boolean place(StoneLayerOreSite site, boolean small) {
-            return place(site.material(), small);
-        }
     }
 
     /** The outcome of a successful selection. */
@@ -137,7 +107,8 @@ public final class StoneLayerOreSelector {
             // DEEPSLATE and rock identities).
             Optional<OreChoice> deepslate = runSites(
                 StoneLayerOreTables.DEEPSLATE_SITES,
-                layerAtMinus3.equals(layerAtPlus3),
+                layerAtMinus3,
+                layerAtPlus3,
                 false,
                 y,
                 biomeMatches,
@@ -153,10 +124,11 @@ public final class StoneLayerOreSelector {
         if (layerAtPlus2.equals(layerAtMinus2)) {
             // Interior of a stratum: the inline table of the current layer
             // (legacy WorldgenStoneLayers.java L152-L157; the migrated
-            // source tables; bare source entries have no inline sites).
+            // task-9 tables, empty for the task-7 bare entries).
             return runSites(
                 inlineSites,
-                layerAtMinus3.equals(layerAtPlus3),
+                layerAtMinus3,
+                layerAtPlus3,
                 false,
                 y,
                 biomeMatches,
@@ -168,13 +140,13 @@ public final class StoneLayerOreSelector {
         if (sites.isEmpty()) {
             return Optional.empty();
         }
-        return runSites(sites, layerAtMinus3.equals(layerAtPlus3), true,
-            y, biomeMatches, random, placement);
+        return runSites(sites, layerAtMinus3, layerAtPlus3, true, y, biomeMatches, random, placement);
     }
 
     private static Optional<OreChoice> runSites(
         List<StoneLayerOreSite> sites,
-        boolean wideSame,
+        MaterialId layerAtMinus3,
+        MaterialId layerAtPlus3,
         boolean interfaceSet,
         int y,
         Predicate<StoneLayerBiomeGroup> biomeMatches,
@@ -195,10 +167,10 @@ public final class StoneLayerOreSelector {
                 && site.biomes().stream().noneMatch(biomeMatches)) {
                 continue;
             }
-            boolean small = site.explicitBlock().isEmpty() && (interfaceSet
+            boolean small = interfaceSet
                 ? (site.isBandEdge(y) || random.nextBoolean())
-                : !wideSame);
-            if (placement.place(site, small)) {
+                : !layerAtPlus3.equals(layerAtMinus3);
+            if (placement.place(site.material(), small)) {
                 return Optional.of(new OreChoice(
                     site.material(), small, site.generateIndicators()
                 ));

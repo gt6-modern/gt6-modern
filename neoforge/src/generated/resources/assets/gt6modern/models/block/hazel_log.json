@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "end": "gt6modern:block/tree/log_top_hazel",
-    "side": "gt6modern:block/tree/log_side_hazel"
+    "all": "minecraft:block/oak_log"
   }
 }

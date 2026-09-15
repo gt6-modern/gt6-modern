@@ -2,8 +2,6 @@
   "values": [
     "gt6modern:gravel_small_wolframite_ore",
     "gt6modern:sand_small_wolframite_ore",
-    "gt6modern:netherrack_small_wolframite_ore",
-    "gt6modern:stone_layer_limestone__wolframite_small_ore",
-    "gt6modern:stone_layer_deepslate_limestone__wolframite_small_ore"
+    "gt6modern:netherrack_small_wolframite_ore"
   ]
 }

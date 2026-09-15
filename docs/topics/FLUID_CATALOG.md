@@ -16,26 +16,6 @@ useful as provenance for its first recipe/machine consumers. Its four-fluid
 scope limit and provisional adapter density/viscosity values are historical;
 the generated T127C catalog is authoritative for current runtime properties.
 
-## D072 / D080 material-volume correction (2026-09-09)
-
-The earlier generator incorrectly interpreted the material-volume constant
-`CS.L` as 1000. This was a porting error, not an approved normalization or a
-new balance rule: pinned `CS.java:129` defines `L = 144`. `FL.java:1074–1085`
-uses L for default molten registrations, 8L for vapour and L² for plasma;
-ordinary liquid/gas factories still default to 1000 mB. Explicit registrations
-remain authoritative, including alumina 504 mB, C-Foam 100 mB and ordinary
-distilled water 1000 mB. The three dye families and explicit L-valued fluids
-retain the actual L expression. Fixed bottles remain 250 mB and buckets 1000 mB.
-
-D080's blanket “1000 for every fluid in this batch” claim is superseded:
-material-state calls use each fluid's registered amount per material unit,
-whereas literal `FL.make` amounts are unchanged. The necessary existing
-chemistry corrections are only Chem.java:156 and 179–181 (four recipes,
-thirteen amount fields). Mercury washing at Ores.java:423–424 likewise reads
-the registered mercury amount for U and ceil(U/9); the separate centrifuge
-byproduct rule retains ceil(per-unit/72) before multiplying the output count.
-The formal generators, not hand-edited output catalogs, apply these changes.
-
 ## Phase 6 starter slice
 
 Phase 6 adds only the four identities required by an inspected machine output

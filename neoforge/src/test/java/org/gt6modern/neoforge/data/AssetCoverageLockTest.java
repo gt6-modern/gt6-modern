@@ -52,7 +52,6 @@ class AssetCoverageLockTest {
         putAll(blocks, "bedrockOreFloorBlocks", Gt6Blocks.bedrockOreFloorBlocks());
         putAll(blocks, "oreBlocks", Gt6Blocks.oreBlocks());
         putAll(blocks, "stoneLayerBlocks", Gt6Blocks.stoneLayerBlocks());
-        putAll(blocks, "stoneLayerOreBlocks", Gt6Blocks.stoneLayerOreBlocks());
         putAll(blocks, "decorBlocks", Gt6Blocks.decorBlocks());
         putAll(blocks, "fluidBodyBlocks", Gt6Blocks.fluidBodyBlocks());
         putAll(blocks, "surfaceWaterBlocks", Gt6Blocks.surfaceWaterBlocks());
@@ -98,7 +97,6 @@ class AssetCoverageLockTest {
         Map<String, String> blocks = new LinkedHashMap<>();
         putAll(blocks, "blocks", Gt6Blocks.oreBlocks());
         putAll(blocks, "blocks", Gt6Blocks.stoneLayerBlocks());
-        putAll(blocks, "blocks", Gt6Blocks.stoneLayerOreBlocks());
         putAll(blocks, "blocks", Gt6Blocks.decorBlocks());
         putAll(blocks, "blocks", Gt6Blocks.fluidBodyBlocks());
         putAll(blocks, "blocks", Gt6Blocks.surfaceWaterBlocks());
