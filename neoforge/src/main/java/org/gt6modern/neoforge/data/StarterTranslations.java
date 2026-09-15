@@ -2740,6 +2740,7 @@ public final class StarterTranslations {
                     "GT6 Modern language resources are active."
                 );
                 addMachineTranslations(translations, locale);
+                addBumbleTranslations(translations, locale);
             }
             case ZH_CN -> {
                 translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s 旋转轴");
@@ -2950,7 +2951,7 @@ public final class StarterTranslations {
                     "GT6 Modern 语言资源已启用。"
                 );
                 addMachineTranslations(translations, locale);
-        addBumbleTranslations(translations, locale);
+                addBumbleTranslations(translations, locale);
             }
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         }
@@ -3390,4 +3391,88 @@ public final class StarterTranslations {
             }
         }
     }
+
+    private static final Map<Integer, String> ZH_CN_BUMBLE_SPECIES_NAMES = Map.ofEntries(
+        Map.entry(0, "野生熊蜂"),
+        Map.entry(10, "圈养熊蜂"),
+        Map.entry(20, "普通熊蜂"),
+        Map.entry(30, "培育熊蜂"),
+        Map.entry(100, "冲浪熊蜂"),
+        Map.entry(110, "游泳熊蜂"),
+        Map.entry(120, "潜水熊蜂"),
+        Map.entry(130, "深海熊蜂"),
+        Map.entry(200, "学徒熊蜂"),
+        Map.entry(210, "魔术师熊蜂"),
+        Map.entry(220, "巫师熊蜂"),
+        Map.entry(230, "邓布熊蜂"),
+        Map.entry(300, "下界熊蜂"),
+        Map.entry(310, "地狱熊蜂"),
+        Map.entry(320, "小恶魔熊蜂"),
+        Map.entry(330, "恶魔熊蜂"),
+        Map.entry(400, "末地熊蜂"),
+        Map.entry(410, "虚空熊蜂"),
+        Map.entry(420, "异化熊蜂"),
+        Map.entry(430, "虚无熊蜂"),
+        Map.entry(500, "石化熊蜂"),
+        Map.entry(510, "摇滚熊蜂"),
+        Map.entry(520, "硬摇滚熊蜂"),
+        Map.entry(530, "猫王蜂"),
+        Map.entry(600, "丛林熊蜂"),
+        Map.entry(610, "丛林熊蜂（T2）"),
+        Map.entry(620, "丛林熊蜂（T3）"),
+        Map.entry(630, "泰山蜂"),
+        Map.entry(700, "霜冻熊蜂"),
+        Map.entry(710, "北极熊蜂"),
+        Map.entry(720, "精灵蜂"),
+        Map.entry(730, "圣诞蜂"),
+        Map.entry(800, "蘑菇蜂"),
+        Map.entry(810, "蟾蜍蜂"),
+        Map.entry(820, "马里奥蜂"),
+        Map.entry(830, "桃子蜂"),
+        Map.entry(900, "沙地熊蜂"),
+        Map.entry(910, "沙地熊蜂（T2）"),
+        Map.entry(920, "沙地熊蜂（T3）"),
+        Map.entry(930, "邦博蜂"),
+        Map.entry(10000, "创造熊蜂"),
+        Map.entry(10010, "建筑师蜂"),
+        Map.entry(10020, "石匠蜂"),
+        Map.entry(10030, "光明会蜂"),
+        Map.entry(10100, "工业熊蜂"),
+        Map.entry(10110, "监工蜂"),
+        Map.entry(10120, "大亨蜂"),
+        Map.entry(10130, "垄断蜂"),
+        Map.entry(10200, "骑士蜂"),
+        Map.entry(10210, "殖民蜂"),
+        Map.entry(10220, "皇室熊蜂"),
+        Map.entry(10230, "君主蜂"),
+        Map.entry(10300, "哥特蜂"),
+        Map.entry(10310, "神秘学蜂"),
+        Map.entry(10320, "反基督蜂"),
+        Map.entry(10330, "撒旦熊蜂"),
+        Map.entry(10400, "健忘熊蜂"),
+        Map.entry(10410, "失忆熊蜂"),
+        Map.entry(10420, "阿尔茨海默蜂"),
+        Map.entry(10430, "黑衣蜂"),
+        Map.entry(10500, "列兵蜂"),
+        Map.entry(10510, "中尉蜂"),
+        Map.entry(10520, "上校蜂"),
+        Map.entry(10530, "将军蜂"),
+        Map.entry(20000, "炽焰熊蜂"),
+        Map.entry(20010, "燃烧熊蜂"),
+        Map.entry(20020, "特兰陀蜂"),
+        Map.entry(20030, "烈焰兵蜂"),
+        Map.entry(20100, "暴雪熊蜂"),
+        Map.entry(20110, "冰冻熊蜂"),
+        Map.entry(20120, "弗里兹先生蜂"),
+        Map.entry(20130, "冰霜兵蜂"),
+        Map.entry(20200, "闪电熊蜂"),
+        Map.entry(20210, "风暴熊蜂"),
+        Map.entry(20220, "安昂蜂"),
+        Map.entry(20230, "气流兵蜂"),
+        Map.entry(20300, "玄武熊蜂"),
+        Map.entry(20310, "地震熊蜂"),
+        Map.entry(20320, "大地蜂"),
+        Map.entry(20330, "大地兵蜂")
+    );
+
 }

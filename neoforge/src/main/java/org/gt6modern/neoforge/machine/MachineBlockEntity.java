@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -70,6 +71,14 @@ public final class MachineBlockEntity extends BlockEntity {
     private SensorRuntime sensor;
     /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
     private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
+    /**
+     * H03 S2: last visual state this server shell computed. Client shells mirror the
+     * synced value in {@link #clientVisualState} instead.
+     */
+    private MachineVisualState visualState = MachineVisualState.IDLE;
+    private MachineVisualState clientVisualState = MachineVisualState.IDLE;
+    /** H03 S2: per-machine declaration hook; set by the runtime that owns "running". */
+    private java.util.function.Supplier<MachineVisualState> visualStateSource;
 
     private static volatile AttachmentRegistry sharedAttachmentRegistry;
 
@@ -307,6 +316,53 @@ public final class MachineBlockEntity extends BlockEntity {
         return true;
     }
 
+    /**
+     * H03 S2: declares where this machine's visual state comes from. The supplier runs
+     * once per server tick; family runtimes that mean "running" register themselves,
+     * otherwise the built-in basic-processing projection (or IDLE) applies.
+     */
+    public void setVisualStateSource(java.util.function.Supplier<MachineVisualState> source) {
+        this.visualStateSource = java.util.Objects.requireNonNull(source, "source");
+    }
+
+    /** Server: freshly computed state. Client: last value synced through the update tag. */
+    public MachineVisualState visualState() {
+        return getLevel() != null && getLevel().isClientSide
+            ? clientVisualState : computeVisualState();
+    }
+
+    /** Package-visible client mirror (mirrors the BronzeSteamEngine test accessor). */
+    MachineVisualState synchronizedVisualState() {
+        return clientVisualState;
+    }
+
+    private MachineVisualState computeVisualState() {
+        if (visualStateSource != null) return visualStateSource.get();
+        if (basicProcessing != null) {
+            return MachineVisualState.fromProcessing(basicProcessing.state().phase());
+        }
+        return MachineVisualState.IDLE;
+    }
+
+    /**
+     * H03 S2: pushes the computed visual state to clients. Two channels, mirroring the
+     * reviewed Crusher/SteamEngine pattern: the {@code machine_state} blockstate property
+     * (drives model variants) and the BE update tag (for consumers reading data instead
+     * of blockstates). Only a real change writes the world.
+     */
+    void syncVisualState(Level level) {
+        visualState = computeVisualState();
+        BlockState state = getBlockState();
+        if (state.hasProperty(MachineBlock.VISUAL_STATE)
+            && state.getValue(MachineBlock.VISUAL_STATE) != visualState) {
+            level.setBlock(
+                getBlockPos(),
+                state.setValue(MachineBlock.VISUAL_STATE, visualState),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS
+            );
+        }
+    }
+
     public static void serverTick(
         Level level,
         BlockPos pos,
@@ -314,6 +370,7 @@ public final class MachineBlockEntity extends BlockEntity {
         MachineBlockEntity blockEntity
     ) {
         blockEntity.tickServer(level);
+        blockEntity.syncVisualState(level);
     }
 
     private void tickServer(Level level) {
@@ -499,6 +556,27 @@ public final class MachineBlockEntity extends BlockEntity {
         if (raw == null || raw.isBlank()) return EnergyTypeId.gt6Modern("heat");
         EnergyTypeId mapped = ENERGY_SYMBOLS.get(raw.toUpperCase(Locale.ROOT));
         return mapped != null ? mapped : EnergyTypeId.gt6Modern(raw.toLowerCase(Locale.ROOT));
+    }
+
+    private static final String VISUAL_STATE_NBT = "gt6modern_visual_state";
+
+    /** H03 S2: chunk-sync/initial payload carries the generic visual state. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        // Server shells compute fresh so a never-ticked BE still reports its current state.
+        tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
