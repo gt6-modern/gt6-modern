@@ -225,6 +225,27 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.STATELESS_ATTACHMENT,
             CATALOG_BLOCK_RATIONALE
         ));
+        // P12-G08 S4: the two Bumbliary machine BlockItems are stateless; all machine
+        // state is BlockEntity-owned (the legacy machine consumes no energy).
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.BUMBLIARY_ID,
+            ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+            MACHINE_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.BUMBLIARY_ADVANCED_ID,
+            ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+            MACHINE_RATIONALE
+        ));
+        // P12-G08 S4: comb products are stateless standalone items.
+        for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
+            declarations.add(new ItemStateDeclaration(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "comb_" + comb.id()),
+                ItemStateOwnership.STATELESS_STANDALONE,
+                CATALOG_STANDALONE_RATIONALE
+            ));
+        }
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
         for (ItemStateDeclaration declaration : declarations) {

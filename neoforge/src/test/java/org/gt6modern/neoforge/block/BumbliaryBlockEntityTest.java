@@ -1,0 +1,175 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.block;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import org.gt6modern.core.bee.BumbleGenes;
+import org.gt6modern.core.bee.BumbleMeta;
+import org.gt6modern.core.bee.BumbliaryInventory;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.Gt6BumbleCombs;
+import org.gt6modern.neoforge.registration.Gt6BumbleItems;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
+import org.gt6modern.neoforge.registration.Gt6Menus;
+import org.junit.jupiter.api.Test;
+
+/** NeoForge behavior lock for the Bumbliary machines (legacy MTE 32741 / 32007 lane). */
+class BumbliaryBlockEntityTest {
+
+    private static final BumbleGenes GENES = new BumbleGenes(
+        0.2F, 0.8F, 250, 350, 3, 10000, 100, 2400,
+        true, true, true, true, true, true);
+
+    private BumbliaryBlockEntity basic() {
+        return new BumbliaryBlockEntity(BlockPos.ZERO,
+            Gt6Blocks.BUMBLIARY.get().defaultBlockState());
+    }
+
+    private BumbliaryBlockEntity advanced() {
+        return new BumbliaryBlockEntity(BlockPos.ZERO,
+            Gt6Blocks.BUMBLIARY_ADVANCED.get().defaultBlockState());
+    }
+
+    private static RegistryAccess registries() {
+        return RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    }
+
+    private static ItemStack beeStack(org.gt6modern.core.bee.BumbleBee bee) {
+        return new BumbliaryInventoryAdapter(
+            new net.neoforged.neoforge.items.ItemStackHandler(36), new java.util.Random())
+            .stack(bee, 1);
+    }
+
+    @Test
+    void machineIdentityOwnsBothVariantsAndOneBlockEntityType() {
+        assertEquals("gt6modern:bumbliary",
+            BuiltInRegistries.BLOCK.getKey(Gt6Blocks.BUMBLIARY.get()).toString());
+        assertEquals("gt6modern:bumbliary_advanced",
+            BuiltInRegistries.BLOCK.getKey(Gt6Blocks.BUMBLIARY_ADVANCED.get()).toString());
+        assertTrue(Gt6BlockEntities.BUMBLIARY.get().getValidBlocks()
+            .contains(Gt6Blocks.BUMBLIARY.get()));
+        assertTrue(Gt6BlockEntities.BUMBLIARY.get().getValidBlocks()
+            .contains(Gt6Blocks.BUMBLIARY_ADVANCED.get()));
+        assertTrue(BuiltInRegistries.MENU.containsKey(BuiltInRegistries.MENU.getKey(
+            Gt6Menus.BUMBLIARY.get())));
+        assertFalse(basic().advanced());
+        assertTrue(advanced().advanced());
+        assertEquals(36, basic().inventory().getSlots());
+    }
+
+    @Test
+    void adapterRoundTripsBeeAndCombSlots() {
+        BumbliaryBlockEntity be = basic();
+        BumbliaryInventoryAdapter adapter = new BumbliaryInventoryAdapter(
+            be.inventory(), new java.util.Random());
+
+        BumbliaryInventory source = new BumbliaryInventory();
+        var queen = new org.gt6modern.core.bee.BumbleBee(
+            0, BumbleMeta.QUEEN, true, GENES);
+        var drone = new org.gt6modern.core.bee.BumbleBee(
+            10, BumbleMeta.DRONE, false, GENES);
+        var dead = new org.gt6modern.core.bee.BumbleBee(
+            20, BumbleMeta.DEAD, false, GENES);
+        source.setRoyal(queen);
+        source.insertDrone(drone, 5);
+        source.insertDead(dead, 1);
+        source.insertComb(org.gt6modern.core.bee.BumbleComb.HONEY, 3);
+
+        adapter.write(source);
+        assertEquals(queen, adapter.read().royal());
+        ItemStack royalStack = be.inventory().getStackInSlot(BumbliaryInventory.SLOT_ROYAL);
+        assertTrue(royalStack.getItem() instanceof org.gt6modern.neoforge.item.bumble.BumbleBeeItem);
+        assertEquals(0, (int) royalStack.get(Gt6DataComponents.BUMBLE_SPECIES.get()));
+
+        BumbliaryInventory restored = adapter.read();
+        var droneStack = restored.dedicatedDrone().get(0);
+        assertEquals(drone, droneStack.bee());
+        assertEquals(5, droneStack.count());
+        assertEquals(dead, restored.deadSlots().get(0).bee());
+        assertEquals(org.gt6modern.core.bee.BumbleComb.HONEY,
+            restored.combSlots().get(0).comb());
+        assertEquals(3, restored.combSlots().get(0).count());
+    }
+
+    @Test
+    void adapterFallsBackToOutsiderPlainsGenesForUnlabeledBees() {
+        BumbliaryBlockEntity be = basic();
+        ItemStack drone = new ItemStack(Gt6BumbleItems.DRONE.get());
+        drone.set(Gt6DataComponents.BUMBLE_SPECIES.get(), 0);
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_DRONE, drone);
+        BumbliaryInventory inv = new BumbliaryInventoryAdapter(
+            be.inventory(), new java.util.Random()).read();
+        org.junit.jupiter.api.Assertions.assertNotNull(inv.dedicatedDrone().get(0));
+        org.junit.jupiter.api.Assertions.assertNotNull(
+            inv.dedicatedDrone().get(0).bee().genes());
+    }
+
+    @Test
+    void persistenceRoundTripKeepsCountersAndInventory() {
+        RegistryAccess access = registries();
+        BumbliaryBlockEntity source = basic();
+        source.machineState().setLife(2400);
+        source.machineState().setBreedingCountDown(600);
+        source.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(0, BumbleMeta.QUEEN, false, GENES)));
+
+        CompoundTag saved = new CompoundTag();
+        source.saveAdditional(saved, access);
+        BumbliaryBlockEntity restored = basic();
+        restored.loadAdditional(saved, access);
+        assertEquals(2400, restored.machineState().life());
+        assertEquals(600, restored.machineState().breedingCountDown());
+        assertTrue(restored.inventory()
+            .getStackInSlot(BumbliaryInventory.SLOT_ROYAL)
+            .is(Gt6BumbleItems.QUEEN.get()));
+
+        CompoundTag malformed = new CompoundTag();
+        CompoundTag data = new CompoundTag();
+        data.putInt("schema", 99);
+        malformed.put("gt6modern_bumbliary", data);
+        BumbliaryBlockEntity rejected = basic();
+        rejected.loadAdditional(malformed, access);
+        assertTrue(rejected.inventory().getStackInSlot(0).isEmpty());
+        assertEquals(0, rejected.machineState().life());
+    }
+
+    @Test
+    void angerUsesLegacyCooldownsPerVariant() {
+        BumbliaryBlockEntity basic = basic();
+        basic.angerByPlayer();
+        assertEquals(6000, basic.machineState().breedingCountDown());
+        BumbliaryBlockEntity adv = advanced();
+        adv.angerByPlayer();
+        assertEquals(1200, adv.machineState().breedingCountDown());
+    }
+
+    @Test
+    void breakContentsKillLivingBees() {
+        BumbliaryBlockEntity be = basic();
+        be.inventory().setStackInSlot(BumbliaryInventory.SLOT_ROYAL,
+            beeStack(new org.gt6modern.core.bee.BumbleBee(0, BumbleMeta.QUEEN, false, GENES)));
+        var dropped = be.breakContents();
+        assertEquals(1, dropped.size());
+        assertTrue(dropped.get(0).is(Gt6BumbleItems.DEAD.get()));
+    }
+
+    @Test
+    void combItemsFollowTheLegacyFamilyTable() {
+        assertEquals(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.HONEY),
+            Gt6BumbleCombs.itemForMeta(0 + BumbleMeta.QUEEN));
+        assertEquals(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.WATER),
+            Gt6BumbleCombs.itemForMeta(100 + BumbleMeta.QUEEN));
+        assertEquals(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.MILITARY),
+            Gt6BumbleCombs.itemForMeta(10500 + BumbleMeta.QUEEN));
+        assertEquals(Gt6BumbleCombs.item(org.gt6modern.core.bee.BumbleComb.CRYO),
+            Gt6BumbleCombs.itemForMeta(20100 + BumbleMeta.QUEEN));
+    }
+}
