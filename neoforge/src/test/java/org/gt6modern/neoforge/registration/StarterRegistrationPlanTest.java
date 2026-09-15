@@ -23,8 +23,9 @@ class StarterRegistrationPlanTest {
     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
 
-        assertEquals(1535, entries.size());
-        assertEquals(1535, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+        // Eleven new site materials each expose the seven approved ore/dust forms.
+        assertEquals(1535 + 11 * 7 + 8 /* P12-F03: sluice_sand + stone dust-form variants (dust, small_dust, tiny_dust, block_dust each) */ + 10 * 4 /* P12-F03 salt-family dust variants */, entries.size());
+        assertEquals(1535 + 11 * 7 + 8 /* P12-F03: sluice_sand + stone dust-form variants (dust, small_dust, tiny_dust, block_dust each) */ + 10 * 4 /* P12-F03 salt-family dust variants */, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
         assertEquals(
             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
             entries.stream().map(entry -> entry.itemId().toString()).toList()

@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -49,7 +50,7 @@ class ReviewedContentGeneratorTest {
             "batch-002-ore-processing",
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
-        assertEquals(3, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        assertEquals(5, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
         assertEquals(
             "batch-003-chem-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
@@ -64,10 +65,10 @@ class ReviewedContentGeneratorTest {
         );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(123, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(131, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005.
-        assertEquals(8, manifest.get("batchCount").getAsInt());
+        assertEquals(10, manifest.get("batchCount").getAsInt());
         assertEquals(27, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(2, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
@@ -95,10 +96,18 @@ class ReviewedContentGeneratorTest {
             manifest.getAsJsonArray("batchIds").get(6).getAsString()
         );
         assertEquals(
-            "batch-014-handler-rules",
+            "batch-008-electrolyzer-water",
             manifest.getAsJsonArray("batchIds").get(7).getAsString()
         );
-        assertEquals(38, manifest.get("handlerRuleCount").getAsInt());
+        assertEquals(
+            "batch-009-sluice-juice-processing",
+            manifest.getAsJsonArray("batchIds").get(8).getAsString()
+        );
+        assertEquals(
+            "batch-014-handler-rules",
+            manifest.getAsJsonArray("batchIds").get(9).getAsString()
+        );
+        assertEquals(45, manifest.get("handlerRuleCount").getAsInt());
         assertEquals(1, manifest.getAsJsonArray("handlerRuleBatchIds").size());
         assertEquals("batch-014-handler-rules",
             manifest.getAsJsonArray("handlerRuleBatchIds").get(0).getAsString());
@@ -485,6 +494,11 @@ class ReviewedContentGeneratorTest {
         assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.KINETIC_ROTATION, 64"));
         assertTrue(fluidRecipesJava.contains("StarterEnergyTypes.HEAT, 16"));
 
+        // t94/t95 regression lock: every item output declared in a reviewed
+        // fluid batch MUST appear in the generated source (the same-shape
+        // silent-drop bug found in review round 1).
+        assertBatchItemOutputsReachGeneratedSource(reviewed, fluidRecipesJava);
+
         // A fluid recipe without legacy provenance is rejected, never guessed.
         JsonObject batch = JsonParser.parseString(Files.readString(
             reviewed.resolve("batch-003-chem-fluids.json"), StandardCharsets.UTF_8
@@ -509,7 +523,7 @@ class ReviewedContentGeneratorTest {
         )).getAsJsonObject();
         batch2.getAsJsonArray("fluidRecipes").get(0).getAsJsonObject()
             .getAsJsonArray("fluidInputs").get(0).getAsJsonObject()
-            .addProperty("fluid", "minecraft:water");
+            .addProperty("fluid", "minecraft:lava");
         batch2.addProperty("batchId", "batch-005-broken-fluid-id");
         Files.writeString(
             reviewed.resolve("batch-005-broken-fluid-id.json"),
@@ -682,5 +696,35 @@ class ReviewedContentGeneratorTest {
             IllegalArgumentException.class,
             () -> ReviewedContentGenerator.generate(root, root.resolve("migration/reviewed"))
         );
+    }
+    /**
+     * t94 regression guard: for every reviewed fluid batch with item outputs,
+     * the generated fluid-recipe source must carry the matching stack(...) and
+     * chance emissions - declared-but-dropped fields cannot pass silently.
+     */
+    private static void assertBatchItemOutputsReachGeneratedSource(
+        Path reviewed, String fluidRecipesJava
+    ) throws IOException {
+        Path batchFile = reviewed.resolve("batch-009-sluice-juice-processing.json");
+        if (!java.nio.file.Files.exists(batchFile)) {
+            return;
+        }
+        JsonObject batch = JsonParser.parseString(
+            Files.readString(batchFile, StandardCharsets.UTF_8)
+        ).getAsJsonObject();
+        for (JsonElement element : batch.getAsJsonArray("fluidRecipes")) {
+            JsonObject recipe = element.getAsJsonObject();
+            if (!recipe.has("item_outputs")) {
+                continue;
+            }
+            for (JsonElement outputElement : recipe.getAsJsonArray("item_outputs")) {
+                JsonObject output = outputElement.getAsJsonObject();
+                String expected = "stack(materials, forms, " + '"' + output.get("material").getAsString() + '"' + ", " + '"' + output.get("form").getAsString() + '"' + ", " + output.get("count").getAsString() + ");";
+                assertTrue(
+                    fluidRecipesJava.contains(expected),
+                    "item output dropped from generated source: " + expected
+                );
+            }
+        }
     }
 }

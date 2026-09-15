@@ -759,7 +759,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/hydrosulfuric_acid"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 1000), new FluidVolume(FluidId.parse("gt6modern:molten_sulfur"), 500)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 1000), new FluidVolume(FluidId.parse("gt6modern:molten_sulfur"), 72)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:hydrosulfuric_acid"), 1500)),
                 24,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
@@ -1065,8 +1065,8 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/uranium_235_from_u235f4"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 2000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235_tetrafluoride"), 5000)),
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 6000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235"), 1000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 288), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235_tetrafluoride"), 720)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 864), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235"), 144)),
                 112,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
@@ -1074,8 +1074,8 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/uranium_238_from_u238f4"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 2000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_238_tetrafluoride"), 5000)),
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 6000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 1000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 288), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_238_tetrafluoride"), 720)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 864), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 144)),
                 112,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
@@ -1083,8 +1083,8 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/uranium_from_uf4"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 2000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_tetrafluoride"), 5000)),
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 6000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 1000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 288), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_tetrafluoride"), 720)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 864), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 144)),
                 112,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),

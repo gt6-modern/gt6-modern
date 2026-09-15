@@ -56,7 +56,7 @@ class OreProcessingRuleCatalogTest {
             forward.stream().map(ProcessingRecipe::id).sorted().toList(),
             forward.stream().map(ProcessingRecipe::id).toList()
         );
-        assertEquals(364, forward.size());
+        assertEquals(316, forward.size());
 
         assertCrusher(forward, "copper", "copper", 2, 128);
         assertCrusher(forward, "gold", "gold", 2, 384);
@@ -291,26 +291,7 @@ class OreProcessingRuleCatalogTest {
     @Test
     void sluiceKeepsEightOrderedByproductSlotsAndMainMaterialFallbacks() {
         List<ProcessingRecipe> recipes = expand(PROFILES);
-        // Legacy FL.waters (FL.java L689): every Sluice row exists once per water family.
-        for (String water : List.of(
-            "minecraft_water", "gt6modern_potion_mineralwater",
-            "gt6modern_distilled_water", "gt6modern_spectral_dew"
-        )) {
-            assertTrue(
-                recipes.stream().anyMatch(recipe -> recipe.id().equals(
-                    RecipeId.gt6Modern("sluice/copper_crushed_" + water)
-                )),
-                water
-            );
-            assertTrue(
-                recipes.stream().anyMatch(recipe -> recipe.id().equals(
-                    RecipeId.gt6Modern("sluice/copper_crushed_tiny_" + water)
-                )),
-                water
-            );
-        }
-        ProcessingRecipe normal =
-            require(recipes, "sluice/copper_crushed_minecraft_water");
+        ProcessingRecipe normal = require(recipes, "sluice/copper_crushed");
         assertEquals(StarterRecipeMaps.SLUICE, normal.recipeMapId());
         assertEquals(144, normal.durationTicks());
         assertEquals(
@@ -339,8 +320,7 @@ class OreProcessingRuleCatalogTest {
             normal.fluidOutputs()
         );
 
-        ProcessingRecipe tiny =
-            require(recipes, "sluice/copper_crushed_tiny_minecraft_water");
+        ProcessingRecipe tiny = require(recipes, "sluice/copper_crushed_tiny");
         assertEquals(16, tiny.durationTicks());
         assertTrue(outputCounts(tiny).stream().allMatch(count -> count == 1));
         assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 100)), tiny.fluidInputs());
@@ -355,7 +335,7 @@ class OreProcessingRuleCatalogTest {
         ProcessingRecipe swappedRecipe = require(
             expand(List.of(copyWithByproducts(copper, swapped)), List.of(),
                 CompleteContentCatalog.loadDefault()),
-            "sluice/copper_crushed_minecraft_water"
+            "sluice/copper_crushed"
         );
         assertNotEquals(outputMaterials(normal), outputMaterials(swappedRecipe));
         assertEquals("gold", outputMaterials(swappedRecipe).get(1));

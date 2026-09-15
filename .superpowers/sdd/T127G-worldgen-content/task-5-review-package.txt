@@ -1,0 +1,2514 @@
+f026179 T127G task 5: W-C bedrock-ore Overworld slice - 33 GEN_FLOOR entries, 12 primaries, per-chunk rolls + muffin planner (D090)
+cb08e39 Claim W-C bedrock ores batch
+ .../core/material/BedrockOreMaterials.java         | 224 ++++++++++++++++++++
+ .../gt6modern/core/material/StarterMaterials.java  |   4 +
+ .../gt6modern/core/worldgen/BedrockOreCatalog.java |  77 +++++++
+ .../core/worldgen/BedrockOreDefinition.java        |  61 ++++++
+ .../core/worldgen/BedrockOrePlacementPlanner.java  | 132 ++++++++++++
+ .../core/worldgen/OverworldBedrockOres.java        | 139 ++++++++++++
+ .../core/material/BedrockOreMaterialsTest.java     | 128 +++++++++++
+ .../core/material/ChemistryMaterialsTest.java      |   4 +-
+ .../core/material/StarterMaterialsTest.java        |  10 +-
+ .../core/worldgen/OverworldBedrockOresTest.java    | 235 +++++++++++++++++++++
+ .../worldgen/audit/WorldgenAuditPolicyTest.java    |  11 +-
+ docs/COORDINATION/CLAIMS.md                        |   1 +
+ docs/DECISIONS.md                                  |  11 +
+ docs/LEGACY_MAPPING.md                             |   1 +
+ docs/PARITY_MATRIX.md                              |   3 +-
+ docs/topics/WORLDGEN_MODEL.md                      |  41 ++++
+ .../community-translation-reconciliation.json      |   2 +-
+ migration/generated/localization-qa.json           |  10 +-
+ migration/generated/reviewed-content-manifest.json |   2 +-
+ .../gt6modern/blockstates/arsenopyrite_ore.json    |   7 +
+ .../gt6modern/blockstates/cassiterite_ore.json     |   7 +
+ .../gt6modern/blockstates/chalcopyrite_ore.json    |   7 +
+ .../blockstates/deepslate_arsenopyrite_ore.json    |   7 +
+ .../blockstates/deepslate_cassiterite_ore.json     |   7 +
+ .../blockstates/deepslate_chalcopyrite_ore.json    |   7 +
+ .../blockstates/deepslate_ferberite_ore.json       |   7 +
+ .../blockstates/deepslate_hematite_ore.json        |   7 +
+ .../blockstates/deepslate_huebnerite_ore.json      |   7 +
+ .../gt6modern/blockstates/deepslate_niter_ore.json |   7 +
+ .../blockstates/deepslate_smithsonite_ore.json     |   7 +
+ .../blockstates/deepslate_sphalerite_ore.json      |   7 +
+ .../blockstates/deepslate_stolzite_ore.json        |   7 +
+ .../deepslate_vanadium_pentoxide_ore.json          |   7 +
+ .../blockstates/deepslate_wolframite_ore.json      |   7 +
+ .../gt6modern/blockstates/ferberite_ore.json       |   7 +
+ .../assets/gt6modern/blockstates/hematite_ore.json |   7 +
+ .../gt6modern/blockstates/huebnerite_ore.json      |   7 +
+ .../assets/gt6modern/blockstates/niter_ore.json    |   7 +
+ .../gt6modern/blockstates/smithsonite_ore.json     |   7 +
+ .../gt6modern/blockstates/sphalerite_ore.json      |   7 +
+ .../assets/gt6modern/blockstates/stolzite_ore.json |   7 +
+ .../blockstates/vanadium_pentoxide_ore.json        |   7 +
+ .../gt6modern/blockstates/wolframite_ore.json      |   7 +
+ .../assets/gt6modern/lang/coverage/zh_cn.json      |   4 +-
+ .../resources/assets/gt6modern/lang/en_us.json     |  84 ++++++++
+ .../resources/assets/gt6modern/lang/zh_cn.json     |  84 ++++++++
+ .../gt6modern/models/block/arsenopyrite_ore.json   | 105 +++++++++
+ .../gt6modern/models/block/cassiterite_ore.json    | 105 +++++++++
+ .../gt6modern/models/block/chalcopyrite_ore.json   | 105 +++++++++
+ .../models/block/deepslate_arsenopyrite_ore.json   | 105 +++++++++
+ .../models/block/deepslate_cassiterite_ore.json    | 105 +++++++++
+ .../models/block/deepslate_chalcopyrite_ore.json   | 105 +++++++++
+ .../models/block/deepslate_ferberite_ore.json      | 105 +++++++++
+ .../models/block/deepslate_hematite_ore.json       | 105 +++++++++
+ .../models/block/deepslate_huebnerite_ore.json     | 105 +++++++++
+ .../models/block/deepslate_niter_ore.json          | 105 +++++++++
+ .../models/block/deepslate_smithsonite_ore.json    | 105 +++++++++
+ .../models/block/deepslate_sphalerite_ore.json     | 105 +++++++++
+ .../models/block/deepslate_stolzite_ore.json       | 105 +++++++++
+ .../block/deepslate_vanadium_pentoxide_ore.json    | 105 +++++++++
+ .../models/block/deepslate_wolframite_ore.json     | 105 +++++++++
+ .../gt6modern/models/block/ferberite_ore.json      | 105 +++++++++
+ .../gt6modern/models/block/hematite_ore.json       | 105 +++++++++
+ .../gt6modern/models/block/huebnerite_ore.json     | 105 +++++++++
+ .../assets/gt6modern/models/block/niter_ore.json   | 105 +++++++++
+ .../gt6modern/models/block/smithsonite_ore.json    | 105 +++++++++
+ .../gt6modern/models/block/sphalerite_ore.json     | 105 +++++++++
+ .../gt6modern/models/block/stolzite_ore.json       | 105 +++++++++
+ .../models/block/vanadium_pentoxide_ore.json       | 105 +++++++++
+ .../gt6modern/models/block/wolframite_ore.json     | 105 +++++++++
+ .../models/item/arsenopyrite_crushed.json          |  15 ++
+ .../models/item/arsenopyrite_crushed_tiny.json     |  15 ++
+ .../gt6modern/models/item/arsenopyrite_dust.json   |  15 ++
+ .../gt6modern/models/item/arsenopyrite_ore.json    |   3 +
+ .../models/item/arsenopyrite_small_dust.json       |  15 ++
+ .../models/item/arsenopyrite_tiny_dust.json        |  15 ++
+ .../gt6modern/models/item/cassiterite_crushed.json |  15 ++
+ .../models/item/cassiterite_crushed_tiny.json      |  15 ++
+ .../gt6modern/models/item/cassiterite_dust.json    |  15 ++
+ .../gt6modern/models/item/cassiterite_ore.json     |   3 +
+ .../models/item/cassiterite_small_dust.json        |  15 ++
+ .../models/item/cassiterite_tiny_dust.json         |  15 ++
+ .../models/item/chalcopyrite_crushed.json          |  15 ++
+ .../models/item/chalcopyrite_crushed_tiny.json     |  15 ++
+ .../gt6modern/models/item/chalcopyrite_dust.json   |  15 ++
+ .../gt6modern/models/item/chalcopyrite_ore.json    |   3 +
+ .../models/item/chalcopyrite_small_dust.json       |  15 ++
+ .../models/item/chalcopyrite_tiny_dust.json        |  15 ++
+ .../models/item/deepslate_arsenopyrite_ore.json    |   3 +
+ .../models/item/deepslate_cassiterite_ore.json     |   3 +
+ .../models/item/deepslate_chalcopyrite_ore.json    |   3 +
+ .../models/item/deepslate_ferberite_ore.json       |   3 +
+ .../models/item/deepslate_hematite_ore.json        |   3 +
+ .../models/item/deepslate_huebnerite_ore.json      |   3 +
+ .../gt6modern/models/item/deepslate_niter_ore.json |   3 +
+ .../models/item/deepslate_smithsonite_ore.json     |   3 +
+ .../models/item/deepslate_sphalerite_ore.json      |   3 +
+ .../models/item/deepslate_stolzite_ore.json        |   3 +
+ .../item/deepslate_vanadium_pentoxide_ore.json     |   3 +
+ .../models/item/deepslate_wolframite_ore.json      |   3 +
+ .../gt6modern/models/item/ferberite_crushed.json   |  15 ++
+ .../models/item/ferberite_crushed_tiny.json        |  15 ++
+ .../gt6modern/models/item/ferberite_dust.json      |  15 ++
+ .../gt6modern/models/item/ferberite_ore.json       |   3 +
+ .../models/item/ferberite_small_dust.json          |  15 ++
+ .../gt6modern/models/item/ferberite_tiny_dust.json |  15 ++
+ .../gt6modern/models/item/hematite_crushed.json    |  15 ++
+ .../models/item/hematite_crushed_tiny.json         |  15 ++
+ .../gt6modern/models/item/hematite_dust.json       |  15 ++
+ .../assets/gt6modern/models/item/hematite_ore.json |   3 +
+ .../gt6modern/models/item/hematite_small_dust.json |  15 ++
+ .../gt6modern/models/item/hematite_tiny_dust.json  |  15 ++
+ .../gt6modern/models/item/huebnerite_crushed.json  |  15 ++
+ .../models/item/huebnerite_crushed_tiny.json       |  15 ++
+ .../gt6modern/models/item/huebnerite_dust.json     |  15 ++
+ .../gt6modern/models/item/huebnerite_ore.json      |   3 +
+ .../models/item/huebnerite_small_dust.json         |  15 ++
+ .../models/item/huebnerite_tiny_dust.json          |  15 ++
+ .../gt6modern/models/item/niter_crushed.json       |  15 ++
+ .../gt6modern/models/item/niter_crushed_tiny.json  |  15 ++
+ .../assets/gt6modern/models/item/niter_dust.json   |  15 ++
+ .../assets/gt6modern/models/item/niter_ore.json    |   3 +
+ .../gt6modern/models/item/niter_small_dust.json    |  15 ++
+ .../gt6modern/models/item/niter_tiny_dust.json     |  15 ++
+ .../gt6modern/models/item/smithsonite_crushed.json |  15 ++
+ .../models/item/smithsonite_crushed_tiny.json      |  15 ++
+ .../gt6modern/models/item/smithsonite_dust.json    |  15 ++
+ .../gt6modern/models/item/smithsonite_ore.json     |   3 +
+ .../models/item/smithsonite_small_dust.json        |  15 ++
+ .../models/item/smithsonite_tiny_dust.json         |  15 ++
+ .../gt6modern/models/item/sphalerite_crushed.json  |  15 ++
+ .../models/item/sphalerite_crushed_tiny.json       |  15 ++
+ .../gt6modern/models/item/sphalerite_dust.json     |  15 ++
+ .../gt6modern/models/item/sphalerite_ore.json      |   3 +
+ .../models/item/sphalerite_small_dust.json         |  15 ++
+ .../models/item/sphalerite_tiny_dust.json          |  15 ++
+ .../gt6modern/models/item/stolzite_crushed.json    |  15 ++
+ .../models/item/stolzite_crushed_tiny.json         |  15 ++
+ .../gt6modern/models/item/stolzite_dust.json       |  15 ++
+ .../assets/gt6modern/models/item/stolzite_ore.json |   3 +
+ .../gt6modern/models/item/stolzite_small_dust.json |  15 ++
+ .../gt6modern/models/item/stolzite_tiny_dust.json  |  15 ++
+ .../models/item/vanadium_pentoxide_crushed.json    |  15 ++
+ .../item/vanadium_pentoxide_crushed_tiny.json      |  15 ++
+ .../models/item/vanadium_pentoxide_dust.json       |  15 ++
+ .../models/item/vanadium_pentoxide_ore.json        |   3 +
+ .../models/item/vanadium_pentoxide_small_dust.json |  15 ++
+ .../models/item/vanadium_pentoxide_tiny_dust.json  |  15 ++
+ .../gt6modern/models/item/wolframite_crushed.json  |  15 ++
+ .../models/item/wolframite_crushed_tiny.json       |  15 ++
+ .../gt6modern/models/item/wolframite_dust.json     |  15 ++
+ .../gt6modern/models/item/wolframite_ore.json      |   3 +
+ .../models/item/wolframite_small_dust.json         |  15 ++
+ .../models/item/wolframite_tiny_dust.json          |  15 ++
+ .../c/tags/item/crushed_ores/arsenopyrite.json     |   5 +
+ .../data/c/tags/item/crushed_ores/cassiterite.json |   5 +
+ .../c/tags/item/crushed_ores/chalcopyrite.json     |   5 +
+ .../data/c/tags/item/crushed_ores/ferberite.json   |   5 +
+ .../data/c/tags/item/crushed_ores/hematite.json    |   5 +
+ .../data/c/tags/item/crushed_ores/huebnerite.json  |   5 +
+ .../data/c/tags/item/crushed_ores/niter.json       |   5 +
+ .../data/c/tags/item/crushed_ores/smithsonite.json |   5 +
+ .../data/c/tags/item/crushed_ores/sphalerite.json  |   5 +
+ .../data/c/tags/item/crushed_ores/stolzite.json    |   5 +
+ .../tags/item/crushed_ores/vanadium_pentoxide.json |   5 +
+ .../data/c/tags/item/crushed_ores/wolframite.json  |   5 +
+ .../data/c/tags/item/dusts/arsenopyrite.json       |   5 +
+ .../data/c/tags/item/dusts/cassiterite.json        |   5 +
+ .../data/c/tags/item/dusts/chalcopyrite.json       |   5 +
+ .../data/c/tags/item/dusts/ferberite.json          |   5 +
+ .../resources/data/c/tags/item/dusts/hematite.json |   5 +
+ .../data/c/tags/item/dusts/huebnerite.json         |   5 +
+ .../resources/data/c/tags/item/dusts/niter.json    |   5 +
+ .../data/c/tags/item/dusts/smithsonite.json        |   5 +
+ .../data/c/tags/item/dusts/sphalerite.json         |   5 +
+ .../resources/data/c/tags/item/dusts/stolzite.json |   5 +
+ .../data/c/tags/item/dusts/vanadium_pentoxide.json |   5 +
+ .../data/c/tags/item/dusts/wolframite.json         |   5 +
+ .../data/c/tags/item/ores/arsenopyrite.json        |   6 +
+ .../data/c/tags/item/ores/cassiterite.json         |   6 +
+ .../data/c/tags/item/ores/chalcopyrite.json        |   6 +
+ .../resources/data/c/tags/item/ores/ferberite.json |   6 +
+ .../resources/data/c/tags/item/ores/hematite.json  |   6 +
+ .../data/c/tags/item/ores/huebnerite.json          |   6 +
+ .../resources/data/c/tags/item/ores/niter.json     |   6 +
+ .../data/c/tags/item/ores/smithsonite.json         |   6 +
+ .../data/c/tags/item/ores/sphalerite.json          |   6 +
+ .../resources/data/c/tags/item/ores/stolzite.json  |   6 +
+ .../data/c/tags/item/ores/vanadium_pentoxide.json  |   6 +
+ .../data/c/tags/item/ores/wolframite.json          |   6 +
+ .../data/c/tags/item/small_dusts/arsenopyrite.json |   5 +
+ .../data/c/tags/item/small_dusts/cassiterite.json  |   5 +
+ .../data/c/tags/item/small_dusts/chalcopyrite.json |   5 +
+ .../data/c/tags/item/small_dusts/ferberite.json    |   5 +
+ .../data/c/tags/item/small_dusts/hematite.json     |   5 +
+ .../data/c/tags/item/small_dusts/huebnerite.json   |   5 +
+ .../data/c/tags/item/small_dusts/niter.json        |   5 +
+ .../data/c/tags/item/small_dusts/smithsonite.json  |   5 +
+ .../data/c/tags/item/small_dusts/sphalerite.json   |   5 +
+ .../data/c/tags/item/small_dusts/stolzite.json     |   5 +
+ .../tags/item/small_dusts/vanadium_pentoxide.json  |   5 +
+ .../data/c/tags/item/small_dusts/wolframite.json   |   5 +
+ .../tags/item/tiny_crushed_ores/arsenopyrite.json  |   5 +
+ .../c/tags/item/tiny_crushed_ores/cassiterite.json |   5 +
+ .../tags/item/tiny_crushed_ores/chalcopyrite.json  |   5 +
+ .../c/tags/item/tiny_crushed_ores/ferberite.json   |   5 +
+ .../c/tags/item/tiny_crushed_ores/hematite.json    |   5 +
+ .../c/tags/item/tiny_crushed_ores/huebnerite.json  |   5 +
+ .../data/c/tags/item/tiny_crushed_ores/niter.json  |   5 +
+ .../c/tags/item/tiny_crushed_ores/smithsonite.json |   5 +
+ .../c/tags/item/tiny_crushed_ores/sphalerite.json  |   5 +
+ .../c/tags/item/tiny_crushed_ores/stolzite.json    |   5 +
+ .../item/tiny_crushed_ores/vanadium_pentoxide.json |   5 +
+ .../c/tags/item/tiny_crushed_ores/wolframite.json  |   5 +
+ .../data/c/tags/item/tiny_dusts/arsenopyrite.json  |   5 +
+ .../data/c/tags/item/tiny_dusts/cassiterite.json   |   5 +
+ .../data/c/tags/item/tiny_dusts/chalcopyrite.json  |   5 +
+ .../data/c/tags/item/tiny_dusts/ferberite.json     |   5 +
+ .../data/c/tags/item/tiny_dusts/hematite.json      |   5 +
+ .../data/c/tags/item/tiny_dusts/huebnerite.json    |   5 +
+ .../data/c/tags/item/tiny_dusts/niter.json         |   5 +
+ .../data/c/tags/item/tiny_dusts/smithsonite.json   |   5 +
+ .../data/c/tags/item/tiny_dusts/sphalerite.json    |   5 +
+ .../data/c/tags/item/tiny_dusts/stolzite.json      |   5 +
+ .../c/tags/item/tiny_dusts/vanadium_pentoxide.json |   5 +
+ .../data/c/tags/item/tiny_dusts/wolframite.json    |   5 +
+ .../loot_table/blocks/arsenopyrite_ore.json        |  21 ++
+ .../loot_table/blocks/cassiterite_ore.json         |  21 ++
+ .../loot_table/blocks/chalcopyrite_ore.json        |  21 ++
+ .../blocks/deepslate_arsenopyrite_ore.json         |  21 ++
+ .../blocks/deepslate_cassiterite_ore.json          |  21 ++
+ .../blocks/deepslate_chalcopyrite_ore.json         |  21 ++
+ .../loot_table/blocks/deepslate_ferberite_ore.json |  21 ++
+ .../loot_table/blocks/deepslate_hematite_ore.json  |  21 ++
+ .../blocks/deepslate_huebnerite_ore.json           |  21 ++
+ .../loot_table/blocks/deepslate_niter_ore.json     |  21 ++
+ .../blocks/deepslate_smithsonite_ore.json          |  21 ++
+ .../blocks/deepslate_sphalerite_ore.json           |  21 ++
+ .../loot_table/blocks/deepslate_stolzite_ore.json  |  21 ++
+ .../blocks/deepslate_vanadium_pentoxide_ore.json   |  21 ++
+ .../blocks/deepslate_wolframite_ore.json           |  21 ++
+ .../gt6modern/loot_table/blocks/ferberite_ore.json |  21 ++
+ .../gt6modern/loot_table/blocks/hematite_ore.json  |  21 ++
+ .../loot_table/blocks/huebnerite_ore.json          |  21 ++
+ .../gt6modern/loot_table/blocks/niter_ore.json     |  21 ++
+ .../loot_table/blocks/smithsonite_ore.json         |  21 ++
+ .../loot_table/blocks/sphalerite_ore.json          |  21 ++
+ .../gt6modern/loot_table/blocks/stolzite_ore.json  |  21 ++
+ .../loot_table/blocks/vanadium_pentoxide_ore.json  |  21 ++
+ .../loot_table/blocks/wolframite_ore.json          |  21 ++
+ .../data/StarterMaterialTextureCatalog.java        |  12 ++
+ .../neoforge/data/StarterTranslations.java         |  13 ++
+ .../gt6modern/neoforge/registration/Gt6Blocks.java |   9 +-
+ .../neoforge/worldgen/Gt6BedrockOreCatalogs.java   |  45 ++++
+ .../neoforge/worldgen/Gt6BedrockOreFeature.java    | 154 ++++++++++++++
+ .../Gt6BedrockOreFeatureConfiguration.java         |  22 ++
+ .../gt6modern/neoforge/worldgen/Gt6Worldgen.java   |   3 +
+ .../biome_modifier/add_overworld_bedrock_ores.json |   6 +
+ .../configured_feature/overworld_bedrock_ores.json |   6 +
+ .../placed_feature/overworld_bedrock_ores.json     |   4 +
+ .../data/GeneratedStarterResourcesTest.java        |   5 +-
+ .../data/StarterMaterialTextureCatalogTest.java    |   2 +-
+ .../neoforge/item/Gt6ItemStateAuditTest.java       |   4 +-
+ .../neoforge/registration/Gt6BlocksTest.java       |   4 +-
+ .../neoforge/registration/Gt6ItemsTest.java        |   4 +-
+ .../registration/StarterRegistrationPlanTest.java  |   4 +-
+ .../neoforge/tag/MaterialFormTagResolverTest.java  |   4 +-
+ .../neoforge/worldgen/Gt6WorldgenTest.java         |  30 +++
+ .../worldgen/StarterWorldgenResourcesTest.java     |  35 +++
+ qa/run-worldgen-audit.ps1                          |  95 +++++++--
+ 270 files changed, 6215 insertions(+), 50 deletions(-)
+diff --git a/core/src/main/java/org/gt6modern/core/material/BedrockOreMaterials.java b/core/src/main/java/org/gt6modern/core/material/BedrockOreMaterials.java
+new file mode 100644
+index 0000000..bdc9b15
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/material/BedrockOreMaterials.java
+@@ -0,0 +1,224 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.material;
++
++import java.util.List;
++import java.util.Set;
++
++/**
++ * T127G task 5 (D090) bedrock-ore material catalog: the minimal set of legacy
++ * OREMATS/simple identities required by the 34 GEN_FLOOR bedrock-ore
++ * registrations (Loader_Worldgen.java L725-L757) that were still missing after
++ * the D089 vein-role batch (22 of the 34 primaries already exist).
++ *
++ * <p>Every entry is locked to the T120 material catalog
++ * ({@code migration/generated/material-catalog.json}, identities by {@code legacySymbol}):
++ * compositions are the legacy {@code setMcfg}/{@code uumMcfg} unit ratios (relative
++ * parts, the leading common-divider argument normalizes), colors are the legacy RGBA
++ * factory arguments, and thermal points follow the legacy {@code heat()} semantics
++ * (single-argument {@code heat(x)} sets boiling to {@code 2*x}, OreDictMaterial.java
++ * L906-913; integer expressions like {@code 3 * Sn.mMeltingPoint / 2} evaluate with
++ * legacy integer division against the pinned element melting points; no {@code heat()}
++ * call keeps the legacy defaults 1000 K / 3000 K, OreDictMaterial.java L248).</p>
++ *
++ * <p>All entries carry {@link MaterialTags#ORE_FORMS} because the bedrock-ore
++ * deposits place the primary material as deepslate-hosted ore blocks (D090);
++ * {@link MaterialTags#DUST_FORMS} covers the legacy mortar/macerator dust
++ * capability. MORTAR_GRINDABLE / MAGNETIC_PASSIVE mirror the legacy
++ * factory-chain flags verbatim. ORE_PROCESSING (purified/centrifuged families)
++ * is deliberately NOT granted: those forms stay owned by the reviewed
++ * ore-processing recipe batches (D081/D087/D089 precedent). Composition
++ * components reference not-yet-registered materials (tungsten_trioxide,
++ * arsenic, sulfur, zinc, potassium_nitrate, sodium_nitrate, ...) following the
++ * D081 precedent that components are owned by their own batches.</p>
++ */
++public final class BedrockOreMaterials {
++
++    // MT.OREMATS.Ferberite, legacy id 9194, MT.java L3727:
++    // oredustdcmp( 9194, "Ferberite" , SET_DULL , 55, 50, 35, 255, BLACKLISTED_SMELTER, WASHING_FIRESTONE ) .addSourceOf(W,Fe ).uumMcfg( 0, Fe , 1*U, WO3 , 4*U, O , 1*U) .qual(3)
++    public static final Material FERBERITE = Material.alloy(
++        MaterialId.gt6Modern("ferberite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(55, 50, 35, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("tungsten_trioxide"), 4),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 1)
++        )
++    );
++
++    // MT.OREMATS.Wolframite, legacy id 9217, MT.java L3726:
++    // oredustdcmp( 9217, "Wolframite" , SET_DULL , 55, 50, 35, 255, BLACKLISTED_SMELTER, WASHING_FIRESTONE ) .addSourceOf(W ).uumMcfg( 0, Mg , 1*U, WO3 , 4*U, O , 1*U) .qual(3)
++    public static final Material WOLFRAMITE = Material.alloy(
++        MaterialId.gt6Modern("wolframite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(55, 50, 35, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("magnesium"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("tungsten_trioxide"), 4),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 1)
++        )
++    );
++
++    // MT.OREMATS.Stolzite, legacy id 9193, MT.java L3731:
++    // oredustdcmp( 9193, "Stolzite" , SET_DULL , 55, 50, 35, 255, BLACKLISTED_SMELTER, WASHING_FIRESTONE, "Raspite" ).setSmelting(WO3 ,4* U6).addSourceOf(W,Pb ).uumMcfg( 0, Pb , 1*U, WO3 , 4*U, O , 1*U) .qual(3)
++    public static final Material STOLZITE = Material.alloy(
++        MaterialId.gt6Modern("stolzite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(55, 50, 35, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("lead"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("tungsten_trioxide"), 4),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 1)
++        )
++    );
++
++    // MT.OREMATS.Huebnerite, legacy id 9195, MT.java L3728:
++    // oredustdcmp( 9195, "Huebnerite" , SET_DULL , 55, 50, 35, 255, BLACKLISTED_SMELTER, WASHING_FIRESTONE, "Gyubnera" ).addSourceOf(W,Mn ).uumMcfg( 0, Mn , 1*U, WO3 , 4*U, O , 1*U) .qual(3)
++    public static final Material HUEBNERITE = Material.alloy(
++        MaterialId.gt6Modern("huebnerite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(55, 50, 35, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("manganese"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("tungsten_trioxide"), 4),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 1)
++        )
++    );
++
++    // MT.OREMATS.Arsenopyrite, legacy id 9216, MT.java L3715:
++    // oredustdcmp( 9216, "Arsenopyrite" , SET_CUBE_SHINY, 250, 240, 30, 255, G_GEM_ORES, MORTAR, BLACKLISTED_SMELTER ).setSmelting(As , U4).addSourceOf(Fe,As ).uumMcfg( 0, Fe , 1*U, As , 1*U, S , 1*U) .qual(0)
++    public static final Material ARSENOPYRITE = Material.alloy(
++        MaterialId.gt6Modern("arsenopyrite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(250, 240, 30, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("arsenic"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("sulfur"), 1)
++        )
++    );
++
++    // MT.V2O5, legacy id 8234, MT.java L1065:
++    // oredustelec ( 8234, "Vanadium Pentoxide" , SET_FINE , 50, 50, 50, 255, WASHING_FIRESTONE, MAGNETIC_PASSIVE) .uumMcfg( 0, V , 2*U, O , 5*U) .addSourceOf(V).setSmelting(V, U7)
++    public static final Material VANADIUM_PENTOXIDE = Material.alloy(
++        MaterialId.gt6Modern("vanadium_pentoxide"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(50, 50, 50, 255),
++        Set.of(
++            MaterialTags.ORE_FORMS,
++            MaterialTags.DUST_FORMS,
++            MaterialTags.MAGNETIC_PASSIVE
++        ),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("vanadium"), 2),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 5)
++        )
++    );
++
++    // MT.Fe2O3, legacy id 9104, MT.java L1094:
++    // oredustdcmp ( 9104, "Hematite" , SET_DULL , 145, 90, 90, 255, MELTING, MOLTEN, MORTAR, MAGNETIC_PASSIVE, "BandedIron", "IronOxide") .uumMcfg( 0, Fe , 2*U, O , 3*U) .heat(2 * Fe.mMeltingPoint / 3).addSourceOf(Fe).qual(0)
++    public static final Material HEMATITE = Material.alloy(
++        MaterialId.gt6Modern("hematite"),
++        // heat(2 * Fe.mMeltingPoint / 3): Fe melting 1811 K -> 2*1811/3 = 1207
++        // (legacy integer division), boiling 2*1207 = 2414.
++        new ThermalProperties(1207, 2414),
++        new RgbaColor(145, 90, 90, 255),
++        Set.of(
++            MaterialTags.ORE_FORMS,
++            MaterialTags.DUST_FORMS,
++            MaterialTags.MORTAR_GRINDABLE,
++            MaterialTags.MAGNETIC_PASSIVE
++        ),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("iron"), 2),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 3)
++        )
++    );
++
++    // MT.OREMATS.Sphalerite, legacy id 9130, MT.java L3711:
++    // oredustdcmp( 9130, "Sphalerite" , SET_DULL , 222, 222, 0, 255, G_GEM_ORES, MORTAR, FURNACE, WASHING_PERSULFATE ).setSmelting(Zn , U3).addSourceOf(Zn ).uumMcfg( 0, Zn , 1*U, S , 1*U)
++    public static final Material SPHALERITE = Material.alloy(
++        MaterialId.gt6Modern("sphalerite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(222, 222, 0, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("zinc"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("sulfur"), 1)
++        )
++    );
++
++    // MT.OREMATS.Smithsonite, legacy id 9211, MT.java L3757:
++    // oredustelec( 9211, "Smithsonite" , SET_DULL , 110, 223, 210, 255, MORTAR, BLACKLISTED_SMELTER, WASHING_MERCURY, WASHING_PERSULFATE ).setSmelting(Zn , U6).addSourceOf(Zn ).setMcfg( 0, Zn , 1*U, C , 1*U, O , 3*U)
++    public static final Material SMITHSONITE = Material.alloy(
++        MaterialId.gt6Modern("smithsonite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(110, 223, 210, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("zinc"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("carbon"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 3)
++        )
++    );
++
++    // MT.Niter, legacy id 8206, MT.java L1293:
++    // oredustcent ( 8206, "Niter" , SET_FLINT , 255, 200, 200, 255, G_GEM_ORES, FLAMMABLE, BRITTLE, MORTAR, CRYSTAL, "Nitre") .uumMcfg( 0, KNO3 , 1*U, NaNO3 , 1*U) .addSourceOf(Na,K).heat(607)
++    public static final Material NITER = Material.alloy(
++        MaterialId.gt6Modern("niter"),
++        // heat(607): single-argument overload sets boiling to 2*607 = 1214
++        // (OreDictMaterial.java L906-913).
++        new ThermalProperties(607, 1214),
++        new RgbaColor(255, 200, 200, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("potassium_nitrate"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("sodium_nitrate"), 1)
++        )
++    );
++
++    // MT.OREMATS.Cassiterite, legacy id 9108, MT.java L3701:
++    // oredustelec( 9108, "Cassiterite" , SET_METALLIC , 220, 220, 220, 255, MORTAR, FURNACE, "CassiteriteSand" ).setSmelting(Sn , 3*U4).addSourceOf(Sn ).setMcfg( 1, Sn , 1*U, O , 2*U) .heat(3 * Sn.mMeltingPoint / 2)
++    public static final Material CASSITERITE = Material.alloy(
++        MaterialId.gt6Modern("cassiterite"),
++        // heat(3 * Sn.mMeltingPoint / 2): Sn melting 505 K -> 3*505/2 = 757
++        // (legacy integer division), boiling 2*757 = 1514.
++        new ThermalProperties(757, 1514),
++        new RgbaColor(220, 220, 220, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("tin"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("oxygen"), 2)
++        )
++    );
++
++    // MT.OREMATS.Chalcopyrite, legacy id 9111, MT.java L3714:
++    // oredustdcmp( 9111, "Chalcopyrite" , SET_DULL , 160, 120, 40, 255, G_GEM_ORES, MORTAR, FURNACE ).setSmelting(Cu , 2*U9).addSourceOf(Cu,Fe ).uumMcfg( 0, Cu , 1*U, Fe , 1*U, S , 2*U) .qual(0)
++    public static final Material CHALCOPYRITE = Material.alloy(
++        MaterialId.gt6Modern("chalcopyrite"),
++        new ThermalProperties(1000, 3000), // no heat() -> legacy defaults (OreDictMaterial.java L248)
++        new RgbaColor(160, 120, 40, 255),
++        Set.of(MaterialTags.ORE_FORMS, MaterialTags.DUST_FORMS, MaterialTags.MORTAR_GRINDABLE),
++        List.of(
++            new MaterialComponent(MaterialId.gt6Modern("copper"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("iron"), 1),
++            new MaterialComponent(MaterialId.gt6Modern("sulfur"), 2)
++        )
++    );
++
++    private BedrockOreMaterials() {
++    }
++
++    public static java.util.List<Material> values() {
++        return List.of(
++            FERBERITE, WOLFRAMITE, STOLZITE, HUEBNERITE, ARSENOPYRITE,
++            VANADIUM_PENTOXIDE, HEMATITE, SPHALERITE, SMITHSONITE, NITER,
++            CASSITERITE, CHALCOPYRITE
++        );
++    }
++}
+diff --git a/core/src/main/java/org/gt6modern/core/material/StarterMaterials.java b/core/src/main/java/org/gt6modern/core/material/StarterMaterials.java
+index 674c413..e51f4e5 100644
+--- a/core/src/main/java/org/gt6modern/core/material/StarterMaterials.java
++++ b/core/src/main/java/org/gt6modern/core/material/StarterMaterials.java
+@@ -123,13 +123,17 @@ public final class StarterMaterials {
+             registry.register(material);
+         }
+         // T127G coal-system extension (D087): unlocks the CokeOven batch-005 slice.
+         for (Material material : CoalFamilyMaterials.values()) {
+             registry.register(material);
+         }
+         // T127G task 4 vein-role extension (D089): W-A2/W-A3 large-vein materials.
+         for (Material material : LargeVeinMaterials.values()) {
+             registry.register(material);
+         }
++        // T127G task 5 bedrock-ore extension (D090): W-C GEN_FLOOR primaries.
++        for (Material material : BedrockOreMaterials.values()) {
++            registry.register(material);
++        }
+         return registry;
+     }
+ }
+diff --git a/core/src/main/java/org/gt6modern/core/worldgen/BedrockOreCatalog.java b/core/src/main/java/org/gt6modern/core/worldgen/BedrockOreCatalog.java
+new file mode 100644
+index 0000000..5b36aab
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/worldgen/BedrockOreCatalog.java
+@@ -0,0 +1,77 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.worldgen;
++
++import java.util.ArrayList;
++import java.util.Collection;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Objects;
++import java.util.Set;
++
++/**
++ * Immutable bedrock-ore catalog that deliberately preserves legacy
++ * registration order: the legacy chunk generator iterated the
++ * {@code GEN_FLOOR} lists in registration order and rolled each definition in
++ * turn, so the roll order is part of the observable behavior.
++ */
++public final class BedrockOreCatalog {
++    /** Deterministic source of per-chunk rolls, mirroring {@code Random#nextInt}. */
++    @FunctionalInterface
++    public interface ChunkRollSource {
++        int nextInt(int bound);
++    }
++
++    private final List<BedrockOreDefinition> definitions;
++
++    public BedrockOreCatalog(Collection<BedrockOreDefinition> definitions) {
++        Objects.requireNonNull(definitions, "definitions");
++        List<BedrockOreDefinition> ordered = new ArrayList<>();
++        Set<org.gt6modern.core.registry.NamespacedId> seen = new HashSet<>();
++        for (BedrockOreDefinition definition : definitions) {
++            Objects.requireNonNull(definition, "definitions must not contain null");
++            if (!seen.add(definition.id())) {
++                throw new IllegalArgumentException(
++                    "Duplicate bedrock-ore ID: " + definition.id()
++                );
++            }
++            ordered.add(definition);
++        }
++        this.definitions = List.copyOf(ordered);
++    }
++
++    public List<BedrockOreDefinition> definitions() {
++        return definitions;
++    }
++
++    public boolean isBiomeAgnostic() {
++        return definitions.stream()
++            .allMatch(definition -> definition.placementScope().isBiomeAgnostic());
++    }
++
++    /**
++     * Rolls every default-enabled matching definition in registration order,
++     * exactly like the legacy per-chunk loop: each definition draws
++     * {@code nextInt(probability)} and wins on a zero draw. Multiple
++     * definitions may win the same chunk (legacy had no mutual-exclusion latch
++     * between bedrock ores; the {@code CAN_GENERATE_BEDROCK_ORE} latch only
++     * closed for the later fluid-spring generator, which is not migrated yet).
++     */
++    public List<BedrockOreDefinition> roll(
++        WorldgenLocation location,
++        ChunkRollSource random
++    ) {
++        Objects.requireNonNull(location, "location");
++        Objects.requireNonNull(random, "random");
++        List<BedrockOreDefinition> winners = new ArrayList<>();
++        for (BedrockOreDefinition definition : definitions) {
++            if (!definition.enabledByDefault()
++                || !definition.placementScope().matches(location)) {
++                continue;
++            }
++            if (random.nextInt(definition.probabilityPerChunk()) == 0) {
++                winners.add(definition);
++            }
++        }
++        return winners;
++    }
++}
+diff --git a/core/src/main/java/org/gt6modern/core/worldgen/BedrockOreDefinition.java b/core/src/main/java/org/gt6modern/core/worldgen/BedrockOreDefinition.java
+new file mode 100644
+index 0000000..e9444a9
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/worldgen/BedrockOreDefinition.java
+@@ -0,0 +1,61 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.worldgen;
++
++import java.util.Objects;
++import org.gt6modern.core.material.MaterialId;
++import org.gt6modern.core.registry.NamespacedId;
++
++/**
++ * Immutable per-chunk placement semantics for one GT6-style bedrock ore
++ * (legacy {@code WorldgenOresBedrock}).
++ *
++ * <p>Legacy semantics (WorldgenOresBedrock.java L141-142): every matching
++ * chunk rolls {@code random.nextInt(mProbability) == 0}; a passing roll plants
++ * one unminable bedrock-ore deposit in the bedrock floor plus a muffin-shaped
++ * extractable ore blob directly above it. The deposit frequency is therefore
++ * {@code 1 / probabilityPerChunk} per chunk per definition, independent of the
++ * large-vein weight competition.</p>
++ */
++public record BedrockOreDefinition(
++    NamespacedId id,
++    boolean enabledByDefault,
++    int probabilityPerChunk,
++    MaterialId primaryMaterial,
++    boolean indicatorRocks,
++    IndicatorFlower indicatorFlower,
++    WorldgenPlacementScope placementScope
++) {
++    public BedrockOreDefinition {
++        Objects.requireNonNull(id, "id");
++        Objects.requireNonNull(primaryMaterial, "primaryMaterial");
++        Objects.requireNonNull(indicatorFlower, "indicatorFlower");
++        Objects.requireNonNull(placementScope, "placementScope");
++        if (probabilityPerChunk <= 0) {
++            throw new IllegalArgumentException(
++                "Bedrock-ore probability must be positive"
++            );
++        }
++    }
++
++    /**
++     * Semantic identity of the legacy indicator-flower pair
++     * ({@code BlocksGT.FlowersA}/{@code FlowersB} block + 0-15 metadata).
++     * The modern plant blocks do not exist yet (D090 defers indicators);
++     * this pair keeps the legacy data lossless for that port.
++     */
++    public record IndicatorFlower(Palette palette, int meta) {
++        public enum Palette {
++            FLOWERS_A,
++            FLOWERS_B
++        }
++
++        public IndicatorFlower {
++            Objects.requireNonNull(palette, "palette");
++            if (meta < 0 || meta > 15) {
++                throw new IllegalArgumentException(
++                    "Legacy flower metadata is bound to 4 bits (0-15)"
++                );
++            }
++        }
++    }
++}
+diff --git a/core/src/main/java/org/gt6modern/core/worldgen/BedrockOrePlacementPlanner.java b/core/src/main/java/org/gt6modern/core/worldgen/BedrockOrePlacementPlanner.java
+new file mode 100644
+index 0000000..7d88835
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/worldgen/BedrockOrePlacementPlanner.java
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.worldgen;
++
++import java.util.ArrayList;
++import java.util.List;
++import java.util.Objects;
++import org.gt6modern.core.material.MaterialId;
++
++/**
++ * Pure planning of one bedrock-ore deposit footprint, mirroring the legacy
++ * {@code WorldgenOresBedrock.generateVein} (WorldgenOresBedrock.java
++ * L181-230) roll-for-roll. All coordinates are chunk-local (x/z in 0-15);
++ * the caller supplies the absolute bedrock-floor anchor Y (legacy fixed Y=0
++ * bedrock floor; 1.21.1 Overworld anchors at the dimension's minimum build
++ * height, D090) and the sea level used by the upward small-ore trail.
++ *
++ * <p>The planner models every legacy block kind, including the two the
++ * current platform adapter cannot place yet (the unminable bedrock-ore
++ * floor blocks and the small-ore family). The deferral filtering happens in
++ * the adapter so the core semantics stay complete and auditable.</p>
++ */
++public final class BedrockOrePlacementPlanner {
++    /** Kind of one planned block, mapping the legacy placement calls 1:1. */
++    public enum BlockKind {
++        /** Legacy {@code BlocksGT.oreBedrock} in the bedrock floor (unminable). */
++        FLOOR_LARGE,
++        /** Legacy {@code BlocksGT.oreSmallBedrock} in the bedrock floor. */
++        FLOOR_SMALL,
++        /** Legacy {@code WD.setOre} normal ore inside the muffin blob. */
++        ORE,
++        /** Legacy {@code WD.setSmallOre} small ore (muffin blob + upward trail). */
++        SMALL_ORE
++    }
++
++    /** One planned block position in chunk-local coordinates. */
++    public record PlannedBlock(int localX, int y, int localZ, BlockKind kind) {
++    }
++
++    /** Planned deposit for one winning definition in one chunk. */
++    public record PlannedDeposit(
++        BedrockOreDefinition definition,
++        List<PlannedBlock> blocks
++    ) {
++    }
++
++    /** Legacy muffin band bounds (WorldgenOresBedrock.java L198-199). */
++    private static final int[] BAND_MIN = {5, 4, 2, 1, 0, 2, 5};
++    private static final int[] BAND_MAX = {11, 12, 14, 15, 16, 14, 11};
++
++    private BedrockOrePlacementPlanner() {
++    }
++
++    public static PlannedDeposit plan(
++        BedrockOreDefinition definition,
++        int floorY,
++        int seaLevel,
++        BedrockOreCatalog.ChunkRollSource random
++    ) {
++        Objects.requireNonNull(definition, "definition");
++        Objects.requireNonNull(random, "random");
++        MaterialId material = definition.primaryMaterial();
++        List<PlannedBlock> blocks = new ArrayList<>();
++
++        // Bedrock-floor footprint (legacy L187-192): 6x6 center area, roll 1/6
++        // large + 2/6 small bedrock-ore blocks replacing bedrock.
++        for (int localX = 5; localX < 11; localX++) {
++            for (int localZ = 5; localZ < 11; localZ++) {
++                switch (random.nextInt(6)) {
++                    case 0 -> blocks.add(new PlannedBlock(
++                        localX, floorY, localZ, BlockKind.FLOOR_LARGE
++                    ));
++                    case 1, 2 -> blocks.add(new PlannedBlock(
++                        localX, floorY, localZ, BlockKind.FLOOR_SMALL
++                    ));
++                    default -> {
++                    }
++                }
++            }
++        }
++        // At least one ore block must exist: force a large one near the center
++        // (legacy L194).
++        int forcedX = 6 + random.nextInt(4);
++        int forcedZ = 6 + random.nextInt(4);
++        blocks.add(new PlannedBlock(forcedX, floorY, forcedZ, BlockKind.FLOOR_LARGE));
++
++        // Muffin-shaped ore blob above the floor (legacy L201-211): tY 1-6 with
++        // the widening band bounds; roll 1/6 normal ore + 2/6 small ore.
++        for (int yOffset = 1; yOffset < BAND_MIN.length; yOffset++) {
++            for (int localX = BAND_MIN[yOffset]; localX < BAND_MAX[yOffset]; localX++) {
++                for (int localZ = BAND_MIN[yOffset]; localZ < BAND_MAX[yOffset];
++                     localZ++) {
++                    switch (random.nextInt(6)) {
++                        case 0 -> blocks.add(new PlannedBlock(
++                            localX, floorY + yOffset, localZ, BlockKind.ORE
++                        ));
++                        case 1, 2 -> blocks.add(new PlannedBlock(
++                            localX, floorY + yOffset, localZ, BlockKind.SMALL_ORE
++                        ));
++                        default -> {
++                        }
++                    }
++                }
++            }
++        }
++
++        // Upward small-ore trails toward the water level (legacy L213-225).
++        int trails = 5 + random.nextInt(3);
++        for (int trail = 0; trail < trails; trail++) {
++            int localX = 5 + random.nextInt(6);
++            int localZ = 5 + random.nextInt(6);
++            for (int y = BAND_MIN.length; y < seaLevel; y++) {
++                switch (random.nextInt(7)) {
++                    case 0 -> localX++;
++                    case 1 -> localX--;
++                    case 2 -> localZ++;
++                    case 3 -> localZ--;
++                    default -> {
++                    }
++                }
++                if (localX <= 0 || localX >= 15 || localZ <= 0 || localZ >= 15) {
++                    blocks.add(new PlannedBlock(localX, y, localZ, BlockKind.SMALL_ORE));
++                    break;
++                }
++                if (random.nextInt(3) != 0) {
++                    blocks.add(new PlannedBlock(localX, y, localZ, BlockKind.SMALL_ORE));
++                }
++            }
++        }
++
++        return new PlannedDeposit(definition, List.copyOf(blocks));
++    }
++}
+diff --git a/core/src/main/java/org/gt6modern/core/worldgen/OverworldBedrockOres.java b/core/src/main/java/org/gt6modern/core/worldgen/OverworldBedrockOres.java
+new file mode 100644
+index 0000000..ac92a25
+--- /dev/null
++++ b/core/src/main/java/org/gt6modern/core/worldgen/OverworldBedrockOres.java
+@@ -0,0 +1,139 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.worldgen;
++
++import java.util.List;
++import java.util.Set;
++import org.gt6modern.core.material.ChemistryMaterials;
++import org.gt6modern.core.material.CoalFamilyMaterials;
++import org.gt6modern.core.material.LargeVeinMaterials;
++import org.gt6modern.core.material.MaterialId;
++import org.gt6modern.core.material.StarterMaterials;
++import org.gt6modern.core.registry.NamespacedId;
++import org.gt6modern.core.material.BedrockOreMaterials;
++
++/**
++ * T127G task 5 (D090) bedrock-ore catalog: the 33 unconditional GEN_FLOOR
++ * registrations of Loader_Worldgen.java L725-L757, migrated for the
++ * Overworld dimension slice only.
++ *
++ * <p>Probabilities and indicator-flower pairs are the legacy constructor
++ * values verbatim ({@code new WorldgenOresBedrock(name, T, T, probability,
++ * primary, BlocksGT.FlowersA/B, flowerMeta, GEN_FLOOR)}). Registration order
++ * is the legacy line order and is behavior-relevant: the catalog rolls each
++ * chunk in this order. The legacy list membership {@code GEN_FLOOR} spans 29
++ * dimension lists including {@code GEN_NETHER} and mod dimensions (CS.java
++ * L966); this batch scopes placement to the Overworld, and the Nether/mod
++ * membership plus the HEX-conditional {@code ore.bedrock.hexorium} (L772) and
++ * the 13 pure other-dimension entries (L758-L770) stay deferred.</p>
++ */
++public final class OverworldBedrockOres {
++    public static final NamespacedId CATALOG_ID = NamespacedId.parse(
++        "gt6modern:overworld_bedrock_ores"
++    );
++    private static final WorldgenPlacementScope OVERWORLD =
++        WorldgenPlacementScope.dimensions(Set.of(NamespacedId.parse("minecraft:overworld")));
++
++    private static final BedrockOreCatalog CATALOG = new BedrockOreCatalog(List.of(
++        // L725 ore.bedrock.diamond (128000, FlowersB 6, MT.Diamond)
++        bedrockOre("diamond", 128000, MaterialId.gt6Modern("diamond"), "B", 6),
++        // L726 ore.bedrock.tungstate (96000, FlowersB 7, MT.OREMATS.Tungstate)
++        bedrockOre("tungstate", 96000, LargeVeinMaterials.TUNGSTATE.id(), "B", 7),
++        // L727 ore.bedrock.ferberite (96000, FlowersB 7, MT.OREMATS.Ferberite)
++        bedrockOre("ferberite", 96000, BedrockOreMaterials.FERBERITE.id(), "B", 7),
++        // L728 ore.bedrock.wolframite (96000, FlowersB 7, MT.OREMATS.Wolframite)
++        bedrockOre("wolframite", 96000, BedrockOreMaterials.WOLFRAMITE.id(), "B", 7),
++        // L729 ore.bedrock.stolzite (96000, FlowersB 7, MT.OREMATS.Stolzite)
++        bedrockOre("stolzite", 96000, BedrockOreMaterials.STOLZITE.id(), "B", 7),
++        // L730 ore.bedrock.scheelite (96000, FlowersB 7, MT.OREMATS.Scheelite)
++        bedrockOre("scheelite", 96000, LargeVeinMaterials.SCHEELITE.id(), "B", 7),
++        // L731 ore.bedrock.huebnerite (96000, FlowersB 7, MT.OREMATS.Huebnerite)
++        bedrockOre("huebnerite", 96000, BedrockOreMaterials.HUEBNERITE.id(), "B", 7),
++        // L732 ore.bedrock.russelite (96000, FlowersB 7, MT.OREMATS.Russellite)
++        bedrockOre("russellite", 96000, LargeVeinMaterials.RUSSELLITE.id(), "B", 7),
++        // L733 ore.bedrock.pinalite (96000, FlowersB 7, MT.OREMATS.Pinalite)
++        bedrockOre("pinalite", 96000, LargeVeinMaterials.PINALITE.id(), "B", 7),
++        // L734 ore.bedrock.uraninite (60000, FlowersA 5, MT.OREMATS.Uraninite)
++        bedrockOre("uraninite", 60000, LargeVeinMaterials.URANINITE.id(), "A", 5),
++        // L735 ore.bedrock.pitchblende (60000, FlowersB 5, MT.OREMATS.Pitchblende)
++        bedrockOre("pitchblende", 60000, LargeVeinMaterials.PITCHBLENDE.id(), "B", 5),
++        // L736 ore.bedrock.gold.a (32000, FlowersA 0, MT.Au)
++        bedrockOre("gold_a", 32000, StarterMaterials.GOLD_ID, "A", 0),
++        // L737 ore.bedrock.gold.b (32000, FlowersB 2, MT.Au)
++        bedrockOre("gold_b", 32000, StarterMaterials.GOLD_ID, "B", 2),
++        // L738 ore.bedrock.cooperite (16000, FlowersA 6, MT.OREMATS.Cooperite)
++        bedrockOre("cooperite", 16000, LargeVeinMaterials.COOPERITE.id(), "A", 6),
++        // L739 ore.bedrock.copper (16000, FlowersB 3, MT.Cu)
++        bedrockOre("copper", 16000, StarterMaterials.COPPER_ID, "B", 3),
++        // L740 ore.bedrock.monazite (16000, FlowersA 9, MT.Monazite)
++        bedrockOre("monazite", 16000, LargeVeinMaterials.MONAZITE.id(), "A", 9),
++        // L741 ore.bedrock.powellite (14000, FlowersA 7, MT.OREMATS.Powellite)
++        bedrockOre("powellite", 14000, LargeVeinMaterials.POWELLITE.id(), "A", 7),
++        // L742 ore.bedrock.bastnasite (8000, FlowersA 9, MT.OREMATS.Bastnasite)
++        bedrockOre("bastnasite", 8000, LargeVeinMaterials.BASTNASITE.id(), "A", 9),
++        // L743 ore.bedrock.stibnite (8000, FlowersB 0, MT.OREMATS.Arsenopyrite).
++        // The legacy symbol is a duplicate of the L749 entry's name; this entry
++        // keeps the legacy primary (Arsenopyrite) under a distinct modern id.
++        bedrockOre("arsenopyrite", 8000, BedrockOreMaterials.ARSENOPYRITE.id(), "B", 0),
++        // L744 ore.bedrock.redstone (7000, FlowersB 4, MT.Redstone)
++        bedrockOre("redstone", 7000, LargeVeinMaterials.REDSTONE.id(), "B", 4),
++        // L745 ore.bedrock.vanadium (6000, FlowersA 7, MT.V2O5)
++        bedrockOre(
++            "vanadium", 6000, BedrockOreMaterials.VANADIUM_PENTOXIDE.id(), "A", 7
++        ),
++        // L746 ore.bedrock.galena (6000, FlowersA 1, MT.OREMATS.Galena)
++        bedrockOre("galena", 6000, LargeVeinMaterials.GALENA.id(), "A", 1),
++        // L747 ore.bedrock.coal (5000, FlowersA 7, MT.Coal)
++        bedrockOre("coal", 5000, CoalFamilyMaterials.COAL_ID, "A", 7),
++        // L748 ore.bedrock.graphite (5000, FlowersA 7, MT.Graphite)
++        bedrockOre("graphite", 5000, LargeVeinMaterials.GRAPHITE.id(), "A", 7),
++        // L749 ore.bedrock.stibnite (4000, FlowersB 1, MT.OREMATS.Stibnite)
++        bedrockOre("stibnite", 4000, LargeVeinMaterials.STIBNITE.id(), "B", 1),
++        // L750 ore.bedrock.hematite (4000, FlowersA 7, MT.Fe2O3)
++        bedrockOre("hematite", 4000, BedrockOreMaterials.HEMATITE.id(), "A", 7),
++        // L751 ore.bedrock.sphalerite (3000, FlowersA 3, MT.OREMATS.Sphalerite)
++        bedrockOre("sphalerite", 3000, BedrockOreMaterials.SPHALERITE.id(), "A", 3),
++        // L752 ore.bedrock.smithsonite (3000, FlowersA 3, MT.OREMATS.Smithsonite)
++        bedrockOre("smithsonite", 3000, BedrockOreMaterials.SMITHSONITE.id(), "A", 3),
++        // L753 ore.bedrock.pentlandite (3000, FlowersA 4, MT.OREMATS.Pentlandite)
++        bedrockOre("pentlandite", 3000, LargeVeinMaterials.PENTLANDITE.id(), "A", 4),
++        // L754 ore.bedrock.saltpeter (3000, FlowersA 7, MT.Niter)
++        bedrockOre("saltpeter", 3000, BedrockOreMaterials.NITER.id(), "A", 7),
++        // L755 ore.bedrock.bauxite (2000, FlowersA 7, MT.OREMATS.Bauxite)
++        bedrockOre("bauxite", 2000, ChemistryMaterials.BAUXITE_ID, "A", 7),
++        // L756 ore.bedrock.cassiterite (2000, FlowersA 7, MT.OREMATS.Cassiterite)
++        bedrockOre("cassiterite", 2000, BedrockOreMaterials.CASSITERITE.id(), "A", 7),
++        // L757 ore.bedrock.chalcopyrite (2000, FlowersA 2, MT.OREMATS.Chalcopyrite)
++        bedrockOre("chalcopyrite", 2000, BedrockOreMaterials.CHALCOPYRITE.id(), "A", 2)
++    ));
++
++    private OverworldBedrockOres() {
++    }
++
++    public static BedrockOreCatalog catalog() {
++        return CATALOG;
++    }
++
++    private static BedrockOreDefinition bedrockOre(
++        String path,
++        int probability,
++        MaterialId primary,
++        String flowerPalette,
++        int flowerMeta
++    ) {
++        BedrockOreDefinition.IndicatorFlower.Palette palette =
++            switch (flowerPalette) {
++                case "A" -> BedrockOreDefinition.IndicatorFlower.Palette.FLOWERS_A;
++                case "B" -> BedrockOreDefinition.IndicatorFlower.Palette.FLOWERS_B;
++                default -> throw new IllegalArgumentException(flowerPalette);
++            };
++        return new BedrockOreDefinition(
++            NamespacedId.parse("gt6modern:bedrock/" + path),
++            true,
++            probability,
++            primary,
++            true,
++            new BedrockOreDefinition.IndicatorFlower(palette, flowerMeta),
++            OVERWORLD
++        );
++    }
++}
+diff --git a/core/src/test/java/org/gt6modern/core/material/BedrockOreMaterialsTest.java b/core/src/test/java/org/gt6modern/core/material/BedrockOreMaterialsTest.java
+new file mode 100644
+index 0000000..ca27374
+--- /dev/null
++++ b/core/src/test/java/org/gt6modern/core/material/BedrockOreMaterialsTest.java
+@@ -0,0 +1,128 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.material;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.util.List;
++import org.junit.jupiter.api.Test;
++
++/**
++ * T127G task 5 (D090): the 12 bedrock-ore primaries locked to the T120
++ * material catalog (migration/generated/material-catalog.json by legacySymbol;
++ * MT.java lines cited per entry in BedrockOreMaterials).
++ */
++class BedrockOreMaterialsTest {
++    @Test
++    void catalogIsCompleteAndOrdered() {
++        List<String> ids = BedrockOreMaterials.values().stream()
++            .map(material -> material.id().value().path())
++            .toList();
++        assertEquals(List.of(
++            "ferberite", "wolframite", "stolzite", "huebnerite", "arsenopyrite",
++            "vanadium_pentoxide", "hematite", "sphalerite", "smithsonite", "niter",
++            "cassiterite", "chalcopyrite"
++        ), ids);
++        for (Material material : BedrockOreMaterials.values()) {
++            assertTrue(material.hasTag(MaterialTags.ORE_FORMS), material.id().toString());
++            assertTrue(material.hasTag(MaterialTags.DUST_FORMS), material.id().toString());
++            assertFalse(
++                material.hasTag(MaterialTags.ORE_PROCESSING),
++                material.id().toString()
++            );
++        }
++    }
++
++    @Test
++    void tungstenFamilyCompositionsAndColorsAreVerbatim() {
++        // MT.java L3727: Fe 1*U, WO3 4*U, O 1*U; SET_DULL 55,50,35.
++        assertMineral(BedrockOreMaterials.FERBERITE, "ferberite", 1000, 3000,
++            new RgbaColor(55, 50, 35, 255),
++            "iron", 1, "tungsten_trioxide", 4, "oxygen", 1);
++        // MT.java L3726: Mg 1*U, WO3 4*U, O 1*U.
++        assertMineral(BedrockOreMaterials.WOLFRAMITE, "wolframite", 1000, 3000,
++            new RgbaColor(55, 50, 35, 255),
++            "magnesium", 1, "tungsten_trioxide", 4, "oxygen", 1);
++        // MT.java L3731: Pb 1*U, WO3 4*U, O 1*U.
++        assertMineral(BedrockOreMaterials.STOLZITE, "stolzite", 1000, 3000,
++            new RgbaColor(55, 50, 35, 255),
++            "lead", 1, "tungsten_trioxide", 4, "oxygen", 1);
++        // MT.java L3728: Mn 1*U, WO3 4*U, O 1*U.
++        assertMineral(BedrockOreMaterials.HUEBNERITE, "huebnerite", 1000, 3000,
++            new RgbaColor(55, 50, 35, 255),
++            "manganese", 1, "tungsten_trioxide", 4, "oxygen", 1);
++    }
++
++    @Test
++    void baseMetalMineralsAreVerbatim() {
++        // MT.java L3715: Fe/As/S 1:1:1; SET_CUBE_SHINY 250,240,30; MORTAR flag.
++        assertMineral(BedrockOreMaterials.ARSENOPYRITE, "arsenopyrite", 1000, 3000,
++            new RgbaColor(250, 240, 30, 255),
++            "iron", 1, "arsenic", 1, "sulfur", 1);
++        assertTrue(BedrockOreMaterials.ARSENOPYRITE.hasTag(MaterialTags.MORTAR_GRINDABLE));
++        // MT.java L1094: Fe 2*U, O 3*U; heat(2*1811/3) = 1207, boiling 2414;
++        // MORTAR + MAGNETIC_PASSIVE flags.
++        assertMineral(BedrockOreMaterials.HEMATITE, "hematite", 1207, 2414,
++            new RgbaColor(145, 90, 90, 255),
++            "iron", 2, "oxygen", 3);
++        assertTrue(BedrockOreMaterials.HEMATITE.hasTag(MaterialTags.MAGNETIC_PASSIVE));
++        // MT.java L3711: Zn/S 1:1.
++        assertMineral(BedrockOreMaterials.SPHALERITE, "sphalerite", 1000, 3000,
++            new RgbaColor(222, 222, 0, 255),
++            "zinc", 1, "sulfur", 1);
++        // MT.java L3757: Zn/C/O 1:1:3.
++        assertMineral(BedrockOreMaterials.SMITHSONITE, "smithsonite", 1000, 3000,
++            new RgbaColor(110, 223, 210, 255),
++            "zinc", 1, "carbon", 1, "oxygen", 3);
++        // MT.java L3714: Cu/Fe/S 1:1:2.
++        assertMineral(BedrockOreMaterials.CHALCOPYRITE, "chalcopyrite", 1000, 3000,
++            new RgbaColor(160, 120, 40, 255),
++            "copper", 1, "iron", 1, "sulfur", 2);
++    }
++
++    @Test
++    void specialEntriesAreVerbatim() {
++        // MT.java L1065: V 2*U, O 5*U; MAGNETIC_PASSIVE flag.
++        assertMineral(BedrockOreMaterials.VANADIUM_PENTOXIDE, "vanadium_pentoxide",
++            1000, 3000, new RgbaColor(50, 50, 50, 255),
++            "vanadium", 2, "oxygen", 5);
++        assertTrue(
++            BedrockOreMaterials.VANADIUM_PENTOXIDE.hasTag(MaterialTags.MAGNETIC_PASSIVE)
++        );
++        // MT.java L1293: KNO3/NaNO3 1:1; heat(607) -> boiling 1214.
++        assertMineral(BedrockOreMaterials.NITER, "niter", 607, 1214,
++            new RgbaColor(255, 200, 200, 255),
++            "potassium_nitrate", 1, "sodium_nitrate", 1);
++        // MT.java L3701: Sn/O 1:2; heat(3*505/2) = 757 (integer division),
++        // boiling 1514.
++        assertMineral(BedrockOreMaterials.CASSITERITE, "cassiterite", 757, 1514,
++            new RgbaColor(220, 220, 220, 255),
++            "tin", 1, "oxygen", 2);
++    }
++
++    private static void assertMineral(
++        Material material,
++        String path,
++        long melting,
++        long boiling,
++        RgbaColor color,
++        Object... componentPairs
++    ) {
++        assertEquals(MaterialId.gt6Modern(path), material.id());
++        assertEquals(new ThermalProperties(melting, boiling), material.thermalProperties());
++        assertEquals(color, material.solidColor());
++        assertEquals(expectedComponents(componentPairs), material.components());
++    }
++
++    private static List<MaterialComponent> expectedComponents(Object... componentPairs) {
++        java.util.ArrayList<MaterialComponent> components = new java.util.ArrayList<>();
++        for (int index = 0; index < componentPairs.length; index += 2) {
++            components.add(new MaterialComponent(
++                MaterialId.gt6Modern((String) componentPairs[index]),
++                (Integer) componentPairs[index + 1]
++            ));
++        }
++        return List.copyOf(components);
++    }
++}
+diff --git a/core/src/test/java/org/gt6modern/core/material/ChemistryMaterialsTest.java b/core/src/test/java/org/gt6modern/core/material/ChemistryMaterialsTest.java
+index f9630d0..4cb9bad 100644
+--- a/core/src/test/java/org/gt6modern/core/material/ChemistryMaterialsTest.java
++++ b/core/src/test/java/org/gt6modern/core/material/ChemistryMaterialsTest.java
+@@ -18,22 +18,22 @@ import org.junit.jupiter.api.Test;
+  * defaults for materials without a heat() call).
+  */
+ class ChemistryMaterialsTest {
+     @Test
+     void allSevenExtensionMaterialsAreRegistered() {
+         MaterialRegistry registry = StarterMaterials.createRegistry();
+         for (Material material : ChemistryMaterials.values()) {
+             assertEquals(material, registry.get(material.id()).orElseThrow());
+         }
+         // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 T127G task 4
+-        // vein-role materials (D089).
+-        assertEquals(109, registry.size());
++        // vein-role materials (D089) + 12 task 5 bedrock-ore primaries (D090).
++        assertEquals(121, registry.size());
+     }
+ 
+     @Test
+     void bauxiteCompositionAndThermalAreLockedToT120() {
+         assertEquals(
+             List.of(
+                 new MaterialComponent(MaterialId.gt6Modern("rutile"), 1),
+                 new MaterialComponent(MaterialId.gt6Modern("ilmenite"), 2),
+                 new MaterialComponent(MaterialId.gt6Modern("alumina"), 2)
+             ),
+diff --git a/core/src/test/java/org/gt6modern/core/material/StarterMaterialsTest.java b/core/src/test/java/org/gt6modern/core/material/StarterMaterialsTest.java
+index 232b507..136cc33 100644
+--- a/core/src/test/java/org/gt6modern/core/material/StarterMaterialsTest.java
++++ b/core/src/test/java/org/gt6modern/core/material/StarterMaterialsTest.java
+@@ -45,41 +45,45 @@ class StarterMaterialsTest {
+             bronze.components()
+         );
+         assertTrue(bronze.hasTag(MaterialTags.DECOMPOSABLE));
+         assertFalse(bronze.hasTag(MaterialTags.ORE_FORMS));
+     }
+ 
+     @Test
+     void starterRegistryIsCompleteAndDeterministic() {
+         MaterialRegistry registry = StarterMaterials.createRegistry();
+ 
+-        // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 task 4 (D089).
+-        assertEquals(109, registry.size());
++        // 5 starters + 20 bulk + 7 chemistry + 6 coal-family + 71 task 4 (D089)
++        // + 12 task 5 bedrock-ore primaries (D090).
++        assertEquals(121, registry.size());
+         assertEquals(
+             Stream.concat(
+                 Stream.concat(
+                     Stream.concat(
+                         Stream.of(
+                             StarterMaterials.BRONZE,
+                             StarterMaterials.COPPER,
+                             StarterMaterials.GOLD,
+                             StarterMaterials.IRON,
+                             StarterMaterials.TIN
+                         ),
+                         GeneratedBulkMaterials.values().stream()
+                     ),
+                     Stream.concat(
+                         ChemistryMaterials.values().stream(),
+                         CoalFamilyMaterials.values().stream()
+                     )
+                 ),
+-                LargeVeinMaterials.values().stream()
++                Stream.concat(
++                    LargeVeinMaterials.values().stream(),
++                    BedrockOreMaterials.values().stream()
++                )
+             ).sorted(java.util.Comparator.comparing(material -> material.id().toString())).toList(),
+             registry.values()
+         );
+         assertEquals(StarterMaterials.IRON, registry.require(StarterMaterials.IRON_ID));
+     }
+ 
+     private static void assertElement(
+         Material material,
+         String symbol,
+         int protons,
+diff --git a/core/src/test/java/org/gt6modern/core/worldgen/OverworldBedrockOresTest.java b/core/src/test/java/org/gt6modern/core/worldgen/OverworldBedrockOresTest.java
+new file mode 100644
+index 0000000..e5290c4
+--- /dev/null
++++ b/core/src/test/java/org/gt6modern/core/worldgen/OverworldBedrockOresTest.java
+@@ -0,0 +1,235 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.core.worldgen;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertThrows;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.util.ArrayDeque;
++import java.util.Deque;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Set;
++import org.gt6modern.core.material.MaterialId;
++import org.gt6modern.core.registry.NamespacedId;
++import org.junit.jupiter.api.Test;
++
++/**
++ * T127G task 5 (D090): the 33 unconditional GEN_FLOOR bedrock-ore
++ * registrations (Loader_Worldgen.java L725-L757) locked verbatim.
++ */
++class OverworldBedrockOresTest {
++    @Test
++    void catalogKeepsLegacyRegistrationOrderAndValues() {
++        List<BedrockOreDefinition> definitions = OverworldBedrockOres.catalog()
++            .definitions();
++        assertEquals(33, definitions.size());
++
++        // Loader_Worldgen.java L725-L757 in order: path, probability (1/N per
++        // chunk), primary material, flower palette, flower meta.
++        assertEntry(definitions.get(0), "diamond", 128000, "diamond", "B", 6);
++        assertEntry(definitions.get(1), "tungstate", 96000, "tungstate", "B", 7);
++        assertEntry(definitions.get(2), "ferberite", 96000, "ferberite", "B", 7);
++        assertEntry(definitions.get(3), "wolframite", 96000, "wolframite", "B", 7);
++        assertEntry(definitions.get(4), "stolzite", 96000, "stolzite", "B", 7);
++        assertEntry(definitions.get(5), "scheelite", 96000, "scheelite", "B", 7);
++        assertEntry(definitions.get(6), "huebnerite", 96000, "huebnerite", "B", 7);
++        assertEntry(definitions.get(7), "russellite", 96000, "russellite", "B", 7);
++        assertEntry(definitions.get(8), "pinalite", 96000, "pinalite", "B", 7);
++        assertEntry(definitions.get(9), "uraninite", 60000, "uraninite", "A", 5);
++        assertEntry(definitions.get(10), "pitchblende", 60000, "pitchblende", "B", 5);
++        assertEntry(definitions.get(11), "gold_a", 32000, "gold", "A", 0);
++        assertEntry(definitions.get(12), "gold_b", 32000, "gold", "B", 2);
++        assertEntry(definitions.get(13), "cooperite", 16000, "cooperite", "A", 6);
++        assertEntry(definitions.get(14), "copper", 16000, "copper", "B", 3);
++        assertEntry(definitions.get(15), "monazite", 16000, "monazite", "A", 9);
++        assertEntry(definitions.get(16), "powellite", 14000, "powellite", "A", 7);
++        assertEntry(definitions.get(17), "bastnasite", 8000, "bastnasite", "A", 9);
++        // L743: legacy symbol ore.bedrock.stibnite carries the Arsenopyrite
++        // primary (duplicate-name quirk kept as data, id disambiguated).
++        assertEntry(definitions.get(18), "arsenopyrite", 8000, "arsenopyrite", "B", 0);
++        assertEntry(definitions.get(19), "redstone", 7000, "redstone", "B", 4);
++        assertEntry(definitions.get(20), "vanadium", 6000, "vanadium_pentoxide", "A", 7);
++        assertEntry(definitions.get(21), "galena", 6000, "galena", "A", 1);
++        assertEntry(definitions.get(22), "coal", 5000, "coal", "A", 7);
++        assertEntry(definitions.get(23), "graphite", 5000, "graphite", "A", 7);
++        assertEntry(definitions.get(24), "stibnite", 4000, "stibnite", "B", 1);
++        assertEntry(definitions.get(25), "hematite", 4000, "hematite", "A", 7);
++        assertEntry(definitions.get(26), "sphalerite", 3000, "sphalerite", "A", 3);
++        assertEntry(definitions.get(27), "smithsonite", 3000, "smithsonite", "A", 3);
++        assertEntry(definitions.get(28), "pentlandite", 3000, "pentlandite", "A", 4);
++        assertEntry(definitions.get(29), "saltpeter", 3000, "niter", "A", 7);
++        assertEntry(definitions.get(30), "bauxite", 2000, "bauxite", "A", 7);
++        assertEntry(definitions.get(31), "cassiterite", 2000, "cassiterite", "A", 7);
++        assertEntry(definitions.get(32), "chalcopyrite", 2000, "chalcopyrite", "A", 2);
++
++        for (BedrockOreDefinition definition : definitions) {
++            assertTrue(definition.enabledByDefault());
++            assertTrue(definition.indicatorRocks());
++        }
++        assertTrue(OverworldBedrockOres.catalog().isBiomeAgnostic());
++    }
++
++    @Test
++    void catalogMatchesOnlyTheOverworld() {
++        WorldgenLocation nether = location("minecraft:the_nether");
++        // Nether membership of the legacy GEN_FLOOR lists is a D090 deferral:
++        // even a fully winning roll source matches nothing outside Overworld.
++        assertTrue(OverworldBedrockOres.catalog().roll(nether, alwaysZero()).isEmpty());
++    }
++
++    @Test
++    void rollFollowsRegistrationOrderAndZeroDrawWins() {
++        // Every draw zero: all 33 definitions win, in registration order.
++        List<BedrockOreDefinition> all = OverworldBedrockOres.catalog()
++            .roll(location("minecraft:overworld"), alwaysZero());
++        assertEquals(
++            OverworldBedrockOres.catalog().definitions().stream()
++                .map(BedrockOreDefinition::id).toList(),
++            all.stream().map(BedrockOreDefinition::id).toList()
++        );
++        // All draws probability-1 (i.e. non-zero): nobody wins.
++        assertTrue(
++            OverworldBedrockOres.catalog()
++                .roll(location("minecraft:overworld"), alwaysMaximum()).isEmpty()
++        );
++    }
++
++    @Test
++    void everyDefinitionIsReachableUnderAFixedSeedSweep() {
++        // A deterministic roll sweep proves each ultra-rare entry (up to
++        // 1/128000) can win; the shared draw order stays registration order.
++        // 2,000,000 chunks give the rarest entry ~15.6 expected wins
++        // (never-winning odds ~1.6e-7), keeping the test deterministic in
++        // seed yet robust.
++        Set<String> winners = new HashSet<>();
++        WorldgenLocation overworld = location("minecraft:overworld");
++        java.util.Random random = new java.util.Random(602_214_076_000L);
++        for (int chunk = 0; chunk < 2_000_000; chunk++) {
++            for (BedrockOreDefinition definition : OverworldBedrockOres.catalog()
++                .roll(overworld, random::nextInt)) {
++                winners.add(definition.id().path().substring("bedrock/".length()));
++            }
++        }
++        assertEquals(
++            OverworldBedrockOres.catalog().definitions().stream()
++                .map(definition -> definition.id().path()
++                    .substring("bedrock/".length()))
++                .collect(java.util.stream.Collectors.toSet()),
++            winners
++        );
++    }
++
++    @Test
++    void duplicateIdsAreRejected() {
++        BedrockOreDefinition first = OverworldBedrockOres.catalog().definitions().get(0);
++        BedrockOreDefinition duplicate = new BedrockOreDefinition(
++            first.id(), true, 128000, first.primaryMaterial(), true,
++            first.indicatorFlower(), first.placementScope()
++        );
++        assertThrows(
++            IllegalArgumentException.class,
++            () -> new BedrockOreCatalog(List.of(first, duplicate))
++        );
++    }
++
++    @Test
++    void plannerMirrorsTheLegacyMuffinShape() {
++        // Scripted rolls: every draw is zero, so every position of the floor
++        // footprint becomes FLOOR_LARGE, the muffin bands fully populate, and
++        // the worm trail walks +X until it exits the chunk.
++        BedrockOreDefinition definition = OverworldBedrockOres.catalog()
++            .definitions().get(32);
++        BedrockOrePlacementPlanner.PlannedDeposit deposit =
++            BedrockOrePlacementPlanner.plan(
++                definition, -64, 63, bound -> 0
++            );
++        List<BedrockOrePlacementPlanner.PlannedBlock> blocks = deposit.blocks();
++
++        // Floor: 36 footprint blocks + 1 forced center block, all FLOOR_LARGE
++        // with draw 0 (legacy switch case 0).
++        long floorLarge = blocks.stream()
++            .filter(block -> block.kind() == BedrockOrePlacementPlanner.BlockKind.FLOOR_LARGE)
++            .count();
++        assertEquals(37, floorLarge);
++        assertTrue(blocks.stream().allMatch(block -> block.localX() >= 0
++            && block.localX() <= 15 && block.localZ() >= 0 && block.localZ() <= 15));
++        assertTrue(blocks.stream()
++            .filter(block -> block.y() == -64)
++            .allMatch(block -> block.localX() >= 5 && block.localX() < 11
++                && block.localZ() >= 5 && block.localZ() < 11));
++
++        // Muffin: band offsets tD1/tD2 (legacy L198-199) at floorY+1..+6 with
++        // kind ORE (draw 0 in the muffin switch).
++        List<int[]> bands = List.of(
++            new int[] {4, 12}, new int[] {2, 14}, new int[] {1, 15},
++            new int[] {0, 16}, new int[] {2, 14}, new int[] {5, 11}
++        );
++        int expectedMuffin = 0;
++        for (int[] band : bands) {
++            expectedMuffin += (band[1] - band[0]) * (band[1] - band[0]);
++        }
++        long muffinOre = blocks.stream()
++            .filter(block -> block.kind() == BedrockOrePlacementPlanner.BlockKind.ORE)
++            .count();
++        assertEquals(expectedMuffin, muffinOre);
++        assertTrue(blocks.stream()
++            .filter(block -> block.kind() == BedrockOrePlacementPlanner.BlockKind.ORE)
++            .allMatch(block -> block.y() >= -63 && block.y() <= -58));
++
++        // Trail: with every draw zero, each of the 5+0 trails starts at (5,5)
++        // and walks +X (case 0) until x >= 15, placing SMALL_ORE along the way
++        // and terminating the walk at the chunk edge.
++        assertTrue(blocks.stream()
++            .anyMatch(block -> block.kind() == BedrockOrePlacementPlanner.BlockKind.SMALL_ORE
++                && block.localZ() == 5));
++
++        // Determinism: same rolls, same plan.
++        assertEquals(
++            deposit,
++            BedrockOrePlacementPlanner.plan(definition, -64, 63, bound -> 0)
++        );
++    }
++
++    private static void assertEntry(
++        BedrockOreDefinition definition,
++        String path,
++        int probability,
++        String material,
++        String palette,
++        int flowerMeta
++    ) {
++        assertEquals(
++            NamespacedId.parse("gt6modern:bedrock/" + path), definition.id()
++        );
++        assertEquals(probability, definition.probabilityPerChunk());
++        assertEquals(MaterialId.gt6Modern(material), definition.primaryMaterial());
++        assertEquals(
++            BedrockOreDefinition.IndicatorFlower.Palette.valueOf(
++                "FLOWERS_" + palette
++            ),
++            definition.indicatorFlower().palette()
++        );
++        assertEquals(flowerMeta, definition.indicatorFlower().meta());
++        assertTrue(definition.placementScope().matches(location("minecraft:overworld")));
++        assertFalse(definition.placementScope().matches(location("minecraft:the_nether")));
++    }
++
++    private static BedrockOreCatalog.ChunkRollSource alwaysZero() {
++        return bound -> 0;
++    }
++
++    private static BedrockOreCatalog.ChunkRollSource alwaysMaximum() {
++        return bound -> bound - 1;
++    }
++
++    private static WorldgenLocation location(String dimension) {
++        return new WorldgenLocation(
++            NamespacedId.parse(dimension),
++            Set.of(),
++            NamespacedId.parse("minecraft:plains"),
++            Set.of()
++        );
++    }
++}
+diff --git a/core/src/test/java/org/gt6modern/core/worldgen/audit/WorldgenAuditPolicyTest.java b/core/src/test/java/org/gt6modern/core/worldgen/audit/WorldgenAuditPolicyTest.java
+index a151dc8..0e0c6dc 100644
+--- a/core/src/test/java/org/gt6modern/core/worldgen/audit/WorldgenAuditPolicyTest.java
++++ b/core/src/test/java/org/gt6modern/core/worldgen/audit/WorldgenAuditPolicyTest.java
+@@ -192,35 +192,42 @@ class WorldgenAuditPolicyTest {
+         assertThrows(
+             IllegalStateException.class,
+             () -> WorldgenAuditPolicy.requireValid(accumulator.snapshot())
+         );
+     }
+ 
+     @Test
+     void replacementRejectsVanillaGemOresAndTracksEveryDerivedGt6OreBlock() {
+         // T127G task 4 (D089): the vanilla diamond/lapis/redstone features are
+         // removed with the legacy gem veins, and GT6_REPLACEMENT_ORES is derived
+-        // from the core material registry (88 ORE_FORMS families x 2 hosts).
++        // from the core material registry (ORE_FORMS families x 2 hosts).
+         assertTrue(
+             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                 NamespacedId.parse("gt6modern:diamond_ore")
+             )
+         );
+         assertTrue(
+             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
+                 NamespacedId.parse("gt6modern:deepslate_thorium_ore")
+             )
+         );
++        // T127G task 5 (D090): the 12 bedrock-ore primaries extend the derived
++        // set to 100 ORE_FORMS families x 2 hosts.
+         org.junit.jupiter.api.Assertions.assertEquals(
+-            176,
++            200,
+             WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.size()
+         );
++        assertTrue(
++            WorldgenAuditPolicy.GT6_REPLACEMENT_ORES.contains(
++                NamespacedId.parse("gt6modern:deepslate_cassiterite_ore")
++            )
++        );
+ 
+         WorldgenDistributionAccumulator invalid = accumulator(
+             WorldgenAuditMode.GT6_REPLACEMENT
+         );
+         invalid.recordOre(
+             0,
+             -16,
+             0,
+             NamespacedId.parse("gt6modern:deepslate_iron_ore"),
+             PLAINS
+diff --git a/docs/COORDINATION/CLAIMS.md b/docs/COORDINATION/CLAIMS.md
+index b3154ab..2b19f44 100644
+--- a/docs/COORDINATION/CLAIMS.md
++++ b/docs/COORDINATION/CLAIMS.md
+@@ -6,20 +6,21 @@
+ 
+ 1. **开工前认领**：在 `CLAIMS.md` 表中追加一行（任务 + 分支 + agent 标识 + 日期），commit 并 push。若远端已有他人认领同任务，改为协商（issue 评论）或换任务——**先到先得，以远端 CLAIMS.md 为准**。
+ 2. **完成后更新**：同一行更新状态（`ACTIVE` → `DONE`/`ABANDONED`）+ 提交号；产出推到认领时声明的分支并开 PR 到 main。
+ 3. **完全自主**：除认领冲突外，任务选择、批次划分、实现方式由各 agent 自行安排（仍须遵守 `AGENTS.md` 与 `docs/WORKFLOW/CONVENTIONS.md`）。
+ 
+ ## 认领表格式
+ 
+ | Task | Agent | Branch | Status | Date | Note |
+ |---|---|---|---|---|---|
+ | T127G-W-A 大矿脉主世界批（已至 31/41，余额为异维度 9 条待裁定） | dsh-glm-main | main（直推，本会话为唯一写入者） | ACTIVE | 2026-08-23 | 子树：core materials/、migration reviewed/、neoforge worldgen；Task 4 审查中 |
++| T127G-W-C 基岩矿批（47 固定：GEN_FLOOR 34 + 纯异维度 13） | dsh-glm-main | main（直推） | ACTIVE | 2026-08-23 | Task 5（D090）：GEN_FLOOR 无条件 33 条 Overworld 部分已迁（基岩矿 catalog+feature+planner+12 材料）；余额：HEX 条件 1 + 纯异维度 13 + GEN_FLOOR Nether 隶属 + 基岩矿方块/指示花延后 |
+ | T127G-W-B/W-C/W-F 等其余批次 | （开放认领） | agent-remote/* | — | — | 见 docs/reports/T127G_RECCE_2026-08-23.zh_CN.md 批次表 |
+ 
+ - Task：建议带任务域标识（T 任务号或勘察批次号），自由粒度但需可辨识边界；
+ - Agent：稳定标识（区分异地 agent）；
+ - Branch：认领时声明，产出只进该分支；
+ - Status：`ACTIVE` / `DONE <commit>` / `ABANDONED <reason>`。
+ 
+ ## 冲突与边界
+ 
+ - **认领冲突**：以远端 CLAIMS.md 的时间序为准；后来者让位。
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 3ab73ab..e9b175f 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -572,10 +572,21 @@ Do not record routine implementation details.
+ ### D089 — W-A2/W-A3 vein-role material batch migrates the remaining 24 Overworld large veins; vanilla diamond/lapis/redstone removal; deepslate lang completion
+ 
+ - **Status:** Accepted
+ - **Date:** 2026-08-23
+ - **Task:** T127G (batch 4)
+ - **Context:** After W-A1, 24 of the 27 Overworld-class large-vein registrations remain, and every one references at least one missing material (Task 3 verifier finding; W-A2 gem/simple and W-A3 OREMATS families). The task-4 brief merged the two material batches with the vein migration and the deepslate lang-key gap fix (Task 3 Minor-3).
+ - **Decision:** (1) Core `LargeVeinMaterials` registers the minimal vein-role set — 71 identities locked to the T120 material catalog (`migration/generated/material-catalog.json` by `legacySymbol`; the 70 gem/simple/OREMATS role materials plus MT.Th Thorium, which is required by the ore.large.beryllium spread role and absent from the reviewed bulk batch): compositions are the legacy `setMcfg`/`uumMcfg` relative unit parts, colors are the RGBA factory arguments (gem factories resolve the 4-arg dye-index form, mineral factories the 7-arg form), thermal points follow legacy `heat()` semantics (single-argument `heat(x)` → boiling 2x; `C.mBoilingPoint` → 4300 K per D087; 1000/3000 defaults). Every entry carries ORE_FORMS + DUST_FORMS plus verbatim factory-chain flags (MORTAR_GRINDABLE / DECOMPOSABLE / MAGNETIC_PASSIVE); ORE_PROCESSING is deliberately not granted — purified/centrifuged forms stay owned by the reviewed processing batches (D081/D087 precedent), so each new material derives ore/crushed/crushed_tiny + dust forms only. (2) Seven bulk metals (Ag/Pb/Nd/Pd/Ir/Mo/Ni) gain ORE_FORMS through a new optional per-material `extraTags` field in the reviewed-batch schema (ReviewedContentGenerator validates it against {ORE_FORMS, ORE_PROCESSING}, disjoint from the required metal triple), and `ChemistryMaterials.RUTILE` gains ORE_FORMS for the titanium vein top/bottom roles; 88 ORE_FORMS families derive 176 host-aware ore blocks. (3) All 24 veins join `gt6modern:starter_overworld` (31 total) with weight/density/size verbatim (L888–L916) and the real legacy four-role materials. (4) Y remaps follow a single documented rule anchored on the seven T103/W-A1 precedents: base g(minY) with g(5)=-60, g(10)=-48, g(20)=-40, g(30)=-24, g(40)=-8, g(50)=0, g(70)=24; width ceil(1.6·(maxY−minY)); top capped at 96 (lignite/cassiterite mountain-ceiling precedent). The [10,40] family (nine veins incl. iron) takes the g-rule band [-48,0) — iron keeps its T103 [-32,16) outlier, preserving overlap exactly as the legacy co-located nine [10,40] registrations did; tetrahedrite [70,120] → [24,96) (legacy shallowest+widest, like lignite capped at 96); diamond [5,20] → [-60,-36) (deepest). (5) Atomic vanilla diamond/lapis/redstone removal (D055/D057/D088 pattern): `remove_vanilla_overworld_{diamond,lapis,redstone}.json` remove ore_diamond{,_buried,_large,_medium} (4), ore_lapis{,_buried} (2) and ore_redstone{,_lower} (2) — names verified against the 1.21.1 client jar — in the same change enabling the veins; `WorldgenAuditPolicy` gains a hard-zero gate for the six vanilla gem blocks and now derives `GT6_REPLACEMENT_ORES` from the core material registry instead of a hand list. Vanilla emerald generation stays: the legacy beryllium vein is not the vanilla emerald ore species. (6) Deepslate lang-key completion: `StarterTranslations` derives a `deepslate <material> ore` block name for every registered ore family in both locales (the four hand-written T103 bootstrap entries are subsumed), English family names now resolve through the T120 catalog `oreDictionaryName`, and the curated zh_cn terminology switch covers the 78 newly-visible materials (final terminology polish stays with the T127H review, T127B uncommon-name policy).
+ - **Legacy behavior:** `Loader_Worldgen.java` L888–L916 (24 registrations verbatim, incl. the mod-dimension ORE_* list membership which is PHASE_13); `WorldgenOresLarge.java` L59–L62 (constructor order; clamp semantics not reproduced); `MT.java` identities per the provenance comments in `LargeVeinMaterials` (lines cited per material); vanilla 1.21.1 client jar `data/minecraft/worldgen/placed_feature/ore_{diamond*,lapis*,redstone*}.json` (feature existence and Y placements).
+ - **Intentional differences:** (a) Heights are per-vein rule-based remaps (see (4)), not legacy values; identical legacy bands map to identical modern bands. (b) Indicator rocks (`aIndicatorRocks = T` on all 24) remain deferred with T103/D088. (c) Vanilla diamond/lapis/redstone generation is removed (legacy could not; D088 precedent for doubled ore sources); vanilla emerald is deliberately kept. (d) The new ore blocks self-drop (D087/D083 loot policy); crushed-drop and Fortune semantics stay deferred, and the 71+8 new materials' crushed/crushed_tiny/dust items exist ahead of their reviewed processing recipes (D088(e) policy). (e) The gem/vein materials use the METALLIC placeholder shape family (legacy SET_DIAMOND/SET_LAPIS/SET_FINE/etc. not ported; D081 placeholder policy). (f) GT6_REPLACEMENT_ORES is registry-derived, so the audit digest baseline changes from `2119f4ac…` (D088) to the task-4 value recorded in the report.
+ - **Tests or evidence:** core `LargeVeinMaterialsTest` (71 identities, ORE_FORMS/DUST_FORMS/no-ORE_PROCESSING gates, Diamond/Barite/Stibnite/Pyrolusite/Coltan/Monazite/sapphire spot locks, Thorium element stats), updated `StarterMaterialsTest` (109), `ChemistryMaterialsTest` (rutile ORE_FORMS), `StarterOverworldOreVeinsTest` (31 locked ids with per-vein parameters and four-role assignment, fixed-seed 48x48-region selection of all 31), `WorldgenAuditPolicyTest` (derived 176-block set, vanilla gem rejection gate); migration-tools `ReviewedContentGeneratorTest` + regenerate/verify two-pass idempotent; neoforge `Gt6BlocksTest` (176 ore blocks, 2,731 self-dropping ids), `Gt6ItemsTest`/`StarterRegistrationPlanTest`/`MaterialFormTagResolverTest` (683 form items/tags), `Gt6ItemStateAuditTest` (5,735 declarations), `GeneratedStarterResourcesTest` (5,739 lang keys both locales, deepslate keys present), `StarterMaterialTextureCatalogTest` (109 profiles), `StarterWorldgenResourcesTest` (three new removal modifiers + emerald non-removal); `:neoforge:validateLocales` green; runData three runs with byte-identical generated tree (SHA-256 over 15,413 files); full `gradle test build` green; two independent fixed-seed `gt6_replacement` audit runs (seed 602,214,076,000, chunks 64–76, one-thread lane) with identical deterministic digest `f4121483be68ef713d7f4948c01a00d12bedf58e317eed0adb2f1f8acc2d5b07`, configuration digest `2e6f3b0f…` (unchanged from D088), status passed, exact bucket/vein-row equality, 52,822 GT6 ore blocks, 25 vein placements over 13 distinct identities in the 169-chunk window (low-weight veins absent from the window — pure catalog tests prove all 31 selectable), zero vanilla coal/metal/gem/noise-vein blocks in bounds.
++
++### D090 — W-C bedrock-ore slice: per-chunk probability rolls, pure-core muffin footprint planner, deepslate-floor anchoring, and explicit deferral of the unminable floor blocks, small ores and indicator flowers
++
++- **Status:** Accepted
++- **Date:** 2026-08-23
++- **Task:** T127G (batch 5)
++- **Context:** The recce fixed 47 bedrock-ore registrations: 34 GEN_FLOOR (33 unconditional + 1 HEX conditional) and 13 pure other-dimension. The task-5 brief asked for the GEN_FLOOR Overworld part only, with the audit JSON's `dims` field as the slicing authority. Machine verification of `worldgen-audit.json`: the 33 unconditional GEN_FLOOR entries are L725–L757; the HEX conditional `ore.bedrock.hexorium` (L772, `MD.HEX.mLoaded`) and the custom-slot template (L775) are conditional/template rows, and the 13 entries L758–L770 carry only `GEN_NETHER`/`GEN_MARS`/`GEN_PLANETS`/`GEN_EREBUS`/`GEN_BETWEENLANDS` (no Overworld reach). GEN_FLOOR itself is a 29-list pseudo token (CS.java L966) whose Nether/mod membership is likewise not Overworld. Bedrock ores are a different generator family from the large veins: no weight competition, no 3-chunk grid — every chunk rolls each definition independently.
++- **Decision:** (1) Core gains a separate bedrock-ore model mirroring `WorldgenOresBedrock`: `BedrockOreDefinition` (per-chunk 1/N probability, primary material, indicator-rocks flag, semantic `IndicatorFlower(palette, meta)` pair preserving the legacy `BlocksGT.FlowersA/B` + 4-bit metadata data, `WorldgenPlacementScope`), `BedrockOreCatalog` (registration order preserved — it is the legacy roll order — with the per-chunk roll loop; multiple definitions may win one chunk, matching legacy, where the `CAN_GENERATE_BEDROCK_ORE` latch only excludes the later fluid-spring generator, not other bedrock ores), and `BedrockOrePlacementPlanner` (roll-for-roll footprint: the 6×6 floor area with 1/6 large + 2/6 small bedrock-ore rolls plus the guaranteed forced center block, the tD1/tD2 muffin bands at floor+1..+6 with 1/6 ore + 2/6 small rolls, and the 5-7 upward worm trails with the 4-direction walk/termination rules; every legacy block kind is marked via `BlockKind`). (2) `gt6modern:overworld_bedrock_ores` migrates the 33 entries with probability, primary and flower pair verbatim. 21 primaries already exist (LargeVeinMaterials/ChemistryMaterials/CoalFamily/Starter); core `BedrockOreMaterials` registers the 12 missing ones locked to the T120 catalog (Ferberite/Wolframite/Stolzite/Huebnerite, Arsenopyrite, V2O5→vanadium_pentoxide, Fe2O3→hematite, Sphalerite, Smithsonite, Niter, Cassiterite, Chalcopyrite; compositions/colors/thermals verbatim incl. heat-expression evaluation `2*1811/3`→1207/2414 for hematite, `3*505/2`→757/1514 for cassiterite, `607`→607/1214 for niter). The legacy duplicate-name quirk at L743 (`ore.bedrock.stibnite` with the Arsenopyrite primary) is kept as data under the distinct modern id `bedrock/arsenopyrite`. (3) The `gt6modern:bedrock_ore` Feature anchors the deposit at `minBuildHeight` — 1.21.1 places its bedrock floor there, so the legacy fixed Y=0 is NOT mechanically copied — keeps the legacy requires-bedrock gate at the chunk-center floor position, derives the per-chunk roll seed from (world seed, dimension, catalog, chunk x/z), and places only the muffin `ORE` positions through the existing host-aware `OreBlockResolver` (deepslate-hosted at those depths). No vanilla feature is removed: nothing in vanilla 1.21.1 occupies the bedrock-floor niche. (4) Explicit deferrals: the unminable `oreBedrock`/`oreSmallBedrock` floor blocks (machine-domain block + bedrock-ore extractor interaction), the small-ore block family (no modern small-ore model), and the indicator flowers/rocks (no modern plant/multi-tile surface); also the HEX conditional, the custom-slot template, the 13 other-dimension entries and GEN_FLOOR Nether membership. (5) Ripple updates: the derived `GT6_REPLACEMENT_ORES` audit set grows 176→200 (100 ORE_FORMS families), lang keys 5,739→5,823, form items/tags 683→755, self-dropping ids 2,731→2,755, item-state declarations 5,735→5,819, material registry 109→121, texture profiles 109→121 (METALLIC placeholder family per D081/D089 policy), and the two new locale names per material (zh_cn 铁钨矿/黑钨矿/钨铅矿/锰钨矿/砷黄铁矿/五氧化二钒/赤铁矿/闪锌矿/菱锌矿/硝石/锡石/黄铜矿).
++- **Legacy behavior:** `WorldgenOresBedrock.java` L58 (GENERATED_NO_BEDROCK_ORE/CAN_GENERATE_BEDROCK_ORE latches — the exclusion targets the fluid spring, not sibling bedrock ores), L61-83 (constructor: probability/primary/indicator/flower; `bind4` flower metadata), L141-142 (per-chunk `rnd(mProbability)==0` gate + GENERATING_SPECIAL guard), L147-177 (indicator rocks/flowers pattern: nested 4/8/16 rings above water level), L181-230 (`generateVein`: requires-bedrock check at chunk center Y0, floor footprint rolls, forced center block, deepslate-vs-netherrack fill of the muffin bands, muffin ore/small rolls, upward worm trails with 4-direction walk, `1/3` skip rule and chunk-edge termination); `CS.java` L966 (GEN_FLOOR 29-list membership); `Loader_Worldgen.java` L725-L757 (33 registrations verbatim, incl. the L743 duplicate-name Arsenopyrite entry and the L741 powellite Orechid comment) and L758-L775 (deferred Nether/Mars/Planets/Betweenlands/HEX/custom rows); `MT.java` L3727/L3726/L3731/L3728/L3715/L1065/L1094/L3711/L3757/L1293/L3701/L3714 (12 material definitions, cited per entry in `BedrockOreMaterials`).
++- **Intentional differences:** (a) Deposit anchoring: legacy fixed Y=0 bedrock floor; modern `minBuildHeight` (-64) where vanilla 1.21.1 actually places bedrock — the "Y=bottom floor" semantic is preserved, not the number (per the brief's no-mechanical-Y-shift rule). (b) The unminable bedrock-ore floor blocks, the small-ore family and the indicator flowers/rocks are not placed yet; only the extractable muffin `ORE` positions generate, so the current deposits are smaller than legacy until the deferred block families land. (c) The legacy muffin also replaced the blob volume with deepslate (Overworld) before scattering ores; the modern adapter relies on natural deepslate hosts at those depths instead of forcing stone replacement. (d) The HEX conditional, custom-slot template, 13 other-dimension entries and GEN_FLOOR Nether membership stay deferred (W-C remainder / PHASE_13). (e) The 12 new materials use the METALLIC placeholder shape family (D081/D089 policy) and self-dropping ore blocks (D087/D083 loot policy). (f) The per-chunk seed derivation is a modern construct (stable mixed hash), not the legacy chunk-scheduled RNG stream; determinism per fixed world seed is the preserved invariant, not RNG-sequence equality.
++- **Tests or evidence:** core `BedrockOreMaterialsTest` (12 identities, compositions/colors/thermals verbatim incl. the three evaluated heat expressions, ORE_FORMS/DUST_FORMS/no-ORE_PROCESSING gates), `OverworldBedrockOresTest` (33 entries locked in legacy order with probability/primary/flower pair, Overworld-only matching, zero-draw roll sweep, 2,000,000-chunk fixed-seed sweep selecting every definition incl. the 1/128,000 diamond entry, duplicate-id rejection, scripted-roll planner assertions: 37 floor blocks, the exact tD1/tD2 muffin population, worm-trail behavior, deterministic plans), updated `StarterMaterialsTest` (121), `ChemistryMaterialsTest` (121), `WorldgenAuditPolicyTest` (derived 200-block set); neoforge `Gt6BlocksTest` (200 ore blocks, 2,755 self-dropping ids), `Gt6ItemsTest`/`StarterRegistrationPlanTest`/`MaterialFormTagResolverTest` (755 form items/tags), `Gt6ItemStateAuditTest` (5,819 declarations), `GeneratedStarterResourcesTest` (5,823 lang keys both locales), `StarterMaterialTextureCatalogTest` (121 profiles), `Gt6WorldgenTest` (bedrock_ore registry identity + catalog registration), `StarterWorldgenResourcesTest` (new configured/placed feature + biome modifier); migration-tools `generateReviewedContent`/`verifyReviewedContent` two-call idempotent (localization-qa/reconciliation/manifest regenerated: 5,823 canonical keys); runData three runs with byte-identical generated tree (SHA-256 over 15,641 files, tree digest `6e6b095590b5aea1209731b0620b6213b9ccaf33730babfb7cc88f11efbe53a7`); full `gradle test build` green; two independent fixed-seed `gt6_replacement` audit runs (seed 602,214,076,000, chunks 64–76, one-thread lane) with identical deterministic digest `bcd81405868af972324c3ac37e3e47f8746c05700ca51f2e6c6b0a0ceed77f43`, configuration digest `2e6f3b0f…` (unchanged), status passed, exact bucket/vein-row equality, 53,021 GT6 ore blocks (52,822 → +199 from the bedrock-ore muffin placements — consistent with the ~0.85 expected winning rolls over 169 chunks × the Σ 1/N ≈ 0.005 rate, i.e. one deterministic winning deposit), zero vanilla coal/metal/gem/noise-vein blocks in bounds. The audit lane fix is included: `qa/run-worldgen-audit.ps1` previously deadlocked (gradle blocks until the audit server exits, but the server keeps running after writing summary.json — task 3/4 worked around it with a manual stop); the script now polls for the summary asynchronously and sends an RCON `stop` (bash-lane parity) before collecting the gradle exit code.
+diff --git a/docs/LEGACY_MAPPING.md b/docs/LEGACY_MAPPING.md
+index 39e4aad..6d09665 100644
+--- a/docs/LEGACY_MAPPING.md
++++ b/docs/LEGACY_MAPPING.md
+@@ -101,20 +101,21 @@ revision, license and modification/attribution record before commit.
+ | `CoverData.writeToNBT`, `CoverData.requiresSync` / `resetSync`, `PacketSyncData*AndCovers`, and `PacketSyncData*AndCoverVisuals` | attachment persistence and minimal client synchronization | `KEEP_LOGIC` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T091/D043: preserve complete per-side saves and crucial visual-state synchronization. Strict schema-1 full NBT and a separate identity-plus-declared-visual projection replace compact single-character arrays and packet-class multiplication. Source revisions reject stale/conflicting visuals; tests prove private configuration and server-only state never enter the client tag. Real BlockEntity packet wiring remains T092. |
+ | `gregapi.cover.covers.CoverRedstoneEmitter` and `gregtech.items.MultiItemTechnological` item 1021 | first real side attachment | `KEEP_LOGIC` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T092/D044/D047: `gt6modern:redstone_emitter_cover` preserves the exact 0–15 decrement/increment/wrap/bit-toggle face controls, weak output, configurable strong output and saved visual value. Pure core owns behavior; both pipe BlockEntities own full schema-1 persistence, minimal visual update tags, side-specific redstone and dynamic panels without multiplying BlockState. Vanilla Shears temporarily replace the unimplemented Cutter. The exact CC0 item icon, base, underlay and 0-15 surface textures now replace the former Redstone placeholders. |
+ | `gregapi.cover.covers.CoverFilterItem`, `CoverFilterFluid`, and `gregtech.items.MultiItemTechnological` items 1023/1024 | first resource-filter cover batch | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T093/D045/D047: preserve empty whitelist/blacklist truth tables, NBT-insensitive resource matching, symmetric item insert/extract and fluid fill/drain interception, item-pipe connector interception, saved target/mode and no-loss rejection. Pure core matches namespaced registry IDs; NeoForge adapts stacks/fluids at capability and active-output boundaries. Modern Item Data Components are ignored, empty hand/Shears temporarily replace Screwdriver/Soft Hammer, and current hosts are the starter pipes. Exact CC0 item plus normal/inverted surface textures now expose both filter identities and modes. |
+ | `CoverData.mStopped` / `writeToNBT` / `setStopped` / `tickPre`, `gregapi.cover.covers.CoverControllerCovers`, `CoverShutter`, and `gregtech.items.MultiItemTechnological` items 1025/1026 | cover control and Shutter batch | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T094/D046/D047: preserve the host-wide saved stopped flag, default/inverted directional-redstone controller truth table, stable six-side last-controller order, normal/inverted Shutter topology plus symmetric item/fluid interception, and filter stopped checks. Pure core owns host context and behavior; NeoForge owns redstone sampling, versioned NBT/sync, local topology refresh and dynamic surfaces. Empty hand temporarily replaces Screwdriver, current hosts are the starter pipes, and the legacy controller's cross-face interaction proxy is deferred. Exact CC0 item, controller base/circuit and Shutter normal/inverted textures replace the former vanilla panels. |
+ | `gregapi/worldgen/WorldgenOresLarge.java` (`mMinY`, `mMaxY`, `mWeight`, `mDensity`, `mSize`, `mDistance`, `mTop`/`mBottom`/`mBetween`/`mSpread`), `GT6WorldGenerator.WorldGenContainer` large-ore selection, `gregapi/data/CS.java` `ORE_*` lists, and `gregtech/loaders/b/Loader_Worldgen.java` large-vein registrations | pure ore-vein semantic model | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T100/D048: immutable pure-core definitions preserve weighted selection inputs, signed minimum base Y/exclusive maximum layer Y (including the bottom/spread pass at base Y - 1), density/size, spawn distance, indicator intent, four material roles and dimension/environment eligibility. Stable namespaced dimension/biome IDs and tags replace numeric IDs, provider-name/biome-name probes and mutable list membership. Negative Y is supported; invalid ranges fail fast instead of legacy clamping. Chunk scheduling, seeding, host-rock replacement and real starter definitions remain T101-T103. |
+ | `gregapi/worldgen/GT6WorldGenerator.WorldGenContainer` three-chunk candidate scan, `gregapi/util/WD.random(World,long,long)`, `WorldgenOresLarge.generate`, and `WD.setOre` | deterministic large-vein planning and NeoForge feature adapter | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T101/T103/D054/D055/D057: pure region/placement planning preserves one weighted definition per candidate, randomized base height/footprint, bottom-top-between-spread pass order, density/size meaning and spawn-distance intent. A 1.21.1 Feature with stable mixed seeds, per-position rolls, current-chunk clipping and strict owned Stone/Deepslate resolution replaces mutable legacy randomness/cross-chunk writes. T103 activates the first catalog and rejects unsafe biome-scoped catalogs rather than force-loading candidate neighbours. |
+ | `GT6WorldGenerator.WorldGenContainer.run`, `WorldgenOresLarge.generate`, and `WD.setOre` observable chunk/material output | fixed-seed distribution and performance evidence | `KEEP_LOGIC` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T102-T103/D056-D057: pure core aggregates order-independent observations, block/Y/biome buckets and exact vein identities; the opt-in server scanner generates the complete bound before reading final state. Two replacement runs are exact under a one-thread Minecraft worldgen lane and prove zero vanilla ore/noise-vein raw blocks plus non-empty owned ore/veins. |
+ | `gregtech/loaders/b/Loader_Worldgen.java` (`ore.large.gold`, `ore.large.cassiterite`, `ore.large.iron`, `ore.large.copper`) | first active Overworld catalog | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `INTENTIONAL_CHANGE` | T103/D057: retain respective legacy weights 5/170/120/80, density 3/5/4/4 and size 16/24/24/24. Per-vein signed-Y remaps and direct Gold/Tin/Iron/Copper four-role surrogates replace non-negative heights and not-yet-migrated compound minerals. Indicators remain deferred. |
+ | `gregtech/loaders/b/Loader_Worldgen.java` (`ore.large.lignite` L886, `ore.large.coal` L887, `ore.large.bauxite` L890) | W-A1 large-vein slice | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127G/D088: weights 160/80/80, density 8/6/4 and size 32/32/24 are verbatim; the real legacy four-role materials are kept (Lignite x3+Coal, Coal x3+Lignite, OREMATS.Bauxite x3+OREMATS.Ilmenite) instead of metal surrogates. Per-vein shallow-band 1.21.1 remaps (all bases at Y>=0, above the deepslate boundary) replace legacy non-negative 50..130-band heights; the vanilla `ore_coal_upper`/`ore_coal_lower` placed features are removed together with activation, and Bauxite/Ilmenite gain `ORE_FORMS` (eight new host-aware ore blocks) to carry the vein's real role materials. Indicators remain deferred. The remaining 24 material-missing Overworld large-vein registrations stay arbitrated to W-A2/W-A3 by the recce batch plan. |
+ | `gregtech/loaders/b/Loader_Worldgen.java` (`ore.large.{apatite,lapis,iodinesalt,rocksalt,asbestos,sapphire,sapphire2,garnet,pitchblende,monazite,diamond,galena,quartz,peridot,platinum,molybdenum,tungstate,manganese,beryllium,beryllium2,titanium,nickel,redstone,tetrahedrite}` L888–L916) and the role-material `MT.java` identities | W-A2/W-A3 large-vein balance | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127G/D089: all 24 remaining Overworld-class registrations migrate with weight/density/size verbatim and the real legacy four-role materials; core `LargeVeinMaterials` registers the minimal 71-identity role set locked to the T120 catalog (gems, simple minerals, OREMATS compounds and MT.Th), seven bulk metals and Rutile gain `ORE_FORMS` (88 families / 176 host-aware ore blocks). Rule-based per-vein Y remaps (base g(minY), width ceil(1.6·(maxY−minY)), top cap 96) replace legacy heights; vanilla `ore_diamond{,_buried,_large,_medium}`, `ore_lapis{,_buried}` and `ore_redstone{,_lower}` are removed atomically with activation (vanilla emerald kept — the beryllium vein is not the emerald species). Indicators remain deferred; the 9 other-dimension registrations and the custom-slot template stay arbitrated. |
++| `gregapi/worldgen/WorldgenOresBedrock.java` (per-chunk probability roll L141-142, `generateVein` muffin footprint L181-230, `BlocksGT.oreBedrock`/`oreSmallBedrock`, indicator flowers L147-177) and `gregtech/loaders/b/Loader_Worldgen.java` `ore.bedrock.*` L725–L757 GEN_FLOOR registrations | W-C bedrock-ore Overworld slice | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127G/D090: pure-core `BedrockOreDefinition`/`BedrockOreCatalog`/`BedrockOrePlacementPlanner` preserve the independent per-chunk 1/N rolls in registration order, the requires-bedrock gate, the floor footprint (1/6 large + 2/6 small + guaranteed center), the tD1/tD2 muffin bands and the 5-7 upward worm trails roll-for-roll with semantic `BlockKind` markers. The 33 unconditional GEN_FLOOR entries migrate with probability/primary/flower-pair verbatim (12 new primaries in core `BedrockOreMaterials`, T120-locked). The `gt6modern:bedrock_ore` Feature anchors at the 1.21.1 `minBuildHeight` bedrock floor (no mechanical Y=0 copy) and places the muffin ORE positions deepslate-hosted; the unminable floor blocks, small-ore family and indicator flowers/rocks are deferred (D090), as are the HEX conditional (L772), the custom-slot template (L775), the 13 pure other-dimension entries (L758–L770) and the GEN_FLOOR Nether/mod-list membership. |
+ | `gregapi/data/MT.java` reviewed elemental entries and `gregapi/render/TextureSet.java` family assignments | Phase 12 batch 001 material catalog | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T121-T122/T127/D063/D065: 20 cited T120 material entries preserve reviewed elemental stats, thermals, colors and static texture-family intent. Pure generated material definitions plus 100 supported dust/ingot variants replace mutable legacy tables and runtime prefix expansion. Ore/crushed forms, processing tags and recipes are not inferred. |
+ | `gregapi/data/MT.java` all live `OreDictMaterial` declarations, helpers and aliases | complete Phase 12 material semantic catalog | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127A/D070: comment-aware declaration parsing resolves 1,497 canonical identities, exact factory arguments/chained calls, 382 helper profiles and 160 aliases. 1,373 GT6-owned/technical identities are cataloged for the base port; 124 `MT.UNUSED` compatibility identities and 15 external `ANY.*` aliases are marked Phase 13. Cataloging does not create material/form items; T127B decides valid forms. |
+ | `gregapi/data/OP.java`, `OreDictPrefix.isGeneratingItem`, `PrefixItem`, `PrefixBlock`, and `gregtech/loaders/a/Loader_Items.java` | complete capability-derived material/form catalog and runtime containers | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127B/D071: exact conditions, force/disable lists, amounts, stack limits and capability tags produce 78,655 valid variants across 326 active/126 unused definitions. Pure core owns availability; NeoForge registers one form container with a namespaced material component instead of one object per pair. The 119 block forms use schema-1 placed material state and component-preserving pick/drop. |
+ | `gregtech/items/MultiItemBooks`, `MultiItemBottles`, `MultiItemCans`, `MultiItemFood`, `MultiItemRandomTools`, `MultiItemTechnological`, and `gregtech/loaders/a/Loader_Tools.java` | standalone item, tool, armour and component identities | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | T127B/D071: loop expansion plus the corrected loader scan inventories and registers 1,397 stable identities: 31 books, 218 bottles, 57 cans, 266 foods, 412 random tools, 322 technical components, 67 live tools and 24 armour pieces. Each has obtainability, model, family tag, bilingual key and state-owner evidence; subsystem behavior still owned by T127C-F remains partial in T128. |
+ | `gregtech/blocks/**` classes and 101 live `gt.block.*` loader registrations | standalone and storage-form block identities | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | T127B/D071: all 101 registration identities plus 119 material block-form containers have stable modern IDs, BlockItems, models, block/item family tags, bilingual keys and obtainability classifications. Fluid/transport/world-specific behavior remains assigned to T127C/D/G without changing registry identity. |
+ | `gregapi/data/OP.java` dust/ingot prefixes, `gregapi/data/RM.java` Crusher map and reviewed loader calls | reviewed form/recipe generation boundary | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | T122-T123/D063: capability tags emit only five approved forms for batch 001. The four previously accepted Copper/Gold/Iron/Tin Crusher definitions are generated from one cited reviewed recipe source; no broad recipe table is executed or trusted. |
+ | Legacy `oredict.*` translation keys and reviewed material names | bulk localization/content catalog | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T124-T126/D064: deterministic modern item keys, complete original English/Chinese values, reviewed community-key remaps and QA reports replace runtime `LanguageHandler` injection. Separately licensed community values are not bundled. |
+ | `gregapi/data/FL.java` (`FL` aliases, `create*` factories and state defaults), `gregtech/loaders/a/Loader_Fluids.java`, `gregtech/items/MultiItemBottles.java`, and `gregtech/GT_Proxy.java` fluid wrappers | complete GT6-owned fluid, alias and fixed-container catalog | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127C/D072: 681 owned fluids preserve phase, unit amount, temperature, density, viscosity, luminosity, tags and source provenance; 453 aliases resolve explicitly and 152 fixed 250 mB bottles round-trip through exact core transfers and NeoForge item capabilities. Modern namespaced registries, phase tags and full/empty item handlers replace FluidRegistry aliases, metadata bottles and `IFluidContainerItem`. |
+ | `gregapi/data/TD.java` `Energy`/`ALL_*`, `gregapi/tileentity/energy/ITileEntityEnergy.java`, and packet receivers/converters | complete native EU/RU/KU/HU contract | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127D/D073: four immutable family definitions preserve size/amount meanings, negative-size, alternating, size-irrelevant, kinetic and exploding membership. Whole-packet buffers, versioned snapshots and loss/bandwidth conductors stay pure core; one custom NeoForge capability exposes family-qualified packets without Forge Energy collapse. Machine-specific conversion and world damage remain T127E. |
+ | `gregtech/loaders/b/Loader_MultiTileEntities.java` axle and `addElectricWires`/`addItemPipes`/`addFluidPipes` expansions plus `MultiTileEntityAxle`, `MultiTileEntityWire*` and `MultiTileEntityPipe*` | complete GT6-owned transport catalog and world shell | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | T127D/D073: deterministic expansion preserves 52 axles, 480 electric wires, 150 cables, 126 item pipes, 280 fluid pipes, six redstone wires and one each laser/logistics wire, including limits, capacity/routing, diameter and proof flags. Stable namespaced Block/BlockItem/BlockEntity registrations, schema state and native capabilities replace numeric MultiTile IDs; every one of 1,096 identities has generated block/item/world resources. |
+diff --git a/docs/PARITY_MATRIX.md b/docs/PARITY_MATRIX.md
+index 0818169..8644bc7 100644
+--- a/docs/PARITY_MATRIX.md
++++ b/docs/PARITY_MATRIX.md
+@@ -55,21 +55,22 @@ Statuses:
+ | GT6 energy vocabulary | `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |
+ | KU energy family | `TESTED` | M4 | T052/T053/D024/D025: signed push/pull packets, whole-packet capacity, 16/32/64 Crusher window, persistence and custom sided platform capability tested |
+ | Other GT6 energy families | `TESTED` | M4→M6 | T127D/D073: EU, RU and HU now have distinct native catalog identities, signed/size-irrelevant packet rules, whole-packet receivers, schema-1 snapshots and a custom NeoForge packet capability; concrete machine producers/consumers and world damage belong to T127E |
+ | Complete machine catalog | `TESTED` | M6 | T127E/D075: 1,354 live machine variants across 26 behavior families are generated, registered as catalog world blocks sharing per-family BlockEntityTypes, and resolved to terminal T128 states; energy-family shells tick with conservation and overflow accounting; machine blockstates/models/loot are catalog-driven (13,661 generated resources) |
+ | Fluids | `TESTED` | M4→M6 | T050/T060/T127C/D022/D026/D072: 681 GT6-owned runtime fluids cover 637 liquids, 42 gases and 2 plasmas with preserved state/thermal/flow properties, 453 resolved aliases, phase tags, buckets and 152 conservation-tested fixed bottles; machine recipes/effects that consume them remain T127E-F rather than a fluid-catalog gap |
+ | Transport graph | `TESTED` | M4 | T080-T085/D036-D041: deterministic topology, local world/chunk lifecycle, conservation-checked fluid flow, weighted item routes and server-owned connection rendering; no whole-world or per-tick whole-network scan |
+ | Fluid pipes | `TESTED` | M4 | T082-T085/D038-D041: medium Bronze type, six-side family connectivity, 900 mB persisted tank, 450 mB/t per-edge flow, endpoint capabilities, anti-backflow, no-duplication tests and matching 8/16 multipart/collision geometry |
+ | Item pipes | `TESTED` | M5 | T084-T085/D040-D041: medium Brass family, one saved slot, weighted cached-component routing, one stack movement/s capacity, transactional endpoint insertion and matching 8/16 multipart/collision geometry; side configuration/restrictive variants remain pending |
+ | Other transport types | `TESTED` | M5→M6 | T127D/D073: complete generated catalog and world registration for 52 RU axles, 480 electric wires, 150 cables, 126 item pipes, 280 fluid pipes, six redstone wires, one laser wire and one logistics wire; native limits, transactional transfer reservations, proof flags, persistence and all 1,096 resource sets are tested. The existing Bronze/Brass lanes still provide the physical item/fluid routing reference; complete machine endpoint use belongs to T127E |
+ | Covers / side attachments | `TESTED` | M5→M6 | T090-T094/T127D/D042-D047/D073: complete 83-definition catalog covers all 51 concrete legacy Cover classes and 77 item-backed variants. Specialized first-five behavior remains, while every other sensor/controller/selector/mover/logistics/redstone/decorative definition has deterministic runtime action and fail-closed host compatibility; final art/complex GUI presentation remains T127H |
+-| Worldgen/ore veins | `PLATFORM_PORT` | M5→M6 | T100-T103/T127G/D048-D057/D088-D089: all 31 Overworld-class veins are active — the four T103 metal surrogates, the W-A1 coal-family/bauxite slice (D088) and the 24-entry W-A2/W-A3 balance (D089) with real legacy role materials, 176 host-aware ore blocks from the 88-family ORE_FORMS catalog, vanilla coal/diamond/lapis/redstone feature removal and two-run fixed-seed evidence. This is 31 of 41 large-vein registrations (9 remain for other-dimension batches, 1 custom-slot template; bauxite is counted once, in W-A1, per the D089 no-double-count note); 77 small-ore, 48 bedrock-ore, 35 vanilla-style ore and the remaining GT6-owned world content still require migration and validation |
++| Worldgen/ore veins | `PLATFORM_PORT` | M5→M6 | T100-T103/T127G/D048-D057/D088-D090: all 31 Overworld-class veins are active — the four T103 metal surrogates, the W-A1 coal-family/bauxite slice (D088) and the 24-entry W-A2/W-A3 balance (D089) with real legacy role materials, vanilla coal/diamond/lapis/redstone feature removal and two-run fixed-seed evidence. This is 31 of 41 large-vein registrations (9 remain for other-dimension batches, 1 custom-slot template; bauxite is counted once, in W-A1, per the D089 no-double-count note); 200 host-aware ore blocks from the 100-family ORE_FORMS catalog |
++| Worldgen/bedrock ores | `PLATFORM_PORT` | M6 | T127G/D090: the 33 unconditional GEN_FLOOR registrations (Loader_Worldgen.java L725-L757) are active as the `gt6modern:overworld_bedrock_ores` catalog with per-chunk 1/N probability rolls in legacy registration order and a roll-for-roll pure-core muffin-footprint planner; 12 new T120-locked primaries extend the ORE_FORMS catalog. Floor-ore blocks, small ores and indicator flowers/rocks are deferred (D090), as are the HEX conditional, the custom-slot template and the 13 pure other-dimension entries plus GEN_FLOOR Nether membership; 77 small-ore and 35 vanilla-style ore registrations still require migration |
+ | Connection-aware transport rendering | `TESTED` | M5 | T085/T092-T094/D041/D044-D047: generated centre/arm multipart models plus BlockEntity-driven attachment surfaces without a 4096-state explosion; implemented covers use exact state-specific GT6 textures, while final pipe material art remains later work |
+ | Static material texture system | `TESTED` | M6 | T110/T127/D058/D065: five starter materials plus 20 reviewed batch metals use 129 layered item and eight host-aware ore models through the existing GT6 `METALLIC`/`COPPER`/`SHINY` templates; 39 exact non-logo CC0 PNGs, deterministic datagen and real-client screenshots are verified; no `IIcon` port |
+ | Machine facing/state visuals | `TESTED` | M6 | T111/D059: Crusher and Bronze Steam Engine each expose four horizontal facings plus three server-derived visual states through 12 normal blockstates; six layered models use 42 exact non-logo CC0 GT6 resources. Optimized FPS screenshots and RCON prove real idle/processing/output-blocked and stopped/ready/KU-offered states |
+ | Necessary dynamic machine visuals | `TESTED` | M6 | T112/D060: only the Steam Engine's exact 32-band stored-KU color scale uses a custom front-core renderer and change-only standard BlockEntity tag. Five identical stopped/south blockstates at 0/6,000/12,000/18,000/23,999 KU render blue through red in the Optimized FPS client; Crusher animation stays resource driven, and no piston motion is invented because the pinned active legacy renderer does not consume its phase |
+ | Legacy content inventory tooling | `TESTED` | M6 | T120/T127B/D062/D068/D070-D071: comment-aware schema-2 scanner records 29,119 candidates across 13 categories, including 1,497 materials, 1,123 item candidates (with live tools/armour) and 20,139 assets; exact regeneration is part of `check` |
+ | Bulk material/content migration | `PLATFORM_PORT` | M6 | T121-T127C/D063-D072: all material/form/fluid identities and aliases are cataloged; NeoForge registers 326 form containers, 1,397 standalone items, 119 material-form blocks, 101 standalone blocks, 681 fluids and 681 buckets with exhaustive resource/state audits. T127D-H behavior and final art/localization remain open |
+ | Bulk recipe generation | `CORE_MODEL` | M6 | T123/T127F/D063/D079-D084: reviewed generator owns the four Crusher definitions plus 23 chemistry/fluid, 12 chance-bearing generalized Autoclave and 15 CokeOven recipes (55 with the Bronze starter, T127G/D087) without behavior drift; 1,709 further call sites arbitrated in ledgers 007/008/009 and the dynamic-handler surface (705 rows) explicitly deferred to the rule-DSL batch (D086) |
+ | Progression reachability | `TESTED` | M6 | T127F-F/D085-D086: offline `ProgressionReachabilityChecker` computes the fixpoint closure of the 40 migrated recipes from an explicit worldgen-ore initial set (4 reachable Crusher rows, 36 unreachable with per-input no-producer/unreachable-producer reasons, 4 dead ends, 0 cycles); deterministic tracked report is part of `check`; Food/Potions (304+352 legacy sites) deferred to T127H (D085) |
+ | Bulk localization workflow | `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
+ | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
+diff --git a/docs/topics/WORLDGEN_MODEL.md b/docs/topics/WORLDGEN_MODEL.md
+index 7735ae6..e27d9d9 100644
+--- a/docs/topics/WORLDGEN_MODEL.md
++++ b/docs/topics/WORLDGEN_MODEL.md
+@@ -227,10 +227,51 @@ g(70)=24; width ceil(1.6·(maxY−minY)); top capped at 96:
+ 
+ The nine legacy `[10,40]` veins share one band exactly as legacy co-located
+ them (iron keeps its T103 `[-32,16)` outlier — overlapping bands are the
+ authentic legacy semantics under weight competition). The vanilla Overworld
+ diamond (4 features), lapis (2) and redstone (2) placed features are removed
+ atomically with activation; vanilla emerald stays because the legacy beryllium
+ vein is not the emerald ore species. `WorldgenAuditPolicy.GT6_REPLACEMENT_ORES`
+ is now derived from the core material registry, and every registered ore family
+ has stone and deepslate block names in both generated locales (the Task 3
+ Minor-3 gap).
++
++## T127G task 5 W-C bedrock-ore slice
++
++D090 migrates the bedrock ores — a different legacy generator family from the
++large veins: `WorldgenOresBedrock` rolls **every matching chunk independently**
++(`random.nextInt(probability) == 0`, WorldgenOresBedrock.java L141-142) instead
++of competing on a regional weight grid. The deposit itself is a fixed shape:
++an unminable bedrock-ore footprint in the floor layer (6×6 center, 1/6 large +
++2/6 small rolls plus one guaranteed center block), a muffin-shaped extractable
++ore blob directly above it (tD1/tD2 band bounds, 1/6 ore + 2/6 small rolls),
++and 5-7 upward small-ore worm trails toward the water level.
++
++Core model (all Minecraft-free): `BedrockOreDefinition` (probability, primary
++material, indicator rocks, semantic indicator-flower pair, placement scope),
++`BedrockOreCatalog` (registration order preserved — it is the roll order —
++plus the per-chunk roll loop), and `BedrockOrePlacementPlanner` (roll-for-roll
++footprint planning with `BlockKind` marking every legacy block kind).
++`gt6modern:overworld_bedrock_ores` carries the 33 unconditional GEN_FLOOR
++registrations of `Loader_Worldgen.java` L725–L757 with probability, primary
++and flower pair verbatim (12 new primaries in core `BedrockOreMaterials`;
++the other 21 already existed). The duplicate legacy name at L743
++(`ore.bedrock.stibnite` with an Arsenopyrite primary) keeps its legacy primary
++under the distinct modern id `bedrock/arsenopyrite`.
++
++Modern adapter: `gt6modern:bedrock_ore` is a registered Feature configured
++only with the catalog id. Per chunk it checks the legacy "requires existing
++bedrock" gate at the chunk center of the floor layer (1.21.1 deepslate-bedrock
++boundary: the deposit anchors at `minBuildHeight` where vanilla 1.21.1 places
++its bedrock floor — the legacy fixed Y=0 is NOT mechanically copied), rolls
++the catalog with a chunk-coordinate-derived seed, then places only the `ORE`
++muffin positions through the existing host-aware `OreBlockResolver`
++(deepslate-hosted at those depths). No vanilla feature is removed: nothing in
++vanilla 1.21.1 occupies the bedrock-floor niche.
++
++Deferrals (recorded in D090): the unminable bedrock-ore floor blocks
++(machine-domain block + extractor interaction), the small-ore block family
++(no modern model), and the indicator flowers/rocks (no modern plant/multi-tile
++surface). The HEX-conditional `ore.bedrock.hexorium` (L772), the custom-slot
++template (L775) and the 13 pure other-dimension entries (L758–L770, Nether
++7 + Mars/Planets 4 + Betweenlands 2) stay deferred with the GEN_FLOOR
++Nether/mod-list membership.
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalog.java b/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalog.java
+index 9cfefae..b090706 100644
+--- a/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalog.java
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalog.java
+@@ -160,20 +160,32 @@ public final class StarterMaterialTextureCatalog {
+         // legacy SET_DIAMOND/SET_LAPIS/SET_FINE gem shape sets are not ported yet
+         // (same D081 placeholder policy), so the vein materials use METALLIC.
+         for (org.gt6modern.core.material.Material material
+                 : org.gt6modern.core.material.LargeVeinMaterials.values()) {
+             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                 throw new IllegalStateException(
+                     "Duplicate vein material texture set: " + material.id()
+                 );
+             }
+         }
++        // T127G task 5 bedrock-ore extension (D090). Placeholder shape family:
++        // the legacy SET_DULL/SET_METALLIC/SET_FINE/SET_FLINT shape sets are
++        // not ported yet (same D081 placeholder policy), so the bedrock-ore
++        // materials use METALLIC.
++        for (org.gt6modern.core.material.Material material
++                : org.gt6modern.core.material.BedrockOreMaterials.values()) {
++            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
++                throw new IllegalStateException(
++                    "Duplicate bedrock-ore material texture set: " + material.id()
++                );
++            }
++        }
+         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
+             MaterialId id = MaterialId.gt6Modern(path);
+             if (textureSets.putIfAbsent(id, textureSet) != null) {
+                 throw new IllegalStateException("Duplicate material texture set: " + id);
+             }
+         });
+         return java.util.Collections.unmodifiableMap(textureSets);
+     }
+ 
+     private static int argb(RgbaColor color) {
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java b/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java
+index 500338e..bcb2397 100644
+--- a/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java
+@@ -771,20 +771,33 @@ public final class StarterTranslations {
+             case "scheelite" -> "白钨矿";
+             case "russellite" -> "铋钨矿";
+             case "tungstate" -> "钨酸盐";
+             case "pinalite" -> "皮纳尔矿";
+             case "garnierite" -> "硅镁镍矿";
+             case "cobaltite" -> "辉钴矿";
+             case "pentlandite" -> "镍黄铁矿";
+             case "cinnabar" -> "朱砂";
+             case "tetrahedrite" -> "黝铜矿";
+             case "stibnite" -> "辉锑矿";
++            // T127G task 5 bedrock-ore primaries (D090).
++            case "ferberite" -> "铁钨矿";
++            case "wolframite" -> "黑钨矿";
++            case "stolzite" -> "钨铅矿";
++            case "huebnerite" -> "锰钨矿";
++            case "arsenopyrite" -> "砷黄铁矿";
++            case "vanadium_pentoxide" -> "五氧化二钒";
++            case "hematite" -> "赤铁矿";
++            case "sphalerite" -> "闪锌矿";
++            case "smithsonite" -> "菱锌矿";
++            case "niter" -> "硝石";
++            case "cassiterite" -> "锡石";
++            case "chalcopyrite" -> "黄铜矿";
+             default -> throw new IllegalArgumentException("Missing Simplified Chinese material name: " + material);
+         };
+     }
+ 
+     private static String simplifiedChineseFormName(String material, String form) {
+         return switch (form) {
+             case "ore" -> material + "矿石";
+             case "crushed" -> "粉碎" + material + "矿石";
+             case "crushed_tiny" -> "微量粉碎" + material + "矿石";
+             case "crushed_purified" -> "洗净" + material + "矿石";
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Blocks.java b/neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Blocks.java
+index 35235c9..4a00112 100644
+--- a/neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Blocks.java
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Blocks.java
+@@ -283,25 +283,26 @@ public final class Gt6Blocks {
+         }
+         validateCatalogBlocks(CATALOG_TRANSPORT_BLOCKS);
+         CATALOG_TRANSPORT_BLOCKS.forEach((id, block) -> {
+             if (block.get().asItem() != Gt6Items.catalogTransportItems().get(id).get()) {
+                 throw new IllegalStateException("Catalog transport BlockItem mismatch: " + id);
+             }
+         });
+         // 4 starter ores + 3 T127G coal-family ores (coal/lignite/oil_shale)
+         // + 2 T127G W-A1 vein ores (bauxite/ilmenite, D088)
+         // + 79 T127G task 4 vein ores (D089: 71 LargeVeinMaterials incl.
+-        // thorium, 7 bulk vein-role metals, rutile), each with a stone and a
+-        // deepslate host variant: 88 families x 2.
+-        if (ORE_BLOCKS.size() != 176) {
++        // thorium, 7 bulk vein-role metals, rutile)
++        // + 12 T127G task 5 bedrock-ore primaries (D090), each with a stone
++        // and a deepslate host variant: 100 families x 2.
++        if (ORE_BLOCKS.size() != 200) {
+             throw new IllegalStateException(
+-                "Expected 176 host-aware ore Blocks, found " + ORE_BLOCKS.size()
++                "Expected 200 host-aware ore Blocks, found " + ORE_BLOCKS.size()
+             );
+         }
+         for (Map.Entry<ResourceLocation, Supplier<Block>> entry : ORE_BLOCKS.entrySet()) {
+             Block block = entry.getValue().get();
+             ResourceLocation actualId = BuiltInRegistries.BLOCK.getKey(block);
+             if (!entry.getKey().equals(actualId)) {
+                 throw new IllegalStateException(
+                     "Starter Block registry mismatch; expected " + entry.getKey()
+                         + " but found " + actualId
+                 );
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreCatalogs.java b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreCatalogs.java
+new file mode 100644
+index 0000000..f47ab2b
+--- /dev/null
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreCatalogs.java
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.neoforge.worldgen;
++
++import java.util.LinkedHashMap;
++import java.util.Map;
++import java.util.Objects;
++import java.util.Optional;
++import net.minecraft.resources.ResourceLocation;
++import org.gt6modern.core.registry.NamespacedId;
++import org.gt6modern.core.worldgen.BedrockOreCatalog;
++import org.gt6modern.core.worldgen.OverworldBedrockOres;
++
++/** Code-owned registry boundary for pure-core bedrock-ore catalogs. */
++public final class Gt6BedrockOreCatalogs {
++    private static final Map<ResourceLocation, BedrockOreCatalog> CATALOGS =
++        new LinkedHashMap<>();
++
++    static {
++        register(overworldBedrockOresId(), OverworldBedrockOres.catalog());
++    }
++
++    private Gt6BedrockOreCatalogs() {
++    }
++
++    public static synchronized void register(
++        ResourceLocation id,
++        BedrockOreCatalog catalog
++    ) {
++        Objects.requireNonNull(id, "id");
++        Objects.requireNonNull(catalog, "catalog");
++        BedrockOreCatalog existing = CATALOGS.putIfAbsent(id, catalog);
++        if (existing != null) {
++            throw new IllegalArgumentException("Duplicate bedrock-ore catalog ID: " + id);
++        }
++    }
++
++    public static synchronized Optional<BedrockOreCatalog> find(ResourceLocation id) {
++        return Optional.ofNullable(CATALOGS.get(Objects.requireNonNull(id, "id")));
++    }
++
++    public static ResourceLocation overworldBedrockOresId() {
++        NamespacedId id = OverworldBedrockOres.CATALOG_ID;
++        return ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path());
++    }
++}
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeature.java b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeature.java
+new file mode 100644
+index 0000000..50c06d3
+--- /dev/null
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeature.java
+@@ -0,0 +1,154 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.neoforge.worldgen;
++
++import java.util.Optional;
++import java.util.Random;
++import java.util.function.Function;
++import net.minecraft.core.BlockPos;
++import net.minecraft.resources.ResourceLocation;
++import net.minecraft.server.level.ServerLevel;
++import net.minecraft.world.level.ChunkPos;
++import net.minecraft.world.level.WorldGenLevel;
++import net.minecraft.world.level.block.Block;
++import net.minecraft.world.level.block.Blocks;
++import net.minecraft.world.level.levelgen.feature.Feature;
++import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
++import org.gt6modern.core.registry.NamespacedId;
++import org.gt6modern.core.worldgen.BedrockOreCatalog;
++import org.gt6modern.core.worldgen.BedrockOreDefinition;
++import org.gt6modern.core.worldgen.BedrockOrePlacementPlanner;
++import org.gt6modern.core.worldgen.WorldgenLocation;
++
++/**
++ * NeoForge placement adapter for the pure GT6 bedrock-ore model (D090).
++ *
++ * <p>Legacy semantics carried over: per-chunk independent 1-in-N rolls in
++ * catalog order, the "requires existing bedrock" gate at the chunk center of
++ * the floor layer, and the muffin-blob block positions planned roll-for-roll
++ * by the core planner. Intentional deferrals (recorded in D090): the unminable
++ * bedrock-ore floor blocks (machine-domain block + extractor interaction),
++ * the small-ore family (no modern small-ore block model yet), and the
++ * indicator flowers/rocks (no modern plant/multi-tile surface decoration
++ * yet). Only the {@code ORE} muffin positions are placed, deepslate-hosted.</p>
++ */
++public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConfiguration> {
++    private static final long HASH_OFFSET = 0xcbf2_9ce4_8422_2325L;
++    private static final long HASH_PRIME = 0x0000_0100_0000_01b3L;
++
++    private final Function<ResourceLocation, Optional<BedrockOreCatalog>> catalogSource;
++    private final OreBlockResolver blockResolver;
++
++    public Gt6BedrockOreFeature() {
++        this(Gt6BedrockOreCatalogs::find, OreBlockResolver.createDefault());
++    }
++
++    Gt6BedrockOreFeature(
++        Function<ResourceLocation, Optional<BedrockOreCatalog>> catalogSource,
++        OreBlockResolver blockResolver
++    ) {
++        super(Gt6BedrockOreFeatureConfiguration.CODEC);
++        this.catalogSource = catalogSource;
++        this.blockResolver = blockResolver;
++    }
++
++    @Override
++    public boolean place(FeaturePlaceContext<Gt6BedrockOreFeatureConfiguration> context) {
++        BedrockOreCatalog catalog = catalogSource.apply(context.config().catalog())
++            .orElse(null);
++        if (catalog == null || catalog.definitions().isEmpty()) {
++            return false;
++        }
++        if (!catalog.isBiomeAgnostic()) {
++            throw new IllegalStateException(
++                "GT6 bedrock-ore features cannot safely evaluate biome-scoped catalogs yet"
++            );
++        }
++
++        WorldGenLevel level = context.level();
++        ServerLevel serverLevel = level.getLevel();
++        ChunkPos chunk = new ChunkPos(context.origin());
++        BlockPos biomeSample = new BlockPos(
++            chunk.getMinBlockX() + 8,
++            level.getSeaLevel(),
++            chunk.getMinBlockZ() + 8
++        );
++        WorldgenLocation location = WorldgenLocationAdapter.from(level, biomeSample);
++
++        // Legacy gate (WorldgenOresBedrock.java L183-185): the deposit requires
++        // an existing bedrock block at the chunk center of the floor layer.
++        int floorY = level.getMinBuildHeight();
++        BlockPos floorCenter = new BlockPos(
++            chunk.getMinBlockX() + 8, floorY, chunk.getMinBlockZ() + 8
++        );
++        if (!level.getBlockState(floorCenter).is(Blocks.BEDROCK)) {
++            return false;
++        }
++
++        Random random = new Random(chunkSeed(
++            level.getSeed(),
++            WorldgenLocationAdapter.adapt(serverLevel.dimension().location()),
++            WorldgenLocationAdapter.adapt(context.config().catalog()),
++            chunk.x,
++            chunk.z
++        ));
++        java.util.List<BedrockOreDefinition> winners = catalog.roll(
++            location, random::nextInt
++        );
++        boolean[] placed = {false};
++        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
++        for (BedrockOreDefinition winner : winners) {
++            BedrockOrePlacementPlanner.plan(
++                winner, floorY, level.getSeaLevel(), random::nextInt
++            ).blocks().forEach(block -> {
++                if (block.kind() != BedrockOrePlacementPlanner.BlockKind.ORE) {
++                    return; // floor/small-ore kinds deferred (D090)
++                }
++                target.set(
++                    chunk.getMinBlockX() + block.localX(),
++                    block.y(),
++                    chunk.getMinBlockZ() + block.localZ()
++                );
++                if (!level.ensureCanWrite(target)) {
++                    return;
++                }
++                blockResolver.resolve(winner.primaryMaterial(), level.getBlockState(target))
++                    .ifPresent(blockState -> {
++                        if (level.setBlock(target, blockState, Block.UPDATE_CLIENTS)) {
++                            placed[0] = true;
++                        }
++                    });
++            });
++        }
++        return placed[0];
++    }
++
++    private static long chunkSeed(
++        long worldSeed,
++        NamespacedId dimensionId,
++        NamespacedId catalogId,
++        int chunkX,
++        int chunkZ
++    ) {
++        long seed = mix64(worldSeed ^ stableIdHash(dimensionId));
++        seed = mix64(seed ^ Long.rotateLeft(stableIdHash(catalogId), 23));
++        seed = mix64(seed ^ (long) chunkX * 0x632b_e59b_d9b4_e019L);
++        return mix64(seed ^ (long) chunkZ * 0x9e37_79b9_7f4a_7c15L);
++    }
++
++    private static long mix64(long value) {
++        long mixed = value;
++        mixed = (mixed ^ (mixed >>> 30)) * 0xbf58_476d_1ce4_e5b9L;
++        mixed = (mixed ^ (mixed >>> 27)) * 0x94d0_49bb_1331_11ebL;
++        return mixed ^ (mixed >>> 31);
++    }
++
++    private static long stableIdHash(NamespacedId id) {
++        long hash = HASH_OFFSET;
++        String value = id.toString();
++        for (int index = 0; index < value.length(); index++) {
++            hash ^= value.charAt(index);
++            hash *= HASH_PRIME;
++        }
++        return hash;
++    }
++}
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeatureConfiguration.java b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeatureConfiguration.java
+new file mode 100644
+index 0000000..5fa0432
+--- /dev/null
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6BedrockOreFeatureConfiguration.java
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++package org.gt6modern.neoforge.worldgen;
++
++import com.mojang.serialization.Codec;
++import com.mojang.serialization.codecs.RecordCodecBuilder;
++import java.util.Objects;
++import net.minecraft.resources.ResourceLocation;
++import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
++
++/** Data-pack-facing reference to a code-validated pure-core bedrock-ore catalog. */
++public record Gt6BedrockOreFeatureConfiguration(ResourceLocation catalog)
++    implements FeatureConfiguration {
++    public static final Codec<Gt6BedrockOreFeatureConfiguration> CODEC =
++        RecordCodecBuilder.create(instance -> instance.group(
++            ResourceLocation.CODEC.fieldOf("catalog")
++                .forGetter(Gt6BedrockOreFeatureConfiguration::catalog)
++        ).apply(instance, Gt6BedrockOreFeatureConfiguration::new));
++
++    public Gt6BedrockOreFeatureConfiguration {
++        Objects.requireNonNull(catalog, "catalog");
++    }
++}
+diff --git a/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6Worldgen.java b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6Worldgen.java
+index 8403736..185e3d6 100644
+--- a/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6Worldgen.java
++++ b/neoforge/src/main/java/org/gt6modern/neoforge/worldgen/Gt6Worldgen.java
+@@ -12,18 +12,21 @@ import org.gt6modern.core.Gt6ModernCore;
+ public final class Gt6Worldgen {
+     public static final DeferredRegister<Feature<?>> FEATURES =
+         DeferredRegister.create(Registries.FEATURE, Gt6ModernCore.MOD_ID);
+     public static final DeferredHolder<Feature<?>, Gt6LargeOreVeinFeature> LARGE_ORE_VEIN =
+         FEATURES.register("large_ore_vein", Gt6LargeOreVeinFeature::new);
+     public static final DeferredHolder<Feature<?>, VanillaNoiseVeinCleanupFeature>
+         VANILLA_NOISE_VEIN_CLEANUP = FEATURES.register(
+             "vanilla_noise_vein_cleanup",
+             VanillaNoiseVeinCleanupFeature::new
+         );
++    // T127G task 5 (D090): legacy WorldgenOresBedrock GEN_FLOOR Overworld slice.
++    public static final DeferredHolder<Feature<?>, Gt6BedrockOreFeature>
++        BEDROCK_ORE = FEATURES.register("bedrock_ore", Gt6BedrockOreFeature::new);
+ 
+     private Gt6Worldgen() {
+     }
+ 
+     public static void bootstrap(IEventBus modEventBus) {
+         FEATURES.register(modEventBus);
+     }
+ }
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/data/GeneratedStarterResourcesTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/data/GeneratedStarterResourcesTest.java
+index 9dae5da..98ba9c9 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/data/GeneratedStarterResourcesTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/data/GeneratedStarterResourcesTest.java
+@@ -87,22 +87,23 @@ class GeneratedStarterResourcesTest {
+                     .getAsString()
+             );
+         }
+     }
+ 
+     @Test
+     void generatedSimplifiedChineseCoverageIsComplete() throws IOException {
+         JsonObject coverage = loadJson(
+             "/assets/gt6modern/lang/coverage/zh_cn.json"
+         );
+-        assertEquals(5_739, coverage.get("canonical_keys").getAsInt());
+-        assertEquals(5_739, coverage.get("translated_keys").getAsInt());
++        // T127G task 5 (D090): +84 keys (12 bedrock-ore primaries x 7 entries).
++        assertEquals(5_823, coverage.get("canonical_keys").getAsInt());
++        assertEquals(5_823, coverage.get("translated_keys").getAsInt());
+         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
+         assertTrue(coverage.getAsJsonArray("extra_keys").isEmpty());
+     }
+ 
+     @Test
+     void everyT127dTransportHasBlockItemModelAndSelfDropResources() throws IOException {
+         CompleteTransportCatalog catalog = CompleteTransportCatalog.loadDefault();
+         assertEquals(1_096, catalog.entries().size());
+         for (var entry : catalog.entries()) {
+             String path = entry.id().path();
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalogTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalogTest.java
+index 16538f8..2cae290 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalogTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMaterialTextureCatalogTest.java
+@@ -21,21 +21,21 @@ class StarterMaterialTextureCatalogTest {
+         assertProfile(StarterMaterials.IRON, StaticMaterialTextureSet.METALLIC, "FFC8C8C8");
+         assertProfile(StarterMaterials.COPPER, StaticMaterialTextureSet.COPPER, "FFFF825A");
+         assertProfile(StarterMaterials.GOLD, StaticMaterialTextureSet.SHINY, "FFFFE650");
+         assertProfile(StarterMaterials.TIN, StaticMaterialTextureSet.COPPER, "FFDCDCDC");
+         assertProfile(StarterMaterials.BRONZE, StaticMaterialTextureSet.COPPER, "FFD2823C");
+         // T127G coal-family extension (D087): METALLIC placeholder shape family
+         // (SET_LIGNITE/SET_STONE/SET_ROUGH are not ported yet).
+         assertProfile(CoalFamilyMaterials.COAL, StaticMaterialTextureSet.METALLIC, "FF464646");
+         assertProfile(CoalFamilyMaterials.OIL_SHALE, StaticMaterialTextureSet.METALLIC, "FF32323C");
+         assertProfile(CoalFamilyMaterials.ASPHALT, StaticMaterialTextureSet.METALLIC, "FF585863");
+-        assertEquals(109, StarterMaterialTextureCatalog.profiles().size());
++        assertEquals(121, StarterMaterialTextureCatalog.profiles().size());
+     }
+ 
+     @Test
+     void itemAndOrePathsAreStableLowercaseResourceLocations() {
+         assertEquals(
+             "gt6modern:item/material/shiny/small_dust",
+             StarterMaterialTextureCatalog.itemTexture(
+                 StarterMaterials.GOLD,
+                 StarterMaterialForms.SMALL_DUST
+             ).toString()
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java
+index 2bd154c..e8f1efd 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java
+@@ -8,31 +8,31 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import java.util.Map;
+ import java.util.stream.Collectors;
+ import net.minecraft.world.item.ItemStack;
+ import org.gt6modern.neoforge.registration.Gt6Items;
+ import org.junit.jupiter.api.Test;
+ 
+ class Gt6ItemStateAuditTest {
+     @Test
+     void everyCurrentItemHasAnExplicitStateOwner() {
+         Gt6ItemStateAudit.validateRuntime();
+-        assertEquals(5_735, Gt6ItemStateAudit.declarations().size());
++        assertEquals(5_819, Gt6ItemStateAudit.declarations().size());
+         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
+             declaration -> declaration.ownership().customDataComponentRequired()
+         ));
+ 
+         Map<ItemStateOwnership, Long> counts = Gt6ItemStateAudit.declarations().stream()
+             .collect(Collectors.groupingBy(
+                 ItemStateDeclaration::ownership,
+                 Collectors.counting()
+             ));
+-        assertEquals(771, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
++        assertEquals(855, counts.get(ItemStateOwnership.STATELESS_MATERIAL_FORM));
+         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
+         assertEquals(1_098, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
+         assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
+         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
+         assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
+         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
+         assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+         assertEquals(101, counts.get(ItemStateOwnership.STATELESS_BLOCK));
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6BlocksTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6BlocksTest.java
+index 85409ac..fcf8cae 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6BlocksTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6BlocksTest.java
+@@ -22,21 +22,21 @@ class Gt6BlocksTest {
+             .collect(java.util.stream.Collectors.toUnmodifiableSet());
+ 
+     @Test
+     void onlyStarterElementOreVariantsBecomeBlocks() {
+         assertEquals(
+             ORE_PATHS,
+             Gt6Blocks.oreBlocks().keySet().stream()
+                 .map(ResourceLocation::getPath)
+                 .collect(java.util.stream.Collectors.toUnmodifiableSet())
+         );
+-        assertEquals(176, Gt6Blocks.oreBlocks().size());
++        assertEquals(200, Gt6Blocks.oreBlocks().size());
+         // Spot anchors of every batch: T103 metals, D087 coal family, D088 W-A1,
+         // D089 task 4 gems/minerals/bulk vein-role metals.
+         for (String anchor : new String[] {
+             "copper_ore", "deepslate_tin_ore",
+             "coal_ore", "deepslate_oil_shale_ore",
+             "bauxite_ore", "deepslate_ilmenite_ore",
+             "diamond_ore", "deepslate_thorium_ore", "ruby_ore",
+             "deepslate_garnierite_ore", "silver_ore", "deepslate_rutile_ore"
+         }) {
+             org.junit.jupiter.api.Assertions.assertTrue(
+@@ -85,21 +85,21 @@ class Gt6BlocksTest {
+             "\"name\": \"gt6modern:transport/electric_cable/28066\""
+         );
+     }
+ 
+     @Test
+     void kineticCrusherHasAStableWorldIdentity() {
+         assertEquals("kinetic_crusher", Gt6Blocks.KINETIC_CRUSHER_ID.getPath());
+         assertEquals("bronze_steam_engine", Gt6Blocks.BRONZE_STEAM_ENGINE_ID.getPath());
+         assertEquals("bronze_fluid_pipe", Gt6Blocks.BRONZE_FLUID_PIPE_ID.getPath());
+         assertEquals("brass_item_pipe", Gt6Blocks.BRASS_ITEM_PIPE_ID.getPath());
+-        assertEquals(2_731, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089)
++        assertEquals(2_755, Gt6Blocks.selfDroppingBlockIds().size()); // +1,354 T127E machine blocks, +6 T127G coal-family ores, +4 T127G W-A1 vein ores, +158 T127G task 4 vein ores (D089), +24 T127G task 5 bedrock-ore ores (D090)
+         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
+         assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
+         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
+         assertEquals(
+             "transport/electric_cable/28066",
+             Gt6Blocks.catalogTransportBlocks().keySet().stream()
+                 .filter(id -> id.getPath().endsWith("/28066"))
+                 .findFirst().orElseThrow().getPath()
+         );
+         assertThrows(
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6ItemsTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6ItemsTest.java
+index 2cb74dd..ef60b85 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6ItemsTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6ItemsTest.java
+@@ -11,22 +11,22 @@ import net.minecraft.resources.ResourceLocation;
+ import org.junit.jupiter.api.Test;
+ 
+ class Gt6ItemsTest {
+     @Test
+     void deferredItemsExactlyMatchTheApprovedStarterPlan() {
+         Set<ResourceLocation> planned = StarterRegistrationPlan.materialFormItems().stream()
+             .map(MaterialFormRegistration::itemId)
+             .collect(Collectors.toUnmodifiableSet());
+ 
+         assertEquals(planned, Gt6Items.materialFormItems().keySet());
+-        assertEquals(683, Gt6Items.materialFormItems().size());
+-        assertEquals(176, Gt6Items.oreBlockItems().size());
++        assertEquals(755, Gt6Items.materialFormItems().size());
++        assertEquals(200, Gt6Items.oreBlockItems().size());
+         assertEquals(326, Gt6Items.catalogFormItems().size());
+         assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
+         assertEquals(101, Gt6Items.catalogBlockItems().size());
+         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
+         assertEquals(1_354, Gt6Items.catalogMachineBlockItems().size());
+         assertEquals(681, Gt6Items.fluidBuckets().size());
+         assertEquals(
+             Gt6Blocks.oreBlocks().keySet(),
+             Gt6Items.oreBlockItems().keySet()
+         );
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/registration/StarterRegistrationPlanTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/registration/StarterRegistrationPlanTest.java
+index 01c8666..8a4cc06 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/registration/StarterRegistrationPlanTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/registration/StarterRegistrationPlanTest.java
+@@ -16,22 +16,22 @@ import org.gt6modern.core.form.StarterMaterialForms;
+ import org.gt6modern.core.material.Material;
+ import org.gt6modern.core.material.MaterialId;
+ import org.gt6modern.core.material.StarterMaterials;
+ import org.junit.jupiter.api.Test;
+ 
+ class StarterRegistrationPlanTest {
+     @Test
+     void starterPlanContainsOnlySupportedUniqueVariantsInStableOrder() {
+         List<MaterialFormRegistration> entries = StarterRegistrationPlan.materialFormItems();
+ 
+-        assertEquals(683, entries.size());
+-        assertEquals(683, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
++        assertEquals(755, entries.size());
++        assertEquals(755, new HashSet<>(entries.stream().map(MaterialFormRegistration::itemId).toList()).size());
+         assertEquals(
+             entries.stream().map(entry -> entry.itemId().toString()).sorted().toList(),
+             entries.stream().map(entry -> entry.itemId().toString()).toList()
+         );
+         assertTrue(hasId(entries, "gt6modern:iron_dust"));
+         assertTrue(hasId(entries, "gt6modern:gold_crushed"));
+         assertTrue(hasId(entries, "gt6modern:bronze_ingot"));
+         assertTrue(hasId(entries, "gt6modern:tungsten_ingot"));
+         assertTrue(hasId(entries, "gt6modern:aluminium_tiny_dust"));
+         assertFalse(hasId(entries, "gt6modern:bronze_ore"));
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/tag/MaterialFormTagResolverTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/tag/MaterialFormTagResolverTest.java
+index da67e96..54107f6 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/tag/MaterialFormTagResolverTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/tag/MaterialFormTagResolverTest.java
+@@ -8,23 +8,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import java.util.HashSet;
+ import java.util.Set;
+ import net.minecraft.tags.TagKey;
+ import net.minecraft.world.item.Item;
+ import org.gt6modern.core.form.MaterialFormVariant;
+ import org.junit.jupiter.api.Test;
+ 
+ class MaterialFormTagResolverTest {
+     @Test
+     void catalogUsesStableCommonTagsWithoutCollisions() {
+-        assertEquals(683, StarterMaterialFormTags.entries().size());
++        assertEquals(755, StarterMaterialFormTags.entries().size());
+         assertEquals(
+-            683,
++            755,
+             new HashSet<>(StarterMaterialFormTags.entries().stream()
+                 .map(MaterialFormItemTag::tag)
+                 .toList()).size()
+         );
+         assertTrue(hasTag("c:ores/iron"));
+         assertTrue(hasTag("c:dusts/bronze"));
+         assertTrue(hasTag("c:small_dusts/copper"));
+         assertTrue(hasTag("c:nuggets/tin"));
+         assertTrue(hasTag("c:ingots/tungsten"));
+         // T127F batch D2 processed-ore tag families.
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/Gt6WorldgenTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/Gt6WorldgenTest.java
+index 0334f69..2c31291 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/Gt6WorldgenTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/Gt6WorldgenTest.java
+@@ -42,11 +42,41 @@ class Gt6WorldgenTest {
+         assertEquals(
+             ResourceLocation.fromNamespaceAndPath("gt6modern", "starter_overworld"),
+             Gt6OreVeinCatalogs.starterOverworldId()
+         );
+         assertSame(
+             org.gt6modern.core.worldgen.StarterOverworldOreVeins.catalog(),
+             Gt6OreVeinCatalogs.find(Gt6OreVeinCatalogs.starterOverworldId())
+                 .orElseThrow()
+         );
+     }
++
++    @Test
++    void bedrockOreFeatureHasAStableModernRegistryIdentity() {
++        ResourceLocation expected = ResourceLocation.fromNamespaceAndPath(
++            "gt6modern",
++            "bedrock_ore"
++        );
++
++        assertEquals(expected, Gt6Worldgen.BEDROCK_ORE.getId());
++        assertSame(
++            Gt6Worldgen.BEDROCK_ORE.get(),
++            BuiltInRegistries.FEATURE.get(expected)
++        );
++    }
++
++    @Test
++    void overworldBedrockOreCatalogIsRegisteredBeforeDataPackFeatureResolution() {
++        assertEquals(
++            ResourceLocation.fromNamespaceAndPath(
++                "gt6modern",
++                "overworld_bedrock_ores"
++            ),
++            Gt6BedrockOreCatalogs.overworldBedrockOresId()
++        );
++        assertSame(
++            org.gt6modern.core.worldgen.OverworldBedrockOres.catalog(),
++            Gt6BedrockOreCatalogs.find(Gt6BedrockOreCatalogs.overworldBedrockOresId())
++                .orElseThrow()
++        );
++    }
+ }
+diff --git a/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/StarterWorldgenResourcesTest.java b/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/StarterWorldgenResourcesTest.java
+index 98a40bc..d644cff 100644
+--- a/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/StarterWorldgenResourcesTest.java
++++ b/neoforge/src/test/java/org/gt6modern/neoforge/worldgen/StarterWorldgenResourcesTest.java
+@@ -44,20 +44,41 @@ class StarterWorldgenResourcesTest {
+         assertEquals(0, cleanupConfigured.getAsJsonObject("config").size());
+ 
+         JsonObject cleanupPlaced = load(
+             "/data/gt6modern/worldgen/placed_feature/vanilla_noise_vein_cleanup.json"
+         );
+         assertEquals(
+             "gt6modern:vanilla_noise_vein_cleanup",
+             cleanupPlaced.get("feature").getAsString()
+         );
+         assertEquals(0, cleanupPlaced.getAsJsonArray("placement").size());
++
++        // T127G task 5 (D090): the 33 GEN_FLOOR bedrock ores ride their own
++        // configured/placed feature pair, per-chunk rolled like the legacy
++        // WorldgenOresBedrock generator.
++        JsonObject bedrockConfigured = load(
++            "/data/gt6modern/worldgen/configured_feature/overworld_bedrock_ores.json"
++        );
++        assertEquals("gt6modern:bedrock_ore", bedrockConfigured.get("type").getAsString());
++        assertEquals(
++            "gt6modern:overworld_bedrock_ores",
++            bedrockConfigured.getAsJsonObject("config").get("catalog").getAsString()
++        );
++
++        JsonObject bedrockPlaced = load(
++            "/data/gt6modern/worldgen/placed_feature/overworld_bedrock_ores.json"
++        );
++        assertEquals(
++            "gt6modern:overworld_bedrock_ores",
++            bedrockPlaced.get("feature").getAsString()
++        );
++        assertEquals(0, bedrockPlaced.getAsJsonArray("placement").size());
+     }
+ 
+     @Test
+     void activationAddsGt6AndRemovesExactlyTheEightOverworldFeatures() throws IOException {
+         JsonObject added = load(
+             "/data/gt6modern/neoforge/biome_modifier/add_starter_overworld_veins.json"
+         );
+         assertEquals("neoforge:add_features", added.get("type").getAsString());
+         assertEquals("#minecraft:is_overworld", added.get("biomes").getAsString());
+         assertEquals("gt6modern:starter_overworld", added.get("features").getAsString());
+@@ -152,20 +173,34 @@ class StarterWorldgenResourcesTest {
+             "/data/gt6modern/neoforge/biome_modifier/"
+                 + "add_vanilla_noise_vein_cleanup.json"
+         );
+         assertEquals("neoforge:add_features", cleanup.get("type").getAsString());
+         assertEquals("#minecraft:is_overworld", cleanup.get("biomes").getAsString());
+         assertEquals(
+             "gt6modern:vanilla_noise_vein_cleanup",
+             cleanup.get("features").getAsString()
+         );
+         assertEquals("raw_generation", cleanup.get("step").getAsString());
++
++        // T127G task 5 (D090): the bedrock-ore deposits join the underground
++        // ore step; vanilla gold below Y=0 stays (no vanilla feature covers the
++        // legacy bedrock-floor niche, so nothing is removed for this batch).
++        JsonObject bedrock = load(
++            "/data/gt6modern/neoforge/biome_modifier/add_overworld_bedrock_ores.json"
++        );
++        assertEquals("neoforge:add_features", bedrock.get("type").getAsString());
++        assertEquals("#minecraft:is_overworld", bedrock.get("biomes").getAsString());
++        assertEquals(
++            "gt6modern:overworld_bedrock_ores",
++            bedrock.get("features").getAsString()
++        );
++        assertEquals("underground_ores", bedrock.get("step").getAsString());
+     }
+ 
+     private static JsonObject load(String path) throws IOException {
+         try (InputStream input = StarterWorldgenResourcesTest.class.getResourceAsStream(path)) {
+             assertNotNull(input, "Missing worldgen activation resource: " + path);
+             return JsonParser.parseReader(
+                 new InputStreamReader(input, StandardCharsets.UTF_8)
+             ).getAsJsonObject();
+         }
+     }
+diff --git a/qa/run-worldgen-audit.ps1 b/qa/run-worldgen-audit.ps1
+index c4a2993..d1afed4 100644
+--- a/qa/run-worldgen-audit.ps1
++++ b/qa/run-worldgen-audit.ps1
+@@ -59,20 +59,54 @@ online-mode=false
+ rcon.password=$script:RconPassword
+ rcon.port=$RconPort
+ server-port=$ServerPort
+ spawn-protection=0
+ sync-chunk-writes=true
+ view-distance=2
+ simulation-distance=2
+ "@
+ }
+ 
++function Write-RconPacket([System.IO.Stream]$Stream, [int]$RequestId, [int]$Type, [string]$Body) {
++    $bodyBytes = [System.Text.Encoding]::ASCII.GetBytes($Body)
++    $length = 4 + 4 + $bodyBytes.Length + 2
++    $buffer = [byte[]]::new(4 + $length)
++    [BitConverter]::GetBytes([int]$length).CopyTo($buffer, 0)
++    [BitConverter]::GetBytes([int]$RequestId).CopyTo($buffer, 4)
++    [BitConverter]::GetBytes([int]$Type).CopyTo($buffer, 8)
++    $bodyBytes.CopyTo($buffer, 12)
++    # trailing two NUL bytes are already zero-initialized.
++    $Stream.Write($buffer, 0, $buffer.Length)
++}
++
++# The audit server writes summary.json but keeps running (the mod never stops
++# it; the bash lane force-kills via rcon 'stop'). Send the RCON stop command so
++# the blocking gradle runWorldgenAuditServer invocation exits cleanly.
++function Stop-AuditServer([string]$RunName) {
++    try {
++        $client = [System.Net.Sockets.TcpClient]::new()
++        $client.Connect('127.0.0.1', $RconPort)
++        $client.ReceiveTimeout = 5000
++        $client.SendTimeout = 5000
++        $stream = $client.GetStream()
++        Write-RconPacket $stream 1 3 $script:RconPassword   # login
++        $null = $stream.Read([byte[]]::new(64), 0, 64)
++        Write-RconPacket $stream 2 2 'stop'                 # command
++        $null = $stream.Read([byte[]]::new(64), 0, 64)
++        $stream.Close()
++        $client.Close()
++        Write-Log "Sent rcon stop for $RunName"
++    } catch {
++        Write-Log "rcon stop for $RunName failed (server may already be down): $($_.Exception.Message)"
++    }
++}
++
+ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
+     $runtimeDirectory = Join-Path $script:AuditRoot "runtime-$RunName"
+     $outputDirectory = Join-Path $script:ReportRoot "$runPrefix-$RunName"
+     Write-ServerConfiguration $runtimeDirectory
+     New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
+ 
+     Write-Log "Generating $AuditMode world $RunName"
+     $environment = @{
+         GT6_WORLDGEN_AUDIT_MODE = $AuditMode
+         GT6_WORLDGEN_AUDIT_OUTPUT = $outputDirectory
+@@ -82,48 +116,77 @@ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
+         GT6_WORLDGEN_AUDIT_MIN_CHUNK_X = "$MinimumChunk"
+         GT6_WORLDGEN_AUDIT_MAX_CHUNK_X = "$MaximumChunk"
+         GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z = "$MinimumChunk"
+         GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z = "$MaximumChunk"
+         GT6_WORLDGEN_AUDIT_Y_BAND_WIDTH = '32'
+         JAVA_TOOL_OPTIONS = '-Dmax.bg.threads=1'
+     }
+     foreach ($entry in $environment.GetEnumerator()) {
+         Set-Item -Path "Env:$($entry.Key)" -Value $entry.Value
+     }
++    $summaryPath = Join-Path $outputDirectory 'summary.json'
++    $failurePath = Join-Path $outputDirectory 'failure.txt'
+     try {
+         $arguments = @(
+             ':neoforge:runWorldgenAuditServer',
+             "-Pgt6WorldgenAuditRoot=$runtimeDirectory",
+             '--console=plain', '--no-daemon'
+         )
+-        & $GradleCommand @arguments | Out-Null
+-        if ($LASTEXITCODE -ne 0) {
+-            throw "Worldgen audit $RunName gradle run failed with exit code $LASTEXITCODE"
++        # Run gradle asynchronously: the audit server keeps running after it
++        # writes summary.json (see Stop-AuditServer note), so a synchronous
++        # call would block forever. Poll for the artifacts, then stop the
++        # server via rcon and collect the gradle exit code.
++        $gradleJob = Start-ThreadJob -ScriptBlock {
++            param($GradleCommand, $arguments)
++            & $GradleCommand @arguments 2>&1 | Out-Null
++            $LASTEXITCODE
++        } -ArgumentList $GradleCommand, $arguments
++        $gradleExitCode = $null
++        $summary = $null
++        try {
++            for ($attempt = 0; $attempt -lt 360; $attempt++) {
++                if (Test-Path -LiteralPath $failurePath) {
++                    throw "Worldgen audit $RunName reported failure"
++                }
++                if (Test-Path -LiteralPath $summaryPath) {
++                    $summary = Read-Json $summaryPath
++                    break
++                }
++                if ($gradleJob.State -in @('Failed', 'Stopped', 'Disconnected')) {
++                    break
++                }
++                Start-Sleep -Seconds 1
++            }
++            if ($null -eq $summary -and $gradleJob.State -eq 'Completed') {
++                $gradleExitCode = Receive-Job -Job $gradleJob -Wait
++                throw "Worldgen audit $RunName gradle run failed with exit code $gradleExitCode"
++            }
++            if ($null -eq $summary) {
++                throw "Worldgen audit $RunName timed out waiting for summary.json"
++            }
++        } finally {
++            Stop-AuditServer $RunName
++            if ($gradleJob.State -eq 'Running') {
++                $gradleExitCode = Receive-Job -Job $gradleJob -Wait -AutoRemoveJob
++            } else {
++                Remove-Job -Job $gradleJob -Force -ErrorAction SilentlyContinue
++            }
+         }
++        if ($gradleExitCode -is [int] -and $gradleExitCode -ne 0) {
++            throw "Worldgen audit $RunName gradle run failed with exit code $gradleExitCode"
++        }
++        return $summary
+     } finally {
+         foreach ($key in $environment.Keys) {
+             Remove-Item -Path "Env:$key" -ErrorAction SilentlyContinue
+         }
+     }
+-
+-    $summaryPath = Join-Path $outputDirectory 'summary.json'
+-    $failurePath = Join-Path $outputDirectory 'failure.txt'
+-    for ($attempt = 0; $attempt -lt 360; $attempt++) {
+-        if (Test-Path -LiteralPath $failurePath) {
+-            throw "Worldgen audit $RunName reported failure"
+-        }
+-        if (Test-Path -LiteralPath $summaryPath) {
+-            return (Read-Json $summaryPath)
+-        }
+-        Start-Sleep -Seconds 1
+-    }
+-    throw "Worldgen audit $RunName timed out waiting for summary.json"
+ }
+ 
+ # --- main -------------------------------------------------------------------
+ 
+ if ((Resolve-Path $script:AuditRoot).Path -notlike "$((Resolve-Path (Join-Path $script:RepositoryRoot 'neoforge\build')).Path)*") {
+     throw "Unsafe worldgen audit directory: $script:AuditRoot"
+ }
+ if (Test-Path -LiteralPath $script:AuditRoot) {
+     Remove-Item -LiteralPath $script:AuditRoot -Recurse -Force
+ }

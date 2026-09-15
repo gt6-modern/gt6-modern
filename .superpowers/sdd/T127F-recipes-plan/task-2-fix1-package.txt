@@ -1,0 +1,256 @@
+8866a14 Fix recipe catalog: brace-less loop bodies and non-RM raw receivers
+ docs/DECISIONS.md                                  |    4 +-
+ migration/generated/recipe-catalog-summary.json    |    9 +-
+ migration/generated/recipe-catalog.json            | 1069 +++++++-------------
+ .../migration/LegacyRecipeCatalogGenerator.java    |   48 +-
+ .../LegacyRecipeCatalogGeneratorTest.java          |   44 +-
+ 5 files changed, 470 insertions(+), 704 deletions(-)
+diff --git a/docs/DECISIONS.md b/docs/DECISIONS.md
+index 1653ab5..1d9d454 100644
+--- a/docs/DECISIONS.md
++++ b/docs/DECISIONS.md
+@@ -446,12 +446,12 @@ Do not record routine implementation details.
+ - **Tests or evidence:** `ProcessingRecipeTest` (legacy defaults, generalized semantics, malformed rejection), `RecipeIndexTest` (template presence, multi-input, fluid gating, determinism), `RecipeEnergyBindingTest` (unit codes, catalog join, per-map acceptance incl. Mixer rejecting KU).
+ 
+ ### D078 — Legacy recipe call catalog extracted statically with unresolved-as-scope-map
+ 
+ - **Status:** Accepted
+ - **Date:** 2026-08-22
+ - **Task:** T127F (batch B)
+ - **Context:** The pinned legacy loaders register thousands of recipes through `RM.<Map>.addRecipeN(...)` helper families (verified against `gregapi/recipes/Recipe.java` L173–279: a simple family `addRecipeN(aOptimize, aEUt, aDuration, [aChance|long[] aChances], inputs, fluids, outputs...)`, an extended five-boolean family adding `aCheckForCollisions/aFakeRecipe/aHidden/aLogErrors`, and the raw 11-argument `addRecipe(...)` overload). Migrating recipes requires a deterministic, provenance-tracked inventory of every call site before any semantic conversion.
+ - **Decision:** `LegacyRecipeCatalogGenerator` (module `migration-tools`) statically extracts every `*.addRecipeN` call from `gregtech/loaders/` using comment-stripping (`JavaSourceSanitizer`, offset preserving) plus balanced-parenthesis multi-line call recovery. Each entry records source file/line, receiver, `RM.<Map>` symbol (`recipeMapId = gt6modern:recipe_map/<lowercase>` per the T127E convention), signature family, literal `euPerTick`/`duration`/`outputChance(s)` (basis points, aligned with D077's `ProcessingRecipe` model)/`specialValue` where statically knowable, extended-family flags, and the verbatim symbol expressions of every argument with arbitration-table resolution only (`MT.*` via the T127A material catalog, `OP.*` via the T127B form catalog, `FL.*`/`FL.make("…")` via the T127C fluid catalog). Calls that static analysis cannot evaluate (loop bodies, non-`RM` parameter receivers, runtime-variable arguments) are kept as entries with status `unresolved` plus a machine reason — they are the scope map for later batches, not failures. Unknown symbols (OM/IL/ST and any leaf missing from a table) stay `unresolved` rather than guessed. `gregtech/compat/`, `addFakeRecipe` calls, extended-family calls with a literal fake flag, and `gregapi/data/RM.java` helper-internal calls are excluded from entries and only counted in the summary.
+ - **Legacy behavior:** Signature families and flag positions verified line-by-line against `Recipe.java` L163–279; fake/hidden semantics follow `addFakeRecipe` and the extended `aFakeRecipe` parameter.
+-- **Intentional differences:** The catalog is a lossless call-site record, not a semantic recipe set — chance-vs-input overload ambiguity at argument index 3/7 is resolved only for literal `long`/`new long[]{...}` values (never guessed), per-argument `dynamic` marking uses a conservative bare-lowercase-identifier heuristic, and chained setters (`.setSpecialNumber(...)` etc.) are not extracted in this batch.
+-- **Tests or evidence:** `LegacyRecipeCatalogGeneratorTest` (multi-line joining, comment immunity, chance arrays, fluid `FL.make` resolution, unresolved reasons incl. loop/parameter-receiver/dynamic, full-tree determinism with the tracked zero-diff verify task `verifyRecipeCatalog`).
++- **Intentional differences:** The catalog is a lossless call-site record, not a semantic recipe set — chance-vs-input overload ambiguity at argument index 3/7 is resolved only for literal `long`/`new long[]{...}` values (never guessed), per-argument `dynamic` marking uses a conservative bare-lowercase-identifier heuristic, and chained setters (`.setSpecialNumber(...)` etc.) are not extracted in this batch. The raw 11-argument signature template applies only to literal `RM.<Map>` receivers: `addRecipe` calls on other receivers (`GameRegistry`, `ArcFurnaceRecipe`, `CrusherRecipe`, parameter passthroughs) are classified `signatureFamily:"unknown"` with no signature fields extracted, since their argument positions are unrelated to the RM RecipeMap contract. Brace-less single-statement loop bodies (`for (...) stmt;`) are tracked as loop regions the same way braced bodies are.
++- **Tests or evidence:** `LegacyRecipeCatalogGeneratorTest` (multi-line joining, comment immunity, chance arrays, fluid `FL.make` resolution, unresolved reasons incl. loop/parameter-receiver/dynamic, brace-less loop-body classification, non-RM raw-receiver suppression with RM raw still parsed, full-tree determinism with the tracked zero-diff verify task `verifyRecipeCatalog`).
+diff --git a/tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGenerator.java b/tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGenerator.java
+index e344f13..96c9fac 100644
+--- a/tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGenerator.java
++++ b/tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGenerator.java
+@@ -199,21 +199,27 @@ public final class LegacyRecipeCatalogGenerator {
+         boolean rmReceiver = rm.matches();
+         String mapSymbol = rmReceiver ? rm.group(1) : "";
+ 
+         int leadingBooleans = 0;
+         while (leadingBooleans < args.size()) {
+             String arg = args.get(leadingBooleans);
+             if (arg.equals("T") || arg.equals("F")) leadingBooleans++;
+             else break;
+         }
+         String family;
+-        if (method.equals("addRecipe")) {
++        if (method.equals("addRecipe") && !rmReceiver) {
++            // The raw 11-argument template is an RM RecipeMap signature. Calls on
++            // other receivers (GameRegistry vanilla crafting, ArcFurnaceRecipe, ...)
++            // must not be forced through it: their argument positions are unrelated,
++            // so they stay "unknown" and no signature fields are extracted.
++            family = "unknown";
++        } else if (method.equals("addRecipe")) {
+             family = "raw";
+         } else if (leadingBooleans >= 5) {
+             family = "extended";
+         } else if (leadingBooleans >= 1) {
+             family = "simple";
+         } else {
+             family = "unknown";
+         }
+ 
+         // Fake recipes reached through the extended aFakeRecipe flag are skipped
+@@ -442,66 +448,92 @@ public final class LegacyRecipeCatalogGenerator {
+         while (low < high) {
+             int mid = (low + high + 1) / 2;
+             if (lineStarts.get(mid) <= offset) low = mid;
+             else high = mid - 1;
+         }
+         return low + 1;
+     }
+ 
+     /**
+      * Returns [start, end) offset ranges that sit inside a for/while/do body.
++     *
++     * <p>Covers both braced bodies ({@code for(...) { ... }}) and brace-less
++     * single-statement bodies ({@code for(...) stmt;}) — the latter ends at the
++     * first top-level {@code ;} after the loop head.
+      */
+     static List<int[]> loopRegions(String source) {
+         List<int[]> regions = new ArrayList<>();
+         java.util.Deque<Boolean> loopStack = new java.util.ArrayDeque<>();
+         int loopDepth = 0;
+         int regionStart = -1;
+         boolean pendingLoop = false;
+-        boolean escaped = false;
++        // Set after a for/while header whose next non-space char is not '{':
++        // the body is the single statement up to the next top-level ';'.
++        int statementBodyStart = -1;
++        int escaped = -1;
+         for (int index = 0; index < source.length(); index++) {
+             char current = source.charAt(index);
+-            char next = index + 1 < source.length() ? source.charAt(index + 1) : '\0';
+-            if (escaped) {
+-                escaped = false;
++            if (index == escaped) {
+                 continue;
+             }
+             if (current == '\\') {
+-                escaped = true;
++                escaped = index + 1;
+                 continue;
+             }
+             if (current == '"') {
+                 index = skipString(source, index);
+                 continue;
+             }
+             if (current == '\'') {
+                 index = Math.min(source.length() - 1, index + 2);
+                 continue;
+             }
++            if (statementBodyStart >= 0) {
++                // Tracking a brace-less loop body: it ends at the first ';'
++                // outside any nested parentheses (e.g. the call's own argument
++                // list). Nested blocks inside the statement (if/for) are
++                // approximated conservatively: a ';' anywhere ahead still ends
++                // the region, which is safe because a call starting inside the
++                // statement is what matters.
++                if (current == ';') {
++                    regions.add(new int[] {statementBodyStart, index + 1});
++                    statementBodyStart = -1;
++                }
++                continue;
++            }
+             if (Character.isLetter(current)) {
+                 int end = index;
+                 while (end < source.length()
+                         && Character.isLetterOrDigit(source.charAt(end))) end++;
+                 String word = source.substring(index, end);
+                 if (word.equals("for") || word.equals("while") || word.equals("do")) {
+                     int cursor = end;
+                     if (!word.equals("do")) {
+                         while (cursor < source.length()
+                                 && Character.isWhitespace(source.charAt(cursor))) cursor++;
+                         if (cursor < source.length() && source.charAt(cursor) == '(') {
+                             cursor = closeParen(source, cursor) + 1;
+                             if (cursor <= 0) return regions;
+                         }
+                     }
+                     while (cursor < source.length()
+                             && Character.isWhitespace(source.charAt(cursor))) cursor++;
+-                    pendingLoop = cursor < source.length()
+-                            && source.charAt(cursor) == '{';
++                    if (cursor < source.length() && source.charAt(cursor) == '{') {
++                        pendingLoop = true;
++                    } else if (cursor < source.length() && word.equals("do")) {
++                        // do-while without braces or with braces both handled below.
++                        pendingLoop = false;
++                        statementBodyStart = cursor;
++                    } else if (cursor < source.length()) {
++                        // Brace-less single-statement body.
++                        statementBodyStart = cursor;
++                    }
+                 }
+                 index = end - 1;
+                 continue;
+             }
+             if (current == '{') {
+                 loopStack.push(pendingLoop);
+                 if (pendingLoop && loopDepth == 0) regionStart = index;
+                 if (pendingLoop) loopDepth++;
+                 pendingLoop = false;
+             } else if (current == '}') {
+diff --git a/tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGeneratorTest.java b/tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGeneratorTest.java
+index 8a814b9..af379d4 100644
+--- a/tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGeneratorTest.java
++++ b/tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyRecipeCatalogGeneratorTest.java
+@@ -25,28 +25,31 @@ class LegacyRecipeCatalogGeneratorTest {
+                     OP.rockGt.mat(MT.Stone, 4),
+                     OP.dustSmall.mat(MT.Stone, 1));
+                 RM.Sifting.addRecipe1(F, 16, 200, aOreStack, aDust);
+                 for (int i = 0; i < 10; i++) {
+                     RM.Mixer.addRecipe1(T, 16, 32, ST.tag(i), NI);
+                 }
+                 tRecipeMap.addRecipe1(T, T, F, F, F, tEUt, 128, ST.tag(0), NF, NI);
+                 RM.Smelter.addRecipe0(T, 16, 16, FL.make("molten.copper", 1),
+                     FL.make("molten.annealedcopper", 1), ZL_IS);
+                 RM.Canner.addFakeRecipe(T, 16, 16, NI);
++                for (FluidStack tDye : DYE_FLUIDS[1]) RM.Bath.addRecipe1(T, 0, 16, ST.make(Blocks.grass, 1, W), FL.mul(tDye, 1, 24, T), NF, ST.make(BlocksGT.Grass, 1, 0));
++                GameRegistry.addRecipe(new AdvancedCraftingTool(), new Object[] {a, b});
++                RM.Crusher.addRecipe(T, ST.array(tInput), tOutput, NI, ZL_LONG, ZL_FS, ZL_FS, 64, 16, 0);
+             }
+         }
+         """;
+ 
+     @Test
+     void commentCallsAreIgnoredAndMultiLineCallsAreJoined() {
+         List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
+-        assertEquals(6, entries.size(), "commented and fake calls must not produce entries");
++        assertEquals(9, entries.size(), "commented and fake calls must not produce entries");
+         LegacyRecipeCatalogGenerator.RecipeEntry mortar = entries.get(0);
+         assertEquals("src/main/java/gregtech/loaders/c/Loader_Sample.java", mortar.sourcePath());
+         assertEquals(4, mortar.sourceLine());
+         assertEquals("Mortar", mortar.mapSymbol());
+         assertEquals("simple", mortar.family());
+         assertEquals(16L, mortar.eut());
+         assertEquals(16L, mortar.duration());
+         assertEquals("resolved", mortar.status());
+         // The multi-line argument list was joined and normalized.
+         assertEquals("OM.dust(MT.Wood, 2)", mortar.args().get(4).text());
+@@ -85,20 +88,59 @@ class LegacyRecipeCatalogGeneratorTest {
+         LegacyRecipeCatalogGenerator.RecipeEntry passThrough = entries.get(4);
+         assertEquals("", passThrough.mapSymbol());
+         assertEquals("tRecipeMap", passThrough.receiver());
+         assertEquals("unresolved", passThrough.status());
+         assertEquals("non-rm-receiver", passThrough.reason());
+         assertEquals("extended", passThrough.family());
+         assertNull(passThrough.eut());
+         assertEquals(128L, passThrough.duration());
+     }
+ 
++    @Test
++    void braceLessLoopBodiesAreLoopContext() {
++        List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
++        // Mirrors Loader_Recipes_Other.java L467: for (...) RM.Bath.addRecipe1(...);
++        LegacyRecipeCatalogGenerator.RecipeEntry bath = entries.get(6);
++        assertEquals("Bath", bath.mapSymbol());
++        assertEquals("unresolved", bath.status());
++        assertEquals("loop-context", bath.reason(),
++            "brace-less single-statement loop body must classify as loop-context");
++    }
++
++    @Test
++    void nonRmRawReceiverIsUnknownWithoutSignatureFields() {
++        List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
++        // Vanilla GameRegistry.addRecipe: not an RM map — must not inherit the
++        // raw template (flags.optimize shows argument 0, eut from index 8...).
++        LegacyRecipeCatalogGenerator.RecipeEntry vanilla = entries.get(7);
++        assertEquals("GameRegistry", vanilla.receiver());
++        assertEquals("", vanilla.mapSymbol());
++        assertEquals("unresolved", vanilla.status());
++        assertEquals("non-rm-receiver", vanilla.reason());
++        assertEquals("unknown", vanilla.family());
++        assertNull(vanilla.eut());
++        assertNull(vanilla.duration());
++        assertNull(vanilla.specialValue());
++        assertTrue(vanilla.flags().get("optimize").isJsonNull(),
++            "non-RM receiver must not extract signature flags");
++
++        // RM raw addRecipe still gets the raw template.
++        LegacyRecipeCatalogGenerator.RecipeEntry rmRaw = entries.get(8);
++        assertEquals("Crusher", rmRaw.mapSymbol());
++        assertEquals("raw", rmRaw.family());
++        assertEquals(64L, rmRaw.duration());
++        assertEquals(16L, rmRaw.eut());
++        assertEquals(0L, rmRaw.specialValue());
++        assertEquals("unresolved", rmRaw.status());
++        assertEquals("dynamic-argument", rmRaw.reason());
++    }
++
+     @Test
+     void symbolResolutionUsesArbitrationTablesOnly() {
+         List<LegacyRecipeCatalogGenerator.RecipeEntry> entries = entries();
+         // OM/IL have no arbitration table: symbol recorded, resolution unresolved.
+         LegacyRecipeCatalogGenerator.ArgInfo omArg = entries.get(0).args().get(4);
+         assertEquals("unresolved", omArg.resolution().get("status").getAsString());
+         // FL.make resolves through the real fluid catalog table.
+         JsonObject fluidResolution = entries().get(5).args().get(3).resolution();
+         assertEquals("resolved", fluidResolution.get("status").getAsString());
+         assertTrue(fluidResolution.get("target").getAsString().startsWith("gt6modern:"));

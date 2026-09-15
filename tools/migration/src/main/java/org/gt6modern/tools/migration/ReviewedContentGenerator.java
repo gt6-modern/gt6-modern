@@ -63,15 +63,17 @@ public final class ReviewedContentGenerator {
         "smelter", "mixer", "heat_mixer", "burn_mixer", "cryo_mixer", "centrifuge",
         "drying", "distillery", "distillation_tower", "cryo_distillation_tower",
         "steam_cracking", "catalytic_cracking", "electrolyzer", "roasting",
-        "autoclave", "injector", "fermenter", "lightning"
+        "autoclave", "injector", "fermenter", "lightning", "melter"
     );
     /** D129: fluid-only batches may use only reviewed catalog-backed machine families. */
     private static final Set<String> ALLOWED_FLUID_RECIPE_ENERGY_TYPES = Set.of(
-        "electricity", "heat", "kinetic_rotation"
+        "electricity", "heat", "kinetic_rotation", "cryo"
     );
     /** Maps allowed for reviewed generalized (item+fluid, chance-bearing) recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_RECIPE_MAPS = Set.of(
-        "autoclave", "coke_oven"
+        "autoclave", "coke_oven", "distillery",
+        // P12-F03: Mixer hydration and Drying salt-family slices.
+        "mixer", "drying"
     );
     private static final Set<String> ALLOWED_ORE_PROCESSING_WASHES = Set.of(
         "MERCURY", "PERSULFATE", "FIRESTONE"
@@ -84,7 +86,11 @@ public final class ReviewedContentGenerator {
         "bauxite", "ilmenite", "rutile", "potassium_hydroxide", "sodium_hydroxide",
         "potassium_aluminate", "sodium_aluminate",
         "coal", "coal_coke", "lignite", "lignite_coke", "oil_shale", "asphalt",
-        "hematite", "cinnabar"
+        "hematite", "cinnabar", "sluice_sand",
+        // P12-F03 salt-family (SaltFamilyMaterials).
+        "sodium", "potassium", "silicon", "manganese_dioxide", "lithium_hydroxide",
+        "magnesium_chloride", "bischofite", "calcium_sulfate", "sodium_sulfate",
+        "sodium_carbonate"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(
@@ -139,6 +145,7 @@ public final class ReviewedContentGenerator {
         generalizedMaterials.addAll(HAND_WRITTEN_CORE_MATERIALS);
         batch.materials().forEach(material -> generalizedMaterials.add(material.modernId()));
         validate(batches, batch, inventory, inventoryKeys, generalizedMaterials);
+        UniversalReviewedRecipes.validate(root, batch.universalRecipes(), batch.legacyCommit(), inventory);
 
         Map<String, String> existingEn = loadStringCatalog(
             root.resolve("neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json")
@@ -155,6 +162,7 @@ public final class ReviewedContentGenerator {
 
         ContentCatalog content = contentCatalog(batch, existingEn, existingZh);
         Map<String, String> files = new LinkedHashMap<>();
+        files.putAll(UniversalReviewedRecipes.generate(batch.universalRecipes()));
         files.put(
             "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java",
             generateMaterialsJava(batch)
@@ -219,6 +227,7 @@ public final class ReviewedContentGenerator {
         manifest.addProperty("oreProfileCount", batch.oreProfiles().size());
         manifest.addProperty("fluidRecipeCount", batch.fluidRecipes().size());
         manifest.addProperty("generalizedRecipeCount", batch.generalizedRecipes().size());
+        manifest.addProperty("universalRecipeCount", batch.universalRecipes().size());
         manifest.addProperty("handlerRuleCount", batch.handlerRuleCount());
         manifest.addProperty("translationKeyCount", content.entries().size());
         manifest.addProperty("payloadDigest", payloadDigest);
@@ -261,6 +270,14 @@ public final class ReviewedContentGenerator {
                     "Only a processing-recipe batch may define ore profiles: "
                         + reviewed.batchId()
                 );
+            }
+            if (reviewed.kind().equals("universal-recipes")) {
+                if (reviewed.universalRecipes().isEmpty() || !reviewed.materials().isEmpty()
+                        || !reviewed.forms().isEmpty() || !reviewed.recipes().isEmpty()
+                        || !reviewed.fluidRecipes().isEmpty() || !reviewed.generalizedRecipes().isEmpty()) {
+                    throw new IllegalArgumentException("Universal batch must contain only universal recipes");
+                }
+                continue;
             }
             if (reviewed.kind().equals("processing-recipes")) {
                 if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()) {
@@ -541,7 +558,7 @@ public final class ReviewedContentGenerator {
                 "Unsupported generalized recipe map: " + recipe.recipeMap()
             );
         }
-        if (!recipe.energyType().equals("electricity")) {
+        if (!ALLOWED_FLUID_RECIPE_ENERGY_TYPES.contains(recipe.energyType())) {
             throw new IllegalArgumentException(
                 "Unsupported generalized recipe energy type: " + recipe.energyType()
             );
@@ -570,9 +587,9 @@ public final class ReviewedContentGenerator {
                 );
             }
         }
-        if (recipe.outputs().isEmpty()) {
+        if (recipe.outputs().isEmpty() && recipe.fluidOutputs().isEmpty()) {
             throw new IllegalArgumentException(
-                "Generalized recipe must declare item outputs: " + recipe.modernId()
+                "Generalized recipe must declare item or fluid outputs: " + recipe.modernId()
             );
         }
         if (recipe.outputChances().size() != recipe.outputs().size()) {
@@ -638,7 +655,7 @@ public final class ReviewedContentGenerator {
                 "Fluid recipe selector/duration/energy must be positive: " + recipe.modernId()
             );
         }
-        if (recipe.fluidInputs().isEmpty() || recipe.fluidOutputs().isEmpty()) {
+        if (recipe.fluidInputs().isEmpty() || (recipe.fluidOutputs().isEmpty() && recipe.safeItemOutputs().isEmpty())) {
             throw new IllegalArgumentException(
                 "Fluid recipe must declare input and output fluids: " + recipe.modernId()
             );
@@ -650,7 +667,8 @@ public final class ReviewedContentGenerator {
     private static void validateFluidVolumes(List<FluidVolumeDef> volumes, String modernId) {
         Set<String> seen = new HashSet<>();
         for (FluidVolumeDef volume : volumes) {
-            if (!FLUID_ID.matcher(volume.fluid()).matches()) {
+            if (!FLUID_ID.matcher(volume.fluid()).matches()
+                && !"minecraft:water".equals(volume.fluid())) {
                 throw new IllegalArgumentException(
                     "Fluid id must be a gt6modern identity: " + volume.fluid()
                 );
@@ -901,9 +919,25 @@ public final class ReviewedContentGenerator {
             import java.util.List;
             import org.gt6modern.core.energy.StarterEnergyTypes;
             import org.gt6modern.core.fluid.FluidId;
+            import org.gt6modern.core.form.MaterialFormId;
+            import org.gt6modern.core.form.MaterialFormRegistry;
+            import org.gt6modern.core.form.MaterialFormStack;
+            import org.gt6modern.core.form.MaterialFormVariant;
+            import org.gt6modern.core.form.StarterMaterialForms;
+            import org.gt6modern.core.material.MaterialId;
+            import org.gt6modern.core.material.MaterialRegistry;
+            import org.gt6modern.core.material.StarterMaterials;
             import org.gt6modern.core.fluid.FluidVolume;
             import org.gt6modern.core.recipe.EnergyRequirement;
             import org.gt6modern.core.recipe.FluidProcessingRecipe;
+            import org.gt6modern.core.form.MaterialFormId;
+            import org.gt6modern.core.form.MaterialFormRegistry;
+            import org.gt6modern.core.form.MaterialFormStack;
+            import org.gt6modern.core.form.MaterialFormVariant;
+            import org.gt6modern.core.form.StarterMaterialForms;
+            import org.gt6modern.core.material.MaterialId;
+            import org.gt6modern.core.material.MaterialRegistry;
+            import org.gt6modern.core.material.StarterMaterials;
             import org.gt6modern.core.recipe.RecipeId;
             import org.gt6modern.core.recipe.StarterRecipeMaps;
 
@@ -912,6 +946,8 @@ public final class ReviewedContentGenerator {
                 }
 
                 public static List<FluidProcessingRecipe> all() {
+                    MaterialRegistry materials = StarterMaterials.createRegistry();
+                    MaterialFormRegistry forms = StarterMaterialForms.createRegistry();
                     return List.of(
             """);
         for (int index = 0; index < batch.fluidRecipes().size(); index++) {
@@ -922,6 +958,8 @@ public final class ReviewedContentGenerator {
                 .append("                ").append(recipe.selector()).append(",\n")
                 .append("                ").append(fluidVolumesJava(recipe.fluidInputs())).append(",\n")
                 .append("                ").append(fluidVolumesJava(recipe.fluidOutputs())).append(",\n")
+                .append("                List.of(").append(stacksJava(recipe.safeItemOutputs())).append("),\n")
+                .append("                List.of(").append(chancesJava(recipe.safeItemOutputChances())).append("),\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
                 .append("                new EnergyRequirement(StarterEnergyTypes.")
                 .append(fluidEnergyTypeConstant(recipe.energyType())).append(", ")
@@ -930,6 +968,22 @@ public final class ReviewedContentGenerator {
                 .append(index + 1 == batch.fluidRecipes().size() ? "\n" : ",\n");
         }
         source.append("""
+                    );
+                }
+
+                private static MaterialFormStack stack(
+                    MaterialRegistry materials,
+                    MaterialFormRegistry forms,
+                    String material,
+                    String form,
+                    long count
+                ) {
+                    return new MaterialFormStack(
+                        new MaterialFormVariant(
+                            materials.require(MaterialId.gt6Modern(material)),
+                            forms.require(MaterialFormId.gt6Modern(form))
+                        ),
+                        count
                     );
                 }
             }
@@ -1001,7 +1055,8 @@ public final class ReviewedContentGenerator {
                 .append("                ").append(fluidVolumesJava(recipe.fluidInputs())).append(",\n")
                 .append("                ").append(fluidVolumesJava(recipe.fluidOutputs())).append(",\n")
                 .append("                ").append(recipe.durationTicks()).append(",\n")
-                .append("                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, ")
+                .append("                new EnergyRequirement(StarterEnergyTypes.")
+                .append(recipe.energyType().toUpperCase(Locale.ROOT)).append(", ")
                 .append(recipe.energyUnitsPerTick()).append("),\n")
                 .append("                0,\n")
                 .append("                RecipeFlags.LEGACY_DEFAULTS\n")
@@ -1048,7 +1103,7 @@ public final class ReviewedContentGenerator {
         return source.toString();
     }
 
-    private static String itemInputsJava(GeneralizedRecipeDef recipe) {
+    private static java.util.List<StackDef> stacks(com.google.gson.JsonArray array) {        java.util.List<StackDef> stacks = new java.util.ArrayList<>();        if (array != null) {            for (com.google.gson.JsonElement element : array) {                com.google.gson.JsonObject object = element.getAsJsonObject();                stacks.add(new StackDef(                    string(object, "material"),                    string(object, "form"),                    number(object, "count")                ));            }        }        return stacks;    }    private static java.util.List<Integer> chances(com.google.gson.JsonArray array) {        java.util.List<Integer> chances = new java.util.ArrayList<>();        if (array != null) {            for (com.google.gson.JsonElement element : array) {                chances.add(element.getAsInt());            }        }        return chances;    }    private static String itemInputsJava(GeneralizedRecipeDef recipe) {
         return recipe.itemInputs().stream()
             .map(input -> "input(materials, forms, \"" + input.material() + "\", \""
                 + input.form() + "\", " + input.count() + ")")
@@ -1059,12 +1114,12 @@ public final class ReviewedContentGenerator {
         return stacks.stream()
             .map(stack -> "stack(materials, forms, \"" + stack.material() + "\", \""
                 + stack.form() + "\", " + stack.count() + ")")
-            .reduce((left, right) -> left + ", " + right).orElseThrow();
+            .reduce((left, right) -> left + ", " + right).orElse("");
     }
 
     private static String chancesJava(List<Integer> chances) {
         return chances.stream().map(String::valueOf)
-            .reduce((left, right) -> left + ", " + right).orElseThrow();
+            .reduce((left, right) -> left + ", " + right).orElse("");
     }
 
     private static String recipeMapConstant(String recipeMap) {
@@ -1484,11 +1539,20 @@ public final class ReviewedContentGenerator {
         int selector,
         List<FluidVolumeDef> fluidInputs,
         List<FluidVolumeDef> fluidOutputs,
+        List<StackDef> itemOutputs,
+        List<Integer> itemOutputChances,
         long durationTicks,
         String energyType,
         long energyUnitsPerTick,
         Map<String, String> legacyProvenance
     ) {
+        List<StackDef> safeItemOutputs() {
+            return itemOutputs == null ? List.of() : List.copyOf(itemOutputs);
+        }
+
+        List<Integer> safeItemOutputChances() {
+            return itemOutputChances == null ? List.of() : List.copyOf(itemOutputChances);
+        }
     }
 
     private record GeneralizedRecipeDef(
@@ -1561,6 +1625,7 @@ public final class ReviewedContentGenerator {
         List<OreProfileDef> oreProfiles,
         List<FluidRecipeDef> fluidRecipes,
         List<GeneralizedRecipeDef> generalizedRecipes,
+        List<JsonObject> universalRecipes,
         int handlerRuleCount,
         List<String> runtimeRecipeCarriers,
         List<String> sourceBatchIds,
@@ -1646,6 +1711,8 @@ public final class ReviewedContentGenerator {
                 oreProfiles,
                 fluidRecipes,
                 generalizedRecipes,
+                batches.stream().flatMap(value -> value.universalRecipes().stream())
+                    .sorted(Comparator.comparing(value -> string(value, "modernId"))).toList(),
                 handlerRuleCount,
                 runtimeRecipeCarriers,
                 batchIds,
@@ -1659,12 +1726,13 @@ public final class ReviewedContentGenerator {
 
         private static Batch load(Path path) throws IOException {
             JsonObject root = loadObject(path);
-            if (root.get("schemaVersion").getAsInt() != SCHEMA_VERSION) {
+            boolean universal = root.has("kind") && string(root, "kind").equals("universal-recipes");
+            if (root.get("schemaVersion").getAsInt() != (universal ? 2 : SCHEMA_VERSION)) {
                 throw new IllegalArgumentException("Unsupported reviewed batch schema");
             }
-            List<String> forms = strings(root.getAsJsonArray("forms"));
+            List<String> forms = root.has("forms") ? strings(root.getAsJsonArray("forms")) : List.of();
             List<MaterialDef> materials = new ArrayList<>();
-            for (JsonElement element : root.getAsJsonArray("materials")) {
+            for (JsonElement element : root.has("materials") ? root.getAsJsonArray("materials") : new JsonArray()) {
                 JsonObject material = element.getAsJsonObject();
                 materials.add(new MaterialDef(
                     string(material, "sourceEntryKey"),
@@ -1747,6 +1815,8 @@ public final class ReviewedContentGenerator {
                         integer(recipe, "selector"),
                         fluidVolumes(recipe.getAsJsonArray("fluidInputs")),
                         fluidVolumes(recipe.getAsJsonArray("fluidOutputs")),
+                        stacks(recipe.getAsJsonArray("item_outputs")),
+                        chances(recipe.getAsJsonArray("item_output_chances")),
                         number(recipe, "durationTicks"),
                         string(recipe, "energyType"),
                         number(recipe, "energyUnitsPerTick"),
@@ -1799,6 +1869,8 @@ public final class ReviewedContentGenerator {
                 List.copyOf(oreProfiles),
                 List.copyOf(fluidRecipes),
                 List.copyOf(generalizedRecipes),
+                universal ? root.getAsJsonArray("universalRecipes").asList().stream()
+                    .map(JsonElement::getAsJsonObject).toList() : List.of(),
                 root.has("handlerRules") ? root.getAsJsonArray("handlerRules").size() : 0,
                 root.has("runtimeRecipe")
                     ? List.of(string(root, "runtimeRecipe")) : List.of(),
@@ -1960,3 +2032,4 @@ public final class ReviewedContentGenerator {
         }
     }
 }
+

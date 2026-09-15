@@ -65,6 +65,9 @@ public final class Gt6ItemStateAudit {
 
     private static List<ItemStateDeclaration> buildDeclarations() {
         List<ItemStateDeclaration> declarations = new ArrayList<>();
+        Gt6Items.LONG_DISTANCE_FLUID_SEGMENT_ITEMS.keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(id, ItemStateOwnership.STATELESS_TRANSPORT_BLOCK, TRANSPORT_RATIONALE)
+        ));
         Gt6Items.materialFormItems().keySet().forEach(id -> declarations.add(
             new ItemStateDeclaration(
                 id,
@@ -133,13 +136,16 @@ public final class Gt6ItemStateAudit {
                 MATERIAL_RATIONALE
             )
         ));
-        // T127G task 10 (D097): decoration BlockItems are stateless blocks
-        // (the glowtus variant is blockstate, not item, data).
+        // G06 keeps the two harvested plant identities in vanilla CustomData.
+        // Other decoration BlockItems still carry no instance-owned identity.
         Gt6Items.decorBlockItems().keySet().forEach(id -> declarations.add(
             new ItemStateDeclaration(
                 id,
-                ItemStateOwnership.STATELESS_BLOCK,
-                CATALOG_BLOCK_RATIONALE
+                id.getPath().equals("bush") || id.getPath().equals("glowtus")
+                    ? ItemStateOwnership.VANILLA_CUSTOM_DATA : ItemStateOwnership.STATELESS_BLOCK,
+                id.getPath().equals("bush") || id.getPath().equals("glowtus")
+                    ? "Harvested plant identity belongs to the ItemStack's namespaced vanilla CustomData."
+                    : CATALOG_BLOCK_RATIONALE
             )
         ));
         Gt6Items.coloredClayPitBlockItems().keySet().forEach(id -> declarations.add(

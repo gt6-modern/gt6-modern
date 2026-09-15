@@ -1,0 +1,708 @@
+Java 21 / Gradle	UNKNOWN STEP	﻿2026-09-02T17:58:17.7373561Z Current runner version: '2.337.0'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7449953Z ##[group]Runner Image Provisioner
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7451299Z Hosted Compute Agent
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7452276Z Version: 20260828.587
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7453287Z Commit: abac92662cab4cc7352de4f9f9d2e2419aad9c29
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7454419Z Build Date: 2026-08-28T16:44:25Z
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7455539Z Worker ID: {690675b6-3674-42f8-bdd1-6f8a053b47c2}
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7456625Z Azure Region: eastus
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7457822Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7460031Z ##[group]Operating System
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7461019Z Ubuntu
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7461992Z 24.04.4
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7462832Z LTS
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7463581Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7464557Z ##[group]Runner Image
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7465489Z Image: ubuntu-24.04
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7466453Z Version: 20260831.293.1
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7489453Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20260831.293/images/ubuntu/Ubuntu2404-Readme.md
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7492215Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20260831.293
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7493750Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7495686Z ##[group]GITHUB_TOKEN Permissions
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7499157Z Contents: read
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7500099Z Metadata: read
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7500941Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7504580Z Secret source: Actions
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.7506418Z Prepare workflow directory
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.8143940Z Prepare all required actions
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:17.8211566Z Getting action download info
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:18.0516292Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:18.1747232Z Download action repository 'actions/setup-java@v5' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:18.4187369Z Download action repository 'gradle/actions@v6' (SHA:9c971963bec38e04b3d30dcc455b5382be2fdbfb)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.3352954Z Complete job name: Java 21 / Gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4424771Z ##[group]Run actions/checkout@v6
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4426178Z with:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4427438Z   submodules: recursive
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4428614Z   fetch-depth: 1
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4429593Z   repository: gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4438225Z   token: ***
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4439138Z   ssh-strict: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4440068Z   ssh-user: git
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4441015Z   persist-credentials: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4442052Z   clean: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4443008Z   sparse-checkout-cone-mode: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4444127Z   fetch-tags: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4445084Z   show-progress: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4446048Z   lfs: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4447264Z   set-safe-directory: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4448365Z   allow-unsafe-pr-checkout: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.4449798Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5721500Z Syncing repository: gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5730759Z ##[group]Getting Git version info
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5737772Z Working directory is '/home/runner/work/gt6-modern/gt6-modern'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5743245Z [command]/usr/bin/git version
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5810083Z git version 2.55.0
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5849696Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5859660Z Temporarily overriding HOME='/home/runner/work/_temp/81626ad6-5627-444a-ac9c-23dc7aa46e48' before making global git config changes
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5864086Z Adding repository directory to the temporary git global config as a safe directory
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5868022Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5906351Z Deleting the contents of '/home/runner/work/gt6-modern/gt6-modern'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5950440Z ##[group]Determining repository object format
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5953746Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5957271Z ##[group]Initializing the repository
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.5961219Z [command]/usr/bin/git init /home/runner/work/gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6064109Z hint: Using 'master' as the name for the initial branch. This default branch name
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6069264Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6073325Z hint: to use in all of your new repositories, which will suppress this warning,
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6076876Z hint: call:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6079059Z hint:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6081514Z hint: 	git config --global init.defaultBranch <name>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6084617Z hint:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6087386Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6114909Z hint: 'development'. The just-created branch can be renamed via this command:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6119605Z hint:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6122754Z hint: 	git branch -m <name>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6126302Z hint:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6138522Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6142831Z Initialized empty Git repository in /home/runner/work/gt6-modern/gt6-modern/.git/
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6151317Z [command]/usr/bin/git remote add origin https://github.com/gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6159016Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6161968Z ##[group]Disabling automatic garbage collection
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6164485Z [command]/usr/bin/git config --local gc.auto 0
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6232808Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6235848Z ##[group]Setting up auth
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6238574Z Removing SSH command configuration
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6241423Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6293192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6995316Z Removing HTTP extra header
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.6999086Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.7009687Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8188615Z Removing includeIf entries pointing to credentials config files
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8192310Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8207150Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8215415Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8224992Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8240929Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8248258Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8254550Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8260808Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8262683Z ##[group]Fetching the repository
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:19.8270041Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0e085c6aabba888895c3e23f020a0e7880f692c5:refs/remotes/origin/main
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1730657Z From https://github.com/gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1743932Z  * [new ref]         0e085c6aabba888895c3e23f020a0e7880f692c5 -> origin/main
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1747718Z [command]/usr/bin/git branch --list --remote origin/main
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1777531Z   origin/main
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1788888Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1818330Z 0e085c6aabba888895c3e23f020a0e7880f692c5
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1832279Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1833342Z ##[group]Determining the checkout info
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1834395Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1835130Z [command]/usr/bin/git sparse-checkout disable
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1894880Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1922008Z ##[group]Checking out the ref
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:21.1925964Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.1983819Z Switched to a new branch 'main'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.1999405Z branch 'main' set up to track 'origin/main'.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2063074Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2087624Z ##[group]Setting up auth for fetching submodules
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2110246Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2158083Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2177862Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2227854Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2297851Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-318692231@github.com:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2338250Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2357976Z ##[group]Fetching submodules
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2387471Z [command]/usr/bin/git submodule sync --recursive
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2696955Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.2966401Z Submodule 'legacy-reference' (https://github.com/GregTech6/gregtech6.git) registered for path 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:22.3007652Z Cloning into '/home/runner/work/gt6-modern/gt6-modern/legacy-reference'...
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.2985190Z Submodule path 'legacy-reference': checked out '3703e40308c8c030763fd6297dea8b210d2a77b1'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3075001Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3353047Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3424242Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3424973Z ##[group]Persisting credentials for submodules
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3433382Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3694611Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.3775320Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4038331Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4062282Z file:/home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config	remote.origin.url
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4117025Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config includeIf.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4175148Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config includeIf.gitdir:/github/workspace/.git/modules/legacy-reference.path /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4232291Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4499757Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4569460Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-318692231@github.com:'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4827581Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4896058Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4946414Z [command]/usr/bin/git log -1 --format=%H
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.4984004Z 0e085c6aabba888895c3e23f020a0e7880f692c5
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5296004Z ##[group]Run actions/setup-java@v5
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5296299Z with:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5296511Z   distribution: temurin
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5297084Z   java-version: 21
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5297358Z   java-package: jdk
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5297579Z   check-latest: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5297797Z   set-default: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5298008Z   verify-signature: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5298263Z   server-id: github
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5298484Z   server-username: GITHUB_ACTOR
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5298744Z   server-password: GITHUB_TOKEN
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5298992Z   overwrite-settings: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5299233Z   job-status: success
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5301552Z   token: ***
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5301781Z   show-download-progress: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.5302043Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.6903916Z ##[group]Installed distributions
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7202675Z Resolved Java 21.0.12+1 from tool-cache
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7203535Z Setting Java 21.0.12+1 as the default
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7215476Z Creating toolchains.xml for JDK version 21 from temurin
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7290225Z Writing to /home/runner/.m2/toolchains.xml
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7290918Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7291326Z Java configuration:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7291993Z   Distribution: temurin
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7292561Z   Version: 21.0.12+1
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7293270Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7294004Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7294707Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7332828Z Creating settings.xml with server-id: github
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7333636Z Writing to /home/runner/.m2/settings.xml
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7350344Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7706891Z ##[group]Run gradle/actions/setup-gradle@v6
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7707364Z with:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7707681Z   cache-provider: basic
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7708049Z   validate-wrappers: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7708423Z   cache-disabled: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7708780Z   cache-read-only: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7709147Z   cache-write-only: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7709532Z   cache-overwrite-existing: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7709947Z   cache-cleanup: on-success
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7710401Z   gradle-home-cache-includes: caches
+Java 21 / Gradle	UNKNOWN STEP	notifications
+Java 21 / Gradle	UNKNOWN STEP	
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7710908Z   add-job-summary: always
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7711334Z   add-job-summary-as-pr-comment: never
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7711790Z   dependency-graph: disabled
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7712281Z   dependency-graph-report-dir: dependency-graph-reports
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7712866Z   dependency-graph-continue-on-failure: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7713347Z   build-scan-publish: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7713816Z   allow-snapshot-wrappers: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7714259Z   gradle-home-cache-strict-match: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7714709Z   workflow-job-context: null
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7727995Z   github-token: ***
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7728363Z env:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7728854Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7729655Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7730294Z   MAVEN_ARGS: -ntp
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:24.7730626Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:26.9668089Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:26.9688325Z Basic Caching: This build uses the basic open-source caching provider. For faster builds and advanced features, consider switching to the Enhanced Caching provider. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for details.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7508113Z Basic caching did not find an entry to restore. Will start with empty state.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7711246Z ##[group]Run echo "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7712277Z ^[[36;1mecho "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7757632Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7757987Z env:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7758316Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7758830Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7759233Z   MAVEN_ARGS: -ntp
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7759493Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7759803Z   GRADLE_USER_HOME: /home/runner/.gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7760097Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7760572Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7761372Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7761803Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7762178Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7879526Z gradle/wrapper/gradle-wrapper.jar: OK
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7937042Z ##[group]Run ./gradlew test --no-daemon --stacktrace
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7937468Z ^[[36;1m./gradlew test --no-daemon --stacktrace^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7975523Z shell: /usr/bin/bash -e {0}
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7975776Z env:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7976090Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7976583Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.12-1/x64
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7977244Z   MAVEN_ARGS: -ntp
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7977494Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7977810Z   GRADLE_USER_HOME: /home/runner/.gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7978107Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7978544Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7979006Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7979317Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:30.7979612Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:31.3398726Z Downloading https://services.gradle.org/distributions/gradle-9.2.1-bin.zip
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:34.5265670Z ............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6034237Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6045010Z Welcome to Gradle 9.2.1!
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6045343Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6045968Z Here are the highlights of this release:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6046390Z  - Windows ARM support
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6046917Z  - Improved publishing APIs
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6047341Z  - Better guidance for dependency verification failures
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6047691Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6048009Z For more details see https://docs.gradle.org/9.2.1/release-notes.html
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.6048530Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:36.8032977Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:38.7028504Z Daemon will be stopped at the end of the build 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:40.7218650Z Calculating task graph as no cached configuration is available for tasks: test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:54.4046072Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:54.4096564Z > Configure project :neoforge
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:58:54.4117307Z Creating Minecraft artifacts without recompilation.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.1038735Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.1097456Z > Task :core:processTestResources NO-SOURCE
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.1147338Z > Task :migration-tools:processTestResources NO-SOURCE
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.1175247Z > Task :migration-tools:processResources NO-SOURCE
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.1211886Z > Task :localization-tools:processResources NO-SOURCE
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.2048596Z > Task :localization-tools:processTestResources
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.2097499Z > Task :neoforge:processTestResources
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.2148614Z > Task :neoforge:writeNeoForgeTestClasspath
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.3047735Z > Task :core:processResources
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:12.6027540Z > Task :neoforge:generateModMetadata
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:15.1033693Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:15.1118343Z > Task :neoforge:downloadAssets
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:15.1173696Z Loaded 131 artifacts from /home/runner/work/gt6-modern/gt6-modern/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:15.6075576Z   ↓ https://launchermeta.mojang.com/mc/game/version_manifest_v2.json
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:17.3049826Z   ↓ https://piston-meta.mojang.com/v1/packages/f291c8193228de9a1eef964aa05586bd920967e4/1.21.1.json
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:17.6082906Z Downloading asset index 17
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:17.6117828Z Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:17.7072888Z   ↓ https://piston-meta.mojang.com/v1/packages/dda7c8d44a8c7e3f5db430d657106af4e5bdc715/17.json
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0069365Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0127432Z > Task :localization-tools:compileJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0152480Z > Task :localization-tools:classes
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0197060Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0238202Z > Task :neoforge:createMinecraftArtifacts
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0257802Z Loaded 131 artifacts from /home/runner/work/gt6-modern/gt6-modern/neoforge/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0298040Z ^[[1m*** Started working on ^[[4mdownloadJson^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0344033Z Waiting for lock on /home/runner/.gradle/caches/neoformruntime/artifacts/minecraft_1.21.1_version_manifest.json.^H ^[[1m^[[92m✓^[[0m Completed ^[[4mdownloadJson^[[0m in 1.11s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0387448Z ^[[1m*** Started working on ^[[4mdownloadServer^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0405501Z ^[[1m*** Started working on ^[[4mdownloadClientMappings^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0446000Z   ↓ https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0487823Z   ↓ https://piston-data.mojang.com/v1/objects/2244b6f072256667bcd9a73df124d6c58de77992/client.txt
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0528740Z ^[[1m*** Started working on ^[[4mdownloadClient^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:18.0547759Z   ↓ https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:21.2044662Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mdownloadClientMappings^[[0m in 3.61s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:21.5055118Z ^[[1m*** Started working on ^[[4mmergeMappings^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:21.8114127Z  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:22.7053455Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mdownloadClient^[[0m in 4.93s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:22.9040454Z ^[[1m*** Started working on ^[[4mstripClient^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:24.9050910Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mdownloadServer^[[0m in 7.29s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:25.2054314Z ^[[1m*** Started working on ^[[4mextractServer^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:25.2149671Z  ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:28.0048359Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mextractServer^[[0m in 2.75s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:28.1030089Z ^[[1m*** Started working on ^[[4mstripServer^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:37.4060129Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mstripClient^[[0m in 14.47s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:38.7028369Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mstripServer^[[0m in 10.61s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:38.9052873Z ^[[1m*** Started working on ^[[4mmerge^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:38.9089516Z  ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:39.3039094Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mmergeMappings^[[0m in 17.84s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5050541Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5110038Z > Task :core:compileJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5153860Z > Task :core:classes
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5206352Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5257443Z > Task :neoforge:downloadAssets
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5307489Z 100/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5387337Z 200/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5431641Z 300/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5487382Z 400/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5563478Z 500/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5607495Z 600/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5667488Z 700/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5723492Z 800/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5787336Z 900/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5844209Z 1000/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5887214Z 1100/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.5958294Z 1200/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6007338Z 1300/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6048114Z 1400/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6118723Z 1500/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6180170Z 1600/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6217367Z 1700/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6277675Z 1800/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6347515Z 1900/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6407322Z 2000/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6448136Z 2100/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6507367Z 2200/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6587343Z 2300/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6617379Z 2400/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6677335Z 2500/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6717364Z 2600/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6764513Z 2700/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6817554Z 2800/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6851146Z 2900/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6887208Z 3000/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6927315Z 3100/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.6982251Z 3200/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.7023985Z 3300/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.7164406Z 3400/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.7190972Z 3500/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:40.7226131Z 3600/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:41.3062134Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:41.3086907Z > Task :core:jar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:42.6059125Z > Task :neoforge:processResources
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:45.4052874Z > Task :localization-tools:compileTestJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:45.4085667Z > Task :localization-tools:testClasses
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:45.5087402Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:45.5128009Z > Task :neoforge:downloadAssets
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:45.5205164Z 3700/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:49.6105258Z 3800/3888 downloads
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:50.9042532Z Downloaded 3888 files with a total size of 786 MiB
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:51.4039913Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:51.4090436Z > Task :localization-tools:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:51.6067763Z > Task :neoforge:prepareNeoForgeTestFiles
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.4059410Z > Task :migration-tools:compileJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.4088951Z > Task :migration-tools:classes
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.4123047Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.4159646Z > Task :neoforge:createMinecraftArtifacts
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.4209247Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mmerge^[[0m in 17.53s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.5058128Z ^[[1m*** Started working on ^[[4mrename^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:56.6027447Z  ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.3:all
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:59.8055788Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:59.8099136Z > Task :core:compileTestJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T17:59:59.8132221Z > Task :core:testClasses
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:10.9068431Z > Task :migration-tools:compileTestJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:10.9083939Z > Task :migration-tools:testClasses
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:19.6033463Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:19.6087617Z > Task :neoforge:createMinecraftArtifacts
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:19.6129413Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mrename^[[0m in 23.07s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:19.7038073Z ^[[1m*** Started working on ^[[4mbinaryPatch^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:19.7104098Z   ^[[33mWARNING: ^[[0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:19.7138123Z   ↓ https://maven.neoforged.net/releases/net/neoforged/installertools/binarypatcher/2.1.2/binarypatcher-2.1.2-fatjar.jar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:20.1108390Z  ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:29.8025708Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:29.8052904Z > Task :core:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9037626Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9100215Z > Task :migration-tools:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9120452Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9158144Z FluidAssetResolution053Test > generatedLedgerReflectsExactlyTheOwnedResolutionEntries() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9159311Z     org.opentest4j.AssertionFailedError at FluidAssetResolution053Test.java:227
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9207214Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9307901Z FluidAssetResolution053Test > inventoryAndCatalogDeriveExactlyTheOwnedOrdinalRange() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9309138Z     org.opentest4j.AssertionFailedError at FluidAssetResolution053Test.java:227
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9309701Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9310291Z FluidAssetResolution053Test > resolution053ContainsOnlyModernReplacementsForTheOwnedBindings() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9311399Z     org.opentest4j.AssertionFailedError at FluidAssetResolution053Test.java:227
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9312454Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9312925Z FluidAssetResolutionDLedgerTest > inventoryAndCatalogJoinToTheExactOwnedScope() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9313968Z     org.opentest4j.AssertionFailedError at FluidAssetResolutionDLedgerTest.java:94
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9314562Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9315132Z FluidAssetResolutionJLedgerTest > inventoryAndCatalogDeriveExactlyTheOwnedUniqueBindings() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9316287Z     org.opentest4j.AssertionFailedError at FluidAssetResolutionJLedgerTest.java:144
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9317038Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9318692Z HandlerRecipeRuleAuditGeneratorTest > trackedAuditIsDeterministicAndKeepsOneToYNonTerminal() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:40.9319920Z     java.lang.IllegalStateException at HandlerRecipeRuleAuditGeneratorTest.java:22
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1034013Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1057949Z > Task :neoforge:createMinecraftArtifacts
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1077729Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mbinaryPatch^[[0m in 14.50s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1078485Z ^[[1m*** Started working on ^[[4mcopyUnpatchedClasses^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1079192Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mcopyUnpatchedClasses^[[0m in 4.00s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1079857Z ^[[1m*** Started working on ^[[4mapplyDevTransforms^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1080703Z  ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1081537Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mapplyDevTransforms^[[0m in 7.75s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:50.1082191Z ^[[1m*** Started working on ^[[4mbinaryWithNeoForge^[[0m^[[0m
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:59.4048318Z  ^[[1m^[[92m✓^[[0m Completed ^[[4mbinaryWithNeoForge^[[0m in 13.06s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:59.5026379Z Total runtime: 105.70s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:00:59.5057256Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:15.6034405Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:15.6035433Z > Task :neoforge:compileJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:15.6152047Z ##[warning]/home/runner/work/gt6-modern/gt6-modern/neoforge/src/main/java/org/gt6modern/neoforge/fluid/Gt6Fluids.java:130: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:15.6165498Z             public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:15.6166235Z                         ^
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:17.6032391Z Note: Some input files use or override a deprecated API.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:17.6071375Z Note: Recompile with -Xlint:deprecation for details.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:17.6108656Z 1 warning
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:24.4032028Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:24.4077655Z > Task :migration-tools:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:24.4078373Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:24.4117573Z PotionsResolutionLedgerTest > reviewedRowsMatchEverySourceLineField() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:24.4179983Z     org.opentest4j.AssertionFailedError at PotionsResolutionLedgerTest.java:55
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:34.3026361Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:34.3047753Z > Task :neoforge:classes
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:38.6029268Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:38.6030087Z > Task :migration-tools:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:38.6067171Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:38.6088063Z T128FluidAssetBatchBResolutionTest > inventorySelectionHasExactPinnedKeysBindingsAndRawSourceManifest() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:38.6127745Z     org.opentest4j.AssertionFailedError at T128FluidAssetBatchBResolutionTest.java:142
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4044951Z ##[warning]/home/runner/work/gt6-modern/gt6-modern/neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java:32: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4048075Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4087614Z             type.initializeClient(installed::add);
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4088226Z > Task :neoforge:compileTestJava
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4117344Z                 ^
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4117566Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4159793Z ##[warning]/home/runner/work/gt6-modern/gt6-modern/neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java:85: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4162355Z > Task :neoforge:testClasses
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4162857Z             type.initializeClient(installed::add);
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4207855Z                 ^
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4227550Z Note: Some input files use or override a deprecated API.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4267306Z Note: Recompile with -Xlint:deprecation for details.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:41.4267824Z 2 warnings
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:43.3027399Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:43.3047951Z > Task :migration-tools:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:43.3067010Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:43.3108414Z T128FluidAssetResolutionFTest > claimedCatalogRangeIsUniqueExactAndPinned() FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:43.3147678Z     org.opentest4j.AssertionFailedError at T128FluidAssetResolutionFTest.java:109
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:55.6040463Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:55.6092339Z 190 tests completed, 9 failed
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:55.7047152Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:01:55.7067526Z > Task :migration-tools:test FAILED
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:11.4025696Z > Task :neoforge:test
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.5032877Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1788371924931.json
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6037446Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6037485Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6057885Z FAILURE: Build failed with an exception.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6069985Z [Incubating] Problems report is available at: file:///home/runner/work/gt6-modern/gt6-modern/build/reports/problems/problems-report.html
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6101662Z 22 actionable tasks: 22 executed
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6101976Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6104522Z * What went wrong:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6121030Z Configuration cache entry stored.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6190147Z Execution failed for task ':migration-tools:test'.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6211210Z > There were failing tests. See the report at: file:///home/runner/work/gt6-modern/gt6-modern/tools/migration/build/reports/tests/test/index.html
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6229617Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6247271Z * Try:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6253674Z > Run with --scan to generate a Build Scan (powered by Develocity).
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6254414Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6254794Z * Exception is:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6255691Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':migration-tools:test'.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6257711Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6259210Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6260655Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6262448Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6264379Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6266342Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6269806Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6271749Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6273482Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6275170Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6277729Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6279379Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6280951Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6282797Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6284822Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6286608Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6288794Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6290452Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6295675Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6297878Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6299535Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6332537Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6334009Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6335500Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6337915Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6339785Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6341575Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6343290Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6345485Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6347214Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6348445Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6349781Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6351052Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6352967Z Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/gt6-modern/gt6-modern/tools/migration/build/reports/tests/test/index.html
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6355624Z 	at org.gradle.api.tasks.testing.AbstractTestTask.handleTestFailures(AbstractTestTask.java:703)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6357830Z 	at org.gradle.api.tasks.testing.AbstractTestTask.handleCollectedResults(AbstractTestTask.java:535)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6359251Z 	at org.gradle.api.tasks.testing.AbstractTestTask.executeTests(AbstractTestTask.java:527)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6360385Z 	at org.gradle.api.tasks.testing.Test.executeTests(Test.java:714)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6361387Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6362614Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6364010Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6365453Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6367604Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:252)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6369028Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6370818Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6372325Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6374113Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6375711Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6377547Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6407836Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6417758Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:237)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6437819Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:220)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6457875Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:203)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6477708Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:170)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6479474Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6527534Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6563859Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6587632Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6610933Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6637956Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6670791Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6672441Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6674107Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6675679Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6677409Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6679170Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6680305Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6681535Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6682913Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6684026Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6685279Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6687221Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6688855Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:68)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6690458Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:38)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6692103Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6693775Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6695549Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6697919Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6699619Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:39)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6701145Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:28)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6702636Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6704110Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6705613Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$4(BuildCacheStep.java:101)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6707201Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$5(BuildCacheStep.java:101)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6708299Z 	at org.gradle.internal.Try$Success.map(Try.java:170)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6709358Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:85)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6710667Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:74)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6711756Z 	at org.gradle.internal.Either$Left.fold(Either.java:116)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6712748Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6713935Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6715109Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6716458Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6718148Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6719641Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6721018Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6722318Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6723548Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6725463Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6727604Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6729579Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6731633Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6733559Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6735364Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6737145Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:64)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6738590Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:35)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6739861Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:62)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6741029Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:40)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6742555Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:76)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6744848Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:45)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6747081Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:136)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6748926Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:66)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6750459Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:38)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6752218Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6754066Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6755781Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6757583Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6759053Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6760592Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6762132Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:297)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6763573Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6765121Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6766606Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6768210Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6769900Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6771899Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6774216Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6775837Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6777354Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6778548Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6779794Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6781066Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6782637Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6783794Z 	... 30 more
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6784144Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6784312Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.6784629Z BUILD FAILED in 3m 49s
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.8117038Z ##[error]Process completed with exit code 1.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:20.8379018Z Post job cleanup.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:21.2445464Z In post-action step
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:21.2454899Z Basic Caching: This build uses the basic open-source caching provider. For faster builds and advanced features, consider switching to the Enhanced Caching provider. See https://github.com/gradle/actions/blob/main/DISTRIBUTION.md for details.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:21.2860375Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/gt6-modern/gt6-modern --files-from manifest.txt --use-compress-program zstdmt
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:27.5520113Z Sent 0 of 1288114459 (0.0%), 0.0 MBs/sec
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:28.5587935Z Sent 536870912 of 1288114459 (41.7%), 255.6 MBs/sec
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:29.5558147Z Sent 1073741824 of 1288114459 (83.4%), 340.7 MBs/sec
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.5370340Z Sent 1288114459 of 1288114459 (100.0%), 308.1 MBs/sec
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7201261Z Basic caching saved entry with key: setup-java-Linux-x64-gradle-a3cdfc5ad062791220fa18e2af557adad8e2ed280dd465096705e824a95275a1
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7202938Z ##[group]Generating Job Summary
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7207103Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7207265Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7207692Z <table>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7208138Z     <tr>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7208621Z         <th>Gradle Root Project</th>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7209208Z         <th>Requested Tasks</th>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7209778Z         <th>Gradle Version</th>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7210285Z         <th>Build Outcome</th>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7211160Z         <th>Build&nbsp;Scan®</th>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7211703Z     </tr>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7212149Z     <tr>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7212555Z         <td>gt6-modern</td>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7213104Z         <td>test</td>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7213752Z         <td align='center'>9.2.1</td>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7214294Z         <td align='center'>:x:</td>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7215635Z         <td><a href="https://scans.gradle.com" rel="nofollow" target="_blank"><img src="https://img.shields.io/badge/Not%20published-lightgrey" alt="Build Scan not published" /></a></td>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7217214Z     </tr>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7217671Z </table>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7218077Z     
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7218743Z ============================
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7219491Z <h4>Gradle State Caching - 🛡️ Basic</h4>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7220152Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7221973Z **[Basic Caching](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#basic-caching)** uses the basic open-source caching provider. For faster builds and advanced features, consider the **[Enhanced Caching](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#enhanced-caching)** provider.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7224042Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7224454Z <details>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7225126Z <summary>Entries: 0 restored, 1 saved - Expand for more details</summary>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7225779Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7227600Z [Cache was enabled](https://github.com/gradle/actions/blob/main/docs/setup-gradle.md#caching-build-state-between-jobs) — Gradle User Home was restored from the cache and saved for use by subsequent jobs.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7229371Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7229602Z <pre>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7230152Z Entry: Gradle User Home
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7231018Z     Requested Key : setup-java-Linux-x64-gradle-a3cdfc5ad062791220fa18e2af557adad8e2ed280dd465096705e824a95275a1
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7231918Z     Restored  Key : 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7232250Z               Size: 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7232551Z               Time: 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7232904Z               (Entry not restored: no match found)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7233790Z     Saved     Key : setup-java-Linux-x64-gradle-a3cdfc5ad062791220fa18e2af557adad8e2ed280dd465096705e824a95275a1
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7234319Z               Size: 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7234521Z               Time: 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7234731Z               (Entry saved)
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7234977Z </pre>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7235173Z </details>
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7235305Z 
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7235615Z ##[endgroup]
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7236071Z Completed post-action step
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.7435479Z Post job cleanup.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:30.9064828Z Post job cleanup.
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0111249Z [command]/usr/bin/git version
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0177977Z git version 2.55.0
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0244629Z Temporarily overriding HOME='/home/runner/work/_temp/f5dea338-1dcf-4264-876c-c01269f634e8' before making global git config changes
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0246065Z Adding repository directory to the temporary git global config as a safe directory
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0247478Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gt6-modern/gt6-modern
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0299097Z Removing SSH command configuration
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0299990Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.0354717Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1060000Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1307472Z Removing HTTP extra header
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1323085Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1418084Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1792923Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1928160Z Removing includeIf entries pointing to credentials config files
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1929263Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1979793Z includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.1995685Z includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/worktrees/*.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2008872Z includeif.gitdir:/github/workspace/.git.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2009700Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2011642Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2035640Z /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2091230Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2112836Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/worktrees/*.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2145111Z /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2156618Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2199262Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2232538Z /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2242984Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2285923Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2317650Z /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2328679Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2373717Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2639644Z Entering 'legacy-reference'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2664830Z file:/home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config	remote.origin.url
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2724643Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config --name-only --get-regexp ^includeIf\.gitdir:
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2759157Z includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2767258Z includeif.gitdir:/github/workspace/.git/modules/legacy-reference.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2777720Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config --get-all includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2796461Z /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2810131Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config --unset includeif.gitdir:/home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference.path /home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2855668Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config --get-all includeif.gitdir:/github/workspace/.git/modules/legacy-reference.path
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2887764Z /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2891283Z [command]/usr/bin/git config --file /home/runner/work/gt6-modern/gt6-modern/.git/modules/legacy-reference/config --unset includeif.gitdir:/github/workspace/.git/modules/legacy-reference.path /github/runner_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.2930362Z Removing credentials config '/home/runner/work/_temp/git-credentials-4fb0fc09-4bc6-4467-9392-48f6ae6fe8a3.config'
+Java 21 / Gradle	UNKNOWN STEP	2026-09-02T18:02:31.3086455Z Cleaning up orphan processes
