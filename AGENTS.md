@@ -1,4 +1,4 @@
-# AGENTS.md — GT6 Modern
+﻿# AGENTS.md — GT6 Modern
 
 ## Mission
 

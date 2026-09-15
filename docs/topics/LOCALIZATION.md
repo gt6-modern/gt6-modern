@@ -105,6 +105,30 @@ are validated and packaged like normal resources. A second datagen run must not
 change their content. Translation-only resource packs can still override them
 through Minecraft's standard resource system.
 
+P12-H05 slice S1 adds per-variant machine display names. Catalog rows that carry
+a literal legacy name (450 rows) resolve `machine.gt6modern.variant.<catalog id
+path>` keys in both `en_us` (canonical legacy name) and `zh_cn` (reviewed
+`ZH_CN_MACHINE_VARIANT_NAMES` table, reusing the reviewed material terminology).
+Keys are derived from the modern catalog id, never from localized text; the
+reviewed zh table fails datagen closed when a static catalog name lacks a review
+entry.
+
+P12-H05 slice S2 extends per-variant naming to the material-parameterized
+catalog rows. Of the 904 legacy concatenation rows in `Loader_MultiTileEntities`,
+883 replay to concrete names (2 more resolve through the dedicated solid-bronze
+and bronze-boiler bootstrap keys): the datagen replays
+the legacy expression verbatim for `en_us` (legacy `getLocal()` material names
+including the pinned `setLocal` divergences such as "Red Granite"/"Tungsten
+Alloy", plus `CS.VN` voltage codes), and rebuilds `zh_cn` from the reviewed
+`ZH_CN_MACHINE_NAME_PIECES` fragments spliced around the reviewed material
+terms. Both directions are fail-closed: an unresolved material, unknown voltage
+index, or missing zh piece aborts datagen. The remaining 19 rows (15 metal-set
+rows where 61 legacy material registrations collapse into one catalog row, and
+4 collapsed tier loops `VN[i]`/`+i+`) keep the family-template placeholder
+until a per-material block split is modeled; the T127E generator now resolves
+`MT.DATA.<Tier>_T[<n>]` tier-member materials into the catalog's material id
+column.
+
 ## Modern resource format
 
 Use Minecraft's standard layout:
