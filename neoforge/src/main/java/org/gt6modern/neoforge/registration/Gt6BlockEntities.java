@@ -191,6 +191,10 @@ public final class Gt6BlockEntities {
             )
         );
 
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbleHiveBlockEntity>> BUMBLE_HIVE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("bumble_hive", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.BumbleHiveBlockEntity::new, Set.of(Gt6Blocks.BUMBLE_HIVE.get()), null));
+
     private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
         FAMILY_TYPES = registerFamilyTypes();
 

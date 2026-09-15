@@ -69,7 +69,7 @@ class Gt6ItemStateAuditTest {
         assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
-        assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
+        assertEquals(6, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
         assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
