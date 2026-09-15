@@ -80,7 +80,7 @@ texture family 与 legacyClass 的权威对应关系在每族的 legacy 类构�
 | 批次 | 内容 | 规模 | 依赖/备注 |
 |---|---|---|---|
 | S1 ✅ | fluid_pump（`machines/pump/rotation` colored+overlay，6 向 facing blockstate + 双层模型） | 6 PNG / 4 机器 | 已落地本分支 |
-| S2 | **状态通道地基**：把 Crusher/SteamEngine 的分层状态模型模式泛化（复用 or 抽出通用 provider/渲染层约定），明确 BE 运行状态→模型变体的推荐机制；不批量换纹理 | 代码 + 决策记录 | 后续所有 `overlay_active` 批次的前置 |
+| S2 ✅ | **状态通道地基**：把 Crusher/SteamEngine 的分层状态模型模式泛化（复用 or 抽出通用 provider/渲染层约定），明确 BE 运行状态→模型变体的推荐机制；不批量换纹理 | 代码 + 决策记录 | 后续所有 `overlay_active` 批次的前置 |
 | S3 | 小型静态族：crystal_charger(4)、computer(2)、autotool(10)、laser_chain(15)、portal(19)、sensor(21)、buildcraft_compat(5)、transport(12) | ~88 机器 | 纹理族：`quantumenergizer`、`hdd/usb`、`autotools`、`lasers/laserabsorbers`、`redstone`(面板)、`craftingtables` 等 |
 | S4 | 储能/变电：battery_box(42)、multiblock_energy(18)、energy_converter(93)（dynamos/motors/heaters/magnets/transformers/cooler） | ~153 | `batteries/energystorages/dynamos/motors/heaters/magnets/transformers/cooler` |
 | S5 | 流体/蒸汽：boiler_tank(26)、fluid_tank(88)（drum/barrel/tank3x3/tank5x5） | ~114 | `tanks/`；tank 透明渲染需 render_type 决策 |
