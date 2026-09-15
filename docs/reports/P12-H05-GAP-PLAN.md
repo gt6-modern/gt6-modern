@@ -43,7 +43,22 @@ Thaumcraft/Botania/AM2 交叉木种）、鼓（Drum）全材料阶梯、墙（Wa
 模板约 20 个（Steam Engine、Steam Boiler Tank、Burning Box、Crucible、Mold、
 Basin、Capsule-Cell-Container、Anvil、Transformer 等），但每个变体引用的
 legacy 材料（`aMat`）必须回到 pinned legacy 的对应 `Loader_*` 注册点取证，
-不能从现代目录猜。**不在本切片实施。**
+不能从现代目录猜。**S2 已实施**（取证结论随附）：
+
+- 904 行拼接行中 **883 行**已重放出真实名称（另 2 行为 legacyId 特例键
+  solid_bronze / boiler_bronze，不参与逐变体键）：en_us 逐 token 重放 legacy
+  拼接（材料取 pinned `setLocal`/工厂显示名的本地名，`CS.VN` 电压代码原样
+  保留），zh_cn 由审校片段表 `ZH_CN_MACHINE_NAME_PIECES` + 审校材料术语拼装；
+  两端均 fail-closed。
+- T127E 生成器新增 `MT.DATA.<Tier>_T[<n>]` 层级材料数组取证
+  （pinned MT.java L3689-L3692），138 行层级材料行的材料 id 由此补全；
+  `ANY.Quartz`（pinned ANY.java L72/L131）按 legacy 别名本地名 "Quartz" 解析。
+- 剩余 **19 行**保持 26 族占位模板：15 行 metal-set 家族（legacy 中 61 种材料
+  的注册塌缩成 1 行目录：Chest/Safe/Crafting Table/Locker/Drawer/Mass
+  Storage/Bookshelf/Bottlecrate/Hopper/Queue Hopper/Scaffold）与 4 行塌缩的
+  层级循环（`VN[i]`/`+i+`：Battery Box/Large Battery Box/Crystal Charger/
+  Large Crystal Charger）。这些行的真实命名需要 T127E 目录先做"每材料一个
+  方块"的建模拆分，不属于本切片。
 
 ### G3 — 非 zhen 材料名补齐
 
