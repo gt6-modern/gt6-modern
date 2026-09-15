@@ -478,20 +478,240 @@ public final class StarterTranslations {
         boolean chinese = locale.equals(ZH_CN);
         for (org.gt6modern.core.machine.MachineCatalogEntry entry
                 : org.gt6modern.core.machine.MachineCatalog.loadDefault().entries()) {
-            if (!entry.hasStaticLocalizedName() || isSpecialCasedMachineName(entry)) {
+            if (isSpecialCasedMachineName(entry)) {
                 continue;
             }
-            String english = entry.localisedName();
-            translations.put(
-                org.gt6modern.neoforge.machine.MachineBlockItem.variantKey(entry),
-                chinese ? chineseMachineVariantName(english) : english
-            );
+            String key = org.gt6modern.neoforge.machine.MachineBlockItem.variantKey(entry);
+            if (entry.hasStaticLocalizedName()) {
+                String english = entry.localisedName();
+                translations.put(key, chinese ? chineseMachineVariantName(english) : english);
+            } else if (entry.hasReplayableLocalizedName()) {
+                translations.put(key, replayParameterizedMachineName(entry, chinese));
+            }
+            // Rows with collapsed material/tier loops (hasReplayableLocalizedName()
+            // false) intentionally keep the family-template placeholder.
         }
     }
 
+    /** Legacy {@code CS.VN} voltage-tier display codes (pinned CS.java L154). */
+    private static final String[] LEGACY_VOLTAGE_NAMES = {
+        "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM",
+        "UV", "PUV1", "PUV2", "PUV3", "PUV4", "PUV5", "XV", "XV"
+    };
+
+    /**
+     * P12-H05 S2: replay a legacy {@code aMat.getLocal()}-style concatenation into a
+     * concrete per-variant name. English replays the legacy expression verbatim
+     * (material local names per the pinned {@code setLocal}/factory evidence in
+     * {@code migration/generated/material-catalog.json}); Simplified Chinese rebuilds
+     * the name from reviewed literal pieces plus the reviewed material terminology.
+     * Both directions are fail-closed: an unresolved material, an unknown voltage
+     * index, or a missing zh piece aborts datagen instead of falling back silently.
+     */
+    /**
+     * Legacy any-alias materials (pinned {@code gregapi/data/ANY.java}): symbol
+     * groups without a T120 identity that still carry their own display name
+     * ({@code Quartz = any("Quartz") ... setLocal("Quartz")}, L72/L131).
+     */
+    private static final Map<String, String[]> LEGACY_ANY_ALIAS_NAMES = Map.of(
+        "ANY.Quartz", new String[] {"Quartz", "石英"}
+    );
+
+    static String replayParameterizedMachineName(
+        org.gt6modern.core.machine.MachineCatalogEntry entry, boolean chinese
+    ) {
+        String materialEnglish = null;
+        String materialChinese = null;
+        if (!entry.materialId().isEmpty()) {
+            String path = entry.materialId().substring(entry.materialId().indexOf(':') + 1);
+            materialEnglish = machineMaterialEnglishName(path);
+            materialChinese = reviewedChineseMaterialName(path);
+        } else if (!entry.materialExpression().isEmpty()) {
+            String[] alias = LEGACY_ANY_ALIAS_NAMES.get(entry.materialExpression());
+            if (alias == null) {
+                throw new IllegalStateException(
+                    "Unresolved machine material expression: " + entry.materialExpression()
+                        + " (" + entry.id() + ")"
+                );
+            }
+            materialEnglish = alias[0];
+            materialChinese = alias[1];
+        }
+        StringBuilder english = new StringBuilder();
+        StringBuilder simplified = new StringBuilder();
+        java.util.regex.Matcher voltage = java.util.regex.Pattern.compile("VN\\[(\\d+)\\]").matcher("");
+        for (String rawToken : entry.localisedName().split("\\+")) {
+            String token = rawToken.trim();
+            if (voltage.reset(token).matches()) {
+                int index = Integer.parseInt(voltage.group(1));
+                if (index < 0 || index >= LEGACY_VOLTAGE_NAMES.length) {
+                    throw new IllegalStateException(
+                        "Unknown legacy voltage index in machine name: " + token
+                            + " (" + entry.id() + ")"
+                    );
+                }
+                String code = LEGACY_VOLTAGE_NAMES[index];
+                english.append(code);
+                simplified.append(code);
+            } else if (token.contains("getLocal()") || token.contains("mNameLocal")) {
+                if (materialEnglish == null) {
+                    throw new IllegalStateException(
+                        "Machine name references a material without a resolved material id: "
+                            + entry.id() + " -> " + entry.localisedName()
+                    );
+                }
+                english.append(materialEnglish);
+                simplified.append(materialChinese);
+            } else {
+                String literal = token.replace("\"", "");
+                english.append(literal);
+                simplified.append(chinese ? chineseMachineNamePiece(literal, entry) : literal);
+            }
+        }
+        return chinese ? simplified.toString() : english.toString();
+    }
+
+    /** Strict zh piece lookup; every replayed literal must have a reviewed piece. */
+    private static String chineseMachineNamePiece(
+        String literal, org.gt6modern.core.machine.MachineCatalogEntry entry
+    ) {
+        String piece = ZH_CN_MACHINE_NAME_PIECES.get(literal);
+        if (piece == null) {
+            throw new IllegalStateException(
+                "Missing zh_cn machine name piece review entry: \"" + literal
+                    + "\" (" + entry.id() + ")"
+            );
+        }
+        return piece;
+    }
+
+    /** Strict zh material term lookup over the reviewed material terminology. */
+    private static String reviewedChineseMaterialName(String materialPath) {
+        String term = ZH_CN_MATERIAL_NAMES.get(materialPath);
+        if (term == null) {
+            throw new IllegalArgumentException(
+                "Missing Simplified Chinese material name for machine naming: " + materialPath
+            );
+        }
+        return term;
+    }
+
+    /**
+     * Legacy {@code OreDictMaterial.getLocal()} display names for every material
+     * referenced by machine names, from the pinned MT.java {@code setLocal} calls
+     * and factory display names (migration/generated/material-catalog.json).
+     * Distinct from {@link #englishMaterialName} wherever legacy setLocal diverges
+     * from the ore-dictionary identity (e.g. "Red Granite" vs "GraniteRed").
+     */
+    private static final Map<String, String> MACHINE_MATERIAL_LOCAL_NAMES = Map.ofEntries(
+        Map.entry("adamantium", "Adamantium"),
+        Map.entry("aluminium", "Aluminium"),
+        Map.entry("arsenic_bronze", "Arsenic Bronze"),
+        Map.entry("arsenic_copper", "Arsenic Copper"),
+        Map.entry("basalt", "Basalt"),
+        Map.entry("bedrock_hsla_alloy", "Bedrock-HSLA-Alloy"),
+        Map.entry("betweenstone", "Betweenstone"),
+        Map.entry("bismuth", "Bismuth"),
+        Map.entry("black", "Black"),
+        Map.entry("black_steel", "Black Steel"),
+        Map.entry("blackstone", "Blackstone"),
+        Map.entry("blue_steel", "Blue Steel"),
+        Map.entry("brass", "Brass"),
+        Map.entry("bronze", "Bronze"),
+        Map.entry("carbon", "Carbon"),
+        Map.entry("ceramic", "Ceramic"),
+        Map.entry("chromium", "Chromium"),
+        Map.entry("compat/neutronium", "Neutronium"),
+        Map.entry("dark_iron", "Dark Iron"),
+        Map.entry("desh", "Desh"),
+        Map.entry("draconium", "Draconium"),
+        Map.entry("draconium_awakened", "Awakened Draconium"),
+        Map.entry("duranium", "Duranium Alloy"),
+        Map.entry("efrine", "Efrine"),
+        Map.entry("elven_elementium", "Elementium"),
+        Map.entry("electrum", "Electrum"),
+        Map.entry("enderium", "Enderium"),
+        Map.entry("enderium_base", "Enderium Base"),
+        Map.entry("fiery_steel", "Fiery Steel"),
+        Map.entry("gaia_spirit", "Gaia Spirit"),
+        Map.entry("gold", "Gold"),
+        Map.entry("granite_black", "Black Granite"),
+        Map.entry("granite_red", "Red Granite"),
+        Map.entry("holystone", "Holystone"),
+        Map.entry("hsla_steel", "HSLA-Steel"),
+        Map.entry("hsla_tungsten_alloy", "Tungsten Alloy"),
+        Map.entry("infinity", "Infinity"),
+        Map.entry("invar", "Invar"),
+        Map.entry("iridium", "Iridium"),
+        Map.entry("ironwood", "Ironwood"),
+        Map.entry("knightmetal", "Knightmetal"),
+        Map.entry("lead", "Lead"),
+        Map.entry("livingrock", "Livingrock"),
+        Map.entry("lumium", "Lumium"),
+        Map.entry("manasteel", "Manasteel"),
+        Map.entry("meteoric_iron", "Meteoric Iron"),
+        Map.entry("meteoric_steel", "Meteoric Steel"),
+        Map.entry("molybdenum", "Molybdenum"),
+        Map.entry("nether_brick", "Nether Brick"),
+        Map.entry("netherite", "Netherite"),
+        Map.entry("niobium", "Niobium"),
+        Map.entry("niobium_titanium", "Niobium Titanium"),
+        Map.entry("octine", "Octine"),
+        Map.entry("osmium_elemental", "Osmium"),
+        Map.entry("palladium", "Palladium"),
+        Map.entry("plastic", "Plastic"),
+        Map.entry("red_alloy", "Red Alloy"),
+        Map.entry("red_steel", "Red Steel"),
+        Map.entry("signalum", "Signalum"),
+        Map.entry("stainless_steel", "Stainless Steel"),
+        Map.entry("steel", "Steel"),
+        Map.entry("steel_galvanized", "Galvanized Steel"),
+        Map.entry("stone", "Stone"),
+        Map.entry("syrmorite", "Syrmorite"),
+        Map.entry("tantalum", "Tantalum"),
+        Map.entry("tantalum_hafnium_carbide", "Tantalum Hafnium Carbide"),
+        Map.entry("terrasteel", "Terrasteel"),
+        Map.entry("thaumium", "Thaumium"),
+        Map.entry("tin", "Tin"),
+        Map.entry("tin_alloy", "Tin Alloy"),
+        Map.entry("titanium", "Titanium"),
+        Map.entry("titanium_gold", "Titanium-Gold"),
+        Map.entry("titanium_iridium", "Iritanium"),
+        Map.entry("trinaquadalloy", "Trinaquadalloy"),
+        Map.entry("trinitanium", "Trinitanium"),
+        Map.entry("trinium", "Trinium"),
+        Map.entry("tungsten", "Tungsten"),
+        Map.entry("tungsten_carbide", "Tungsten Carbide"),
+        Map.entry("tungstensteel", "Tungstensteel"),
+        Map.entry("ultimet", "Ultimet"),
+        Map.entry("umber", "Umberstone"),
+        Map.entry("vanadium", "Vanadium"),
+        Map.entry("vanadium_steel", "Vanadiumsteel"),
+        Map.entry("void_metal", "Void Metal"),
+        Map.entry("wax", "Wax"),
+        Map.entry("wax_amnesic", "Amnesic Wax"),
+        Map.entry("wax_bee", "Bees Wax"),
+        Map.entry("wax_magic", "Magic Wax"),
+        Map.entry("wax_paraffin", "Paraffin Wax"),
+        Map.entry("wax_plant", "Plant Wax"),
+        Map.entry("wax_refractory", "Refractory Wax"),
+        Map.entry("wax_soulful", "Soulful Wax"),
+        Map.entry("workers_alloy", "Workers Alloy"),
+        Map.entry("wood", "Wood")
+    );
+
+    private static String machineMaterialEnglishName(String materialPath) {
+        String local = MACHINE_MATERIAL_LOCAL_NAMES.get(materialPath);
+        if (local == null) {
+            throw new IllegalArgumentException(
+                "Missing legacy local name for machine material: " + materialPath
+            );
+        }
+        return local;
+    }
+
     /** Entries whose legacyId already resolves a dedicated bootstrap key in getName(). */
-    static boolean isSpecialCasedMachineName(org.gt6modern.core.machine.MachineCatalogEntry entry) {
-        int legacyId = entry.legacyId();
+    static boolean isSpecialCasedMachineName(org.gt6modern.core.machine.MachineCatalogEntry entry) {        int legacyId = entry.legacyId();
         if (legacyId == 1102 || legacyId == 1202) return true;
         return entry.family() == org.gt6modern.core.machine.MachineFamily.PLACEABLE
             && (legacyId == 32736 || legacyId >= 32760 && legacyId <= 32762);
@@ -506,6 +726,131 @@ public final class StarterTranslations {
         }
         return chinese;
     }
+
+    /**
+     * P12-H05 S2: reviewed Simplified Chinese pieces for replaying legacy machine
+     * name concatenations. Keys are the exact literal fragments of the legacy
+     * {@code Loader_MultiTileEntities} display-name expressions (quote marks and
+     * code-alignment padding removed, inner spacing preserved); the material and
+     * voltage tokens splice between them. Every piece is fail-closed in datagen.
+     */
+    private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
+        Map.entry(" Anvil", "砧"),
+        Map.entry(" Axle", "轴"),
+        Map.entry(" Cable", "线缆"),
+        Map.entry(" Gearbox", "齿轮箱"),
+        Map.entry(" Rotation Engine", "旋转引擎"),
+        Map.entry(" Transformer Gearbox", "变压器齿轮箱"),
+        Map.entry(" Wire", "线"),
+        Map.entry(" Wirelamp", "丝灯"),
+        Map.entry("-", "-"),
+        Map.entry(")", "）"),
+        // Heads: "<machine> (" opens the material parenthesizer.
+        Map.entry("Alkaline Battery (", "碱性电池（"),
+        Map.entry("Autocrafter (", "自动合成机（"),
+        Map.entry("Automatic Hammer (", "自动锤（"),
+        Map.entry("Automatic Igniter (", "自动点火器（"),
+        Map.entry("Basin (", "盆（"),
+        Map.entry("Boxinator (", "装箱机（"),
+        Map.entry("Buildcraft Assembly Laser (", "BuildCraft 组装激光器（"),
+        Map.entry("Bumblelyzer (", "蜂类分析仪（"),
+        Map.entry("Burner Mixer (", "燃烧混合机（"),
+        Map.entry("Burning Box (Gas, ", "燃气燃烧箱（"),
+        Map.entry("Burning Box (Liquid, ", "液体燃烧箱（"),
+        Map.entry("Burning Box (Solid, ", "固体燃烧箱（"),
+        Map.entry("Buzzsaw (", "电锯（"),
+        Map.entry("Canning Machine (", "装罐机（"),
+        Map.entry("Capsule-Cell-Container (", "胶囊电池容器（"),
+        Map.entry("Catalytic Cracker (", "催化裂化机（"),
+        Map.entry("Centrifuge (", "离心机（"),
+        Map.entry("Cluster Mill (", "多辊轧机（"),
+        Map.entry("Compressor (", "压缩机（"),
+        Map.entry("Crucible Crossing (", "十字坩埚架（"),
+        Map.entry("Crucible Faucet (", "坩埚龙头（"),
+        Map.entry("Crusher (", "破碎机（"),
+        Map.entry("Crystallisation Crucible (", "结晶坩埚（"),
+        Map.entry("Dense Burning Box (Gas, ", "致密燃气燃烧箱（"),
+        Map.entry("Dense Burning Box (Liquid, ", "致密液体燃烧箱（"),
+        Map.entry("Dense Burning Box (Solid, ", "致密固体燃烧箱（"),
+        Map.entry("Dense Fluidized Bed Burning Box (", "致密流化床燃烧箱（"),
+        Map.entry("Dense Heat Exchanger (", "致密热交换机（"),
+        Map.entry("Diesel Engine (", "柴油机（"),
+        Map.entry("Distillery (", "蒸馏机（"),
+        Map.entry("Dryer (", "干燥机（"),
+        Map.entry("Electric CO2 Laser (", "电动 CO2 激光器（"),
+        Map.entry("Electric Dynamo (", "电动发电机（"),
+        Map.entry("Electric Engine (", "电动引擎（"),
+        Map.entry("Electric Heater (", "电热器（"),
+        Map.entry("Electric Loom (", "电动织机（"),
+        Map.entry("Electric Mixer (", "电动搅拌机（"),
+        Map.entry("Electric Motor (", "电动机（"),
+        Map.entry("Electric Sifter (", "电动筛选机（"),
+        Map.entry("Electrolyzer (", "电解机（"),
+        Map.entry("Electromagnet (", "电磁铁（"),
+        Map.entry("Extruder (", "挤出机（"),
+        Map.entry("Fluidized Bed Burning Box (", "流化床燃烧箱（"),
+        Map.entry("Flux Dynamo (", "通量发电机（"),
+        Map.entry("Flux Engine (", "通量引擎（"),
+        Map.entry("Flux Heater (", "通量加热器（"),
+        Map.entry("Flux Laser (", "通量激光器（"),
+        Map.entry("Flux Magnet (", "通量磁体（"),
+        Map.entry("Flux Motor (", "通量电动机（"),
+        Map.entry("Heat Exchanger (", "热交换机（"),
+        Map.entry("Injector (", "注入机（"),
+        Map.entry("Laminator (", "层压机（"),
+        Map.entry("Laser Absorber (", "激光吸收器（"),
+        Map.entry("Lathe (", "车床（"),
+        Map.entry("Lead-Acid Battery (", "铅酸电池（"),
+        Map.entry("Lightning Processor (", "闪电处理器（"),
+        Map.entry("Lithium-Cobalt Battery (", "锂钴电池（"),
+        Map.entry("Lithium-Manganese Battery (", "锂锰电池（"),
+        Map.entry("Logistics Mass Storage (", "物流海量存储（"),
+        Map.entry("Long Distance Transformer Endpoint (", "远距离变压器端点（"),
+        Map.entry("Loom (", "织机（"),
+        Map.entry("Low Heat Extruder (", "低温挤出机（"),
+        Map.entry("Magnetic Separator (", "磁选机（"),
+        Map.entry("Mixer (", "搅拌机（"),
+        Map.entry("Mold (", "模具（"),
+        Map.entry("Nanoscale Fabricator (", "纳米制造机（"),
+        Map.entry("Nickel-Cadmium Battery (", "镍镉电池（"),
+        Map.entry("Oven (", "烤炉（"),
+        Map.entry("Plantalyzer (", "植物分析仪（"),
+        Map.entry("Polarizer (", "极化机（"),
+        Map.entry("Press (", "压机（"),
+        Map.entry("Pressure Washer (", "高压清洗机（"),
+        Map.entry("Printer (", "打印机（"),
+        Map.entry("Roasting Oven (", "焙烧炉（"),
+        Map.entry("Roll Bender (", "辊弯机（"),
+        Map.entry("Roll Former (", "辊压成型机（"),
+        Map.entry("Rolling Mill (", "轧机（"),
+        Map.entry("Rotational Pump (", "旋转泵（"),
+        Map.entry("Sanding Machine (", "打磨机（"),
+        Map.entry("Scanner (Visuals, ", "扫描仪（视觉，"),
+        Map.entry("Shredder (", "撕碎机（"),
+        Map.entry("Sifter (", "筛选机（"),
+        Map.entry("Slicer (", "切片机（"),
+        Map.entry("Sluice (", "洗矿槽（"),
+        Map.entry("Smelter (", "冶炼炉（"),
+        Map.entry("Smelting Crucible (", "熔炼坩埚（"),
+        Map.entry("Squeezer (", "挤压机（"),
+        Map.entry("Steam Boiler Tank (", "蒸汽锅炉罐（"),
+        Map.entry("Steam Cracker (", "蒸汽裂化机（"),
+        Map.entry("Steam Engine (", "蒸汽引擎（"),
+        Map.entry("Steam Turbine (", "汽轮机（"),
+        Map.entry("Strong Steam Boiler Tank (", "强力蒸汽锅炉罐（"),
+        Map.entry("Strong Steam Engine (", "强力蒸汽引擎（"),
+        Map.entry("Thermoelectric Cooler (", "温差冷却器（"),
+        Map.entry("Thermofluxic Cooler (", "热通量冷却器（"),
+        Map.entry("Transformer (", "变压器（"),
+        Map.entry("Unboxinator (", "拆箱机（"),
+        Map.entry("Wiremill (", "拉丝机（"),
+        // Prefixes that carry the material before a trailing noun piece.
+        Map.entry("Custom ", "定制"),
+        Map.entry("Huge ", "巨型"),
+        Map.entry("Large ", "大型"),
+        Map.entry("Medium ", "中型"),
+        Map.entry("Small ", "小型")
+    );
 
     /**
      * Reviewed zh_cn machine display names keyed by the exact legacy English catalog
@@ -2244,6 +2589,10 @@ public final class StarterTranslations {
             Map.entry("clay_brown", "棕黏土"),
             Map.entry("clay_compound", "黏土混合物"),
             Map.entry("clay_red", "红黏土"),
+            // P12-H05 S2: Neutronium (legacy MT.Neutronium, the Electric_T[10+]
+            // tier member) enters machine display names; term follows the
+            // reviewed element-style naming convention.
+            Map.entry("compat/neutronium", "中子素"),
             Map.entry("coal", "煤"),
             Map.entry("coal_coke", "焦炭"),
             Map.entry("construction_foam", "建筑泡沫"),
@@ -2740,6 +3089,9 @@ public final class StarterTranslations {
                     "GT6 Modern language resources are active."
                 );
                 addMachineTranslations(translations, locale);
+                // P12-H05 S2: the bumblebee names were only emitted for zh_cn
+                // (pre-existing drift: the committed en_us.json carried them from
+                // an older generator). Both locales need the same key set.
                 addBumbleTranslations(translations, locale);
             }
             case ZH_CN -> {
@@ -2951,7 +3303,7 @@ public final class StarterTranslations {
                     "GT6 Modern 语言资源已启用。"
                 );
                 addMachineTranslations(translations, locale);
-                addBumbleTranslations(translations, locale);
+        addBumbleTranslations(translations, locale);
             }
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         }
@@ -3356,42 +3708,11 @@ public final class StarterTranslations {
         };
     }
 
-    private static void addBumbleTranslations(Map<String, String> translations, String locale) {
-        boolean chinese = locale.equals(ZH_CN);
-        translations.put("item.gt6modern.bumble_drone", chinese ? "雄蜂" : "Bumblebee Drone");
-        translations.put("item.gt6modern.bumble_princess", chinese ? "公主蜂" : "Bumblebee Princess");
-        translations.put("item.gt6modern.bumble_queen", chinese ? "蜂后" : "Bumblebee Queen");
-        translations.put("item.gt6modern.bumble_dead", chinese ? "死亡熊蜂" : "Bumblebee (Dead)");
-        for (org.gt6modern.core.bee.BumbleSpecies species : org.gt6modern.core.bee.BumbleSpeciesCatalog.all()) {
-            String en = species.name();
-            String zh = ZH_CN_BUMBLE_SPECIES_NAMES.get(species.id());
-            if (chinese) {
-                if (zh == null) {
-                    throw new IllegalArgumentException(
-                        "Missing Simplified Chinese bumblebee species name for id " + species.id()
-                    );
-                }
-                translations.put("item.gt6modern.bumble." + species.path() + "_drone", zh + "雄蜂");
-                translations.put("item.gt6modern.bumble." + species.path() + "_princess", zh + "公主蜂");
-                translations.put("item.gt6modern.bumble." + species.path() + "_queen", zh + "蜂后");
-                translations.put("item.gt6modern.bumble." + species.path() + "_dead", zh + "（死亡）");
-                translations.put("item.gt6modern.bumble." + species.path() + "_drone_scanned", zh + "雄蜂（已扫描）");
-                translations.put("item.gt6modern.bumble." + species.path() + "_princess_scanned", zh + "公主蜂（已扫描）");
-                translations.put("item.gt6modern.bumble." + species.path() + "_queen_scanned", zh + "蜂后（已扫描）");
-                translations.put("item.gt6modern.bumble." + species.path() + "_dead_scanned", zh + "（死亡且已扫描）");
-            } else {
-                translations.put("item.gt6modern.bumble." + species.path() + "_drone", en + " Drone");
-                translations.put("item.gt6modern.bumble." + species.path() + "_princess", en + " Princess");
-                translations.put("item.gt6modern.bumble." + species.path() + "_queen", en + " Queen");
-                translations.put("item.gt6modern.bumble." + species.path() + "_dead", en + " (Dead)");
-                translations.put("item.gt6modern.bumble." + species.path() + "_drone_scanned", en + " Drone (Scanned)");
-                translations.put("item.gt6modern.bumble." + species.path() + "_princess_scanned", en + " Princess (Scanned)");
-                translations.put("item.gt6modern.bumble." + species.path() + "_queen_scanned", en + " Queen (Scanned)");
-                translations.put("item.gt6modern.bumble." + species.path() + "_dead_scanned", en + " (Dead & Scanned)");
-            }
-        }
-    }
-
+    /**
+     * Reviewed zh_cn bumblebee species names keyed by legacy numeric species id.
+     * P12-H05 S2 restores this declaration: the merge ea996cd76 dropped it while
+     * keeping the {@code addBumbleTranslations} usage, breaking compilation.
+     */
     private static final Map<Integer, String> ZH_CN_BUMBLE_SPECIES_NAMES = Map.ofEntries(
         Map.entry(0, "野生熊蜂"),
         Map.entry(10, "圈养熊蜂"),
@@ -3474,5 +3795,39 @@ public final class StarterTranslations {
         Map.entry(20320, "大地蜂"),
         Map.entry(20330, "大地兵蜂")
     );
-
+    private static void addBumbleTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("item.gt6modern.bumble_drone", chinese ? "雄蜂" : "Bumblebee Drone");
+        translations.put("item.gt6modern.bumble_princess", chinese ? "公主蜂" : "Bumblebee Princess");
+        translations.put("item.gt6modern.bumble_queen", chinese ? "蜂后" : "Bumblebee Queen");
+        translations.put("item.gt6modern.bumble_dead", chinese ? "死亡熊蜂" : "Bumblebee (Dead)");
+        for (org.gt6modern.core.bee.BumbleSpecies species : org.gt6modern.core.bee.BumbleSpeciesCatalog.all()) {
+            String en = species.name();
+            String zh = ZH_CN_BUMBLE_SPECIES_NAMES.get(species.id());
+            if (chinese) {
+                if (zh == null) {
+                    throw new IllegalArgumentException(
+                        "Missing Simplified Chinese bumblebee species name for id " + species.id()
+                    );
+                }
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone", zh + "雄蜂");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess", zh + "公主蜂");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen", zh + "蜂后");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead", zh + "（死亡）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone_scanned", zh + "雄蜂（已扫描）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess_scanned", zh + "公主蜂（已扫描）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen_scanned", zh + "蜂后（已扫描）");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead_scanned", zh + "（死亡且已扫描）");
+            } else {
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone", en + " Drone");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess", en + " Princess");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen", en + " Queen");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead", en + " (Dead)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_drone_scanned", en + " Drone (Scanned)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_princess_scanned", en + " Princess (Scanned)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_queen_scanned", en + " Queen (Scanned)");
+                translations.put("item.gt6modern.bumble." + species.path() + "_dead_scanned", en + " (Dead & Scanned)");
+            }
+        }
+    }
 }
