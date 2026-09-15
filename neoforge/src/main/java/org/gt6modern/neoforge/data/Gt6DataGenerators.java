@@ -60,6 +60,10 @@ public final class Gt6DataGenerators {
             event.includeClient(),
             new BumbleHiveAssetsProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new BumbliaryAssetsProvider(event.getGenerator().getPackOutput())
+        );
         event.getGenerator().addProvider(event.includeClient(),
             new TreePlantAssetsProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(

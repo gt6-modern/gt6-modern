@@ -38,6 +38,7 @@ public final class StarterTranslations {
         addBedrockOreFloorTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
+        addBumbliaryTranslations(translations, locale);
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
@@ -199,8 +200,41 @@ public final class StarterTranslations {
      * strings of BlocksGT.Sands/BlockDiggable/prismarine/tree saplings;
      * the water fluids use the T127C fluid names).
      */
-    private static void addDecorBlockTranslations(Map<String, String> translations, String locale) {
+    /** P12-G08 S4: Bumbliary machines and the 20 GT6-native comb products. */
+    private static void addBumbliaryTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
+        // zh names from the reviewed community reconciliation list ("大黄蜂蜂屋").
+        put(translations, chinese, "bumbliary", "Bumbliary", "大黄蜂蜂屋");
+        put(translations, chinese, "bumbliary_advanced", "Advanced Bumbliary", "高级大黄蜂蜂屋");
+        String[][] combs = {
+            {"honey", "Honey Comb", "蜂蜜巢脾"},
+            {"water", "Water Comb", "水巢脾"},
+            {"magic", "Magic Comb", "魔法巢脾"},
+            {"nether", "Nether Comb", "下界巢脾"},
+            {"end", "End Comb", "末地巢脾"},
+            {"rock", "Rock Comb", "岩石巢脾"},
+            {"jungle", "Jungle Comb", "丛林巢脾"},
+            {"frozen", "Frozen Comb", "冰冻巢脾"},
+            {"shroom", "Shroom Comb", "蘑菇巢脾"},
+            {"sandy", "Sandy Comb", "沙质巢脾"},
+            {"clay", "Clay Comb", "粘土巢脾"},
+            {"sticky", "Sticky Comb", "粘性巢脾"},
+            {"royal", "Royal Comb", "王者巢脾"},
+            {"soul", "Soul Comb", "灵魂巢脾"},
+            {"amnesic", "Amnesic Comb", "遗忘巢脾"},
+            {"military", "Military Comb", "军用巢脾"},
+            {"pyro", "Pyro Comb", "炎术巢脾"},
+            {"cryo", "Cryo Comb", "冰术巢脾"},
+            {"aero", "Aero Comb", "气术巢脾"},
+            {"tera", "Tera Comb", "岩术巢脾"},
+        };
+        for (String[] comb : combs) {
+            translations.put("item.gt6modern.comb_" + comb[0],
+                chinese ? comb[2] : comb[1]);
+        }
+    }
+
+    private static void addDecorBlockTranslations(Map<String, String> translations, String locale) {        boolean chinese = locale.equals(ZH_CN);
         // Prismarine pair.
         put(translations, chinese, "prismarine_dark", "Dark Prismarine", "暗海晶石");
         put(translations, chinese, "prismarine_light", "Light Prismarine", "亮海晶石");

@@ -49,6 +49,12 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             withExistingParent("bumble_" + caste, mcLoc("item/generated"))
                 .texture("layer0", mcLoc("item/honeycomb"));
         }
+        // P12-G08 S4: comb product items (placeholder icon; legacy comb art is a
+        // provenance follow-up).
+        for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
+            withExistingParent("comb_" + comb.id(), mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/honeycomb"));
+        }
         withExistingParent(
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")

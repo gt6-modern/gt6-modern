@@ -236,6 +236,26 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S4: Bumbliary machines (legacy MTE 32741 = basic, 32007 = advanced).
+    // Placeholder machine material properties; legacy painted-steel look is an asset
+    // provenance follow-up.
+    public static final ResourceLocation BUMBLIARY_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumbliary");
+    public static final ResourceLocation BUMBLIARY_ADVANCED_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumbliary_advanced");
+    public static final Supplier<org.gt6modern.neoforge.block.BumbliaryBlock> BUMBLIARY =
+        Gt6Registries.BLOCKS.register(
+            BUMBLIARY_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
+                org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), false)
+        );
+    public static final Supplier<org.gt6modern.neoforge.block.BumbliaryBlock> BUMBLIARY_ADVANCED =
+        Gt6Registries.BLOCKS.register(
+            BUMBLIARY_ADVANCED_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
+                org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), true)
+        );
+
     private Gt6Blocks() {
     }
 

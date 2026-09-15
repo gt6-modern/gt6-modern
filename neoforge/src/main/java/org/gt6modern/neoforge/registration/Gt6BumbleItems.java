@@ -48,6 +48,18 @@ public final class Gt6BumbleItems {
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             "bumble_hive", Gt6Blocks.BUMBLE_HIVE, new Item.Properties());
 
+    /** P12-G08 S4: BlockItems of the Bumbliary machines (legacy MTE 32741 / 32007). */
+    public static final ResourceLocation BUMBLIARY_ID = ResourceLocation.fromNamespaceAndPath(
+        Gt6ModernCore.MOD_ID, "bumbliary");
+    public static final ResourceLocation BUMBLIARY_ADVANCED_ID = ResourceLocation.fromNamespaceAndPath(
+        Gt6ModernCore.MOD_ID, "bumbliary_advanced");
+    public static final Supplier<net.minecraft.world.item.BlockItem> BUMBLIARY =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "bumbliary", Gt6Blocks.BUMBLIARY, new Item.Properties());
+    public static final Supplier<net.minecraft.world.item.BlockItem> BUMBLIARY_ADVANCED =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "bumbliary_advanced", Gt6Blocks.BUMBLIARY_ADVANCED, new Item.Properties());
+
     /** All four caste items keyed by their registry ids. */
     public static Map<ResourceLocation, Supplier<? extends Item>> bumbleItems() {
         return BUMBLE_ITEMS;

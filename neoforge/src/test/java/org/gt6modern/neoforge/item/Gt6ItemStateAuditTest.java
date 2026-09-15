@@ -66,7 +66,8 @@ class Gt6ItemStateAuditTest {
             .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
-        assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // P12-G08 S4: +2 Bumbliary machine BlockItems.
+        assertEquals(1_358, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(6, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
@@ -74,7 +75,8 @@ class Gt6ItemStateAuditTest {
         assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
-        assertEquals(588, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        // P12-G08 S4: +20 comb product items.
+        assertEquals(608, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
         assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
         assertEquals(2, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());

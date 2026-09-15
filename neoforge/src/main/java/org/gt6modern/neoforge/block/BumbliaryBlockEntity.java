@@ -1,0 +1,281 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.block;
+
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Stray;
+import net.minecraft.world.entity.monster.WitherSkeleton;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
+import net.minecraft.world.entity.animal.horse.SkeletonHorse;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.gt6modern.core.bee.BumbleBee;
+import org.gt6modern.core.bee.BumbleCombat;
+import org.gt6modern.core.bee.BumbleMeta;
+import org.gt6modern.core.bee.BumbliaryEnvironment;
+import org.gt6modern.core.bee.BumbliaryInventory;
+import org.gt6modern.core.bee.BumbliaryLogic;
+import org.gt6modern.core.bee.BumbliaryState;
+import org.gt6modern.neoforge.entity.BumbleDamage;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.registration.Gt6Menus;
+
+/**
+ * Modern equivalent of {@code MultiTileEntityBumbliary(Advanced)} (pinned legacy
+ * {@code 3703e403}): the automatic bee-processing machine. The pure tick state machine
+ * lives in core ({@link BumbliaryLogic}); this shell samples the environment, mirrors
+ * the semantic inventory onto the 36-slot handler, applies sting events to nearby
+ * entities and persists the machine state with an explicit schema version.
+ *
+ * <p>The legacy machine consumes no energy and neither does this port.</p>
+ */
+public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvider {
+    static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    static final int SLOT_COUNT = BumbliaryInventory.SLOT_COUNT;
+    static final int SLOT_ROYAL = BumbliaryInventory.SLOT_ROYAL;
+    static final int SLOT_DRONE = BumbliaryInventory.SLOT_DRONE;
+    private static final String MACHINE_DATA = "gt6modern_bumbliary";
+    private static final String SCHEMA_VERSION = "schema";
+    private static final String INVENTORY = "inventory";
+    private static final String STATE = "state";
+
+    private final boolean advanced;
+    private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
+        @Override protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+    private final BumbliaryState state = new BumbliaryState();
+    private long sampledAt;
+    private long temperature = BumbliaryEnvironment.DEFAULT_TEMPERATURE;
+    private float humidity = 1.0F;
+    private boolean sky;
+
+    public BumbliaryBlockEntity(BlockPos pos, BlockState state) {
+        super(Gt6BlockEntities.BUMBLIARY.get(), pos, state);
+        this.advanced = state.getBlock()
+            instanceof org.gt6modern.neoforge.block.BumbliaryBlock block && block.advanced();
+    }
+
+    public ItemStackHandler inventory() {
+        return inventory;
+    }
+
+    public BumbliaryState machineState() {
+        return state;
+    }
+
+    public boolean advanced() {
+        return advanced;
+    }
+
+    /** Legacy top-click/scoop anger: resets the breeding countdown to the anger cooldown. */
+    public void angerByPlayer() {
+        state.setBreedingCountDown(advanced
+            ? BumbliaryLogic.ANGER_COOLDOWN_ADVANCED
+            : BumbliaryLogic.ANGER_COOLDOWN_BASIC);
+        setChanged();
+    }
+
+    /** Sting attack against one entity (legacy {@code attackEntity}); true when applied. */
+    public boolean sting(Level level, LivingEntity target) {
+        BumbleBee royal = state.inventory().royal();
+        if (royal == null || !royal.isQueen()) return false;
+        BumbleCombat.Target flags = new BumbleCombat.Target(
+            false,
+            target instanceof Skeleton || target instanceof Stray
+                || target instanceof WitherSkeleton || target instanceof SkeletonHorse,
+            target.getClass() == SnowGolem.class,
+            target instanceof IronGolem,
+            target instanceof Player);
+        BumbleCombat.Attack attack = BumbleCombat.attack(royal.meta(), flags);
+        if (!attack.applies()) return false;
+        target.hurt(BumbleDamage.source(level), attack.damage());
+        if (attack.fireTicks() > 0) {
+            target.igniteForSeconds(attack.fireTicks() / 20.0F);
+        }
+        return true;
+    }
+
+    /** Break behaviour ({@code breakDrop}): living bees die, everything drops. */
+    public List<ItemStack> breakContents() {
+        BumbliaryInventoryAdapter adapter = adapter();
+        BumbliaryInventory inv = adapter.read();
+        BumbleBee royal = inv.royal();
+        if (royal != null && !royal.isDead()) {
+            inv.setRoyal(royal.kill());
+        }
+        for (int i = 0; i < inv.droneSlots().size(); i++) {
+            var stack = inv.droneSlots().get(i);
+            if (stack != null) {
+                inv.droneSlots().set(i,
+                    new BumbliaryInventory.BeeStack(stack.bee().kill(), stack.count()));
+            }
+        }
+        adapter.write(inv);
+        List<ItemStack> dropped = new java.util.ArrayList<>();
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                dropped.add(stack);
+                inventory.setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        }
+        setChanged();
+        return dropped;
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState blockState,
+        BumbliaryBlockEntity blockEntity) {
+        blockEntity.tickServer(level);
+    }
+
+    private void tickServer(Level level) {
+        long tick = level.getGameTime();
+        // Legacy refreshes the expensive environment sample every 1200 ticks.
+        if (sampledAt == 0 || tick - sampledAt >= 1200) {
+            sampledAt = tick;
+            temperature = temperature(level, getBlockPos());
+            humidity = humidity(level, getBlockPos());
+            sky = level.canSeeSky(getBlockPos().above());
+        }
+        BumbliaryEnvironment env = new BumbliaryEnvironment(
+            temperature, humidity, sky,
+            level.isRaining(), level.isThundering(), level.isDay());
+        BumbliaryInventoryAdapter adapter = adapter();
+        BumbliaryInventory current = adapter.read();
+        BumbleBee royalBefore = current.royal();
+        int family = royalBefore != null ? BumbleMeta.family(royalBefore.meta()) : -1;
+        state.inventory().setRoyal(royalBefore);
+        moveSlots(current, state.inventory());
+        moveCombs(current, state.inventory());
+        List<BumbliaryLogic.Sting> stings = BumbliaryLogic.tick(
+            state, env, advanced,
+            distance -> family >= 0
+                && BumbliaryProduceScan.canProduce(level, getBlockPos(), family, distance),
+            new java.util.Random());
+        // Write the post-tick semantic state back to the handler.
+        adapter.write(state.inventory());
+        if (state.endedQueen() && level instanceof net.minecraft.server.level.ServerLevel server) {
+            server.sendParticles(ParticleTypes.SMOKE,
+                getBlockPos().getX() + 0.5, getBlockPos().getY() + 1.0,
+                getBlockPos().getZ() + 0.5, 8, 0.25, 0.25, 0.25, 0.01);
+        }
+        for (BumbliaryLogic.Sting sting : stings) {
+            List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class,
+                new AABB(getBlockPos()).inflate(sting.range()));
+            for (LivingEntity target : targets) {
+                sting(level, target);
+            }
+        }
+    }
+
+    /** Copies slot references (stacks are immutable records) into {@code target}. */
+    private static void moveSlots(BumbliaryInventory from, BumbliaryInventory to) {
+        for (int i = 0; i < from.dedicatedDrone().size(); i++) {
+            to.dedicatedDrone().set(i, from.dedicatedDrone().get(i));
+        }
+        for (int i = 0; i < from.droneSlots().size(); i++) {
+            to.droneSlots().set(i, from.droneSlots().get(i));
+        }
+        for (int i = 0; i < from.deadSlots().size(); i++) {
+            to.deadSlots().set(i, from.deadSlots().get(i));
+        }
+    }
+
+    private static void moveCombs(BumbliaryInventory from, BumbliaryInventory to) {
+        for (int i = 0; i < from.combSlots().size(); i++) {
+            to.combSlots().set(i, from.combSlots().get(i));
+        }
+    }
+
+    private BumbliaryInventoryAdapter adapter() {
+        return new BumbliaryInventoryAdapter(inventory, new java.util.Random());
+    }
+
+    /** Legacy {@code WD.envTemp}: 270 + biome temperature * 20 Kelvin. */
+    static long temperature(Level level, BlockPos pos) {
+        var biome = level.getBiome(pos);
+        return Math.max(1, (long) (270 + biome.value().getBaseTemperature() * 20));
+    }
+
+    static float humidity(Level level, BlockPos pos) {
+        return level.getBiome(pos).value().getModifiedClimateSettings().downfall();
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable(advanced
+            ? "block.gt6modern.bumbliary_advanced" : "block.gt6modern.bumbliary");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory,
+        Player player) {
+        return new org.gt6modern.neoforge.block.BumbliaryMenu(
+            containerId, playerInventory, inventory, false);
+    }
+
+    /** Scoop access (creative top click): the queen may leave the royal slot. */
+    public org.gt6modern.neoforge.block.BumbliaryMenu openScoopMenu(
+        int containerId, Inventory playerInventory) {
+        return new org.gt6modern.neoforge.block.BumbliaryMenu(
+            containerId, playerInventory, inventory, true);
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        CompoundTag data = new CompoundTag();
+        data.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
+        data.put(INVENTORY, inventory.serializeNBT(registries));
+        CompoundTag stateTag = new CompoundTag();
+        stateTag.putLong("life", state.life());
+        stateTag.putLong("breeding_countdown", state.breedingCountDown());
+        stateTag.putLong("sampled_at", sampledAt);
+        stateTag.putLong("temperature", temperature);
+        stateTag.putFloat("humidity", humidity);
+        stateTag.putBoolean("sky", sky);
+        data.put(STATE, stateTag);
+        tag.put(MACHINE_DATA, data);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
+        CompoundTag data = tag.getCompound(MACHINE_DATA);
+        if (data.getInt(SCHEMA_VERSION) != PERSISTENCE_SCHEMA_VERSION
+            || !data.contains(INVENTORY, Tag.TAG_COMPOUND)) {
+            return; // Unknown schema: keep the default empty machine atomically.
+        }
+        inventory.deserializeNBT(registries, data.getCompound(INVENTORY));
+        if (data.contains(STATE, Tag.TAG_COMPOUND)) {
+            CompoundTag stateTag = data.getCompound(STATE);
+            state.setLife(stateTag.getLong("life"));
+            state.setBreedingCountDown(stateTag.getLong("breeding_countdown"));
+            sampledAt = stateTag.getLong("sampled_at");
+            temperature = stateTag.getLong("temperature");
+            humidity = stateTag.getFloat("humidity");
+            sky = stateTag.getBoolean("sky");
+        }
+        // Re-attach the persisted royal bee into the pure state.
+        state.inventory().setRoyal(adapter().read().royal());
+    }
+}
