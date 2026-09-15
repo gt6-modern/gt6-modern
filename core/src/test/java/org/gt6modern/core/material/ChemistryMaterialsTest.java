@@ -36,7 +36,7 @@ class ChemistryMaterialsTest {
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
         // + 3 Tiger-Eye-A random-small-gem primaries.
-        assertEquals(255, registry.size());
+        assertEquals(244, registry.size());
         // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).

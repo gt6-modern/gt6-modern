@@ -29,6 +29,8 @@ public final class Gt6ItemStateAudit {
         "Standalone identity is the registry key; only the declared vanilla component family may vary.";
     private static final String CATALOG_BLOCK_RATIONALE =
         "Standalone BlockItems are stateless; placed behavior belongs to the block or its future subsystem owner.";
+    private static final String BUMBLE_RATIONALE =
+        "Species, scan state and genes are namespaced Data Components on the ItemStack.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
 
     private Gt6ItemStateAudit() {
@@ -210,6 +212,19 @@ public final class Gt6ItemStateAudit {
                 BUCKET_RATIONALE
             ));
         }
+        // P12-G08 S2: bumblebee caste items carry species/scanned/genes components.
+        org.gt6modern.neoforge.registration.Gt6BumbleItems.bumbleItems().keySet().forEach(id ->
+            declarations.add(new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.ITEM_OWNED,
+                BUMBLE_RATIONALE
+            )));
+        // P12-G08 S3: the hive BlockItem is stateless; placed behavior is the BE's.
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.HIVE_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            CATALOG_BLOCK_RATIONALE
+        ));
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
         for (ItemStateDeclaration declaration : declarations) {

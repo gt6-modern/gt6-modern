@@ -209,6 +209,9 @@ public final class StarterMaterials {
         for (Material material : EndMaterials.values()) {
             registry.register(material);
         }
+        for (Material material : CompleteStoneLayerMaterials.values()) {
+            registry.register(material);
+        }
         return registry;
     }
 }

@@ -42,6 +42,7 @@ public final class Gt6Registries {
         BedrockIndicatorFlowerBlocks.bootstrap(modEventBus);
         Gt6BlockEntities.bootstrap(modEventBus);
         Gt6Menus.bootstrap();
+        Gt6BumbleItems.bootstrap();
         Gt6Items.bootstrap(modEventBus);
         Gt6MachineCapabilities.bootstrap(modEventBus);
         Gt6TransportCapabilities.bootstrap(modEventBus);

@@ -2506,22 +2506,7 @@ public final class StarterTranslations {
      */
     private static final MaterialCatalog T120_CATALOG = MaterialCatalog.loadDefault();
 
-    /**
-     * P12-F03: curated divergences between the modern content id and the T120
-     * catalog identity name. MT.MnO2 (id 9126) keeps its legacy oreDictionary
-     * identity "Pyrolusite" in the reviewed catalog (batch byproducts reference
-     * it), while the registered dust material uses the chemical name
-     * manganese_dioxide per the reviewed P12-F03 plan.
-     */
-    private static final Map<String, String> EN_CATALOG_NAME_DIVERGENCES = Map.of(
-        "manganese_dioxide", "Manganese Dioxide"
-    );
-
     private static String englishMaterialName(String material) {
-        String divergence = EN_CATALOG_NAME_DIVERGENCES.get(material);
-        if (divergence != null) {
-            return divergence;
-        }
         return T120_CATALOG
             .get(MaterialId.gt6Modern(material))
             .orElseThrow(() -> new IllegalArgumentException("Missing T120 material identity: " + material))
@@ -2574,19 +2559,6 @@ public final class StarterTranslations {
             Map.entry("gold", "金"),
             Map.entry("iron", "铁"),
             Map.entry("tin", "锡"),
-            // P12-F03: Sluice Sand (MT.SluiceSand 8102).
-            Map.entry("sluice_sand", "淘洗砂"),
-            // P12-F03 salt-family (MT.java ids 110/190/140/9126/8032/8018/9221/8274/8270/8013).
-            Map.entry("sodium", "钠"),
-            Map.entry("potassium", "钾"),
-            Map.entry("silicon", "硅"),
-            Map.entry("manganese_dioxide", "二氧化锰"),
-            Map.entry("lithium_hydroxide", "氢氧化锂"),
-            Map.entry("magnesium_chloride", "氯化镁"),
-            Map.entry("bischofite", "水氯镁石"),
-            Map.entry("calcium_sulfate", "硫酸钙"),
-            Map.entry("sodium_sulfate", "硫酸钠"),
-            Map.entry("sodium_carbonate", "碳酸钠"),
             // T127F batch D2 chemistry/ore extension.
             Map.entry("bauxite", "铝土矿"),
             Map.entry("ilmenite", "钛铁矿"),
