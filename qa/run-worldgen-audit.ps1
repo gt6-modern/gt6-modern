@@ -2,8 +2,6 @@
 # (T127G task 4 fix round: lands the pwsh lane used by tasks 3/4 so the two-run
 # deterministic evidence is reproducible on this sandbox; see task-4-report.md.)
 #
-#requires -Version 7.0
-
 # Ordinal-string discipline (CONVENTIONS 8.1, re-hit in task 4): any script that
 # reads the T120 material catalog or other legacy symbol tables MUST use
 # [StringComparer]::Ordinal dictionaries — PowerShell's default hashtables are
@@ -28,10 +26,7 @@ param(
     [int]$MaximumTotalMs = 180000,
     [int]$MaximumChunkMs = 30000,
     [int]$RconPort = 25595,
-    # ISSUE-188: the old default 25585 collided with the acceptance lane's
-    # RCON port (25585); the audit server now defaults to 25590 (mirrors the
-    # bash lane).
-    [int]$ServerPort = 25590,
+    [int]$ServerPort = 25585,
     [string]$GradleCommand = (Join-Path $PSScriptRoot '..\gradlew.bat')
 )
 
@@ -225,9 +220,7 @@ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
 # Resolve-Path would abort the run before anything gets built.
 $auditRootFull = [System.IO.Path]::GetFullPath($script:AuditRoot)
 $buildRootFull = [System.IO.Path]::GetFullPath((Join-Path $script:RepositoryRoot 'neoforge\build'))
-# ISSUE-188: require the build root plus a separator prefix so a sibling such
-# as 'neoforge\build-worldgen-audit' cannot slip through the wildcard match.
-if ($auditRootFull -notlike (Join-Path $buildRootFull '*')) {
+if ($auditRootFull -notlike "$buildRootFull*") {
     throw "Unsafe worldgen audit directory: $script:AuditRoot"
 }
 if (Test-Path -LiteralPath $script:AuditRoot) {

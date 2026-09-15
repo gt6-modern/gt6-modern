@@ -61,45 +61,12 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     )
                 );
             });
-        // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
-        // blockstate + item model here, while FormOreHostModelProvider owns
-        // the host-aware ore block model (D136 untinted mask).
-        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> {
-            if (FormOreHostCatalog.isFormOreBlock(id.getPath())) {
-                simpleBlockWithItem(
-                    block.get(),
-                    new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
-                );
-                return;
-            }
-            // P12-H02 C1-first (T-H02-17): form blocks with a direct legacy
-            // METALLIC shape match use the exact imported CC0 texture; the
-            // remaining forms keep the iron placeholder until their batch.
-            String texture = FormBlockShapeCatalog.legacyShapeTexture(id.getPath());
-            simpleBlockWithItem(
-                block.get(),
-                models().cubeAll(
-                    id.getPath(),
-                    texture != null
-                        ? net.minecraft.resources.ResourceLocation.parse(texture)
-                        : mcLoc("block/iron_block")
-                )
-            );
-        });
-        // P12-H02 C1-second (T-H02-20): standalone blocks covered by
-        // WorldBlockTextureCatalog use exact imported legacy iconsets textures.
-        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
-            String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
-            simpleBlockWithItem(
-                block.get(),
-                models().cubeAll(
-                    id.getPath(),
-                    worldTexture != null
-                        ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
-                        : mcLoc("block/stone")
-                )
-            );
-        });
+        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
+            block.get(), models().cubeAll(id.getPath(), mcLoc("block/iron_block"))
+        ));
+        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> simpleBlockWithItem(
+            block.get(), models().cubeAll(id.getPath(), mcLoc("block/stone"))
+        ));
         // T127G-W-F2b (D105): exact imported legacy clay textures.
         Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), modLoc("block/" + id.getPath()))
@@ -108,11 +75,6 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/amethyst_block"))
         ));
-        // ISSUE-182: the two connection pipes (bronze_fluid_pipe /
-        // brass_item_pipe) are NOT part of this catalog — their blockstates
-        // and models are owned solely by TransportConnectionModelProvider.
-        // Model names keep the "block/" + path convention, which resolves
-        // under models/block/ (no double-layer block/block/ path).
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));
@@ -122,9 +84,6 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 family.deepslateId(),
                 Gt6Blocks.oreBlocks().get(family.deepslateId()).get()
             );
-            for (var id : family.sedimentOreIds()) {
-                staticMaterialOre(id, Gt6Blocks.oreBlocks().get(id).get());
-            }
             // T127G task 6 (D092): host-aware small-ore blocks.
             if (family.hasSmallOre()) {
                 staticMaterialOre(
@@ -176,7 +135,6 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
             }
         }
-        Gt6Blocks.stoneLayerOreBlocks().forEach((id, block) -> staticMaterialOre(id, block.get()));
         // T127G task 7 (D093): stone-layer blockstates + items (models come
         // from StaticMaterialModelProvider's tinted host cubes).
         Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> simpleBlockWithItem(
@@ -187,49 +145,55 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // for everything except the pillar logs (axis variants) and Glowtus.
         Gt6Blocks.decorBlocks().forEach((id, block) -> {
             String path = id.getPath();
-            if (block.get() instanceof net.minecraft.world.level.block.RotatedPillarBlock pillar
-                    && !path.startsWith("log_")) {
-                boolean beam = path.endsWith("_beam");
-                String species = path.substring(0, path.lastIndexOf('_'));
-                String kind = beam ? "beam" : "log";
-                axisBlock(pillar, modLoc("block/tree/" + kind + "_side_" + species),
-                    modLoc("block/tree/" + kind + "_top_" + species));
-                simpleBlockItem(pillar, models().getExistingFile(modLoc("block/" + path)));
-            } else if (block.get() instanceof net.minecraft.world.level.block.RotatedPillarBlock pillar) {
-                String variant = path.substring("log_".length());
-                axisBlock(pillar, modLoc("block/tree/log_side_" + variant), modLoc("block/tree/log_top_" + variant));
-                simpleBlockItem(pillar, models().getExistingFile(modLoc("block/" + path)));
+            if (block.get() instanceof net.minecraft.world.level.block.RotatedPillarBlock) {
+                ModelFile side = models().cubeAll(path, mcLoc("block/oak_log"));
+                ModelFile end = models().cubeAll(path + "_top", mcLoc("block/oak_log_top"));
+                axisBlock(
+                    (net.minecraft.world.level.block.RotatedPillarBlock) block.get(),
+                    side, end
+                );
+                simpleBlockItem(block.get(), side);
             } else if (block.get() instanceof org.gt6modern.neoforge.block.Gt6SaplingBlock sapling) {
                 ModelFile saplingModel = models().cross(
-                    path, modLoc("block/tree/sapling_small_" + path.substring(0, path.lastIndexOf('_')))
-                ).renderType("cutout");
+                    path, mcLoc("block/oak_sapling")
+                );
                 getVariantBuilder(sapling).forAllStates(state ->
                     net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
                         .modelFile(saplingModel).build()
                 );
                 simpleBlockItem(block.get(), saplingModel);
-            } else if (block.get() instanceof org.gt6modern.neoforge.block.Gt6LeavesBlock leaves) {
-                if (path.equals("rainbowood_leaves")) return; // Tint-index geometry is generated by TreePlantAssetsProvider.
-                ModelFile leafModel = models().cubeAll(path,
-                    modLoc("block/tree/leaves_" + path.substring(0, path.lastIndexOf('_')))).renderType("cutout");
-                getVariantBuilder(leaves).forAllStates(state ->
-                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder().modelFile(leafModel).build());
-                simpleBlockItem(leaves, leafModel);
-            } else if (block.get() instanceof org.gt6modern.neoforge.block.GlowtusBlock
-                    || block.get() instanceof org.gt6modern.neoforge.block.SurfaceStickBlock) {
-                // TreePlantAssetsProvider owns source lily / thin-stick geometry and item variants.
+            } else if (block.get() instanceof org.gt6modern.neoforge.block.GlowtusBlock glowtus) {
+                // Textures.BlockIcons.GLOWTUS / CS.java DYE_INDEX order, D109.
+                String[] colors = {
+                    "black", "red", "green", "brown", "blue", "purple", "cyan",
+                    "light_gray", "gray", "pink", "lime", "yellow", "light_blue",
+                    "magenta", "orange", "white"
+                };
+                ModelFile[] flowers = new ModelFile[colors.length];
+                for (int variant = 0; variant < colors.length; variant++) {
+                    flowers[variant] = models().cross(
+                        path + "_" + colors[variant],
+                        modLoc("block/glowtus/" + colors[variant])
+                    );
+                }
+                getVariantBuilder(glowtus).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(flowers[state.getValue(
+                            org.gt6modern.neoforge.block.GlowtusBlock.VARIANT
+                        )]).build()
+                );
+                // BlockItems have no blockstate: keep the legacy default meta 0/black explicit.
+                simpleBlockItem(block.get(), flowers[0]);
             } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
-                // TreePlantAssetsProvider owns every berry/age/attachment variant and item.
+                ModelFile model = models().cubeAll(path, mcLoc("block/stone"));
+                getVariantBuilder(bush).forAllStates(state ->
+                    net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                        .modelFile(model).build()
+                );
+                simpleBlockItem(block.get(), model);
             } else {
-                // P12-H02 C1-second (T-H02-20): covered decor blocks use
-                // exact imported legacy iconsets textures.
-                String worldTexture = WorldBlockTextureCatalog.worldTexture(path);
                 simpleBlockWithItem(
-                    block.get(), models().cubeAll(path,
-                        worldTexture != null
-                            ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
-                            : mcLoc("block/stone")
-                    )
+                    block.get(), models().cubeAll(path, mcLoc("block/stone"))
                 );
             }
         });

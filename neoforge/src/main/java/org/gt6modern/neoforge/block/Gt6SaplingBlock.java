@@ -189,17 +189,11 @@ public final class Gt6SaplingBlock extends BushBlock implements BonemealableBloc
             }
         }
 
-        TreeHolePlacement.Hole hole = species == OverworldTrees.Species.RUBBER
-            ? TreeHolePlacement.choose(level, base, plan, randomSource) : null;
         for (TreeShapePlanner.Placement placement : plan.placements()) {
             BlockPos target = base.offset(placement.dx(), placement.dy(), placement.dz());
             BlockState output = placement.kind() == TreeShapePlanner.Kind.LOG
                 ? log.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y)
-                : ((Gt6LeavesBlock) leaves).generatedState();
-            if (hole != null && placement.kind() == TreeShapePlanner.Kind.LOG
-                    && placement.dx() == 0 && placement.dz() == 0 && placement.dy() == hole.dy()) {
-                output = hole.state();
-            }
+                : leaves.defaultBlockState();
             level.setBlock(target, output, Block.UPDATE_ALL);
         }
         applyBlueSpruceDirtConversions(level, base, plan);

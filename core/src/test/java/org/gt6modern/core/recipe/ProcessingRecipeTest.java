@@ -150,8 +150,12 @@ class ProcessingRecipeTest {
             List.of(primary), List.of(IRON_DUST), List.of(),
             List.of(), List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
         ));
-        // Repeated consumed variants are normalized; actual matching/count regression
-        // lives in RepeatedRecipeInputTest (pinned Anvil two-ingot source requirement).
+        // Duplicate item input variants.
+        assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
+            RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,
+            List.of(primary, RecipeItemInput.of(IRON_ORE)), List.of(IRON_DUST),
+            List.of(10000), List.of(), List.of(), 384, energy, 0, RecipeFlags.LEGACY_DEFAULTS
+        ));
         // Duplicate fluid input identity.
         assertThrows(IllegalArgumentException.class, () -> ProcessingRecipe.generalized(
             RecipeId.gt6Modern("r"), StarterRecipeMaps.CRUSHER,

@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:nickel_ore",
-    "gt6modern:deepslate_nickel_ore",
-    "gt6modern:gravel_nickel_ore",
-    "gt6modern:sand_nickel_ore"
+    "gt6modern:deepslate_nickel_ore"
   ]
 }

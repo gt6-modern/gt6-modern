@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "seed": 602214076000,
+  "configuration_digest": "2e6f3b0f3a030334ae5db0af014d4161a56b2e6bf528c3f57df338b4eb544103",
+  "first_deterministic_digest": "970d9167d8f82cd5660cd2b99ba6c5a0ce185d70e2d71d4fb6fad2c2bd37afe3",
+  "second_deterministic_digest": "970d9167d8f82cd5660cd2b99ba6c5a0ce185d70e2d71d4fb6fad2c2bd37afe3",
+  "exact_digest_match": true,
+  "total_delta": 0,
+  "total_relative_delta": 0.0,
+  "maximum_bucket_delta": 0,
+  "chunk_count": 169,
+  "vanilla_tracked_ore_blocks": 0,
+  "gt6_ore_blocks": 352806,
+  "spring_fluid_body_blocks": 3336,
+  "decor_blocks": 103819,
+  "surface_rock_count": 57,
+  "first_surface_rock_digest": "3c4241652f7e95c298071a371f4bd3b4e59ac92dd3e356135cc8672acd20065b",
+  "second_surface_rock_digest": "3c4241652f7e95c298071a371f4bd3b4e59ac92dd3e356135cc8672acd20065b",
+  "first_performance": {
+    "generation_elapsed_ms": 30578.2588,
+    "scan_elapsed_ms": 1007.1925,
+    "maximum_chunk_elapsed_ms": 2141.1687
+  },
+  "second_performance": {
+    "generation_elapsed_ms": 30630.7071,
+    "scan_elapsed_ms": 960.2827,
+    "maximum_chunk_elapsed_ms": 2165.2874
+  },
+  "mode": "gt6_replacement"
+}

@@ -2,10 +2,6 @@
   "values": [
     "gt6modern:powellite_ore",
     "gt6modern:deepslate_powellite_ore",
-    "gt6modern:gravel_powellite_ore",
-    "gt6modern:sand_powellite_ore",
-    "gt6modern:netherrack_powellite_ore",
-    "gt6modern:stone_layer_limestone__powellite_ore",
-    "gt6modern:stone_layer_deepslate_limestone__powellite_ore"
+    "gt6modern:netherrack_powellite_ore"
   ]
 }

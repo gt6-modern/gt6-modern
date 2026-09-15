@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:rainforest_jasper_ore",
-    "gt6modern:deepslate_rainforest_jasper_ore",
-    "gt6modern:stone_layer_stone__rainforest_jasper_ore",
-    "gt6modern:stone_layer_deepslate_stone__rainforest_jasper_ore"
+    "gt6modern:deepslate_rainforest_jasper_ore"
   ]
 }

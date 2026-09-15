@@ -92,9 +92,8 @@ class PotionsFluidRecipeBatchTest {
     @Test
     void potionRecipesShareTheStarterIndexWithoutCollisions() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        // 99 Potions + 23 chemistry/fluid + the Food L742 + Drying water-family
-        // + Distillery distilled-water slices + the Bronze starter.
-        assertEquals(136, index.size());
+        // 99 Potions + 23 chemistry/fluid + the Food L742 slice + the Bronze starter.
+        assertEquals(130, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/potion_damage_lingering")));
         assertNotNull(index.findById(RecipeId.gt6Modern(
             "fermenter/potion_waterbreathing_long_lingering_to_potion_damage_lingering"

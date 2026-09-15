@@ -20,8 +20,7 @@ class MeasuringPotRegistrationTest {
             .filter(p -> literalPotIds.contains(p.legacyId())).toList();
         assertEquals(literalPotIds, pots.stream().map(p -> p.legacyId()).collect(java.util.stream.Collectors.toSet()));
         assertTrue(pots.stream().allMatch(p -> p.family() == MachineFamily.FLUID_TANK));
-        var genericFluidTankIds = Gt6Blocks.machineBlockIdsByFamily()
-            .getOrDefault(MachineFamily.FLUID_TANK, java.util.List.of());
+        var genericFluidTankIds = Gt6Blocks.machineBlockIdsByFamily().get(MachineFamily.FLUID_TANK);
         long expectedGenericFluidTanks = MachineCatalog.loadDefault().entries().stream()
             .filter(entry -> entry.family() == MachineFamily.FLUID_TANK)
             .filter(entry -> !Gt6Blocks.isMeasuringPot(entry))
@@ -30,8 +29,6 @@ class MeasuringPotRegistrationTest {
             .filter(entry -> !Gt6Blocks.isCeramicJug(entry))
             .filter(entry -> !Gt6Blocks.isThermos(entry))
             .filter(entry -> !Gt6Blocks.isBronzeDrum(entry))
-            .filter(entry -> !Gt6Blocks.isCatalogFluidStorage(entry))
-            .filter(entry -> entry.legacyId() != 10061)
             .count();
         assertEquals(expectedGenericFluidTanks, genericFluidTankIds.size());
         for (var entry : MachineCatalog.loadDefault().entries()) {
@@ -39,13 +36,12 @@ class MeasuringPotRegistrationTest {
             if (literalPotIds.contains(entry.legacyId())) {
                 assertInstanceOf(MeasuringPotBlock.class, Gt6Blocks.machineBlocks().get(id).get());
                 assertTrue(Gt6BlockEntities.MEASURING_POT.get().isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
-                assertNull(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK));
+                assertFalse(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK).isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
             } else if (entry.family() == MachineFamily.FLUID_TANK
                     && !Gt6Blocks.isBarometerGasCylinder(entry)
                     && !Gt6Blocks.isPorcelainCup(entry)
                     && !Gt6Blocks.isCeramicJug(entry) && !Gt6Blocks.isThermos(entry)
-                    && !Gt6Blocks.isBronzeDrum(entry) && !Gt6Blocks.isCatalogFluidStorage(entry)
-                    && entry.legacyId() != 10061) {
+                    && !Gt6Blocks.isBronzeDrum(entry)) {
                 assertInstanceOf(MachineBlock.class, Gt6Blocks.machineBlocks().get(id).get());
                 assertFalse(Gt6BlockEntities.MEASURING_POT.get().isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
                 assertTrue(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK).isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));

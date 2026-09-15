@@ -99,11 +99,24 @@ class StoneLayerOreTablesTest {
 
     @Test
     void interfaceEntriesLockTheReachablePairs() {
-        assertEquals(40, StoneLayerOreTables.INTERFACE_ENTRIES.size());
-        assertEquals(83, StoneLayerOreTables.INTERFACE_ENTRIES.stream()
-            .mapToInt(entry -> entry.sites().size()).sum());
-        // Full exact directional order and all site fields are independently
-        // locked by StoneLayerInterfaceAuditCatalogTest and the source fixture.
+        // The 11 migrated site lines (L502-505 x2 directions, L555-560 x2,
+        // L561-565 single direction, L566-568 x2, L569-571 x2) over 9
+        // directed entries.
+        assertEquals(9, StoneLayerOreTables.INTERFACE_ENTRIES.size());
+        List<String> pairs = StoneLayerOreTables.INTERFACE_ENTRIES.stream()
+            .map(entry -> entry.topMaterial().value().path()
+                + "->" + entry.bottomMaterial().value().path())
+            .toList();
+        assertEquals(
+            List.of(
+                "limestone->basalt", "basalt->limestone",
+                "granite_black->marble", "marble->granite_black",
+                "granite_black->basalt",
+                "granite_black->granite", "granite->granite_black",
+                "granite_black->granite_red", "granite_red->granite_black"
+            ),
+            pairs
+        );
         // topbottom (not bothsides): basalt->granite_black must NOT exist.
         assertTrue(StoneLayerOreTables.interfaceSites(
             MaterialId.gt6Modern("basalt"), MaterialId.gt6Modern("granite_black")

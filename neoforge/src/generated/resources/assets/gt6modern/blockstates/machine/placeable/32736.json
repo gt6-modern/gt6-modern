@@ -1,36 +1,7 @@
 {
   "variants": {
-    "facing=east,full=false": {
-      "model": "gt6modern:block/tree/sapbag_empty",
-      "y": 90
-    },
-    "facing=east,full=true": {
-      "model": "gt6modern:block/tree/sapbag_full",
-      "y": 90
-    },
-    "facing=north,full=false": {
-      "model": "gt6modern:block/tree/sapbag_empty",
-      "y": 0
-    },
-    "facing=north,full=true": {
-      "model": "gt6modern:block/tree/sapbag_full",
-      "y": 0
-    },
-    "facing=south,full=false": {
-      "model": "gt6modern:block/tree/sapbag_empty",
-      "y": 180
-    },
-    "facing=south,full=true": {
-      "model": "gt6modern:block/tree/sapbag_full",
-      "y": 180
-    },
-    "facing=west,full=false": {
-      "model": "gt6modern:block/tree/sapbag_empty",
-      "y": 270
-    },
-    "facing=west,full=true": {
-      "model": "gt6modern:block/tree/sapbag_full",
-      "y": 270
+    "": {
+      "model": "gt6modern:block/machine/placeable/32736"
     }
   }
 }

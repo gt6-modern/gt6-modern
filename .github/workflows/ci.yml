@@ -53,15 +53,6 @@ jobs:
         run: |
           echo "423cb469ccc0ecc31f0e4e1c309976198ccb734cdcbb7029d4bda0f18f57e8d9  gradle/wrapper/gradle-wrapper.jar" | sha256sum -c -
 
-      - name: Verify worldgen audit driver contract
-        shell: bash
-        run: |
-          command -v bash
-          command -v perl
-          command -v pwsh
-          command -v sha256sum
-          bash qa/test-worldgen-audit-driver-contract.sh
-
       # Single Gradle invocation: `build` depends on `check`, which runs `test`
       # for every module — one JVM/config pass instead of two sequential calls.
       - name: Build (includes tests)

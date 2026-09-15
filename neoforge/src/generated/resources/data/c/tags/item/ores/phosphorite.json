@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:phosphorite_ore",
-    "gt6modern:deepslate_phosphorite_ore",
-    "gt6modern:stone_layer_granite__phosphorite_ore",
-    "gt6modern:stone_layer_deepslate_granite__phosphorite_ore"
+    "gt6modern:deepslate_phosphorite_ore"
   ]
 }

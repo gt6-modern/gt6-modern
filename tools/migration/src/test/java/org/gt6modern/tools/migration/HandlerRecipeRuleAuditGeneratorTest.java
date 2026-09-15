@@ -23,7 +23,7 @@ class HandlerRecipeRuleAuditGeneratorTest {
         LegacyReferenceAvailability.assumePresent();
     }
     @Test
-    void trackedAuditIsDeterministicAndKeepsAmbiguousOneToYNonTerminal() throws IOException {
+    void trackedAuditIsDeterministicAndKeepsOneToYNonTerminal() throws IOException {
         Path root = repoRoot();
         String generated = HandlerRecipeRuleAuditGenerator.generate(root, legacyRoot(), legacyCommit(root));
         assertEquals(Files.readString(root.resolve(HandlerRecipeRuleAuditGenerator.OUTPUT), StandardCharsets.UTF_8), generated);
@@ -36,12 +36,12 @@ class HandlerRecipeRuleAuditGeneratorTest {
         JsonObject audit = JsonParser.parseString(generated).getAsJsonObject();
         assertEquals(64, audit.get("sourceEntryCount").getAsInt());
         assertEquals(64, audit.get("ruleCount").getAsInt());
-        assertEquals(45, audit.get("runtimeRuleCount").getAsInt());
-        assertEquals(19, audit.get("auditOnlyRuleCount").getAsInt());
+        assertEquals(38, audit.get("runtimeRuleCount").getAsInt());
+        assertEquals(26, audit.get("auditOnlyRuleCount").getAsInt());
         assertEquals("NOT_MODELED", audit.getAsJsonObject("auditOnlyBlocker")
             .get("legacyEmptySlotModuloSelector").getAsString());
         assertFalse(audit.getAsJsonObject("auditOnlyBlocker").get("terminalEligible").getAsBoolean());
-        assertEquals(19, audit.getAsJsonObject("auditOnlyBlocker").getAsJsonArray("sourceLines").size());
+        assertEquals(26, audit.getAsJsonObject("auditOnlyBlocker").getAsJsonArray("sourceLines").size());
     }
 
     @Test

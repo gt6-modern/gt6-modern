@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:craponite_ore",
-    "gt6modern:deepslate_craponite_ore",
-    "gt6modern:stone_layer_diorite__craponite_ore",
-    "gt6modern:stone_layer_deepslate_diorite__craponite_ore"
+    "gt6modern:deepslate_craponite_ore"
   ]
 }

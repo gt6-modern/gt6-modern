@@ -2,9 +2,7 @@
 package org.gt6modern.core.recipe.rule;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import org.gt6modern.core.recipe.rule.MaterialFormConversionRule.Direct;
 import org.gt6modern.core.recipe.rule.MaterialFormConversionRule.DivisiblePrefixFamily;
@@ -104,30 +102,15 @@ public final class HandlerCraftingRuleCatalog {
         return List.copyOf(rules);
     }
 
-    /** Proven runtime slice with exact X-to-Y matching and unambiguous direct 1-to-Y rules. */
+    /**
+     * Proven runtime slice. The 1-to-Y rules retain legacy empty-slot modulo
+     * disambiguation and therefore stay audit-only until that selector is
+     * modeled; X-to-Y rules have exact same-prefix/same-material matching.
+     */
     public static List<MaterialFormConversionRule> runtimeRules() {
-        List<MaterialFormConversionRule> sourceRules = rules();
-        Map<String, Integer> directOneToYOutputsByInput = new HashMap<>();
-        for (MaterialFormConversionRule rule : sourceRules) {
-            if (rule.legacyShape() != LegacyShape.ADVANCED_CRAFTING_1_TO_Y
-                    || !(rule.prefixPlan() instanceof Direct direct)) {
-                continue;
-            }
-            directOneToYOutputsByInput.merge(direct.conversion().inputForm(), 1, Integer::sum);
-        }
-        return sourceRules.stream()
-            .filter(rule -> rule.legacyShape() == LegacyShape.ADVANCED_CRAFTING_X_TO_Y
-                || isUnambiguousDirectOneToY(rule, directOneToYOutputsByInput))
+        return rules().stream()
+            .filter(rule -> rule.legacyShape() == LegacyShape.ADVANCED_CRAFTING_X_TO_Y)
             .toList();
-    }
-
-    private static boolean isUnambiguousDirectOneToY(
-        MaterialFormConversionRule rule,
-        Map<String, Integer> outputsByInput
-    ) {
-        return rule.legacyShape() == LegacyShape.ADVANCED_CRAFTING_1_TO_Y
-            && rule.prefixPlan() instanceof Direct direct
-            && outputsByInput.getOrDefault(direct.conversion().inputForm(), 0) == 1;
     }
 
     private static void one(

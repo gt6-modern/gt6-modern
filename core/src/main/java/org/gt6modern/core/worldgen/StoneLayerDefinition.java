@@ -51,16 +51,13 @@ public record StoneLayerDefinition(
         if (layerId.isBlank()) {
             throw new IllegalArgumentException("Stone layer id must not be blank");
         }
-        boolean vanillaFallback = stoneBlock.toString().equals("minecraft:stone")
-            && deepslateBlock.toString().equals("minecraft:deepslate")
-            && material.value().namespace().equals("gt6modern");
-        if (!vanillaFallback && !stoneBlock.namespace().equals(material.value().namespace())) {
+        if (!stoneBlock.namespace().equals(material.value().namespace())) {
             throw new IllegalArgumentException(
                 "Stone layer material and fallback host must share a namespace: " + layerId
             );
         }
-        if (!vanillaFallback && (!deepslateBlock.namespace().equals(stoneBlock.namespace())
-            || !deepslateBlock.path().equals("deepslate_" + stoneBlock.path()))) {
+        if (!deepslateBlock.namespace().equals(stoneBlock.namespace())
+            || !deepslateBlock.path().equals("deepslate_" + stoneBlock.path())) {
             throw new IllegalArgumentException(
                 "Deepslate layer block must share the host namespace and use deepslate_ + path: "
                     + layerId

@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:small_red_phosphorus_ore",
-    "gt6modern:deepslate_small_red_phosphorus_ore",
-    "gt6modern:stone_layer_granite__red_phosphorus_small_ore",
-    "gt6modern:stone_layer_deepslate_granite__red_phosphorus_small_ore"
+    "gt6modern:deepslate_small_red_phosphorus_ore"
   ]
 }

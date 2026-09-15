@@ -80,9 +80,8 @@ class FluidProcessingRecipeTest {
             StarterEnergyTypes.KINETIC_ROTATION,
             15
         ).isPresent());
-        // Starter Bronze + 23 reviewed chem/fluid + 99 T128 Potions + the T128 Food L742
-        // + 4 P12-F03 Drying water-family + 4 P12-F03 Distillery distilled-water slices.
-        assertEquals(136, index.size());
+        // Starter Bronze + 23 reviewed chem/fluid + 99 T128 Potions + the T128 Food L742 slice.
+        assertEquals(130, index.size());
         assertTrue(index.findById(StarterFluidProcessingRecipes.MOLTEN_BRONZE.id()).isPresent());
     }
 

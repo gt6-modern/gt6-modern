@@ -101,43 +101,6 @@ public final class StarterMaterialTextureCatalog {
         };
     }
 
-    /**
-     * P12-H02 B2-A: true when a content-catalog form path has an exact
-     * METALLIC/COPPER/SHINY template texture (base and overlay both present).
-     */
-    public static boolean isStaticFormTextureName(String formPath) {
-        return switch (formPath) {
-            case "crushed", "crushed_tiny", "crushed_purified", "crushed_purified_tiny",
-                "crushed_centrifuged", "crushed_centrifuged_tiny", "dust", "small_dust",
-                "tiny_dust", "ingot", "nugget" -> true;
-            case "gem" -> true;
-            default -> false;
-        };
-    }
-
-    /** METALLIC is the established D081 placeholder set for template reuse. */
-    public static ResourceLocation templateBaseTexture(String textureName) {
-        return texture("item/material/metallic/" + textureName);
-    }
-
-    public static ResourceLocation templateOverlayTexture(String textureName) {
-        return texture("item/material/metallic/" + textureName + "_overlay");
-    }
-
-    /**
-     * P12-H02 B2-A: resolves a content-catalog material name to the reviewed
-     * starter profile color when the name matches a starter material id.
-     */
-    public static java.util.Optional<String> tintForMaterialName(String materialName) {
-        try {
-            MaterialId id = MaterialId.gt6Modern(materialName.toLowerCase(Locale.ROOT));
-            Profile profile = PROFILES.get(id);
-            return java.util.Optional.ofNullable(profile).map(Profile::colorHex);
-        } catch (RuntimeException ignored) {
-            return java.util.Optional.empty();
-        }
-    }
-
     private static Map<MaterialId, Profile> buildProfiles() {
         Map<MaterialId, Profile> profiles = new LinkedHashMap<>();
         for (Material material : StarterMaterials.createRegistry().values()) {
@@ -406,24 +369,6 @@ public final class StarterMaterialTextureCatalog {
                 : org.gt6modern.core.material.CompleteStoneLayerMaterials.values()) {
             if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
                 throw new IllegalStateException("Duplicate complete-layer texture: " + material.id());
-            }
-        }
-        // P12-F03: Sluice Sand (MT.SluiceSand 8102, legacy SET_SAND placeholder
-        // fallback; exact source RGBA remains in the core material).
-        for (Material material
-                : org.gt6modern.core.material.SluiceSandMaterial.values()) {
-            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
-                throw new IllegalStateException("Duplicate sluice-sand texture set: " + material.id());
-            }
-        }
-        // P12-F03: salt-family dust materials. Their legacy SET_ROUGH/
-        // SET_COPPER/SET_DULL/SET_CUBE/SET_FINE shape sets are not ported
-        // yet (same D081 placeholder policy), so they use METALLIC while
-        // preserving core RGBA.
-        for (Material material
-                : org.gt6modern.core.material.SaltFamilyMaterials.values()) {
-            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
-                throw new IllegalStateException("Duplicate salt-family texture set: " + material.id());
             }
         }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {

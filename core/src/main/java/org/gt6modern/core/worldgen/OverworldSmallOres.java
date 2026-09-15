@@ -25,9 +25,9 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * small-ore surface of Loader_Worldgen.java — the 37 fixed registrations of
  * L800-L835 plus L848, the L875 nikolite entry (T127G task 11, D098: the
  * legacy gate '!MT.Nikolite.mHidden' is live in clean installs), and
- * (controller final ruling plus the reviewed material slices) the 61
+ * (controller final ruling plus the reviewed material slices) the 53
  * registered GEN_GEMS loop expansions of L878 in legacy-id-ascending order —
- * 99 definitions in total, migrated for
+ * 91 definitions in total, migrated for
  * the Overworld dimension slice only.
  *
  * <p>Amounts are the legacy constructor values verbatim
@@ -41,7 +41,8 @@ import org.gt6modern.core.material.BedrockOreMaterials;
  * ancient-debris gate inversion (1.21.1 ships vanilla ancient debris, so the
  * faithful translation of the legacy clean-install state is NO registration
  * — parity by absence), the pure other-dimension entries, the custom-slot
- * template are ruled in
+ * template and the 8 not-yet-registered GEN_GEMS flag materials (of the
+ * 61-material legacy flag census) are ruled in
  * migration/generated/t127g-deferred-adjudication.json (T127G task 11,
  * D098) and are not part of this catalog.</p>
  */
@@ -137,7 +138,7 @@ public final class OverworldSmallOres {
         // L210 / garnet L211 factory families and direct put() carriers) at
         // (5, 250, 1, gem, GEN_GEMS); GEN_GEMS contains GEN_OVERWORLD
         // (CS.java L965). The loop iterates MATERIAL_ARRAY, i.e. legacy id
-        // ascending order, appended after every fixed registration — all 61
+        // ascending order, appended after every fixed registration — the 53
         // registered flag materials migrate in that order (emerald 8301
         // first, garnets 9101-9135 last with almandine/andradite/grossular/
         // pyrope/spessartine/uvarovite in id order), so the appended order
@@ -150,8 +151,8 @@ public final class OverworldSmallOres {
         // Onyx Black 8416 at their global legacy-id positions; the merged
         // material slices add the jasper, tiger-eye, and aventurine families.
         // T127G-MAT-STONE-SITES adds Dioptase 8325 at its legacy-id position.
-        // P12-G02 census: the later material slices below now cover all 61
-        // flag materials; earlier comments about 8 remaining entries are obsolete.
+        // The remaining 8 flag materials stay deferred, ruled per-material in
+        // migration/generated/t127g-deferred-adjudication.json.
         smallOre("emerald", -59, 186, 1, MaterialId.gt6Modern("emerald")),
         smallOre("ruby", -59, 186, 1, MaterialId.gt6Modern("ruby")),
         smallOre("balas_ruby", -59, 186, 1, MaterialId.gt6Modern("balas_ruby")),

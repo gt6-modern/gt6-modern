@@ -1024,41 +1024,6 @@ spring generation; both drivers count them separately from the ore total.
 
 ## Overworld decoration: trees, logs, plants, water (task 10, D097)
 
-### P12-G06 / D140 acquisition implementation (2026-09-08)
-
-This subsection supersedes the historical D097/D109 String-only bush,
-plain tree-product slot, default-only Glowtus item and full-cube stick
-limitations described below. Package-wide acceptance is recorded separately
-from implementation and the incremental RED/GREEN results.
-
-- The nine existing natural/sapling planners now emit species-aware logs and
-  generated (nonpersistent) leaves. Rubber alone may create its existing32762
-  hole; Maple/Rainbowood horizontal drilling uses32761/32760. Leaf decay and
-  sapling/stick/fruit lotteries retain the source species ranges/probabilities.
-- Source tree products run on a continuously advancing600loaded-tick phase,
-  including while ready, with the three original leaf thresholds/rolls.
-  Existing resin12050, maplesap/rainbowsap, SapBag32736 and source-facing
-  consumption are reused. D140 records the explicit modern transactional
-  Tap/portable250mB bridge and optional external rubber-sap absence.
-- Growing-log stripping yields one of nine `<species>_beam` blocks with axis
-  plus bark/cinnamon. The four ground-log variants disappear when stripped,
-  yielding dry bark/rotten wood dust/mossy wood dust/ice dust. E04 owns the
-  shared actual-action and scaled typed tool-budget adapter.
-- Source `CS.BushesGT` includes String and eight existing GT food berries,
-  not String alone. Natural clusters and saved/player items retain berry
-  identity; sides attach to exactly one core, inherit identity/growth speed,
-  use source geometry and disappear after core loss. Existing128tick growth
-  and stage/sub-progress persistence remain.
-- Existing sticks use source thin/non-colliding geometry, hand collection,
-  support/liquid removal and biome-material/fortune drops. Existing Glowtus
-  retains16CC0 colors/light15 with source1/64lily geometry, source-water
-  placement/support and16color-preserving item identities. Both remain the
-  original IDs; no second carrier or Phase13 compatibility identity is added.
-
-The manual server gates distinguish ordinary untouched terrain observation,
-direct production-ticker advancement, BE/chunk reconstruction and a genuine
-stop/restart of the same world. None can substitute for the others.
-
 The W-G/H batch ports the 22 remaining Overworld decoration registrations
 of Loader_Worldgen.java L576-L633 (no Nether decor, no TC flowers —
 PHASE_13).

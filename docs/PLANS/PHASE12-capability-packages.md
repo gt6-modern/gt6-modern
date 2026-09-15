@@ -97,7 +97,7 @@
 | ID | 能力与整包验收边界 | 当前状态 | 当前证据/剩余边界 |
 |---|---|---|---|
 | P12-H01 | 当前完整注册表的 blockstate/model/item model/lang 结构覆盖锁 | `COMPLETE_ON_MAIN` | PR #48 已合入；新增内容必须持续满足同一门禁 |
-| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `PARTIAL` | agents-steam B0-C4 批次链完成并逐批独立审查 pass：B0 族基线重锁 9 族/3,717；B1 已合并流体裁定吸收复核 640/337；B2 物品图标规则+152 容器 tint+681 流体桶双层 model（零导入，833 生成）；B3 方块宿主复核无缺口；C1 金属占位 19+72 替换（46 张 pinned CC0 逐文件 SHA 入 provenance，D136 记录 untinted 路线）；C2 石质 27 导入+11 defer 甄别；C3 尾部 84 项全部 by-design；C4 整包 Docker 收口核验全绿（runData 双跑 708/0）。剩余：machine/ 1,350 归 H03；12 nether_crystal D107 推迟；C1 余量约 1,128+defer 11；D136 材料 tint/overlay 批；H06 真实客户端门未开。分支 agent/agents-steam/p12-h02-visual-consolidation @6087a14fa 已开 PR #203 待合并 |
+| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `PARTIAL` | PR #134–#153 等提供多个资源/裁定切片；须按视觉族整合，不再按几十 key 分片 |
 | P12-H03 | 机器、多方块、运输、覆板的模型、状态、GUI、动画和声音 | `PARTIAL` | Crusher/Steam/Cover 有部分锁定；1,354 机器不能按单机器切任务 |
 | P12-H04 | 世界内容、植物、树、矿物、实体和环境视觉/声音 | `PARTIAL` | Glowtus、粘土等已有资产；需随 G02–G08 完整覆盖 |
 | P12-H05 | 全部玩家文本的 `en_us`/`zh_cn`、术语一致性、参数兼容和字体白名单 | `PARTIAL` | PR #49/#50/#54 已合入并清理材料术语；未来 E/F/G 内容及非材料文本仍需最终闭合 |

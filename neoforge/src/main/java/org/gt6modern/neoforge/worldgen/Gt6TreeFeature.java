@@ -32,9 +32,9 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * follow the legacy {@code WorldgenOnSurface}/{@code placeTree}
  * semantics. The coconut exclusion ladder (mountains/frozen/taiga/swamp/
  * woods at the position biome, D097) and the rainbowood 1/8192 fallback
- * roll are carried over. P12-G06 injects the existing rubber tree-hole
- * identity through the same placement selector as player-grown saplings.
- * The existing bluespruce dirt-to-coarse conversion remains unchanged.</p>
+ * roll are carried over. The rubber resin-hole TileEntity and the
+ * bluespruce podzol conversions degrade to plain logs / dirt-to-coarse
+ * proposals (D091 precedent, D097).</p>
  */
 public final class Gt6TreeFeature extends Feature<NoneFeatureConfiguration> {
     public Gt6TreeFeature() {
@@ -162,8 +162,6 @@ public final class Gt6TreeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         boolean placed = false;
-        var hole = species == OverworldTrees.Species.RUBBER
-            ? org.gt6modern.neoforge.block.TreeHolePlacement.choose(level.getLevel(), base, plan, randomSource) : null;
         for (var placement : plan.placements()) {
             BlockPos target = base.offset(placement.dx(), placement.dy(), placement.dz());
             if (!isReplaceableForTreeAt(level, target) || !level.ensureCanWrite(target)) {
@@ -172,11 +170,7 @@ public final class Gt6TreeFeature extends Feature<NoneFeatureConfiguration> {
             BlockState stateToPlace = placement.kind() == TreeShapePlanner.Kind.LOG
                 ? logBlock.defaultBlockState().setValue(
                     RotatedPillarBlock.AXIS, Direction.Axis.Y)
-                : ((org.gt6modern.neoforge.block.Gt6LeavesBlock) leavesBlock).generatedState();
-            if (hole != null && placement.kind() == TreeShapePlanner.Kind.LOG
-                    && placement.dx() == 0 && placement.dz() == 0 && placement.dy() == hole.dy()) {
-                stateToPlace = hole.state();
-            }
+                : leavesBlock.defaultBlockState();
             level.setBlock(target, stateToPlace, Block.UPDATE_CLIENTS);
             placed = true;
         }
@@ -219,7 +213,6 @@ public final class Gt6TreeFeature extends Feature<NoneFeatureConfiguration> {
      */
     private static boolean isReplaceableForTreeAt(WorldGenLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.canBeReplaced() || state.is(net.minecraft.tags.BlockTags.LEAVES)
-            || state.getBlock() instanceof org.gt6modern.neoforge.block.Gt6LeavesBlock;
+        return state.canBeReplaced();
     }
 }

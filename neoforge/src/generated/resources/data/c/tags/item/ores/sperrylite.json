@@ -1,10 +1,6 @@
 {
   "values": [
     "gt6modern:sperrylite_ore",
-    "gt6modern:deepslate_sperrylite_ore",
-    "gt6modern:gravel_sperrylite_ore",
-    "gt6modern:sand_sperrylite_ore",
-    "gt6modern:stone_layer_granite_black__sperrylite_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__sperrylite_ore"
+    "gt6modern:deepslate_sperrylite_ore"
   ]
 }

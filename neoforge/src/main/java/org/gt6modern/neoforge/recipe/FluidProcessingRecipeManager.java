@@ -19,28 +19,20 @@ public final class FluidProcessingRecipeManager {
     }
 
     public List<FluidProcessingRecipe> recipes() {
-        synchronized (ProcessingRecipePublication.LOCK) { return state.recipes(); }
+        return state.recipes();
     }
 
     public FluidRecipeIndex index() {
-        synchronized (ProcessingRecipePublication.LOCK) { return state.index(); }
+        return state.index();
     }
 
     void replace(Collection<FluidProcessingRecipe> recipes) {
-        publish(prepare(recipes));
-    }
-
-    static State prepare(Collection<FluidProcessingRecipe> recipes) {
         List<FluidProcessingRecipe> sorted = recipes.stream()
             .sorted(Comparator.comparing(FluidProcessingRecipe::id))
             .toList();
-        return new State(sorted, new FluidRecipeIndex(sorted));
+        state = new State(sorted, new FluidRecipeIndex(sorted));
     }
 
-    void publish(State prepared) {
-        synchronized (ProcessingRecipePublication.LOCK) { state = prepared; }
-    }
-
-    record State(List<FluidProcessingRecipe> recipes, FluidRecipeIndex index) {
+    private record State(List<FluidProcessingRecipe> recipes, FluidRecipeIndex index) {
     }
 }

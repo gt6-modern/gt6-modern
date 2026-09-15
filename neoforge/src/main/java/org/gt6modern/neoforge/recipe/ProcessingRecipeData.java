@@ -60,13 +60,21 @@ public record ProcessingRecipeData(
     );
     private static final Codec<List<RecipeStackData>> OUTPUTS_CODEC =
         RecipeStackData.CODEC.listOf().validate(outputs -> {
+            if (outputs.isEmpty()) {
+                return DataResult.error(() -> "Recipe must have at least one output");
+            }
             if (outputs.size() > 12) {
                 return DataResult.error(() -> "Crusher recipe cannot have more than 12 outputs");
             }
             return DataResult.success(outputs);
         });
     private static final Codec<List<Integer>> CHANCES_CODEC =
-        CHANCE.listOf();
+        CHANCE.listOf().validate(chances -> {
+            if (chances.isEmpty()) {
+                return DataResult.error(() -> "Chance list must not be empty");
+            }
+            return DataResult.success(chances);
+        });
     private static final Codec<List<FluidVolumeData>> FLUID_LIST_CODEC =
         FluidVolumeData.CODEC.listOf().validate(volumes -> {
             if (volumes.isEmpty()) {

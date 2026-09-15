@@ -27,7 +27,6 @@ final class BarometerGasCylinderFluidTank implements IFluidHandler {
     private final Predicate<FluidStack> acceptedFluid;
     private final Runnable changed;
     private final BarometerGasCylinderFluidAdapter adapter = new BarometerGasCylinderFluidAdapter();
-    private FluidStack identity = FluidStack.EMPTY;
 
     BarometerGasCylinderFluidTank(
         BarometerGasCylinderState state, Predicate<FluidStack> acceptedFluid, Runnable changed
@@ -40,51 +39,38 @@ final class BarometerGasCylinderFluidTank implements IFluidHandler {
     @Override public int getTanks() { return 1; }
     @Override public FluidStack getFluidInTank(int index) {
         requireTank(index);
-        return state.contents().map(value -> identity.copyWithAmount(Math.toIntExact(value.amountMb()))).orElse(FluidStack.EMPTY);
+        return state.contents().map(adapter::toPlatform).orElse(FluidStack.EMPTY);
     }
     @Override public int getTankCapacity(int index) { requireTank(index); return Math.toIntExact(state.limitMb()); }
     @Override public boolean isFluidValid(int index, FluidStack stack) {
         requireTank(index);
-        return adapter.toCore(stack).isPresent() && acceptedFluid.test(stack)
-            && (state.contents().isEmpty() || FluidStack.isSameFluidSameComponents(identity, stack));
+        return adapter.toCore(stack).isPresent() && acceptedFluid.test(stack);
     }
     @Override public int fill(FluidStack stack, FluidAction action) {
         if (!isFluidValid(0, stack)) return 0;
         FluidVolume offered = adapter.toCore(stack).orElseThrow();
         int accepted = Math.toIntExact(state.insert(offered, action == FluidAction.SIMULATE));
-        if (accepted > 0 && action == FluidAction.EXECUTE) { identity = stack.copyWithAmount(1); changed.run(); }
+        if (accepted > 0 && action == FluidAction.EXECUTE) changed.run();
         return accepted;
     }
     @Override public FluidStack drain(FluidStack requested, FluidAction action) {
-        if (!FluidStack.isSameFluidSameComponents(identity, requested)) return FluidStack.EMPTY;
         Optional<FluidVolume> volume = adapter.toCore(requested);
         if (volume.isEmpty()) return FluidStack.EMPTY;
         long amount = state.extract(volume.orElseThrow().fluidId(), volume.orElseThrow().amountMb(), action == FluidAction.SIMULATE);
         if (amount == 0) return FluidStack.EMPTY;
-        var result = identity.copyWithAmount(Math.toIntExact(amount));
-        if (action == FluidAction.EXECUTE) {
-            if (state.contents().isEmpty()) identity = FluidStack.EMPTY;
-            changed.run();
-        }
-        return result;
+        if (action == FluidAction.EXECUTE) changed.run();
+        return adapter.toPlatform(volume.orElseThrow().withAmount(amount));
     }
     @Override public FluidStack drain(int maximum, FluidAction action) {
         if (maximum <= 0 || state.contents().isEmpty()) return FluidStack.EMPTY;
         FluidVolume contents = state.contents().orElseThrow();
         long amount = state.extract(contents.fluidId(), maximum, action == FluidAction.SIMULATE);
         if (amount == 0) return FluidStack.EMPTY;
-        var result = identity.copyWithAmount(Math.toIntExact(amount));
-        if (action == FluidAction.EXECUTE) {
-            if (state.contents().isEmpty()) identity = FluidStack.EMPTY;
-            changed.run();
-        }
-        return result;
+        if (action == FluidAction.EXECUTE) changed.run();
+        return adapter.toPlatform(contents.withAmount(amount));
     }
 
     CompoundTag save() {
-        return save(AdjustableFluidIdentity.registries());
-    }
-    CompoundTag save(net.minecraft.core.HolderLookup.Provider registries) {
         BarometerGasCylinderSnapshot snapshot = state.snapshot();
         CompoundTag tag = new CompoundTag();
         tag.putInt(SCHEMA, snapshot.schemaVersion());
@@ -93,15 +79,11 @@ final class BarometerGasCylinderFluidTank implements IFluidHandler {
             tag.putString(FLUID, contents.fluidId().toString());
             tag.putLong(AMOUNT, contents.amountMb());
         });
-        AdjustableFluidIdentity.save(tag, identity, registries);
         return tag;
     }
 
     /** Validates and resolves all fields before passing a snapshot to the core state. */
     void load(CompoundTag tag) {
-        load(tag, AdjustableFluidIdentity.registries());
-    }
-    void load(CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
         if (!tag.contains(SCHEMA, Tag.TAG_INT) || !tag.contains(LIMIT, Tag.TAG_LONG)) {
             throw new IllegalArgumentException("Incomplete barometer gas cylinder persistent state");
         }
@@ -121,11 +103,7 @@ final class BarometerGasCylinderFluidTank implements IFluidHandler {
                 throw new IllegalArgumentException("Disallowed barometer gas cylinder fluid");
             }
         }
-        var restoredIdentity = AdjustableFluidIdentity.read(tag, contents.orElse(null),
-            contents.map(volume -> adapter.toPlatform(volume.withAmount(1))).orElse(FluidStack.EMPTY), registries);
-        if (!restoredIdentity.isEmpty() && !acceptedFluid.test(restoredIdentity)) throw new IllegalArgumentException("Disallowed gas cylinder identity");
         state.restore(new BarometerGasCylinderSnapshot(tag.getInt(SCHEMA), tag.getLong(LIMIT), contents));
-        identity = restoredIdentity;
     }
 
     private static void requireTank(int index) {

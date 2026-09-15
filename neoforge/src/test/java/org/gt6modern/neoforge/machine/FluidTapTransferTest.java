@@ -20,38 +20,6 @@ import org.junit.jupiter.api.Test;
 
 class FluidTapTransferTest {
     @Test
-    void waterFamilyUsesSourceQuarterBucketRatherThanMaterialUnitAmount() {
-        TapSource source = tank(500);
-        VersionedFluidTank target = new VersionedFluidTank(1_000, () -> { });
-        assertEquals(250, FluidTapTransfer.fillTopOpenTarget(FluidTapDefinition.forLegacyId(32732), source, target));
-        assertEquals(250, source.getFluidInTank(0).getAmount());
-        assertEquals(250, target.getFluidInTank(0).getAmount());
-    }
-
-    @Test
-    void unboundConstructionFoamUsesQuarterBucketNotItsCatalogContainerAmount() {
-        TapSource source = source("gt6modern:cfoam_black", 500);
-        VersionedFluidTank target = new VersionedFluidTank(1_000, () -> { });
-        // Source FluidTap110–114 uses FLUID_MAP material bindings, not any catalog row.
-        assertEquals(250, FluidTapTransfer.fillTopOpenTarget(FluidTapDefinition.forLegacyId(32732), source, target));
-        assertEquals(250, source.getFluidInTank(0).getAmount());
-        assertEquals(250, target.getFluidInTank(0).getAmount());
-    }
-
-    @Test
-    void lavaRetainsItsSourceFullBucketCap() {
-        // BASE VersionedFluidTank maps only water/catalog fluids, not vanilla lava.
-        // Use the real platform tank here to test the tap's existing lava branch itself.
-        TapSource source = new TapSource(new net.neoforged.neoforge.fluids.capability.templates.FluidTank(2_000));
-        assertEquals(1_500, source.fill(new FluidStack(net.minecraft.world.level.material.Fluids.LAVA, 1_500),
-            IFluidHandler.FluidAction.EXECUTE));
-        var target = new net.neoforged.neoforge.fluids.capability.templates.FluidTank(2_000);
-        assertEquals(1_000, FluidTapTransfer.fillTopOpenTarget(FluidTapDefinition.forLegacyId(32732), source, target));
-        assertEquals(500, source.getFluidInTank(0).getAmount());
-        assertEquals(1_000, target.getFluidInTank(0).getAmount());
-    }
-
-    @Test
     void fillUsesLegacyMaterialUnitCapAndConservesAnExecutionShortfall() {
         TapSource source = tank(500);
         ShortTarget target = new ShortTarget(75);
@@ -271,9 +239,8 @@ class FluidTapTransferTest {
     }
 
     private static final class TapSource implements FluidTapTransactionalSource {
-        private final IFluidHandler delegate;
+        private final VersionedFluidTank delegate;
         private TapSource(int capacity) { delegate = new VersionedFluidTank(capacity, () -> { }); }
-        private TapSource(IFluidHandler delegate) { this.delegate = delegate; }
         @Override public void restoreExactly(FluidStack stack) {
             int restored = delegate.fill(stack, FluidAction.EXECUTE);
             if (restored != stack.getAmount()) throw new IllegalStateException("test source restore invariant");

@@ -10,7 +10,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.machine.tool.ToolItemState;
-import org.gt6modern.neoforge.item.bumble.BumbleGeneData;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateCodecs;
 
 /** Stable namespaced semantic state carried by catalog-backed ItemStacks. */
@@ -53,36 +52,6 @@ public final class Gt6DataComponents {
             () -> DataComponentType.<String>builder()
                 .persistent(Codec.STRING)
                 .networkSynchronized(ByteBufCodecs.STRING_UTF8)
-                .build()
-        );
-
-    /** Bumblebee species identity (a {@code BumbleSpeciesCatalog} id). */
-    public static final Supplier<DataComponentType<Integer>> BUMBLE_SPECIES =
-        Gt6Registries.DATA_COMPONENT_TYPES.register(
-            "bumble_species",
-            () -> DataComponentType.<Integer>builder()
-                .persistent(Codec.intRange(0, Integer.MAX_VALUE))
-                .networkSynchronized(ByteBufCodecs.VAR_INT)
-                .build()
-        );
-
-    /** Bumblebee scan state (legacy scanned meta bit). */
-    public static final Supplier<DataComponentType<Boolean>> BUMBLE_SCANNED =
-        Gt6Registries.DATA_COMPONENT_TYPES.register(
-            "bumble_scanned",
-            () -> DataComponentType.<Boolean>builder()
-                .persistent(Codec.BOOL)
-                .networkSynchronized(ByteBufCodecs.BOOL)
-                .build()
-        );
-
-    /** Versioned bumblebee gene payload ({@link BumbleGenes} persisted form). */
-    public static final Supplier<DataComponentType<BumbleGeneData>> BUMBLE_GENES =
-        Gt6Registries.DATA_COMPONENT_TYPES.register(
-            "bumble_genes",
-            () -> DataComponentType.<BumbleGeneData>builder()
-                .persistent(BumbleGeneData.CODEC)
-                .networkSynchronized(BumbleGeneData.STREAM_CODEC)
                 .build()
         );
 

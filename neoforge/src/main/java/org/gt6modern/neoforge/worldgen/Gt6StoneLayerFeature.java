@@ -17,6 +17,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.OverworldStoneLayers;
@@ -27,9 +28,6 @@ import org.gt6modern.core.worldgen.StoneLayerIndicatorRocks;
 import org.gt6modern.core.worldgen.StoneLayerNoDeepSubstitution;
 import org.gt6modern.core.worldgen.StoneLayerNoise;
 import org.gt6modern.core.worldgen.StoneLayerOreSelector;
-import org.gt6modern.core.worldgen.StoneLayerOreSite;
-import org.gt6modern.core.worldgen.StoneLayerWindow;
-import org.gt6modern.core.worldgen.StoneLayerFallbackTargets;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
 
@@ -82,19 +80,16 @@ import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
  * indicator-enabled ore, then writes a material-backed low marker at the
  * first dry replaceable surface.</p>
  */
-public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration> {
+public final class Gt6StoneLayerFeature extends Feature<NoneFeatureConfiguration> {
     private static final Map<StoneLayerBiomeGroup, TagKey<Biome>> BIOME_GROUP_TAGS =
         biomeGroupTags();
 
     public Gt6StoneLayerFeature() {
-        super(StoneLayerConfiguration.CODEC);
+        super(NoneFeatureConfiguration.CODEC);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<StoneLayerConfiguration> context) {
-        if (!context.config().settings().enabled()) {
-            return false;
-        }
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         if (level.getLevel().dimension() != net.minecraft.world.level.Level.OVERWORLD) {
             // Legacy registered the layer pass per overworld-shaped dimension
@@ -105,6 +100,7 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
         // NoiseGenerator(World): seed = (int) worldSeed, offsetY = 512 * dimId
         // (0 for the Overworld).
         StoneLayerNoise noise = new StoneLayerNoise(level.getSeed(), 0);
+        OreBlockResolver resolver = OreBlockResolver.createDefault();
         // One bridge and one separate candidate selector per feature placement:
         // the gate keeps its legacy feature-RNG ownership while candidate
         // selection intentionally replaces legacy global RNGSUS without
@@ -134,11 +130,11 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
                 // window at Y+k-2, shifting every interface/wide-window
                 // comparison one block too high.
                 int minY = level.getMinBuildHeight();
-                StoneLayerWindow.Slot[] window = new StoneLayerWindow.Slot[7];
+                MaterialId[] window = new MaterialId[7];
                 for (int k = 0; k < 7; k++) {
-                    int index = noise.index(x, minY + k - 3, z, layers.size());
-                    window[k] = new StoneLayerWindow.Slot(layers.get(index),
-                        initialWindowMaterial(layers, index));
+                    window[k] = initialWindowMaterial(
+                        layers, noise.index(x, minY + k - 3, z, layers.size())
+                    );
                 }
                 for (int y = minY; y < level.getMaxBuildHeight(); y++) {
                     target.set(x, y, z);
@@ -163,26 +159,23 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
                     }
                     // The current legacy tScan[3] owns both fallback stone
                     // replacement and cobble/mossy surface-rock identity.
-                    StoneLayerDefinition layer = window[3].layer();
-                    MaterialId currentWindowMaterial = window[3].material();
+                    StoneLayerDefinition layer = layers.get(
+                        noise.index(x, y, z, layers.size())
+                    );
+                    MaterialId currentWindowMaterial = window[3];
                     Boolean deepslateHost = hostFamily(host);
                     if (deepslateHost == null) {
                         if (host.is(net.minecraft.world.level.block.Blocks.COBBLESTONE)
                             || host.is(net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE)) {
+                            // The cobble-family replacement itself remains D093-deferred,
+                            // but every migrated entry has the corresponding legacy
+                            // cobble/mossy carrier, so L125-L143 also updated tLastRock.
                             indicatorRocks.markEligibleHost();
                             indicatorRocks.recordLayerRock(
                                 StoneLayerIndicatorRockPlacement.surfaceMaterial(
                                     layer, currentWindowMaterial
                                 )
                             );
-                            var kind = host.is(net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE)
-                                ? StoneLayerFallbackTargets.Kind.MOSSY : StoneLayerFallbackTargets.Kind.COBBLE;
-                            Block replacement = resolveLayerFallbackBlock(window[3], false, kind);
-                            if (replacement != null && replacement != host.getBlock()
-                                && level.ensureCanWrite(target)
-                                && level.setBlock(target, replacement.defaultBlockState(), Block.UPDATE_CLIENTS)) {
-                                replaced = true;
-                            }
                         } else if (host.isSolidRender(level, target)) {
                             indicatorRocks.markOpaqueGround(
                                 StoneLayerIndicatorRockPlacement.isEligibleOpaqueGround(host)
@@ -203,34 +196,22 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
                     );
                     int blockY = y;
                     StoneLayerBlockOrchestrator.Outcome outcome =
-                        StoneLayerBlockOrchestrator.placeWindow(
+                        StoneLayerBlockOrchestrator.place(
                             layer,
                             window,
                             x, blockY, z,
                             randomSmallGemGate,
                             randomSmallGemCandidates,
-                            () -> StoneLayerOreSelector.selectWindow(
+                            () -> StoneLayerOreSelector.select(
                                 deepslateOreSites,
-                                window,
-                                context.config().settings().inlineSites(layer),
+                                window[0], window[1], window[5], window[6],
+                                layer.inlineSites(),
                                 blockY,
                                 group -> biome.is(BIOME_GROUP_TAGS.get(group)),
                                 featureRandom,
-                                new StoneLayerOreSelector.OrePlacement() {
-                                    @Override
-                                    public boolean place(MaterialId material, boolean small) {
-                                        return placeOre(level, target, window[3], deepslateHost, material, small);
-                                    }
-
-                                    @Override
-                                    public boolean place(StoneLayerOreSite site, boolean small) {
-                                        if (site.explicitBlock().isPresent()) {
-                                            return placeExplicitOre(level, target, site.explicitBlock().get());
-                                        }
-                                        return place(site.material(), small);
-                                    }
-                                },
-                                context.config().settings()
+                                (material, small) -> placeOre(
+                                    resolver, level, target, host, material, small
+                                )
                             ).map(choice -> {
                                 if (choice.generateIndicators()) {
                                     // Modern material ids are already canonical; they
@@ -241,7 +222,7 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
                                 return true;
                             }).orElse(false),
                             material -> placeOre(
-                                level, target, window[3], deepslateHost, material, true
+                                resolver, level, target, host, material, true
                             ),
                             () -> {
                                 indicatorRocks.recordLayerRock(
@@ -255,7 +236,7 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
                                 );
                             }
                         );
-                    if (outcome.changed()) {
+                    if (outcome == StoneLayerBlockOrchestrator.Outcome.STONE_REPLACED) {
                         replaced = true;
                     }
                     rollWindow(layers, noise, window, x, y, z);
@@ -313,7 +294,7 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
     private static void rollWindow(
         java.util.List<StoneLayerDefinition> layers,
         StoneLayerNoise noise,
-        StoneLayerWindow.Slot[] window,
+        MaterialId[] window,
         int x,
         int y,
         int z
@@ -323,20 +304,20 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
         // Y+4 of the *next* block (tY+1).
         System.arraycopy(window, 1, window, 0, 6);
         int candidateY = y + 4;
-        int index = noise.index(x, candidateY, z, layers.size());
-        window[6] = new StoneLayerWindow.Slot(layers.get(index),
-            rollingWindowMaterial(layers, index, candidateY));
+        window[6] = rollingWindowMaterial(
+            layers, noise.index(x, candidateY, z, layers.size()), candidateY
+        );
     }
 
     private static boolean placeOre(
+        OreBlockResolver resolver,
         WorldGenLevel level,
         BlockPos target,
-        StoneLayerWindow.Slot current,
-        boolean deep,
+        BlockState host,
         MaterialId material,
         boolean small
     ) {
-        Optional<BlockState> state = StoneLayerOreBlockResolver.resolve(current, deep, material, small);
+        Optional<BlockState> state = resolveOreTarget(resolver, host, material, small);
         if (state.isEmpty()) {
             // Legacy placeBlock failure (missing (stone, material) ore
             // family): fall through to the next site.
@@ -346,14 +327,21 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
             && level.setBlock(target, state.get(), Block.UPDATE_CLIENTS);
     }
 
-    private static boolean placeExplicitOre(WorldGenLevel level, BlockPos target, NamespacedId id) {
-        if (!org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy.STONE_LAYER_EXPLICIT_TARGETS.contains(id)) {
-            return false;
+    /** Production-used host/small-lane resolver, exposed package-locally for exact tests. */
+    static Optional<BlockState> resolveOreTarget(
+        OreBlockResolver resolver,
+        BlockState host,
+        MaterialId material,
+        boolean small
+    ) {
+        var hostRock = OreBlockResolver.classifyHost(host).orElse(null);
+        if (hostRock == null) {
+            return Optional.empty();
         }
-        Block block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
-            ResourceLocation.fromNamespaceAndPath(id.namespace(), id.path()));
-        return level.ensureCanWrite(target)
-            && level.setBlock(target, block.defaultBlockState(), Block.UPDATE_CLIENTS);
+        Optional<BlockState> state = small
+            ? resolver.resolveSmall(material, hostRock)
+            : resolver.resolve(material, hostRock);
+        return state.filter(candidate -> candidate.getBlock() != host.getBlock());
     }
 
     private static boolean replaceLayerStone(
@@ -381,14 +369,6 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
         MaterialId currentWindowMaterial
     ) {
         return deepslateHost || StoneLayerNoDeepSubstitution.isDeepslate(currentWindowMaterial);
-    }
-
-    /** Production-used target resolver for ordinary and mNoDeep layers. */
-    static Block resolveLayerFallbackBlock(
-        org.gt6modern.core.worldgen.StoneLayerWindow.Slot current,
-        boolean deep, org.gt6modern.core.worldgen.StoneLayerFallbackTargets.Kind kind
-    ) {
-        return lookupBlock(org.gt6modern.core.worldgen.StoneLayerFallbackTargets.target(current, deep, kind));
     }
 
     /** Production-used target resolver for ordinary and mNoDeep layers. */
@@ -454,18 +434,6 @@ public final class Gt6StoneLayerFeature extends Feature<StoneLayerConfiguration>
     }
 
     private static Block lookupBlock(NamespacedId id) {
-        if (id.toString().equals("minecraft:stone")) {
-            return net.minecraft.world.level.block.Blocks.STONE;
-        }
-        if (id.toString().equals("minecraft:deepslate")) {
-            return net.minecraft.world.level.block.Blocks.DEEPSLATE;
-        }
-        if (id.toString().equals("minecraft:cobblestone")) {
-            return net.minecraft.world.level.block.Blocks.COBBLESTONE;
-        }
-        if (id.toString().equals("minecraft:mossy_cobblestone")) {
-            return net.minecraft.world.level.block.Blocks.MOSSY_COBBLESTONE;
-        }
         ResourceLocation location = ResourceLocation.fromNamespaceAndPath(
             id.namespace(), id.path()
         );

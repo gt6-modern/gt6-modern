@@ -44,7 +44,6 @@ public final class Gt6Client {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(Gt6Menus.KINETIC_CRUSHER.get(), CrusherScreen::new);
-        event.register(Gt6Menus.BUMBLIARY.get(), org.gt6modern.neoforge.block.BumbliaryScreen::new);
     }
 
     private static void bindCellModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {

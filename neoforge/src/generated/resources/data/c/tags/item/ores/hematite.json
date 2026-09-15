@@ -2,23 +2,6 @@
   "values": [
     "gt6modern:hematite_ore",
     "gt6modern:deepslate_hematite_ore",
-    "gt6modern:netherrack_hematite_ore",
-    "gt6modern:stone_layer_stone__hematite_ore",
-    "gt6modern:stone_layer_deepslate_stone__hematite_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__hematite_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__hematite_ore",
-    "gt6modern:stone_layer_deepslate_basalt__hematite_ore",
-    "gt6modern:stone_layer_deepslate_andesite__hematite_ore",
-    "gt6modern:stone_layer_deepslate_marble__hematite_ore",
-    "gt6modern:stone_layer_deepslate_limestone__hematite_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__hematite_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__hematite_ore",
-    "gt6modern:stone_layer_deepslate_granite__hematite_ore",
-    "gt6modern:stone_layer_deepslate_diorite__hematite_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__hematite_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__hematite_ore",
-    "gt6modern:stone_layer_deepslate_shale__hematite_ore",
-    "gt6modern:stone_layer_deepslate_slate__hematite_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__hematite_ore"
+    "gt6modern:netherrack_hematite_ore"
   ]
 }

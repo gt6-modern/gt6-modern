@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "seed": 602214076000,
+  "configuration_digest": "c68817bebff9b7b1403589b77293acecd5c173759b16efba6b41111c07143989",
+  "first_deterministic_digest": "1635cd358163f3232be911048ac9adcaa2f40a74a693520de59a4bdbfd7ee3a9",
+  "second_deterministic_digest": "1635cd358163f3232be911048ac9adcaa2f40a74a693520de59a4bdbfd7ee3a9",
+  "exact_digest_match": true,
+  "total_delta": 0,
+  "total_relative_delta": 0.0,
+  "maximum_bucket_delta": 0,
+  "chunk_count": 169,
+  "vanilla_tracked_ore_blocks": 0,
+  "gt6_ore_blocks": 3548,
+  "spring_fluid_body_blocks": 0,
+  "decor_blocks": 0,
+  "surface_rock_count": 0,
+  "first_surface_rock_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "second_surface_rock_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "first_performance": {
+    "generation_elapsed_ms": 11528.7774,
+    "scan_elapsed_ms": 279.0257,
+    "maximum_chunk_elapsed_ms": 1285.858
+  },
+  "second_performance": {
+    "generation_elapsed_ms": 11529.7906,
+    "scan_elapsed_ms": 362.0889,
+    "maximum_chunk_elapsed_ms": 1310.6183
+  },
+  "mode": "gt6_replacement",
+  "dimension": "minecraft:the_nether"
+}

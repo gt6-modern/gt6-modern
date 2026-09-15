@@ -2,8 +2,6 @@
   "values": [
     "gt6modern:pinalite_ore",
     "gt6modern:deepslate_pinalite_ore",
-    "gt6modern:gravel_pinalite_ore",
-    "gt6modern:sand_pinalite_ore",
     "gt6modern:netherrack_pinalite_ore"
   ]
 }

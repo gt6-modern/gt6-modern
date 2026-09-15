@@ -4,24 +4,6 @@
     "gt6modern:deepslate_small_copper_ore",
     "gt6modern:gravel_small_copper_ore",
     "gt6modern:sand_small_copper_ore",
-    "gt6modern:netherrack_small_copper_ore",
-    "gt6modern:stone_layer_stone__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_stone__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_basalt__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_andesite__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_marble__copper_small_ore",
-    "gt6modern:stone_layer_limestone__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_limestone__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_granite__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_diorite__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_shale__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_slate__copper_small_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__copper_small_ore"
+    "gt6modern:netherrack_small_copper_ore"
   ]
 }

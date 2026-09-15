@@ -3,18 +3,6 @@
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "energyFamilies": [
     {
-      "id": "gt6modern:cryo",
-      "symbol": "CU",
-      "sizeMeaning": "IRRELEVANT",
-      "amountMeaning": "COLD",
-      "negativeAllowed": false,
-      "sizeIrrelevant": true,
-      "alternating": false,
-      "exploding": false,
-      "kinetic": false,
-      "sourceLine": 108
-    },
-    {
       "id": "gt6modern:electricity",
       "symbol": "EU",
       "sizeMeaning": "VOLTAGE",
@@ -25,18 +13,6 @@
       "exploding": true,
       "kinetic": false,
       "sourceLine": 137
-    },
-    {
-      "id": "gt6modern:light",
-      "symbol": "LU",
-      "sizeMeaning": "BEAM_STRENGTH",
-      "amountMeaning": "FREQUENCY",
-      "negativeAllowed": false,
-      "sizeIrrelevant": false,
-      "alternating": false,
-      "exploding": true,
-      "kinetic": false,
-      "sourceLine": 116
     },
     {
       "id": "gt6modern:kinetic_rotation",
@@ -73,18 +49,6 @@
       "exploding": true,
       "kinetic": false,
       "sourceLine": 170
-    },
-    {
-      "id": "gt6modern:vis_ignis",
-      "symbol": "VIS_IGNIS",
-      "sizeMeaning": "IRRELEVANT",
-      "amountMeaning": "MILLI_VIS",
-      "negativeAllowed": false,
-      "sizeIrrelevant": true,
-      "alternating": false,
-      "exploding": false,
-      "kinetic": false,
-      "sourceLine": 186
     }
   ],
   "transportDefinitions": [

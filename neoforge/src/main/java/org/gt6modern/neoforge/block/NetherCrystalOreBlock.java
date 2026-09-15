@@ -1,26 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
-
-import org.gt6modern.core.Gt6ModernCore;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.Codec;
-
 import java.util.List;
 import net.minecraft.core.BlockPos;
-
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
-
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
-
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.LevelAccessor;
-
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -63,7 +55,7 @@ public final class NetherCrystalOreBlock extends Block {
     public String material() { return material; }
     private static NetherCrystalOreBlock registered(String material) {
         var supplier = org.gt6modern.neoforge.registration.Gt6Blocks.netherCrystalBlocks().get(
-            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "nether_crystal_" + material));
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", "nether_crystal_" + material));
         if (supplier == null || !(supplier.get() instanceof NetherCrystalOreBlock crystal)) {
             throw new IllegalArgumentException("Unknown Nether crystal material: " + material);
         }

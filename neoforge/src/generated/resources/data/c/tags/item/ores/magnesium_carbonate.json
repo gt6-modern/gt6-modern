@@ -1,25 +1,6 @@
 {
   "values": [
     "gt6modern:magnesium_carbonate_ore",
-    "gt6modern:deepslate_magnesium_carbonate_ore",
-    "gt6modern:gravel_magnesium_carbonate_ore",
-    "gt6modern:sand_magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_stone__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_komatiite__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_basalt__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_andesite__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_marble__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_limestone__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_granite__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_diorite__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_shale__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_slate__magnesium_carbonate_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__magnesium_carbonate_ore"
+    "gt6modern:deepslate_magnesium_carbonate_ore"
   ]
 }

@@ -33,10 +33,9 @@ class ChemFluidRecipeBatchTest {
 
     @Test
     void generatedCatalogContainsTheReviewedChemFoodAndPotionsFluidSlices() {
-        // 23 chemistry/fluid + 4 P12-F03 Distillery distilled-water + 99 T128 Potions
-        // + 1 T128 Food L742 + 4 P12-F03 Drying water-family reviewed fluid recipes.
-        assertEquals(135, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(136, StarterFluidProcessingRecipes.all().size());
+        // 23 chemistry/fluid + 99 T128 Potions + 1 T128 Food L742 reviewed fluid recipes.
+        assertEquals(129, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(130, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -59,7 +58,6 @@ class ChemFluidRecipeBatchTest {
             if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.SMELTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.DRYING)
-                || recipe.recipeMapId().equals(StarterRecipeMaps.DISTILLERY)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.STEAM_CRACKING)) {
                 assertEquals(StarterEnergyTypes.HEAT, recipe.requiredEnergy().energyType());
             } else if (recipe.recipeMapId().equals(StarterRecipeMaps.CENTRIFUGE)) {
@@ -319,37 +317,12 @@ class ChemFluidRecipeBatchTest {
             List.of(new FluidVolume(id("distilled_water"), 20)),
             geoDry.fluidOutputs()
         );
-
-        // L534-537: Distillery distilled-water slice, verbatim FL.make mB amounts at
-        // the same water-family ratios as the Drying slice (RM.Distillery registration).
-        FluidProcessingRecipe water = recipe("distillery/water_to_distilled");
-        assertEquals(StarterRecipeMaps.DISTILLERY, water.recipeMapId());
-        assertEquals(16, water.durationTicks());
-        assertEquals(16, water.requiredEnergy().unitsPerTick());
-        assertEquals(StarterEnergyTypes.HEAT, water.requiredEnergy().energyType());
-        assertEquals(List.of(new FluidVolume(FluidId.parse("minecraft:water"), 10)), water.fluidInputs());
-        assertEquals(
-            List.of(new FluidVolume(id("distilled_water"), 8)),
-            water.fluidOutputs()
-        );
-        FluidProcessingRecipe geoDistill = recipe("distillery/watergeothermal_to_distilled");
-        assertEquals(List.of(new FluidVolume(id("watergeothermal"), 25)), geoDistill.fluidInputs());
-        assertEquals(
-            List.of(new FluidVolume(id("distilled_water"), 20)),
-            geoDistill.fluidOutputs()
-        );
-        assertEquals(16, geoDistill.durationTicks());
-        assertEquals(16, geoDistill.requiredEnergy().unitsPerTick());
-        assertEquals(8, recipe("distillery/spectral_dew_to_distilled")
-            .fluidOutputs().getFirst().amountMb());
-        assertEquals(8, recipe("distillery/potion_mineralwater_to_distilled")
-            .fluidOutputs().getFirst().amountMb());
     }
 
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(136, index.size());
+        assertEquals(130, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));
@@ -367,11 +340,6 @@ class ChemFluidRecipeBatchTest {
     }
 
     private static void assertKnownFluid(FluidId fluidId, FluidProcessingRecipe recipe) {
-        // D143: vanilla minecraft:water is a platform runtime fluid outside the
-        // T127C catalog; the recipe runtime resolves it at consumption time.
-        if ("minecraft:water".equals(fluidId.toString())) {
-            return;
-        }
         assertTrue(
             FLUIDS.get(fluidId).isPresent(),
             "fluid missing from the complete T127C catalog: " + fluidId

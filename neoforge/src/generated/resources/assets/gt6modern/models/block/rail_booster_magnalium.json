@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "gt6modern:block/world/rail_booster_magnalium"
+    "all": "minecraft:block/stone"
   }
 }

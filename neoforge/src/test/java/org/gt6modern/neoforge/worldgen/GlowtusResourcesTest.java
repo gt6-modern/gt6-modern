@@ -31,7 +31,7 @@ import org.gt6modern.neoforge.block.GlowtusBlock;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
-/** D140 restores source lily geometry while retaining every D109 exact CC0 texture lock. */
+/** Resource and runtime lock for the D109 16-meta Glowtus rendering contract. */
 class GlowtusResourcesTest {
 
     @BeforeAll
@@ -64,7 +64,7 @@ class GlowtusResourcesTest {
     );
 
     @Test
-    void allSixteenStatesEmitFullLightAndRetainSourceThinLilyCollision() {
+    void allSixteenStatesEmitFullLightAndRemainAquaticNonColliding() {
         GlowtusBlock glowtus = (GlowtusBlock) Gt6Blocks.decorBlocks().get(
             ResourceLocation.fromNamespaceAndPath("gt6modern", "glowtus")
         ).get();
@@ -72,7 +72,7 @@ class GlowtusResourcesTest {
         for (int variant = 0; variant < COLORS.size(); variant++) {
             var state = glowtus.defaultBlockState().setValue(GlowtusBlock.VARIANT, variant);
             assertEquals(15, state.getLightEmission());
-            assertEquals(1.0 / 64, state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).bounds().getYsize());
+            assertTrue(state.getCollisionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO).isEmpty());
         }
     }
 
@@ -135,29 +135,12 @@ class GlowtusResourcesTest {
             assertEquals("gt6modern:block/glowtus_" + color,
                 variants.getAsJsonObject("variant=" + variant).get("model").getAsString());
             JsonObject model = parse(assets.resolve("models/block/glowtus_" + color + ".json"));
+            assertEquals("minecraft:block/cross", model.get("parent").getAsString());
             assertEquals("gt6modern:block/glowtus/" + color,
-                model.getAsJsonObject("textures").get("all").getAsString());
-            assertEquals("minecraft:cutout", model.get("render_type").getAsString());
-            assertEquals("#all", model.getAsJsonObject("textures").get("particle").getAsString(), "lily particle must resolve to its real color texture");
-            var element = model.getAsJsonArray("elements").get(0).getAsJsonObject();
-            assertEquals(0.25, element.getAsJsonArray("to").get(1).getAsDouble());
-            assertEquals(Set.of("up", "down"), element.getAsJsonObject("faces").keySet());
+                model.getAsJsonObject("textures").get("cross").getAsString());
         }
         assertEquals("gt6modern:block/glowtus_black",
             parse(assets.resolve("models/item/glowtus.json")).get("parent").getAsString());
-        var overrides = parse(assets.resolve("models/item/glowtus.json")).getAsJsonArray("overrides");
-        assertEquals(16, overrides.size());
-        for (int color = 0; color < 16; color++) {
-            assertEquals(color, overrides.get(color).getAsJsonObject().getAsJsonObject("predicate").get("custom_model_data").getAsInt());
-            assertEquals("gt6modern:block/glowtus_" + COLORS.get(color), overrides.get(color).getAsJsonObject().get("model").getAsString());
-        }
-        try (var models = Files.list(assets.resolve("models/block/tree"))) {
-            for (var file : models.filter(path -> path.getFileName().toString().startsWith("stick_")).toList()) {
-                var textures = parse(file).getAsJsonObject("textures");
-                assertEquals("minecraft:block/oak_log", textures.get("all").getAsString());
-                assertEquals("#all", textures.get("particle").getAsString(), "stick particle must resolve to the real oak texture");
-            }
-        }
     }
 
     private static Set<String> pngNames(Path directory) throws IOException {

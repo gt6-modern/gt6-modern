@@ -288,15 +288,11 @@ public final class BasicProcessingMachineRuntime {
             config, recipe, fluids.semanticInputs()
         );
         for (int batch = maximum; batch >= 1; batch--) {
-            List<MaterialFormStack> itemOutputs =
-                BasicProcessingPlanner.potentialItemOutputs(recipe, batch);
             List<FluidVolume> fluidOutputs =
                 BasicProcessingPlanner.potentialFluidOutputs(recipe, batch);
-            if (!inventory.outputsFit(itemOutputs) || !fluids.outputsFit(fluidOutputs)) {
-                continue;
-            }
+            if (!fluids.outputsFit(fluidOutputs)) continue;
             BasicProcessingPlan plan = BasicProcessingPlanner.plan(
-                config, recipe, fluids.semanticInputs(), batch, chanceRoll
+                config, recipe, fluids.semanticInputs(), batch
             );
             fluids.consumeInputsExact(plan.consumedFluidInputs());
             processing.start(plan);

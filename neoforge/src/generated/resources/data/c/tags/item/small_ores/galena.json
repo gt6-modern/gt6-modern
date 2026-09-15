@@ -4,23 +4,6 @@
     "gt6modern:deepslate_small_galena_ore",
     "gt6modern:gravel_small_galena_ore",
     "gt6modern:sand_small_galena_ore",
-    "gt6modern:netherrack_small_galena_ore",
-    "gt6modern:stone_layer_deepslate_stone__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_basalt__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_andesite__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_marble__galena_small_ore",
-    "gt6modern:stone_layer_limestone__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_limestone__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_granite__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_diorite__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_shale__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_slate__galena_small_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__galena_small_ore"
+    "gt6modern:netherrack_small_galena_ore"
   ]
 }

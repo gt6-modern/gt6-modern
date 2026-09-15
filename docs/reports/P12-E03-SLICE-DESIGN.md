@@ -45,7 +45,7 @@ legacy 单方块处理机的统一行为基类是 `gregapi/tileentity/machines/M
 - 能耗/时长：`mEUt < 0` 为发电类（`mOutputEnergy=-mEUt`，`mMaxProgress=duration`）；否则 `mMinEnergy = mEUt * tMaxProcessCount`（非 parallelDuration；TU 例外不乘），`mMaxProgress = mMinEnergy * duration / efficiency`（L761–772）。
 - Cheap overclocking：`!mCheapOverclocking` 时，若 `mMinEnergy < mInputMin`，反复 `mMinEnergy *= 4; mMaxProgress *= 2`（L773）——这是「供电不足时隐式降速 4x 能耗 2x 时长」的补偿，现代实现未复刻（D129 已记为有意差异）。
 - 停机：软锤重置清空进度/产物缓冲（L366–372）；`mStopped` 时拒绝能量注入（L490）；`doInactive` 且 `CONSTANT_ENERGY` 时进度清零（L894）。
-- 点火类（`mRequiresIgnition`，如 BurnMixer；Smelter 不点火、走 cheap overclocking 档）：需 `TOOL_igniter` 点燃（`mIgnited=40`）或已 active 才 apply 配方（L724/737、L373–379）。点火注册仅 BurnMixer（`Loader_MultiTileEntities` L1595–1598）与 Coke Oven（多方块，L1193）。
+- 点火类（`mRequiresIgnition`，如 Smelter）：需 `TOOL_igniter` 点燃（`mIgnited=40`）或已 active 才 apply 配方（L724/737、L373–379）。
 
 ### 1.5 库存/自动化/持久化（平台面）
 

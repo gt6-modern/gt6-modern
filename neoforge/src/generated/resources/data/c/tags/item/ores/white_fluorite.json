@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:white_fluorite_ore",
-    "gt6modern:deepslate_white_fluorite_ore",
-    "gt6modern:stone_layer_basalt__white_fluorite_ore",
-    "gt6modern:stone_layer_deepslate_basalt__white_fluorite_ore"
+    "gt6modern:deepslate_white_fluorite_ore"
   ]
 }

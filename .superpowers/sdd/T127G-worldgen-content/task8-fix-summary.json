@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "seed": 602214076000,
+  "configuration_digest": "2e6f3b0f3a030334ae5db0af014d4161a56b2e6bf528c3f57df338b4eb544103",
+  "first_deterministic_digest": "95f28bbf8b8cbec477898261be28c8afe83264ad3d8d0c7435c047796f37a0bb",
+  "second_deterministic_digest": "95f28bbf8b8cbec477898261be28c8afe83264ad3d8d0c7435c047796f37a0bb",
+  "exact_digest_match": true,
+  "total_delta": 0,
+  "total_relative_delta": 0.0,
+  "maximum_bucket_delta": 0,
+  "chunk_count": 169,
+  "vanilla_tracked_ore_blocks": 0,
+  "gt6_ore_blocks": 231121,
+  "surface_rock_count": 59,
+  "first_surface_rock_digest": "fbe375d659b8781d800e64feff9028a60cbaa239661896057b4b0ea64c9c423e",
+  "second_surface_rock_digest": "fbe375d659b8781d800e64feff9028a60cbaa239661896057b4b0ea64c9c423e",
+  "first_performance": {
+    "generation_elapsed_ms": 26369.3875,
+    "scan_elapsed_ms": 607.0473,
+    "maximum_chunk_elapsed_ms": 1858.2409
+  },
+  "second_performance": {
+    "generation_elapsed_ms": 26470.1466,
+    "scan_elapsed_ms": 609.9034,
+    "maximum_chunk_elapsed_ms": 1814.8511
+  },
+  "mode": "gt6_replacement"
+}

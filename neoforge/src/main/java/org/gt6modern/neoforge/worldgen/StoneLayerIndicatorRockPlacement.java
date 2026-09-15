@@ -54,9 +54,6 @@ final class StoneLayerIndicatorRockPlacement {
         if (StoneLayerNoDeepSubstitution.isDeepslate(currentWindowMaterial)) {
             return StoneLayerNoDeepSubstitution.DEEPSLATE;
         }
-        if (layer.stoneBlock().toString().equals("minecraft:stone")) {
-            return MaterialId.gt6Modern("stone");
-        }
         return new MaterialId(layer.stoneBlock());
     }
 

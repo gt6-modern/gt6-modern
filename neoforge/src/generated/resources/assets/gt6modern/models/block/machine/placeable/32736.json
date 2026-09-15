@@ -1,3 +1,6 @@
 {
-  "parent": "gt6modern:block/tree/sapbag_empty"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/iron_block"
+  }
 }

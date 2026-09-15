@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:sylvite_ore",
-    "gt6modern:deepslate_sylvite_ore",
-    "gt6modern:gravel_sylvite_ore",
-    "gt6modern:sand_sylvite_ore"
+    "gt6modern:deepslate_sylvite_ore"
   ]
 }

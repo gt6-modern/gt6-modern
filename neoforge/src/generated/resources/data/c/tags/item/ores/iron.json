@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:iron_ore",
-    "gt6modern:deepslate_iron_ore",
-    "gt6modern:gravel_iron_ore",
-    "gt6modern:sand_iron_ore"
+    "gt6modern:deepslate_iron_ore"
   ]
 }

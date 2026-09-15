@@ -18,28 +18,20 @@ public final class ProcessingRecipeManager {
     }
 
     public List<ProcessingRecipe> recipes() {
-        synchronized (ProcessingRecipePublication.LOCK) { return state.recipes(); }
+        return state.recipes();
     }
 
     public RecipeIndex index() {
-        synchronized (ProcessingRecipePublication.LOCK) { return state.index(); }
+        return state.index();
     }
 
     void replace(Collection<ProcessingRecipe> recipes) {
-        publish(prepare(recipes));
-    }
-
-    static State prepare(Collection<ProcessingRecipe> recipes) {
         List<ProcessingRecipe> sorted = recipes.stream()
             .sorted(Comparator.comparing(ProcessingRecipe::id))
             .toList();
-        return new State(sorted, new RecipeIndex(sorted));
+        state = new State(sorted, new RecipeIndex(sorted));
     }
 
-    void publish(State prepared) {
-        synchronized (ProcessingRecipePublication.LOCK) { state = prepared; }
-    }
-
-    record State(List<ProcessingRecipe> recipes, RecipeIndex index) {
+    private record State(List<ProcessingRecipe> recipes, RecipeIndex index) {
     }
 }

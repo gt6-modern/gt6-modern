@@ -4,23 +4,6 @@
     "gt6modern:deepslate_small_sphalerite_ore",
     "gt6modern:gravel_small_sphalerite_ore",
     "gt6modern:sand_small_sphalerite_ore",
-    "gt6modern:netherrack_small_sphalerite_ore",
-    "gt6modern:stone_layer_deepslate_stone__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_basalt__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_andesite__sphalerite_small_ore",
-    "gt6modern:stone_layer_marble__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_marble__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_limestone__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_granite__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_diorite__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_shale__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_slate__sphalerite_small_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__sphalerite_small_ore"
+    "gt6modern:netherrack_small_sphalerite_ore"
   ]
 }

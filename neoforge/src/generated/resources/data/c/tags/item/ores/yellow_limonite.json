@@ -1,23 +1,6 @@
 {
   "values": [
     "gt6modern:yellow_limonite_ore",
-    "gt6modern:deepslate_yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_stone__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_basalt__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_andesite__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_marble__yellow_limonite_ore",
-    "gt6modern:stone_layer_limestone__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_limestone__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_granite__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_diorite__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_shale__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_slate__yellow_limonite_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__yellow_limonite_ore"
+    "gt6modern:deepslate_yellow_limonite_ore"
   ]
 }

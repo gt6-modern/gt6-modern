@@ -1,8 +1,6 @@
 {
   "values": [
     "gt6modern:milky_quartz_ore",
-    "gt6modern:deepslate_milky_quartz_ore",
-    "gt6modern:gravel_milky_quartz_ore",
-    "gt6modern:sand_milky_quartz_ore"
+    "gt6modern:deepslate_milky_quartz_ore"
   ]
 }

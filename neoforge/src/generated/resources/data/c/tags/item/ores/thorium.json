@@ -1,24 +1,6 @@
 {
   "values": [
     "gt6modern:thorium_ore",
-    "gt6modern:deepslate_thorium_ore",
-    "gt6modern:gravel_thorium_ore",
-    "gt6modern:sand_thorium_ore",
-    "gt6modern:stone_layer_deepslate_stone__thorium_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__thorium_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__thorium_ore",
-    "gt6modern:stone_layer_deepslate_basalt__thorium_ore",
-    "gt6modern:stone_layer_deepslate_andesite__thorium_ore",
-    "gt6modern:stone_layer_deepslate_marble__thorium_ore",
-    "gt6modern:stone_layer_deepslate_limestone__thorium_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__thorium_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__thorium_ore",
-    "gt6modern:stone_layer_deepslate_granite__thorium_ore",
-    "gt6modern:stone_layer_deepslate_diorite__thorium_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__thorium_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__thorium_ore",
-    "gt6modern:stone_layer_deepslate_shale__thorium_ore",
-    "gt6modern:stone_layer_deepslate_slate__thorium_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__thorium_ore"
+    "gt6modern:deepslate_thorium_ore"
   ]
 }

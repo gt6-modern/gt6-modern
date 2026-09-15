@@ -94,9 +94,6 @@ public final class Gt6LargeOreVeinFeature extends Feature<Gt6OreVeinFeatureConfi
             }
 
             BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-            if (serverLevel.dimension().equals(net.minecraft.world.level.Level.OVERWORLD)) {
-                placed[0] |= LargeOreVeinIndicators.place(level, planned.get(), currentChunk);
-            }
             planned.get().forEachAttemptInChunk(
                 currentChunk.x,
                 currentChunk.z,

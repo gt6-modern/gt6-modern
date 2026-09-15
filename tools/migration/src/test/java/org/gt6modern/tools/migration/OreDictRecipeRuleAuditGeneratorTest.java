@@ -23,7 +23,7 @@ class OreDictRecipeRuleAuditGeneratorTest {
     private static final Set<Integer> WATER_LOOP_LINES = Set.of(
         105, 124, 132, 141, 150, 159, 189
     );
-    private static final Set<Integer> EXTRACTED_MULTI_INPUT_LINES = Set.of(107, 108, 116, 117);
+    private static final Set<Integer> NO_CATALOG_LINES = Set.of(107, 108, 116, 117);
 
     @Test
     void generationIsDeterministicAndMatchesTheTrackedAudit() throws IOException {
@@ -47,8 +47,8 @@ class OreDictRecipeRuleAuditGeneratorTest {
         JsonObject audit = generatedAudit();
         assertEquals(74, audit.get("sourceEntryCount").getAsInt());
         assertEquals(16, audit.get("listenerRuleCount").getAsInt());
-        assertEquals(74, audit.get("catalogCallCount").getAsInt());
-        assertEquals(0, audit.get("noCatalogExtractionCount").getAsInt());
+        assertEquals(70, audit.get("catalogCallCount").getAsInt());
+        assertEquals(4, audit.get("noCatalogExtractionCount").getAsInt());
         assertEquals(0, audit.get("runtimeRecipeCount").getAsInt());
         assertEquals(0, audit.get("readySourceEntryCount").getAsInt());
         assertEquals("NOT_ESTABLISHED", audit.get("legacyExpansionParity").getAsString());
@@ -84,9 +84,9 @@ class OreDictRecipeRuleAuditGeneratorTest {
         }
         assertEquals(74, entryKeys.size());
         assertEquals(ruleLines, entryLines);
-        assertEquals(67, buckets.get("listener-rule-expansion-pending"));
+        assertEquals(63, buckets.get("listener-rule-expansion-pending"));
         assertEquals(7, buckets.get("listener-water-expansion-pending"));
-        assertEquals(0, buckets.getOrDefault("multi-input-extraction-pending",0));
+        assertEquals(4, buckets.get("multi-input-extraction-pending"));
     }
 
     @Test
@@ -94,7 +94,6 @@ class OreDictRecipeRuleAuditGeneratorTest {
         JsonObject audit = generatedAudit();
         Set<Integer> water = new HashSet<>();
         Set<Integer> noCatalog = new HashSet<>();
-        Set<Integer> multiInput = new HashSet<>();
         for (var element : audit.getAsJsonArray("entries")) {
             JsonObject entry = element.getAsJsonObject();
             int line = entry.get("sourceLine").getAsInt();
@@ -102,19 +101,13 @@ class OreDictRecipeRuleAuditGeneratorTest {
                 case "loop-context" -> water.add(line);
                 case "not-extracted-addRecipeX" -> noCatalog.add(line);
                 case "dynamic-argument" -> {
-                    if (EXTRACTED_MULTI_INPUT_LINES.contains(line)) {
-                        multiInput.add(line);
-                        assertTrue(entry.get("evidence").getAsString().contains("RM.Loom"));
-                        assertTrue(entry.get("evidence").getAsString().contains("addRecipeX"));
-                        assertTrue(entry.get("sourceEntryKey").getAsString().contains("-"+line+"-c20-addrecipex-"));
-                    }
+                    // The remaining 63 calls retain the concrete listener event input.
                 }
                 default -> throw new AssertionError("Unexpected classification at line " + line);
             }
         }
         assertEquals(WATER_LOOP_LINES, water);
-        assertEquals(Set.of(), noCatalog);
-        assertEquals(EXTRACTED_MULTI_INPUT_LINES,multiInput);
+        assertEquals(NO_CATALOG_LINES, noCatalog);
         assertEquals("netherrack-rock-processing", ruleAt(audit, 91));
         assertEquals("generic-slime-processing", ruleAt(audit, 124));
         assertEquals("plank-processing", ruleAt(audit, 263));

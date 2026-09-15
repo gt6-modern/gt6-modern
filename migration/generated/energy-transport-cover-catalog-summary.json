@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-  "energyFamilyCount": 7,
+  "energyFamilyCount": 4,
   "transportDefinitionCount": 1096,
   "transportKinds": {
     "ELECTRIC_CABLE": 150,

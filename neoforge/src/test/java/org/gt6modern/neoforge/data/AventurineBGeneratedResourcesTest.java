@@ -16,19 +16,6 @@ import org.junit.jupiter.api.Test;
 
 /** Mutation-sensitive resource oracle for the isolated Aventurine-B batch. */
 class AventurineBGeneratedResourcesTest {
-    private static List<String> withLayerHosts(String material, List<String> ordinary) {
-        // Each of these source random gems is eligible on all sixteen physical
-        // normal/deep hosts; keep this independent of the production ID builder.
-        var expected = new java.util.ArrayList<>(ordinary);
-        for (String host : List.of("stone", "komatiite", "kimberlite", "basalt", "andesite",
-                "marble", "limestone", "granite_black", "granite_red", "granite", "diorite",
-                "greenschist", "blueschist", "shale", "slate", "quartzite")) {
-            expected.add("gt6modern:stone_layer_" + host + "__" + material + "_small_ore");
-            expected.add("gt6modern:stone_layer_deepslate_" + host + "__" + material + "_small_ore");
-        }
-        return expected;
-    }
-
     private static final Map<String, String> CHINESE = Map.of(
         "black_aventurine", "黑砂金石",
         "blue_aventurine", "蓝砂金石",
@@ -66,12 +53,12 @@ class AventurineBGeneratedResourcesTest {
 
             JsonObject tag = loadJson("/data/c/tags/item/small_ores/" + path + ".json");
             assertEquals(
-                withLayerHosts(path, List.of(
+                List.of(
                     "gt6modern:small_" + path + "_ore",
                     "gt6modern:deepslate_small_" + path + "_ore",
                     "gt6modern:gravel_small_" + path + "_ore",
                     "gt6modern:sand_small_" + path + "_ore"
-                )),
+                ),
                 tag.getAsJsonArray("values").asList().stream()
                     .map(element -> element.getAsString()).toList(),
                 path

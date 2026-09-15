@@ -1,7 +1,7 @@
 {
   "variants": {
     "axis=x": {
-      "model": "gt6modern:block/bluespruce_log_horizontal",
+      "model": "gt6modern:block/bluespruce_log_top",
       "x": 90,
       "y": 90
     },
@@ -9,7 +9,7 @@
       "model": "gt6modern:block/bluespruce_log"
     },
     "axis=z": {
-      "model": "gt6modern:block/bluespruce_log_horizontal",
+      "model": "gt6modern:block/bluespruce_log_top",
       "x": 90
     }
   }

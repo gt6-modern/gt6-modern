@@ -77,10 +77,6 @@ bash qa/run-acceptance.sh
 
 独立图形验收还会输出：
 
-- `neoforge/build/visual-qa/screenshots/01-machine-direction.png`
-- `neoforge/build/visual-qa/screenshots/02-wrong-side-feedback.png`
-- `neoforge/build/visual-qa/screenshots/03-rear-steam-input.png`
-- `neoforge/build/visual-qa/screenshots/04-crusher-ui.png`
 - `neoforge/build/visual-qa/screenshots/05-phase8-pipe-connections.png`
 - `neoforge/build/visual-qa/screenshots/06-phase9-redstone-emitter-cover.png`
 - `neoforge/build/visual-qa/screenshots/07-phase9-resource-filter-covers.png`
@@ -103,9 +99,6 @@ bash qa/run-acceptance.sh
 - `neoforge/build/visual-qa/report/t112-color-pixel-assertions.txt`
 - `neoforge/build/visual-qa/report/t127-bulk-material-inventory.txt`
 - `neoforge/build/visual-qa/report/summary.txt`
-- `neoforge/build/visual-qa/screenshots/t127h-family-<family>.png`（每视觉族一张，
-  由 `qa/derive-visual-families.js` 的 manifest 驱动，8 族清单见
-  `docs/reports/screenshots/visual-families-manifest.json`）
 
 截图来自 Xvfb 中真实运行的 1280×720 NeoForge 客户端，连接状态同时由
 RCON 读取服务器方块状态断言，不把后期绘制的示意图当作运行证据。
@@ -192,13 +185,6 @@ T112 先做动态渲染必要性审计：粉碎机已有真实资源动画，继
 bash qa/run-worldgen-audit.sh
 ```
 
-Windows 主机可用等价的 PowerShell 入口（相同的双跑流程与报告布局，
-默认经仓库 `gradlew.bat` 调用 Gradle，需要 pwsh 7+）：
-
-```powershell
-pwsh qa/run-worldgen-audit.ps1
-```
-
 它会在 `neoforge/build/worldgen-audit` 下创建两份全新主世界，默认使用种子
 `602214076000`，主动生成并扫描 X/Z 区块 64–76，共 169 个区块，统计
 Y=-64..319 内的原版与 GT6 目标矿石。脚本先生成完整范围，再统一扫描最终
@@ -227,19 +213,8 @@ T127G-W-F1 另要求地表岩石非零，且两次运行的坐标、载荷和独
 矿石摘要通过不能替代这条地表岩石证据。W-I2 以后可用
 `GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_nether` 和
 `GT6_WORLDGEN_AUDIT_CATALOG=gt6modern:nether_bedrock_ores` 审计下界；W-I3b
-把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 48
+把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 36
 个装饰 ID 由跨驱动精确集合测试锁定。
-
-两个驱动的比较与配置契约另由同一组完整夹具实际执行：
-
-```bash
-bash qa/test-worldgen-audit-driver-contract.sh
-```
-
-该轻量门覆盖 baseline 的 bucket/block-total 绝对下限与相对 ceil 边界、
-replacement 零容差、两轮配置摘要绑定、三维度配置文本/摘要及非法维度。
-它只伪造耗时的世界/服务器生成边界，不运行真实大世界采样；需要 Linux 上的
-`bash`、`perl`、`pwsh` 和 `sha256sum`，缺少任一工具都会失败而不是跳过。
 
 当前 W-I3b 固定窗口中，Overworld 两次摘要均为 `1e5c265f...`，统计
 353,587 个 GT6 矿石、3,336 个泉体、103,819 个装饰和 57 个地表岩石；

@@ -62,7 +62,6 @@ final class BronzeDrumFluidTank implements IFluidHandler {
         activeSession = new Object();
         return activeSession;
     }
-    synchronized boolean hasCapNozzleSession() { return activeSession != null; }
     synchronized int transactionFill(Object session, FluidStack stack, FluidAction action) {
         return activeSession != session ? 0 : fillLocked(stack, action);
     }
@@ -101,14 +100,6 @@ final class BronzeDrumFluidTank implements IFluidHandler {
             || !tag.contains(CONTENTS, Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Invalid bronze drum data");
         FluidStack restored = tag.getCompound(CONTENTS).isEmpty() ? FluidStack.EMPTY
             : FluidStack.parse(registries, tag.getCompound(CONTENTS)).orElseThrow();
-        Optional<CeramicJugFluid> classified = restored.isEmpty() ? Optional.empty() : classify(restored);
-        if (!restored.isEmpty() && classified.isEmpty()) throw new IllegalArgumentException("Disallowed bronze drum fluid");
-        state.restore(new BronzeDrumSnapshot(BronzeDrumSnapshot.CURRENT_SCHEMA_VERSION, classified));
-        identity = restored.isEmpty() ? FluidStack.EMPTY : restored.copyWithAmount(1);
-    }
-
-    synchronized void loadPortable(FluidStack restored) {
-        if (activeSession != null) throw new IllegalStateException("Bronze drum session is active");
         Optional<CeramicJugFluid> classified = restored.isEmpty() ? Optional.empty() : classify(restored);
         if (!restored.isEmpty() && classified.isEmpty()) throw new IllegalArgumentException("Disallowed bronze drum fluid");
         state.restore(new BronzeDrumSnapshot(BronzeDrumSnapshot.CURRENT_SCHEMA_VERSION, classified));

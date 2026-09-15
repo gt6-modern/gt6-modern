@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 240,
-  "progressionModeledRecipeTotal": 195,
+  "migratedRecipeTotal": 200,
+  "progressionModeledRecipeTotal": 155,
   "runtimeCarrierCount": 1,
   "runtimeRuleCount": 45,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 191,
+  "unreachableRecipeCount": 151,
   "progressionUnmodeledRuntimeRuleCount": 45,
   "assumptions": {
     "initialItems": {
@@ -30,11 +30,11 @@
     }
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 218,
-    "unreachable-producers": 72
+    "no-producer": 175,
+    "unreachable-producers": 47
   },
   "deadEndCount": 5,
-  "cycleCount": 1,
+  "cycleCount": 0,
   "recipes": {
     "crusher/copper_ore": {
       "batch": "batch-002-ore-processing",
@@ -134,22 +134,6 @@
           "input": "fluid:gt6modern:hydrogen",
           "status": "unreachable-producers",
           "producerRecipes": [
-            "electrolyzer/distilled_water",
-            "electrolyzer/potion_mineralwater",
-            "electrolyzer/spectral_dew",
-            "electrolyzer/watergeothermal",
-            "mixer/lithium_to_lithium_hydroxide_gt6modern_distilled_water",
-            "mixer/lithium_to_lithium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/lithium_to_lithium_hydroxide_gt6modern_spectral_dew",
-            "mixer/lithium_to_lithium_hydroxide_minecraft_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_spectral_dew",
-            "mixer/potassium_to_potassium_hydroxide_minecraft_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_spectral_dew",
-            "mixer/sodium_to_sodium_hydroxide_minecraft_water",
             "steam_cracking/butane",
             "steam_cracking/propane"
           ]
@@ -171,22 +155,6 @@
           "input": "fluid:gt6modern:hydrogen",
           "status": "unreachable-producers",
           "producerRecipes": [
-            "electrolyzer/distilled_water",
-            "electrolyzer/potion_mineralwater",
-            "electrolyzer/spectral_dew",
-            "electrolyzer/watergeothermal",
-            "mixer/lithium_to_lithium_hydroxide_gt6modern_distilled_water",
-            "mixer/lithium_to_lithium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/lithium_to_lithium_hydroxide_gt6modern_spectral_dew",
-            "mixer/lithium_to_lithium_hydroxide_minecraft_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_spectral_dew",
-            "mixer/potassium_to_potassium_hydroxide_minecraft_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_spectral_dew",
-            "mixer/sodium_to_sodium_hydroxide_minecraft_water",
             "steam_cracking/butane",
             "steam_cracking/propane"
           ]
@@ -426,15 +394,8 @@
         },
         {
           "input": "fluid:gt6modern:oxygen",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "electrolyzer/distilled_water",
-            "electrolyzer/heavy_water",
-            "electrolyzer/potion_mineralwater",
-            "electrolyzer/spectral_dew",
-            "electrolyzer/tritiated_water",
-            "electrolyzer/watergeothermal"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         }
       ]
     },
@@ -587,13 +548,8 @@
         },
         {
           "input": "item:potassium_hydroxide/dust",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_spectral_dew",
-            "mixer/potassium_to_potassium_hydroxide_minecraft_water"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         },
         {
           "input": "fluid:gt6modern:steam",
@@ -615,13 +571,8 @@
         },
         {
           "input": "item:potassium_hydroxide/dust",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_spectral_dew",
-            "mixer/potassium_to_potassium_hydroxide_minecraft_water"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         },
         {
           "input": "fluid:gt6modern:steam",
@@ -643,13 +594,8 @@
         },
         {
           "input": "item:potassium_hydroxide/dust",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/potassium_to_potassium_hydroxide_gt6modern_spectral_dew",
-            "mixer/potassium_to_potassium_hydroxide_minecraft_water"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         },
         {
           "input": "fluid:gt6modern:steam",
@@ -740,13 +686,8 @@
         },
         {
           "input": "item:sodium_hydroxide/dust",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_spectral_dew",
-            "mixer/sodium_to_sodium_hydroxide_minecraft_water"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         },
         {
           "input": "fluid:gt6modern:steam",
@@ -768,13 +709,8 @@
         },
         {
           "input": "item:sodium_hydroxide/dust",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_spectral_dew",
-            "mixer/sodium_to_sodium_hydroxide_minecraft_water"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         },
         {
           "input": "fluid:gt6modern:steam",
@@ -796,13 +732,8 @@
         },
         {
           "input": "item:sodium_hydroxide/dust",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_potion_mineralwater",
-            "mixer/sodium_to_sodium_hydroxide_gt6modern_spectral_dew",
-            "mixer/sodium_to_sodium_hydroxide_minecraft_water"
-          ]
+          "status": "no-producer",
+          "producerRecipes": []
         },
         {
           "input": "fluid:gt6modern:steam",
@@ -2553,857 +2484,6 @@
         }
       ]
     },
-    "electrolyzer/potion_mineralwater": {
-      "batch": "batch-008-electrolyzer-water",
-      "recipeMap": "electrolyzer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "electrolyzer/distilled_water": {
-      "batch": "batch-008-electrolyzer-water",
-      "recipeMap": "electrolyzer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "electrolyzer/spectral_dew": {
-      "batch": "batch-008-electrolyzer-water",
-      "recipeMap": "electrolyzer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "electrolyzer/watergeothermal": {
-      "batch": "batch-008-electrolyzer-water",
-      "recipeMap": "electrolyzer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L313",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:watergeothermal",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "electrolyzer/heavy_water": {
-      "batch": "batch-008-electrolyzer-water",
-      "recipeMap": "electrolyzer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L318",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:heavy_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/semiheavy_water",
-            "centrifuge/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "electrolyzer/tritiated_water": {
-      "batch": "batch-008-electrolyzer-water",
-      "recipeMap": "electrolyzer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L319",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:tritiated_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/heavy_water",
-            "centrifuge/semiheavy_water",
-            "centrifuge/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "drying/sluice_juice": {
-      "batch": "batch-009-sluice-juice-processing",
-      "recipeMap": "drying",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java L49",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:sluicejuice",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "centrifuge/sluice_juice": {
-      "batch": "batch-009-sluice-juice-processing",
-      "recipeMap": "centrifuge",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Ores.java L50",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:sluicejuice",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/magnesium_chloride_to_bischofite_minecraft_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L42",
-      "blockingInputs": [
-        {
-          "input": "item:magnesium_chloride/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/magnesium_chloride_to_bischofite_gt6modern_potion_mineralwater": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L42",
-      "blockingInputs": [
-        {
-          "input": "item:magnesium_chloride/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/magnesium_chloride_to_bischofite_gt6modern_distilled_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L42",
-      "blockingInputs": [
-        {
-          "input": "item:magnesium_chloride/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/magnesium_chloride_to_bischofite_gt6modern_spectral_dew": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L42",
-      "blockingInputs": [
-        {
-          "input": "item:magnesium_chloride/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/sodium_sulfate_to_mirabilite_minecraft_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L43",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/sodium_sulfate_to_mirabilite_gt6modern_potion_mineralwater": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L43",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/sodium_sulfate_to_mirabilite_gt6modern_distilled_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L43",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/sodium_sulfate_to_mirabilite_gt6modern_spectral_dew": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L43",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/sodium_carbonate_to_trona_minecraft_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L44",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_carbonate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/sodium_carbonate_to_trona_gt6modern_potion_mineralwater": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L44",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_carbonate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/sodium_carbonate_to_trona_gt6modern_distilled_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L44",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_carbonate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/sodium_carbonate_to_trona_gt6modern_spectral_dew": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L44",
-      "blockingInputs": [
-        {
-          "input": "item:sodium_carbonate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/calcium_sulfate_to_gypsum_minecraft_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L45",
-      "blockingInputs": [
-        {
-          "input": "item:calcium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/calcium_sulfate_to_gypsum_gt6modern_potion_mineralwater": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L45",
-      "blockingInputs": [
-        {
-          "input": "item:calcium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/calcium_sulfate_to_gypsum_gt6modern_distilled_water": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L45",
-      "blockingInputs": [
-        {
-          "input": "item:calcium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/calcium_sulfate_to_gypsum_gt6modern_spectral_dew": {
-      "batch": "batch-010-mixer-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L45",
-      "blockingInputs": [
-        {
-          "input": "item:calcium_sulfate/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "distillery/water_to_distilled": {
-      "batch": "batch-011-distillery-distilled-water",
-      "recipeMap": "distillery",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L534",
-      "blockingInputs": [
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "distillery/spectral_dew_to_distilled": {
-      "batch": "batch-011-distillery-distilled-water",
-      "recipeMap": "distillery",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L535",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "distillery/potion_mineralwater_to_distilled": {
-      "batch": "batch-011-distillery-distilled-water",
-      "recipeMap": "distillery",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L536",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "distillery/watergeothermal_to_distilled": {
-      "batch": "batch-011-distillery-distilled-water",
-      "recipeMap": "distillery",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L537",
-      "blockingInputs": [
-        {
-          "input": "fluid:gt6modern:watergeothermal",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/sodium_to_sodium_hydroxide_minecraft_water": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L49",
-      "blockingInputs": [
-        {
-          "input": "item:sodium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/sodium_to_sodium_hydroxide_gt6modern_potion_mineralwater": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L49",
-      "blockingInputs": [
-        {
-          "input": "item:sodium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L49",
-      "blockingInputs": [
-        {
-          "input": "item:sodium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/sodium_to_sodium_hydroxide_gt6modern_spectral_dew": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L49",
-      "blockingInputs": [
-        {
-          "input": "item:sodium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/potassium_to_potassium_hydroxide_minecraft_water": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L50",
-      "blockingInputs": [
-        {
-          "input": "item:potassium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/potassium_to_potassium_hydroxide_gt6modern_potion_mineralwater": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L50",
-      "blockingInputs": [
-        {
-          "input": "item:potassium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L50",
-      "blockingInputs": [
-        {
-          "input": "item:potassium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/potassium_to_potassium_hydroxide_gt6modern_spectral_dew": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L50",
-      "blockingInputs": [
-        {
-          "input": "item:potassium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/lithium_to_lithium_hydroxide_minecraft_water": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L51",
-      "blockingInputs": [
-        {
-          "input": "item:lithium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:minecraft:water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "centrifuge/sluice_juice"
-          ]
-        }
-      ]
-    },
-    "mixer/lithium_to_lithium_hydroxide_gt6modern_potion_mineralwater": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L51",
-      "blockingInputs": [
-        {
-          "input": "item:lithium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:potion_mineralwater",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
-    "mixer/lithium_to_lithium_hydroxide_gt6modern_distilled_water": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L51",
-      "blockingInputs": [
-        {
-          "input": "item:lithium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:distilled_water",
-          "status": "unreachable-producers",
-          "producerRecipes": [
-            "autoclave/bauxite_koh_dust",
-            "autoclave/bauxite_koh_dust_double",
-            "autoclave/bauxite_koh_small_dust",
-            "autoclave/bauxite_koh_small_dust_double",
-            "autoclave/bauxite_koh_tiny_dust",
-            "autoclave/bauxite_koh_tiny_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_dust",
-            "autoclave/bauxite_sodium_hydroxide_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_small_dust",
-            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
-            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-            "distillery/potion_mineralwater_to_distilled",
-            "distillery/spectral_dew_to_distilled",
-            "distillery/water_to_distilled",
-            "distillery/watergeothermal_to_distilled",
-            "drying/potion_mineralwater",
-            "drying/sluice_juice",
-            "drying/spectral_dew",
-            "drying/watergeothermal"
-          ]
-        }
-      ]
-    },
-    "mixer/lithium_to_lithium_hydroxide_gt6modern_spectral_dew": {
-      "batch": "batch-012-alkali-hydration",
-      "recipeMap": "mixer",
-      "reachable": false,
-      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L51",
-      "blockingInputs": [
-        {
-          "input": "item:lithium/dust",
-          "status": "no-producer",
-          "producerRecipes": []
-        },
-        {
-          "input": "fluid:gt6modern:spectral_dew",
-          "status": "no-producer",
-          "producerRecipes": []
-        }
-      ]
-    },
     "mixer/molten_bronze": {
       "batch": "core-starter",
       "recipeMap": "mixer",
@@ -3440,19 +2520,5 @@
       "crusher/tin_ore"
     ]
   },
-  "cycles": [
-    {
-      "recipes": [
-        "autoclave/bauxite_koh_dust_double",
-        "autoclave/bauxite_koh_small_dust_double",
-        "autoclave/bauxite_koh_tiny_dust_double",
-        "autoclave/bauxite_sodium_hydroxide_dust_double",
-        "autoclave/bauxite_sodium_hydroxide_small_dust_double",
-        "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
-        "mixer/potassium_to_potassium_hydroxide_gt6modern_distilled_water",
-        "mixer/sodium_to_sodium_hydroxide_gt6modern_distilled_water"
-      ],
-      "anyMemberReachable": false
-    }
-  ]
+  "cycles": []
 }

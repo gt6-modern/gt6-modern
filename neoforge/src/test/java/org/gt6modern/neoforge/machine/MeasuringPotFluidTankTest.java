@@ -52,9 +52,6 @@ class MeasuringPotFluidTankTest {
         assertEquals(800, restored.getFluidInTank(0).getAmount());
 
         CompoundTag lava = saved.copy();
-        // Explicit old id/amount-only schema fixture, not contradictory new full-identity data.
-        lava.remove("fluid_identity_version");
-        lava.remove("fluid_identity");
         lava.putString("fluid_id", "minecraft:lava");
         restored.load(lava);
         assertTrue(restored.getFluidInTank(0).is(Fluids.LAVA));

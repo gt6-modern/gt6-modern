@@ -1,0 +1,3534 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "mode": "gt6_replacement",
+  "minecraft_version": "1.21.1",
+  "gt6modern_version": "0.0.1-dev",
+  "seed": 602214076000,
+  "dimension": "minecraft:the_nether",
+  "configuration_digest": "c68817bebff9b7b1403589b77293acecd5c173759b16efba6b41111c07143989",
+  "deterministic_digest": "049576eddd97c57ace45a24505107d38661324b031dfd64de6fea8782f3d665a",
+  "y_band_width": 32,
+  "observed_ore_blocks": 9424,
+  "bounds": {
+    "minimum_chunk_x": 64,
+    "maximum_chunk_x": 76,
+    "minimum_chunk_z": 64,
+    "maximum_chunk_z": 76,
+    "minimum_build_y": 0,
+    "maximum_build_y_exclusive": 256,
+    "chunk_count": 169
+  },
+  "performance": {
+    "generation_elapsed_ms": 11552.961,
+    "scan_elapsed_ms": 329.3277,
+    "maximum_chunk_elapsed_ms": 1280.7156
+  },
+  "invariant_violations": [],
+  "block_totals": [
+    {
+      "block": "gt6modern:almandine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:amber_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:amethyst_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:andradite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:apatite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:aquamarine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:arsenopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:asbestos_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:azurite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:barite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bastnasite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bauxite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bismuth_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bixbite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:blue_phosphorus_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:blue_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:blue_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bluemahoe_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bluemahoe_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bluespruce_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bluespruce_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:borax_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:brown_limonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:bush",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:cassiterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:certus_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:chalcopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:chromite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:cinnabar_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:cinnamon_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:cinnamon_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:coal_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:cobaltite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:coconut_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:coconut_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:coltan_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:columbite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:cooperite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:copper_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:craponite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_almandine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_amber_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_amethyst_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_andradite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_apatite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_aquamarine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_arsenopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_asbestos_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_azurite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_barite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_bastnasite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_bauxite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_bismuth_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_bixbite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_blue_phosphorus_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_blue_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_blue_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_borax_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_brown_limonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_cassiterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_certus_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_chalcopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_chromite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_cinnabar_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_coal_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_cobaltite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_coltan_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_columbite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_cooperite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_copper_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_craponite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_efrine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_emerald_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_eudialyte_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_ferberite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_firestone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_galena_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_garnierite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_glauconite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_gloomstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_glowstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_gold_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_goshenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_graphite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_green_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_grossular_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_gypsum_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_heliodor_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_hematite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_huebnerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_ilmenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_iodine_salt_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_iridium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_iron_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_kesterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_kyanite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_lapis_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_lazurite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_lead_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_lepidolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_lignite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_magnesium_carbonate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_malachite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_maxixe_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_milky_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_mithril_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_molybdenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_molybdenum_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_monazite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_morganite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_neodymium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_nether_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_nickel_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_nikolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_niter_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_oil_shale_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_orange_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_palladium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pentlandite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_peridot_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_phosphate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pinalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pink_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pitchblende_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pollucite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_powellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_purple_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pyrolusite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_pyrope_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_ruby_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_russellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_rutile_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_salt_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_scheelite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_silver_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_almandine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_amber_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_amethyst_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_andradite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_aquamarine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_asbestos_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_azurite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_bismuth_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_bixbite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_blue_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_blue_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_borax_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_cassiterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_chalcopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_cinnabar_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_coal_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_copper_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_craponite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_emerald_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_eudialyte_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_galena_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_garnierite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_gold_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_goshenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_graphite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_green_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_grossular_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_heliodor_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_hematite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_lapis_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_lead_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_malachite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_maxixe_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_morganite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_nikolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_orange_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_pentlandite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_peridot_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_pollucite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_purple_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_pyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_pyrolusite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_pyrope_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_ruby_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_salt_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_scheelite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_silver_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_smithsonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_spessartine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_sphalerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_stibnite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_sulfur_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_sylvite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_tanzanite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_tin_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_uvarovite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_yellow_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_zeolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_small_zinc_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_smithsonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_sodalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_sperrylite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_spessartine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_sphalerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_spodumene_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_stannite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_stibnite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_stolzite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_sulfur_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_sylvite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_talc_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_tantalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_tanzanite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_tetrahedrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_thorium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_tin_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_tungstate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_uraninite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_uvarovite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_vanadium_pentoxide_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_void_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_wolframite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_wulfenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_yellow_limonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_yellow_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_zeolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_zinc_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:deepslate_zircon_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:efrine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:emerald_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:eudialyte_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:ferberite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:firestone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:galena_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:garnierite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:gas_natural_gas",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:glauconite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:gloomstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:glowstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:glowtus",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:gold_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:goshenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:graphite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:green_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:grossular_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:gypsum_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:hazel_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:hazel_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:heliodor_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:hematite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:huebnerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:ilmenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:iodine_salt_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:iridium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:iron_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:kesterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:kyanite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:lapis_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:lazurite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:lead_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:lepidolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:lignite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:liquid_extra_heavy_oil",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:liquid_heavy_oil",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:liquid_light_oil",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:liquid_medium_oil",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:log_dry",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:log_frozen",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:log_mossy",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:log_rotten",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:magnesium_carbonate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:malachite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:maple_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:maple_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:maxixe_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:milky_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:mithril_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:molybdenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:molybdenum_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:monazite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:morganite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:neodymium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:nether_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_arsenopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_bastnasite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_bauxite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_cassiterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_chalcopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_coal_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_cooperite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_copper_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_efrine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_ferberite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_firestone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_galena_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_gloomstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_glowstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_gold_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_graphite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_hematite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_huebnerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_monazite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_nether_quartz_ore",
+      "count": 82
+    },
+    {
+      "block": "gt6modern:netherrack_niter_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_pentlandite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_pinalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_pitchblende_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_powellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_russellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_scheelite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_arsenopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_bastnasite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_bauxite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_cassiterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_chalcopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "count": 634
+    },
+    {
+      "block": "gt6modern:netherrack_small_coal_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_cooperite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_copper_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "count": 604
+    },
+    {
+      "block": "gt6modern:netherrack_small_ferberite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_firestone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_galena_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_gloomstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_glowstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_gold_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_graphite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_hematite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_huebnerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_monazite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_nether_quartz_ore",
+      "count": 295
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "count": 2309
+    },
+    {
+      "block": "gt6modern:netherrack_small_pentlandite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_pinalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_pitchblende_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_powellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_russellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_scheelite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_smithsonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_sphalerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_stibnite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_stolzite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_tungstate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_uraninite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_vanadium_pentoxide_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_void_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_small_wolframite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_smithsonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_sphalerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_stibnite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_stolzite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_tungstate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_uraninite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_vanadium_pentoxide_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_void_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:netherrack_wolframite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:nickel_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:nikolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:niter_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:oil_shale_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:orange_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:palladium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:peat",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pentlandite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:peridot_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:phosphate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pinalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pink_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pitchblende_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pollucite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:powellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:prismarine_dark",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:prismarine_light",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:purple_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pyrolusite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:pyrope_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:rainbowood_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:rainbowood_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:riverwater",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:rubber_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:rubber_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:ruby_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:russellite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:rutile_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:salt_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sand_basalt_mineral",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sand_granitic_mineral",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sand_magnetite",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:scheelite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sea_water",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:silver_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_almandine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_amber_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_amethyst_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_andradite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_aquamarine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_asbestos_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_azurite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_bismuth_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_bixbite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_blue_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_blue_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_borax_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_cassiterite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_chalcopyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_cinnabar_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_coal_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_copper_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_craponite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_emerald_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_eudialyte_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_galena_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_garnierite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_gold_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_goshenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_graphite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_green_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_grossular_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_heliodor_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_hematite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_lapis_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_lead_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_malachite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_maxixe_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_morganite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_nikolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_orange_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_pentlandite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_peridot_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_pollucite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_purple_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_pyrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_pyrolusite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_pyrope_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_ruby_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_salt_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_scheelite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_silver_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_smithsonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_spessartine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_sphalerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_stibnite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_sulfur_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_sylvite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_tanzanite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_tin_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_uvarovite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_yellow_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_zeolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:small_zinc_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:smithsonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sodalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sperrylite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:spessartine_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sphalerite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:spodumene_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:stannite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:stibnite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sticks",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:stolzite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sulfur_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:sylvite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:talc_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:tantalite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:tanzanite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:tetrahedrite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:thorium_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:tin_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:topaz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:tungstate_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:uraninite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:uvarovite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:vanadium_pentoxide_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:void_quartz_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:water_dirty",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:watergeothermal",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:willow_leaves",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:willow_log",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:wolframite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:wulfenite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:yellow_limonite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:yellow_sapphire_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:zeolite_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:zinc_ore",
+      "count": 0
+    },
+    {
+      "block": "gt6modern:zircon_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:coal_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_coal_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_copper_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_gold_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_iron_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_lapis_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:deepslate_redstone_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:diamond_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:gold_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:lapis_ore",
+      "count": 0
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "count": 5500
+    },
+    {
+      "block": "minecraft:raw_copper_block",
+      "count": 0
+    },
+    {
+      "block": "minecraft:raw_iron_block",
+      "count": 0
+    },
+    {
+      "block": "minecraft:redstone_ore",
+      "count": 0
+    }
+  ],
+  "counts": [
+    {
+      "block": "gt6modern:netherrack_nether_quartz_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:crimson_forest",
+      "count": 81
+    },
+    {
+      "block": "gt6modern:netherrack_nether_quartz_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:nether_wastes",
+      "count": 1
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:basalt_deltas",
+      "count": 108
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:crimson_forest",
+      "count": 12
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:nether_wastes",
+      "count": 35
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 8
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:basalt_deltas",
+      "count": 125
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:crimson_forest",
+      "count": 2
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:nether_wastes",
+      "count": 45
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 17
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:basalt_deltas",
+      "count": 86
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:nether_wastes",
+      "count": 6
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 8
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:basalt_deltas",
+      "count": 123
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:crimson_forest",
+      "count": 16
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:nether_wastes",
+      "count": 33
+    },
+    {
+      "block": "gt6modern:netherrack_small_cinnabar_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 10
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:basalt_deltas",
+      "count": 48
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:crimson_forest",
+      "count": 2
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:nether_wastes",
+      "count": 4
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 6
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:basalt_deltas",
+      "count": 357
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:crimson_forest",
+      "count": 31
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:nether_wastes",
+      "count": 130
+    },
+    {
+      "block": "gt6modern:netherrack_small_efrine_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 26
+    },
+    {
+      "block": "gt6modern:netherrack_small_nether_quartz_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:crimson_forest",
+      "count": 291
+    },
+    {
+      "block": "gt6modern:netherrack_small_nether_quartz_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:nether_wastes",
+      "count": 4
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:basalt_deltas",
+      "count": 371
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:crimson_forest",
+      "count": 29
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:nether_wastes",
+      "count": 150
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 30
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:basalt_deltas",
+      "count": 478
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:crimson_forest",
+      "count": 23
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:nether_wastes",
+      "count": 150
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 45
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:basalt_deltas",
+      "count": 352
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:crimson_forest",
+      "count": 12
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:nether_wastes",
+      "count": 14
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 42
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:basalt_deltas",
+      "count": 438
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:crimson_forest",
+      "count": 21
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:nether_wastes",
+      "count": 123
+    },
+    {
+      "block": "gt6modern:netherrack_small_niter_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 31
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:basalt_deltas",
+      "count": 677
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:crimson_forest",
+      "count": 91
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:nether_wastes",
+      "count": 600
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 0,
+      "maximum_y_exclusive": 32,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 131
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:basalt_deltas",
+      "count": 735
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:crimson_forest",
+      "count": 56
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:nether_wastes",
+      "count": 505
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 32,
+      "maximum_y_exclusive": 64,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 161
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:basalt_deltas",
+      "count": 804
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:crimson_forest",
+      "count": 61
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:nether_wastes",
+      "count": 42
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 64,
+      "maximum_y_exclusive": 96,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 161
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:basalt_deltas",
+      "count": 888
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:crimson_forest",
+      "count": 126
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:nether_wastes",
+      "count": 402
+    },
+    {
+      "block": "minecraft:nether_gold_ore",
+      "minimum_y": 96,
+      "maximum_y_exclusive": 128,
+      "biome": "minecraft:soul_sand_valley",
+      "count": 60
+    }
+  ],
+  "veins": [],
+  "chunk_timings": [
+    {
+      "chunk_x": 64,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 1268.3683,
+      "scan_elapsed_ms": 12.3473
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 174.3133,
+      "scan_elapsed_ms": 4.3972
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 179.1703,
+      "scan_elapsed_ms": 4.5323
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 167.9926,
+      "scan_elapsed_ms": 4.5349
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 170.694,
+      "scan_elapsed_ms": 4.4007
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 175.093,
+      "scan_elapsed_ms": 4.4742
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 172.2006,
+      "scan_elapsed_ms": 4.4499
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 172.1639,
+      "scan_elapsed_ms": 4.0225
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 168.7643,
+      "scan_elapsed_ms": 4.3751
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 141.2091,
+      "scan_elapsed_ms": 4.3467
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 140.5998,
+      "scan_elapsed_ms": 4.4979
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 142.5199,
+      "scan_elapsed_ms": 4.4587
+    },
+    {
+      "chunk_x": 64,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 140.333,
+      "scan_elapsed_ms": 4.0923
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 129.2544,
+      "scan_elapsed_ms": 4.0187
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 48.9349,
+      "scan_elapsed_ms": 2.4678
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 59.6313,
+      "scan_elapsed_ms": 3.1298
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 62.1711,
+      "scan_elapsed_ms": 3.282
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 46.4219,
+      "scan_elapsed_ms": 3.3226
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 47.4416,
+      "scan_elapsed_ms": 2.812
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 62.5523,
+      "scan_elapsed_ms": 2.7669
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 45.7616,
+      "scan_elapsed_ms": 3.4433
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 47.0594,
+      "scan_elapsed_ms": 4.2962
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 49.2551,
+      "scan_elapsed_ms": 4.2622
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 62.3825,
+      "scan_elapsed_ms": 4.3089
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 46.7806,
+      "scan_elapsed_ms": 4.3504
+    },
+    {
+      "chunk_x": 65,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 46.6795,
+      "scan_elapsed_ms": 4.3037
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 144.5499,
+      "scan_elapsed_ms": 4.3398
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 47.927,
+      "scan_elapsed_ms": 4.1902
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 63.781,
+      "scan_elapsed_ms": 4.3375
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 46.9687,
+      "scan_elapsed_ms": 4.2862
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 45.3261,
+      "scan_elapsed_ms": 4.1877
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 60.7779,
+      "scan_elapsed_ms": 3.998
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 47.4055,
+      "scan_elapsed_ms": 1.9678
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 47.9229,
+      "scan_elapsed_ms": 1.8247
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 46.7977,
+      "scan_elapsed_ms": 1.8092
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 48.4953,
+      "scan_elapsed_ms": 1.8525
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 45.7874,
+      "scan_elapsed_ms": 1.8788
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 43.9813,
+      "scan_elapsed_ms": 1.8764
+    },
+    {
+      "chunk_x": 66,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 46.9143,
+      "scan_elapsed_ms": 1.9074
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 142.3097,
+      "scan_elapsed_ms": 1.7264
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 47.238,
+      "scan_elapsed_ms": 1.8033
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 50.1044,
+      "scan_elapsed_ms": 1.7627
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 45.7635,
+      "scan_elapsed_ms": 1.7707
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 47.1658,
+      "scan_elapsed_ms": 1.77
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 45.7036,
+      "scan_elapsed_ms": 1.7773
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 64.1203,
+      "scan_elapsed_ms": 1.9201
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 62.8831,
+      "scan_elapsed_ms": 1.9633
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 62.9604,
+      "scan_elapsed_ms": 1.9385
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 62.4579,
+      "scan_elapsed_ms": 1.9321
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 48.5829,
+      "scan_elapsed_ms": 1.976
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 47.5386,
+      "scan_elapsed_ms": 1.9715
+    },
+    {
+      "chunk_x": 67,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 45.8401,
+      "scan_elapsed_ms": 1.9462
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 142.6335,
+      "scan_elapsed_ms": 1.9537
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 45.1467,
+      "scan_elapsed_ms": 1.8221
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 46.3749,
+      "scan_elapsed_ms": 1.8223
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 45.9722,
+      "scan_elapsed_ms": 1.816
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 48.0044,
+      "scan_elapsed_ms": 1.8272
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 48.3405,
+      "scan_elapsed_ms": 1.7814
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 44.6676,
+      "scan_elapsed_ms": 1.8085
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 47.0656,
+      "scan_elapsed_ms": 1.8391
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 46.7844,
+      "scan_elapsed_ms": 1.8755
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 47.0942,
+      "scan_elapsed_ms": 1.8049
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 47.8882,
+      "scan_elapsed_ms": 1.6291
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 48.1901,
+      "scan_elapsed_ms": 1.4037
+    },
+    {
+      "chunk_x": 68,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 47.2889,
+      "scan_elapsed_ms": 1.2583
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 143.656,
+      "scan_elapsed_ms": 1.3112
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 47.091,
+      "scan_elapsed_ms": 1.4068
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 46.9238,
+      "scan_elapsed_ms": 1.3941
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 46.9659,
+      "scan_elapsed_ms": 1.2512
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 47.5529,
+      "scan_elapsed_ms": 1.2848
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 47.5993,
+      "scan_elapsed_ms": 1.3134
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 47.4835,
+      "scan_elapsed_ms": 1.2748
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 45.5116,
+      "scan_elapsed_ms": 1.4115
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 47.2953,
+      "scan_elapsed_ms": 1.4254
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 49.7929,
+      "scan_elapsed_ms": 1.3168
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 42.5536,
+      "scan_elapsed_ms": 1.3035
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 45.3765,
+      "scan_elapsed_ms": 1.2272
+    },
+    {
+      "chunk_x": 69,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 48.3698,
+      "scan_elapsed_ms": 1.2122
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 144.8406,
+      "scan_elapsed_ms": 1.4361
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 46.8778,
+      "scan_elapsed_ms": 1.6241
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 46.3005,
+      "scan_elapsed_ms": 1.2994
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 46.0607,
+      "scan_elapsed_ms": 1.2897
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 46.4579,
+      "scan_elapsed_ms": 1.3776
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 45.7917,
+      "scan_elapsed_ms": 1.2819
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 46.709,
+      "scan_elapsed_ms": 1.2794
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 32.8499,
+      "scan_elapsed_ms": 1.3421
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 46.2089,
+      "scan_elapsed_ms": 1.3397
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 45.7894,
+      "scan_elapsed_ms": 1.2818
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 45.982,
+      "scan_elapsed_ms": 1.1731
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 45.8877,
+      "scan_elapsed_ms": 1.2191
+    },
+    {
+      "chunk_x": 70,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 46.0643,
+      "scan_elapsed_ms": 1.3183
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 142.3698,
+      "scan_elapsed_ms": 1.3571
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 46.2525,
+      "scan_elapsed_ms": 1.2817
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 46.3882,
+      "scan_elapsed_ms": 1.2085
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 46.9493,
+      "scan_elapsed_ms": 1.3859
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 48.6921,
+      "scan_elapsed_ms": 1.2325
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 48.2225,
+      "scan_elapsed_ms": 1.2442
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 46.5697,
+      "scan_elapsed_ms": 1.1962
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 47.3032,
+      "scan_elapsed_ms": 1.2454
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 46.2061,
+      "scan_elapsed_ms": 1.1803
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 46.8589,
+      "scan_elapsed_ms": 1.1774
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 44.7936,
+      "scan_elapsed_ms": 1.198
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 46.3555,
+      "scan_elapsed_ms": 1.1473
+    },
+    {
+      "chunk_x": 71,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 46.8097,
+      "scan_elapsed_ms": 1.6605
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 141.1922,
+      "scan_elapsed_ms": 2.2643
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 46.8178,
+      "scan_elapsed_ms": 1.7404
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 47.7432,
+      "scan_elapsed_ms": 1.2726
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 45.1831,
+      "scan_elapsed_ms": 1.2849
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 49.1622,
+      "scan_elapsed_ms": 1.2634
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 44.566,
+      "scan_elapsed_ms": 1.2486
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 45.7203,
+      "scan_elapsed_ms": 1.2288
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 47.2187,
+      "scan_elapsed_ms": 1.2001
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 48.7057,
+      "scan_elapsed_ms": 1.0837
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 45.3008,
+      "scan_elapsed_ms": 1.1414
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 45.8313,
+      "scan_elapsed_ms": 1.4443
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 48.3609,
+      "scan_elapsed_ms": 1.337
+    },
+    {
+      "chunk_x": 72,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 46.2579,
+      "scan_elapsed_ms": 1.2594
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 174.6718,
+      "scan_elapsed_ms": 1.4144
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 49.4418,
+      "scan_elapsed_ms": 1.3544
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 47.5466,
+      "scan_elapsed_ms": 1.2646
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 45.3682,
+      "scan_elapsed_ms": 1.3194
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 48.5319,
+      "scan_elapsed_ms": 1.2502
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 44.9271,
+      "scan_elapsed_ms": 1.2513
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 29.7989,
+      "scan_elapsed_ms": 1.0972
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 30.9077,
+      "scan_elapsed_ms": 1.156
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 29.849,
+      "scan_elapsed_ms": 1.0489
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 31.5981,
+      "scan_elapsed_ms": 1.0576
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 47.6319,
+      "scan_elapsed_ms": 1.2483
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 47.7258,
+      "scan_elapsed_ms": 1.2837
+    },
+    {
+      "chunk_x": 73,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 47.4177,
+      "scan_elapsed_ms": 1.1548
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 123.086,
+      "scan_elapsed_ms": 1.3471
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 45.6296,
+      "scan_elapsed_ms": 1.3437
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 50.5622,
+      "scan_elapsed_ms": 1.2421
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 44.4981,
+      "scan_elapsed_ms": 1.2743
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 31.179,
+      "scan_elapsed_ms": 1.2435
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 30.5474,
+      "scan_elapsed_ms": 1.1601
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 31.4554,
+      "scan_elapsed_ms": 1.0468
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 31.9213,
+      "scan_elapsed_ms": 1.1896
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 31.5624,
+      "scan_elapsed_ms": 1.1039
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 47.9787,
+      "scan_elapsed_ms": 1.2857
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 49.1514,
+      "scan_elapsed_ms": 1.1692
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 47.4904,
+      "scan_elapsed_ms": 1.4652
+    },
+    {
+      "chunk_x": 74,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 49.833,
+      "scan_elapsed_ms": 1.2019
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 109.5148,
+      "scan_elapsed_ms": 1.3356
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 47.8679,
+      "scan_elapsed_ms": 1.2997
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 47.3878,
+      "scan_elapsed_ms": 1.2648
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 45.8945,
+      "scan_elapsed_ms": 1.2507
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 47.3486,
+      "scan_elapsed_ms": 1.2421
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 29.1536,
+      "scan_elapsed_ms": 1.1708
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 30.1948,
+      "scan_elapsed_ms": 1.1043
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 47.8334,
+      "scan_elapsed_ms": 1.1297
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 45.3022,
+      "scan_elapsed_ms": 1.071
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 48.6992,
+      "scan_elapsed_ms": 1.32
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 48.7318,
+      "scan_elapsed_ms": 1.2142
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 48.1906,
+      "scan_elapsed_ms": 1.4857
+    },
+    {
+      "chunk_x": 75,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 47.4575,
+      "scan_elapsed_ms": 1.2226
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 64,
+      "generation_elapsed_ms": 121.879,
+      "scan_elapsed_ms": 1.2945
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 65,
+      "generation_elapsed_ms": 47.7374,
+      "scan_elapsed_ms": 1.236
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 66,
+      "generation_elapsed_ms": 47.2574,
+      "scan_elapsed_ms": 1.2167
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 67,
+      "generation_elapsed_ms": 44.3539,
+      "scan_elapsed_ms": 1.1797
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 68,
+      "generation_elapsed_ms": 32.7777,
+      "scan_elapsed_ms": 1.1641
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 69,
+      "generation_elapsed_ms": 47.3679,
+      "scan_elapsed_ms": 1.0679
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 70,
+      "generation_elapsed_ms": 31.1617,
+      "scan_elapsed_ms": 1.0591
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 71,
+      "generation_elapsed_ms": 33.1609,
+      "scan_elapsed_ms": 1.1189
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 72,
+      "generation_elapsed_ms": 49.1606,
+      "scan_elapsed_ms": 1.2871
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 73,
+      "generation_elapsed_ms": 45.4612,
+      "scan_elapsed_ms": 1.3167
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 74,
+      "generation_elapsed_ms": 44.3906,
+      "scan_elapsed_ms": 1.1876
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 75,
+      "generation_elapsed_ms": 46.6361,
+      "scan_elapsed_ms": 1.1696
+    },
+    {
+      "chunk_x": 76,
+      "chunk_z": 76,
+      "generation_elapsed_ms": 47.402,
+      "scan_elapsed_ms": 1.2153
+    }
+  ]
+}

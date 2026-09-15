@@ -207,7 +207,7 @@ class Gt6StoneLayerFeatureTest {
     }
 
     @Test
-    void ordinaryOreResolverStillSupportsThePreviouslyMigratedSmallCarriers() {
+    void productionOreTargetSeamUsesSmallCarriersForAllMaterialReadySites() {
         OreBlockResolver resolver = OreBlockResolver.createDefault();
         for (var material : new org.gt6modern.core.material.Material[] {
             StoneLayerOreMaterials.BROMARGYRITE,
@@ -221,8 +221,8 @@ class Gt6StoneLayerFeatureTest {
             assertSame(
                 Gt6Blocks.oreBlocks().get(net.minecraft.resources.ResourceLocation
                     .fromNamespaceAndPath("gt6modern", "small_" + path + "_ore")).get(),
-                resolver.resolveSmall(
-                    material.id(), Blocks.STONE.defaultBlockState()
+                Gt6StoneLayerFeature.resolveOreTarget(
+                    resolver, Blocks.STONE.defaultBlockState(), material.id(), true
                 ).orElseThrow().getBlock()
             );
             assertSame(
@@ -230,8 +230,8 @@ class Gt6StoneLayerFeatureTest {
                     .fromNamespaceAndPath(
                         "gt6modern", "deepslate_small_" + path + "_ore"
                     )).get(),
-                resolver.resolveSmall(
-                    material.id(), Blocks.DEEPSLATE.defaultBlockState()
+                Gt6StoneLayerFeature.resolveOreTarget(
+                    resolver, Blocks.DEEPSLATE.defaultBlockState(), material.id(), true
                 ).orElseThrow().getBlock()
             );
         }

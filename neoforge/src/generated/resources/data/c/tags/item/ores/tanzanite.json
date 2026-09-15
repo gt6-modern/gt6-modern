@@ -1,22 +1,6 @@
 {
   "values": [
     "gt6modern:tanzanite_ore",
-    "gt6modern:deepslate_tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_stone__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_komatiite__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_kimberlite__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_basalt__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_andesite__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_marble__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_limestone__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_granite_black__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_granite_red__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_granite__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_diorite__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_greenschist__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_blueschist__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_shale__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_slate__tanzanite_ore",
-    "gt6modern:stone_layer_deepslate_quartzite__tanzanite_ore"
+    "gt6modern:deepslate_tanzanite_ore"
   ]
 }
