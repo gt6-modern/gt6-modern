@@ -41,6 +41,13 @@ public final class Gt6BumbleItems {
     public static final Supplier<? extends Item> DEAD = Gt6Registries.ITEMS.register(
         "bumble_dead", () -> new BumbleBeeItem(BumbleMeta.DEAD, new Item.Properties()));
 
+    /** P12-G08 S3: BlockItem of the bumble hive block (creative/claiming access). */
+    public static final ResourceLocation HIVE_ID = ResourceLocation.fromNamespaceAndPath(
+        Gt6ModernCore.MOD_ID, "bumble_hive");
+    public static final Supplier<net.minecraft.world.item.BlockItem> HIVE =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "bumble_hive", Gt6Blocks.BUMBLE_HIVE, new Item.Properties());
+
     /** All four caste items keyed by their registry ids. */
     public static Map<ResourceLocation, Supplier<? extends Item>> bumbleItems() {
         return BUMBLE_ITEMS;

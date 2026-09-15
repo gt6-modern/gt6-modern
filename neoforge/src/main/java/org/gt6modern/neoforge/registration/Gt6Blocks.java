@@ -225,6 +225,17 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S3: bumble hive (legacy MTE 32755-32764 lane successor).
+    public static final ResourceLocation BUMBLE_HIVE_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumble_hive");
+    public static final Supplier<org.gt6modern.neoforge.block.BumbleHiveBlock> BUMBLE_HIVE =
+        Gt6Registries.BLOCKS.register(
+            BUMBLE_HIVE_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.BumbleHiveBlock(
+                org.gt6modern.neoforge.block.BumbleHiveBlock.buildProperties()
+            )
+        );
+
     private Gt6Blocks() {
     }
 

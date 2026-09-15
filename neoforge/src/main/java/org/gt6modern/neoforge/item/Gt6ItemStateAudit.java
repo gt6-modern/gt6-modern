@@ -219,6 +219,12 @@ public final class Gt6ItemStateAudit {
                 ItemStateOwnership.ITEM_OWNED,
                 BUMBLE_RATIONALE
             )));
+        // P12-G08 S3: the hive BlockItem is stateless; placed behavior is the BE's.
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.HIVE_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            CATALOG_BLOCK_RATIONALE
+        ));
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
         for (ItemStateDeclaration declaration : declarations) {

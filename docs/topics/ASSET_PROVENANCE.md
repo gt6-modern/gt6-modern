@@ -161,3 +161,16 @@ The pinned GT6 license files are available under `legacy-reference/`:
 | rail_detector_tungstencarbide.png | iconsets/RAIL_DETECTOR_TUNGSTENCARBIDE.png | | | SHA-256 B0F0B4793C88025C49EB8727C5FEEF91A2D9654A5CC3E5885279F272D5773075 | P12-H02 C1-second |
 | rail_booster_tungstensteel.png | iconsets/RAIL_BOOSTER_TUNGSTENSTEEL.png | | | SHA-256 586E4647895B9992B2FD5D20ECFD61B7D6C49DA644832B16EDC5C21DBF5BC8E8 | P12-H02 C1-second |
 | rail_detector_tungstensteel.png | iconsets/RAIL_DETECTOR_TUNGSTENSTEEL.png | | | SHA-256 0C74F27F80D3521DB815185528DF237BCA008A6781B421ED7B5534F56ED064BC | P12-H02 C1-second |
+
+### P12-G08 S3 bumble-hive block textures (2026-09-15)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`legacy-reference/src/main/resources/assets/gregtech/textures/blocks/nature/bumblehive/{colored,overlay}/{bottom,top,side}.png`.
+License: source default CC0 1.0 (non-logo block surfaces).
+
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/bumble_hive/{bottom,top,side}.png`
+  are derived per face by compositing the source `overlay` PNG over the source
+  `colored` (white-tint paintable template) PNG with standard src-over alpha
+  blending, 16x16 unchanged resolution. This bakes the legacy default white
+  `mRGBa` tint; per-dye recoloring of hives is not implemented in S3.
+- Blockstate/block/item models are project-authored JSON.
