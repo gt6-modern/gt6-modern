@@ -42,6 +42,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
             S4Family s4 = s4Family(id);
+            Integer tail = machineTail(id);
+            String s4Battery = tail == null ? null : S4_BATTERY_TEXTURES.get(tail);
             writes.add(DataProvider.saveStable(
                 cache,
                 basicProcessingTexture(id) != null || s4 != null
@@ -77,6 +79,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     s4MachineJson(s4, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                         .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s4Battery != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s4BatteryJson(s4Battery),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
                 ));
             } else
             writes.add(DataProvider.saveStable(
@@ -367,6 +376,52 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("kinetic_rotation", new S4Family("engines/kinetic_rotation", "colored_active", "overlay_active", true)),
         Map.entry("transformer_rotation", new S4Family("transformers/transformer_rotation", "colored_active", "overlay_active", true))
     );
+
+    /**
+     * H03 S4 batch 5: catalog id -> legacy battery cell texture set
+     * (machines/batteries/{eu,lu}/...). Classes register per-capacity sets via
+     * CustomIcon: standard 14000-14024 (MultiTileEntityBatteryEU8..2048),
+     * advanced 14030-14044 (MultiTileEntityBatteryAdvEU8..2048),
+     * lu 14500-14515 (MultiTileEntityBatteryLU8..8192) in batch 6.
+     * The legacy charge-level `bar` overlay is not ported: it is a live charge
+     * indicator (tinted per stored energy) and D145 has no charge channel.
+     */
+    private static final Map<Integer, String> S4_BATTERY_TEXTURES = Map.ofEntries(
+        Map.entry(14000, "batteries/eu/standard/8"), Map.entry(14001, "batteries/eu/standard/32"),
+        Map.entry(14002, "batteries/eu/standard/128"), Map.entry(14003, "batteries/eu/standard/512"),
+        Map.entry(14004, "batteries/eu/standard/2048"),
+        Map.entry(14010, "batteries/eu/standard/8"), Map.entry(14011, "batteries/eu/standard/32"),
+        Map.entry(14012, "batteries/eu/standard/128"), Map.entry(14013, "batteries/eu/standard/512"),
+        Map.entry(14014, "batteries/eu/standard/2048"),
+        Map.entry(14020, "batteries/eu/standard/8"), Map.entry(14021, "batteries/eu/standard/32"),
+        Map.entry(14022, "batteries/eu/standard/128"), Map.entry(14023, "batteries/eu/standard/512"),
+        Map.entry(14024, "batteries/eu/standard/2048"),
+        Map.entry(14030, "batteries/eu/advanced/8"), Map.entry(14031, "batteries/eu/advanced/32"),
+        Map.entry(14032, "batteries/eu/advanced/128"), Map.entry(14033, "batteries/eu/advanced/512"),
+        Map.entry(14034, "batteries/eu/advanced/2048"),
+        Map.entry(14040, "batteries/eu/advanced/8"), Map.entry(14041, "batteries/eu/advanced/32"),
+        Map.entry(14042, "batteries/eu/advanced/128"), Map.entry(14043, "batteries/eu/advanced/512"),
+        Map.entry(14044, "batteries/eu/advanced/2048")
+    );
+
+    /**
+     * Legacy battery cell look (MultiTileEntityBatteryEU8 getTexture2): bottom/top on
+     * the vertical faces, sides texture on all four horizontal faces. Non-facing.
+     */
+    private static JsonObject s4BatteryJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "sides");
+        textures.addProperty("bottom", base + "bottom");
+        textures.addProperty("top", base + "top");
+        textures.addProperty("side", base + "sides");
+        root.add("textures", textures);
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_bottom_top"));
+        return root;
+    }
+
 
     private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
         Map.entry(24777, "kinetic_rotation"), Map.entry(24787, "kinetic_rotation"), Map.entry(24797, "kinetic_rotation"),

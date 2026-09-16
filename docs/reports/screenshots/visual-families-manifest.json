@@ -50,7 +50,7 @@
       "family": "plain-cube",
       "representative": "asphalt",
       "blockstate": "assets/gt6modern/blockstates/asphalt.json",
-      "members": 2247,
+      "members": 2222,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -74,7 +74,7 @@
       "family": "top-bottom-side",
       "representative": "bumble_hive",
       "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
-      "members": 4,
+      "members": 29,
       "screenshot": null,
       "status": "pending-real-client"
     }
