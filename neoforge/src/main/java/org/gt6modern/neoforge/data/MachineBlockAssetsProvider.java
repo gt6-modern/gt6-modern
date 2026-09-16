@@ -412,7 +412,30 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(17105, "largecoagulator"), Map.entry(17106, "largeoven"), Map.entry(17107, "largesluice"),
         Map.entry(17108, "largecrusher"), Map.entry(17109, "largeshredder"), Map.entry(17110, "implosioncompressor"),
         Map.entry(17111, "cryodistillationtower"), Map.entry(17112, "largeautoclave"), Map.entry(17113, "largefermenter"),
-        Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab")
+        Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab"),
+        // H03 S9 batch 4: flux_compat converters, CustomIcon authority in each class:
+        // heaters 11001-11005 (MultiTileEntityHeaterFlux, heaters/heat_flux),
+        // engines 11011-11015 (MultiTileEntityEngineFlux, engines/kinetic_flux - no
+        // overlay_active set, matching the S4 kinetic_electric precedent),
+        // motors 11021-11025 (MultiTileEntityMotorFlux, motors/rotation_flux, default rs set),
+        // magnets 11031-11035 (MultiTileEntityMagnetFlux, magnets/magnet_flux),
+        // lasers 11101-11105 (MultiTileEntityLaserFlux, lasers/laser_flux),
+        // dynamos 11111-11115 (MultiTileEntityDynamoFlux, dynamos/flux_rotation),
+        // coolers 11161-11165 (MultiTileEntityCoolerFlux, cooler/cryo_flux).
+        Map.entry(11001, "heat_flux"), Map.entry(11002, "heat_flux"), Map.entry(11003, "heat_flux"),
+        Map.entry(11004, "heat_flux"), Map.entry(11005, "heat_flux"),
+        Map.entry(11011, "kinetic_flux"), Map.entry(11012, "kinetic_flux"), Map.entry(11013, "kinetic_flux"),
+        Map.entry(11014, "kinetic_flux"), Map.entry(11015, "kinetic_flux"),
+        Map.entry(11021, "rotation_flux"), Map.entry(11022, "rotation_flux"), Map.entry(11023, "rotation_flux"),
+        Map.entry(11024, "rotation_flux"), Map.entry(11025, "rotation_flux"),
+        Map.entry(11031, "magnet_flux"), Map.entry(11032, "magnet_flux"), Map.entry(11033, "magnet_flux"),
+        Map.entry(11034, "magnet_flux"), Map.entry(11035, "magnet_flux"),
+        Map.entry(11101, "laser_flux"), Map.entry(11102, "laser_flux"), Map.entry(11103, "laser_flux"),
+        Map.entry(11104, "laser_flux"), Map.entry(11105, "laser_flux"),
+        Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
+        Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
+        Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
+        Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux")
     );
 
     /**
@@ -459,7 +482,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("kinetic_rotation", new S4Family("engines/kinetic_rotation", "colored_active", "overlay_active", true)),
         Map.entry("transformer_rotation", new S4Family("transformers/transformer_rotation", "colored_active", "overlay_active", true)),
         Map.entry("battery_electric", new S4Family("energystorages/battery_electric", "colored", "overlay_active", false)),
-        Map.entry("battery_electric_large", new S4Family("energystorages/battery_electric_large", "colored", "overlay_active", false))
+        Map.entry("battery_electric_large", new S4Family("energystorages/battery_electric_large", "colored", "overlay_active", false)),
+        // H03 S9 batch 4: flux_compat converter families.
+        Map.entry("heat_flux", new S4Family("heaters/heat_flux", "colored", "overlay_active", true)),
+        Map.entry("cryo_flux", new S4Family("cooler/cryo_flux", "colored", "overlay_active", true)),
+        Map.entry("flux_rotation", new S4Family("dynamos/flux_rotation", "colored", "overlay_active", true)),
+        Map.entry("magnet_flux", new S4Family("magnets/magnet_flux", "colored", "overlay_active", true)),
+        Map.entry("laser_flux", new S4Family("lasers/laser_flux", "colored", "overlay_active", true)),
+        Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
+        Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true))
     );
 
     /**
@@ -692,12 +723,18 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
         boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
             || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
-            || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR;
+            || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
+            || entry.family() == MachineFamily.GEAR_BOX;
         if (!s9Family) return null;
         String reactorSet = S9_REACTOR_CORES.get(entry.legacyClass());
         if (reactorSet != null) return new S9Model(s9ReactorCoreJson(reactorSet), true);
         String rodSet = S9_REACTOR_RODS.get(entry.legacyClass());
         if (rodSet != null) return new S9Model(s7CubeOverlayJson(new S7Texture(rodSet, "top", "top", "sides", false)), false);
+        // Gear boxes: legacy renders the rotating gear/axle configuration dynamically from
+        // the iconsets GEARBOX/GEAR textures (MultiTileEntityGearBox getTexture2); the D145
+        // full-cube shell uses the static untinted GEARBOX box texture, gear rotation and
+        // axle connection faces are not ported (no rotation channel).
+        if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
         S9Facing facing = S9_STORAGE_FACING.get(tail);
