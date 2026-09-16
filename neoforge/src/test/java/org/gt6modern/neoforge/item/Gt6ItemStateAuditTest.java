@@ -72,7 +72,8 @@ class Gt6ItemStateAuditTest {
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         assertEquals(6, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
-        assertEquals(503, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        // G03: +1 Prospector item (vanilla durability).
+        assertEquals(504, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         // P12-G08 S4: +20 comb product items.

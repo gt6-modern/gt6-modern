@@ -59,6 +59,12 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")
         ).texture("layer0", modLoc("item/legacy/cover/redstone_emitter"));
+        // G03: Prospector tool placeholder icon (vanilla texture; the legacy
+        // Prospector's Hammer art needs a provenance pass).
+        withExistingParent(
+            Gt6Items.PROSPECTOR_ID.getPath(),
+            mcLoc("item/handheld")
+        ).texture("layer0", mcLoc("item/iron_pickaxe"));
         withExistingParent(
             Gt6Items.ITEM_FILTER_COVER_ID.getPath(),
             mcLoc("item/generated")

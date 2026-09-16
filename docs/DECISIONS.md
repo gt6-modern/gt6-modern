@@ -88,3 +88,23 @@
 eoforge:add_features biome modifiers. Intentional differences: (a) the legacy paint color is computed and unit-locked in core but not persisted on the modern hive block (no paint system yet); (b) the legacy desert/mesa night-active gene bias is approximated by the 	emperature >= 310 && downfall < 0.2 climate test; (c) modded dimension/biome-name lists (Erebus, Betweenlands, Aether, ...) are not ported; the vanilla Overworld/Nether/End lanes cover the pinned behavior.
 - **Legacy behavior:** WorldgenHives.java L54-L193 (dimension branches, enclosed-pocket test, surface host table L142-L190), placeHive L195-L204 (gene injection, princess meta speciesId+1, drone count getOffspring, comb UT.Code.units(workforce, 10000, 10, T)).
 - **Tests or evidence:** WorldgenHivesTest (core table lock), BumbleHiveFeatureTest (host/contact/category classification, stocking components); :core:test/:neoforge:test green; :neoforge:runData double pass written:0.
+
+### D147 — G03 small-ore drops port the Drops_SmallOre count/secondary contract with the gem-tier selector collapsed to crushed
+- **Status:** Accepted
+- **Date:** 2026-09-09
+- **Task:** P12-G03 extraction interaction slice (small-ore drops + Prospector)
+- **Context:** The small-ore carriers shipped with D092's temporary self-drop. The legacy `Drops_SmallOre` selector (Drops_SmallOre.java L48-L104) references gem tiers (exquisite/flawless/flawed/chipped), `gemLegendary` and `rockGt` forms that do not exist in the modern form catalog, so the full selector is not representable yet.
+- **Decision:** `core` `SmallOreDrops` ports the exact legacy random contract (seed `x^y^z`, sixteen `nextInt(10000)` warmups, count `max(1, m*p + nextInt((1+fortune)*m*p)/2)`, secondary host dust `nextInt(3+fortune)>1`) but emits the material's crushed form as the primary drop. The gem-tier selector, `gemLegendary` roll and the Gneiss/Petrified-Wood `rockGt` branch stay deferred until those forms exist. Wiring is a NeoForge global loot modifier (`gt6modern:small_ore_drop`) keyed off `SmallOreCarriers` (stone-family carriers use a Stone secondary, sand Sand, netherrack Netherrack, endstone Endstone; hosts without a registered dust item are skipped), leaving the D008 self-drop tables untouched. Stone-layer small carriers keep the D139 self-drop policy.
+- **Legacy behavior:** `gregapi/block/behaviors/Drops_SmallOre.java` L48-L104; `Loader_Ores.java` L69-L75 secondary hosts.
+- **Consequences:** Small ores now drop `crushed_<material>` (plus occasional host dust) instead of the block item. Missing crushed items preserve the self-drop.
+- **Tests or evidence:** SmallOreDropsTest (core contract lock), SmallOreDropLootResourcesTest (modifier/carrier/self-drop locks); :core:test/:neoforge:test green; :neoforge:runData double pass written:0.
+
+### D148 — G03 Prospector is a standalone tool with the ToolCompat probe semantics
+- **Status:** Accepted
+- **Date:** 2026-09-09
+- **Task:** P12-G03 extraction interaction slice
+- **Context:** Legacy prospector behavior lives on the hard hammer (`GT_Tool_HardHammer.java` L134) and `ToolCompat.prospectOre/prospectStone`; the modern tool set has no MultiItemTool equivalent yet, so the behavior needs a standalone item.
+- **Decision:** `core` `ProspectorProbe` ports `prospectStone` exactly: quality `bind(1,20,q+4)` front scan (lava/fluid/air-pocket/material-change within 4 steps) and the seeded trace scan `Random(x^y^z^side)`, `quality^2` samples over a `(1+2q)` cube. `ProspectorItem` renders semantic findings as localized action-bar messages (en/zh), announces ore blocks like `prospectOre`, damages the item 10 per use like the legacy `Behavior_Tool`, and stands at 256 durability with an `minecraft:item/iron_pickaxe` placeholder icon (legacy Prospector art needs a provenance pass). Obsidian and non-solid targets are ignored like legacy.
+- **Legacy behavior:** `gregapi/block/ToolCompat.java` L367-L437, `GT_Tool_HardHammer.java` L134, `CS.java` TOOL_prospector L1074/L1116/L1154.
+- **Consequences:** Player-facing ore detection exists before the full tool system; the item stats (durability 256) are a modern standalone placeholder, not a legacy material-tool parity claim.
+- **Tests or evidence:** ProspectorProbeTest (front/trace/quality locks); :core:test/:neoforge:test green.

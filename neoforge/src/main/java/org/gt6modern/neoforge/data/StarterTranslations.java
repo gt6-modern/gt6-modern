@@ -27,6 +27,7 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        addProspectorTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(
@@ -75,6 +76,24 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.fluid_container.contents", chinese
             ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
         translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
+    }
+
+    private static void addProspectorTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("item.gt6modern.prospector", chinese ? "探矿仪" : "Prospector");
+        translations.put("item.gt6modern.prospector.found_ore", chinese ? "%s！" : "%s!");
+        translations.put("item.gt6modern.prospector.found_traces",
+            chinese ? "发现了%s的痕迹" : "Found traces of %s");
+        translations.put("item.gt6modern.prospector.no_traces",
+            chinese ? "没有发现矿石痕迹" : "No traces of Ore found");
+        translations.put("item.gt6modern.prospector.lava",
+            chinese ? "这块岩石后面有熔岩" : "There is Lava behind this Rock");
+        translations.put("item.gt6modern.prospector.fluid",
+            chinese ? "这块岩石后面有流体" : "There is a Fluid behind this Rock");
+        translations.put("item.gt6modern.prospector.air_pocket",
+            chinese ? "这块岩石后面有空洞" : "There is an Air Pocket behind this Rock");
+        translations.put("item.gt6modern.prospector.material_changing",
+            chinese ? "这块岩石后面的材质正在变化" : "Material is changing behind this Rock");
     }
 
     private static void addBedrockOreFloorTranslations(

@@ -165,6 +165,14 @@ public final class Gt6Items {
         );
     public static final ResourceLocation STEAM_BUCKET_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "steam_bucket");
+    /** G03: the Prospector tool (legacy TOOL_prospector behavior). */
+    public static final ResourceLocation PROSPECTOR_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "prospector");
+    public static final Supplier<? extends Item> PROSPECTOR =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            PROSPECTOR_ID.getPath(),
+            new Item.Properties().durability(256)
+        );
     public static final Supplier<? extends Item> STEAM_BUCKET = fluidBucket(STEAM_BUCKET_ID);
     public static final ResourceLocation DISTILLED_WATER_BUCKET_ID = bucketId("distilled_water");
     public static final Supplier<? extends Item> DISTILLED_WATER_BUCKET =
