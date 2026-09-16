@@ -239,7 +239,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * catalyticcracker 20481-20484, steamcracker 20491-20494,
      * lightning 20501-20505 (batch 8);
      * sander 20511-20514, burnmixer 20521-20524, plantalyzer 20531-20535,
-     * bumblelyzer 20541-20545, debarker 20551-20554, freezer 20561-20565 (batch 9).
+     * bumblelyzer 20541-20545, debarker 20551-20554, freezer 20561-20565 (batch 9);
+     * cryomixer 20571-20575, boxinator 20581-20585, unboxinator 20591-20595
+     * and the single-machine rows coagulator 22000, generifier 22001, bath 22002,
+     * fermenter 22003, autoclave 22004, melter 22010 (batch 10, final).
+     * crusher 20021-20024 is intentionally absent: those rows keep the T111
+     * dedicated crusher visual family.
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
@@ -289,7 +294,19 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20531, "plantalyzer"), Map.entry(20532, "plantalyzer"), Map.entry(20533, "plantalyzer"), Map.entry(20534, "plantalyzer"), Map.entry(20535, "plantalyzer"),
         Map.entry(20541, "bumblelyzer"), Map.entry(20542, "bumblelyzer"), Map.entry(20543, "bumblelyzer"), Map.entry(20544, "bumblelyzer"), Map.entry(20545, "bumblelyzer"),
         Map.entry(20551, "debarker"), Map.entry(20552, "debarker"), Map.entry(20553, "debarker"), Map.entry(20554, "debarker"),
-        Map.entry(20561, "freezer"), Map.entry(20562, "freezer"), Map.entry(20563, "freezer"), Map.entry(20564, "freezer"), Map.entry(20565, "freezer")
+        Map.entry(20561, "freezer"), Map.entry(20562, "freezer"), Map.entry(20563, "freezer"), Map.entry(20564, "freezer"), Map.entry(20565, "freezer"),
+        Map.entry(20571, "cryomixer"), Map.entry(20572, "cryomixer"), Map.entry(20573, "cryomixer"), Map.entry(20574, "cryomixer"), Map.entry(20575, "cryomixer"),
+        Map.entry(20581, "boxinator"), Map.entry(20582, "boxinator"), Map.entry(20583, "boxinator"), Map.entry(20584, "boxinator"), Map.entry(20585, "boxinator"),
+        Map.entry(20591, "unboxinator"), Map.entry(20592, "unboxinator"), Map.entry(20593, "unboxinator"), Map.entry(20594, "unboxinator"), Map.entry(20595, "unboxinator"),
+        Map.entry(22000, "coagulator"),
+        Map.entry(22001, "generifier"),
+        Map.entry(22002, "bath"),
+        Map.entry(22003, "fermenter"),
+        Map.entry(22004, "autoclave"),
+        Map.entry(22010, "melter"),
+        Map.entry(20131, "rollformer"), Map.entry(20132, "rollformer"), Map.entry(20133, "rollformer"), Map.entry(20134, "rollformer"),
+        Map.entry(20141, "clustermill"), Map.entry(20142, "clustermill"), Map.entry(20143, "clustermill"), Map.entry(20144, "clustermill"),
+        Map.entry(20151, "wiremill"), Map.entry(20152, "wiremill"), Map.entry(20153, "wiremill"), Map.entry(20154, "wiremill")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
