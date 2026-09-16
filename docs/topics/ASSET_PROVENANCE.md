@@ -1696,3 +1696,54 @@ Same pinned source and license as S4 batch 1. Classes: `MultiTileEntityBatteryLU
   - `bottom.png` SHA-256 `9BA5FB42734494160A01DF88F596162A3462467499767E3085ED814A5263E71E`
   - `sides.png` SHA-256 `3C93ADC1D072D8446778C621F7DE35E2EB2371420C69A54BF73D8659B5B7E916`
   - `top.png` SHA-256 `76CDDA3BCC6885FA8F6D7FA26B1D89171736D6DFF7D78E87247891F205E5E75A`
+
+### P12-H03 S7: tool_machine textures (2026-09-17)
+
+Same pinned source and license as S4/S8 (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). Catalog audit: every tool_machine row has an empty texture field, so authority is each class's `Textures.BlockIcons.CustomIcon("machines/...")` call. Fixed-texture sets imported (80 PNGs, bytes unchanged): `machines/tools/{mortar,juicer,mixing_bowl,grindstone,sifting_table,mold_coinage}` and `machines/craftingtables/{advanced,charging}`. Rows covered: mortar 32075/32076/32089/32094/32735, juicer 32722, grindstone 32703, sifting_table 32702, mold_coinage 32701, mixing_bowl 32706 + table-top 32705, crafting tables 5000181/5500182 = 12 rows. The remaining 192 material-derived rows (Mold/Basin/Faucet/Smeltery/Anvil per material) render legacy `OreDictMaterial.getTextureSmooth`/`BlockTextureDefault.get(OP.blockSolid)` material shapes with per-material runtime color; no per-row PNG exists in legacy, so they reference the already-recorded untinted D081/D136 `material/metallic/block_solid` placeholder (no new asset bytes). Inner-detail textures (insides, middle*, hole, axle, grindstone legs) are copied with their sets but not referenced by the full-cube D145 shell. Crafting-table overlays have no `overlay_active` set in legacy (single model). Visual inspection: mortar/juicer/mixing_bowl gray machine surfaces, mold_coinage top, crafting-table front - machine surfaces only, no logo. Total S7 coverage: 204/204 tool_machine rows off the iron_block placeholder.
+
+- **tools/mortar** and **tools/juicer** (byte-identical sets; mortar == juicer bytes)
+  - `colored/bottom.png` SHA-256 `C256F5702A40DE69120972A020024EF47BE7D6041B3BDC163D0DF4C289E971A1`
+  - `colored/sides.png` SHA-256 `1944346BD9064A4960F5E28A1393A23AEEB88C219DDD14526E72676E8C1EA334`
+  - `colored/top.png` SHA-256 `59880AAC68573DE2AF64D3B5C661EC11B00226D1EA783D0619C6A8CA97C95B60`
+  - `colored/insides.png` SHA-256 `E6CE4F96C5FBF7F4FE3088E72899827608D9B46F5D0948873E5089C864197251`
+  - `colored/middletop.png`/`middleside.png` SHA-256 `C256F5702A40DE69120972A020024EF47BE7D6041B3BDC163D0DF4C289E971A1`
+  - all `overlay/*.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+- **tools/mixing_bowl**
+  - `colored/bottom.png` SHA-256 `C256F5702A40DE69120972A020024EF47BE7D6041B3BDC163D0DF4C289E971A1`
+  - `colored/tablebottom.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `colored/sides.png` SHA-256 `1944346BD9064A4960F5E28A1393A23AEEB88C219DDD14526E72676E8C1EA334`
+  - `colored/tableside.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `colored/top.png` SHA-256 `59880AAC68573DE2AF64D3B5C661EC11B00226D1EA783D0619C6A8CA97C95B60`
+  - `colored/insides.png` SHA-256 `E6CE4F96C5FBF7F4FE3088E72899827608D9B46F5D0948873E5089C864197251`
+  - `overlay/bottom.png` SHA-256 `320A556C986AD0B461BB25C416C929ECCB132D338F9B0ACB4DC5CF5FA4737B81`
+  - `overlay/sides.png` SHA-256 `4E1270A751A6B9781FEB5F35EF11E7D84156931C40515267109BE270F8C17C01`
+  - `overlay/top.png` SHA-256 `C5F5158442792F68FBA493ADE64A4CCC15058796535808DC785E8A858B05A4BD`
+  - `overlay/insides.png` SHA-256 `CE13D1D0404DE7C69DC437607BD8A06C9C561D983546EC3F62015D6F9AB9803C`
+  - `overlay/tablebottom.png` SHA-256 `3A6BCC5F3825C6AB1B8F66DFD36F5393E64F5D68F345E0725EC8EA975B64A3BB`
+  - `overlay/tableside.png` SHA-256 `8A9C4CB6B00645A17E791A838DFA6E6E1601BC18397CDBB124A737313C7552FC`
+- **tools/grindstone**
+  - `colored/axle.png`/`bottom.png`/`legs.png` SHA-256 `99FA529D58845F2D92C980C558058ED646A3753603E30F23914F7A9BED8F580B`
+  - `colored/stone.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `overlay/stone.png` SHA-256 `D706E3A18B45B7688E489FB362789C6AD5DC206378216905AA9919DB6D159FC6`
+  - other `overlay/*.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+- **tools/sifting_table**
+  - `colored/border.png`/`legs.png`/`plate.png` SHA-256 `99FA529D58845F2D92C980C558058ED646A3753603E30F23914F7A9BED8F580B`
+  - `colored/grid.png` SHA-256 `661CE784771E08A6B3650A756B803FF4EBABD638190AF176592B269CE3F96D8A`
+  - `overlay/grid.png` SHA-256 `503262B1E961DF0FDF15950D68FE83D792B44B32D8A394C9005B17801E341F63`
+  - other `overlay/*.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+- **tools/mold_coinage**
+  - `colored/bottom.png`/`side.png`/`top.png` SHA-256 `99FA529D58845F2D92C980C558058ED646A3753603E30F23914F7A9BED8F580B`
+  - `colored/hole.png` SHA-256 `27033B7F29973A1ACA7CF6C575EEB2F5D1B4ACB65DA59350AD7A9B7910B105EB`
+  - all `overlay/*.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+- **craftingtables/advanced**
+  - `colored/front.png`/`back.png` SHA-256 `0DB2F485531D6CD6E12102406BF80167A5E5446BA83999CC39465309BEF583EE`
+  - `colored/side.png`/`bottom.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/top.png` SHA-256 `F1A7D7E9B41C40B60EC3F78925C2097C8407D2D773BA9ECF10D358DC1D21F282`
+  - `overlay/front.png`/`back.png` SHA-256 `F3747A6148A20CA82D24F1BF913A6680CDBCC3A9A7BB8C29C6AB2AF4C845BFD1`
+  - other `overlay/*.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+- **craftingtables/charging**
+  - `colored/*.png` identical to advanced (same hashes)
+  - `overlay/front.png` SHA-256 `134DB525ED2000473A68B3488638293E6F911C764908F9EFAA30A6AEE2BFCE94`
+  - `overlay/back.png` SHA-256 `72DE95CDD6122ABABA7F0F19BC1836F1BC761D4EEF91E6E2308E5A4167383A90`
+  - other `overlay/*.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+

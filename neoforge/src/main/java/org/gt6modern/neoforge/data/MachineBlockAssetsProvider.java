@@ -44,10 +44,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             S4Family s4 = s4Family(id);
             Integer tail = machineTail(id);
             String s4Battery = tail == null ? null : S4_BATTERY_TEXTURES.get(tail);
+            S7Texture s7 = s7Texture(id);
+            boolean s7Facing = s7 != null && s7.facing();
+            boolean s7Material = s7 == null && isToolMaterialMachine(entry);
             writes.add(DataProvider.saveStable(
                 cache,
                 basicProcessingTexture(id) != null || s4 != null
                     ? facingMachineStateBlockstateJson(id)
+                    : s7Facing ? facingBlockstateJson(id)
                     : entry.family() == MachineFamily.FLUID_PUMP
                         ? facingBlockstateJson(id) : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
@@ -79,6 +83,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     s4MachineJson(s4, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                         .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s7 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s7Facing ? s7FacingJson(s7) : s7CubeOverlayJson(s7),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s7Material) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    materialMachineJson(),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
                 ));
             } else if (s4Battery != null) {
                 writes.add(DataProvider.saveStable(
@@ -435,6 +453,145 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+
+    /**
+     * H03 S7: catalog id -> legacy tool_machine fixed texture set, anchored at the pinned
+     * legacy source. Authority is each class's Textures.BlockIcons.CustomIcon call (the
+     * catalog texture field is empty for every tool_machine row):
+     * mortar 32075/32076/32089/32094/32735 (MultiTileEntityMortar),
+     * juicer 32722 (MultiTileEntityJuicer), grindstone 32703
+     * (MultiTileEntityGrindStone), sifting_table 32702 (MultiTileEntitySiftingTable),
+     * mold_coinage 32701 (MultiTileEntityMoldCoinage), mixing_bowl 32706 and the
+     * table-top variant 32705 (MultiTileEntityMixingBowl(Table)) in machines/tools/;
+     * crafting tables 5000181 (Advanced) and 5500182 (Charging) in
+     * machines/craftingtables/. Facing rows use the legacy front/back/side set with the
+     * static overlay layer (there is no overlay_active set for either crafting table).
+     * The bowl/coinage/stone inner-detail textures (insides, middle*, hole, axle, legs
+     * faces of the small legacy geometry) are not referenced by the full-cube D145 shell.
+     */
+    record S7Texture(String dir, String top, String bottom, String side, boolean facing) {}
+
+    private static S7Texture s7Texture(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        return tail == null ? null : S7_TEXTURES.get(tail);
+    }
+
+    private static final Map<Integer, S7Texture> S7_TEXTURES = Map.ofEntries(
+        Map.entry(32075, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32076, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32089, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32094, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32735, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32722, new S7Texture("tools/juicer", "top", "bottom", "sides", false)),
+        Map.entry(32706, new S7Texture("tools/mixing_bowl", "top", "bottom", "sides", false)),
+        Map.entry(32705, new S7Texture("tools/mixing_bowl", "top", "tablebottom", "tableside", false)),
+        Map.entry(32703, new S7Texture("tools/grindstone", "stone", "bottom", "stone", false)),
+        Map.entry(32702, new S7Texture("tools/sifting_table", "grid", "legs", "plate", false)),
+        Map.entry(32701, new S7Texture("tools/mold_coinage", "top", "bottom", "side", false)),
+        Map.entry(5000181, new S7Texture("craftingtables/advanced", "top", "bottom", "side", true)),
+        Map.entry(5500182, new S7Texture("craftingtables/charging", "top", "bottom", "side", true))
+    );
+
+    /** Legacy tool-machine look: colored base + static overlay on every full-cube face. */
+    private static JsonObject s7CubeOverlayJson(S7Texture t) {
+        String base = "gt6modern:block/machine/" + t.dir() + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/" + t.side());
+        textures.addProperty("bottom", base + "colored/" + t.bottom());
+        textures.addProperty("top", base + "colored/" + t.top());
+        textures.addProperty("side", base + "colored/" + t.side());
+        textures.addProperty("overlay_bottom", base + "overlay/" + t.bottom());
+        textures.addProperty("overlay_top", base + "overlay/" + t.top());
+        textures.addProperty("overlay_side", base + "overlay/" + t.side());
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * Legacy crafting-table look (MultiTileEntityAdvancedCraftingTable getTexture2
+     * sColoreds/sOverlays: bottom, top, front, back, side): facing-dependent base plus
+     * the static overlay on every face. No overlay_active set exists in legacy, so the
+     * model has no active variant.
+     */
+    private static JsonObject s7FacingJson(S7Texture t) {
+        String base = "gt6modern:block/machine/" + t.dir() + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        for (String side : List.of("bottom", "top", "front", "back", "side")) {
+            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * H03 S7: the 192 material-derived tool_machine rows (MultiTileEntityMold/Basin/
+     * Faucet/Smeltery render their material's blockSolid shape tinted with the material
+     * color via OreDictMaterial.getTextureSmooth / BlockTextureDefault.get(OP.blockSolid);
+     * MultiTileEntityAnvil uses getTextureSmooth the same way). D081/D136 placeholder
+     * policy: the untinted METALLIC blockSolid shape texture stands in until a
+     * per-material color batch owns these rows.
+     */
+    private static boolean isToolMaterialMachine(MachineCatalogEntry entry) {
+        return switch (entry.legacyClass()) {
+            case "MultiTileEntityMold", "MultiTileEntityBasin", "MultiTileEntityFaucet",
+                 "MultiTileEntitySmeltery", "MultiTileEntityAnvil" -> true;
+            default -> false;
+        };
+    }
+
+    private static JsonObject materialMachineJson() {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", "gt6modern:block/material/metallic/block_solid");
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
+        root.add("textures", textures);
+        return root;
+    }
 
     private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
         Map.entry(24777, "kinetic_rotation"), Map.entry(24787, "kinetic_rotation"), Map.entry(24797, "kinetic_rotation"),
