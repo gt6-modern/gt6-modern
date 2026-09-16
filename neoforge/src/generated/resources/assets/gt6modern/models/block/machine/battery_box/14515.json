@@ -1,6 +1,10 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "bottom": "gt6modern:block/machine/batteries/lu/8192/bottom",
+    "particle": "gt6modern:block/machine/batteries/lu/8192/sides",
+    "side": "gt6modern:block/machine/batteries/lu/8192/sides",
+    "top": "gt6modern:block/machine/batteries/lu/8192/top"
   }
 }

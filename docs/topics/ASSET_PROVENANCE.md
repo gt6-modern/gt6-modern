@@ -1664,3 +1664,35 @@ Same pinned source and license as S4 batch 1. Classes: `MultiTileEntityBatteryEU
   - `2048/bottom.png` SHA-256 `7828C6D51E5A79DF1B2D2D498A4E2988EEC5795C9BD88EEC73D0A352A879A100`
   - `2048/sides.png` SHA-256 `B84F616064D19E19CC7F4D86B274FCD31A7B6883E861A90A8E7AE8AE8A22F63C`
   - `2048/top.png` SHA-256 `84CCCE9BB2C08101B3CE399EE1D3A7B040A7CD8E8FD9F07F0C952EAD2EA3BE9D`
+
+### P12-H03 S4 batch 6 (final): LU batteries, battery boxes, PowerCell, ZPM (2026-09-17)
+
+Same pinned source and license as S4 batch 1. Classes: `MultiTileEntityBatteryLU8..8192` (machines/batteries/lu/{8,32,128,512,2048,8192}, 12 rows 14500-14515: red/cyan energium crystal), `MultiTileEntityBatteryBox` (machines/energystorages/battery_electric, 10080) and `MultiTileEntityBatteryBoxLarge` (machines/energystorages/battery_electric_large, 10090) - facing boxes with front+side faces and overlay/overlay_active layers (legacy `overlay_blinking` middle state not ported, D145 two-state precedent); `MultiTileEntityPowerCell` (14700/14701) and `MultiTileEntityZPM` (14999) use the `Textures.BlockIcons` enum constants POWERCELL_*/ZPM_* registered from `iconsets/<NAME>.png`. Iconset files renamed to lowercase at import (bytes unchanged); PowerCell has no `POWERCELL_BOTTOM` file in legacy (top is used on both vertical faces), so `bottom.png` is a byte-identical copy of `top.png`. The live tinted charge `bar`/display-frame overlays are not ported (no charge channel; single JSON cube cannot stack a second face texture). Visual inspection: LU cell, powercell bars, ZPM casing, battery box active front - machine surfaces only, no logo. Covers 17 catalog rows. S4 total: 135/135 single-block energy-domain rows covered (multiblock_energy 18 deferred to S5/S10 by the mapping audit).
+
+- **batteries/lu**
+  - `8/bottom.png` SHA-256 `84BFBB21C54F3D28B411C7AE6DD4E9FBE6900B320F549EAC205B2F293C5EC662`
+  - `8/sides.png` SHA-256 `61C7C7FB5F8D267B18662126E787B853F74266AACF21AF173BA0ED61FE86FD61`
+  - `8/top.png` SHA-256 `4C26249F1AB0940F9173D387A9FCA995C79139C5AD403983430FEFC7AD829654`
+  - capacities 32/128/512/2048/8192 share the same three file hashes as `8/` (legacy uses one texture set for every LU capacity), each imported per-capacity directory with identical bytes.
+- **energystorages/battery_electric**
+  - `colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `overlay/front.png` SHA-256 `D6EDA0DDA3878355B762C6B60356A5B1EB6746079822A282963C1285921E71A3`
+  - `overlay/side.png` SHA-256 `2C1F9698EADC27DAED78E90D992A322413595A21015A38F10AE8D7FC5DA6249E`
+  - `overlay_active/front.png` SHA-256 `EB0B3A8C6BAE86E319D153AF758C8094695DD63ED2D2991CA72920DAB1D76428`
+  - `overlay_active/side.png` SHA-256 `EF626071C326699B95B2A37A16503EE72AC29537E1EC762A8830BBAE84CD1B39`
+- **energystorages/battery_electric_large**
+  - `colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `overlay/front.png` SHA-256 `5C728EC16E0F33FD41D656F32D8F697D9622E324666E909D37ED0AF386530594`
+  - `overlay/side.png` SHA-256 `A63669C16F2456AB39F379CBD2A87A366C0C7EA754169D1D682C0F13F02DB126`
+  - `overlay_active/front.png` SHA-256 `375EBACA9F18D34E3EDD037D0DD484C4602674A404EDBEF3B083921EF2E8E6CD`
+  - `overlay_active/side.png` SHA-256 `692598E545B0F57DA5CB89A2CF30EF0B7474313A879702629CFCC4F3860678DD`
+- **batteries/powercell** (source `iconsets/POWERCELL_*.png`, renamed lowercase)
+  - `sides.png` SHA-256 `5FA8A976F63D1F68711DE2AB2EC6C98F14345D9EA03D1D14CC23B1A234AE9D2A`
+  - `top.png` SHA-256 `74FA6DA1E25F9B23EA2E49119749573C872F5259B635DCE47382942E1A082C78`
+  - `bottom.png` SHA-256 `74FA6DA1E25F9B23EA2E49119749573C872F5259B635DCE47382942E1A082C78` (copy of `top.png`; legacy uses POWERCELL_TOP on both vertical faces)
+- **batteries/zpm** (source `iconsets/ZPM_*.png`, renamed lowercase)
+  - `bottom.png` SHA-256 `9BA5FB42734494160A01DF88F596162A3462467499767E3085ED814A5263E71E`
+  - `sides.png` SHA-256 `3C93ADC1D072D8446778C621F7DE35E2EB2371420C69A54BF73D8659B5B7E916`
+  - `top.png` SHA-256 `76CDDA3BCC6885FA8F6D7FA26B1D89171736D6DFF7D78E87247891F205E5E75A`

@@ -374,7 +374,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("rotation_steam", new S4Family("turbines/rotation_steam", "colored", "overlay_active_rs", true)),
         Map.entry("motor_liquid", new S4Family("generators/motor_liquid", "colored", "overlay_active", true)),
         Map.entry("kinetic_rotation", new S4Family("engines/kinetic_rotation", "colored_active", "overlay_active", true)),
-        Map.entry("transformer_rotation", new S4Family("transformers/transformer_rotation", "colored_active", "overlay_active", true))
+        Map.entry("transformer_rotation", new S4Family("transformers/transformer_rotation", "colored_active", "overlay_active", true)),
+        Map.entry("battery_electric", new S4Family("energystorages/battery_electric", "colored", "overlay_active", false)),
+        Map.entry("battery_electric_large", new S4Family("energystorages/battery_electric_large", "colored", "overlay_active", false))
     );
 
     /**
@@ -382,7 +384,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * (machines/batteries/{eu,lu}/...). Classes register per-capacity sets via
      * CustomIcon: standard 14000-14024 (MultiTileEntityBatteryEU8..2048),
      * advanced 14030-14044 (MultiTileEntityBatteryAdvEU8..2048),
-     * lu 14500-14515 (MultiTileEntityBatteryLU8..8192) in batch 6.
+     * lu 14500-14515 (MultiTileEntityBatteryLU8..8192) in batch 6, plus the
+     * PowerCell 14700/14701 and ZPM 14999 iconset cubes (POWERCELL / ZPM
+     * BlockIcons constants, registered from iconsets/NAME.png; PowerCell uses
+     * POWERCELL_TOP for both vertical faces - there is no POWERCELL_BOTTOM file).
      * The legacy charge-level `bar` overlay is not ported: it is a live charge
      * indicator (tinted per stored energy) and D145 has no charge channel.
      */
@@ -401,7 +406,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(14034, "batteries/eu/advanced/2048"),
         Map.entry(14040, "batteries/eu/advanced/8"), Map.entry(14041, "batteries/eu/advanced/32"),
         Map.entry(14042, "batteries/eu/advanced/128"), Map.entry(14043, "batteries/eu/advanced/512"),
-        Map.entry(14044, "batteries/eu/advanced/2048")
+        Map.entry(14044, "batteries/eu/advanced/2048"),
+        Map.entry(14500, "batteries/lu/8"), Map.entry(14501, "batteries/lu/32"),
+        Map.entry(14502, "batteries/lu/128"), Map.entry(14503, "batteries/lu/512"),
+        Map.entry(14504, "batteries/lu/2048"), Map.entry(14505, "batteries/lu/8192"),
+        Map.entry(14510, "batteries/lu/8"), Map.entry(14511, "batteries/lu/32"),
+        Map.entry(14512, "batteries/lu/128"), Map.entry(14513, "batteries/lu/512"),
+        Map.entry(14514, "batteries/lu/2048"), Map.entry(14515, "batteries/lu/8192"),
+        Map.entry(14700, "batteries/powercell"), Map.entry(14701, "batteries/powercell"),
+        Map.entry(14999, "batteries/zpm")
     );
 
     /**
@@ -434,6 +447,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(24838, "transformer_rotation"), Map.entry(24848, "transformer_rotation"), Map.entry(24858, "transformer_rotation"),
         Map.entry(24868, "transformer_rotation"), Map.entry(24878, "transformer_rotation"), Map.entry(24888, "transformer_rotation"),
         Map.entry(24898, "transformer_rotation"),
+        Map.entry(10080, "battery_electric"), Map.entry(10090, "battery_electric_large"),
         Map.entry(1512, "rotation_steam"), Map.entry(1515, "rotation_steam"), Map.entry(1518, "rotation_steam"),
         Map.entry(1522, "rotation_steam"), Map.entry(1525, "rotation_steam"), Map.entry(1527, "rotation_steam"),
         Map.entry(1528, "rotation_steam"), Map.entry(1529, "rotation_steam"), Map.entry(1530, "rotation_steam"),
