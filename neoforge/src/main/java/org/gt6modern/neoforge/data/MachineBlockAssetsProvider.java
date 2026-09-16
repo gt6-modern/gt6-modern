@@ -222,14 +222,21 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * {@code NBT_TEXTURE, "<family>"}; MultiTileEntityBasicMachine.java:177-197 maps that
      * family to machines/basicmachines/<family>/{colored,overlay,overlay_active}/...
      * Batches: oven 20001-20004, shredder 20011-20014, lathe 20041-20044,
-     * squeezer 20071-20074, centrifuge 20081-20084.
+     * squeezer 20071-20074, centrifuge 20081-20084 (batch 1);
+     * sifter 20051-20054, buzzsaw 20061-20064, compressor 20101-20104,
+     * rollingmill 20111-20114, rollbender 20121-20124 (batch 2).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
         Map.entry(20011, "shredder"), Map.entry(20012, "shredder"), Map.entry(20013, "shredder"), Map.entry(20014, "shredder"),
         Map.entry(20041, "lathe"), Map.entry(20042, "lathe"), Map.entry(20043, "lathe"), Map.entry(20044, "lathe"),
         Map.entry(20071, "squeezer"), Map.entry(20072, "squeezer"), Map.entry(20073, "squeezer"), Map.entry(20074, "squeezer"),
-        Map.entry(20081, "centrifuge"), Map.entry(20082, "centrifuge"), Map.entry(20083, "centrifuge"), Map.entry(20084, "centrifuge")
+        Map.entry(20081, "centrifuge"), Map.entry(20082, "centrifuge"), Map.entry(20083, "centrifuge"), Map.entry(20084, "centrifuge"),
+        Map.entry(20051, "sifter"), Map.entry(20052, "sifter"), Map.entry(20053, "sifter"), Map.entry(20054, "sifter"),
+        Map.entry(20061, "buzzsaw"), Map.entry(20062, "buzzsaw"), Map.entry(20063, "buzzsaw"), Map.entry(20064, "buzzsaw"),
+        Map.entry(20101, "compressor"), Map.entry(20102, "compressor"), Map.entry(20103, "compressor"), Map.entry(20104, "compressor"),
+        Map.entry(20111, "rollingmill"), Map.entry(20112, "rollingmill"), Map.entry(20113, "rollingmill"), Map.entry(20114, "rollingmill"),
+        Map.entry(20121, "rollbender"), Map.entry(20122, "rollbender"), Map.entry(20123, "rollbender"), Map.entry(20124, "rollbender")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
