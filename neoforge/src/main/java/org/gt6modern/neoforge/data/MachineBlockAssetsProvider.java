@@ -338,7 +338,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * kinetic_electric 10011-10015 (MultiTileEntityEngineElectric),
      * rotation_electric 10021-10025 (MultiTileEntityMotorElectric) in batch 2;
      * rotation_steam 1512-1548 (MultiTileEntityTurbineSteam, 15 rows),
-     * motor_liquid 9145-9149+9197-9199 (MultiTileEntityMotorLiquid, diesel) in batch 3.
+     * motor_liquid 9145-9149+9197-9199 (MultiTileEntityMotorLiquid, diesel) in batch 3;
+     * kinetic_rotation 24777-24897 (MultiTileEntityEngineRotation, 13 rows) and
+     * transformer_rotation 24778-24898 (MultiTileEntityTransformerRotation, 13 rows)
+     * in batch 4 - both swap their whole colored base to an animated colored_active
+     * layer while running, carried by the S4Family.baseActive field.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -359,10 +363,22 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("kinetic_electric", new S4Family("engines/kinetic_electric", "colored", "overlay", true)),
         Map.entry("rotation_electric", new S4Family("motors/rotation_electric", "colored", "overlay_active_rs", true)),
         Map.entry("rotation_steam", new S4Family("turbines/rotation_steam", "colored", "overlay_active_rs", true)),
-        Map.entry("motor_liquid", new S4Family("generators/motor_liquid", "colored", "overlay_active", true))
+        Map.entry("motor_liquid", new S4Family("generators/motor_liquid", "colored", "overlay_active", true)),
+        Map.entry("kinetic_rotation", new S4Family("engines/kinetic_rotation", "colored_active", "overlay_active", true)),
+        Map.entry("transformer_rotation", new S4Family("transformers/transformer_rotation", "colored_active", "overlay_active", true))
     );
 
     private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
+        Map.entry(24777, "kinetic_rotation"), Map.entry(24787, "kinetic_rotation"), Map.entry(24797, "kinetic_rotation"),
+        Map.entry(24807, "kinetic_rotation"), Map.entry(24817, "kinetic_rotation"), Map.entry(24827, "kinetic_rotation"),
+        Map.entry(24837, "kinetic_rotation"), Map.entry(24847, "kinetic_rotation"), Map.entry(24857, "kinetic_rotation"),
+        Map.entry(24867, "kinetic_rotation"), Map.entry(24877, "kinetic_rotation"), Map.entry(24887, "kinetic_rotation"),
+        Map.entry(24897, "kinetic_rotation"),
+        Map.entry(24778, "transformer_rotation"), Map.entry(24788, "transformer_rotation"), Map.entry(24798, "transformer_rotation"),
+        Map.entry(24808, "transformer_rotation"), Map.entry(24818, "transformer_rotation"), Map.entry(24828, "transformer_rotation"),
+        Map.entry(24838, "transformer_rotation"), Map.entry(24848, "transformer_rotation"), Map.entry(24858, "transformer_rotation"),
+        Map.entry(24868, "transformer_rotation"), Map.entry(24878, "transformer_rotation"), Map.entry(24888, "transformer_rotation"),
+        Map.entry(24898, "transformer_rotation"),
         Map.entry(1512, "rotation_steam"), Map.entry(1515, "rotation_steam"), Map.entry(1518, "rotation_steam"),
         Map.entry(1522, "rotation_steam"), Map.entry(1525, "rotation_steam"), Map.entry(1527, "rotation_steam"),
         Map.entry(1528, "rotation_steam"), Map.entry(1529, "rotation_steam"), Map.entry(1530, "rotation_steam"),
