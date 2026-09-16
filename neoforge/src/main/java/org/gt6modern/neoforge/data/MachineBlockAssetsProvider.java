@@ -232,7 +232,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * injector 20261-20265, printer 20271-20275, scannervisuals 20281-20285,
      * sluice 20291-20294, magneticseparator 20301-20305 (batch 5);
      * dryer 20311-20314, laserengraver 20321-20325, laserwelder 20331-20335,
-     * autocrafter 20341-20345, electricmixer 20351-20355 (batch 6).
+     * autocrafter 20341-20345, electricmixer 20351-20355 (batch 6);
+     * electricloom 20361-20365, electricsifter 20371-20375, slicer 20381-20385,
+     * laminator 20391-20394, massfab 20411-20415 (batch 7).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
@@ -265,7 +267,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20321, "laserengraver"), Map.entry(20322, "laserengraver"), Map.entry(20323, "laserengraver"), Map.entry(20324, "laserengraver"), Map.entry(20325, "laserengraver"),
         Map.entry(20331, "laserwelder"), Map.entry(20332, "laserwelder"), Map.entry(20333, "laserwelder"), Map.entry(20334, "laserwelder"), Map.entry(20335, "laserwelder"),
         Map.entry(20341, "autocrafter"), Map.entry(20342, "autocrafter"), Map.entry(20343, "autocrafter"), Map.entry(20344, "autocrafter"), Map.entry(20345, "autocrafter"),
-        Map.entry(20351, "electricmixer"), Map.entry(20352, "electricmixer"), Map.entry(20353, "electricmixer"), Map.entry(20354, "electricmixer"), Map.entry(20355, "electricmixer")
+        Map.entry(20351, "electricmixer"), Map.entry(20352, "electricmixer"), Map.entry(20353, "electricmixer"), Map.entry(20354, "electricmixer"), Map.entry(20355, "electricmixer"),
+        Map.entry(20361, "electricloom"), Map.entry(20362, "electricloom"), Map.entry(20363, "electricloom"), Map.entry(20364, "electricloom"), Map.entry(20365, "electricloom"),
+        Map.entry(20371, "electricsifter"), Map.entry(20372, "electricsifter"), Map.entry(20373, "electricsifter"), Map.entry(20374, "electricsifter"), Map.entry(20375, "electricsifter"),
+        Map.entry(20381, "slicer"), Map.entry(20382, "slicer"), Map.entry(20383, "slicer"), Map.entry(20384, "slicer"), Map.entry(20385, "slicer"),
+        Map.entry(20391, "laminator"), Map.entry(20392, "laminator"), Map.entry(20393, "laminator"), Map.entry(20394, "laminator"),
+        Map.entry(20411, "massfab"), Map.entry(20412, "massfab"), Map.entry(20413, "massfab"), Map.entry(20414, "massfab"), Map.entry(20415, "massfab")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
