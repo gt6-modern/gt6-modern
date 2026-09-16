@@ -113,9 +113,23 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // and models are owned solely by TransportConnectionModelProvider.
         // Model names keep the "block/" + path convention, which resolves
         // under models/block/ (no double-layer block/block/ path).
-        Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
-            block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
-        ));
+        // P12-H02 C1-fourth: covered transport blocks use exact imported
+        // legacy METALLIC shape textures (D136 untinted grayscale); axles,
+        // laser and logistics wires keep the iron placeholder until their
+        // dedicated batch (legacy dynamic block icons have no materialicons
+        // shape to import).
+        Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> {
+            String texture = TransportShapeCatalog.transportShapeTexture(id.getPath());
+            simpleBlock(
+                block.get(),
+                models().cubeAll(
+                    "block/" + id.getPath(),
+                    texture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(texture)
+                        : mcLoc("block/iron_block")
+                )
+            );
+        });
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             staticMaterialOre(family.stoneId(), Gt6Blocks.oreBlocks().get(family.stoneId()).get());
             staticMaterialOre(
