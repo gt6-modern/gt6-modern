@@ -435,7 +435,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
         Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
-        Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux")
+        Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux"),
+        // H03 S9 batch 5: dynamite 32104/32712/32713.
+        Map.entry(32104, "dynamite"), Map.entry(32712, "dynamite"), Map.entry(32713, "dynamite")
     );
 
     /**
@@ -490,7 +492,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("magnet_flux", new S4Family("magnets/magnet_flux", "colored", "overlay_active", true)),
         Map.entry("laser_flux", new S4Family("lasers/laser_flux", "colored", "overlay_active", true)),
         Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
-        Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true))
+        Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
+        // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
+        // lit state swaps the whole base to colored_active (facing + machine_state channel).
+        Map.entry("dynamite", new S4Family("tools/dynamite", "colored_active", "overlay_active", true))
     );
 
     /**
@@ -678,7 +683,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                  "MultiTileEntitySmeltery", "MultiTileEntityAnvil",
                  // H03 S9: book shelves and bottle crates tint their material's plank/casing
                  // texture (PlankData.PLANK_ICONS / OP.casingMachine block texture set).
-                 "MultiTileEntityBookShelf", "MultiTileEntityBottleCrate" -> true;
+                 "MultiTileEntityBookShelf", "MultiTileEntityBottleCrate",
+                 // H03 S9 batch 5: material-tinted placeables - scaffold rod/plate/hatch
+                 // (MultiTileEntityScaffold, BlockIcons.PLATE/HATCH), panels (wood plank
+                 // index / colored material panels), sticks, rocks and the sandwich
+                 // display block.
+                 "MultiTileEntityScaffold", "MultiTileEntityPanelWood", "MultiTileEntityPanelConcrete",
+                 "MultiTileEntityPanelCFoam", "MultiTileEntityPanelAsphalt", "MultiTileEntityStick",
+                 "MultiTileEntityStickPlaced", "gregtech.tileentity.misc.MultiTileEntityRock",
+                 "MultiTileEntityRockPlaced", "MultiTileEntitySandwich" -> true;
             default -> false;
         };
     }
@@ -724,7 +737,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
             || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
-            || entry.family() == MachineFamily.GEAR_BOX;
+            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE;
         if (!s9Family) return null;
         String reactorSet = S9_REACTOR_CORES.get(entry.legacyClass());
         if (reactorSet != null) return new S9Model(s9ReactorCoreJson(reactorSet), true);
@@ -737,8 +750,19 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
+        // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
+        S7Texture overlay = S9_PLACEABLE_CUBEOVERLAY.get(tail);
+        if (overlay != null) return new S9Model(s7CubeOverlayJson(overlay), false);
+        String extenderSet = S9_PLACEABLE_EXTENDERS.get(tail);
+        if (extenderSet != null) return new S9Model(s9ExtenderJson(extenderSet), true);
+        String placeable = S9_PLACEABLE_TOPSIDES.get(tail);
+        if (placeable != null) return new S9Model(s9PlaceableJson(placeable), false);
+        String plain = S9_PLACEABLE_PLAIN.get(tail);
+        if (plain != null) return new S9Model(s9PlainCubeJson(plain), false);
+        if (tail == 32700) return new S9Model(s9CubeBottomTopJson("placeablesets/coin"), false);
         S9Facing facing = S9_STORAGE_FACING.get(tail);
-        if (facing != null) return new S9Model(s9FacingJson(facing.dir(), facing.bottomTop()), true);
+        S9Facing facingSet = S9_STORAGE_FACING.get(tail);
+        if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop()), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
         if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
         String part = S9_PART_CUBES.get(tail);
@@ -749,8 +773,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (extender != null) return new S9Model(s9ExtenderJson(extender), true);
         S7Texture cube = S9_STORAGE_CUBES.get(tail);
         if (cube != null) return new S9Model(s7CubeOverlayJson(cube), false);
-        String plain = S9_STORAGE_PLAIN.get(tail);
-        if (plain != null) return new S9Model(s9PlainCubeJson(plain), false);
+        String plainStorage = S9_STORAGE_PLAIN.get(tail);
+        if (plainStorage != null) return new S9Model(s9PlainCubeJson(plainStorage), false);
         return null;
     }
 
@@ -792,6 +816,89 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static final Map<Integer, String> S9_STORAGE_PLAIN = Map.ofEntries(
         Map.entry(32110, "crates/crate")
+    );
+
+    /**
+     * H03 S9 batch 5: placeable rows, CustomIcon authority per legacy class:
+     * fluid taps (MultiTileEntityFluidTap - dedicated HandCrank/tap block shapes exist,
+     * the full-cube shell carries the attachment textures) machines/tools/{tap,funnel,
+     * nozzle,capnozzle}, rope machines/tools/rope (single colored texture), crank
+     * machines/tools/crank (frontspin animation not ported), bathing pots
+     * machines/tools/bathing_pot(_wood) with the table variants using the tableside/
+     * tablebottom names (inner insides render pass not ported), bumbliaries
+     * machines/tools/bumbliary, hive nature/bumblehive, plant pot machines/plantpot,
+     * dust funnel machines/tools/dust_funnel (hole face not referenced by the cube
+     * shell), ingot/plate/plate-gem/scrap displays machines/placeables/* (top/sides),
+     * CFoam iconsets CFOAM_HARDENED (fresh/owned variants not ported), coin iconsets
+     * COIN_TOP/COIN_SIDE/COIN_BOTTOM (per-material tint not ported), fluid spring
+     * iconsets FLUID_SPRING (fluid overlay pass not ported), Greg-O-Lantern iconsets
+     * GREG_O_LANTERN (legacy copies vanilla lit_pumpkin onto the non-front faces),
+     * certificate certificate/BACK (silver/gold front variants not ported), and the
+     * bridges/extenders machines/extenders/{bridge_*,inv,tank,inv_tank,universal}.
+     * Deferred on purpose: pipe crossings 1850-1899 (legacy renders the crossing pipes
+     * themselves, no own block texture - transport visuals batch) and the advanced
+     * button 32711 (dynamic button type/index texture selection).
+     */
+    private static final Map<Integer, S7Texture> S9_PLACEABLE_CUBEOVERLAY = Map.ofEntries(
+        Map.entry(32080, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32728, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32729, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32730, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32731, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32732, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32081, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32723, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32724, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32725, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32726, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32727, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32079, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32746, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32747, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32748, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32749, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32750, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32058, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32059, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32060, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32061, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32062, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32082, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32111, new S7Texture("tools/crank", "front", "front", "front", false)),
+        Map.entry(32741, new S7Texture("tools/bumbliary", "top", "bottom", "sides", false)),
+        Map.entry(32007, new S7Texture("tools/bumbliary", "top", "bottom", "sides", false)),
+        Map.entry(32755, new S7Texture("nature/bumblehive", "top", "bottom", "side", false)),
+        Map.entry(32065, new S7Texture("plantpot", "top", "bottom", "side", false)),
+        Map.entry(32704, new S7Texture("tools/dust_funnel", "top", "bottom", "sides", false)),
+        Map.entry(32708, new S7Texture("tools/bathing_pot", "top", "bottom", "sides", false)),
+        Map.entry(32707, new S7Texture("tools/bathing_pot", "top", "tablebottom", "tableside", false)),
+        Map.entry(32721, new S7Texture("tools/bathing_pot_wood", "top", "bottom", "sides", false)),
+        Map.entry(32720, new S7Texture("tools/bathing_pot_wood", "top", "tablebottom", "tableside", false)),
+        Map.entry(30500, new S7Texture("extenders/bridge_inv", "side", "side", "side", false)),
+        Map.entry(30501, new S7Texture("extenders/bridge_tank", "side", "side", "side", false)),
+        Map.entry(30502, new S7Texture("extenders/bridge_inv_tank", "side", "side", "side", false)),
+        Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false))
+    );
+
+    private static final Map<Integer, String> S9_PLACEABLE_EXTENDERS = Map.ofEntries(
+        Map.entry(30000, "extenders/inv"), Map.entry(30001, "extenders/tank"),
+        Map.entry(30002, "extenders/inv_tank"), Map.entry(30255, "extenders/universal")
+    );
+
+    private static final Map<Integer, String> S9_PLACEABLE_TOPSIDES = Map.ofEntries(
+        Map.entry(32084, "placeables/ingot"), Map.entry(32085, "placeables/plate"),
+        Map.entry(32086, "placeables/plateGem"), Map.entry(32103, "placeables/scrap")
+    );
+
+    private static final Map<Integer, String> S9_PLACEABLE_PLAIN = Map.ofEntries(
+        Map.entry(32011, "tools/rope/colored"), Map.entry(32012, "tools/rope/colored"),
+        Map.entry(32013, "tools/rope/colored"), Map.entry(32014, "tools/rope/colored"),
+        Map.entry(32108, "tools/rope/colored"), Map.entry(32112, "tools/rope/colored"),
+        Map.entry(32765, "placeablesets/cfoam_hardened"),
+        Map.entry(32763, "placeablesets/fluid_spring"),
+        Map.entry(32758, "placeablesets/greg_o_lantern"),
+        Map.entry(32764, "certificate/back"),
+        Map.entry(32759, "plants/bush/colored/bush")
     );
 
     /**
@@ -931,6 +1038,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "sides");
         textures.addProperty("bottom", base + "bottom");
+        textures.addProperty("top", base + "top");
+        textures.addProperty("side", base + "sides");
+        root.add("textures", textures);
+        return root;
+    }
+
+    /** Legacy placeable-item display look (MultiTileEntityPlaceable): top texture + sides on the rest. */
+    private static JsonObject s9PlaceableJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_bottom_top"));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "sides");
+        textures.addProperty("bottom", base + "sides");
         textures.addProperty("top", base + "top");
         textures.addProperty("side", base + "sides");
         root.add("textures", textures);

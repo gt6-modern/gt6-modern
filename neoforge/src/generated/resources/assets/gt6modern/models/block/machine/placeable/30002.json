@@ -1,6 +1,94 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#back"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#overlay_bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#overlay_side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#overlay_front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#overlay_back"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#overlay_top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#overlay_side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "back": "gt6modern:block/machine/extenders/inv_tank/colored/out",
+    "bottom": "gt6modern:block/machine/extenders/inv_tank/colored/side",
+    "front": "gt6modern:block/machine/extenders/inv_tank/colored/in",
+    "overlay_back": "gt6modern:block/machine/extenders/inv_tank/overlay/out",
+    "overlay_bottom": "gt6modern:block/machine/extenders/inv_tank/overlay/side",
+    "overlay_front": "gt6modern:block/machine/extenders/inv_tank/overlay/in",
+    "overlay_side": "gt6modern:block/machine/extenders/inv_tank/overlay/side",
+    "overlay_top": "gt6modern:block/machine/extenders/inv_tank/overlay/side",
+    "particle": "gt6modern:block/machine/extenders/inv_tank/colored/side",
+    "side": "gt6modern:block/machine/extenders/inv_tank/colored/side",
+    "top": "gt6modern:block/machine/extenders/inv_tank/colored/side"
   }
 }

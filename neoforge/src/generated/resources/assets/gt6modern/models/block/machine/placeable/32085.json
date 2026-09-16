@@ -1,6 +1,9 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "bottom": "gt6modern:block/machine/placeables/plate/sides",
+    "particle": "gt6modern:block/machine/placeables/plate/sides",
+    "side": "gt6modern:block/machine/placeables/plate/sides",
+    "top": "gt6modern:block/machine/placeables/plate/top"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "all": "gt6modern:block/machine/placeablesets/fluid_spring"
   }
 }

@@ -2438,3 +2438,112 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `E:/src/gt6-modern/.wt/f02/overlay_active_lf/back.png/E:/src/gt6-modern/.wt/f02/overlay_active_lf/side.png/E:/src/gt6-modern/.wt/f02/overlay_active_ls/back.png/E:/src/gt6-modern/.wt/f02/overlay_active_ls/side.png/E:/src/gt6-modern/.wt/f02/overlay_active_rf/back.png/E:/src/gt6-modern/.wt/f02/overlay_active_rf/side.png/E:/src/gt6-modern/.wt/f02/overlay_active_rs/back.png/E:/src/gt6-modern/.wt/f02/overlay_active_rs/side.png/E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `EA63A03B226D86607F2FCF091D36D3118B2C88D5F6F43227319639EB3ABC469B`
 - **gearbox**
   - `E:/src/gt6-modern/.wt/f02/gearbox.png` SHA-256 `6F36D27836E0EE13FC54515E58FAC44B75347D7B00D0EAD792E24C846F4853F8`
+
+### P12-H03 S9 batch 5: placeable textures (2026-09-17)
+
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). CustomIcon authority per class; 111 PNGs imported bytes-unchanged (animated dynamite overlay_active front keeps its legacy .mcmeta). Covered (74 placeable rows off the iron_block placeholder): fluid taps 32080/32728-32731 (tools/tap), funnels 32081/32723-32727 (tools/funnel), nozzles 32079/32746-32750 (tools/nozzle), cap nozzles 32058-32062/32082 (tools/capnozzle), ropes 32011-32014/32108/32112 (tools/rope colored), crank 32111 (tools/crank; frontspin animation not ported), bathing pots 32707/32708/32720/32721 (tools/bathing_pot(_wood), table variants use tableside/tablebottom; inner insides pass not ported), bumbliaries 32741/32007 (tools/bumbliary), hive 32755 (nature/bumblehive), plant pot 32065 (machines/plantpot), dust funnel 32704 (tools/dust_funnel; hole face not referenced by the cube shell), displays 32084/32085/32086/32103 (machines/placeables/{ingot,plate,plateGem,scrap} top/sides), bush 32759 (plants/bush colored/bush; berry render passes not ported), CFoam 32765 (iconsets CFOAM_HARDENED; fresh/owned variants not ported), coin 32700 (iconsets COIN_TOP/SIDE/BOTTOM cube bottom/top/sides; per-material tint not ported), fluid spring 32763 (iconsets FLUID_SPRING; fluid overlay pass not ported), Greg-O-Lantern 32758 (iconsets GREG_O_LANTERN on all faces; legacy copies vanilla lit_pumpkin onto the non-front faces), certificate 32764 (certificate/BACK; silver/gold front variants not ported), dynamite 32104/32712/32713 (tools/dynamite, lit state swaps to colored_active via the facing x machine_state channel), extenders 30000/30001/30002/30255 (machines/extenders/{inv,tank,inv_tank,universal}), bridges 30500-30502/30755 (machines/extenders/bridge_* side sets). Material-tinted rows on the D136 placeholder (12): scaffold 8400192, panels 32252/32352/32452/32468/32484/32500, sticks 32756/32073, rocks 32757/32074, sandwich 32105. Deferred on purpose (keep placeholder, 40): pipe crossings 1850-1899 (legacy renders the crossing pipes themselves, transport visuals batch) and the advanced button 32711 (dynamic button type/index texture selection). Already covered by dedicated providers (4): tree holes 32760-32762 and sap bag 32736. Visual inspection: tap side, bumblehive side, dynamite front - machine surfaces only, no logo. Total S9 batch 5: 74 rows off the iron_block placeholder, 12 to the material placeholder, 4 dedicated, 40 deferred.
+- **tools\tap**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `13A2831D5A1D3AB9F24CB5EFBBEF373808A7205979F0CE8409CF657C55181E24`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DF1D3C727E965DEEEE4CE13A6670FDFB3F77AAFF80E735F2A1ED489F38114412`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `FB9E4023D6D56137CF249162CB0FFBD574E6F25D157F4A76001F8DA35BBDC2A0`
+- **tools\funnel**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `53AA09D7D49172DA2701152FEC38F932A84835D9758ECD6821C3A9D024857DBF`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `D55283F32BBBA5F1419B019A588A5A949BE77983FF21CD5CF8DF5EAE13B0C8E6`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DF1D3C727E965DEEEE4CE13A6670FDFB3F77AAFF80E735F2A1ED489F38114412`
+- **tools\nozzle**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `34CD88EECFB0B34CE8126ECBD6B85DB8B0B9391364A4BA84EC83EEA966A92590`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `3593CF13B88A06248E5BF196A204DC5FE8A6D3FF576828A0285F86CC34D6EA13`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `66CA0F8A0A04C2EA099A2A48DC8487E898CAF9EB5AC438BC628C27B8640B48D4`
+- **tools\capnozzle**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `35EEFCE6BA6F1810B8493883B7CE9889BCC7E8D9BDFE70ACFD7A069A79274105`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `6493E200B0995CE0804AF2033B35F0E3DB1A986B83D168992E421E058BCAE1D3`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `B79BCDDEC1B0F4A289A0B1670CE880665B633D9F3ABE2F16FD012229061C51FF`
+- **tools\crank**
+  - `E:/src/gt6-modern/.wt/f02/overlay/frontspin.png` SHA-256 `232747D573B67F9F6B6BCB0C271C7180C5CC244D28F0453671BA10F7B2B202F3`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `882762ACBC4A6A292C2A6CCB026E305D3A2EBBB04988C931D594B982F4C5BD06`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `A29789C46513A00F1D866A8351C777C8C2B7A365E5A387145F6D6B6DD2ABF07A`
+  - `E:/src/gt6-modern/.wt/f02/colored/frontspin.png.mcmeta/E:/src/gt6-modern/.wt/f02/overlay/frontspin.png.mcmeta` SHA-256 `C009DB2ED5BE0E62E77751EC7BD64FCD48DE17AD88217BA9D0FD3D38162D0E81`
+  - `E:/src/gt6-modern/.wt/f02/colored/frontspin.png` SHA-256 `EDE9C71406150CF5FE8E0878B87172E375FBB292014072DC13B2E8B40DAEDAD5`
+- **tools\dust_funnel**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/hole.png/E:/src/gt6-modern/.wt/f02/overlay/sides.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/sides.png` SHA-256 `99FA529D58845F2D92C980C558058ED646A3753603E30F23914F7A9BED8F580B`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `CB5B026892C85CC0FEC8BA3A1374606EA4A1422F909AEE74B85917649F201EF0`
+  - `E:/src/gt6-modern/.wt/f02/colored/hole.png` SHA-256 `DA83A2C2C28E0038D2FC6429FF50D9D6505774171980E317D4668C7DD1B26961`
+- **tools\bathing_pot**
+  - `E:/src/gt6-modern/.wt/f02/colored/sides.png` SHA-256 `1944346BD9064A4960F5E28A1393A23AEEB88C219DDD14526E72676E8C1EA334`
+  - `E:/src/gt6-modern/.wt/f02/overlay/tablebottom.png` SHA-256 `3A6BCC5F3825C6AB1B8F66DFD36F5393E64F5D68F345E0725EC8EA975B64A3BB`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `59880AAC68573DE2AF64D3B5C661EC11B00226D1EA783D0619C6A8CA97C95B60`
+  - `E:/src/gt6-modern/.wt/f02/overlay/tableside.png` SHA-256 `8A9C4CB6B00645A17E791A838DFA6E6E1601BC18397CDBB124A737313C7552FC`
+  - `E:/src/gt6-modern/.wt/f02/colored/tablebottom.png/E:/src/gt6-modern/.wt/f02/colored/tableside.png/E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/insides.png/E:/src/gt6-modern/.wt/f02/overlay/sides.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `C256F5702A40DE69120972A020024EF47BE7D6041B3BDC163D0DF4C289E971A1`
+  - `E:/src/gt6-modern/.wt/f02/colored/insides.png` SHA-256 `E6CE4F96C5FBF7F4FE3088E72899827608D9B46F5D0948873E5089C864197251`
+- **tools\bathing_pot_wood**
+  - `E:/src/gt6-modern/.wt/f02/colored/sides.png` SHA-256 `0FB1440B5A5EBCE82EA7CB15DD9D6A6B7A1C184BF92B1AA0AA0C9FED74201607`
+  - `E:/src/gt6-modern/.wt/f02/overlay/tablebottom.png` SHA-256 `3A6BCC5F3825C6AB1B8F66DFD36F5393E64F5D68F345E0725EC8EA975B64A3BB`
+  - `E:/src/gt6-modern/.wt/f02/overlay/sides.png` SHA-256 `684C27C752C969193CC148E615D342270058786CBCFE103AAFA44E51F3EEC5FF`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `8289841B503320B79A818EAD17021E2E3E3BF8C9946AF30EB13104D919B4C929`
+  - `E:/src/gt6-modern/.wt/f02/overlay/tableside.png` SHA-256 `8A9C4CB6B00645A17E791A838DFA6E6E1601BC18397CDBB124A737313C7552FC`
+  - `E:/src/gt6-modern/.wt/f02/colored/insides.png` SHA-256 `904C928817E06E344E8F517F463AF9A3F93654CE889D657D926457F10BC2980B`
+  - `E:/src/gt6-modern/.wt/f02/colored/tablebottom.png/E:/src/gt6-modern/.wt/f02/colored/tableside.png/E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/insides.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `BE4DBB03C7036FDF7EBD0229CA7ED28EE428DAAA410995730047A3EE1B9D8DBA`
+- **tools\bumbliary**
+  - `E:/src/gt6-modern/.wt/f02/colored/sides.png` SHA-256 `6129509F583B69CBECB62038D50D227DF63EC0626B4AD64D5497400CDEBA20EA`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `87729FDE370533AB957F84F6077891B06A97499615704811A9041816CE52F7CE`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `93C800D824F1F05CC0626EE162008F30788383747DEC1A7A9B4F5DD7BC8FDFB9`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/sides.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `FA1293FD95FA56381DE9475F7F026DDA0A3C128813D613B52FF71063ED014589`
+- **tools\dynamite**
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `58907FFE4A297A960D3C2EA05990F307E7212EAF0065BE088D4B22FD0040693F`
+  - `E:/src/gt6-modern/.wt/f02/overlay_active/front.png.mcmeta` SHA-256 `7C0969E2EA29CB4E155BCEA1F272C262FC3EA4EAD0E9021B8B14D5C440E799F1`
+  - `E:/src/gt6-modern/.wt/f02/overlay_active/back.png/E:/src/gt6-modern/.wt/f02/overlay/back.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored_active/back.png/E:/src/gt6-modern/.wt/f02/colored_active/front.png/E:/src/gt6-modern/.wt/f02/colored_active/side.png/E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/front.png/E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `96F4E2814EBE7DC8CE455FB249476F0CE15C18CDC0B2142408E50E80FAAB5044`
+  - `E:/src/gt6-modern/.wt/f02/overlay_active/side.png` SHA-256 `A26FB3FAB0527B68BF224903A82EB7CB0C4EB30EFAE9BEE75E602239C46B387F`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `BE553E3515B590D662454C1BE44B648894B4ACB22736297347ADAE14A518EF66`
+  - `E:/src/gt6-modern/.wt/f02/overlay_active/front.png` SHA-256 `BF38E20FBFFE1046FD3EE417411D21DB50955B75B4C30CEC801CF125EC2207EF`
+- **tools\rope**
+  - `E:/src/gt6-modern/.wt/f02/overlay.png` SHA-256 `16470C78284685E1B34D0FB573458E2E971CFB1756E10D3BD10DB43A163E4DA9`
+  - `E:/src/gt6-modern/.wt/f02/colored.png` SHA-256 `4CAA5C550EA646DA26726E7165CF36357232DC8EC3D2EB819A2339EE2FBC4DB4`
+- **nature\bumblehive**
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `02EF2AE01225BE0505FBB8CB60B5055BFEBB8DB7EF82BDCF6F3B6B471E868D2B`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `3E8220140321815D9CE59CAB3737E27CF932B85900CFF8E43D49071A484691EF`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `6543A3C66CDFD9ACFCD106870651CA1E5663995AEC6628C0966EEB26AB953F99`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `CCA1B70D9A36F902F41558DF631FA225680418386A5EB8C1D6C84DC0C63A2A0B`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `D492737D60831D3D25CC16475DFE3E23995B6658F7FEC1D03143CCBE32927BD5`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `D746EEDF07E1EB5BE21204079EA8B904D7303D79D0B8F7C0BC0C5902B42125F3`
+- **plantpot**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `0E6548BCD35EF47B9C08B6CEDB8B7DC7D18DFCDC948E790DFBC16D561DD0A10A`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `3CF7AD6DB75879069331E9848489D18762851A5A74A5CF2DD6F5707889DFA792`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `495D8BBAE20A6C079FAFD32157FCC8D84321871F0202C92E9243A99041006D49`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `B7ABE8D632095001C5643D7F8B905D8C545E0B0B34B026DAD663E9EA08838EC1`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `BE457A2037C72C56D3825E9FB053452B267A2ED729BC84A2F2D0EFB14D63A243`
+- **placeables\ingot**
+  - `E:/src/gt6-modern/.wt/f02/top.png` SHA-256 `30088271D7B7EEF72F1778139DEA109942CFEC536218DD30E66FEB846589FB9B`
+  - `E:/src/gt6-modern/.wt/f02/sides.png` SHA-256 `C15A59EBD63B49C5A4E031FC1F84F3EFD66CA5D4770E4CF3FFAD6FE7DBAF3156`
+- **placeables\plate**
+  - `E:/src/gt6-modern/.wt/f02/sides.png` SHA-256 `4B8045E02D7F7C2AF3136EA1CAB4B8032F6271C4B4D719F8183BF28F403F7DB6`
+  - `E:/src/gt6-modern/.wt/f02/top.png` SHA-256 `EA1DB3D6C20FF3D18B588A9BC9C71A51BB3A361D528EA1A8385E18E33BC9F9D6`
+- **placeables\plateGem**
+  - `E:/src/gt6-modern/.wt/f02/top.png` SHA-256 `EA87DB37AA367B54B98F4BCB33F460EF55B92F628A80364C8907941C61B963B4`
+  - `E:/src/gt6-modern/.wt/f02/sides.png` SHA-256 `FBE0854AA49345595159F1CC41B998765EC66D7733990CCF3315B9128BBECEBB`
+- **placeables\scrap**
+  - `E:/src/gt6-modern/.wt/f02/sides.png/E:/src/gt6-modern/.wt/f02/top.png` SHA-256 `F78B93BF6759DDDA850E5A5F713B15BCC8D72ABD03A5FC965E10CB663C4D9836`
+- **plants\bush**
+  - `E:/src/gt6-modern/.wt/f02/colored/bush.png` SHA-256 `2B6AFBBD9C6F12D28908185E9EF5615DA8600E82925A165BB8736FE45C48B683`
+  - `E:/src/gt6-modern/.wt/f02/colored/berries_immature.png` SHA-256 `3FB0DFA7A665BF0051FBCF38386C9EF4C7850BB1CAF803112868398C80822703`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bush.png` SHA-256 `57EE6C0DFEBA5A32C738A26E1364C6F20C9097EC2676E31B35E7848581490E6C`
+  - `E:/src/gt6-modern/.wt/f02/overlay/berries_immature.png/E:/src/gt6-modern/.wt/f02/overlay/berries.png` SHA-256 `595331DBB5390E5FB40BC1FC80EAC6082C8F58DC52A2AC02418AE72E336092E4`
+  - `E:/src/gt6-modern/.wt/f02/colored/berries.png` SHA-256 `F5F544E6E7CC6BBA3BFB59E885496A03021AC31318CFD1C7E820774073D58E1B`
+- **placeablesets**
+  - `E:/src/gt6-modern/.wt/f02/cfoam_hardened.png` SHA-256 `1D646405F64407271D7FF9DB0237648E4AD57BD6D09E26D85EED06049F7CE2CF`
+  - `E:/src/gt6-modern/.wt/f02/coin/top.png` SHA-256 `2B3E6EA2EED2EB66CE9D0C825227180A4CF99E8E3D4F1C2BABBED02BF0E29269`
+  - `E:/src/gt6-modern/.wt/f02/coin/bottom.png` SHA-256 `9EB1F42424827629F96477D4BF611B2901A89FDAB883F75630DE6BA85D3D90B8`
+  - `E:/src/gt6-modern/.wt/f02/greg_o_lantern.png` SHA-256 `D75A0AAC2658B96A42238244DD9F2C5EF4FC9BF35080EEE6DECC4AA61F3DCCFD`
+  - `E:/src/gt6-modern/.wt/f02/coin/sides.png` SHA-256 `F0900EAE18DA874622AF7EE7A598197173457833753C012B4088F3003680E1B3`
+  - `E:/src/gt6-modern/.wt/f02/coin/side.png` SHA-256 `FB000AE641BA3347AD15B0475AFA763B3637505CD787443731D49FE15B5A78DC`
+  - `E:/src/gt6-modern/.wt/f02/fluid_spring.png` SHA-256 `FEDF3D54241BD047BCD8E81A87D6271A92DF2C7B7799C98C96E20431066458B2`
+- **certificate**
+  - `E:/src/gt6-modern/.wt/f02/back.png` SHA-256 `9A374C8A50FE6BDB535F9F5275BD215434F66466523DAB985F8564D0FF1B656A`
