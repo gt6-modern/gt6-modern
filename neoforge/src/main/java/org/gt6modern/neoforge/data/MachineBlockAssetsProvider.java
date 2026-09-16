@@ -47,12 +47,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             S7Texture s7 = s7Texture(id);
             boolean s7Facing = s7 != null && s7.facing();
             boolean s7Material = s7 == null && isToolMaterialMachine(entry);
+            S5Texture s5 = isS5Fluid(entry) ? s5Texture(id) : null;
+            String s6Gen = isS6Power(entry) ? s6GeneratorDir(id) : null;
+            S6Solar s6Solar = isS6Power(entry) ? s6Solar(id) : null;
+            boolean s6Steam = isS6Power(entry) && entry.legacyClass().equals("MultiTileEntityEngineSteam");
             writes.add(DataProvider.saveStable(
                 cache,
-                basicProcessingTexture(id) != null || s4 != null
+                basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
                     ? facingMachineStateBlockstateJson(id)
-                    : s7Facing ? facingBlockstateJson(id)
-                    : entry.family() == MachineFamily.FLUID_PUMP
+                    : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP
                         ? facingBlockstateJson(id) : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
@@ -95,6 +98,46 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(
                     cache,
                     materialMachineJson(),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s6Gen != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6GeneratorJson(s6Gen, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6GeneratorJson(s6Gen, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s6Solar != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6SolarJson(s6Solar, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6SolarJson(s6Solar, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s6Steam) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6EngineJson(),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s5 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s5TankJson(s5),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                         .resolve("models/block").resolve(path + ".json")
                 ));
@@ -593,6 +636,264 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * H03 S5: fluid/steam tank texture families, anchored at the pinned legacy source.
+     * Authority is each class's Textures.BlockIcons.CustomIcon call (the catalog texture
+     * field is empty for every tank row): MultiTileEntityBoilerTank 1200-1212 and
+     * 1250-1262 (machines/tanks/boiler_steam), MultiTileEntityBarrelWood 14 rows
+     * (machines/tanks/barrel), MultiTileEntityBarrelMetal 20 rows (machines/tanks/drum),
+     * MultiTileEntityBarrelPlastic 32715 (machines/tanks/plasticcan),
+     * MultiTileEntityBarrelLogistics 32072 (machines/tanks/logistics),
+     * MultiTileEntityThermos 32737 (machines/tanks/thermos), MultiTileEntityCup 32739
+     * (machines/tanks/cup), MultiTileEntityJug 32740 (machines/tanks/jug) and
+     * MultiTileEntityBarometerGasCylinder 32055-32057/32078
+     * (machines/tanks/barometer_gas_cylinder). MultiTileEntityCell rows 32600-32639 keep
+     * the existing cell model; the MeasuringPot rows 32738/32077/32743/32744 get their
+     * dedicated pot geometry with real tank textures (measuringPotJson below).
+     */
+    record S5Texture(String dir, String side) {}
+
+    private static boolean isS5Fluid(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.BOILER_TANK || entry.family() == MachineFamily.FLUID_TANK;
+    }
+
+    private static S5Texture s5Texture(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        return tail == null ? null : S5_TEXTURES.get(tail);
+    }
+
+    private static final S5Texture TANK_BOILER = new S5Texture("tanks/boiler_steam", "side");
+    private static final S5Texture TANK_BARREL = new S5Texture("tanks/barrel", "side");
+    private static final S5Texture TANK_DRUM = new S5Texture("tanks/drum", "side");
+    private static final S5Texture TANK_BAROMETER = new S5Texture("tanks/barometer_gas_cylinder", "sides");
+
+    private static final Map<Integer, S5Texture> S5_TEXTURES = Map.ofEntries(
+        Map.entry(1200, TANK_BOILER), Map.entry(1201, TANK_BOILER), Map.entry(1202, TANK_BOILER),
+        Map.entry(1203, TANK_BOILER), Map.entry(1204, TANK_BOILER), Map.entry(1205, TANK_BOILER),
+        Map.entry(1206, TANK_BOILER), Map.entry(1207, TANK_BOILER), Map.entry(1208, TANK_BOILER),
+        Map.entry(1209, TANK_BOILER), Map.entry(1210, TANK_BOILER), Map.entry(1211, TANK_BOILER),
+        Map.entry(1212, TANK_BOILER), Map.entry(1250, TANK_BOILER), Map.entry(1251, TANK_BOILER),
+        Map.entry(1252, TANK_BOILER), Map.entry(1253, TANK_BOILER), Map.entry(1254, TANK_BOILER),
+        Map.entry(1255, TANK_BOILER), Map.entry(1256, TANK_BOILER), Map.entry(1257, TANK_BOILER),
+        Map.entry(1258, TANK_BOILER), Map.entry(1259, TANK_BOILER), Map.entry(1260, TANK_BOILER),
+        Map.entry(1261, TANK_BOILER), Map.entry(1262, TANK_BOILER),
+        Map.entry(32733, TANK_BARREL), Map.entry(32752, TANK_BARREL), Map.entry(32753, TANK_BARREL),
+        Map.entry(32754, TANK_BARREL), Map.entry(32714, TANK_BARREL), Map.entry(32109, TANK_BARREL),
+        Map.entry(32019, TANK_BARREL), Map.entry(32008, TANK_BARREL), Map.entry(32010, TANK_BARREL),
+        Map.entry(32009, TANK_BARREL), Map.entry(32016, TANK_BARREL), Map.entry(32734, TANK_BARREL),
+        Map.entry(32017, TANK_BARREL), Map.entry(32018, TANK_BARREL),
+        Map.entry(32715, new S5Texture("tanks/plasticcan", "side")),
+        Map.entry(32072, new S5Texture("tanks/logistics", "side")),
+        Map.entry(32102, TANK_DRUM), Map.entry(32064, TANK_DRUM), Map.entry(32716, TANK_DRUM),
+        Map.entry(32070, TANK_DRUM), Map.entry(32020, TANK_DRUM), Map.entry(32093, TANK_DRUM),
+        Map.entry(32022, TANK_DRUM), Map.entry(32023, TANK_DRUM), Map.entry(32090, TANK_DRUM),
+        Map.entry(32742, TANK_DRUM), Map.entry(32087, TANK_DRUM), Map.entry(32717, TANK_DRUM),
+        Map.entry(32718, TANK_DRUM), Map.entry(32083, TANK_DRUM), Map.entry(32063, TANK_DRUM),
+        Map.entry(32024, TANK_DRUM), Map.entry(32719, TANK_DRUM), Map.entry(32021, TANK_DRUM),
+        Map.entry(32066, TANK_DRUM), Map.entry(32067, TANK_DRUM),
+        Map.entry(32737, new S5Texture("tanks/thermos", "side")),
+        Map.entry(32739, new S5Texture("tanks/cup", "sides")),
+        Map.entry(32740, new S5Texture("tanks/jug", "sides")),
+        Map.entry(32055, TANK_BAROMETER), Map.entry(32056, TANK_BAROMETER),
+        Map.entry(32057, TANK_BAROMETER), Map.entry(32078, TANK_BAROMETER)
+    );
+
+    /**
+     * Legacy tank look (MultiTileEntityBoilerTank / Barrel* / Thermos getTexture2
+     * FACES_TBS): bottom/top/side colored base plus the static overlay on every
+     * full-cube face. Non-facing; the live fluid fill inside legacy tanks is not ported.
+     */
+    private static JsonObject s5TankJson(S5Texture t) {
+        String base = "gt6modern:block/machine/" + t.dir() + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/" + t.side());
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("side", base + "colored/" + t.side());
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/" + t.side());
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * H03 S6: power/generation texture families, anchored at the pinned legacy source.
+     * Authority is each class's Textures.BlockIcons.CustomIcon call:
+     * MultiTileEntityGeneratorBrick 1199 (machines/generators/burning_brick),
+     * MultiTileEntityGeneratorMetal 1100-1112/1150-1162 (burning_solid),
+     * MultiTileEntityGeneratorLiquid 1402-1412/1452-1462 (burning_liquid),
+     * MultiTileEntityGeneratorGas 1602-1612/1652-1662 (burning_gas),
+     * MultiTileEntityGeneratorFluidBed 9000-9012/9050-9062 (burning_fluidbed),
+     * MultiTileEntityGeneratorHotFluid 9103/9107-9109/9153/9157-9159 (hot_fluid) - all
+     * facing six-face sets with overlay and animated overlay_active layers;
+     * MultiTileEntityEngineSteam 1300-1313/1350-1363 (machines/engines/kinetic_steam);
+     * MultiTileEntitySolarPanelElectric 10050/10051 (both registered with the
+     * solarpanel_electric_8eu texture id, machines/solarpanels/) and
+     * MultiTileEntityMagicFieldAbsorber 10180 (machines/magicenergyabsorber) - five-name
+     * sets side_facing/side/bottom_facing/bottom/top with overlay/overlay_active.
+     */
+    private static boolean isS6Power(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.STEAM_ENGINE || entry.family() == MachineFamily.BURNING_BOX_GENERATOR;
+    }
+
+    /** Generator burning_* / hot_fluid families reuse the S4 facing machine JSON shape. */
+    private static final Map<String, S4Family> S6_GENERATOR_FAMILIES = Map.ofEntries(
+        Map.entry("burning_brick", new S4Family("generators/burning_brick", "colored", "overlay_active", true)),
+        Map.entry("burning_solid", new S4Family("generators/burning_solid", "colored", "overlay_active", true)),
+        Map.entry("burning_liquid", new S4Family("generators/burning_liquid", "colored", "overlay_active", true)),
+        Map.entry("burning_gas", new S4Family("generators/burning_gas", "colored", "overlay_active", true)),
+        Map.entry("burning_fluidbed", new S4Family("generators/burning_fluidbed", "colored", "overlay_active", true)),
+        Map.entry("hot_fluid", new S4Family("generators/hot_fluid", "colored", "overlay_active", true))
+    );
+
+    private static final Map<Integer, String> S6_GENERATOR_TEXTURES = buildS6Generators();
+
+    private static Map<Integer, String> buildS6Generators() {
+        Map<Integer, String> map = new java.util.HashMap<>();
+        map.put(1199, "burning_brick");
+        for (int i = 1100; i <= 1112; i++) map.put(i, "burning_solid");
+        for (int i = 1150; i <= 1162; i++) map.put(i, "burning_solid");
+        for (int i = 1402; i <= 1412; i++) map.put(i, "burning_liquid");
+        for (int i = 1452; i <= 1462; i++) map.put(i, "burning_liquid");
+        for (int i = 1602; i <= 1612; i++) map.put(i, "burning_gas");
+        for (int i = 1652; i <= 1662; i++) map.put(i, "burning_gas");
+        for (int i = 9000; i <= 9012; i++) map.put(i, "burning_fluidbed");
+        for (int i = 9050; i <= 9062; i++) map.put(i, "burning_fluidbed");
+        for (int i : new int[]{9103, 9107, 9108, 9109, 9153, 9157, 9158, 9159}) map.put(i, "hot_fluid");
+        return Map.copyOf(map);
+    }
+
+    private static String s6GeneratorDir(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        String family = S6_GENERATOR_TEXTURES.get(tail);
+        return family == null ? null : S6_GENERATOR_FAMILIES.get(family).dir();
+    }
+
+    private static JsonObject s6GeneratorJson(String dir, boolean active) {
+        return s4MachineJson(new S4Family(dir, "colored", "overlay_active", true), active);
+    }
+
+    record S6Solar(String dir) {}
+
+    private static S6Solar s6Solar(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        return switch (tail) {
+            case 10050, 10051 -> new S6Solar("solarpanels/solarpanel_electric_8eu");
+            case 10180 -> new S6Solar("magicenergyabsorber");
+            default -> null;
+        };
+    }
+
+    /**
+     * Legacy solar-panel / magic-absorber look (getTexture2 aIndex set): front is the
+     * side_facing texture, every other horizontal face the side texture, top/bottom their
+     * own names; active swaps overlay for the animated overlay_active. Legacy uses
+     * bottom_facing instead of bottom when the panel faces downward; D145's facing channel
+     * is horizontal-only, so bottom_facing is not referenced.
+     */
+    private static JsonObject s6SolarJson(S6Solar s, boolean active) {
+        String base = "gt6modern:block/machine/" + s.dir() + "/";
+        String over = active ? "overlay_active" : "overlay";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side_facing");
+        textures.addProperty("front", base + "colored/side_facing");
+        textures.addProperty("back", base + "colored/side");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        for (String side : List.of("front", "back", "side", "bottom", "top")) {
+            textures.addProperty("overlay_" + side, base + over + "/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * Legacy steam-engine look (MultiTileEntityEngineSteam getTexture2 passes 1-4): front/
+     * back/side colored base plus overlay on the horizontal faces, pipe_side on top and
+     * pipe on the bottom. Facing-only (no machine_state channel): legacy shows the running
+     * state by tinting the front engine texture with sEngineColors[mState], which D145 has
+     * no channel for - intentional difference. The cage/engine_hull textures belong to the
+     * legacy along-axis caps and are not referenced by the full-cube shell.
+     */
+    private static JsonObject s6EngineJson() {
+        String base = "gt6modern:block/machine/engines/kinetic_steam/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/front");
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/pipe");
+        textures.addProperty("top", base + "colored/pipe_side");
+        for (String side : List.of("front", "back", "side", "bottom", "top")) {
+            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
     private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
         Map.entry(24777, "kinetic_rotation"), Map.entry(24787, "kinetic_rotation"), Map.entry(24797, "kinetic_rotation"),
         Map.entry(24807, "kinetic_rotation"), Map.entry(24817, "kinetic_rotation"), Map.entry(24827, "kinetic_rotation"),
@@ -778,21 +1079,39 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * H03 S5: legacy measuring-pot look (MultiTileEntityMeasuringPot): colored bottom/top/
+     * sides base plus the static overlay on every face of the small pot geometry. The
+     * inner insides render pass is not ported (single-pass JSON geometry).
+     */
     private static JsonObject measuringPotJson() {
+        String base = "gt6modern:block/machine/tanks/measuring_pot/";
         JsonObject textures = new JsonObject();
-        textures.addProperty("all", PLACEHOLDER_TEXTURE);
-        JsonObject element = new JsonObject();
-        JsonArray from = new JsonArray(); from.add(4); from.add(0); from.add(4);
-        JsonArray to = new JsonArray(); to.add(12); to.add(8); to.add(12);
-        element.add("from", from); element.add("to", to);
-        JsonObject faces = new JsonObject();
-        for (String face : List.of("down", "up", "north", "south", "west", "east")) {
-            JsonObject faceValue = new JsonObject(); faceValue.addProperty("texture", "#all");
-            faces.add(face, faceValue);
+        textures.addProperty("particle", base + "colored/sides");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("side", base + "colored/sides");
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/sides");
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(); from.add(4); from.add(0); from.add(4);
+            JsonArray to = new JsonArray(); to.add(12); to.add(8); to.add(12);
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String face : List.of("down", "up", "north", "south", "west", "east")) {
+                JsonObject faceValue = new JsonObject();
+                faceValue.addProperty("texture", "#" + (overlay ? "overlay_" : "")
+                    + (face.equals("down") ? "bottom" : face.equals("up") ? "top" : "side"));
+                faces.add(face, faceValue);
+            }
+            element.add("faces", faces); elements.add(element);
         }
-        element.add("faces", faces);
-        JsonArray elements = new JsonArray(); elements.add(element);
-        JsonObject root = new JsonObject(); root.add("textures", textures); root.add("elements", elements);
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        root.add("textures", textures); root.add("elements", elements);
         return root;
     }
 
