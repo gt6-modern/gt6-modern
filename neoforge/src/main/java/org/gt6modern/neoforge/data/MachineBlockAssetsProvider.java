@@ -228,7 +228,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * electrolyzer 20091-20095, canner 20161-20165, roaster 20171-20174,
      * mixer 20181-20184, distillery 20191-20194, extruder 20201-20204 (batch 3);
      * loom 20211-20214, polarizer 20221-20225, press 20231-20234,
-     * smelter 20241-20244, crystallisationcrucible 20251-20254 (batch 4).
+     * smelter 20241-20244, crystallisationcrucible 20251-20254 (batch 4);
+     * injector 20261-20265, printer 20271-20275, scannervisuals 20281-20285,
+     * sluice 20291-20294, magneticseparator 20301-20305 (batch 5).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
@@ -251,7 +253,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20221, "polarizer"), Map.entry(20222, "polarizer"), Map.entry(20223, "polarizer"), Map.entry(20224, "polarizer"), Map.entry(20225, "polarizer"),
         Map.entry(20231, "press"), Map.entry(20232, "press"), Map.entry(20233, "press"), Map.entry(20234, "press"),
         Map.entry(20241, "smelter"), Map.entry(20242, "smelter"), Map.entry(20243, "smelter"), Map.entry(20244, "smelter"),
-        Map.entry(20251, "crystallisationcrucible"), Map.entry(20252, "crystallisationcrucible"), Map.entry(20253, "crystallisationcrucible"), Map.entry(20254, "crystallisationcrucible")
+        Map.entry(20251, "crystallisationcrucible"), Map.entry(20252, "crystallisationcrucible"), Map.entry(20253, "crystallisationcrucible"), Map.entry(20254, "crystallisationcrucible"),
+        Map.entry(20261, "injector"), Map.entry(20262, "injector"), Map.entry(20263, "injector"), Map.entry(20264, "injector"), Map.entry(20265, "injector"),
+        Map.entry(20271, "printer"), Map.entry(20272, "printer"), Map.entry(20273, "printer"), Map.entry(20274, "printer"), Map.entry(20275, "printer"),
+        Map.entry(20281, "scannervisuals"), Map.entry(20282, "scannervisuals"), Map.entry(20283, "scannervisuals"), Map.entry(20284, "scannervisuals"), Map.entry(20285, "scannervisuals"),
+        Map.entry(20291, "sluice"), Map.entry(20292, "sluice"), Map.entry(20293, "sluice"), Map.entry(20294, "sluice"),
+        Map.entry(20301, "magneticseparator"), Map.entry(20302, "magneticseparator"), Map.entry(20303, "magneticseparator"), Map.entry(20304, "magneticseparator"), Map.entry(20305, "magneticseparator")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
