@@ -237,7 +237,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * laminator 20391-20394, massfab 20411-20415 (batch 7);
      * scannermolecular 20423, replicator 20431-20435, nanofab 20441-20445,
      * catalyticcracker 20481-20484, steamcracker 20491-20494,
-     * lightning 20501-20505 (batch 8).
+     * lightning 20501-20505 (batch 8);
+     * sander 20511-20514, burnmixer 20521-20524, plantalyzer 20531-20535,
+     * bumblelyzer 20541-20545, debarker 20551-20554, freezer 20561-20565 (batch 9).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
@@ -281,7 +283,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20441, "nanofab"), Map.entry(20442, "nanofab"), Map.entry(20443, "nanofab"), Map.entry(20444, "nanofab"), Map.entry(20445, "nanofab"),
         Map.entry(20481, "catalyticcracker"), Map.entry(20482, "catalyticcracker"), Map.entry(20483, "catalyticcracker"), Map.entry(20484, "catalyticcracker"),
         Map.entry(20491, "steamcracker"), Map.entry(20492, "steamcracker"), Map.entry(20493, "steamcracker"), Map.entry(20494, "steamcracker"),
-        Map.entry(20501, "lightning"), Map.entry(20502, "lightning"), Map.entry(20503, "lightning"), Map.entry(20504, "lightning"), Map.entry(20505, "lightning")
+        Map.entry(20501, "lightning"), Map.entry(20502, "lightning"), Map.entry(20503, "lightning"), Map.entry(20504, "lightning"), Map.entry(20505, "lightning"),
+        Map.entry(20511, "sander"), Map.entry(20512, "sander"), Map.entry(20513, "sander"), Map.entry(20514, "sander"),
+        Map.entry(20521, "burnmixer"), Map.entry(20522, "burnmixer"), Map.entry(20523, "burnmixer"), Map.entry(20524, "burnmixer"),
+        Map.entry(20531, "plantalyzer"), Map.entry(20532, "plantalyzer"), Map.entry(20533, "plantalyzer"), Map.entry(20534, "plantalyzer"), Map.entry(20535, "plantalyzer"),
+        Map.entry(20541, "bumblelyzer"), Map.entry(20542, "bumblelyzer"), Map.entry(20543, "bumblelyzer"), Map.entry(20544, "bumblelyzer"), Map.entry(20545, "bumblelyzer"),
+        Map.entry(20551, "debarker"), Map.entry(20552, "debarker"), Map.entry(20553, "debarker"), Map.entry(20554, "debarker"),
+        Map.entry(20561, "freezer"), Map.entry(20562, "freezer"), Map.entry(20563, "freezer"), Map.entry(20564, "freezer"), Map.entry(20565, "freezer")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
