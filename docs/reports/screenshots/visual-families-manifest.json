@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "bronze_steam_engine",
       "blockstate": "assets/gt6modern/blockstates/bronze_steam_engine.json",
-      "members": 487,
+      "members": 516,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -50,7 +50,7 @@
       "family": "plain-cube",
       "representative": "asphalt",
       "blockstate": "assets/gt6modern/blockstates/asphalt.json",
-      "members": 1987,
+      "members": 1953,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -66,7 +66,7 @@
       "family": "single-variant",
       "representative": "machine/boiler_tank/1200",
       "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
-      "members": 124,
+      "members": 129,
       "screenshot": null,
       "status": "pending-real-client"
     },

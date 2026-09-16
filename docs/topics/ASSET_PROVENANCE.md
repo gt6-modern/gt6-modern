@@ -1978,3 +1978,108 @@ Same pinned source and license as S4/S7/S8 (`3703e40308c8c030763fd6297dea8b210d2
   - `top.png` SHA-256 `4B00DAEF03D1607D96C336740ED871A06619BE08A69DE7D93C4C931BFADEC07A`
   - `side.png` SHA-256 `56D407A6F3D95BA437B7FC731966F6FD28FEA6B4B105CE84EAC699EF27D6A9E5`
 
+
+### P12-H03 S9 batch 1: storage_item container textures (2026-09-17)
+
+Same pinned source and license as S4-S8 (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). Catalog audit: authority is each class's `Textures.BlockIcons.CustomIcon` call in the pinned legacy tree (catalog texture field empty or untrusted). Fixed-texture sets imported (133 PNGs, bytes unchanged): `machines/lockers/{normal,charging}`, `machines/drawers/quad`, `machines/endergarbage/{bin,dump}`, `machines/massstorage/{standard,logistics,barrel,box,inserter}`, `machines/safes/{mechanical,keylocked}` (including the unported colored_open/overlay_open sets, imported bytes-only), `machines/automation/{hopper,queuehopper}`, `machines/extenders/{filter_slots,filter_prefix}`, `machines/pipelines/item`, `iconsets/CRATE.png` as `crates/crate.png`. Rows covered (37 storage_item rows off the iron_block placeholder): lockers 7300183/7500184, drawer quad 4000185, safes 2000179/3000180, mass storage standard 6000186 / logistics 6200187, barrels 6983-6992/6997-6999 (13 tiers, shared set), boxes 6993-6996 (4 tiers, shared set), hoppers 8000190/8200191, ender garbage 32709/32710, storage inserter 32751, loot crate 32110, filters 30256-30259, item pipeline endpoint 10060. Book shelves 7100188/7000226/7900227/7800228 and bottle crates 8600189/8700229 (6 rows) render as the D136 material placeholder (material-tinted plank/casing icons). Intentional exclusions: chest rows 0177/500178/32745 keep the placeholder (legacy TESR chest model with 64x64 entity sheets, no block textures; no D145 chest geometry yet); safes colored_open/overlay_open not referenced (lid state player-driven, no D145 channel); hopper/queuehopper facing output side has no texture difference (uniform cube shell). Facing rows (lockers, drawers, safes, mass storage, filters, item pipeline) use the six-direction facing blockstate; hopper/queuehopper/endergarbage/inserter/loot-crate use the default variant. Visual inspection: locker/safe fronts, hopper side, barrel front, crate - machine surfaces only, no logo. Total S9 batch 1: 37/44 storage_item rows off the iron_block placeholder (44/44 addressed, 3 chests intentionally deferred).
+- **lockers\normal**
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `2660369D62E9C5C7364CAED24D1C83CB5720CEFAE3D1D6AFF1A26849B667E04E`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `8F2D6B21E56E98018F117D11206FAAC3D77A225C455E5647EB3735BE32A7FBBC`
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+- **lockers\charging**
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `228D7A251E452124863CF39FA7423C78D7679770A9FF3CE211270CA17187B3DA`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `2660369D62E9C5C7364CAED24D1C83CB5720CEFAE3D1D6AFF1A26849B667E04E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+- **drawers\quad**
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `AC56D3E0A07B6FBDD032C04DBE05AA4BCB217A71ED1EDC67A867D70F657BABC8`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `DFBC6B592662D3B15D7797ED42A48F377A3F59329C927FA660C86DE4FF90326E`
+- **endergarbage\bin**
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `3078282A2680D2BDFE2B57A5A582CE928D3AC2B9B9AF41D8EDE9A8FB1C9056D2`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `3978EA9AFE6BFC3E2DE5C52BA70133B78FD51FF849C3461890B6C630DAAB777C`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `E8CD54840D80BE4666AD4206FEDEC84054136518171A68E93E1F63ED4D6B6040`
+- **endergarbage\dump**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `0D572608818C7EE19E733DE4CC9F67AEC31CE5302467D30B948D2A2AD2BF66D6`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `D79C63123CCD1437109096C637C12A0245139246CB777116A8186BAD33E16123`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+- **massstorage\standard**
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `6A86DFA00C65EB3D5884C3C436D2A16EABF01D4DAC2CC0964E0835C21449D763`
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `985EC4BA29BF70560E076DB727E3444BF3E37B1E934C9219DC8E8B90FD5C1B67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `C7A4765D842B42D645EBCE6EB0848C4D792D44F87117B02399520F299027CFC3`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+- **massstorage\logistics**
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `07DA6FADFD8C42BBEB8DD0F1B07A7B48EC08D76ECE9FB49EC793AB55D01E7D23`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `4878B4C3302A9C9C2225107BA51C3A16B62918D53225BC3DFB1CA8835E49F5D7`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `633B57DA65FAD5F0F604C48806221479E0EAB9512FD514789D3520C513782547`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `8177AA67FC7FEDB5A8FD2DCBECF1725966701A52827FB675C6A3095A4E2F3152`
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png` SHA-256 `8EF20CF21C71DA8D43257CA8A051F9C6822BDED78000ADF3B619F4C3D18943F6`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png` SHA-256 `DC86A74EB29BEE4E69170C87FD3682650DC9C9599CE589168C73E7ECEA2513B7`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `F20AD3F536D930DE04377B6DD0BF5413A2088536119A930E99B80D0DC8534370`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `F348ACE8E2D98ED701A060A87C4C66EC25B708449CD96611B66AA01CC9C595F1`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `F378CC9FA9CD07E1CE116A056B730181E7608CF7C660C0282965274B5600D5E6`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `FA135127AE01FD01A687AE52246C0F402DC0AD1FCA6F0C8DEE437FDB2E14D849`
+- **massstorage\barrel**
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `1811B125F6615A5D2BEB449D0DA4067F865608DFD131CC276C67DB4A3E50A1F1`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `406995D1F3EEF24DC6DADD75D39B10ADC93F160754DA6C9F90C1618AD0EA70CA`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `6EC21C5CCDC13F6F074C33EC28B681B99BB68FA74B21E5AFD506A09516CFFCA6`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `84FBF7592063F4E3A573E5F16380A8A1036762EFA15FD8CEFB5C93B4983B85EE`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `AC0E8CFC56BA441D96B5F62BDDB82222976768E0B510727829693A2362CB811B`
+- **massstorage\box**
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `1F2635E1A253E479026542909EF5E14C962AC305140CD8245CB7F1C3A9C8A039`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `2FF7746F36454146143EB06CA6EFFAA7E0F2D04EF384456390CFFA8829CD820B`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `8861D5195872FD1A5F251A4B896A9CA985D97269E75C44D09D2114E97B463EFB`
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `C7A4765D842B42D645EBCE6EB0848C4D792D44F87117B02399520F299027CFC3`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png` SHA-256 `CA98B526D6F0BF179555DB0A1E1F5C38C1E74598F32BFCF5D74F7A81FABE58B4`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `DF5779C8BD7568AAA1808F340077E9D89DD09003BBB8F13BA265833D2945E8B9`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `EC91A9B89FC374C9E5B17764A7AE7D06B3906CD7155C1EF9790CBB2C86CA5691`
+- **massstorage\inserter**
+  - `E:/src/gt6-modern/.wt/f02/colored/sides.png` SHA-256 `0A6921473D152B1DA14DCA3CBB34FCF9E9B3100D215835EDA01432D77E15C228`
+  - `E:/src/gt6-modern/.wt/f02/overlay/sides.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+- **safes\mechanical**
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `411353D97C020EE3E96F7C393B0C4290B3E9FF888594821C09DAFF886E6E2088`
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `99FA529D58845F2D92C980C558058ED646A3753603E30F23914F7A9BED8F580B`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `D11C0AC9ACE3CB73C353E6A5B1A81FDE432B3741E6BB5E96F719814D81AFB8A3`
+- **safes\keylocked**
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `7031C2B01051450CC9BC024930F2527D9862F05ED6ACE2D5922529C001138646`
+  - `E:/src/gt6-modern/.wt/f02/overlay_open/back.png/E:/src/gt6-modern/.wt/f02/overlay_open/front.png/E:/src/gt6-modern/.wt/f02/overlay_open/side.png/E:/src/gt6-modern/.wt/f02/overlay/back.png/E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `E:/src/gt6-modern/.wt/f02/colored_open/back.png/E:/src/gt6-modern/.wt/f02/colored_open/side.png/E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `99FA529D58845F2D92C980C558058ED646A3753603E30F23914F7A9BED8F580B`
+  - `E:/src/gt6-modern/.wt/f02/colored_open/front.png` SHA-256 `CEDC82A513A3C8E57EA5788738B75FFA2401DA8ECAFF61D79D5D7C1C1350E080`
+  - `E:/src/gt6-modern/.wt/f02/colored/front.png` SHA-256 `D11C0AC9ACE3CB73C353E6A5B1A81FDE432B3741E6BB5E96F719814D81AFB8A3`
+- **automation\hopper**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `1F673B0BCA5989337468991AA090D1FFD2F72F9A63E3562968259585F60A17E0`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `F3250AE022B5247050B6405C390FCF2994D613DCEEDD2E0862B1D161A3F768BA`
+- **automation\queuehopper**
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `72794AA151553C5658E07B3670C7D48A335BA8C8B8125DA9E714DC8EFCC2C496`
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `F3250AE022B5247050B6405C390FCF2994D613DCEEDD2E0862B1D161A3F768BA`
+- **extenders\filter_slots**
+  - `E:/src/gt6-modern/.wt/f02/colored/in.png/E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/in.png` SHA-256 `784F311CCAB7C7ED69C409DF77A8F1A1CFC4DD581BBA87BA55E68AC96B5EB1D6`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `A681CC7CE3D38D9F79E6DCB72771E5DC85F0CB8AB180DF67ADB8D102D290C1DB`
+  - `E:/src/gt6-modern/.wt/f02/overlay/out.png` SHA-256 `C42D7A2324F8823FBEA4313920D84E2A44B1C5DF54FD629F26954F1872EFC91C`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+- **extenders\filter_prefix**
+  - `E:/src/gt6-modern/.wt/f02/colored/in.png/E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/in.png` SHA-256 `31F5A78C245EE9125511837DAEB67350FEB93B6960516E1CA9A1333792CA5D3B`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `C32C9D732FEF326D60FCC83CC96A9CBC9E55E45E8421103543A3B7B20DDA7A5C`
+  - `E:/src/gt6-modern/.wt/f02/overlay/out.png` SHA-256 `C42D7A2324F8823FBEA4313920D84E2A44B1C5DF54FD629F26954F1872EFC91C`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+- **pipelines\item**
+  - `E:/src/gt6-modern/.wt/f02/overlay/back.png` SHA-256 `387EB6F05361F06D5B46720A9F4DD6AECD57EC055F42C11DC9CB765AA4577C89`
+  - `E:/src/gt6-modern/.wt/f02/overlay/front.png` SHA-256 `A040F34AE0286407746914FFFF46DB04D8B29DECBE135B18544653DC3F433A7B`
+  - `E:/src/gt6-modern/.wt/f02/colored/back.png/E:/src/gt6-modern/.wt/f02/colored/front.png/E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `F00B54128AC00834B2D1BC7B9C94CE3B7945856360E7E33E1E899CF90CD7AF50`
+- **crates**
+  - `E:/src/gt6-modern/.wt/f02/crate.png` SHA-256 `FA9914F6C40FDC9917ECEDBE41D9ABC20C908CEB739B8098790D06132B1DB10A`

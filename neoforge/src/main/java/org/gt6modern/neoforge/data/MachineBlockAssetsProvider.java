@@ -50,12 +50,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             S5Texture s5 = isS5Fluid(entry) ? s5Texture(id) : null;
             String s6Gen = isS6Power(entry) ? s6GeneratorDir(id) : null;
             S6Solar s6Solar = isS6Power(entry) ? s6Solar(id) : null;
+            S9Model s9 = s9Model(entry, id);
             boolean s6Steam = isS6Power(entry) && entry.legacyClass().equals("MultiTileEntityEngineSteam");
             writes.add(DataProvider.saveStable(
                 cache,
                 basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
                     ? facingMachineStateBlockstateJson(id)
-                    : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP
+                    : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP || (s9 != null && s9.facing())
                         ? facingBlockstateJson(id) : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
@@ -145,6 +146,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(
                     cache,
                     s4BatteryJson(s4Battery),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s9 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s9.json(),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                         .resolve("models/block").resolve(path + ".json")
                 ));
@@ -622,7 +630,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static boolean isToolMaterialMachine(MachineCatalogEntry entry) {
         return switch (entry.legacyClass()) {
             case "MultiTileEntityMold", "MultiTileEntityBasin", "MultiTileEntityFaucet",
-                 "MultiTileEntitySmeltery", "MultiTileEntityAnvil" -> true;
+                 "MultiTileEntitySmeltery", "MultiTileEntityAnvil",
+                 // H03 S9: book shelves and bottle crates tint their material's plank/casing
+                 // texture (PlankData.PLANK_ICONS / OP.casingMachine block texture set).
+                 "MultiTileEntityBookShelf", "MultiTileEntityBottleCrate" -> true;
             default -> false;
         };
     }
@@ -630,6 +641,177 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static JsonObject materialMachineJson() {
         JsonObject textures = new JsonObject();
         textures.addProperty("all", "gt6modern:block/material/metallic/block_solid");
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
+        root.add("textures", textures);
+        return root;
+    }
+
+    /**
+     * H03 S9: container/placeable storage texture families, anchored at the pinned legacy
+     * source. Authority is each class's Textures.BlockIcons.CustomIcon call (the catalog
+     * texture field is empty for most rows): lockers 7300183/7500184
+     * (MultiTileEntityLocker(Locking)) in machines/lockers/, drawer quad 4000185
+     * (MultiTileEntityDrawerQuad) in machines/drawers/, safes 2000179/3000180
+     * (MultiTileEntitySafeMechanical / SafeKeyLocked) in machines/safes/, mass storage
+     * 6000186/6200187 and barrels 6983-6999/boxes 6993-6996 (MultiTileEntityMassStorage*)
+     * in machines/massstorage/, hoppers 8000190/8200191 (MultiTileEntityHopper /
+     * QueueHopper) in machines/automation/, ender garbage 32709/32710
+     * (MultiTileEntityEnderGarbageBin/Dump) in machines/endergarbage/, storage inserter
+     * 32751 (MultiTileEntityStorageInserter) in machines/massstorage/inserter, loot crate
+     * 32110 (MultiTileEntityLootCrate, iconsets/CRATE.png), filters 30256-30259
+     * (MultiTileEntityFilter(Prefix), NBT_TEXTURE filter_slots/filter_prefix rendered by
+     * MultiTileEntityExtender with machines/extenders/&lt;name&gt;/colored/{in,out,side}) and
+     * the long item pipeline endpoint 10060 (MultiTileEntityLongDistancePipelineItem,
+     * machines/pipelines/item).
+     * Intentional differences: the three chest rows (0177 metalchest, 500178 woodchest,
+     * 32745 lootchest) keep the placeholder - legacy renders them through the
+     * MultiTileEntityModelChest TESR with 64x64 entity-model sheets, not block textures,
+     * and no D145 chest geometry exists yet; the safes' colored_open/overlay_open sets
+     * are not ported (the lid state is player-driven, D145 has no open channel);
+     * bookshelf plank variants and bottle-crate bottle fills render as the D136 material
+     * placeholder. MultiTileEntityMassStorageBarrel/Box texture sets are shared by every
+     * capacity tier.
+     */
+    record S9Model(JsonObject json, boolean facing) {}
+
+    private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
+        if (entry.family() != MachineFamily.STORAGE_ITEM) return null;
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        S9Facing facing = S9_STORAGE_FACING.get(tail);
+        if (facing != null) return new S9Model(s9FacingJson(facing.dir(), facing.bottomTop()), true);
+        String extender = S9_STORAGE_EXTENDERS.get(tail);
+        if (extender != null) return new S9Model(s9ExtenderJson(extender), true);
+        S7Texture cube = S9_STORAGE_CUBES.get(tail);
+        if (cube != null) return new S9Model(s7CubeOverlayJson(cube), false);
+        String plain = S9_STORAGE_PLAIN.get(tail);
+        if (plain != null) return new S9Model(s9PlainCubeJson(plain), false);
+        return null;
+    }
+
+    /** dir + whether the legacy set carries its own bottom/top names (safes do not). */
+    record S9Facing(String dir, boolean bottomTop) {}
+
+    private static final Map<Integer, S9Facing> S9_STORAGE_FACING = Map.ofEntries(
+        Map.entry(7300183, new S9Facing("lockers/normal", true)),
+        Map.entry(7500184, new S9Facing("lockers/charging", true)),
+        Map.entry(4000185, new S9Facing("drawers/quad", true)),
+        Map.entry(2000179, new S9Facing("safes/mechanical", false)),
+        Map.entry(3000180, new S9Facing("safes/keylocked", false)),
+        Map.entry(6000186, new S9Facing("massstorage/standard", true)),
+        Map.entry(6200187, new S9Facing("massstorage/logistics", true)),
+        Map.entry(6983, new S9Facing("massstorage/barrel", true)), Map.entry(6984, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6985, new S9Facing("massstorage/barrel", true)), Map.entry(6986, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6987, new S9Facing("massstorage/barrel", true)), Map.entry(6988, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6989, new S9Facing("massstorage/barrel", true)), Map.entry(6990, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6991, new S9Facing("massstorage/barrel", true)), Map.entry(6992, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6997, new S9Facing("massstorage/barrel", true)), Map.entry(6998, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6999, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6993, new S9Facing("massstorage/box", true)), Map.entry(6994, new S9Facing("massstorage/box", true)),
+        Map.entry(6995, new S9Facing("massstorage/box", true)), Map.entry(6996, new S9Facing("massstorage/box", true))
+    );
+
+    private static final Map<Integer, String> S9_STORAGE_EXTENDERS = Map.ofEntries(
+        Map.entry(30256, "extenders/filter_slots"), Map.entry(30257, "extenders/filter_slots"),
+        Map.entry(30258, "extenders/filter_slots"), Map.entry(30259, "extenders/filter_prefix"),
+        Map.entry(10060, "pipelines/item")
+    );
+
+    private static final Map<Integer, S7Texture> S9_STORAGE_CUBES = Map.ofEntries(
+        Map.entry(8000190, new S7Texture("automation/hopper", "top", "bottom", "side", false)),
+        Map.entry(8200191, new S7Texture("automation/queuehopper", "top", "bottom", "side", false)),
+        Map.entry(32709, new S7Texture("endergarbage/bin", "top", "bottom", "side", false)),
+        Map.entry(32710, new S7Texture("endergarbage/dump", "top", "bottom", "side", false)),
+        Map.entry(32751, new S7Texture("massstorage/inserter", "sides", "sides", "sides", false))
+    );
+
+    private static final Map<Integer, String> S9_STORAGE_PLAIN = Map.ofEntries(
+        Map.entry(32110, "crates/crate")
+    );
+
+    /** Legacy facing container look: colored front/back/side (+ own bottom/top when present) plus overlay. */
+    private static JsonObject s9FacingJson(String dir, boolean bottomTop) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + (bottomTop ? "colored/bottom" : "colored/side"));
+        textures.addProperty("top", base + (bottomTop ? "colored/top" : "colored/side"));
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + (bottomTop ? "overlay/bottom" : "overlay/side"));
+        textures.addProperty("overlay_top", base + (bottomTop ? "overlay/top" : "overlay/side"));
+        textures.addProperty("overlay_front", base + "overlay/front");
+        textures.addProperty("overlay_back", base + "overlay/back");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy extender look (MultiTileEntityExtender): in/out on the two ends, side elsewhere. */
+    private static JsonObject s9ExtenderJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/side");
+        textures.addProperty("top", base + "colored/side");
+        textures.addProperty("front", base + "colored/in");
+        textures.addProperty("back", base + "colored/out");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + "overlay/side");
+        textures.addProperty("overlay_top", base + "overlay/side");
+        textures.addProperty("overlay_front", base + "overlay/in");
+        textures.addProperty("overlay_back", base + "overlay/out");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy plain single-texture look (iconset cubes such as the loot crate). */
+    private static JsonObject s9PlainCubeJson(String dir) {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", "gt6modern:block/machine/" + dir);
         JsonObject root = new JsonObject();
         root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
         root.add("textures", textures);

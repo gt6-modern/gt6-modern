@@ -1,6 +1,90 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#overlay_bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#overlay_side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#overlay_side"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#overlay_side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#overlay_top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#overlay_side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "bottom": "gt6modern:block/machine/massstorage/inserter/colored/sides",
+    "overlay_bottom": "gt6modern:block/machine/massstorage/inserter/overlay/sides",
+    "overlay_side": "gt6modern:block/machine/massstorage/inserter/overlay/sides",
+    "overlay_top": "gt6modern:block/machine/massstorage/inserter/overlay/sides",
+    "particle": "gt6modern:block/machine/massstorage/inserter/colored/sides",
+    "side": "gt6modern:block/machine/massstorage/inserter/colored/sides",
+    "top": "gt6modern:block/machine/massstorage/inserter/colored/sides"
   }
 }
