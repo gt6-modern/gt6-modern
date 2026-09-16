@@ -691,14 +691,21 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
         boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
-            || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR;
+            || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
+            || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR;
         if (!s9Family) return null;
+        String reactorSet = S9_REACTOR_CORES.get(entry.legacyClass());
+        if (reactorSet != null) return new S9Model(s9ReactorCoreJson(reactorSet), true);
+        String rodSet = S9_REACTOR_RODS.get(entry.legacyClass());
+        if (rodSet != null) return new S9Model(s7CubeOverlayJson(new S7Texture(rodSet, "top", "top", "sides", false)), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
         S9Facing facing = S9_STORAGE_FACING.get(tail);
         if (facing != null) return new S9Model(s9FacingJson(facing.dir(), facing.bottomTop()), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
         if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
+        String part = S9_PART_CUBES.get(tail);
+        if (part != null) return new S9Model(s7CubeOverlayJson(new S7Texture(part, "top", "bottom", "side", false)), false);
         S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
         if (bottomTop != null) return new S9Model(s9CubeBottomTopJson(bottomTop.dir()), false);
         String extender = S9_STORAGE_EXTENDERS.get(tail);
@@ -784,6 +791,59 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     );
 
     /**
+     * H03 S9 batch 3: multiblock parts (MultiTileEntityMultiBlockPart, NBT_TEXTURE ->
+     * machines/multiblockparts/&lt;name&gt;/&lt;design&gt;; every GT6 registration defaults
+     * mDesign to 0, so all rows use design 0 of their set) and nuclear reactor textures
+     * keyed by legacy class because the reactor core rows carry combined id tails
+     * (9300-734/9300-736) that are not numeric: MultiTileEntityReactorCore1x1 /
+     * ReactorCore2x2 use machines/generators/reactor_core_{1x1,2x2} and every
+     * MultiTileEntityReactorRod* subclass shares machines/generators/reactor_rods
+     * (per-material tint is not ported - D145 has no tint channel).
+     */
+    private static final Map<Integer, String> S9_PART_CUBES = buildS9Parts();
+
+    private static Map<Integer, String> buildS9Parts() {
+        Map<Integer, String> map = new java.util.HashMap<>();
+        map.put(18000, "multiblockparts/firebricks/0");
+        map.put(18001, "multiblockparts/woodwall/0");
+        for (int i = 18002; i <= 18012; i++) map.put(i, "multiblockparts/metalwall/0");
+        for (int i = 18022; i <= 18032; i++) map.put(i, "multiblockparts/metalwalldense/0");
+        for (int i = 18040; i <= 18045; i++) map.put(i, "multiblockparts/coil/0");
+        map.put(18100, "multiblockparts/centrifugeparts/0");
+        map.put(18101, "multiblockparts/heatacceptor/0");
+        map.put(18102, "multiblockparts/distillationtowerparts/0");
+        map.put(18103, "multiblockparts/bedrockdrill/0");
+        map.put(18104, "multiblockparts/lightningrod/0");
+        map.put(18105, "multiblockparts/electrolyzerparts/0");
+        map.put(18106, "multiblockparts/sluiceparts/0");
+        map.put(18107, "multiblockparts/crusherwheels/0");
+        map.put(18108, "multiblockparts/shredderblades/0");
+        map.put(18200, "multiblockparts/processorversatile/0");
+        map.put(18201, "multiblockparts/processorlogic/0");
+        map.put(18202, "multiblockparts/processorcontrol/0");
+        map.put(18203, "multiblockparts/processorstorage/0");
+        map.put(18204, "multiblockparts/processorconversion/0");
+        map.put(18299, "multiblockparts/ventilationunit/0");
+        return Map.copyOf(map);
+    }
+
+    private static final Map<String, String> S9_REACTOR_CORES = Map.ofEntries(
+        Map.entry("MultiTileEntityReactorCore1x1", "generators/reactor_core_1x1"),
+        Map.entry("MultiTileEntityReactorCore2x2", "generators/reactor_core_2x2")
+    );
+
+    private static final Map<String, String> S9_REACTOR_RODS = Map.ofEntries(
+        Map.entry("MultiTileEntityReactorRodBase", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodNuclear", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodDepleted", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodBreeder", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodProduct", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodAbsorber", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodReflector", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodModerator", "generators/reactor_rods")
+    );
+
+    /**
      * Legacy multiblock-main look (TileEntityBase10MultiBlockBase getTexture2 FACES_TBS):
      * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
      * set on the facing side. No active variants (structure state has no D145 channel).
@@ -837,6 +897,50 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         textures.addProperty("top", base + "top");
         textures.addProperty("side", base + "sides");
         root.add("textures", textures);
+        return root;
+    }
+
+    /**
+     * Legacy reactor-core look (MultiTileEntityReactorCore1x1/2x2 getTexture2 mTextures[4]/[5]
+     * on the two along-axis ends, side1/side2 on the remaining faces): face1/face2 on the
+     * axis ends and side1/side2 on the sides, plus the matching overlay layers. The legacy
+     * covered-side/along-axis multi-render passes collapse into the full-cube shell.
+     */
+    private static JsonObject s9ReactorCoreJson(String set) {
+        String base = "gt6modern:block/machine/" + set + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side1");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored/face1");
+        textures.addProperty("back", base + "colored/face2");
+        textures.addProperty("left", base + "colored/side1");
+        textures.addProperty("right", base + "colored/side2");
+        for (String side : List.of("bottom", "top", "front", "back", "left", "right")) {
+            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom"
+                    : side.equals("east") ? "left" : "right";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
         return root;
     }
 
