@@ -1,0 +1,96 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#left"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#back"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#right"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#overlay_bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#overlay_left"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#overlay_front"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#overlay_back"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#overlay_top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#overlay_right"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "back": "gt6modern:block/machine/basicmachines/largesqueezer/colored/back",
+    "bottom": "gt6modern:block/machine/basicmachines/largesqueezer/colored/bottom",
+    "front": "gt6modern:block/machine/basicmachines/largesqueezer/colored/front",
+    "left": "gt6modern:block/machine/basicmachines/largesqueezer/colored/left",
+    "overlay_back": "gt6modern:block/machine/basicmachines/largesqueezer/overlay_active/back",
+    "overlay_bottom": "gt6modern:block/machine/basicmachines/largesqueezer/overlay_active/bottom",
+    "overlay_front": "gt6modern:block/machine/basicmachines/largesqueezer/overlay_active/front",
+    "overlay_left": "gt6modern:block/machine/basicmachines/largesqueezer/overlay_active/left",
+    "overlay_right": "gt6modern:block/machine/basicmachines/largesqueezer/overlay_active/right",
+    "overlay_top": "gt6modern:block/machine/basicmachines/largesqueezer/overlay_active/top",
+    "particle": "gt6modern:block/machine/basicmachines/largesqueezer/colored/front",
+    "right": "gt6modern:block/machine/basicmachines/largesqueezer/colored/right",
+    "top": "gt6modern:block/machine/basicmachines/largesqueezer/colored/top"
+  }
+}

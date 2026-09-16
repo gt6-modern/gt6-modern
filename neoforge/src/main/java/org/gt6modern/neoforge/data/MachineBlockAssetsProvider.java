@@ -398,7 +398,21 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(22010, "melter"),
         Map.entry(20131, "rollformer"), Map.entry(20132, "rollformer"), Map.entry(20133, "rollformer"), Map.entry(20134, "rollformer"),
         Map.entry(20141, "clustermill"), Map.entry(20142, "clustermill"), Map.entry(20143, "clustermill"), Map.entry(20144, "clustermill"),
-        Map.entry(20151, "wiremill"), Map.entry(20152, "wiremill"), Map.entry(20153, "wiremill"), Map.entry(20154, "wiremill")
+        Map.entry(20151, "wiremill"), Map.entry(20152, "wiremill"), Map.entry(20153, "wiremill"), Map.entry(20154, "wiremill"),
+        // H03 S9 batch 2: the multiblock_processor controller rows. TileEntityBase10MultiBlockMachine
+        // extends MultiTileEntityBasicMachine, so its NBT_TEXTURE names resolve through the same
+        // machines/basicmachines/<family>/{colored,overlay,overlay_active} mapping:
+        // coke oven 17000, large centrifuge 17100, distillation tower 17101, large mixer 17102,
+        // large electrolyzer 17103, large bath 17104, large coagulator 17105, large electric oven 17106,
+        // large sluice 17107, large crusher 17108, large shredder 17109, implosion compressor 17110,
+        // cryo distillation tower 17111, large autoclave 17112, large fermenter 17113,
+        // large squeezer 17114, fusion reactor 17198, matter fabricator 17199.
+        Map.entry(17000, "cokeoven"), Map.entry(17100, "largecentrifuge"), Map.entry(17101, "distillationtower"),
+        Map.entry(17102, "largemixer"), Map.entry(17103, "largeelectrolyzer"), Map.entry(17104, "largebath"),
+        Map.entry(17105, "largecoagulator"), Map.entry(17106, "largeoven"), Map.entry(17107, "largesluice"),
+        Map.entry(17108, "largecrusher"), Map.entry(17109, "largeshredder"), Map.entry(17110, "implosioncompressor"),
+        Map.entry(17111, "cryodistillationtower"), Map.entry(17112, "largeautoclave"), Map.entry(17113, "largefermenter"),
+        Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab")
     );
 
     /**
@@ -676,11 +690,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     record S9Model(JsonObject json, boolean facing) {}
 
     private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
-        if (entry.family() != MachineFamily.STORAGE_ITEM) return null;
+        boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
+            || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR;
+        if (!s9Family) return null;
         Integer tail = machineTail(id);
         if (tail == null) return null;
         S9Facing facing = S9_STORAGE_FACING.get(tail);
         if (facing != null) return new S9Model(s9FacingJson(facing.dir(), facing.bottomTop()), true);
+        String main = S9_MULTIBLOCK_MAINS.get(tail);
+        if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
+        S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
+        if (bottomTop != null) return new S9Model(s9CubeBottomTopJson(bottomTop.dir()), false);
         String extender = S9_STORAGE_EXTENDERS.get(tail);
         if (extender != null) return new S9Model(s9ExtenderJson(extender), true);
         S7Texture cube = S9_STORAGE_CUBES.get(tail);
@@ -729,6 +749,96 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static final Map<Integer, String> S9_STORAGE_PLAIN = Map.ofEntries(
         Map.entry(32110, "crates/crate")
     );
+
+    /**
+     * H03 S9 batch 2: multiblock main/controller rows (TileEntityBase10MultiBlockBase,
+     * NBT_TEXTURE -> machines/multiblockmains/&lt;name&gt;): tank wood 17001, tank metal
+     * 17002-17007/17022-17027/17042-17047/17062-17067 (every 3x3x3 and 5x5x5 tier shares
+     * the tankmetal set), crucibles 17302-17312, von Neumann-style Graagg aggregator 17996,
+     * logistics core 17997, lightning rod 17998, bedrock drill controller 17999.
+     * The aneutronic fusion power cells 14600/14601 use the iconset cubes instead.
+     */
+    private static final Map<Integer, String> S9_MULTIBLOCK_MAINS = buildS9MultiBlockMains();
+
+    private static Map<Integer, String> buildS9MultiBlockMains() {
+        Map<Integer, String> map = new java.util.HashMap<>();
+        map.put(17001, "tankwood");
+        for (int i = 17002; i <= 17007; i++) map.put(i, "tankmetal");
+        for (int i = 17022; i <= 17027; i++) map.put(i, "tankmetal");
+        for (int i = 17042; i <= 17047; i++) map.put(i, "tankmetal");
+        for (int i = 17062; i <= 17067; i++) map.put(i, "tankmetal");
+        for (int i : new int[]{17302, 17303, 17304, 17305, 17306, 17307, 17309, 17312}) map.put(i, "crucible");
+        map.put(17996, "vondagraagg");
+        map.put(17997, "logisticscore");
+        map.put(17998, "lightningrod");
+        map.put(17999, "bedrockdrill");
+        return Map.copyOf(map);
+    }
+
+    /** dir for the iconset cube-bottom-top rows (aneutronic fusion power cells 14600/14601). */
+    record S9CubeBottomTop(String dir) {}
+
+    private static final Map<Integer, S9CubeBottomTop> S9_CUBE_BOTTOM_TOP = Map.ofEntries(
+        Map.entry(14600, new S9CubeBottomTop("aneutronicfusion")),
+        Map.entry(14601, new S9CubeBottomTop("aneutronicfusion"))
+    );
+
+    /**
+     * Legacy multiblock-main look (TileEntityBase10MultiBlockBase getTexture2 FACES_TBS):
+     * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
+     * set on the facing side. No active variants (structure state has no D145 channel).
+     */
+    private static JsonObject s9MultiBlockMainJson(String dir) {
+        String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored_front/side");
+        textures.addProperty("back", base + "colored/side");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        textures.addProperty("overlay_front", base + "overlay_front/side");
+        textures.addProperty("overlay_back", base + "overlay/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */
+    private static JsonObject s9CubeBottomTopJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_bottom_top"));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "sides");
+        textures.addProperty("bottom", base + "bottom");
+        textures.addProperty("top", base + "top");
+        textures.addProperty("side", base + "sides");
+        root.add("textures", textures);
+        return root;
+    }
 
     /** Legacy facing container look: colored front/back/side (+ own bottom/top when present) plus overlay. */
     private static JsonObject s9FacingJson(String dir, boolean bottomTop) {
