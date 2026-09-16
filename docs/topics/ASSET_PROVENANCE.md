@@ -1564,3 +1564,31 @@ Same pinned source, license, anchor convention and layer mapping as S4 batch 1. 
   - `overlay_active_rs/front.png` SHA-256 `E80333C7C21264823FA005235DA55F7AABDE38D6C50F922E51F5DF51C446D569`
   - `overlay_active_rs/front.png.mcmeta` SHA-256 `896D196211B3E2A8B5474C85E08CC0EBD4383BDC91F942E9822258E48B68EDFC`
   - `overlay_active_rs/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+
+### P12-H03 S4 batch 3: energy-domain machine textures (2026-09-17)
+
+Same pinned source, license, anchor convention and layer mapping as S4 batch 1. Classes: `MultiTileEntityTurbineSteam` (machines/turbines/rotation_steam), `MultiTileEntityMotorLiquid` (machines/generators/motor_liquid). Visual inspection: turbine and diesel rotation strips - machine surfaces only, no logo. Intentional: turbine active overlay uses the default slow-clockwise `overlay_active_rs` set (D145 has no rotation channel), same as the electric motor in batch 2; the diesel `sides` texture files are renamed to `side.png` at import (bytes unchanged). Covers 23 catalog rows: rotation_steam 1512-1548 (15), motor_liquid 9145-9149 and 9197-9199 (8).
+
+- **turbines/rotation_steam**
+  - `colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/front.png` SHA-256 `B94934858D010E0381FD5056DBC0EC00E964CAD00C152944B2E6E0918991F977`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `overlay/back.png` SHA-256 `8DD1D34CC36CD9DDCCDC23F6F3BE16BE70D90337A290BC4A6DA997F1F9C64236`
+  - `overlay/front.png` SHA-256 `3670C7F45FB371B957DB44CB03C5614A9A473E76D67A582B2590B78D35F0ECB9`
+  - `overlay/side.png` SHA-256 `464ACAAEDFDB995ECE3C60390B2E6C826101E564ECCCC969CB63D85783250FE8`
+  - `overlay_active_rs/back.png` SHA-256 `8DD1D34CC36CD9DDCCDC23F6F3BE16BE70D90337A290BC4A6DA997F1F9C64236`
+  - `overlay_active_rs/front.png` SHA-256 `EAA068D3A6EF1952E955C326784671D190C905A71F5F2CB71CF498EFCE524729`
+  - `overlay_active_rs/front.png.mcmeta` SHA-256 `896D196211B3E2A8B5474C85E08CC0EBD4383BDC91F942E9822258E48B68EDFC`
+  - `overlay_active_rs/side.png` SHA-256 `464ACAAEDFDB995ECE3C60390B2E6C826101E564ECCCC969CB63D85783250FE8`
+- **generators/motor_liquid**
+  - `colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/front.png` SHA-256 `B94934858D010E0381FD5056DBC0EC00E964CAD00C152944B2E6E0918991F977`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E` (source `sides.png`, renamed, bytes unchanged)
+  - `overlay/back.png` SHA-256 `D7D7B4E63F3AE789BADC895760BACDBC5C5A61332261DBC89E46CB37F1F898A1`
+  - `overlay/front.png` SHA-256 `E183538E5E6F6AF6B4ACF6FB3960D53D07B2B0AC370E73D9E46500A929B54463`
+  - `overlay/side.png` SHA-256 `763844CD3E9003C46357A10CBB0BD30644EFABFB224D07DE689A147481720A4D` (source `sides.png`, renamed, bytes unchanged)
+  - `overlay_active/back.png` SHA-256 `D7D7B4E63F3AE789BADC895760BACDBC5C5A61332261DBC89E46CB37F1F898A1`
+  - `overlay_active/front.png` SHA-256 `E80333C7C21264823FA005235DA55F7AABDE38D6C50F922E51F5DF51C446D569`
+  - `overlay_active/front.png.mcmeta` SHA-256 `6F0877C3A5817F182ADC70D66966852B72E8677DE36E0199ECA34CD4C575DEE4`
+  - `overlay_active/side.png` SHA-256 `73664EDDC0D2856F2B3CEF642C52C0C80047A1F2F6486B4084FBFEEF4E44420E` (source `sides.png`, renamed, bytes unchanged)
+  - `overlay_active/side.png.mcmeta` SHA-256 `6ED2F1ECD4E5A590AAD7D67002A823AEE0C9B9DB16B12210D45D232E64577472`

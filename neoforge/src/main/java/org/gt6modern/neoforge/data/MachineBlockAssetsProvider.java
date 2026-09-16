@@ -336,7 +336,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * cryo_electric 10161-10165 (MultiTileEntityCoolerElectric),
      * electric_rotation 10111-10115 (MultiTileEntityDynamoElectric),
      * kinetic_electric 10011-10015 (MultiTileEntityEngineElectric),
-     * rotation_electric 10021-10025 (MultiTileEntityMotorElectric) in batch 2.
+     * rotation_electric 10021-10025 (MultiTileEntityMotorElectric) in batch 2;
+     * rotation_steam 1512-1548 (MultiTileEntityTurbineSteam, 15 rows),
+     * motor_liquid 9145-9149+9197-9199 (MultiTileEntityMotorLiquid, diesel) in batch 3.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -355,10 +357,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("cryo_electric", new S4Family("cooler/cryo_electric", "colored", "overlay_active", true)),
         Map.entry("electric_rotation", new S4Family("dynamos/electric_rotation", "colored", "overlay_active", true)),
         Map.entry("kinetic_electric", new S4Family("engines/kinetic_electric", "colored", "overlay", true)),
-        Map.entry("rotation_electric", new S4Family("motors/rotation_electric", "colored", "overlay_active_rs", true))
+        Map.entry("rotation_electric", new S4Family("motors/rotation_electric", "colored", "overlay_active_rs", true)),
+        Map.entry("rotation_steam", new S4Family("turbines/rotation_steam", "colored", "overlay_active_rs", true)),
+        Map.entry("motor_liquid", new S4Family("generators/motor_liquid", "colored", "overlay_active", true))
     );
 
     private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
+        Map.entry(1512, "rotation_steam"), Map.entry(1515, "rotation_steam"), Map.entry(1518, "rotation_steam"),
+        Map.entry(1522, "rotation_steam"), Map.entry(1525, "rotation_steam"), Map.entry(1527, "rotation_steam"),
+        Map.entry(1528, "rotation_steam"), Map.entry(1529, "rotation_steam"), Map.entry(1530, "rotation_steam"),
+        Map.entry(1531, "rotation_steam"), Map.entry(1535, "rotation_steam"), Map.entry(1538, "rotation_steam"),
+        Map.entry(1540, "rotation_steam"), Map.entry(1545, "rotation_steam"), Map.entry(1548, "rotation_steam"),
+        Map.entry(9145, "motor_liquid"), Map.entry(9146, "motor_liquid"), Map.entry(9147, "motor_liquid"),
+        Map.entry(9148, "motor_liquid"), Map.entry(9149, "motor_liquid"), Map.entry(9197, "motor_liquid"),
+        Map.entry(9198, "motor_liquid"), Map.entry(9199, "motor_liquid"),
         Map.entry(10001, "heat_electric"), Map.entry(10002, "heat_electric"), Map.entry(10003, "heat_electric"),
         Map.entry(10004, "heat_electric"), Map.entry(10005, "heat_electric"),
         Map.entry(10011, "kinetic_electric"), Map.entry(10012, "kinetic_electric"), Map.entry(10013, "kinetic_electric"),
