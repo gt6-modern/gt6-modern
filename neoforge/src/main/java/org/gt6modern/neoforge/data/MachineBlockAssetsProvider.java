@@ -331,7 +331,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * per-class CustomIcon path is the authority:
      * transformer_electric 10040-10048 (MultiTileEntityTransformerElectric),
      * longdistancetransformer_electric 10064-10068 (MultiTileEntityLongDistanceTransformer),
-     * magnet_electric 10031-10035 (MultiTileEntityMagnetElectric) in batch 1.
+     * magnet_electric 10031-10035 (MultiTileEntityMagnetElectric) in batch 1;
+     * heat_electric 10001-10005 (MultiTileEntityHeaterElectric),
+     * cryo_electric 10161-10165 (MultiTileEntityCoolerElectric),
+     * electric_rotation 10111-10115 (MultiTileEntityDynamoElectric),
+     * kinetic_electric 10011-10015 (MultiTileEntityEngineElectric),
+     * rotation_electric 10021-10025 (MultiTileEntityMotorElectric) in batch 2.
+     * The electric motor and steam turbine legacy running overlays pick one of
+     * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
+     * rotation channel, so the default slow-clockwise rs set is used.
+     * The electric engine has no overlay_active at all (legacy shows running via a
+     * render-pass engine-color tint); its active model reuses the static overlay.
      * Legacy {@code overlay_blinking} / {@code overlay_unloaded} middle states are not
      * ported: D145 exposes exactly two presentation states (idle/active).
      */
@@ -340,10 +350,21 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static final Map<String, S4Family> S4_FAMILIES = Map.ofEntries(
         Map.entry("transformer_electric", new S4Family("transformers/transformer_electric", "colored", "overlay_active", true)),
         Map.entry("longdistancetransformer_electric", new S4Family("transformers/longdistancetransformer_electric", "colored", "overlay_active", true)),
-        Map.entry("magnet_electric", new S4Family("magnets/magnet_electric", "colored", "overlay_active", true))
+        Map.entry("magnet_electric", new S4Family("magnets/magnet_electric", "colored", "overlay_active", true)),
+        Map.entry("heat_electric", new S4Family("heaters/heat_electric", "colored", "overlay_active", true)),
+        Map.entry("cryo_electric", new S4Family("cooler/cryo_electric", "colored", "overlay_active", true)),
+        Map.entry("electric_rotation", new S4Family("dynamos/electric_rotation", "colored", "overlay_active", true)),
+        Map.entry("kinetic_electric", new S4Family("engines/kinetic_electric", "colored", "overlay", true)),
+        Map.entry("rotation_electric", new S4Family("motors/rotation_electric", "colored", "overlay_active_rs", true))
     );
 
     private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
+        Map.entry(10001, "heat_electric"), Map.entry(10002, "heat_electric"), Map.entry(10003, "heat_electric"),
+        Map.entry(10004, "heat_electric"), Map.entry(10005, "heat_electric"),
+        Map.entry(10011, "kinetic_electric"), Map.entry(10012, "kinetic_electric"), Map.entry(10013, "kinetic_electric"),
+        Map.entry(10014, "kinetic_electric"), Map.entry(10015, "kinetic_electric"),
+        Map.entry(10021, "rotation_electric"), Map.entry(10022, "rotation_electric"), Map.entry(10023, "rotation_electric"),
+        Map.entry(10024, "rotation_electric"), Map.entry(10025, "rotation_electric"),
         Map.entry(10040, "transformer_electric"), Map.entry(10041, "transformer_electric"), Map.entry(10042, "transformer_electric"),
         Map.entry(10043, "transformer_electric"), Map.entry(10044, "transformer_electric"), Map.entry(10045, "transformer_electric"),
         Map.entry(10046, "transformer_electric"), Map.entry(10047, "transformer_electric"), Map.entry(10048, "transformer_electric"),
@@ -351,7 +372,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(10066, "longdistancetransformer_electric"), Map.entry(10067, "longdistancetransformer_electric"),
         Map.entry(10068, "longdistancetransformer_electric"),
         Map.entry(10031, "magnet_electric"), Map.entry(10032, "magnet_electric"), Map.entry(10033, "magnet_electric"),
-        Map.entry(10034, "magnet_electric"), Map.entry(10035, "magnet_electric")
+        Map.entry(10034, "magnet_electric"), Map.entry(10035, "magnet_electric"),
+        Map.entry(10111, "electric_rotation"), Map.entry(10112, "electric_rotation"), Map.entry(10113, "electric_rotation"),
+        Map.entry(10114, "electric_rotation"), Map.entry(10115, "electric_rotation"),
+        Map.entry(10161, "cryo_electric"), Map.entry(10162, "cryo_electric"), Map.entry(10163, "cryo_electric"),
+        Map.entry(10164, "cryo_electric"), Map.entry(10165, "cryo_electric")
     );
 
     /** Legacy catalog id tail of a machine id path, or null when not numeric. */
