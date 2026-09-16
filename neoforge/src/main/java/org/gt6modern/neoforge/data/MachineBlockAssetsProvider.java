@@ -224,7 +224,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * Batches: oven 20001-20004, shredder 20011-20014, lathe 20041-20044,
      * squeezer 20071-20074, centrifuge 20081-20084 (batch 1);
      * sifter 20051-20054, buzzsaw 20061-20064, compressor 20101-20104,
-     * rollingmill 20111-20114, rollbender 20121-20124 (batch 2).
+     * rollingmill 20111-20114, rollbender 20121-20124 (batch 2);
+     * electrolyzer 20091-20095, canner 20161-20165, roaster 20171-20174,
+     * mixer 20181-20184, distillery 20191-20194, extruder 20201-20204 (batch 3).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
@@ -236,7 +238,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20061, "buzzsaw"), Map.entry(20062, "buzzsaw"), Map.entry(20063, "buzzsaw"), Map.entry(20064, "buzzsaw"),
         Map.entry(20101, "compressor"), Map.entry(20102, "compressor"), Map.entry(20103, "compressor"), Map.entry(20104, "compressor"),
         Map.entry(20111, "rollingmill"), Map.entry(20112, "rollingmill"), Map.entry(20113, "rollingmill"), Map.entry(20114, "rollingmill"),
-        Map.entry(20121, "rollbender"), Map.entry(20122, "rollbender"), Map.entry(20123, "rollbender"), Map.entry(20124, "rollbender")
+        Map.entry(20121, "rollbender"), Map.entry(20122, "rollbender"), Map.entry(20123, "rollbender"), Map.entry(20124, "rollbender"),
+        Map.entry(20091, "electrolyzer"), Map.entry(20092, "electrolyzer"), Map.entry(20093, "electrolyzer"), Map.entry(20094, "electrolyzer"), Map.entry(20095, "electrolyzer"),
+        Map.entry(20161, "canner"), Map.entry(20162, "canner"), Map.entry(20163, "canner"), Map.entry(20164, "canner"), Map.entry(20165, "canner"),
+        Map.entry(20171, "roaster"), Map.entry(20172, "roaster"), Map.entry(20173, "roaster"), Map.entry(20174, "roaster"),
+        Map.entry(20181, "mixer"), Map.entry(20182, "mixer"), Map.entry(20183, "mixer"), Map.entry(20184, "mixer"),
+        Map.entry(20191, "distillery"), Map.entry(20192, "distillery"), Map.entry(20193, "distillery"), Map.entry(20194, "distillery"),
+        Map.entry(20201, "extruder"), Map.entry(20202, "extruder"), Map.entry(20203, "extruder"), Map.entry(20204, "extruder")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
