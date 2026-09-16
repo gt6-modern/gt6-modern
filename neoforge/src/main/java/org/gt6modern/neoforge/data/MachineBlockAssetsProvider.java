@@ -234,7 +234,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * dryer 20311-20314, laserengraver 20321-20325, laserwelder 20331-20335,
      * autocrafter 20341-20345, electricmixer 20351-20355 (batch 6);
      * electricloom 20361-20365, electricsifter 20371-20375, slicer 20381-20385,
-     * laminator 20391-20394, massfab 20411-20415 (batch 7).
+     * laminator 20391-20394, massfab 20411-20415 (batch 7);
+     * scannermolecular 20423, replicator 20431-20435, nanofab 20441-20445,
+     * catalyticcracker 20481-20484, steamcracker 20491-20494,
+     * lightning 20501-20505 (batch 8).
      */
     private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
         Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
@@ -272,7 +275,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20371, "electricsifter"), Map.entry(20372, "electricsifter"), Map.entry(20373, "electricsifter"), Map.entry(20374, "electricsifter"), Map.entry(20375, "electricsifter"),
         Map.entry(20381, "slicer"), Map.entry(20382, "slicer"), Map.entry(20383, "slicer"), Map.entry(20384, "slicer"), Map.entry(20385, "slicer"),
         Map.entry(20391, "laminator"), Map.entry(20392, "laminator"), Map.entry(20393, "laminator"), Map.entry(20394, "laminator"),
-        Map.entry(20411, "massfab"), Map.entry(20412, "massfab"), Map.entry(20413, "massfab"), Map.entry(20414, "massfab"), Map.entry(20415, "massfab")
+        Map.entry(20411, "massfab"), Map.entry(20412, "massfab"), Map.entry(20413, "massfab"), Map.entry(20414, "massfab"), Map.entry(20415, "massfab"),
+        Map.entry(20423, "scannermolecular"),
+        Map.entry(20431, "replicator"), Map.entry(20432, "replicator"), Map.entry(20433, "replicator"), Map.entry(20434, "replicator"), Map.entry(20435, "replicator"),
+        Map.entry(20441, "nanofab"), Map.entry(20442, "nanofab"), Map.entry(20443, "nanofab"), Map.entry(20444, "nanofab"), Map.entry(20445, "nanofab"),
+        Map.entry(20481, "catalyticcracker"), Map.entry(20482, "catalyticcracker"), Map.entry(20483, "catalyticcracker"), Map.entry(20484, "catalyticcracker"),
+        Map.entry(20491, "steamcracker"), Map.entry(20492, "steamcracker"), Map.entry(20493, "steamcracker"), Map.entry(20494, "steamcracker"),
+        Map.entry(20501, "lightning"), Map.entry(20502, "lightning"), Map.entry(20503, "lightning"), Map.entry(20504, "lightning"), Map.entry(20505, "lightning")
     );
 
     private static String basicProcessingTexture(ResourceLocation id) {
