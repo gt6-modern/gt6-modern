@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-014-handler-rules",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules",
   "missingZhCn": [],
   "staleZhCn": [],
   "placeholderIssues": [],
@@ -8,20 +8,20 @@
   "missingBulkZhCn": [],
   "locales": {
     "en_us": {
-      "keyCount": 14918,
-      "canonicalKeyCount": 14918,
+      "keyCount": 14931,
+      "canonicalKeyCount": 14931,
       "complete": true,
       "utf8": true
     },
     "zh_cn": {
-      "keyCount": 14918,
-      "canonicalKeyCount": 14918,
+      "keyCount": 14931,
+      "canonicalKeyCount": 14931,
       "complete": true,
       "utf8": true
     },
     "en_ud": {
       "keyCount": 3,
-      "canonicalKeyCount": 14918,
+      "canonicalKeyCount": 14931,
       "complete": false,
       "utf8": true
     }

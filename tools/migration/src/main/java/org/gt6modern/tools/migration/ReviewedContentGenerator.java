@@ -93,7 +93,12 @@ public final class ReviewedContentGenerator {
         "sodium_carbonate", "gypsum", "mirabilite", "trona",
         // P12-F03 batch-012: alkali-metal elemental dusts from SaltFamilyMaterials
         // (lithium itself is a batch-001 reviewed material).
-        "sodium", "potassium"
+        // P12-F03 batch-013: Si/Mn hydration + Ca/Mg carbonation rows. Manganese
+        // and magnesium are batch-001 reviewed materials; silicon/calcium and
+        // silicon_dioxide/calcium_carbonate come from the hand-written core
+        // SaltFamilyMaterials and CalciumSilicaMaterials families.
+        "sodium", "potassium", "silicon", "calcium",
+        "silicon_dioxide", "calcium_carbonate", "magnesium_carbonate"
     );
     /** Core form-catalog paths (D081 extension + T127G crushed_tiny) usable in generalized recipes. */
     private static final Set<String> ALLOWED_GENERALIZED_FORMS = Set.of(

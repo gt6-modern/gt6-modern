@@ -1,0 +1,735 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-013-si-mn-hydration-ca-mg-carbonation",
+  "kind": "generalized-recipes",
+  "domain": "P12-F03 slice: Mixer Si/Mn hydration rows (Si/Mn dust + water -> hydrogen gas + oxide dust, Loader_Recipes_Chem.java L47-L48) and Ca/Mg carbonation rows (Ca/Mg dust + CO2 gas + water -> hydrogen gas + carbonate dust, L53-L54), expanded over the four reviewed water-family fluids",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "materials": [],
+  "forms": [],
+  "recipes": [],
+  "oreProfiles": [],
+  "fluidRecipes": [],
+  "generalizedRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-47-c19-addrecipe1-53ffef9fbc107881",
+      "modernId": "mixer/silicon_to_silicon_dioxide_minecraft_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "silicon",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 3,
+          "material": "silicon_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L47 (FL.waters(1000) loop, minecraft:water member): 1 Si dust + 6000 mB water -> 1 U*4 H gas + 3 U SiO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "47",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-47-c19-addrecipe1-53ffef9fbc107881",
+      "modernId": "mixer/silicon_to_silicon_dioxide_gt6modern_potion_mineralwater",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "silicon",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 3,
+          "material": "silicon_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "gt6modern:potion_mineralwater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L47 (FL.waters(1000) loop, gt6modern:potion_mineralwater member): 1 Si dust + 6000 mB water -> 1 U*4 H gas + 3 U SiO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "47",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-47-c19-addrecipe1-53ffef9fbc107881",
+      "modernId": "mixer/silicon_to_silicon_dioxide_gt6modern_distilled_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "silicon",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 3,
+          "material": "silicon_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "gt6modern:distilled_water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L47 (FL.waters(1000) loop, gt6modern:distilled_water member): 1 Si dust + 6000 mB water -> 1 U*4 H gas + 3 U SiO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "47",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-47-c19-addrecipe1-53ffef9fbc107881",
+      "modernId": "mixer/silicon_to_silicon_dioxide_gt6modern_spectral_dew",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "silicon",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 3,
+          "material": "silicon_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "gt6modern:spectral_dew"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L47 (FL.waters(1000) loop, gt6modern:spectral_dew member): 1 Si dust + 6000 mB water -> 1 U*4 H gas + 3 U SiO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "47",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-48-c19-addrecipe1-40e8f31ddd9391fa",
+      "modernId": "mixer/manganese_to_manganese_dioxide_minecraft_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "manganese",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 1,
+          "material": "manganese_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L48 (FL.waters(1000) loop, minecraft:water member): 1 Mn dust + 6000 mB water -> 1 U*4 H gas + 1 U MnO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "48",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-48-c19-addrecipe1-40e8f31ddd9391fa",
+      "modernId": "mixer/manganese_to_manganese_dioxide_gt6modern_potion_mineralwater",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "manganese",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 1,
+          "material": "manganese_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "gt6modern:potion_mineralwater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L48 (FL.waters(1000) loop, gt6modern:potion_mineralwater member): 1 Mn dust + 6000 mB water -> 1 U*4 H gas + 1 U MnO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "48",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-48-c19-addrecipe1-40e8f31ddd9391fa",
+      "modernId": "mixer/manganese_to_manganese_dioxide_gt6modern_distilled_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "manganese",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 1,
+          "material": "manganese_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "gt6modern:distilled_water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L48 (FL.waters(1000) loop, gt6modern:distilled_water member): 1 Mn dust + 6000 mB water -> 1 U*4 H gas + 1 U MnO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "48",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-48-c19-addrecipe1-40e8f31ddd9391fa",
+      "modernId": "mixer/manganese_to_manganese_dioxide_gt6modern_spectral_dew",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "manganese",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 1,
+          "material": "manganese_dioxide",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 6000,
+          "fluid": "gt6modern:spectral_dew"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 4000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L48 (FL.waters(1000) loop, gt6modern:spectral_dew member): 1 Mn dust + 6000 mB water -> 1 U*4 H gas + 1 U MnO2 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "48",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-53-c19-addrecipe1-1e3c558679c2bab3",
+      "modernId": "mixer/calcium_to_calcium_carbonate_minecraft_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "calcium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "calcium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L53 (FL.waters(1000) loop, minecraft:water member): 1 Ca dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U CaCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "53",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-53-c19-addrecipe1-1e3c558679c2bab3",
+      "modernId": "mixer/calcium_to_calcium_carbonate_gt6modern_potion_mineralwater",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "calcium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "calcium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:potion_mineralwater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L53 (FL.waters(1000) loop, gt6modern:potion_mineralwater member): 1 Ca dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U CaCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "53",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-53-c19-addrecipe1-1e3c558679c2bab3",
+      "modernId": "mixer/calcium_to_calcium_carbonate_gt6modern_distilled_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "calcium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "calcium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:distilled_water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L53 (FL.waters(1000) loop, gt6modern:distilled_water member): 1 Ca dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U CaCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "53",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-53-c19-addrecipe1-1e3c558679c2bab3",
+      "modernId": "mixer/calcium_to_calcium_carbonate_gt6modern_spectral_dew",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "calcium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "calcium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:spectral_dew"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L53 (FL.waters(1000) loop, gt6modern:spectral_dew member): 1 Ca dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U CaCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "53",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-54-c19-addrecipe1-ec9dde951545a4d9",
+      "modernId": "mixer/magnesium_to_magnesium_carbonate_minecraft_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "magnesium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "magnesium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L54 (FL.waters(1000) loop, minecraft:water member): 1 Mg dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U MgCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "54",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-54-c19-addrecipe1-ec9dde951545a4d9",
+      "modernId": "mixer/magnesium_to_magnesium_carbonate_gt6modern_potion_mineralwater",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "magnesium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "magnesium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:potion_mineralwater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L54 (FL.waters(1000) loop, gt6modern:potion_mineralwater member): 1 Mg dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U MgCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "54",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-54-c19-addrecipe1-ec9dde951545a4d9",
+      "modernId": "mixer/magnesium_to_magnesium_carbonate_gt6modern_distilled_water",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "magnesium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "magnesium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:distilled_water"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L54 (FL.waters(1000) loop, gt6modern:distilled_water member): 1 Mg dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U MgCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "54",
+        "registrationSite": "RM.Mixer"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-54-c19-addrecipe1-ec9dde951545a4d9",
+      "modernId": "mixer/magnesium_to_magnesium_carbonate_gt6modern_spectral_dew",
+      "recipeMap": "mixer",
+      "itemInputs": [
+        {
+          "count": 1,
+          "material": "magnesium",
+          "form": "dust"
+        }
+      ],
+      "outputs": [
+        {
+          "count": 5,
+          "material": "magnesium_carbonate",
+          "form": "dust"
+        }
+      ],
+      "outputChances": [
+        10000
+      ],
+      "fluidInputs": [
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:carbon_dioxide"
+        },
+        {
+          "amountMb": 3000,
+          "fluid": "gt6modern:spectral_dew"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2000,
+          "fluid": "gt6modern:hydrogen"
+        }
+      ],
+      "durationTicks": 112,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "Verbatim Loader_Recipes_Chem.java L54 (FL.waters(1000) loop, gt6modern:spectral_dew member): 1 Mg dust + 3 U CO2 gas + 3000 mB water -> 1 U*2 H gas + 5 U MgCO3 dust; 112 ticks, EUt 16.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "54",
+        "registrationSite": "RM.Mixer"
+      }
+    }
+  ]
+}

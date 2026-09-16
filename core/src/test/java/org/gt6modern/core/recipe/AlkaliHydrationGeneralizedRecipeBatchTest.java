@@ -29,9 +29,10 @@ class AlkaliHydrationGeneralizedRecipeBatchTest {
         List<ProcessingRecipe> mixer = GeneratedReviewedGeneralizedRecipes.all().stream()
             .filter(recipe -> recipe.recipeMapId().equals(StarterRecipeMaps.MIXER))
             .toList();
-        // batch-010 salt-family hydration (16) + batch-012 alkali hydration (12).
-        assertEquals(28, mixer.size());
-        assertEquals(28, mixer.stream().map(ProcessingRecipe::id).distinct().count());
+        // batch-010 salt-family hydration (16) + batch-012 alkali hydration (12)
+        // + batch-013 Si/Mn hydration and Ca/Mg carbonation (16).
+        assertEquals(44, mixer.size());
+        assertEquals(44, mixer.stream().map(ProcessingRecipe::id).distinct().count());
         Set<String> ids = mixer.stream().map(recipe -> recipe.id().toString())
             .collect(Collectors.toSet());
         for (String metal : List.of("sodium", "potassium", "lithium")) {

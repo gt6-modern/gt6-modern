@@ -69,10 +69,12 @@ class ReviewedContentGeneratorTest {
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005;
         // P12-F03: the sixteen generalized Mixer hydration recipes of batch-010;
-        // P12-F03 batch-012: the twelve Mixer alkali-hydration recipes.
-        assertEquals(13, manifest.get("batchCount").getAsInt());
-        assertEquals(55, manifest.get("generalizedRecipeCount").getAsInt());
-        assertEquals(4, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
+        // P12-F03 batch-012: the twelve Mixer alkali-hydration recipes;
+        // P12-F03 batch-013: the sixteen Mixer Si/Mn hydration + Ca/Mg
+        // carbonation recipes.
+        assertEquals(14, manifest.get("batchCount").getAsInt());
+        assertEquals(71, manifest.get("generalizedRecipeCount").getAsInt());
+        assertEquals(5, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(0).getAsString()
@@ -88,6 +90,10 @@ class ReviewedContentGeneratorTest {
         assertEquals(
             "batch-012-alkali-hydration",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(3).getAsString()
+        );
+        assertEquals(
+            "batch-013-si-mn-hydration-ca-mg-carbonation",
+            manifest.getAsJsonArray("generalizedRecipeBatchIds").get(4).getAsString()
         );
         assertEquals(
             "batch-004-autoclave-bauxite",
@@ -126,8 +132,12 @@ class ReviewedContentGeneratorTest {
             manifest.getAsJsonArray("batchIds").get(11).getAsString()
         );
         assertEquals(
-            "batch-014-handler-rules",
+            "batch-013-si-mn-hydration-ca-mg-carbonation",
             manifest.getAsJsonArray("batchIds").get(12).getAsString()
+        );
+        assertEquals(
+            "batch-014-handler-rules",
+            manifest.getAsJsonArray("batchIds").get(13).getAsString()
         );
         assertEquals(45, manifest.get("handlerRuleCount").getAsInt());
         assertEquals(1, manifest.getAsJsonArray("handlerRuleBatchIds").size());
