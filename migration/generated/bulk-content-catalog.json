@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-potions-distillery-fermented-conversions+batch-018-potions-distillery-glowstone-empower+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost",
   "keyCount": 100,
   "entries": [
     {

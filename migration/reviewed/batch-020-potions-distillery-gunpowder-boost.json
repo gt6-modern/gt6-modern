@@ -1,0 +1,3430 @@
+{
+  "schemaVersion": 2,
+  "batchId": "batch-020-potions-distillery-gunpowder-boost",
+  "kind": "universal-recipes",
+  "domain": "Potions D128 completion F: Gunpowder splash-boost Distillery rows L291-323 (vanilla minecraft:gunpowder plain dust + catalog small/tiny dusts; L310-311 FL.Poison-guarded row deferred).",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "universalRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-292-c16-addrecipe1-a5b036ced7296f53",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_gunpowder_via_potion_harm_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "292",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L292 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Harm_1 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-292-c16-addrecipe1-a5b036ced7296f53",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_gunpowder_dust_small_via_potion_harm_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "292",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L292 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Harm_1 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-292-c16-addrecipe1-a5b036ced7296f53",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_gunpowder_dust_tiny_via_potion_harm_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "292",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L292 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Harm_1 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-293-c16-addrecipe1-0f225086099f476f",
+      "modernId": "gt6modern:distillery/potion_heal_1s_from_gunpowder_via_potion_heal_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "293",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L293 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_1 750 mB -> Potion_Heal_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-293-c16-addrecipe1-0f225086099f476f",
+      "modernId": "gt6modern:distillery/potion_heal_1s_from_gunpowder_dust_small_via_potion_heal_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "293",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L293 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_1 750 mB -> Potion_Heal_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-293-c16-addrecipe1-0f225086099f476f",
+      "modernId": "gt6modern:distillery/potion_heal_1s_from_gunpowder_dust_tiny_via_potion_heal_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "293",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L293 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_1 750 mB -> Potion_Heal_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-294-c16-addrecipe1-b33bfd28c933ebe4",
+      "modernId": "gt6modern:distillery/potion_jump_1s_from_gunpowder_via_potion_jump_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "294",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L294 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_1 750 mB -> Potion_Jump_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-294-c16-addrecipe1-b33bfd28c933ebe4",
+      "modernId": "gt6modern:distillery/potion_jump_1s_from_gunpowder_dust_small_via_potion_jump_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "294",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L294 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_1 750 mB -> Potion_Jump_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-294-c16-addrecipe1-b33bfd28c933ebe4",
+      "modernId": "gt6modern:distillery/potion_jump_1s_from_gunpowder_dust_tiny_via_potion_jump_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "294",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L294 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_1 750 mB -> Potion_Jump_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-295-c16-addrecipe1-33b337cd628db146",
+      "modernId": "gt6modern:distillery/potion_speed_1s_from_gunpowder_via_potion_speed_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "295",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L295 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1 750 mB -> Potion_Speed_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-295-c16-addrecipe1-33b337cd628db146",
+      "modernId": "gt6modern:distillery/potion_speed_1s_from_gunpowder_dust_small_via_potion_speed_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "295",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L295 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1 750 mB -> Potion_Speed_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-295-c16-addrecipe1-33b337cd628db146",
+      "modernId": "gt6modern:distillery/potion_speed_1s_from_gunpowder_dust_tiny_via_potion_speed_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "295",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L295 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1 750 mB -> Potion_Speed_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-296-c16-addrecipe1-516002e57bb68bee",
+      "modernId": "gt6modern:distillery/potion_strength_1s_from_gunpowder_via_potion_strength_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "296",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L296 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1 750 mB -> Potion_Strength_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-296-c16-addrecipe1-516002e57bb68bee",
+      "modernId": "gt6modern:distillery/potion_strength_1s_from_gunpowder_dust_small_via_potion_strength_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "296",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L296 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1 750 mB -> Potion_Strength_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-296-c16-addrecipe1-516002e57bb68bee",
+      "modernId": "gt6modern:distillery/potion_strength_1s_from_gunpowder_dust_tiny_via_potion_strength_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "296",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L296 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1 750 mB -> Potion_Strength_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-297-c16-addrecipe1-7daca31ccafd1efe",
+      "modernId": "gt6modern:distillery/potion_regen_1s_from_gunpowder_via_potion_regen_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "297",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L297 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1 750 mB -> Potion_Regen_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-297-c16-addrecipe1-7daca31ccafd1efe",
+      "modernId": "gt6modern:distillery/potion_regen_1s_from_gunpowder_dust_small_via_potion_regen_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "297",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L297 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1 750 mB -> Potion_Regen_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-297-c16-addrecipe1-7daca31ccafd1efe",
+      "modernId": "gt6modern:distillery/potion_regen_1s_from_gunpowder_dust_tiny_via_potion_regen_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "297",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L297 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1 750 mB -> Potion_Regen_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-298-c16-addrecipe1-04d51e8709b5f065",
+      "modernId": "gt6modern:distillery/potion_poison_1s_from_gunpowder_via_potion_poison_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "298",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L298 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1 750 mB -> Potion_Poison_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-298-c16-addrecipe1-04d51e8709b5f065",
+      "modernId": "gt6modern:distillery/potion_poison_1s_from_gunpowder_dust_small_via_potion_poison_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "298",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L298 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1 750 mB -> Potion_Poison_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-298-c16-addrecipe1-04d51e8709b5f065",
+      "modernId": "gt6modern:distillery/potion_poison_1s_from_gunpowder_dust_tiny_via_potion_poison_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "298",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L298 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1 750 mB -> Potion_Poison_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-299-c16-addrecipe1-0611018fab398c34",
+      "modernId": "gt6modern:distillery/potion_fireresistance_1s_from_gunpowder_via_potion_fireresistance_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "299",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L299 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1 750 mB -> Potion_FireResistance_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-299-c16-addrecipe1-0611018fab398c34",
+      "modernId": "gt6modern:distillery/potion_fireresistance_1s_from_gunpowder_dust_small_via_potion_fireresistance_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "299",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L299 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1 750 mB -> Potion_FireResistance_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-299-c16-addrecipe1-0611018fab398c34",
+      "modernId": "gt6modern:distillery/potion_fireresistance_1s_from_gunpowder_dust_tiny_via_potion_fireresistance_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "299",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L299 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1 750 mB -> Potion_FireResistance_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-300-c16-addrecipe1-78d850945cef60f1",
+      "modernId": "gt6modern:distillery/potion_nightvision_1s_from_gunpowder_via_potion_nightvision_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "300",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L300 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1 750 mB -> Potion_NightVision_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-300-c16-addrecipe1-78d850945cef60f1",
+      "modernId": "gt6modern:distillery/potion_nightvision_1s_from_gunpowder_dust_small_via_potion_nightvision_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "300",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L300 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1 750 mB -> Potion_NightVision_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-300-c16-addrecipe1-78d850945cef60f1",
+      "modernId": "gt6modern:distillery/potion_nightvision_1s_from_gunpowder_dust_tiny_via_potion_nightvision_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "300",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L300 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1 750 mB -> Potion_NightVision_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-301-c16-addrecipe1-9b9a80e1d8ef8369",
+      "modernId": "gt6modern:distillery/potion_weakness_1s_from_gunpowder_via_potion_weakness_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "301",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L301 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Weakness_1 750 mB -> Potion_Weakness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-301-c16-addrecipe1-9b9a80e1d8ef8369",
+      "modernId": "gt6modern:distillery/potion_weakness_1s_from_gunpowder_dust_small_via_potion_weakness_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "301",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L301 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Weakness_1 750 mB -> Potion_Weakness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-301-c16-addrecipe1-9b9a80e1d8ef8369",
+      "modernId": "gt6modern:distillery/potion_weakness_1s_from_gunpowder_dust_tiny_via_potion_weakness_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "301",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L301 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Weakness_1 750 mB -> Potion_Weakness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-302-c16-addrecipe1-1c971b37c4fd18d2",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_gunpowder_via_potion_slowness_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "302",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L302 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Slowness_1 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-302-c16-addrecipe1-1c971b37c4fd18d2",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_gunpowder_dust_small_via_potion_slowness_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "302",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L302 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Slowness_1 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-302-c16-addrecipe1-1c971b37c4fd18d2",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_gunpowder_dust_tiny_via_potion_slowness_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "302",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L302 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Slowness_1 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-303-c16-addrecipe1-8a57899aa9f45f0d",
+      "modernId": "gt6modern:distillery/potion_waterbreathing_1s_from_gunpowder_via_potion_waterbreathing_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "303",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L303 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1 750 mB -> Potion_WaterBreathing_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-303-c16-addrecipe1-8a57899aa9f45f0d",
+      "modernId": "gt6modern:distillery/potion_waterbreathing_1s_from_gunpowder_dust_small_via_potion_waterbreathing_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "303",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L303 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1 750 mB -> Potion_WaterBreathing_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-303-c16-addrecipe1-8a57899aa9f45f0d",
+      "modernId": "gt6modern:distillery/potion_waterbreathing_1s_from_gunpowder_dust_tiny_via_potion_waterbreathing_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "303",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L303 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1 750 mB -> Potion_WaterBreathing_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-304-c16-addrecipe1-4796b031dae02434",
+      "modernId": "gt6modern:distillery/potion_invisibility_1s_from_gunpowder_via_potion_invisibility_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "304",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L304 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Invisibility_1 750 mB -> Potion_Invisibility_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-304-c16-addrecipe1-4796b031dae02434",
+      "modernId": "gt6modern:distillery/potion_invisibility_1s_from_gunpowder_dust_small_via_potion_invisibility_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "304",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L304 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Invisibility_1 750 mB -> Potion_Invisibility_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-304-c16-addrecipe1-4796b031dae02434",
+      "modernId": "gt6modern:distillery/potion_invisibility_1s_from_gunpowder_dust_tiny_via_potion_invisibility_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "304",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L304 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Invisibility_1 750 mB -> Potion_Invisibility_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-305-c16-addrecipe1-d99f6decdf31bf2b",
+      "modernId": "gt6modern:distillery/potion_harm_2s_from_gunpowder_via_potion_harm_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "305",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L305 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Harm_2 750 mB -> Potion_Harm_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-305-c16-addrecipe1-d99f6decdf31bf2b",
+      "modernId": "gt6modern:distillery/potion_harm_2s_from_gunpowder_dust_small_via_potion_harm_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "305",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L305 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Harm_2 750 mB -> Potion_Harm_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-305-c16-addrecipe1-d99f6decdf31bf2b",
+      "modernId": "gt6modern:distillery/potion_harm_2s_from_gunpowder_dust_tiny_via_potion_harm_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "305",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L305 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Harm_2 750 mB -> Potion_Harm_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-306-c16-addrecipe1-b949fc1f824a6942",
+      "modernId": "gt6modern:distillery/potion_heal_2s_from_gunpowder_via_potion_heal_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "306",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L306 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_2 750 mB -> Potion_Heal_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-306-c16-addrecipe1-b949fc1f824a6942",
+      "modernId": "gt6modern:distillery/potion_heal_2s_from_gunpowder_dust_small_via_potion_heal_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "306",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L306 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_2 750 mB -> Potion_Heal_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-306-c16-addrecipe1-b949fc1f824a6942",
+      "modernId": "gt6modern:distillery/potion_heal_2s_from_gunpowder_dust_tiny_via_potion_heal_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "306",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L306 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_2 750 mB -> Potion_Heal_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-307-c16-addrecipe1-72e1b8fc277eeb1f",
+      "modernId": "gt6modern:distillery/potion_jump_2s_from_gunpowder_via_potion_jump_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "307",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L307 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_2 750 mB -> Potion_Jump_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-307-c16-addrecipe1-72e1b8fc277eeb1f",
+      "modernId": "gt6modern:distillery/potion_jump_2s_from_gunpowder_dust_small_via_potion_jump_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "307",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L307 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_2 750 mB -> Potion_Jump_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-307-c16-addrecipe1-72e1b8fc277eeb1f",
+      "modernId": "gt6modern:distillery/potion_jump_2s_from_gunpowder_dust_tiny_via_potion_jump_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "307",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L307 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_2 750 mB -> Potion_Jump_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-308-c16-addrecipe1-12140b7a65a3a8a6",
+      "modernId": "gt6modern:distillery/potion_speed_2s_from_gunpowder_via_potion_speed_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "308",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L308 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_2 750 mB -> Potion_Speed_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-308-c16-addrecipe1-12140b7a65a3a8a6",
+      "modernId": "gt6modern:distillery/potion_speed_2s_from_gunpowder_dust_small_via_potion_speed_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "308",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L308 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_2 750 mB -> Potion_Speed_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-308-c16-addrecipe1-12140b7a65a3a8a6",
+      "modernId": "gt6modern:distillery/potion_speed_2s_from_gunpowder_dust_tiny_via_potion_speed_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "308",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L308 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_2 750 mB -> Potion_Speed_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-309-c16-addrecipe1-4289ada42cc28ef6",
+      "modernId": "gt6modern:distillery/potion_strength_2s_from_gunpowder_via_potion_strength_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "309",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L309 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_2 750 mB -> Potion_Strength_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-309-c16-addrecipe1-4289ada42cc28ef6",
+      "modernId": "gt6modern:distillery/potion_strength_2s_from_gunpowder_dust_small_via_potion_strength_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "309",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L309 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_2 750 mB -> Potion_Strength_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-309-c16-addrecipe1-4289ada42cc28ef6",
+      "modernId": "gt6modern:distillery/potion_strength_2s_from_gunpowder_dust_tiny_via_potion_strength_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "309",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L309 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_2 750 mB -> Potion_Strength_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-310-c16-addrecipe1-3c1f5d9b936a9c9c",
+      "modernId": "gt6modern:distillery/potion_regen_2s_from_gunpowder_via_potion_regen_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "310",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L310 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_2 750 mB -> Potion_Regen_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-310-c16-addrecipe1-3c1f5d9b936a9c9c",
+      "modernId": "gt6modern:distillery/potion_regen_2s_from_gunpowder_dust_small_via_potion_regen_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "310",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L310 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_2 750 mB -> Potion_Regen_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-310-c16-addrecipe1-3c1f5d9b936a9c9c",
+      "modernId": "gt6modern:distillery/potion_regen_2s_from_gunpowder_dust_tiny_via_potion_regen_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "310",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L310 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_2 750 mB -> Potion_Regen_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-312-c16-addrecipe1-69c905a7b1ce73e7",
+      "modernId": "gt6modern:distillery/potion_poison_2s_from_gunpowder_via_potion_poison_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "312",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L312 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_2 750 mB -> Potion_Poison_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-312-c16-addrecipe1-69c905a7b1ce73e7",
+      "modernId": "gt6modern:distillery/potion_poison_2s_from_gunpowder_dust_small_via_potion_poison_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "312",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L312 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_2 750 mB -> Potion_Poison_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-312-c16-addrecipe1-69c905a7b1ce73e7",
+      "modernId": "gt6modern:distillery/potion_poison_2s_from_gunpowder_dust_tiny_via_potion_poison_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "312",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L312 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_2 750 mB -> Potion_Poison_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-313-c16-addrecipe1-9816d23692466f72",
+      "modernId": "gt6modern:distillery/potion_speed_1ls_from_gunpowder_via_potion_speed_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "313",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L313 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1L 750 mB -> Potion_Speed_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-313-c16-addrecipe1-9816d23692466f72",
+      "modernId": "gt6modern:distillery/potion_speed_1ls_from_gunpowder_dust_small_via_potion_speed_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "313",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L313 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1L 750 mB -> Potion_Speed_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-313-c16-addrecipe1-9816d23692466f72",
+      "modernId": "gt6modern:distillery/potion_speed_1ls_from_gunpowder_dust_tiny_via_potion_speed_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "313",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L313 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1L 750 mB -> Potion_Speed_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-314-c16-addrecipe1-c1c4876dc161e53c",
+      "modernId": "gt6modern:distillery/potion_strength_1ls_from_gunpowder_via_potion_strength_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "314",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L314 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1L 750 mB -> Potion_Strength_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-314-c16-addrecipe1-c1c4876dc161e53c",
+      "modernId": "gt6modern:distillery/potion_strength_1ls_from_gunpowder_dust_small_via_potion_strength_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "314",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L314 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1L 750 mB -> Potion_Strength_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-314-c16-addrecipe1-c1c4876dc161e53c",
+      "modernId": "gt6modern:distillery/potion_strength_1ls_from_gunpowder_dust_tiny_via_potion_strength_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "314",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L314 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1L 750 mB -> Potion_Strength_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-315-c16-addrecipe1-2b019be874557ae0",
+      "modernId": "gt6modern:distillery/potion_regen_1ls_from_gunpowder_via_potion_regen_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "315",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L315 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1L 750 mB -> Potion_Regen_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-315-c16-addrecipe1-2b019be874557ae0",
+      "modernId": "gt6modern:distillery/potion_regen_1ls_from_gunpowder_dust_small_via_potion_regen_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "315",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L315 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1L 750 mB -> Potion_Regen_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-315-c16-addrecipe1-2b019be874557ae0",
+      "modernId": "gt6modern:distillery/potion_regen_1ls_from_gunpowder_dust_tiny_via_potion_regen_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "315",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L315 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1L 750 mB -> Potion_Regen_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-316-c16-addrecipe1-495e417a046784b2",
+      "modernId": "gt6modern:distillery/potion_poison_1ls_from_gunpowder_via_potion_poison_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "316",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L316 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1L 750 mB -> Potion_Poison_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-316-c16-addrecipe1-495e417a046784b2",
+      "modernId": "gt6modern:distillery/potion_poison_1ls_from_gunpowder_dust_small_via_potion_poison_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "316",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L316 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1L 750 mB -> Potion_Poison_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-316-c16-addrecipe1-495e417a046784b2",
+      "modernId": "gt6modern:distillery/potion_poison_1ls_from_gunpowder_dust_tiny_via_potion_poison_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "316",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L316 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1L 750 mB -> Potion_Poison_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-317-c16-addrecipe1-65081ff9739cfa16",
+      "modernId": "gt6modern:distillery/potion_fireresistance_1ls_from_gunpowder_via_potion_fireresistance_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "317",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L317 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1L 750 mB -> Potion_FireResistance_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-317-c16-addrecipe1-65081ff9739cfa16",
+      "modernId": "gt6modern:distillery/potion_fireresistance_1ls_from_gunpowder_dust_small_via_potion_fireresistance_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "317",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L317 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1L 750 mB -> Potion_FireResistance_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-317-c16-addrecipe1-65081ff9739cfa16",
+      "modernId": "gt6modern:distillery/potion_fireresistance_1ls_from_gunpowder_dust_tiny_via_potion_fireresistance_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "317",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L317 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1L 750 mB -> Potion_FireResistance_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-318-c16-addrecipe1-3754c40afdcb58c3",
+      "modernId": "gt6modern:distillery/potion_nightvision_1ls_from_gunpowder_via_potion_nightvision_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "318",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L318 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1L 750 mB -> Potion_NightVision_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-318-c16-addrecipe1-3754c40afdcb58c3",
+      "modernId": "gt6modern:distillery/potion_nightvision_1ls_from_gunpowder_dust_small_via_potion_nightvision_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "318",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L318 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1L 750 mB -> Potion_NightVision_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-318-c16-addrecipe1-3754c40afdcb58c3",
+      "modernId": "gt6modern:distillery/potion_nightvision_1ls_from_gunpowder_dust_tiny_via_potion_nightvision_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "318",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L318 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1L 750 mB -> Potion_NightVision_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-319-c16-addrecipe1-fd5bf2ae4367a04d",
+      "modernId": "gt6modern:distillery/potion_weakness_1ls_from_gunpowder_via_potion_weakness_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "319",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L319 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Weakness_1L 750 mB -> Potion_Weakness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-319-c16-addrecipe1-fd5bf2ae4367a04d",
+      "modernId": "gt6modern:distillery/potion_weakness_1ls_from_gunpowder_dust_small_via_potion_weakness_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "319",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L319 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Weakness_1L 750 mB -> Potion_Weakness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-319-c16-addrecipe1-fd5bf2ae4367a04d",
+      "modernId": "gt6modern:distillery/potion_weakness_1ls_from_gunpowder_dust_tiny_via_potion_weakness_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "319",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L319 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Weakness_1L 750 mB -> Potion_Weakness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-320-c16-addrecipe1-3a1f028faa05f8c4",
+      "modernId": "gt6modern:distillery/potion_slowness_1ls_from_gunpowder_via_potion_slowness_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "320",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L320 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Slowness_1L 750 mB -> Potion_Slowness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-320-c16-addrecipe1-3a1f028faa05f8c4",
+      "modernId": "gt6modern:distillery/potion_slowness_1ls_from_gunpowder_dust_small_via_potion_slowness_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "320",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L320 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Slowness_1L 750 mB -> Potion_Slowness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-320-c16-addrecipe1-3a1f028faa05f8c4",
+      "modernId": "gt6modern:distillery/potion_slowness_1ls_from_gunpowder_dust_tiny_via_potion_slowness_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "320",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L320 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Slowness_1L 750 mB -> Potion_Slowness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-321-c16-addrecipe1-6f1de2ca178cd219",
+      "modernId": "gt6modern:distillery/potion_waterbreathing_1ls_from_gunpowder_via_potion_waterbreathing_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "321",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L321 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1L 750 mB -> Potion_WaterBreathing_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-321-c16-addrecipe1-6f1de2ca178cd219",
+      "modernId": "gt6modern:distillery/potion_waterbreathing_1ls_from_gunpowder_dust_small_via_potion_waterbreathing_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "321",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L321 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1L 750 mB -> Potion_WaterBreathing_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-321-c16-addrecipe1-6f1de2ca178cd219",
+      "modernId": "gt6modern:distillery/potion_waterbreathing_1ls_from_gunpowder_dust_tiny_via_potion_waterbreathing_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "321",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L321 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1L 750 mB -> Potion_WaterBreathing_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-322-c16-addrecipe1-62438726afefc94d",
+      "modernId": "gt6modern:distillery/potion_invisibility_1ls_from_gunpowder_via_potion_invisibility_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:gunpowder",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "322",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L322 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Invisibility_1L 750 mB -> Potion_Invisibility_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-322-c16-addrecipe1-62438726afefc94d",
+      "modernId": "gt6modern:distillery/potion_invisibility_1ls_from_gunpowder_dust_small_via_potion_invisibility_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_small",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "322",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L322 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Invisibility_1L 750 mB -> Potion_Invisibility_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-322-c16-addrecipe1-62438726afefc94d",
+      "modernId": "gt6modern:distillery/potion_invisibility_1ls_from_gunpowder_dust_tiny_via_potion_invisibility_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "form": "dust_tiny",
+            "material": "gt6modern:gunpowder"
+          },
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "322",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L322 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Invisibility_1L 750 mB -> Potion_Invisibility_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    }
+  ]
+}

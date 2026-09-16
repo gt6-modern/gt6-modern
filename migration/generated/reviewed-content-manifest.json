@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules",
-  "batchCount": 14,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-potions-distillery-fermented-conversions+batch-018-potions-distillery-glowstone-empower+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost",
+  "batchCount": 20,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -16,7 +16,13 @@
     "batch-011-distillery-distilled-water",
     "batch-012-alkali-hydration",
     "batch-013-si-mn-hydration-ca-mg-carbonation",
-    "batch-014-handler-rules"
+    "batch-014-handler-rules",
+    "batch-015-potions-distillery-basics",
+    "batch-016-potions-distillery-ingredient-dusts",
+    "batch-017-potions-distillery-fermented-conversions",
+    "batch-018-potions-distillery-glowstone-empower",
+    "batch-019-potions-distillery-redstone-extend",
+    "batch-020-potions-distillery-gunpowder-boost"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
@@ -25,10 +31,10 @@
   "oreProfileCount": 8,
   "fluidRecipeCount": 135,
   "generalizedRecipeCount": 71,
-  "universalRecipeCount": 0,
+  "universalRecipeCount": 698,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "9c95f39daca44faaf80fe866d46eb6e98e2dd255cdd45087428667b8a6736f92",
+  "payloadDigest": "0e34084bd6f39e12a0abcf705428189017c3bed58cc1471aa9d9154ef66fdba2",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
