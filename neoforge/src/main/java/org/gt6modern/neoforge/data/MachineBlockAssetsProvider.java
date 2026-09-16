@@ -41,9 +41,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            S4Family s4 = s4Family(id);
             writes.add(DataProvider.saveStable(
                 cache,
-                basicProcessingTexture(id) != null
+                basicProcessingTexture(id) != null || s4 != null
                     ? facingMachineStateBlockstateJson(id)
                     : entry.family() == MachineFamily.FLUID_PUMP
                         ? facingBlockstateJson(id) : blockstateJson(id),
@@ -61,6 +62,19 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(
                     cache,
                     basicMachineJson(tex, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s4 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s4MachineJson(s4, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s4MachineJson(s4, true),
                     output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                         .resolve("models/block").resolve(path + "_active.json")
                 ));
@@ -309,14 +323,98 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20151, "wiremill"), Map.entry(20152, "wiremill"), Map.entry(20153, "wiremill"), Map.entry(20154, "wiremill")
     );
 
-    private static String basicProcessingTexture(ResourceLocation id) {
+    /**
+     * H03 S4: catalog id -> legacy energy-domain texture family, anchored at the pinned
+     * legacy source. Unlike basic_processing (Loader_MultiTileEntities NBT_TEXTURE),
+     * these classes register their textures via their own
+     * {@code Textures.BlockIcons.CustomIcon("machines/<dir>/...")} calls, so the
+     * per-class CustomIcon path is the authority:
+     * transformer_electric 10040-10048 (MultiTileEntityTransformerElectric),
+     * longdistancetransformer_electric 10064-10068 (MultiTileEntityLongDistanceTransformer),
+     * magnet_electric 10031-10035 (MultiTileEntityMagnetElectric) in batch 1.
+     * Legacy {@code overlay_blinking} / {@code overlay_unloaded} middle states are not
+     * ported: D145 exposes exactly two presentation states (idle/active).
+     */
+    record S4Family(String dir, String baseActive, String overlayActive, boolean hasBack) {}
+
+    private static final Map<String, S4Family> S4_FAMILIES = Map.ofEntries(
+        Map.entry("transformer_electric", new S4Family("transformers/transformer_electric", "colored", "overlay_active", true)),
+        Map.entry("longdistancetransformer_electric", new S4Family("transformers/longdistancetransformer_electric", "colored", "overlay_active", true)),
+        Map.entry("magnet_electric", new S4Family("magnets/magnet_electric", "colored", "overlay_active", true))
+    );
+
+    private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
+        Map.entry(10040, "transformer_electric"), Map.entry(10041, "transformer_electric"), Map.entry(10042, "transformer_electric"),
+        Map.entry(10043, "transformer_electric"), Map.entry(10044, "transformer_electric"), Map.entry(10045, "transformer_electric"),
+        Map.entry(10046, "transformer_electric"), Map.entry(10047, "transformer_electric"), Map.entry(10048, "transformer_electric"),
+        Map.entry(10064, "longdistancetransformer_electric"), Map.entry(10065, "longdistancetransformer_electric"),
+        Map.entry(10066, "longdistancetransformer_electric"), Map.entry(10067, "longdistancetransformer_electric"),
+        Map.entry(10068, "longdistancetransformer_electric"),
+        Map.entry(10031, "magnet_electric"), Map.entry(10032, "magnet_electric"), Map.entry(10033, "magnet_electric"),
+        Map.entry(10034, "magnet_electric"), Map.entry(10035, "magnet_electric")
+    );
+
+    /** Legacy catalog id tail of a machine id path, or null when not numeric. */
+    private static Integer machineTail(ResourceLocation id) {
         String path = id.getPath();
         String tail = path.substring(path.lastIndexOf('/') + 1);
         try {
-            return BASIC_PROCESSING_TEXTURES.get(Integer.valueOf(tail));
+            return Integer.valueOf(tail);
         } catch (NumberFormatException e) {
             return null;
         }
+    }
+
+    private static String basicProcessingTexture(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        return tail == null ? null : BASIC_PROCESSING_TEXTURES.get(tail);
+    }
+
+    static S4Family s4Family(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        String key = S4_TEXTURES.get(tail);
+        return key == null ? null : S4_FAMILIES.get(key);
+    }
+
+    /**
+     * H03 S4 facing machine look (legacy TileEntityBase10EnergyConverter family):
+     * front is the facing (north), back opposite, every other face the side texture,
+     * colored base plus an overlay layer; active swaps to the active layers.
+     */
+    static JsonObject s4MachineJson(S4Family family, boolean active) {
+        String base = "gt6modern:block/machine/" + family.dir() + "/";
+        String baseSet = active && family.baseActive() != null ? family.baseActive() : "colored";
+        String overSet = active ? family.overlayActive() : "overlay";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + baseSet + "/front");
+        textures.addProperty("front", base + baseSet + "/front");
+        textures.addProperty("back", base + (family.hasBack() ? baseSet + "/back" : baseSet + "/side"));
+        textures.addProperty("side", base + baseSet + "/side");
+        textures.addProperty("overlay_front", base + overSet + "/front");
+        textures.addProperty("overlay_back", base + (family.hasBack() ? overSet + "/back" : overSet + "/side"));
+        textures.addProperty("overlay_side", base + overSet + "/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
     }
 
     /**

@@ -1476,3 +1476,38 @@ Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/r
   - `overlay/left.png` SHA-256 `A8EBFFE7A5F7E4FE6B9CB606D0142372441BAC9CBA5B32B7BE456A6BEF4E241A`
   - `overlay/right.png` SHA-256 `C7A4765D842B42D645EBCE6EB0848C4D792D44F87117B02399520F299027CFC3`
   - `overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+
+### P12-H03 S4 batch 1: energy-domain machine textures (2026-09-17)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/resources/assets/gregtech/textures/blocks/machines/<dir>/...`. License: source default CC0 1.0 (`LICENSE.assets`, non-logo machine surfaces). Texture anchor: per-class `Textures.BlockIcons.CustomIcon("machines/<dir>/...")` calls (these classes do not take `NBT_TEXTURE`; loader registrations inspected in `Loader_MultiTileEntities.java:721-1000`): `MultiTileEntityTransformerElectric`, `MultiTileEntityLongDistanceTransformer`, `MultiTileEntityMagnetElectric`. Layer mapping: class `getTexture2` front/back/side index (facing, opposite, other) with `colored` base + `overlay` idle + `overlay_active` running. Destination: `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/<dir>/...`. All files are exact unmodified copies; destination SHA-256 equals source SHA-256 for every file (programmatically verified). Visual inspection: family front overlays viewed - machine surfaces only (transformer coil panel, magnet S-pole), no logo or logo derivative. Intentionally not imported: `overlay_blinking` (transformers, batteries, ZPM dechargers) and `overlay_unloaded` (long-distance transformer) - D145 exposes exactly two states (idle/active), same precedent as the S8 `overlay_running` omission. Covers 19 catalog rows: transformer_electric 10040-10048, longdistancetransformer_electric 10064-10068, magnet_electric 10031-10035.
+
+- **transformers/transformer_electric**
+  - `colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `overlay/back.png` SHA-256 `D6EDA0DDA3878355B762C6B60356A5B1EB6746079822A282963C1285921E71A3`
+  - `overlay/front.png` SHA-256 `5C728EC16E0F33FD41D656F32D8F697D9622E324666E909D37ED0AF386530594`
+  - `overlay/side.png` SHA-256 `48B6811EF825B2BE50DCBDA29EF5E2A3F707708A499A2D3796561DDB29770185`
+  - `overlay_active/back.png` SHA-256 `EB0B3A8C6BAE86E319D153AF758C8094695DD63ED2D2991CA72920DAB1D76428`
+  - `overlay_active/front.png` SHA-256 `375EBACA9F18D34E3EDD037D0DD484C4602674A404EDBEF3B083921EF2E8E6CD`
+  - `overlay_active/side.png` SHA-256 `C3325FA4E7A6D1E479212C6406FC28F4A78C227E8FFBE9D1F051E2EA36ACBD56`
+- **transformers/longdistancetransformer_electric**
+  - `colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `overlay/back.png` SHA-256 `730C38E957B9A9C755F654098723A8605665EB1BA51896728CB488E86BCBB227`
+  - `overlay/front.png` SHA-256 `5C728EC16E0F33FD41D656F32D8F697D9622E324666E909D37ED0AF386530594`
+  - `overlay/side.png` SHA-256 `E050854CF05804A7DD0654039666F71F6016185E4704EFC3375B80155BA91C24`
+  - `overlay_active/back.png` SHA-256 `D0E525EF0EB6F59143DABE754433F9A0B0A97423D978AA2B4717A8B4C5BF87A1`
+  - `overlay_active/front.png` SHA-256 `375EBACA9F18D34E3EDD037D0DD484C4602674A404EDBEF3B083921EF2E8E6CD`
+  - `overlay_active/side.png` SHA-256 `BD4153ADD32CF0C39BEEFDEC2AD098922D6584AA5CB0FF0BCF417555936467D7`
+- **magnets/magnet_electric**
+  - `colored/back.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/front.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `overlay/back.png` SHA-256 `E793156B5BECD4E06AED513ED7B70011CB09E41B8313C9BD3631012D5B6BA248`
+  - `overlay/front.png` SHA-256 `C715E24A4B4E1D0907D4298BB49776A11B5D933058D8F67CE155EA0A0D880A61`
+  - `overlay/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+  - `overlay_active/back.png` SHA-256 `459E103ACA025ED194BB31B62A54D96067C6706CBC82B7506FBD5E477571EC7C`
+  - `overlay_active/front.png` SHA-256 `48D19F3C35CAAA299B0EC3F6C3DA80392A67E13C3F600769067B1B9A3A3072A2`
+  - `overlay_active/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
