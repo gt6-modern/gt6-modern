@@ -65,7 +65,9 @@ class StarterMaterialsTest {
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
         // + 1 P12-F03 Sluice Sand (MT.SluiceSand 8102).
         // + 10 P12-F03 salt-family materials.
-        assertEquals(255, registry.size());
+        // + 3 P12-F03 calcium/silica prerequisite materials (calcium,
+        // silicon_dioxide, calcium_carbonate).
+        assertEquals(258, registry.size());
         // + 3 Aventurine-A RANDOM_SMALL_GEM_ORE materials
         // + 5 W-I2 Nether bedrock-ore primaries (D100)
         // + 4 W-END End materials (D122; renumbers the void predeclared D103).
@@ -100,7 +102,8 @@ class StarterMaterialsTest {
                 EndMaterials.values().stream(),
                 CompleteStoneLayerMaterials.values().stream(),
                 SluiceSandMaterial.values().stream(),
-                SaltFamilyMaterials.values().stream()
+                SaltFamilyMaterials.values().stream(),
+                CalciumSilicaMaterials.values().stream()
             )
                 .flatMap(stream -> stream)
                 .sorted(java.util.Comparator.comparing(material -> material.id().toString()))

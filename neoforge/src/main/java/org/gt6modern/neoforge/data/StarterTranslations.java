@@ -1498,6 +1498,7 @@ public final class StarterTranslations {
             Map.entry("caesium", "铯"),
             Map.entry("calcite", "方解石"),
             Map.entry("calcium", "钙"),
+            Map.entry("calcium_carbonate", "碳酸钙"),
             Map.entry("calcium_chloride", "氯化钙"),
             Map.entry("calcium_sulfate", "硫酸钙"),
             Map.entry("californium", "锎"),
@@ -3398,7 +3399,12 @@ public final class StarterTranslations {
      * manganese_dioxide per the reviewed P12-F03 plan.
      */
     private static final Map<String, String> EN_CATALOG_NAME_DIVERGENCES = Map.of(
-        "manganese_dioxide", "Manganese Dioxide"
+        "manganese_dioxide", "Manganese Dioxide",
+        // P12-F03: MT.CaCO3 (id 9107) keeps its legacy oreDictionary identity
+        // "Calcite" in the reviewed catalog, while the registered dust material
+        // uses the chemical name calcium_carbonate per the reviewed P12-F03
+        // plan (same divergence policy as manganese_dioxide).
+        "calcium_carbonate", "Calcium Carbonate"
     );
 
     private static String englishMaterialName(String material) {
@@ -3471,6 +3477,10 @@ public final class StarterTranslations {
             Map.entry("calcium_sulfate", "硫酸钙"),
             Map.entry("sodium_sulfate", "硫酸钠"),
             Map.entry("sodium_carbonate", "碳酸钠"),
+            // P12-F03 calcium/silica prerequisites (MT.java ids 200/8000/9107).
+            Map.entry("calcium", "钙"),
+            Map.entry("silicon_dioxide", "二氧化硅"),
+            Map.entry("calcium_carbonate", "碳酸钙"),
             // T127F batch D2 chemistry/ore extension.
             Map.entry("bauxite", "铝土矿"),
             Map.entry("ilmenite", "钛铁矿"),

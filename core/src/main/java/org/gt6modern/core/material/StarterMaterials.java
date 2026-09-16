@@ -215,6 +215,11 @@ public final class StarterMaterials {
         for (Material material : SaltFamilyMaterials.values()) {
             registry.register(material);
         }
+        // P12-F03: the prerequisite calcium/silica chemistry materials
+        // (MT.java Ca 200, SiO2 8000, CaCO3 9107).
+        for (Material material : CalciumSilicaMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-END End-dimension extension (D122; renumbers the void
         // predeclared D103): the End small-ore / large-vein primaries
         // (naquadah, trinium, endium, sugilite).

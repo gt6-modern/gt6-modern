@@ -426,6 +426,17 @@ public final class StarterMaterialTextureCatalog {
                 throw new IllegalStateException("Duplicate salt-family texture set: " + material.id());
             }
         }
+        // P12-F03: calcium/silica prerequisite materials. Legacy
+        // SET_METALLIC/SET_QUARTZ/SET_DULL shape sets are not ported yet
+        // (same D081 placeholder policy), so they use METALLIC while
+        // preserving core RGBA.
+        for (Material material
+                : org.gt6modern.core.material.CalciumSilicaMaterials.values()) {
+            if (textureSets.putIfAbsent(material.id(), StaticMaterialTextureSet.METALLIC) != null) {
+                throw new IllegalStateException(
+                    "Duplicate calcium/silica texture set: " + material.id());
+            }
+        }
         GeneratedBulkMaterialPresentation.textureSets().forEach((path, textureSet) -> {
             MaterialId id = MaterialId.gt6Modern(path);
             if (textureSets.putIfAbsent(id, textureSet) != null) {
