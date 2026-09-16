@@ -448,6 +448,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(24868, "transformer_rotation"), Map.entry(24878, "transformer_rotation"), Map.entry(24888, "transformer_rotation"),
         Map.entry(24898, "transformer_rotation"),
         Map.entry(10080, "battery_electric"), Map.entry(10090, "battery_electric_large"),
+        // Catalog id-path tails for these two rows are the combined legacy ids
+        // 10080/939 and 10090/940 (MultiTileEntityBatteryBox(Large) mid-tier slots).
+        Map.entry(10080939, "battery_electric"), Map.entry(10090940, "battery_electric_large"),
         Map.entry(1512, "rotation_steam"), Map.entry(1515, "rotation_steam"), Map.entry(1518, "rotation_steam"),
         Map.entry(1522, "rotation_steam"), Map.entry(1525, "rotation_steam"), Map.entry(1527, "rotation_steam"),
         Map.entry(1528, "rotation_steam"), Map.entry(1529, "rotation_steam"), Map.entry(1530, "rotation_steam"),

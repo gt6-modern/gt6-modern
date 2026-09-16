@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "bronze_steam_engine",
       "blockstate": "assets/gt6modern/blockstates/bronze_steam_engine.json",
-      "members": 347,
+      "members": 349,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -50,7 +50,7 @@
       "family": "plain-cube",
       "representative": "asphalt",
       "blockstate": "assets/gt6modern/blockstates/asphalt.json",
-      "members": 2207,
+      "members": 2205,
       "screenshot": null,
       "status": "pending-real-client"
     },
