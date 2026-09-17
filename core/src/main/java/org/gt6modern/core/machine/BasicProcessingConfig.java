@@ -41,7 +41,9 @@ public record BasicProcessingConfig(
 
     public static BasicProcessingConfig fromCatalog(MachineCatalogEntry entry) {
         Objects.requireNonNull(entry, "entry");
-        if (entry.family() != MachineFamily.BASIC_PROCESSING) {
+        // P12-E09 S4: multiblock processors share the legacy MTE processing model.
+        if (entry.family() != MachineFamily.BASIC_PROCESSING
+                && entry.family() != MachineFamily.MULTIBLOCK_PROCESSOR) {
             throw new IllegalArgumentException("Not a basic-processing catalog row: " + entry.id());
         }
         if (entry.recipeMapId().isBlank()) {

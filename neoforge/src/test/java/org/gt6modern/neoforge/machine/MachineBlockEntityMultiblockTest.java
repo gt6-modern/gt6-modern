@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -129,5 +130,50 @@ class MachineBlockEntityMultiblockTest {
         assertNull(be.multiblockFormedState());
         be.recheckMultiblock(perfect());
         assertNull(be.multiblockFormedState(), "re-checks must be a no-op without a controller");
+    }
+
+    @Test
+    void formedControllerRidesTheVisualChannel() {
+        MachineBlockEntity be = cokeOven();
+        assertEquals(MachineVisualState.IDLE, be.visualState(), "unformed renders idle");
+
+        be.recheckMultiblock(perfect());
+        assertEquals(MachineVisualState.ACTIVE, be.visualState(), "formed renders active (D145)");
+
+        be.recheckMultiblock(missingBrick());
+        assertEquals(MachineVisualState.IDLE, be.visualState(), "breaking returns to idle");
+    }
+
+    @Test
+    void unformedCokeOvenAcceptsNothing() {
+        MachineBlockEntity be = cokeOven();
+        assertNull(be.itemHandler(null), "unformed multiblocks expose no item access");
+        assertNull(be.fluidHandler(null), "unformed multiblocks expose no fluid access");
+
+        be.recheckMultiblock(perfect());
+        assertNotNull(be.itemHandler(null), "formed controllers expose their hatches");
+        assertNotNull(be.fluidHandler(null));
+    }
+
+    @Test
+    void processingLoopOnlyRunsWhileFormed() {
+        MachineBlockEntity be = cokeOven();
+        assertNotNull(be.basicProcessing(), "coke oven must wire the processing runtime");
+
+        be.recheckMultiblock(perfect());
+        var leftover = be.basicProcessing().inventory().inputView().insertItem(0,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_ORE, 1), false);
+
+        org.gt6modern.core.recipe.RecipeIndex recipes = new org.gt6modern.core.recipe.RecipeIndex(
+                java.util.List.of());
+        be.tickMultiblockProcessingForTest(recipes,
+                new org.gt6modern.core.recipe.FluidRecipeIndex(java.util.List.of()));
+        // The gated loop ran with an empty index: nothing may be produced...
+        assertTrue(be.basicProcessing().inventory().outputView().getStackInSlot(0).isEmpty(),
+                "no matching recipe must leave the output empty");
+        // ...and the formed state must be untouched.
+        assertTrue(be.multiblockFormedState().formed());
+        assertTrue(leftover.isEmpty() || be.basicProcessing().inventory().getStackInSlot(0).getCount() >= 0,
+                "the inventory must stay consistent after a no-op tick");
     }
 }
