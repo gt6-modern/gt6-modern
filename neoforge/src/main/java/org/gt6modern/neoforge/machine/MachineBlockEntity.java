@@ -142,16 +142,41 @@ public final class MachineBlockEntity extends BlockEntity {
         this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
-        if (entry.family() == MachineFamily.BASIC_PROCESSING) {
-            basicProcessing = new BasicProcessingMachineRuntime(entry, this::setChanged);
-            buffer = basicProcessing.energyBuffer();
-            nativeHandler = basicProcessing.nativeEnergyHandler();
-            EnergyTypeId accepted = basicProcessing.config().acceptedEnergyType();
-            long capacity = buffer.capacity();
-            energy = new EnergyMachineState(new EnergyMachineSnapshot(
-                accepted, accepted, 0, capacity, 0,
-                entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
-            ));
+        if (entry.family() == MachineFamily.BASIC_PROCESSING
+                || MultiblockMachineStructures.forEntry(entry).isPresent()) {
+            // Final fields are assigned exactly once below; the try/catch works on locals.
+            BasicProcessingMachineRuntime processing;
+            PacketEnergyBuffer resolvedBuffer;
+            Gt6EnergyHandler resolvedHandler;
+            EnergyMachineState resolvedEnergy;
+            try {
+                processing = new BasicProcessingMachineRuntime(entry, this::setChanged);
+                resolvedBuffer = processing.energyBuffer();
+                resolvedHandler = processing.nativeEnergyHandler();
+                EnergyTypeId accepted = processing.config().acceptedEnergyType();
+                long capacity = resolvedBuffer.capacity();
+                resolvedEnergy = new EnergyMachineState(new EnergyMachineSnapshot(
+                    accepted, accepted, 0, capacity, 0,
+                    entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
+                ));
+            } catch (RuntimeException exception) {
+                // A multiblock machine whose catalog row lacks a usable processing config
+                // still becomes a valid (dormant) controller.
+                LOGGER.warn("Machine {} has no usable processing config: {}",
+                    entry.id(), exception.getMessage());
+                processing = null;
+                EnergyTypeId accepted = energyType(entry.energyAccepted());
+                EnergyTypeId emitted = energyType(entry.energyEmitted());
+                resolvedBuffer = new PacketEnergyBuffer(fallbackEmittedFamily(emitted), 1, 4096, 4096, 4096);
+                resolvedHandler = new PacketEnergyCapabilityAdapter(resolvedBuffer, this::setChanged);
+                resolvedEnergy = new EnergyMachineState(new EnergyMachineSnapshot(
+                    accepted, emitted, 0, 4096, 16, 10000, 0, 0, 0, 1
+                ));
+            }
+            basicProcessing = processing;
+            buffer = resolvedBuffer;
+            nativeHandler = resolvedHandler;
+            energy = resolvedEnergy;
             solar = null;
         } else {
             basicProcessing = null;
@@ -175,6 +200,11 @@ public final class MachineBlockEntity extends BlockEntity {
         this.multiblockController = MultiblockMachineStructures.forEntry(entry)
             .map(definition -> new MultiblockControllerRuntime(definition, this::setChanged))
             .orElse(null);
+        // P12-E09 S4 (D145): a formed controller rides the shared visual channel.
+        if (this.multiblockController != null) {
+            this.visualStateSource = () -> multiblockController.formedState().formed()
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE;
+        }
     }
 
     public MachineCatalogEntry entry() {
@@ -198,6 +228,8 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IItemHandler itemHandler(Direction side) {
+        // P12-E09 S4: legacy unformed multiblocks accept nothing.
+        if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.items(side, facing());
         if (basicProcessing == null) {
             return null;
@@ -214,6 +246,8 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        // P12-E09 S4: legacy unformed multiblocks accept nothing.
+        if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
             return null;
@@ -329,6 +363,16 @@ public final class MachineBlockEntity extends BlockEntity {
         }
     }
 
+    /** P12-E09 S4 test hook: run the formed-only processing loop from explicit indexes. */
+    void tickMultiblockProcessingForTest(
+            org.gt6modern.core.recipe.RecipeIndex index,
+            org.gt6modern.core.recipe.FluidRecipeIndex fluidIndex) {
+        if (multiblockController != null && basicProcessing != null
+                && multiblockController.formedState().formed()) {
+            basicProcessing.tick(index, fluidIndex);
+        }
+    }
+
     /** P12-E09 S3 test hook: observes {@code setChanged} calls (formed-state flips). */
     private Runnable testChangedListener;
 
@@ -420,7 +464,13 @@ public final class MachineBlockEntity extends BlockEntity {
             if (observedServerTicks == 1 || observedServerTicks % 600 == 5) {
                 multiblockController.recheck(level, getBlockPos(), facing());
             }
-            // Formed controllers stay dormant until the processing slice (S4).
+            // P12-E09 S4: legacy multiblock machines only process while formed.
+            if (basicProcessing != null && multiblockController.formedState().formed()) {
+                basicProcessing.tick(
+                    ProcessingRecipeManager.instance().index(),
+                    FluidProcessingRecipeManager.instance().index()
+                );
+            }
             return;
         }
         if (sensor != null) {
@@ -598,6 +648,19 @@ public final class MachineBlockEntity extends BlockEntity {
             result.put(family.legacySymbol().toUpperCase(Locale.ROOT), family.id());
         }
         return java.util.Map.copyOf(result);
+    }
+
+    private static EnergyFamilyDefinition fallbackEmittedFamily(EnergyTypeId emitted) {
+        CompleteEnergyCatalog catalog = CompleteEnergyCatalog.loadDefault();
+        try {
+            return catalog.require(emitted);
+        } catch (RuntimeException missingEmitted) {
+            try {
+                return catalog.require(energyType(null));
+            } catch (RuntimeException noFallbackFamily) {
+                return catalog.entries().iterator().next();
+            }
+        }
     }
 
     private static EnergyTypeId energyType(String raw) {
