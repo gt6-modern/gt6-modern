@@ -28,11 +28,18 @@ public final class MultiblockControllerRuntime {
 
     private final MultiblockStructureDefinition definition;
     private final MultiblockControllerLink link = new MultiblockControllerLink();
+    private final java.lang.Runnable formedListener;
     private MultiblockFormedState formedState = MultiblockFormedState.UNFORMED;
     private MultiblockControllerLink.Diff lastDiff = new MultiblockControllerLink.Diff(Set.of(), Set.of());
 
     public MultiblockControllerRuntime(MultiblockStructureDefinition definition) {
+        this(definition, null);
+    }
+
+    /** @param formedListener notified after every formed-state flip (e.g. {@code BlockEntity::setChanged}). */
+    public MultiblockControllerRuntime(MultiblockStructureDefinition definition, Runnable formedListener) {
         this.definition = java.util.Objects.requireNonNull(definition, "definition");
+        this.formedListener = formedListener;
     }
 
     public MultiblockStructureDefinition definition() {
@@ -63,13 +70,22 @@ public final class MultiblockControllerRuntime {
     private MultiblockFormationResult recheck(MultiblockFormationResult result, BlockPos controllerPos,
                                               Direction facing) {
         if (result.formed()) {
-            formedState = MultiblockFormedState.of(0, controllerSpecMode());
+            setFormed(MultiblockFormedState.of(0, controllerSpecMode()));
             lastDiff = link.reconcile(desiredPartPositions(controllerPos, facing));
         } else {
-            formedState = MultiblockFormedState.UNFORMED;
+            setFormed(MultiblockFormedState.UNFORMED);
             lastDiff = new MultiblockControllerLink.Diff(Set.of(), Set.copyOf(link.clearAll()));
         }
         return result;
+    }
+
+    private void setFormed(MultiblockFormedState newState) {
+        if (!newState.equals(formedState)) {
+            formedState = newState;
+            if (formedListener != null) {
+                formedListener.run();
+            }
+        }
     }
 
     private int controllerSpecMode() {
@@ -95,5 +111,21 @@ public final class MultiblockControllerRuntime {
 
     public int boundCount() {
         return link.size();
+    }
+
+    /** Neutral snapshot of the formed state for persistence. */
+    public net.minecraft.nbt.CompoundTag save() {
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putLong("formed_v1", formedState.packed());
+        return tag;
+    }
+
+    /** Restores the formed state; missing/corrupt input falls back to UNFORMED. */
+    public void load(net.minecraft.nbt.CompoundTag tag) {
+        if (tag == null || !tag.contains("formed_v1")) {
+            setFormed(MultiblockFormedState.UNFORMED);
+            return;
+        }
+        setFormed(MultiblockFormedState.unpack(tag.getLong("formed_v1")));
     }
 }
