@@ -20,10 +20,10 @@ public final class CrusherMenu extends AbstractContainerMenu {
     static final int OUTPUT_MENU_SLOT = 1;
     static final int MACHINE_SLOT_COUNT = 2;
     static final int DATA_COUNT = 4;
-    static final int INPUT_SLOT_X = 56;
-    static final int INPUT_SLOT_Y = 17;
-    static final int OUTPUT_SLOT_X = 116;
-    static final int OUTPUT_SLOT_Y = 35;
+    static final int INPUT_SLOT_X = 53;
+    static final int INPUT_SLOT_Y = 25;
+    static final int OUTPUT_SLOT_X = 107;
+    static final int OUTPUT_SLOT_Y = 25;
 
     private final ContainerLevelAccess access;
     private final ContainerData data;

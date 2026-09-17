@@ -8,10 +8,21 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import org.gt6modern.neoforge.machine.CrusherMenu;
 
-/** Minimal vanilla-textured presentation of the two slots and synchronized progress. */
+/**
+ * GT6-style presentation of the two slots and synchronized progress, using the
+ * imported legacy Crusher GUI background (CC0, see ASSET_PROVENANCE.md). The
+ * layout mirrors gregapi ContainerClientBasicMachine: 176x166 background,
+ * 1-in/1-out slots at (53,25)/(107,25), rightward 20x18 progress bar at
+ * (78,24) sourced from (176,0).
+ */
 public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
     private static final ResourceLocation TEXTURE =
-        ResourceLocation.withDefaultNamespace("textures/gui/container/furnace.png");
+        ResourceLocation.fromNamespaceAndPath("gt6modern", "textures/gui/machines/crusher.png");
+    private static final int PROGRESS_X = 78;
+    private static final int PROGRESS_Y = 24;
+    private static final int PROGRESS_SRC_X = 176;
+    private static final int PROGRESS_SRC_Y = 0;
+    private static final int PROGRESS_HEIGHT = 18;
 
     public CrusherScreen(CrusherMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -27,9 +38,17 @@ public final class CrusherScreen extends AbstractContainerScreen<CrusherMenu> {
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-        int progress = menu.scaledProgress(24);
+        int progress = menu.scaledProgress(20);
         if (progress > 0) {
-            graphics.blit(TEXTURE, leftPos + 79, topPos + 34, 176, 14, progress + 1, 16);
+            graphics.blit(
+                TEXTURE,
+                leftPos + PROGRESS_X,
+                topPos + PROGRESS_Y,
+                PROGRESS_SRC_X,
+                PROGRESS_SRC_Y,
+                progress,
+                PROGRESS_HEIGHT
+            );
         }
     }
 

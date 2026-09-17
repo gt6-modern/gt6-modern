@@ -89,7 +89,7 @@ texture family 与 legacyClass 的权威对应关系在每族的 legacy 类构�
 | S8 | 加工机主体：basic_processing(247)，逐机器映射 `basicmachines/<name>/{colored,overlay,…}` | ~247 | 最大批，可按 10–15 机器一组再分 commit。batch 1 ✅（oven/shredder/lathe/squeezer/centrifuge 5 族 20 机器，D145 `machine_state=idle→overlay / active→overlay_active`；legacy 第三层 `overlay_running` 未移植） |
 | S9 | 容器/放置：storage_item(44)、multiblock_storage(25)、placeable(117)、multiblock_part(45)、nuclear_reactor(49)、gear_box(61)、flux_compat(35)、multiblock_processor(32) | ~408 | 部分与 S2 状态通道联动（reactor rod 等） |
 | S10 | **多方块形成视觉**：multiblockmains 146 PNG + 成型状态可视化（依赖 S2 通道 + 多方块形成逻辑任务） | 代码+纹理 | 需与多方块行为任务协同，避免纯视觉先行造成返工 |
-| S11 | **GUI 背景**：Crusher 等已实现 Screen 换用 legacy `gui/` CC0 背景（105 张中按需子集），逐张目检非 logo | 按需 | 逐 Screen 落地，跟随已实现界面 |
+| S11 | **GUI 背景**：Crusher 等已实现 Screen 换用 legacy `gui/` CC0 背景（105 张中按需子集），逐张目检非 logo | 按需 | ✅ 全量导入 105 张 CC0 背景（SHA-256 一致 + 全量目检非 logo，provenance 已记录）；现有唯一 Screen（CrusherScreen）已换用 `machines/crusher.png` 并按 legacy `ContainerClientBasicMachine` 布局重排槽位/进度条 |
 
 排序原则：先小族验证管线（S1/S3）→ 状态通道（S2）→ 大批按族推进 → 依赖行为逻辑的 S10 最后。
 每批完成后更新本表勾选状态与 `PARITY_MATRIX.md` 视觉行。

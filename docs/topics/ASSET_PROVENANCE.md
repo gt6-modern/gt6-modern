@@ -283,3 +283,114 @@ Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/r
   - `overlay_active/left.png` SHA-256 `4429701E5C9841C54AAFD14AD87EE1879535A5EC5DBB39670CAAE42C611DA546`
   - `overlay_active/right.png` SHA-256 `C7A4765D842B42D645EBCE6EB0848C4D792D44F87117B02399520F299027CFC3`
   - `overlay_active/top.png` SHA-256 `A8EBFFE7A5F7E4FE6B9CB606D0142372441BAC9CBA5B32B7BE456A6BEF4E241A`
+
+### P12-H03 S11: GUI background textures (2026-09-18)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/resources/assets/gregtech/textures/gui/` (105 PNG: 87 `machines/`, 17 `chests/`, 1 `void.png`). License: source default CC0 1.0 (`LICENSE.assets`). Destination: `neoforge/src/main/resources/assets/gt6modern/textures/gui/` (`machines/`, `chests/`, `void.png`). All 105 files are exact unmodified copies; destination SHA-256 equals source SHA-256 for every file (programmatically verified). Filenames are lowercased camel-to-snake conversions of the source names (e.g. `Crusher.png` -> `crusher.png`, `Crafting2By2.png` -> `crafting_2_by_2.png`); chest files keep their numeric names. Visual inspection: all 105 backgrounds reviewed on contact sheets - plain gray slot/arrow GUI surfaces only, no GregTech logo or logo derivative. Layout contract (for future Screen wiring): 256x256 canvas, 176x166 GUI at (0,0), 20x18 rightward progress bar at (176,0) drawn at (78,24) per `gregapi/gui/ContainerClientBasicMachine.java`; 1-in/1-out slots at (53,25)/(107,25) per `gregapi/gui/ContainerCommonBasicMachine.java`.
+
+Files sharing an identical SHA-256 are grouped on one line. `machines/Melter.png` and `machines/Smelter.png` are byte-identical in the pinned source.
+
+- SHA-256 `02290A67E9D380E02EE3EEAD184863FB37DA88286553A14216A371B846BA4A61`: `machines/Trash.png` -> `textures/gui/machines/trash.png`
+- SHA-256 `058EF07776893F93AD837F50B774574672B6486605795B1311AA5A39A85C5FCB`: `machines/Electrolyzer.png` -> `textures/gui/machines/electrolyzer.png`
+- SHA-256 `078858C1D95145E27AB20CEE9D54191FD7327A3339553381BA0AE968EF0C0C4D`: `machines/Fusion.png` -> `textures/gui/machines/fusion.png`
+- SHA-256 `0883E107BD1F9CAA7DDEEBA41D7BC5358E3110019D441351279E11383DC7C0D6`: `machines/AnvilBendingSmall.png` -> `textures/gui/machines/anvil_bending_small.png`
+- SHA-256 `09DD3D80316DE3C8A5C85032F6C3DFEFE248DE1D1F8EA40BA20E2C9C66D8B4AC`: `machines/Autoclave.png` -> `textures/gui/machines/autoclave.png`
+- SHA-256 `0B123CCFA61225D0C344B245796A284C0EA4AC0C977C19807FC5B13FADD3647D`: `machines/RollFormer.png` -> `textures/gui/machines/roll_former.png`
+- SHA-256 `0EC3F6A645325229656394150943EC6FA58354A4D882DEA6A7B80AD50D8116B5`: `machines/Press.png` -> `textures/gui/machines/press.png`
+- SHA-256 `104FD98EA2D76F259EAB38998E39D46C2DCE0AE4C685314AA49F3AB30961617C`: `machines/Centrifuge.png` -> `textures/gui/machines/centrifuge.png`
+- SHA-256 `11C1DC1C54148494BEC065DA69FF82EF129C024E80CEC5C88BC164CFFD697810`: `machines/Crusher.png` -> `textures/gui/machines/crusher.png`
+- SHA-256 `132808AD1B0583B2575141E2C862585FE7D501F6B7A88D93DD4A5AD4F09E0A2A`: `chests/54.png` -> `textures/gui/chests/54.png`
+- SHA-256 `1412861BC17AA9E19402B7537F820FEF23B7AE4EDE4F5957BAEEF28018DDB28A`: `machines/Distillery.png` -> `textures/gui/machines/distillery.png`
+- SHA-256 `14AFB12F36E5D51A87CEC71D9F394DF97ED3CC681026512E5452E9438565118C`: `machines/Shredder.png` -> `textures/gui/machines/shredder.png`
+- SHA-256 `15C500B35C5B76DB089AC158DA0F0C9EFFAA989DEF02905C79569EE45E39FC42`: `machines/ClusterMill.png` -> `textures/gui/machines/cluster_mill.png`
+- SHA-256 `165F2CB65E4F1D892D6F403327AC9AE33D61084FB73FAACAF99385AA5A98BD53`: `machines/CryoDistillationTower.png` -> `textures/gui/machines/cryo_distillation_tower.png`
+- SHA-256 `16E7D4156A0E2FD74240120B479136F0C6DB8C757F68F3900DF08E2AC2F3A4C3`: `machines/Bumbliary.png` -> `textures/gui/machines/bumbliary.png`
+- SHA-256 `18058585A20EB893DE4AE291987EDF289E0756037A1B61C30FBC698817708D6E`: `machines/HDDSwitch.png` -> `textures/gui/machines/hddswitch.png`
+- SHA-256 `1B3FB6A8A3500FCCA8880852C766D7946988E7FAD0C63FA4FD56C87B29C33A28`: `machines/Canner.png` -> `textures/gui/machines/canner.png`
+- SHA-256 `1D8F9BE630D1A05DCC0841778A365EDF7062B8E2C314AB469A8B8A1EB7C2106D`: `chests/7.png` -> `textures/gui/chests/7.png`
+- SHA-256 `1D99AB54896C5712893C06E4C5F9A377D64AED9189F4C5210A7D487E0C583F5A`: `machines/Injector.png` -> `textures/gui/machines/injector.png`
+- SHA-256 `1EF427719FF18A7698CA5E02B423E56015D65E40C12724CB86952B6D5C3D7795`: `machines/ImplosionCompressor.png` -> `textures/gui/machines/implosion_compressor.png`
+- SHA-256 `22085FC66CB281E008A749C55055C76AB5AB325138A648CF7C90C78605221FEE`: `machines/Generifier.png` -> `textures/gui/machines/generifier.png`
+- SHA-256 `25E8C27BABD0F72E5D835C809DCF18704648549AF05CDF377A7AD2F08C1B8457`: `machines/SteamCracking.png` -> `textures/gui/machines/steam_cracking.png`
+- SHA-256 `298D5D298DC2B5D46CC2865A81342276C2D66C3A12935F811D8D443451FB7F14`: `machines/BumbliaryAdvanced.png` -> `textures/gui/machines/bumbliary_advanced.png`
+- SHA-256 `2CA37B14CCD3C357CEAD81D3F7692C0F4CC214966AEB0CF385237CFD972010CD`: `chests/14.png` -> `textures/gui/chests/14.png`
+- SHA-256 `2CA7178B4D1FEDE2AAC66A8B9A0BEA739A62FE64BBC9D75AD77B9D1CA99F5CF1`: `machines/ScannerMolecular.png` -> `textures/gui/machines/scanner_molecular.png`
+- SHA-256 `3169462F2621497C856A555BFC3716A166965FC43C8B96CFB85890BD4B5B06A3`: `machines/Extruder.png` -> `textures/gui/machines/extruder.png`
+- SHA-256 `32FE046646211A24C9C55D254A627E75AC74214FA749DD688F414CC8E54ACA08`: `chests/1.png` -> `textures/gui/chests/1.png`
+- SHA-256 `3C91FB1C405F64651F2502F44AB2FC0E588C018E0616A5D8D094ACF11596C593`: `machines/DistillationTower.png` -> `textures/gui/machines/distillation_tower.png`
+- SHA-256 `3D2760A4D86911A953A5CE60E3B164B6F1939BEBD3D301BA2E575E2E80E986B7`: `chests/2.png` -> `textures/gui/chests/2.png`
+- SHA-256 `4729C08D3AB707AC7CE6368F2D8B0AD176F80A682F74BE6B811A05DD6C7C77F6`: `machines/USBSwitch.png` -> `textures/gui/machines/usbswitch.png`
+- SHA-256 `473F94762C46207891AC202E06F2212162F100297E6EA9CFAD81A7F6F76D24A3`: `machines/Cooker.png` -> `textures/gui/machines/cooker.png`
+- SHA-256 `4B001AA3DFB95AA17C609B148624E5EA4B43FAFCD6C68FD53454B95B0CCFF938`: `machines/Lightning.png` -> `textures/gui/machines/lightning.png`
+- SHA-256 `50AF4A5789EC4118FDCDFD63160FB3A78DCE74973E80BADFB21BF9BC0EE98BC4`: `machines/Default.png` -> `textures/gui/machines/default.png`
+- SHA-256 `58068703F6C62888E155D07A125861A59E291C07491061BE6A2A968ECA42D65F`: `machines/Melter.png` -> `textures/gui/machines/melter.png`; `machines/Smelter.png` -> `textures/gui/machines/smelter.png`
+- SHA-256 `5A961B84CBFF37785C8F719EFB0E3768C075E86CD2C1B648A8838CE600FCBED7`: `machines/Massfab.png` -> `textures/gui/machines/massfab.png`
+- SHA-256 `5CE15567EEECE0D4C69BA531D96CBD2C2EAAEC2DE0250B404F0E054A2756046E`: `machines/Nanofab.png` -> `textures/gui/machines/nanofab.png`
+- SHA-256 `61BB46C97E62B7565D9CC078C6A813A433348C27CFC48BD1C8F8A473D7107839`: `machines/Replicator.png` -> `textures/gui/machines/replicator.png`
+- SHA-256 `61D8D548E614F700C4B3C6FEB6893C91D7333D9D30A200B31788B9D36CC348A3`: `machines/RollBender.png` -> `textures/gui/machines/roll_bender.png`
+- SHA-256 `63DFC7556C4AD9EEC493FB96F81F20FE47342884E2A2A22F26539E0E389C81B5`: `void.png` -> `textures/gui/void.png`
+- SHA-256 `669A775B3FE1887CD45FE5D9451721523314E6FC2D5C5DD7A5DAC583E95F2671`: `machines/OreByproducts.png` -> `textures/gui/machines/ore_byproducts.png`
+- SHA-256 `718968EFCE7E06BBE0DBE0A5A9FFCE6DB136D252D3F0BE0D7A6ED8B647CCA2A4`: `machines/Crafting.png` -> `textures/gui/machines/crafting.png`
+- SHA-256 `71ABB855F0CE8454131319377AFD3C944CCF41F44E8651F506CD77B9F54C5203`: `machines/FilterPrefix.png` -> `textures/gui/machines/filter_prefix.png`
+- SHA-256 `72AF3C0E2EC9E65286AFB3F3A67D0B65DF6FA9C9E06DE2462348380E2CF3410E`: `machines/Crafting2By2.png` -> `textures/gui/machines/crafting_2_by_2.png`
+- SHA-256 `742981361D6ECEAD6306DFCF457A3F139961B3DA2EF538CD2D06384C38BAB44A`: `machines/Sifter.png` -> `textures/gui/machines/sifter.png`
+- SHA-256 `765C871687348E5020DCE9C658363D72FBFA363EA0C8091D21F72AB17D85FDFD`: `machines/PressureWasher.png` -> `textures/gui/machines/pressure_washer.png`
+- SHA-256 `77BE7A8803686930F5DF77CA9430582B5F02D2350090F0E8F430CC28DF821E8D`: `machines/Printer.png` -> `textures/gui/machines/printer.png`
+- SHA-256 `77EB6EE6A044E2BB4F1A958A74B57FFC4C03AC263B616EE9CF8F18F1711E653C`: `machines/Bumblelyzer.png` -> `textures/gui/machines/bumblelyzer.png`
+- SHA-256 `7BD48014AAD7D2CB6E732E7C7DF107E43CA1C78649C5747E1DEFE591ECB9DDEC`: `chests/6.png` -> `textures/gui/chests/6.png`
+- SHA-256 `7DAE692547F327D8C18D5BD942A0D89830037D19CB4C7A3ACD54CBD73502ADF8`: `chests/18.png` -> `textures/gui/chests/18.png`
+- SHA-256 `8AD92CDD15051B10062A790A7A3C5DEC5D560F5334E308743D67318D4AA9EEAF`: `machines/Oven.png` -> `textures/gui/machines/oven.png`
+- SHA-256 `8B8346CFD53468089E9E027B503A58CDFDE8582206DE23F007B0876A7047062D`: `chests/8.png` -> `textures/gui/chests/8.png`
+- SHA-256 `8BB2F8A89129BA44112D02ED2168C47DF9F098D9098303E0505ACC688090AC5E`: `machines/Dryer.png` -> `textures/gui/machines/dryer.png`
+- SHA-256 `8E0B18EC7B4647BDC989BF6D37D4E7AFE316FEDAD179726D7316A986106CD69B`: `machines/Plantalyzer.png` -> `textures/gui/machines/plantalyzer.png`
+- SHA-256 `8EC9D8EEDDE9E5BB4EA0EDC3F2404B8153616BF6FD107BDF8FB47394008747C6`: `machines/Hammer.png` -> `textures/gui/machines/hammer.png`
+- SHA-256 `90A3D1B5F52A53D9864C96CB2C801A0283FADE8F7F35676D32F2ACEA5286DC20`: `chests/16.png` -> `textures/gui/chests/16.png`
+- SHA-256 `936663C89D06E6A6937EE06A0AE7D395B78342292C42949B12D532BD95E2FEA6`: `machines/Roaster.png` -> `textures/gui/machines/roaster.png`
+- SHA-256 `956B6AD91C911704BDBCF0BE763C57227509CFA642626689D125517B6B5983D1`: `machines/Anvil.png` -> `textures/gui/machines/anvil.png`
+- SHA-256 `9623FD7E26DEDB53DC6D57CC65278A01CE640053C91CEA5A7BE3BD7AA905B90F`: `chests/9.png` -> `textures/gui/chests/9.png`
+- SHA-256 `9909C16A97F71DF4E446AE7F12F012669BC522B4B07EF984E05188261BB9CB5C`: `machines/Unboxinator.png` -> `textures/gui/machines/unboxinator.png`
+- SHA-256 `9959C715B564D26136DA5C26FEACDE3A444CDF644A6F6C1EB8AA4669459EE3C4`: `machines/Fermenter.png` -> `textures/gui/machines/fermenter.png`
+- SHA-256 `9B0C0109B4DDEB57B51C0F8CD2D8B980C3C365F967A1747C65B242CF967BDDEC`: `machines/NEI.png` -> `textures/gui/machines/nei.png`
+- SHA-256 `9BC2C1C6BBB22BD97274665D004E565D8869AAF83A4E3CBB116C1C520F254552`: `machines/Slicer.png` -> `textures/gui/machines/slicer.png`
+- SHA-256 `9BD3BB6903A2C8B3B86A53EB76FFDBB143AC402DC8C3647E11A58A9A0A1728D9`: `machines/Filter.png` -> `textures/gui/machines/filter.png`
+- SHA-256 `9C66783DE4DC3C39A0080FF21699D3E67FE8DED46B7411505EF474D29FEE925E`: `chests/4.png` -> `textures/gui/chests/4.png`
+- SHA-256 `9E5EA594757524EA1846F758D7CB24C62769B1E2E388E429CAE1F870D3E9D0EC`: `chests/12.png` -> `textures/gui/chests/12.png`
+- SHA-256 `A0108DEB57CB5DA42B9FA1F3E9104CD41744DFCEBDE8EA928001F1F7AD249581`: `machines/Wiremill.png` -> `textures/gui/machines/wiremill.png`
+- SHA-256 `A582C690865EB98115A639432731999D5CF13D2163AE8F532B2DE10789F77572`: `machines/CokeOven.png` -> `textures/gui/machines/coke_oven.png`
+- SHA-256 `AA45D05598D2CE275381CD3DEC4AE003B74C7C724F6CE224A599C07782D77E00`: `chests/27.png` -> `textures/gui/chests/27.png`
+- SHA-256 `AD20420508ECAE5E36D28AE384C0251B4DFFEAB570CBB710DE83F40E65F8552C`: `machines/Lathe.png` -> `textures/gui/machines/lathe.png`
+- SHA-256 `AF774EA0631D00B61242EA8D18DEABA148C9FC581FD90201C615091381729A5A`: `machines/AdvancedCraftingTable.png` -> `textures/gui/machines/advanced_crafting_table.png`
+- SHA-256 `B0CC231C910C57052B9058C8C0DF2AB1B91DCE9C98740664DA9AE7E97DF833E1`: `machines/CatalyticCracking.png` -> `textures/gui/machines/catalytic_cracking.png`
+- SHA-256 `BFAFC88F43C769CA96F84BB7883148BC45B436A82AB5354C3EA490875F757599`: `machines/RollingMill.png` -> `textures/gui/machines/rolling_mill.png`
+- SHA-256 `C062F2005CF55B778C04C92DB216D014BE19E6CC3BB7898437599A6177C820DC`: `machines/Welder.png` -> `textures/gui/machines/welder.png`
+- SHA-256 `C6B622AEF7A5EB17FB0A85C0E87CE71A2D704D733628FBD0F1284EB0FCC1193F`: `machines/Alloying.png` -> `textures/gui/machines/alloying.png`
+- SHA-256 `C70DEFFCA6C6E812B815D614D8D3B0483FF6ECD5707BFBF53B7BBD66CBBF172F`: `machines/BurnMixer.png` -> `textures/gui/machines/burn_mixer.png`
+- SHA-256 `C8CB4721F994287C47BEDF674CEF2E4C0205DAF70EBD7031F6291242E72DEFC2`: `machines/Sluice.png` -> `textures/gui/machines/sluice.png`
+- SHA-256 `C965EB6CAF4CAAF1097FECAD726C6D74EDF8FEAA962E6EF5146949303B5A193F`: `machines/BedrockOreList.png` -> `textures/gui/machines/bedrock_ore_list.png`
+- SHA-256 `CB5C612A308385724EA8724419E9EEAE4105744C7B06FAE6B1DEB53FFE86A80A`: `machines/Compressor.png` -> `textures/gui/machines/compressor.png`
+- SHA-256 `CD57524D0FCB72EFD3519E4A0E9A62FE8E67B7422AFF61194985DA9A500F198A`: `machines/AdvancedCraftingTableCharging.png` -> `textures/gui/machines/advanced_crafting_table_charging.png`
+- SHA-256 `CD640CF28262BF110B749C27F3B000C0EBBF2387C16EA58703075E6098FC42B8`: `machines/MagneticSeparator.png` -> `textures/gui/machines/magnetic_separator.png`
+- SHA-256 `D1AD0F55D82B48F959361E65F8AD246C7490B011D24800E72DE3F9C4EB3F9C86`: `machines/Loom.png` -> `textures/gui/machines/loom.png`
+- SHA-256 `D5240E0F1205E7D304ED55020380C97B7B458E72FE590C8610AD92CA993B0C15`: `machines/Polarizer.png` -> `textures/gui/machines/polarizer.png`
+- SHA-256 `D653D73C631FA3E7113DC6D258A22E276B5330B859896EA1AD61054DDD7D0800`: `machines/ScannerVisuals.png` -> `textures/gui/machines/scanner_visuals.png`
+- SHA-256 `D8932A792BA0BE5699675E42F621704A79BE8E34F6EDB6C6D39B28C5597BE279`: `chests/3.png` -> `textures/gui/chests/3.png`
+- SHA-256 `D89BF819C7C07B4A04BDB74E23EEC29D63533FD50928BC371EC52DE0283DDD09`: `chests/5.png` -> `textures/gui/chests/5.png`
+- SHA-256 `D8A94252645E05E64E136FD738C8D808D7EA93C375345A193CEC45E47E29120D`: `machines/Sharpener.png` -> `textures/gui/machines/sharpener.png`
+- SHA-256 `DCEAD2AE9C885DA2D934EC501DD0A0CFF300255A7B9007492EEFD14DFB9399CB`: `machines/Boxinator.png` -> `textures/gui/machines/boxinator.png`
+- SHA-256 `DFA9FA67D83A144108D33B0B956B15706D3704CF47CA81DC0AED13EEE1C595DC`: `machines/FamilyTree.png` -> `textures/gui/machines/family_tree.png`
+- SHA-256 `E2FBEDB150D76DE023CC343C38A161B2CB8943E34901E9F70DEA60FE814273D1`: `machines/LaserEngraver.png` -> `textures/gui/machines/laser_engraver.png`
+- SHA-256 `E464B44900206FCC99F0EF38FDA4EC65DE09904E2610BE581A03C2F6C884376F`: `machines/Laminator.png` -> `textures/gui/machines/laminator.png`
+- SHA-256 `E98F0B39414A50ECAB0A96BFD7F37FF0E5620E0129F0646427C07A1CA7E812F6`: `chests/15.png` -> `textures/gui/chests/15.png`
+- SHA-256 `ED68CD50281DDB6D7A3044A6A25D3952B51E1EFE2ED5000CAFD5214B379298BC`: `machines/Mortar.png` -> `textures/gui/machines/mortar.png`
+- SHA-256 `EF148EC2EAEE334FF6FADE4D33C3118E6A6A38D1011AA29C3E920DDA4DC09641`: `machines/Squeezer.png` -> `textures/gui/machines/squeezer.png`
+- SHA-256 `F003E8E9907A6B375F0516CED1D84901C96BBD6482959F84A88E156CB8A48FFB`: `chests/36.png` -> `textures/gui/chests/36.png`
+- SHA-256 `F05C85A63449DD9BD57C978FB8F074DD7C2EA7962417AC2C13B9A3B065CEDE16`: `machines/Coagulator.png` -> `textures/gui/machines/coagulator.png`
+- SHA-256 `F340ECEF34439A62219F370D66EF2CB5B798DE9AEE0BC2E22C47780FAA8C450A`: `machines/Juicer.png` -> `textures/gui/machines/juicer.png`
+- SHA-256 `F51164D395B425EF0C6E066487549B5C6BD79EAB158499C9D5B62A7AF480BB63`: `machines/Freezer.png` -> `textures/gui/machines/freezer.png`
+- SHA-256 `F61A5531D2074F6BB9AA2F294A04EF2C62940EDDEEB1B44A629B5B747BEFA0A5`: `machines/AnvilBendingBig.png` -> `textures/gui/machines/anvil_bending_big.png`
+- SHA-256 `F6B3116EB1925CFA9DABB319315A797A59C80234745110D5D072FD800261B490`: `machines/CryoMixer.png` -> `textures/gui/machines/cryo_mixer.png`
+- SHA-256 `F72DEAC1C6F9BF1106BB656158EAEFB7FCD76B24932A204396AABBBFEDE929C5`: `machines/Mixer.png` -> `textures/gui/machines/mixer.png`
+- SHA-256 `F81DABADA3DE9046AD85C2C997051203652319BC28704CDC11FF5436DE1739A6`: `machines/Bath.png` -> `textures/gui/machines/bath.png`
+- SHA-256 `F90EBADE96FB60D7F4D6E60168B0981994D5780747FFD4A9D1366D6E1C8FE5A6`: `machines/Cutter.png` -> `textures/gui/machines/cutter.png`
+- SHA-256 `F94A1D3E65F464968286AF9C05C24CA8ADF35EC5B1DED0975F17E30E20ADC591`: `machines/CrystallisationCrucible.png` -> `textures/gui/machines/crystallisation_crucible.png`
+- SHA-256 `FBA5829951FF00B49039E72EEFB9543CE05F61597B549F29D7CAF2D6D761BDF5`: `machines/Calciner.png` -> `textures/gui/machines/calciner.png`
