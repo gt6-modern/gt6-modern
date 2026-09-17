@@ -19,6 +19,8 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::bindCellModels);
         modEventBus.addListener(Gt6Client::registerPipelineBlockColors);
         modEventBus.addListener(Gt6Client::registerPipelineItemColors);
+        // H03 S10: multiblock structure outline follows the crosshair (game bus event).
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MultiblockOutlineRenderer::onRenderLevel);
     }
 
     private static void registerPipelineBlockColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {

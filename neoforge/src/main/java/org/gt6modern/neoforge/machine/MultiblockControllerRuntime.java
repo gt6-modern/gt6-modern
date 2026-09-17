@@ -31,6 +31,10 @@ public final class MultiblockControllerRuntime {
     private final java.lang.Runnable formedListener;
     private MultiblockFormedState formedState = MultiblockFormedState.UNFORMED;
     private MultiblockControllerLink.Diff lastDiff = new MultiblockControllerLink.Diff(Set.of(), Set.of());
+    private FormationTransition pendingTransition = FormationTransition.NONE;
+
+    /** One-shot formed-state flip report, consumed by the visual layer (H03 S10). */
+    public enum FormationTransition { NONE, FORMED, UNFORMED }
 
     public MultiblockControllerRuntime(MultiblockStructureDefinition definition) {
         this(definition, null);
@@ -80,12 +84,30 @@ public final class MultiblockControllerRuntime {
     }
 
     private void setFormed(MultiblockFormedState newState) {
+        setFormed(newState, true);
+    }
+
+    private void setFormed(MultiblockFormedState newState, boolean reportTransition) {
         if (!newState.equals(formedState)) {
+            if (reportTransition) {
+                pendingTransition = newState.formed()
+                    ? FormationTransition.FORMED : FormationTransition.UNFORMED;
+            }
             formedState = newState;
             if (formedListener != null) {
                 formedListener.run();
             }
         }
+    }
+
+    /**
+     * Returns and clears the pending formed-state flip (H03 S10). Deserialization
+     * (chunk load) does not report a transition; only live rechecks do.
+     */
+    public FormationTransition consumeTransition() {
+        FormationTransition transition = pendingTransition;
+        pendingTransition = FormationTransition.NONE;
+        return transition;
     }
 
     private int controllerSpecMode() {
@@ -126,6 +148,6 @@ public final class MultiblockControllerRuntime {
             setFormed(MultiblockFormedState.UNFORMED);
             return;
         }
-        setFormed(MultiblockFormedState.unpack(tag.getLong("formed_v1")));
+        setFormed(MultiblockFormedState.unpack(tag.getLong("formed_v1")), false);
     }
 }

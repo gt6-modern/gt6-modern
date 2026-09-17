@@ -356,6 +356,11 @@ public final class MachineBlockEntity extends BlockEntity {
         return multiblockController != null;
     }
 
+    /** H03 S10: structure definition of a mapped multiblock controller, or null. */
+    public org.gt6modern.core.multiblock.MultiblockStructureDefinition multiblockDefinition() {
+        return multiblockController == null ? null : multiblockController.definition();
+    }
+
     /** P12-E09 S3 test hook: run a formation re-check from an explicit world-free probe. */
     void recheckMultiblock(org.gt6modern.core.multiblock.MultiblockFormationCheck.Probe probe) {
         if (multiblockController != null) {
@@ -463,6 +468,12 @@ public final class MachineBlockEntity extends BlockEntity {
             // Legacy TileEntityBase10MultiBlockBase: check on the first tick, then every 600.
             if (observedServerTicks == 1 || observedServerTicks % 600 == 5) {
                 multiblockController.recheck(level, getBlockPos(), facing());
+            }
+            // H03 S10: one-shot formation burst when the structure comes together.
+            if (multiblockController.consumeTransition()
+                    == MultiblockControllerRuntime.FormationTransition.FORMED) {
+                MultiblockFormationEffects.spawnFormationParticles(
+                    level, getBlockPos(), facing(), multiblockController.definition());
             }
             // P12-E09 S4: legacy multiblock machines only process while formed.
             if (basicProcessing != null && multiblockController.formedState().formed()) {
