@@ -69,6 +69,9 @@ public final class MachineBlockEntity extends BlockEntity {
     private final SurvivalSteamRuntime survivalSteam;
     /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
     private SensorRuntime sensor;
+
+    /** P12-E09 S3: multiblock controller runtime for machines with a mapped structure. */
+    private MultiblockControllerRuntime multiblockController;
     /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
     private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
     /**
@@ -168,6 +171,10 @@ public final class MachineBlockEntity extends BlockEntity {
             solar = isElectricSolarPanel(entry)
                 ? new SolarPanelState(expectedSolarOutput(entry)) : null;
         }
+        // P12-E09 S3: machines with a mapped structure (coke oven first) run periodic rechecks.
+        this.multiblockController = MultiblockMachineStructures.forEntry(entry)
+            .map(definition -> new MultiblockControllerRuntime(definition, this::setChanged))
+            .orElse(null);
     }
 
     public MachineCatalogEntry entry() {
@@ -305,6 +312,39 @@ public final class MachineBlockEntity extends BlockEntity {
         return sensor == null ? null : sensor.state();
     }
 
+    /** P12-E09 S3: current formed state of a mapped multiblock controller, or null. */
+    public org.gt6modern.core.multiblock.MultiblockFormedState multiblockFormedState() {
+        return multiblockController == null ? null : multiblockController.formedState();
+    }
+
+    /** P12-E09 S3: true when this machine acts as a multiblock controller. */
+    public boolean isMultiblockController() {
+        return multiblockController != null;
+    }
+
+    /** P12-E09 S3 test hook: run a formation re-check from an explicit world-free probe. */
+    void recheckMultiblock(org.gt6modern.core.multiblock.MultiblockFormationCheck.Probe probe) {
+        if (multiblockController != null) {
+            multiblockController.recheck(probe, getBlockPos(), facing());
+        }
+    }
+
+    /** P12-E09 S3 test hook: observes {@code setChanged} calls (formed-state flips). */
+    private Runnable testChangedListener;
+
+    /** P12-E09 S3 test hook: register an observer for {@code setChanged}. */
+    void observeChangedForTest(Runnable listener) {
+        this.testChangedListener = listener;
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (testChangedListener != null) {
+            testChangedListener.run();
+        }
+    }
+
     /** Server-authoritative empty-hand interaction: cycle the sensor mode. */
     public boolean cycleSensorModeByPlayer() {
         if (sensor == null) return false;
@@ -375,6 +415,14 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (multiblockController != null) {
+            // Legacy TileEntityBase10MultiBlockBase: check on the first tick, then every 600.
+            if (observedServerTicks == 1 || observedServerTicks % 600 == 5) {
+                multiblockController.recheck(level, getBlockPos(), facing());
+            }
+            // Formed controllers stay dormant until the processing slice (S4).
+            return;
+        }
         if (sensor != null) {
             if (sensor.tick(level, getBlockPos(), facing())) {
                 setChanged();
@@ -615,6 +663,10 @@ public final class MachineBlockEntity extends BlockEntity {
             sensorTag.putInt("set_point", sensor.state().setPoint());
             machine.put("sensor", sensorTag);
         }
+        // P12-E09 S3: persist the multiblock controller's formed state.
+        if (multiblockController != null) {
+            machine.put("multiblock", multiblockController.save());
+        }
         // ISSUE-178 S1c: persist cover attachment side assignments.
         if (!sideAttachments.attachments().isEmpty()) {
             net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
@@ -709,6 +761,14 @@ public final class MachineBlockEntity extends BlockEntity {
                 );
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E09 S3: restore formed state; corrupt payloads fail closed to UNFORMED.
+        if (multiblockController != null && machine.contains("multiblock", Tag.TAG_COMPOUND)) {
+            try {
+                multiblockController.load(machine.getCompound("multiblock"));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt multiblock state for {}: {}", entry.id(), exception.getMessage());
             }
         }
         // ISSUE-178 S1c: restore cover attachment side assignments.
