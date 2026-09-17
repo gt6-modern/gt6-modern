@@ -14912,6 +14912,7 @@
   "message.gt6modern.pipeline.no_target": "Has no loaded target",
   "message.gt6modern.pipeline.sender": "Sender at: X %s Y %s Z %s",
   "message.gt6modern.pipeline.target_hint": "Target should be around: X %s Y %s Z %s",
+  "message.gt6modern.portal.activated": "Portal activated! It relays items, fluids and GT energy to the closest paired portal within 512 m.",
   "message.gt6modern.solid_bronze.fuel_hint": "Fuel: Coal or Charcoal. Insert and ignite at the front; keep air access and empty the ashes.",
   "message.gt6modern.steam_engine.cannot_accept_steam": "The steam engine cannot accept steam right now.",
   "message.gt6modern.steam_engine.rear_input_only": "Steam can only enter through the rear face.",

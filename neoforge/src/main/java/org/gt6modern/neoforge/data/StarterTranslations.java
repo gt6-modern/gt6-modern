@@ -2948,6 +2948,7 @@ public final class StarterTranslations {
                 translations.put("machine.gt6modern.boiler_bronze", "Steam Boiler Tank (Bronze)");
                 translations.put("message.gt6modern.solid_bronze.fuel_hint", "Fuel: Coal or Charcoal. Insert and ignite at the front; keep air access and empty the ashes.");
                 translations.put("message.gt6modern.boiler_bronze.status", "Water: %1$s / 4000 L; Steam: %2$s / 480000 L. For the Crusher, stop the engine to build pressure, then resume near 460000 L. Full pressure explodes!");
+                translations.put("message.gt6modern.portal.activated", "Portal activated! It relays items, fluids and GT energy to the closest paired portal within 512 m.");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
                 translations.put(
                     "block.gt6modern.stone_layer_indicator_rock",
@@ -3192,6 +3193,7 @@ public final class StarterTranslations {
                 translations.put("machine.gt6modern.boiler_bronze", "青铜蒸汽锅炉");
                 translations.put("message.gt6modern.solid_bronze.fuel_hint", "燃料：煤炭、木炭。正面投入并点火，保持进气畅通并清理灰烬。");
                 translations.put("message.gt6modern.boiler_bronze.status", "水：%1$s / 4000 L；蒸汽：%2$s / 480000 L。驱动粉碎机时先停蒸汽机蓄压，接近 460000 L 后开机；满压会爆炸！");
+                translations.put("message.gt6modern.portal.activated", "传送门已激活！它会把物品、流体和 GT 能量中继到 512 米内最近的配对传送门。");
                 // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",

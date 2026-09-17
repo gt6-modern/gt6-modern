@@ -72,6 +72,8 @@ public final class MachineBlockEntity extends BlockEntity {
 
     /** P12-E09 S3: multiblock controller runtime for machines with a mapped structure. */
     private MultiblockControllerRuntime multiblockController;
+    /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
+    private PortalRuntime portal;
     /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
     private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
     /**
@@ -140,6 +142,7 @@ public final class MachineBlockEntity extends BlockEntity {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
         this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
+        this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
@@ -207,6 +210,19 @@ public final class MachineBlockEntity extends BlockEntity {
         }
     }
 
+    /** P12-E08 S3: exposed portal runtime, or null for non-portal machines. */
+    public PortalRuntime portal() {
+        return portal;
+    }
+
+    /**
+     * P12-E08 S3: server-authoritative diamond activation (legacy
+     * {@code onBlockActivated2}); callers consume the diamond.
+     */
+    public boolean activatePortalByPlayer(boolean holdingDiamond) {
+        return portal != null && portal.activateByPlayer(holdingDiamond);
+    }
+
     public MachineCatalogEntry entry() {
         return entry;
     }
@@ -228,6 +244,13 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IItemHandler itemHandler(Direction side) {
+        // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
+        if (portal != null) {
+            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
+            return target == null ? null
+                : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    target.pos(), target.side());
+        }
         // P12-E09 S4: legacy unformed multiblocks accept nothing.
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.items(side, facing());
@@ -246,6 +269,13 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        // P12-E08 S3: legacy portals relay sided fluid access to the paired portal's neighbour.
+        if (portal != null) {
+            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
+            return target == null ? null
+                : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    target.pos(), target.side());
+        }
         // P12-E09 S4: legacy unformed multiblocks accept nothing.
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.fluids(side);
@@ -271,6 +301,13 @@ public final class MachineBlockEntity extends BlockEntity {
      * (ISSUE-178); rows without a mask keep the six-sided placeholder.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        // P12-E08 S3: legacy portals relay sided GT energy access to the paired portal's neighbour.
+        if (portal != null) {
+            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
+            return target == null ? null
+                : target.level().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                    target.pos(), target.side());
+        }
         if (survivalSteam != null) return survivalSteam.energy();
         if (basicProcessing != null) {
             if (side != null && !MachineEnergySides.sideAllowed(
@@ -459,6 +496,12 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (portal != null) {
+            // P12-E08 S3: legacy portals register on the first active tick and
+            // re-evaluate their target periodically (aTimer % 100 == 5).
+            portal.tickServer(level, getBlockPos(), observedServerTicks);
+            return;
+        }
         if (multiblockController != null) {
             // Legacy TileEntityBase10MultiBlockBase: check on the first tick, then every 600.
             if (observedServerTicks == 1 || observedServerTicks % 600 == 5) {
@@ -726,6 +769,10 @@ public final class MachineBlockEntity extends BlockEntity {
             sensorTag.putInt("set_point", sensor.state().setPoint());
             machine.put("sensor", sensorTag);
         }
+        // P12-E08 S3: persist the portal activation flag; pairing is rebuilt at runtime.
+        if (portal != null) {
+            machine.put("portal", portal.save());
+        }
         // P12-E09 S3: persist the multiblock controller's formed state.
         if (multiblockController != null) {
             machine.put("multiblock", multiblockController.save());
@@ -824,6 +871,14 @@ public final class MachineBlockEntity extends BlockEntity {
                 );
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E08 S3: restore the portal activation flag (fail closed to inactive).
+        if (portal != null && machine.contains("portal", Tag.TAG_COMPOUND)) {
+            try {
+                portal.load(machine.getCompound("portal"));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt portal state for {}: {}", entry.id(), exception.getMessage());
             }
         }
         // P12-E09 S3: restore formed state; corrupt payloads fail closed to UNFORMED.

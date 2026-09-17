@@ -14912,6 +14912,7 @@
   "message.gt6modern.pipeline.no_target": "没有已加载的目标",
   "message.gt6modern.pipeline.sender": "发送端坐标：X %s，Y %s，Z %s",
   "message.gt6modern.pipeline.target_hint": "目标应在：X %s，Y %s，Z %s",
+  "message.gt6modern.portal.activated": "传送门已激活！它会把物品、流体和 GT 能量中继到 512 米内最近的配对传送门。",
   "message.gt6modern.solid_bronze.fuel_hint": "燃料：煤炭、木炭。正面投入并点火，保持进气畅通并清理灰烬。",
   "message.gt6modern.steam_engine.cannot_accept_steam": "蒸汽机当前无法接收蒸汽。",
   "message.gt6modern.steam_engine.rear_input_only": "蒸汽只能从蒸汽机背面输入。",
