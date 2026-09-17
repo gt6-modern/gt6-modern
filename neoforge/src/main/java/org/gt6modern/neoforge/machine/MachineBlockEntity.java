@@ -72,6 +72,10 @@ public final class MachineBlockEntity extends BlockEntity {
 
     /** P12-E09 S3: multiblock controller runtime for machines with a mapped structure. */
     private MultiblockControllerRuntime multiblockController;
+    /** P12-E09 S5: formed-only energy interface for controllers without a processing runtime. */
+    private MultiblockEnergyRuntime multiblockEnergy;
+    /** P12-E09 S5: formed-only shared hatch inventory for controllers without a processing runtime. */
+    private MultiblockInventoryRuntime multiblockInventory;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
     private PortalRuntime portal;
     /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
@@ -208,6 +212,14 @@ public final class MachineBlockEntity extends BlockEntity {
             this.visualStateSource = () -> multiblockController.formedState().formed()
                 ? MachineVisualState.ACTIVE : MachineVisualState.IDLE;
         }
+        // P12-E09 S5: controllers without their own processing runtime (MULTIBLOCK_ENERGY
+        // / MULTIBLOCK_STORAGE shapes) still need the formed-only energy interface and the
+        // shared hatch inventory (legacy parts delegate storage to the controller).
+        if (this.multiblockController != null && basicProcessing == null) {
+            this.multiblockEnergy = new MultiblockEnergyRuntime(buffer, nativeHandler,
+                () -> multiblockController.formedState().formed());
+            this.multiblockInventory = new MultiblockInventoryRuntime(this::setChanged);
+        }
     }
 
     /** P12-E08 S3: exposed portal runtime, or null for non-portal machines. */
@@ -255,6 +267,12 @@ public final class MachineBlockEntity extends BlockEntity {
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.items(side, facing());
         if (basicProcessing == null) {
+            // P12-E09 S5: formed controllers without a processing runtime expose the
+            // shared hatch inventory instead (legacy part → controller delegation).
+            if (multiblockController != null && multiblockInventory != null) {
+                return side == Direction.DOWN
+                    ? multiblockInventory.outputView() : multiblockInventory.inputView();
+            }
             return null;
         }
         // ISSUE-184: null side = context-free probe, skips the cover filter.
@@ -309,6 +327,14 @@ public final class MachineBlockEntity extends BlockEntity {
                     target.pos(), target.side());
         }
         if (survivalSteam != null) return survivalSteam.energy();
+        // P12-E09 S5: unformed multiblocks accept no energy (extends the S4 item/fluid
+        // invariant to the energy boundary).
+        if (multiblockController != null && !multiblockController.formedState().formed()) return null;
+        // P12-E09 S5: formed controllers without a processing runtime expose the
+        // shared multiblock energy interface on every side.
+        if (multiblockController != null && basicProcessing == null) {
+            return multiblockEnergy == null ? null : multiblockEnergy.handler();
+        }
         if (basicProcessing != null) {
             if (side != null && !MachineEnergySides.sideAllowed(
                 MachineEnergySides.parseLegacyMask(entry.energyAcceptedSides()),
@@ -397,6 +423,21 @@ public final class MachineBlockEntity extends BlockEntity {
     void recheckMultiblock(org.gt6modern.core.multiblock.MultiblockFormationCheck.Probe probe) {
         if (multiblockController != null) {
             multiblockController.recheck(probe, getBlockPos(), facing());
+        }
+    }
+
+    /**
+     * P12-E09 S5 test hook: install a controller runtime from an explicit definition
+     * (future structures map by catalog row; tests attach one directly).
+     */
+    void attachMultiblockControllerForTest(
+        org.gt6modern.core.multiblock.MultiblockStructureDefinition definition) {
+        if (multiblockController != null) return;
+        this.multiblockController = new MultiblockControllerRuntime(definition, this::setChanged);
+        if (basicProcessing == null) {
+            this.multiblockEnergy = new MultiblockEnergyRuntime(buffer, nativeHandler,
+                () -> multiblockController.formedState().formed());
+            this.multiblockInventory = new MultiblockInventoryRuntime(this::setChanged);
         }
     }
 
@@ -514,6 +555,12 @@ public final class MachineBlockEntity extends BlockEntity {
                     FluidProcessingRecipeManager.instance().index()
                 );
             }
+            // P12-E09 S5: formed energy/storage controllers emit their production through
+            // the same generic shell path (probe/commit, overflow returned).
+            if (basicProcessing == null && multiblockEnergy != null
+                    && multiblockController.formedState().formed()) {
+                tickEnergyEmission(level);
+            }
             return;
         }
         if (sensor != null) {
@@ -538,9 +585,15 @@ public final class MachineBlockEntity extends BlockEntity {
             tickSolar(level);
             return;
         }
+        tickEnergyEmission(level);
+    }
+
+    /**
+     * Generic catalog-shell emission: probes neighbour demand, produces one tick of
+     * production and commits it; any probe/commit race shortfall is returned.
+     */
+    private void tickEnergyEmission(Level level) {
         EnergyMachineSnapshot before = energy.snapshot();
-        // fuelAvailable is intentionally constant: catalog machines have no fuel inventory
-        // wired yet, so every tick is treated as fueled (placeholder semantics).
         java.util.List<Gt6EnergyHandler> neighbors = receivers(level);
         long demand = probeDemand(neighbors, energyType(entry.energyEmitted()));
         EnergyTickResult result = energy.tick(true, demand);
@@ -777,6 +830,10 @@ public final class MachineBlockEntity extends BlockEntity {
         if (multiblockController != null) {
             machine.put("multiblock", multiblockController.save());
         }
+        // P12-E09 S5: persist the shared hatch inventory (energy rides the generic payload).
+        if (multiblockInventory != null) {
+            machine.put("multiblock_inventory", multiblockInventory.save(registries));
+        }
         // ISSUE-178 S1c: persist cover attachment side assignments.
         if (!sideAttachments.attachments().isEmpty()) {
             net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
@@ -887,6 +944,16 @@ public final class MachineBlockEntity extends BlockEntity {
                 multiblockController.load(machine.getCompound("multiblock"));
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Skipping corrupt multiblock state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E09 S5: restore the shared hatch inventory; corrupt payloads fail closed to empty.
+        if (multiblockInventory != null && machine.contains("multiblock_inventory", Tag.TAG_COMPOUND)) {
+            try {
+                multiblockInventory.load(machine.getCompound("multiblock_inventory"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt multiblock inventory for {}: {}",
+                    entry.id(), exception.getMessage());
+                multiblockInventory.setSize(MultiblockInventoryRuntime.SLOT_COUNT);
             }
         }
         // ISSUE-178 S1c: restore cover attachment side assignments.
