@@ -33,9 +33,11 @@ class ChemFluidRecipeBatchTest {
 
     @Test
     void generatedCatalogContainsTheReviewedChemFoodAndPotionsFluidSlices() {
-        // 23 chemistry/fluid + 99 T128 Potions + 1 T128 Food L742 reviewed fluid recipes.
-        assertEquals(123, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(124, StarterFluidProcessingRecipes.all().size());
+        // Preserve the original 23 chemistry + 99 Potions + Food L742 slice
+        // independently from F05's 123 newly reviewed fluid-only rows.
+        assertEquals(123, originalReviewedSlice().size());
+        assertEquals(246, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(330, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -58,6 +60,8 @@ class ChemFluidRecipeBatchTest {
             if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.SMELTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.DRYING)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.DISTILLERY)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.MELTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.STEAM_CRACKING)) {
                 assertEquals(StarterEnergyTypes.HEAT, recipe.requiredEnergy().energyType());
             } else if (recipe.recipeMapId().equals(StarterRecipeMaps.CENTRIFUGE)) {
@@ -322,7 +326,7 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(124, index.size());
+        assertEquals(330, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));
@@ -335,11 +339,20 @@ class ChemFluidRecipeBatchTest {
             .orElseThrow();
     }
 
+    private static List<FluidProcessingRecipe> originalReviewedSlice() {
+        return GeneratedReviewedFluidProcessingRecipes.all().stream()
+            .filter(recipe -> !recipe.id().value().path().contains("/f05_"))
+            .toList();
+    }
+
     private static FluidId id(String path) {
         return FluidId.gt6Modern(path);
     }
 
     private static void assertKnownFluid(FluidId fluidId, FluidProcessingRecipe recipe) {
+        if (fluidId.equals(FluidId.parse("minecraft:water"))) {
+            return;
+        }
         assertTrue(
             FLUIDS.get(fluidId).isPresent(),
             "fluid missing from the complete T127C catalog: " + fluidId

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "gt6modern:material_id": "gt6modern:lithium_6"
+    },
+    "items": "gt6modern:form_raw_ore_chunk",
+    "strict": false
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:lithium_6"
+    },
+    "count": 3,
+    "id": "gt6modern:form_nugget"
+  }
+}

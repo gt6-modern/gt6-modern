@@ -40,13 +40,14 @@ import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 
 /** NeoForge transaction coordinator shared by every basic-processing catalog row. */
 public final class BasicProcessingMachineRuntime {
-    private static final int PERSISTENCE_SCHEMA_VERSION = 2;
+    private static final int PERSISTENCE_SCHEMA_VERSION = 3;
     private static final long ENERGY_BUFFER_TICKS = 600;
     private static final String SCHEMA = "schema_version";
     private static final String INVENTORY = "inventory";
     private static final String FLUIDS = "fluids";
     private static final String PROCESSING = "processing";
     private static final String RECIPE_SELECTOR = "recipe_selector";
+    private static final String UNIVERSAL_PENDING = "universal_pending_items";
 
     private final BasicProcessingConfig config;
     private final Function<ItemStack, Optional<MaterialFormStack>> itemInputAdapter;
@@ -61,6 +62,8 @@ public final class BasicProcessingMachineRuntime {
     private final Gt6EnergyHandler nativeEnergyHandler;
     private BasicProcessingRuntime processing = new BasicProcessingRuntime();
     private int recipeSelector;
+    private final ItemStackRecipeAdapter universalAdapter = new ItemStackRecipeAdapter();
+    private List<org.gt6modern.core.recipe.RecipeItemStack> universalPending = List.of();
 
     public BasicProcessingMachineRuntime(MachineCatalogEntry entry, Runnable changeListener) {
         this(
@@ -151,6 +154,67 @@ public final class BasicProcessingMachineRuntime {
         return tick(recipes, new FluidRecipeIndex(List.of()));
     }
 
+    /** Actual-item universal production entry; legacy overloads retain their existing contracts. */
+    public BasicProcessingTickResult tick(org.gt6modern.core.recipe.UniversalRecipeIndex recipes,
+            HolderLookup.Provider registries) {
+        Objects.requireNonNull(recipes);
+        Objects.requireNonNull(registries);
+        inventory.bindUniversalAdmission(stack -> universalAdapter.toRecipeInput(stack,registries)
+            .filter(item->recipes.containsInput(config.recipeMapId(),item)).isPresent());
+        var before=processing.state();
+        long energyBefore=energyBuffer.storedUnits();
+        if(before.phase()==ProcessingPhase.IDLE) tryStartUniversal(recipes,registries);
+        var active=processing.state();
+        if(active.phase()==ProcessingPhase.IDLE) return processing.tick(false,true);
+        var planned=UniversalProcessingInventory.outputs(inventory,universalPending,registries);
+        boolean fits=planned.isPresent() && inventory.outputsFit(active.pendingItemOutputs())
+            && fluids.outputsFit(active.pendingFluidOutputs());
+        boolean powered=active.phase()==ProcessingPhase.OUTPUT_BLOCKED || active.energyUnitsPerTick()==0
+            || energyBuffer.consumeExact(active.energyUnitsPerTick(),false);
+        var result=processing.tick(powered,fits);
+        if(result.event()==ProcessingTickEvent.COMPLETED) {
+            if(universalPending.isEmpty()) inventory.insertOutputsExact(result.completedItemOutputs());
+            else UniversalProcessingInventory.publishOutputs(inventory,planned.orElseThrow());
+            fluids.insertOutputsExact(result.completedFluidOutputs());
+            universalPending=List.of();
+        }
+        if(!processing.state().equals(before)||energyBefore!=energyBuffer.storedUnits()) changeListener.run();
+        return result;
+    }
+
+    private void tryStartUniversal(org.gt6modern.core.recipe.UniversalRecipeIndex recipes,
+            HolderLookup.Provider registries) {
+        var actualInputs=UniversalProcessingInventory.inputs(inventory);
+        var items=UniversalProcessingInventory.semantic(actualInputs,registries);
+        var availableFluids=fluids.semanticInputs();
+        var matched=recipes.findMachineDriven(config.recipeMapId(),recipeSelector,items,availableFluids,
+            config.timeUnit()?Long.MAX_VALUE:config.maximumInputUnits());
+        if(matched.isEmpty()) return;
+        var recipe=matched.orElseThrow().recipe();
+        if(recipe.flags().needsEmptyOutput() && (!inventory.outputsEmpty()||!fluids.outputsEmpty())) return;
+        int maximum=org.gt6modern.core.machine.UniversalProcessingPlanner.maximumBatchMachineDriven(config,recipe,items,availableFluids);
+        for(int batch=maximum;batch>=1;batch--) {
+            var allocation=org.gt6modern.core.machine.UniversalProcessingPlanner.matchBatch(recipe,items,availableFluids,batch).orElseThrow();
+            var remainders=UniversalProcessingInventory.remainders(recipe,allocation.itemAllocations(),actualInputs,registries);
+            var possible=new java.util.ArrayList<>(org.gt6modern.core.machine.UniversalProcessingPlanner.potentialItemOutputs(recipe,batch));
+            possible.addAll(remainders);
+            int selectedBatch=batch;
+            var fluidOutputs=recipe.fluidOutputs().stream().map(fluid->new FluidVolume(fluid.fluidId(),
+                Math.multiplyExact(fluid.amountMb(),selectedBatch))).toList();
+            if(UniversalProcessingInventory.outputs(inventory,possible,registries).isEmpty() || !fluids.outputsFit(fluidOutputs)) continue;
+            var plan=org.gt6modern.core.machine.UniversalProcessingPlanner.planMachineDriven(config,recipe,items,availableFluids,batch,chanceRoll).orElseThrow();
+            var pending=new java.util.ArrayList<>(plan.pendingItems());
+            pending.addAll(remainders);
+            // No inventory/fluid mutation until every output, remainder and consumed slot has passed preflight.
+            if(!UniversalProcessingInventory.inputsUnchanged(inventory,actualInputs)||!fluids.semanticInputs().equals(availableFluids)) return;
+            UniversalProcessingInventory.consume(inventory,actualInputs,plan.itemAllocations());
+            fluids.consumeInputsExact(plan.work().consumedFluidInputs());
+            universalPending=List.copyOf(pending);
+            processing.start(plan.work());
+            return;
+        }
+    }
+
     public int recipeSelector() {
         return recipeSelector;
     }
@@ -167,6 +231,9 @@ public final class BasicProcessingMachineRuntime {
 
     public BasicProcessingTickResult tick(RecipeIndex recipes, FluidRecipeIndex fluidRecipes) {
         Objects.requireNonNull(recipes, "recipes");
+        if(!universalPending.isEmpty()) {
+            throw new IllegalStateException("Actual-item pending outputs require the registry-aware tick overload");
+        }
         Objects.requireNonNull(fluidRecipes, "fluidRecipes");
         BasicProcessingSnapshot before = processing.state();
         long energyBefore = energyBuffer.storedUnits();
@@ -201,12 +268,13 @@ public final class BasicProcessingMachineRuntime {
         root.put(FLUIDS, fluids.save());
         root.put(PROCESSING, BasicProcessingSnapshotNbt.write(processing.state()));
         root.putInt(RECIPE_SELECTOR, recipeSelector);
+        root.put(UNIVERSAL_PENDING,writeUniversalPending(registries));
         return root;
     }
 
     public void load(CompoundTag root, HolderLookup.Provider registries) {
         if (!root.contains(SCHEMA, Tag.TAG_INT)
-            || (root.getInt(SCHEMA) != 1
+            || (root.getInt(SCHEMA) != 1 && root.getInt(SCHEMA) != 2
                 && root.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
             || !root.contains(INVENTORY, Tag.TAG_COMPOUND)
             || !root.contains(FLUIDS, Tag.TAG_COMPOUND)
@@ -223,10 +291,43 @@ public final class BasicProcessingMachineRuntime {
         BasicProcessingSnapshot validatedProcessing = BasicProcessingSnapshotNbt.read(
             root.getCompound(PROCESSING)
         );
+        var validatedPending=root.getInt(SCHEMA)<3 ? List.<org.gt6modern.core.recipe.RecipeItemStack>of()
+            : readUniversalPending(root,registries);
+        if(!validatedPending.isEmpty() && (validatedProcessing.phase()==ProcessingPhase.IDLE
+                || !validatedProcessing.pendingItemOutputs().isEmpty()))
+            throw new IllegalArgumentException("Invalid mixed or idle universal pending state");
         inventory.deserializeNBT(registries, root.getCompound(INVENTORY));
         fluids.load(root.getCompound(FLUIDS));
         processing.restoreState(validatedProcessing);
         recipeSelector = loadedSelector;
+        universalPending=validatedPending;
+    }
+
+    private net.minecraft.nbt.ListTag writeUniversalPending(HolderLookup.Provider registries) {
+        var result=new net.minecraft.nbt.ListTag();
+        for(var pending:universalPending) {
+            var prototype=universalAdapter.toMinecraftOutput(UniversalProcessingInventory.withCount(pending,1),registries);
+            long remaining=pending.itemCount();
+            while(remaining>0) {
+                int count=Math.toIntExact(Math.min(remaining,prototype.getMaxStackSize()));
+                var actual=prototype.copyWithCount(count);
+                result.add(ItemStack.CODEC.encodeStart(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),actual).getOrThrow());
+                remaining-=count;
+            }
+        }
+        return result;
+    }
+
+    private List<org.gt6modern.core.recipe.RecipeItemStack> readUniversalPending(CompoundTag root,HolderLookup.Provider registries) {
+        if(!root.contains(UNIVERSAL_PENDING,Tag.TAG_LIST)) throw new IllegalArgumentException("Missing universal pending items");
+        var result=new java.util.ArrayList<org.gt6modern.core.recipe.RecipeItemStack>();
+        var encoded=(net.minecraft.nbt.ListTag)root.get(UNIVERSAL_PENDING);
+        for(var value:encoded) {
+            var actual=ItemStack.CODEC.parse(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE),value).getOrThrow();
+            if(actual.isEmpty()||actual.getCount()>actual.getMaxStackSize()) throw new IllegalArgumentException("Invalid pending item stack");
+            result.add(universalAdapter.toRecipeInput(actual,registries).orElseThrow());
+        }
+        return List.copyOf(result);
     }
 
     private static int readRecipeSelector(CompoundTag root) {

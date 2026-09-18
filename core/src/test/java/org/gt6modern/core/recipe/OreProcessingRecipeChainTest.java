@@ -74,13 +74,13 @@ class OreProcessingRecipeChainTest {
 
     @Test
     void completeEightMaterialChainsArePublishedWithoutInputCollisions() {
-        assertEquals(316, StarterProcessingRecipes.all().size());
+        assertEquals(364, StarterProcessingRecipes.all().size());
         for (String material : List.of(
             "bauxite", "copper", "gold", "ilmenite", "iron", "oil_shale", "rutile", "tin"
         )) {
             assertPresent("crusher/" + material + "_ore");
             assertPresent("shredder/" + material + "_crushed");
-            assertPresent("sluice/" + material + "_crushed");
+            assertPresent("sluice/" + material + "_crushed_minecraft_water");
             assertPresent("centrifuge/" + material + "_crushed_purified");
         }
 

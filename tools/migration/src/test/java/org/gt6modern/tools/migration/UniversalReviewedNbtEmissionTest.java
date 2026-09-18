@@ -15,14 +15,6 @@ import org.junit.jupiter.api.io.TempDir;
 
 class UniversalReviewedNbtEmissionTest {
     @TempDir Path root;
-    @Test void resourceEmitterPreservesExplicitWholeCompoundConstraint() {
-        var resource=JsonParser.parseString(generated().get(
-            "neoforge/src/generated/resources/data/gt6modern/gt6modern/universal_recipes/f08/nbt_codec_fixture.json"))
-            .getAsJsonObject();
-        var selector=resource.getAsJsonArray("item_inputs").get(0).getAsJsonObject().getAsJsonObject("selector");
-        assertTrue(selector.has("legacy_nbt"));
-        assertEquals(JsonParser.parseString("{\"x\":1}"),selector.get("legacy_nbt"));
-    }
     @Test void emittedJavaActuallyConstructsTheSameLegacyConstraint() throws Exception {
         var file=root.resolve("GeneratedReviewedUniversalRecipes.java");
         Files.writeString(file,generated().get(

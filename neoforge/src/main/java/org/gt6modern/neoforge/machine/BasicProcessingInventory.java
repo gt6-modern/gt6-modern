@@ -24,6 +24,7 @@ public final class BasicProcessingInventory extends ItemStackHandler {
     private final Function<ItemStack, Optional<MaterialFormStack>> inputAdapter;
     private final Function<MaterialFormStack, ItemStack> outputAdapter;
     private final Runnable changeListener;
+    private java.util.function.Predicate<ItemStack> universalAdmission;
     private final IItemHandler inputView = new RegionView(0, INPUT_SLOTS, true, false);
     private final IItemHandler outputView = new RegionView(OUTPUT_START, OUTPUT_SLOTS, false, true);
 
@@ -56,7 +57,12 @@ public final class BasicProcessingInventory extends ItemStackHandler {
 
     @Override
     public boolean isItemValid(int slot, ItemStack stack) {
-        return slot >= 0 && slot < INPUT_SLOTS && inputAdapter.apply(stack).isPresent();
+        return slot >= 0 && slot < INPUT_SLOTS && (universalAdmission == null
+            ? inputAdapter.apply(stack).isPresent() : universalAdmission.test(stack));
+    }
+
+    void bindUniversalAdmission(java.util.function.Predicate<ItemStack> admission) {
+        universalAdmission = Objects.requireNonNull(admission);
     }
 
     public void consumeInputsExact(List<MaterialFormStack> inputs) {

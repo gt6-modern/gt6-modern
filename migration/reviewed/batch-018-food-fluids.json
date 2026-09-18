@@ -1,0 +1,3787 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-018-food-fluids",
+  "kind": "fluid-processing-recipes",
+  "domain": "P12-F05 Food literal fluid-only transformations; dynamic/helper domain remains separate",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "fluidRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-614-c19-addrecipe1-c86fc68c4d19031b",
+      "modernId": "fermenter/f05_food_l614",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:potion_goldenapplejuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:potion_goldencider"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "614",
+        "legacySymbol": "RM.Fermenter.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal owned potion juices from Loader_Fluids607-610. FL.make_ on these confirmed existing fluid names has the same volume as make (FL814). Preserve 50 to 25 mB at 64 ticks, HU16, selector zero.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-615-c19-addrecipe1-e3ea36110c6d63d6",
+      "modernId": "fermenter/f05_food_l615",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:potion_idunsapplejuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:potion_notchesbrew"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "615",
+        "legacySymbol": "RM.Fermenter.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal owned potion juices from Loader_Fluids607-610. FL.make_ on these confirmed existing fluid names has the same volume as make (FL814). Preserve 50 to 25 mB at 64 ticks, HU16, selector zero.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-552-c19-addrecipe0-6ec9cc43cad7f60f",
+      "modernId": "mixer/f05_food_l552",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 100,
+          "fluid": "gt6modern:royaljelly"
+        },
+        {
+          "amountMb": 200,
+          "fluid": "gt6modern:honeydew"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 400,
+          "fluid": "gt6modern:potion_ambrosia"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "552",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-566-c19-addrecipe1-40dc637301f2d308",
+      "modernId": "distillery/f05_food_l566",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 100,
+          "fluid": "gt6modern:cactuswater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:distilled_water"
+        }
+      ],
+      "durationTicks": 80,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "566",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-568-c19-addrecipe1-db56597116b2350d",
+      "modernId": "distillery/f05_food_l568",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 4,
+          "fluid": "gt6modern:binnie_juicelemon"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:potion_alcopops"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "568",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-569-c19-addrecipe1-56ecc31b5f5a2292",
+      "modernId": "distillery/f05_food_l569",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 4,
+          "fluid": "gt6modern:binnie_juicelime"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:potion_alcopops"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "569",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-570-c19-addrecipe1-d0126d9dc4c02d1a",
+      "modernId": "distillery/f05_food_l570",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 4,
+          "fluid": "gt6modern:potatojuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:binnie_vodka"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "570",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-571-c19-addrecipe1-3e357dffa099b3ea",
+      "modernId": "distillery/f05_food_l571",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:binnie_rumwhite"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:binnie_rumdark"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "571",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-572-c19-addrecipe1-cca645b09aeee7c1",
+      "modernId": "distillery/f05_food_l572",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:short_mead"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:mead"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "572",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-573-c19-addrecipe1-b3c4aab91ccca877",
+      "modernId": "distillery/f05_food_l573",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:binnie_vodka"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:binnie_vodka"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "573",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-574-c19-addrecipe1-360e9147a2b0cd02",
+      "modernId": "distillery/f05_food_l574",
+      "recipeMap": "distillery",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 2,
+          "fluid": "gt6modern:binnie_rumdark"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:binnie_rumdark"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "574",
+        "legacySymbol": "RM.Distillery",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-605-c19-addrecipe1-ae64bdb5b972f777",
+      "modernId": "fermenter/f05_food_l605",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:milk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:spoiledmilk"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "605",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-606-c19-addrecipe1-7105108f17bc3175",
+      "modernId": "fermenter/f05_food_l606",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grcmilk_milk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:spoiledmilk"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "606",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-607-c19-addrecipe1-80243bee03c51f3b",
+      "modernId": "fermenter/f05_food_l607",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:honeydew"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:short_mead"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "607",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-608-c19-addrecipe1-fabad1ba3924d6d3",
+      "modernId": "fermenter/f05_food_l608",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicepear"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_ciderapple"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "608",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-609-c19-addrecipe1-8349daf50e670a22",
+      "modernId": "fermenter/f05_food_l609",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicepeach"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_ciderapple"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "609",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-610-c19-addrecipe1-cda4066db495d2e4",
+      "modernId": "fermenter/f05_food_l610",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicepineapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_winepineapple"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "610",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-611-c19-addrecipe1-c795276959fd491a",
+      "modernId": "fermenter/f05_food_l611",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_ciderapple"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "611",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-612-c19-addrecipe1-6df8d9c3418df8df",
+      "modernId": "fermenter/f05_food_l612",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grc_applecider0"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_ciderapple"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "612",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-613-c19-addrecipe1-83195ad32465ba9b",
+      "modernId": "fermenter/f05_food_l613",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_ciderapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:applevinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "613",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-616-c19-addrecipe1-e47f0de3b1dc61d1",
+      "modernId": "fermenter/f05_food_l616",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:ricewater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:potion_sake"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "616",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-617-c19-addrecipe1-5e43044ff8884c68",
+      "modernId": "fermenter/f05_food_l617",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_mashwheat"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_whiskeywheat"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "617",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-618-c19-addrecipe1-733e9265715fc4ae",
+      "modernId": "fermenter/f05_food_l618",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_whiskeywheat"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:glenmckenner"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "618",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-619-c19-addrecipe1-171d23c71a7e13da",
+      "modernId": "fermenter/f05_food_l619",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:wheathopsmash"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:beer"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "619",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-620-c19-addrecipe1-0b404f8e40b4a943",
+      "modernId": "fermenter/f05_food_l620",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:hopsmash"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:darkbeer"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "620",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-621-c19-addrecipe1-c75d5494b7af1b81",
+      "modernId": "fermenter/f05_food_l621",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:darkbeer"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:potion_dragonblood"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "621",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-622-c19-addrecipe1-b9c56aa773a83c50",
+      "modernId": "fermenter/f05_food_l622",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:reedwater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_rumwhite"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "622",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-623-c19-addrecipe1-833b1249f7e0d8cb",
+      "modernId": "fermenter/f05_food_l623",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_rumwhite"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:canevinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "623",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-624-c19-addrecipe1-57c34f6c9cb254c1",
+      "modernId": "fermenter/f05_food_l624",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_rumdark"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:canevinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "624",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-625-c19-addrecipe1-fbcade8946774d37",
+      "modernId": "fermenter/f05_food_l625",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:potion_sake"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:ricevinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "625",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-626-c19-addrecipe1-a439bc3f7fcb8d4e",
+      "modernId": "fermenter/f05_food_l626",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_winered"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:vinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "626",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-627-c19-addrecipe1-a372ce08e7162dff",
+      "modernId": "fermenter/f05_food_l627",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_winewhite"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:vinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "627",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-628-c19-addrecipe1-e90ffc3b1e9036f0",
+      "modernId": "fermenter/f05_food_l628",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:vinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "628",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-629-c19-addrecipe1-5246c17bd6f92d53",
+      "modernId": "fermenter/f05_food_l629",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:ricardosanchez"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 10,
+          "fluid": "gt6modern:vinegar"
+        }
+      ],
+      "durationTicks": 128,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "629",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-630-c19-addrecipe1-fb74e4650f23e5d1",
+      "modernId": "fermenter/f05_food_l630",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juiceredgrape"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_winered"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "630",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-631-c19-addrecipe1-ba1abae7bac8fbc5",
+      "modernId": "fermenter/f05_food_l631",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicewhitegrape"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:binnie_winewhite"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "631",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-632-c19-addrecipe1-8d87e0206099ed9a",
+      "modernId": "fermenter/f05_food_l632",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grapejuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "632",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-633-c19-addrecipe1-bc4efdcd98732373",
+      "modernId": "fermenter/f05_food_l633",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grc_grapewine0"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:ricardosanchez"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "633",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-634-c19-addrecipe1-92f2183bcb21eca0",
+      "modernId": "fermenter/f05_food_l634",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juiceapricot"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "634",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-635-c19-addrecipe1-bafd614f83a04e05",
+      "modernId": "fermenter/f05_food_l635",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicebanana"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "635",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-636-c19-addrecipe1-72843bef797e5520",
+      "modernId": "fermenter/f05_food_l636",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicecarrot"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "636",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-637-c19-addrecipe1-436fc27ec74eccf6",
+      "modernId": "fermenter/f05_food_l637",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicecherry"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "637",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-638-c19-addrecipe1-7914a5c9d321b88b",
+      "modernId": "fermenter/f05_food_l638",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicelemon"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:limoncello"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "638",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-639-c19-addrecipe1-7372dcc6f216e68e",
+      "modernId": "fermenter/f05_food_l639",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicelime"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:limoncello"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "639",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-640-c19-addrecipe1-1c4291fe1500b3cc",
+      "modernId": "fermenter/f05_food_l640",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juiceorange"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:limoncello"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "640",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-641-c19-addrecipe1-64ba1f6804efe5f1",
+      "modernId": "fermenter/f05_food_l641",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:kiwijuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:limoncello"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "641",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-642-c19-addrecipe1-c3acdfcfd01e249c",
+      "modernId": "fermenter/f05_food_l642",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicecranberry"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "642",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-643-c19-addrecipe1-bbfe009ebd86ebca",
+      "modernId": "fermenter/f05_food_l643",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juiceelderberry"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "643",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-644-c19-addrecipe1-15029ba3729623e8",
+      "modernId": "fermenter/f05_food_l644",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juiceplum"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "644",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-645-c19-addrecipe1-8513ac219e3d8457",
+      "modernId": "fermenter/f05_food_l645",
+      "recipeMap": "fermenter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_juicetomato"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 25,
+          "fluid": "gt6modern:wine"
+        }
+      ],
+      "durationTicks": 64,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "645",
+        "legacySymbol": "RM.Fermenter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Fermenter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-658-c23-addrecipe0-ca7c6783703ceae6",
+      "modernId": "drying/f05_food_l658",
+      "recipeMap": "drying",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 200,
+          "fluid": "gt6modern:cactuswater"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:distilled_water"
+        }
+      ],
+      "durationTicks": 100,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "658",
+        "legacySymbol": "RM.Drying",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Drying)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-660-c23-addrecipe0-f8ec30238b59d6d7",
+      "modernId": "centrifuge/f05_food_l660",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:milk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grcmilk_cream"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "kinetic_rotation",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "660",
+        "legacySymbol": "RM.Centrifuge",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-661-c23-addrecipe0-e35845204f7bac30",
+      "modernId": "centrifuge/f05_food_l661",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grcmilk_milk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grcmilk_cream"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "kinetic_rotation",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "661",
+        "legacySymbol": "RM.Centrifuge",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-662-c23-addrecipe0-d5569feb0767f509",
+      "modernId": "centrifuge/f05_food_l662",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:soymilk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:grcmilk_cream"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "kinetic_rotation",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "662",
+        "legacySymbol": "RM.Centrifuge",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-663-c23-addrecipe0-23da79e22e338cc4",
+      "modernId": "centrifuge/f05_food_l663",
+      "recipeMap": "centrifuge",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:coconutmilk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:coconutcream"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "kinetic_rotation",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "663",
+        "legacySymbol": "RM.Centrifuge",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-699-c23-addrecipe0-4f7a7cef0da8ac10",
+      "modernId": "melter/f05_food_l699",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:sunflower_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "699",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-700-c23-addrecipe0-64edb76e24d278d3",
+      "modernId": "melter/f05_food_l700",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:binnie_juiceolive"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "700",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-701-c23-addrecipe0-0ac8bd372af67a24",
+      "modernId": "melter/f05_food_l701",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:nut_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "701",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-702-c23-addrecipe0-b851768f88c0bc0b",
+      "modernId": "melter/f05_food_l702",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hemp_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "702",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-703-c23-addrecipe0-901317a0f74b4a33",
+      "modernId": "melter/f05_food_l703",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:lin_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "703",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-704-c23-addrecipe0-6c30b4eff9378bc3",
+      "modernId": "melter/f05_food_l704",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:seed_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "704",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-705-c23-addrecipe0-726f56071e2b24e6",
+      "modernId": "melter/f05_food_l705",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:fish_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "705",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-706-c23-addrecipe0-4e7370a91dd63f77",
+      "modernId": "melter/f05_food_l706",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:whale_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "706",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-707-c23-addrecipe0-78e3cf6b9207bc27",
+      "modernId": "melter/f05_food_l707",
+      "recipeMap": "melter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:ice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "707",
+        "legacySymbol": "RM.Melter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Melter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-709-c23-addrecipe0-eb92afe370980512",
+      "modernId": "smelter/f05_food_l709",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:sunflower_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "709",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-710-c23-addrecipe0-82dbedbbcfaf3f1e",
+      "modernId": "smelter/f05_food_l710",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:binnie_juiceolive"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "710",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-711-c23-addrecipe0-44c0fa6e1bb0c0a6",
+      "modernId": "smelter/f05_food_l711",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:nut_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "711",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-712-c23-addrecipe0-fb65b31b5adcda3a",
+      "modernId": "smelter/f05_food_l712",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hemp_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "712",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-713-c23-addrecipe0-1f6ca503a7f2cc5e",
+      "modernId": "smelter/f05_food_l713",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:lin_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "713",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-714-c23-addrecipe0-5455fe46123a5319",
+      "modernId": "smelter/f05_food_l714",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:seed_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "714",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-715-c23-addrecipe0-3c1327c9493abcd9",
+      "modernId": "smelter/f05_food_l715",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:fish_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "715",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-716-c23-addrecipe0-a8a590f0798f7443",
+      "modernId": "smelter/f05_food_l716",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:whale_oil"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:hotfryingoil"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "716",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-717-c23-addrecipe0-244148d802f250a5",
+      "modernId": "smelter/f05_food_l717",
+      "recipeMap": "smelter",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 1,
+          "fluid": "gt6modern:ice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 1,
+          "fluid": "minecraft:water"
+        }
+      ],
+      "durationTicks": 1,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "717",
+        "legacySymbol": "RM.Smelter",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Smelter)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-727-c23-addrecipe0-27aaee00daf2842e",
+      "modernId": "mixer/f05_food_l727",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_mashwheat"
+        },
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:hopsmash"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 100,
+          "fluid": "gt6modern:wheathopsmash"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "727",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-739-c23-addrecipe0-8d502028d5495e02",
+      "modernId": "mixer/f05_food_l739",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:potion_lemonade"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_vodka"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:potion_leninade"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "739",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-740-c23-addrecipe0-cf6066223534250e",
+      "modernId": "mixer/f05_food_l740",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 150,
+          "fluid": "gt6modern:binnie_juicepineapple"
+        },
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:coconutcream"
+        },
+        {
+          "amountMb": 50,
+          "fluid": "gt6modern:binnie_rumwhite"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:pina_colada"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "740",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-743-c23-addrecipe0-45cfdb58b4fdbcf5",
+      "modernId": "mixer/f05_food_l743",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:potion_darkcoffee"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grcmilk_milk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:potion_coffee"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "743",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-744-c23-addrecipe0-1f0ddc61809123cc",
+      "modernId": "mixer/f05_food_l744",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:potion_darkcoffee"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:soymilk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:potion_coffee"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "744",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-779-c23-addrecipe0-b052590ee3524efc",
+      "modernId": "mixer/f05_food_l779",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceplum"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "779",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-780-c23-addrecipe0-94b732297584065e",
+      "modernId": "mixer/f05_food_l780",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicewhitegrape"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "780",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-781-c23-addrecipe0-b696769bb9d1da55",
+      "modernId": "mixer/f05_food_l781",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grapejuice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "781",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-782-c23-addrecipe0-49496b48654407a4",
+      "modernId": "mixer/f05_food_l782",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceredgrape"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "782",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-783-c23-addrecipe0-7d944afc98602bc2",
+      "modernId": "mixer/f05_food_l783",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grc_grapewine0"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "783",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-784-c23-addrecipe0-eead244aee2a83e9",
+      "modernId": "mixer/f05_food_l784",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicewhitegrape"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceplum"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "784",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-785-c23-addrecipe0-358070001ec92627",
+      "modernId": "mixer/f05_food_l785",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grapejuice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceplum"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "785",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-786-c23-addrecipe0-43363a3c67a57fb7",
+      "modernId": "mixer/f05_food_l786",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceredgrape"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceplum"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "786",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-787-c23-addrecipe0-ebe27d7f6f7b70cc",
+      "modernId": "mixer/f05_food_l787",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grc_grapewine0"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceplum"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_laxative"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "787",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-789-c23-addrecipe0-ad50e6e3cd9dc4d0",
+      "modernId": "mixer/f05_food_l789",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:rainbowsap"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:potion_ambrosia"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:medicine_heal"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "789",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-792-c23-addrecipe0-11d5bd51726c0b8d",
+      "modernId": "mixer/f05_food_l792",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:juice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:fruitsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "792",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-793-c23-addrecipe0-d7113985014ff1cb",
+      "modernId": "mixer/f05_food_l793",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicepineapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:pineapplesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "793",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-794-c23-addrecipe0-d697b74158edcb5d",
+      "modernId": "mixer/f05_food_l794",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapple"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:applesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "794",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-795-c23-addrecipe0-80d0b955874acc27",
+      "modernId": "mixer/f05_food_l795",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grc_applecider0"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:applesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "795",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-796-c23-addrecipe0-a84d6c197cf0406c",
+      "modernId": "mixer/f05_food_l796",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceapricot"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:apricotsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "796",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-797-c23-addrecipe0-4699ce9a2d25d6df",
+      "modernId": "mixer/f05_food_l797",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicebanana"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:bananasmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "797",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-798-c23-addrecipe0-900f60ef13750ff2",
+      "modernId": "mixer/f05_food_l798",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:blackberryjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:blackberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "798",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-799-c23-addrecipe0-ecc374ef143fc456",
+      "modernId": "mixer/f05_food_l799",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:blueberryjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:blueberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "799",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-800-c23-addrecipe0-565e99b28afa2842",
+      "modernId": "mixer/f05_food_l800",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicecherry"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:cherrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "800",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-801-c23-addrecipe0-98b613d7478fded4",
+      "modernId": "mixer/f05_food_l801",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicecranberry"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:cranberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "801",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-802-c23-addrecipe0-c26e521d47ac9848",
+      "modernId": "mixer/f05_food_l802",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:currantjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:currantsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "802",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-803-c23-addrecipe0-5e8ad61090d4b53b",
+      "modernId": "mixer/f05_food_l803",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceelderberry"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:elderberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "803",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-804-c23-addrecipe0-cdd3f64367c59f38",
+      "modernId": "mixer/f05_food_l804",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:gooseberryjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:gooseberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "804",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-805-c23-addrecipe0-28584a9239c9d1f2",
+      "modernId": "mixer/f05_food_l805",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceredgrape"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:redgrapesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "805",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-806-c23-addrecipe0-c452ae38a2bb97f5",
+      "modernId": "mixer/f05_food_l806",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicewhitegrape"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:whitegrapesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "806",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-807-c23-addrecipe0-f5c322d007b01dfe",
+      "modernId": "mixer/f05_food_l807",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grapejuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:grapesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "807",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-808-c23-addrecipe0-75a03082b8902a2f",
+      "modernId": "mixer/f05_food_l808",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:grc_grapewine0"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:purplegrapesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "808",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-809-c23-addrecipe0-3fd56e50889b042d",
+      "modernId": "mixer/f05_food_l809",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicegrapefruit"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:grapefruitsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "809",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-810-c23-addrecipe0-e56489f7fd8827dd",
+      "modernId": "mixer/f05_food_l810",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:kiwijuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:kiwismoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "810",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-811-c23-addrecipe0-631319fc359c2bf1",
+      "modernId": "mixer/f05_food_l811",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicelemon"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:lemonsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "811",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-812-c23-addrecipe0-57801a25b57feeb4",
+      "modernId": "mixer/f05_food_l812",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicelime"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:limesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "812",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-813-c23-addrecipe0-14f753a4bde0e122",
+      "modernId": "mixer/f05_food_l813",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:melonjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:melonsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "813",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-814-c23-addrecipe0-dfb14a071e900f7c",
+      "modernId": "mixer/f05_food_l814",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceorange"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:orangesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "814",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-815-c23-addrecipe0-e83d4c57a752c3d8",
+      "modernId": "mixer/f05_food_l815",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:persimmonjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:persimmonsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "815",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-816-c23-addrecipe0-c921bcb32f92d742",
+      "modernId": "mixer/f05_food_l816",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicepeach"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:peachsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "816",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-817-c23-addrecipe0-91416df869dc3bab",
+      "modernId": "mixer/f05_food_l817",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juicepear"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:pearsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "817",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-818-c23-addrecipe0-4667f6ebe1f00969",
+      "modernId": "mixer/f05_food_l818",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:binnie_juiceplum"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:plumsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "818",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-819-c23-addrecipe0-8135c14ddd0df310",
+      "modernId": "mixer/f05_food_l819",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:raspberryjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:raspberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "819",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-820-c23-addrecipe0-aa2ae6ac2acb0be5",
+      "modernId": "mixer/f05_food_l820",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:strawberryjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:strawberrysmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "820",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-821-c23-addrecipe0-45a5b9c5dd12d0e0",
+      "modernId": "mixer/f05_food_l821",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:mangojuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:mangosmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "821",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-822-c23-addrecipe0-0938ff14656e845d",
+      "modernId": "mixer/f05_food_l822",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:starfruitjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:starfruitsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "822",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-823-c23-addrecipe0-5d8ac29281f837d4",
+      "modernId": "mixer/f05_food_l823",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:figjuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:figsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "823",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-824-c23-addrecipe0-13d60ed744c20f76",
+      "modernId": "mixer/f05_food_l824",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:pomegranatejuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:pomegranatesmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "824",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-825-c23-addrecipe0-ae823c675de78503",
+      "modernId": "mixer/f05_food_l825",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:papayajuice"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:papayasmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "825",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_food.java-826-c23-addrecipe0-2203423ab1ea26f0",
+      "modernId": "mixer/f05_food_l826",
+      "recipeMap": "mixer",
+      "selector": 0,
+      "fluidInputs": [
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:ice"
+        },
+        {
+          "amountMb": 125,
+          "fluid": "gt6modern:coconutmilk"
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "amountMb": 250,
+          "fluid": "gt6modern:coconutsmoothie"
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Food.java",
+        "legacyLines": "826",
+        "legacySymbol": "RM.Mixer",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Literal FL amounts and source duration/rate. Source item-free or selector-zero calls only. Fluid identities resolved against CompleteFluidCatalog and StarterFluids.WATER. Energy from actual machine catalog: Mixer EU, Centrifuge RU, other five thermal maps HU. Dynamic fluid/material expressions are excluded from this literal subset, not silently omitted from domain scope.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Mixer)"
+      }
+    }
+  ]
+}

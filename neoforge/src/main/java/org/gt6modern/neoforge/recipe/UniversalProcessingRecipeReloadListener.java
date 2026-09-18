@@ -29,8 +29,10 @@ public final class UniversalProcessingRecipeReloadListener extends SimpleJsonRes
         reload(resources);
     }
     void reload(Map<ResourceLocation, JsonElement> resources) {
+        var context = UniversalProcessingRecipeJson.context(registries);
         var decoded = resources.entrySet().stream().sorted(Map.Entry.comparingByKey())
-            .map(entry -> UniversalProcessingRecipeJson.decode(entry.getKey(), entry.getValue(), registries)).toList();
+            .map(entry -> UniversalProcessingRecipeJson.decode(
+                entry.getKey(), entry.getValue(), context)).toList();
         manager.replace(decoded, registries);
     }
 }

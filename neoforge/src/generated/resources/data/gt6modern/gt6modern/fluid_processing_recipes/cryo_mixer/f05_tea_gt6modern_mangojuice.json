@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:cryo",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 125,
+      "fluid": "gt6modern:mangojuice"
+    },
+    {
+      "amount_mb": 125,
+      "fluid": "gt6modern:sweettea"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:icetea"
+    }
+  ],
+  "recipe_map": "gt6modern:cryo_mixer",
+  "selector": 0
+}

@@ -1,0 +1,54 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:steel"
+          },
+          "items": "gt6modern:form_plate_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:knightmetal"
+          },
+          "items": "gt6modern:form_plate_double"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoric_steel"
+          },
+          "items": "gt6modern:form_plate_double"
+        }
+      ]
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "x": {
+      "tool": "craftingToolWireCutter"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "hf",
+    "xP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_10200"
+  },
+  "source": {
+    "legacyLines": "260",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L260#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

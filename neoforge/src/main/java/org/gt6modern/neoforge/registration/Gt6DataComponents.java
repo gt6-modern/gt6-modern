@@ -11,6 +11,8 @@ import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.machine.tool.ToolItemState;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateCodecs;
+import org.gt6modern.core.machine.tool.CoinItemState;
+import org.gt6modern.neoforge.machine.tool.CoinItemStateCodecs;
 
 /** Stable namespaced semantic state carried by catalog-backed ItemStacks. */
 public final class Gt6DataComponents {
@@ -33,6 +35,21 @@ public final class Gt6DataComponents {
             DataComponentType.<ToolItemState>builder()
                 .persistent(ToolItemStateCodecs.CODEC)
                 .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(ToolItemStateCodecs.CODEC))
+                .build());
+
+    public static final Supplier<DataComponentType<CoinItemState>> COIN_STATE =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("coin_state", () ->
+            DataComponentType.<CoinItemState>builder()
+                .persistent(CoinItemStateCodecs.CODEC)
+                .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(CoinItemStateCodecs.CODEC))
+                .build());
+
+    /** Legacy ItemIntegratedCircuit metadata, retained independently of each consumer's accepted range. */
+    public static final Supplier<DataComponentType<Integer>> SELECTOR_CONFIGURATION =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("selector_configuration", () ->
+            DataComponentType.<Integer>builder()
+                .persistent(Codec.intRange(0, 24))
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
                 .build());
 
     /** Immutable, codec-backed contents carried by portable catalog fluid containers. */

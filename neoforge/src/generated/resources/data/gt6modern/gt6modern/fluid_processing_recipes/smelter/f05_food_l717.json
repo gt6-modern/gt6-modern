@@ -1,0 +1,19 @@
+{
+  "duration_ticks": 1,
+  "energy_type": "gt6modern:heat",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 1,
+      "fluid": "gt6modern:ice"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 1,
+      "fluid": "minecraft:water"
+    }
+  ],
+  "recipe_map": "gt6modern:smelter",
+  "selector": 0
+}

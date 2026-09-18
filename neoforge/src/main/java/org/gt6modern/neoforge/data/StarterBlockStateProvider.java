@@ -103,6 +103,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // P12-H02 C1-second (T-H02-20): standalone blocks covered by
         // WorldBlockTextureCatalog use exact imported legacy iconsets textures.
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.block.LegacyGrassVariantBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
+                return;
+            }
             String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
             simpleBlockWithItem(
                 block.get(),

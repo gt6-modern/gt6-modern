@@ -1,0 +1,458 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-018-food-crops-potions-materials",
+  "kind": "generalized-recipes",
+  "domain": "P12-F05 Food/Potions/Crops: material-input processing; domain work remains in progress",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "materials": [],
+  "forms": [],
+  "recipes": [],
+  "fluidRecipes": [],
+  "generalizedRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-61-c16-addrecipe1-d3d21b66ec4635cc",
+      "modernId": "distillery/f05_arsenic_dust_distilled_water_to_damage",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "dust",
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,61",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dust.mat(MT.As, 1); literal fluid amounts and duration from L61; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-61-c16-addrecipe1-d3d21b66ec4635cc",
+      "modernId": "distillery/f05_arsenic_small_dust_distilled_water_to_damage",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "small_dust",
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,61",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustSmall.mat(MT.As, 4); literal fluid amounts and duration from L61; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-61-c16-addrecipe1-d3d21b66ec4635cc",
+      "modernId": "distillery/f05_arsenic_tiny_dust_distilled_water_to_damage",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "tiny_dust",
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,61",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustTiny.mat(MT.As, 9); literal fluid amounts and duration from L61; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-62-c16-addrecipe1-7b1d3d254e588c08",
+      "modernId": "distillery/f05_arsenic_dust_mundane_to_damage",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "dust",
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mundane",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,62",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dust.mat(MT.As, 1); literal fluid amounts and duration from L62; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-62-c16-addrecipe1-7b1d3d254e588c08",
+      "modernId": "distillery/f05_arsenic_small_dust_mundane_to_damage",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "small_dust",
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mundane",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,62",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustSmall.mat(MT.As, 4); literal fluid amounts and duration from L62; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-62-c16-addrecipe1-7b1d3d254e588c08",
+      "modernId": "distillery/f05_arsenic_tiny_dust_mundane_to_damage",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "tiny_dust",
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mundane",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,62",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustTiny.mat(MT.As, 9); literal fluid amounts and duration from L62; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-63-c16-addrecipe1-452874cdade4e5cb",
+      "modernId": "distillery/f05_arsenic_dust_awkward_to_poison",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "dust",
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_awkward",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,63",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dust.mat(MT.As, 1); literal fluid amounts and duration from L63; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-63-c16-addrecipe1-452874cdade4e5cb",
+      "modernId": "distillery/f05_arsenic_small_dust_awkward_to_poison",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "small_dust",
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_awkward",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,63",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustSmall.mat(MT.As, 4); literal fluid amounts and duration from L63; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-63-c16-addrecipe1-452874cdade4e5cb",
+      "modernId": "distillery/f05_arsenic_tiny_dust_awkward_to_poison",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "tiny_dust",
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_awkward",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,63",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustTiny.mat(MT.As, 9); literal fluid amounts and duration from L63; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-64-c16-addrecipe1-658f780d1a3b79e4",
+      "modernId": "distillery/f05_arsenic_dust_thick_to_damage_strong",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "dust",
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_thick",
+          "amountMb": 250
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 250
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,64",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dust.mat(MT.As, 1); literal fluid amounts and duration from L64; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-64-c16-addrecipe1-658f780d1a3b79e4",
+      "modernId": "distillery/f05_arsenic_small_dust_thick_to_damage_strong",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "small_dust",
+          "count": 4
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_thick",
+          "amountMb": 250
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 250
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,64",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustSmall.mat(MT.As, 4); literal fluid amounts and duration from L64; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-64-c16-addrecipe1-658f780d1a3b79e4",
+      "modernId": "distillery/f05_arsenic_tiny_dust_thick_to_damage_strong",
+      "recipeMap": "distillery",
+      "itemInputs": [
+        {
+          "material": "arsenic",
+          "form": "tiny_dust",
+          "count": 9
+        }
+      ],
+      "outputs": [],
+      "outputChances": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_thick",
+          "amountMb": 250
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 250
+        }
+      ],
+      "durationTicks": 16,
+      "energyType": "heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "60,64",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "L60 OP.dustTiny.mat(MT.As, 9); literal fluid amounts and duration from L64; Distillery HU binding Loader_MultiTileEntities L1398. Remote 12-family consumption RED confirmed f05-unit-red-02.",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Distillery)"
+      }
+    }
+  ]
+}

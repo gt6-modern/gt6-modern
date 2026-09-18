@@ -14,6 +14,19 @@ import org.junit.jupiter.api.Test;
 
 class GeneratedItemTagsTest {
     @Test
+    void vanillaIronIsAnExactMemberOfTheReviewedIronIngotTag() throws Exception {
+        String resource = "data/c/tags/item/ingots/iron.json";
+        try (InputStream input = getClass().getClassLoader().getResourceAsStream(resource)) {
+            if (input == null) throw new AssertionError("Missing generated Item tag: " + resource);
+            JsonArray values = JsonParser.parseReader(
+                new InputStreamReader(input, StandardCharsets.UTF_8)
+            ).getAsJsonObject().getAsJsonArray("values");
+            assertEquals(List.of("gt6modern:iron_ingot", "minecraft:iron_ingot"),
+                values.asList().stream().map(value -> value.getAsString()).toList(), resource);
+        }
+    }
+
+    @Test
     void everyCatalogEntryHasOneExactGeneratedTagValue() throws Exception {
         for (MaterialFormItemTag entry : StarterMaterialFormTags.entries()) {
             String tagPath = entry.tag().location().getPath();
@@ -30,6 +43,12 @@ class GeneratedItemTagsTest {
                     .equals(org.gt6modern.core.form.StarterMaterialForms.ORE.id());
                 var expected = new java.util.ArrayList<String>();
                 expected.add(entry.registration().itemId().toString());
+
+                boolean vanillaIronIngot = entry.registration().variant().materialId()
+                    .equals(org.gt6modern.core.material.StarterMaterials.IRON_ID)
+                    && entry.registration().variant().formId()
+                        .equals(org.gt6modern.core.form.StarterMaterialForms.INGOT.id());
+                if (vanillaIronIngot) expected.add("minecraft:iron_ingot");
 
                 if (oreTag) {
                     var family = org.gt6modern.neoforge.registration.StarterOreBlockFamilies

@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidDefinition;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.StarterFluidDefinitions;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.registry.DomainRegistry;
 
@@ -19,7 +20,14 @@ public final class FluidProcessingRecipeJson {
         // The built-in catalog is fixed across recipe reloads. Keep this mutable
         // registry private; catalog.registry() still gives callers independent copies.
         private static final DomainRegistry<FluidId, FluidDefinition> REGISTRY =
-            CompleteFluidCatalog.loadDefault().registry();
+            createRegistry();
+
+        private static DomainRegistry<FluidId, FluidDefinition> createRegistry() {
+            DomainRegistry<FluidId, FluidDefinition> registry =
+                CompleteFluidCatalog.loadDefault().registry();
+            registry.register(StarterFluidDefinitions.WATER);
+            return registry;
+        }
     }
 
     public static FluidProcessingRecipe decode(ResourceLocation id, JsonElement json) {

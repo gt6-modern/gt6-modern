@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "type": "neoforge:difference",
+      "base": {
+        "tag": "minecraft:acacia_logs"
+      },
+      "subtracted": {
+        "item": "minecraft:acacia_log"
+      }
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "minecraft:acacia_planks"
+  }
+}
