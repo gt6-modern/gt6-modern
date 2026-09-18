@@ -535,12 +535,44 @@ public final class MachineBlockEntity extends BlockEntity {
         blockEntity.syncVisualState(level);
     }
 
+    /**
+     * P12-E08 S3b: legacy portal redstone/comparator relay
+     * ({@code MultiTileEntityMiniPortal.onTickStart/onTick} L111-181): commit
+     * the staged samples first (block updates on change), then sample the own
+     * six faces into the paired portal's staged arrays — the 1-tick commit
+     * latency and the face-preserving mapping are legacy-exact.
+     */
+    private void tickPortalRedstone(Level level) {
+        if (level.isClientSide || !portal.active()) return;
+        var relay = portal.redstoneRelay();
+        if (relay != null && relay.commitTick()) {
+            setChanged();
+            level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+            level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
+        long targetNodeId = portal.targetNodeId();
+        if (targetNodeId < 0) return;
+        for (Direction face : Direction.values()) {
+            BlockPos neighbour = getBlockPos().relative(face);
+            BlockState neighbourState = level.getBlockState(neighbour);
+            // Legacy getComparatorIncoming: the neighbour's analog output,
+            // which is what a comparator on that face would read.
+            int comparator = neighbourState.hasAnalogOutputSignal()
+                ? neighbourState.getAnalogOutputSignal(level, neighbour) : 0;
+            PortalRedstoneChannels.stage(targetNodeId, face.ordinal(),
+                level.getSignal(neighbour, face), comparator);
+        }
+    }
+
     private void tickServer(Level level) {
         observedServerTicks++;
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).
             portal.tickServer(level, getBlockPos(), observedServerTicks);
+            // P12-E08 S3b: legacy redstone/comparator relay (collect on tick,
+            // commit on the next tick start with a 20-tick drop debounce).
+            tickPortalRedstone(level);
             return;
         }
         if (multiblockController != null) {

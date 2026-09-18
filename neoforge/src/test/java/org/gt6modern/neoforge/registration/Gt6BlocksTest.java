@@ -251,9 +251,9 @@ class Gt6BlocksTest {
             "assets/gt6modern/models/block/transport/electric_cable/28066.json"
         );
         assertEquals(
-            "minecraft:block/iron_block",
+            "gt6modern:block/material/metallic/wire",
             blockModel.getAsJsonObject("textures").get("all").getAsString(),
-            "block model textures.all"
+            "block model textures.all (P12-H02 C1-fourth CC0 wire shape, not the iron placeholder)"
         );
 
         com.google.gson.JsonObject itemModel = loadJson(
