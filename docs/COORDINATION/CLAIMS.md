@@ -23,6 +23,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
 | Issue #187 世界生成审计双实现契约 | codex-ten-issue187 | agent/codex/ten-issue187 | DONE 934f1c12（PR #198 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日（2 轮修后复审） | 42 项实际双 driver 契约通过，8 类变异有效捕获；focused 10 fresh、完整 test build 1432 项零失败（缓存归属见 PR 报告）；独立复审 0C/0I。无真实大世界采样；PR 等待外部审核，禁止自行合并 |
 
+## 2026-09-18 E08 portal 中继切片
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-E08 S3b portal 红石/比较器中继（关闭 D149 延后项） | dsh-captain | agent/captain/e08-portal-redstone | DONE ae6d08cf3（[PR #272](https://github.com/gt6-modern/gt6-modern/pull/272) OPEN Ready、栈叠于 #268、未合并） | 2026-09-18 | 2026-09-18 | 同日 | D151：staged/commit/20-tick 去抖逐条移植，跨维度经 node-id 注册表；analog 输出无方向为 intentional difference；顺带修复本分支 Gt6BlocksTest transport 哨兵 oracle（C1-fourth 漏更，HANDOFF 已知问题 #1 真身）；core/neoforge 测试与 ./gradlew build 全绿；等独立外部审核，不自主合并 |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
