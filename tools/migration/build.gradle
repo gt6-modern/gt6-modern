@@ -364,6 +364,10 @@ tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
     systemProperty 'gt6modern.handlerLegacyRoot', handlerRecipeLegacyRoot.get()
+    // Source-parity tests load the same FormingRuleCatalog static snapshot
+    // (~455k recipes, ~1 GiB retained) as :core; the default 512 MiB worker
+    // heap dies with OutOfMemoryError mid-suite.
+    jvmArgs '-Xmx3g'
 }
 
 tasks.register('generateRuleMaterialSource', JavaExec) {
