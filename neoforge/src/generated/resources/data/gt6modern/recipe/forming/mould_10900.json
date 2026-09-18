@@ -1,0 +1,33 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "R": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " R ",
+    "RhR",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_10900"
+  },
+  "source": {
+    "legacyLines": "364",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L364#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

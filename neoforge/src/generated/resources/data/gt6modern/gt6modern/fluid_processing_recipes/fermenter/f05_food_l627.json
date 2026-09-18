@@ -1,0 +1,19 @@
+{
+  "duration_ticks": 128,
+  "energy_type": "gt6modern:heat",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 50,
+      "fluid": "gt6modern:binnie_winewhite"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 10,
+      "fluid": "gt6modern:vinegar"
+    }
+  ],
+  "recipe_map": "gt6modern:fermenter",
+  "selector": 0
+}

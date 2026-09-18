@@ -40,13 +40,26 @@ final class UniversalReviewedRecipes {
             if (!file.startsWith("legacy-reference/") || !source.startsWith(root.resolve("legacy-reference"))
                     || !Files.isRegularFile(source)) throw new IllegalArgumentException("Invalid universal source " + file);
             String lines = text(provenance, "legacyLines");
-            if (!lines.matches("[1-9][0-9]*(?:-[1-9][0-9]*)?")) throw new IllegalArgumentException("Invalid source lines");
-            String[] bounds = lines.split("-");
-            int first = Integer.parseInt(bounds[0]), last = Integer.parseInt(bounds[bounds.length - 1]);
+            if (!lines.matches("[1-9][0-9]*(?:-[1-9][0-9]*)?(?:,[1-9][0-9]*(?:-[1-9][0-9]*)?)*")) {
+                throw new IllegalArgumentException("Invalid source lines");
+            }
             var sourceLines = Files.readAllLines(source);
-            if (last < first || last > sourceLines.size()) throw new IllegalArgumentException("Source lines out of range");
+            var selectedLineNumbers = new HashSet<Integer>();
+            var selectedSourceLines = new java.util.ArrayList<String>();
+            for (String group : lines.split(",")) {
+                String[] bounds = group.split("-");
+                int first = Integer.parseInt(bounds[0]);
+                int last = Integer.parseInt(bounds[bounds.length - 1]);
+                if (last < first || last > sourceLines.size()) {
+                    throw new IllegalArgumentException("Source lines out of range");
+                }
+                for (int line = first; line <= last; line++) {
+                    selectedLineNumbers.add(line);
+                    selectedSourceLines.add(sourceLines.get(line - 1));
+                }
+            }
             String symbol = text(provenance, "legacySymbol");
-            if (symbol.isBlank() || !String.join("\n", sourceLines.subList(first - 1, last)).contains(symbol)) {
+            if (symbol.isBlank() || !String.join("\n", selectedSourceLines).contains(symbol)) {
                 throw new IllegalArgumentException("Source symbol absent at reviewed lines: " + symbol);
             }
             var matchingKeys = new HashSet<String>();
@@ -57,7 +70,8 @@ final class UniversalReviewedRecipes {
                     var origin = entry.getAsJsonObject("source");
                     if (origin == null || !relativeSource.equals(text(origin, "path"))) continue;
                     long line = number(origin, "line");
-                    if (line >= first && line <= last && text(origin, "evidence").contains(symbol)) {
+                    if (line <= Integer.MAX_VALUE && selectedLineNumbers.contains((int) line)
+                            && text(origin, "evidence").contains(symbol)) {
                         matchingKeys.add(text(entry, "entryKey"));
                     }
                 }
@@ -144,8 +158,6 @@ final class UniversalReviewedRecipes {
             entry.addProperty("sourceEntryKey", text(row, "sourceEntryKey"));
             entry.add("legacyProvenance", row.get("legacyProvenance").deepCopy());
             provenance.add(entry);
-            files.put("neoforge/src/generated/resources/data/" + text(row, "modernId").replace(":", "/gt6modern/universal_recipes/") + ".json",
-                JSON.toJson(resource(row)) + "\n");
         }
         files.put("migration/generated/reviewed-universal-provenance.json", JSON.toJson(provenance) + "\n");
         return files;
@@ -170,7 +182,7 @@ final class UniversalReviewedRecipes {
         return switch (text(value, "kind")) {
             case "empty_slot" -> "new RecipeItemSelector.EmptySlot()";
             case "catalog_material" -> "new RecipeItemSelector.CatalogMaterial(MaterialId.parse(" + quote(id(value, "material"))
-                + "), " + quote(text(value, "form")) + ")";
+                + "), " + quote(text(value, "formPath")) + ")";
             case "material" -> "new RecipeItemSelector.Material(variant(" + quote(id(value, "material")) + ", " + quote(id(value, "form")) + "))";
             case "item" -> "new RecipeItemSelector.Item(NamespacedId.parse(" + quote(id(value, "id")) + "), " + components(value) + ", " + legacyNbt(value) + ")";
             case "tag" -> "new RecipeItemSelector.Tag(NamespacedId.parse(" + quote(id(value, "id")) + "), " + components(value) + ", " + legacyNbt(value) + ")";
@@ -212,39 +224,6 @@ final class UniversalReviewedRecipes {
     private static String fluids(JsonObject row, String key) {
         return list(array(row, key), value -> "new FluidVolume(FluidId.parse(" + quote(id(value.getAsJsonObject(), "fluid"))
             + "), " + number(value.getAsJsonObject(), "amountMb") + "L)");
-    }
-    private static JsonObject resource(JsonObject row) {
-        var result = new JsonObject();
-        result.addProperty("schema_version", 2);
-        if (row.has("selector")) result.add("selector", row.get("selector").deepCopy());
-        for (var mapping : Map.of("recipeMap", "recipe_map", "itemInputs", "item_inputs", "outputs", "outputs",
-            "outputChances", "output_chances", "fluidInputs", "fluid_inputs", "fluidOutputs", "fluid_outputs",
-            "durationTicks", "duration_ticks", "energyType", "energy_type", "energyUnitsPerTick", "energy_units_per_tick",
-            "specialValue", "special_value").entrySet()) {
-            if (row.has(mapping.getKey())) result.add(mapping.getValue(), row.get(mapping.getKey()).deepCopy());
-        }
-        for (var input : array(result, "item_inputs")) {
-            rename(input.getAsJsonObject(), "returnContainer", "return_container");
-            rename(input.getAsJsonObject().getAsJsonObject("selector"), "legacyNbt", "legacy_nbt");
-        }
-        for (var output : array(result, "outputs")) {
-            rename(output.getAsJsonObject(), "removedComponents", "removed_components");
-            rename(output.getAsJsonObject(), "materialForm", "material_form");
-        }
-        for (String side : List.of("fluid_inputs", "fluid_outputs")) {
-            for (var volume : array(result, side)) rename(volume.getAsJsonObject(), "amountMb", "amount_mb");
-        }
-        if (row.has("flags")) {
-            var flags = row.getAsJsonObject("flags").deepCopy();
-            rename(flags, "needsEmptyOutput", "needs_empty_output");
-            rename(flags, "noNBTChecks", "no_nbt_checks");
-            rename(flags, "canBeBuffered", "can_be_buffered");
-            result.add("flags", flags);
-        }
-        return canonical(result).getAsJsonObject();
-    }
-    private static void rename(JsonObject value, String oldKey, String newKey) {
-        if (value.has(oldKey)) value.add(newKey, value.remove(oldKey));
     }
     private static String list(JsonArray values, Function<JsonElement, String> mapper) {
         return "List.of(" + values.asList().stream().map(mapper).reduce((a, b) -> a + ", " + b).orElse("") + ")";

@@ -5,11 +5,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.core.worldgen.ClayPitShape;
 import org.gt6modern.core.worldgen.DecorBiomeGroup;
 import org.gt6modern.core.worldgen.DecorColumnReplacement;
 import org.gt6modern.core.worldgen.OverworldBlackSand;
@@ -28,8 +34,7 @@ import org.gt6modern.core.worldgen.StoneLayerNoise;
  * seaLevel+1 of dirt (not coarse)/gravel/sand/clay with the noise-selected
  * GT sand variant ({@code NoiseGenerator(minX/4, 360, minZ/4, 3)} via the
  * bit-identical {@link StoneLayerNoise}); the wood/gourd guard and the
- * rock pass-through of {@link DecorColumnReplacement}. The shared column
- * scan lives in {@link Gt6DecorColumnFeature} (ISSUE-183).</p>
+ * rock pass-through of {@link DecorColumnReplacement}.</p>
  *
  * <p>Intentional differences (D097): the {@code checkForMajorWorldgen}
  * yield is an empty set (no GT structures exist yet); the legacy GT
@@ -37,50 +42,90 @@ import org.gt6modern.core.worldgen.StoneLayerNoise;
  * modern ore blocks are stone/deepslate-hosted) and are dropped from the
  * target set.</p>
  */
-public final class Gt6BlackSandFeature extends Gt6DecorColumnFeature {
-    @Override
-    protected int chunkProbability() {
-        return OverworldBlackSand.PROBABILITY;
+public final class Gt6BlackSandFeature extends Feature<NoneFeatureConfiguration> {
+    public Gt6BlackSandFeature() {
+        super(NoneFeatureConfiguration.CODEC);
     }
 
     @Override
-    protected int upperOffset() {
-        return OverworldBlackSand.UPPER_OFFSET;
-    }
-
-    @Override
-    protected int lowerBoundY(int seaLevel) {
-        return seaLevel - OverworldBlackSand.LOWER_OFFSET;
-    }
-
-    @Override
-    protected int shapeOriginOffset() {
-        return OverworldBlackSand.SHAPE_ORIGIN_OFFSET;
-    }
-
-    @Override
-    protected boolean columnBiomeAllowed(Holder<Biome> biome) {
-        // Legacy L53-L57: exclude ocean/beach and swamp chunks;
-        // require a river member.
-        return !biome.is(DecorBiomeTags.of(DecorBiomeGroup.OCEAN_BEACH))
-            && !biome.is(DecorBiomeTags.of(DecorBiomeGroup.SWAMP))
-            && biome.is(DecorBiomeTags.of(DecorBiomeGroup.RIVER));
-    }
-
-    @Override
-    protected Block replacementBlock(WorldGenLevel level, ChunkPos chunk) {
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel level = context.level();
+        if (level.getLevel().dimension() != Level.OVERWORLD) {
+            return false;
+        }
+        if (context.random().nextInt(OverworldBlackSand.PROBABILITY) != 0) {
+            return false;
+        }
+        ChunkPos chunk = new ChunkPos(context.origin());
+        int seaLevel = level.getSeaLevel();
+        int upperY = seaLevel + OverworldBlackSand.UPPER_OFFSET;
+        int lowerY = seaLevel - OverworldBlackSand.LOWER_OFFSET;
         StoneLayerNoise noise = new StoneLayerNoise(level.getSeed(), 0);
         int variant = noise.index(
             chunk.getMinBlockX() / 4, 360, chunk.getMinBlockZ() / 4,
             OverworldBlackSand.SAND_VARIANTS.size()
         );
-        return org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
+        Block sand = org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
             OverworldBlackSand.SAND_VARIANTS.get(variant)
         );
+        if (sand == null) {
+            return false;
+        }
+        BlockState sandState = sand.defaultBlockState();
+        int originX = chunk.getMinBlockX() - OverworldBlackSand.SHAPE_ORIGIN_OFFSET;
+        int originZ = chunk.getMinBlockZ() - OverworldBlackSand.SHAPE_ORIGIN_OFFSET;
+        boolean replaced = false;
+        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < ClayPitShape.SIZE; i++) {
+            for (int j = 0; j < ClayPitShape.SIZE; j++) {
+                if (!ClayPitShape.contains(i, j)) {
+                    continue;
+                }
+                int x = originX + i;
+                int z = originZ + j;
+                // Modern feature chunks may only touch their own cells
+                // (the legacy pass wrote across chunk borders through the
+                // world; each chunk now claims the intersection of the
+                // 48x48 footprint with itself, D097).
+                if (x < chunk.getMinBlockX() || x > chunk.getMaxBlockX()
+                    || z < chunk.getMinBlockZ() || z > chunk.getMaxBlockZ()) {
+                    continue;
+                }
+                Holder<Biome> biome = level.getBiome(new BlockPos(x, upperY, z));
+                // Legacy L53-L57: exclude ocean/beach and swamp chunks;
+                // require a river member.
+                if (biome.is(DecorBiomeTags.of(DecorBiomeGroup.OCEAN_BEACH))
+                    || biome.is(DecorBiomeTags.of(DecorBiomeGroup.SWAMP))
+                    || !biome.is(DecorBiomeTags.of(DecorBiomeGroup.RIVER))) {
+                    continue;
+                }
+                // Classify the column top-first (upperY inclusive down to
+                // lowerY inclusive: 14 cells).
+                int cells = upperY - lowerY + 1;
+                DecorColumnReplacement.CellKind[] kinds =
+                    new DecorColumnReplacement.CellKind[cells];
+                BlockState above = level.getBlockState(
+                    target.set(x, upperY + 1, z)
+                );
+                boolean aboveWoodOrGourd = above.is(BlockTags.LOGS)
+                    || above.is(Blocks.PUMPKIN) || above.is(Blocks.MELON);
+                for (int k = 0; k < cells; k++) {
+                    target.set(x, upperY - k, z);
+                    kinds[k] = classify(level, target, sand);
+                }
+                for (int k : DecorColumnReplacement.plan(kinds, aboveWoodOrGourd)) {
+                    target.set(x, upperY - k, z);
+                    if (level.ensureCanWrite(target)
+                        && level.setBlock(target, sandState, Block.UPDATE_CLIENTS)) {
+                        replaced = true;
+                    }
+                }
+            }
+        }
+        return replaced;
     }
 
-    @Override
-    protected DecorColumnReplacement.CellKind classify(
+    private static DecorColumnReplacement.CellKind classify(
         WorldGenLevel level, BlockPos pos, Block sand
     ) {
         BlockState state = level.getBlockState(pos);

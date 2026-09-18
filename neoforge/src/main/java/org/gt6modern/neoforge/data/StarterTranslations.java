@@ -28,6 +28,9 @@ public final class StarterTranslations {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
+        translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
+            ? "温度：%1$s K" : "Temperature: %1$s K");
+        addMoldTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(
                 translationKey(registration),
@@ -41,7 +44,8 @@ public final class StarterTranslations {
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
-        addMachineVariantTranslations(translations, locale);
+        FoodCannedNameTranslations.addTo(translations, locale);
+        translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         return Collections.unmodifiableMap(translations);
     }
 
@@ -58,8 +62,6 @@ public final class StarterTranslations {
         translations.put("death.attack.gt6modern.fat", chinese
             ? "%1$s 心脏病发作了" : "%1$s got a Heart Attack");
         translations.put("death.attack.gt6modern.exploded", chinese ? "%1$s 炸开了" : "%1$s exploded");
-        translations.put("death.attack.gt6modern.bumble", chinese
-            ? "%1$s 对熊蜂过敏" : "%1$s was allergic to Bumblebees");
         translations.put("message.gt6modern.pipeline.is_target", chinese ? "此端点是接收目标" : "Is the target");
         translations.put("message.gt6modern.pipeline.has_target", chinese ? "已找到目标" : "Has target");
         translations.put("message.gt6modern.pipeline.no_target", chinese ? "没有已加载的目标" : "Has no loaded target");
@@ -74,6 +76,59 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.fluid_container.contents", chinese
             ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
         translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
+    }
+
+    private static void addMoldTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        String[][] messages = {
+            {"select_shape", "Use a Chisel to select the casting shape.", "使用凿子选择铸型。"},
+            {"produces", "Produces: %1$s", "产物：%1$s"},
+            {"auto_on", "Crucible auto-input: on", "坩埚自动输入：开启"},
+            {"auto_off", "Crucible auto-input: off", "坩埚自动输入：关闭"},
+            {"redstone_on", "Crucible auto-input requires redstone.", "坩埚自动输入需要红石信号。"},
+            {"redstone_off", "Crucible auto-input does not require redstone.", "坩埚自动输入无需红石信号。"},
+            {"reset", "Crucible auto-input: off; redstone requirement disabled.", "坩埚自动输入：关闭；红石要求已取消。"},
+            {"no_auto_direction", "No automatic input direction selected.", "尚未选择自动输入方向。"}
+        };
+        for (String[] message : messages) {
+            translations.put("message.gt6modern.mold." + message[0], message[chinese ? 2 : 1]);
+        }
+        String[][] forms = {
+            {"tool_head_builderwand", "Builder's Wand Cap", "建造魔杖端帽"},
+            {"billet", "Billet", "坯料"},
+            {"tool_head_raw_plow", "Raw Plow Head", "粗制犁头"},
+            {"stick_long", "Long Rod", "长杆"},
+            {"plate", "Plate", "板"},
+            {"casing_small", "Small Casing", "小型外壳"},
+            {"gear_gt", "Gear", "齿轮"},
+            {"gear_gt_small", "Small Gear", "小齿轮"},
+            {"ingot", "Ingot", "锭"},
+            {"tool_head_raw_axe_double", "Raw Double Axe Head", "粗制双刃斧头"},
+            {"tool_head_hammer", "Hammer Head", "锤头"},
+            {"stick", "Rod", "杆"},
+            {"tool_head_raw_chisel", "Raw Chisel Head", "粗制凿子头"},
+            {"tool_head_file", "File Head", "锉刀头"},
+            {"tool_head_raw_sword", "Raw Sword Blade", "粗制剑刃"},
+            {"tool_head_raw_hoe", "Raw Hoe Head", "粗制锄头"},
+            {"tool_head_raw_arrow", "Raw Arrow Head", "粗制箭头"},
+            {"tool_head_raw_axe", "Raw Axe Head", "粗制斧头"},
+            {"chunk_gt", "Chunk", "碎块"},
+            {"ring", "Ring", "环"},
+            {"plate_tiny", "Tiny Plate", "小型板"},
+            {"bolt", "Bolt", "螺栓"},
+            {"tool_head_raw_shovel", "Raw Shovel Head", "粗制锹头"},
+            {"tool_head_raw_spade", "Raw Spade Head", "粗制铲头"},
+            {"tool_head_raw_universal_spade", "Raw Universal Spade Head", "粗制万能铲头"},
+            {"tool_head_screwdriver", "Screwdriver Tip", "螺丝刀头"},
+            {"tool_head_raw_pickaxe", "Raw Pickaxe Head", "粗制镐头"},
+            {"tool_head_raw_saw", "Raw Saw Blade", "粗制锯片"},
+            {"tool_head_raw_sense", "Raw Scythe Blade", "粗制长柄镰刀刃"},
+            {"nugget", "Nugget", "粒"},
+            {"block_solid", "Solid Block", "固体块"}
+        };
+        for (String[] form : forms) {
+            translations.put("form.gt6modern.mold." + form[0], form[chinese ? 2 : 1]);
+        }
     }
 
     private static void addBedrockOreFloorTranslations(
@@ -2906,10 +2961,6 @@ public final class StarterTranslations {
             Map.entry("clay_brown", "棕黏土"),
             Map.entry("clay_compound", "黏土混合物"),
             Map.entry("clay_red", "红黏土"),
-            // P12-H05 S2: Neutronium (legacy MT.Neutronium, the Electric_T[10+]
-            // tier member) enters machine display names; term follows the
-            // reviewed element-style naming convention.
-            Map.entry("compat/neutronium", "中子素"),
             Map.entry("coal", "煤"),
             Map.entry("coal_coke", "焦炭"),
             Map.entry("construction_foam", "建筑泡沫"),
@@ -3239,6 +3290,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "Redstone Emitter Cover"
                 );
+                translations.put("item.gt6modern.selector_tag", "Selector Tag");
                 translations.put("item.gt6modern.item_filter_cover", "Item Filter Cover");
                 translations.put("item.gt6modern.fluid_filter_cover", "Fluid Filter Cover");
                 translations.put("item.gt6modern.cover_controller", "Cover Controller");
@@ -3406,10 +3458,6 @@ public final class StarterTranslations {
                     "GT6 Modern language resources are active."
                 );
                 addMachineTranslations(translations, locale);
-                // P12-H05 S2: the bumblebee names were only emitted for zh_cn
-                // (pre-existing drift: the committed en_us.json carried them from
-                // an older generator). Both locales need the same key set.
-                addBumbleTranslations(translations, locale);
             }
             case ZH_CN -> {
                 translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s 旋转轴");
@@ -3461,6 +3509,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "红石信号发射器覆板"
                 );
+                translations.put("item.gt6modern.selector_tag", "选择器标签");
                 translations.put("item.gt6modern.item_filter_cover", "物品过滤器覆板");
                 translations.put("item.gt6modern.fluid_filter_cover", "流体过滤器覆板");
                 translations.put("item.gt6modern.cover_controller", "覆板控制器");
@@ -3620,7 +3669,6 @@ public final class StarterTranslations {
                     "GT6 Modern 语言资源已启用。"
                 );
                 addMachineTranslations(translations, locale);
-        addBumbleTranslations(translations, locale);
             }
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         }
@@ -3673,22 +3721,7 @@ public final class StarterTranslations {
      */
     private static final MaterialCatalog T120_CATALOG = MaterialCatalog.loadDefault();
 
-    /**
-     * P12-F03: curated divergences between the modern content id and the T120
-     * catalog identity name. MT.MnO2 (id 9126) keeps its legacy oreDictionary
-     * identity "Pyrolusite" in the reviewed catalog (batch byproducts reference
-     * it), while the registered dust material uses the chemical name
-     * manganese_dioxide per the reviewed P12-F03 plan.
-     */
-    private static final Map<String, String> EN_CATALOG_NAME_DIVERGENCES = Map.of(
-        "manganese_dioxide", "Manganese Dioxide"
-    );
-
     private static String englishMaterialName(String material) {
-        String divergence = EN_CATALOG_NAME_DIVERGENCES.get(material);
-        if (divergence != null) {
-            return divergence;
-        }
         return T120_CATALOG
             .get(MaterialId.gt6Modern(material))
             .orElseThrow(() -> new IllegalArgumentException("Missing T120 material identity: " + material))
@@ -3741,19 +3774,6 @@ public final class StarterTranslations {
             Map.entry("gold", "金"),
             Map.entry("iron", "铁"),
             Map.entry("tin", "锡"),
-            // P12-F03: Sluice Sand (MT.SluiceSand 8102).
-            Map.entry("sluice_sand", "淘洗砂"),
-            // P12-F03 salt-family (MT.java ids 110/190/140/9126/8032/8018/9221/8274/8270/8013).
-            Map.entry("sodium", "钠"),
-            Map.entry("potassium", "钾"),
-            Map.entry("silicon", "硅"),
-            Map.entry("manganese_dioxide", "二氧化锰"),
-            Map.entry("lithium_hydroxide", "氢氧化锂"),
-            Map.entry("magnesium_chloride", "氯化镁"),
-            Map.entry("bischofite", "水氯镁石"),
-            Map.entry("calcium_sulfate", "硫酸钙"),
-            Map.entry("sodium_sulfate", "硫酸钠"),
-            Map.entry("sodium_carbonate", "碳酸钠"),
             // T127F batch D2 chemistry/ore extension.
             Map.entry("bauxite", "铝土矿"),
             Map.entry("ilmenite", "钛铁矿"),

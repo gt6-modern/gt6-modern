@@ -62,6 +62,27 @@ class UniversalRecipeValueTest {
             () -> recipe(recipe.itemInputs(), List.of(output), List.of()));
     }
 
+    @Test
+    void energyProfileKeepsStartupValueSingleOwnedAndRejectsInvalidProduction() {
+        assertEquals(RecipeEnergyProfile.STANDARD,
+            recipe(List.of(new RecipeIngredient(new RecipeItemSelector.Item(ITEM, Map.of()), 1)),
+                List.of(new RecipeItemStack(ITEM, 1, Set.of(), Map.of(),
+                    RecipeComponentPatch.EMPTY, Optional.empty())), List.of(10000)).energyProfile());
+        assertThrows(IllegalArgumentException.class, () ->
+            new RecipeEnergyProfile.Production(StarterEnergyTypes.ELECTRICITY, 0));
+
+        var input = new RecipeIngredient(new RecipeItemSelector.Item(ITEM, Map.of()), 1);
+        var output = new RecipeItemStack(ITEM, 1, Set.of(), Map.of(),
+            RecipeComponentPatch.EMPTY, Optional.empty());
+        assertThrows(IllegalArgumentException.class, () -> new UniversalProcessingRecipe(
+            RecipeId.gt6Modern("f08/missing_startup"), StarterRecipeMaps.FUSION,
+            List.of(input), List.of(output), List.of(10000), List.of(), List.of(), 1,
+            new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 0), 0,
+            RecipeFlags.LEGACY_DEFAULTS, 1,
+            new RecipeEnergyProfile(Optional.of(new RecipeEnergyProfile.Production(
+                StarterEnergyTypes.ELECTRICITY, 8192)), true)));
+    }
+
     private static UniversalProcessingRecipe recipe(List<RecipeIngredient> inputs,
             List<RecipeItemStack> outputs, List<Integer> chances) {
         return new UniversalProcessingRecipe(RecipeId.gt6Modern("f08/value"),

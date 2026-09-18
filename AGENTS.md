@@ -1,4 +1,4 @@
-﻿# AGENTS.md — GT6 Modern
+# AGENTS.md — GT6 Modern
 
 ## Mission
 
@@ -304,23 +304,3 @@ Only unresolved items relevant to the completed task.
 Name the next task from the plan, but **do not implement it**.
 
 Then stop.
-
-## 构建与容器环境
-
-### 推荐：Docker 容器
-
-使用 Docker 执行所有构建/测试/Datagen。镜像 `gt6-builder:21-jdk-node`（Ubuntu 26.04 + JDK 21 + Node.js，600MB）。
-
-```bash
-docker run --rm -v "$(pwd):/work" -v ~/.gradle:/home/gradle/.gradle -w /work gt6-builder:21-jdk-node bash -c "./gradlew --no-daemon --console=plain test"
-```
-
-要点：
-- JDK 21 预装（`/opt/java/openjdk`），无需额外配置
-- Gradle wrapper `./gradlew` 在 /work 下可直接调用
-- 挂载宿主 Gradle 缓存目录加速重复构建
-- datagen 双跑第二次 written:0 为幂等验证标准
-
-### 本机替代（Windows + wslc MCP）
-
-本机已配置 `mcp__wslc__*` MCP 工具替代 Docker Desktop（内存占用更低），详见全局 AGENTS.md `~/.dsh/AGENTS.md` 容器/构建操作策略。

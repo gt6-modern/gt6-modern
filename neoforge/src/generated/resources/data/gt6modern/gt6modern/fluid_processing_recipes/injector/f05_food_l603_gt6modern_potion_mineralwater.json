@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:potion_mineralwater"
+    },
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:carbon_dioxide"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:mineralsoda"
+    }
+  ],
+  "recipe_map": "gt6modern:injector",
+  "selector": 0
+}

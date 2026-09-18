@@ -131,6 +131,13 @@ public final class Gt6Items {
             REDSTONE_EMITTER_COVER_ID.getPath(),
             new Item.Properties()
         );
+    public static final ResourceLocation SELECTOR_TAG_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "selector_tag");
+    public static final Supplier<? extends Item> SELECTOR_TAG =
+        Gt6Registries.ITEMS.registerSimpleItem(
+            SELECTOR_TAG_ID.getPath(),
+            new Item.Properties()
+        );
     public static final ResourceLocation ITEM_FILTER_COVER_ID = attachmentId(
         "item_filter_cover"
     );
@@ -299,7 +306,10 @@ public final class Gt6Items {
         } else {
             properties.stacksTo(entry.stackSize());
         }
-        return new Item(properties);
+        var food = org.gt6modern.core.food.FoodItemDefinitions.find(
+            org.gt6modern.core.registry.NamespacedId.parse(Gt6ModernCore.MOD_ID + ":" + entry.registryPath()));
+        return food.<Item>map(definition -> new org.gt6modern.neoforge.item.CatalogFoodItem(properties, definition))
+            .orElseGet(() -> new Item(properties));
     }
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerFluidBuckets() {
@@ -366,7 +376,13 @@ public final class Gt6Items {
                     : Gt6Blocks.isMeasuringPot(entry) || Gt6Blocks.isBarometerGasCylinder(entry)
                     ? new PortableFluidMachineBlockItem(block.get(), entry, new Item.Properties(),
                         org.gt6modern.neoforge.machine.AdjustableContainerItemFluidHandler::isValidPlacementState)
-                    : new MachineBlockItem(block.get(), entry, new Item.Properties())
+                    : entry.legacyClass().equals("MultiTileEntityCoin")
+                    ? new org.gt6modern.neoforge.machine.ToolCoinBlockItem(block.get(), entry, new Item.Properties())
+                    : new MachineBlockItem(block.get(), entry,
+                        org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.handles(entry)
+                            ? new Item.Properties().component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                                org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.defaultItemState())
+                            : new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate machine BlockItem: " + id);
@@ -386,8 +402,20 @@ public final class Gt6Items {
     private static Map<ResourceLocation, Supplier<? extends Item>> registerCatalogBlockItems() {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            var properties = new Item.Properties();
+            if (org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())) {
+                properties.component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    org.gt6modern.neoforge.block.CatalogBaleBlock.itemState(0));
+            } else if (org.gt6modern.neoforge.block.LegacyGrassVariantBlock.handles(id.getPath())) {
+                properties.component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    org.gt6modern.neoforge.block.LegacyGrassVariantBlock.defaultItemState());
+            } else if (org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
+                properties.component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.defaultItemState());
+            }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
-                id.getPath(), block, new Item.Properties()
+                id.getPath(), block, properties
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate catalog BlockItem: " + id);
@@ -484,20 +512,39 @@ public final class Gt6Items {
     }
 
     private static Map<ResourceLocation, Supplier<? extends Item>> registerDeepslateOreItems() {
-        return registerHostOreItems(
-            "deepslate ore Item",
-            family -> true,
-            StarterOreBlockFamilies.Family::deepslateId
-        );
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            ResourceLocation id = family.deepslateId();
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(),
+                Gt6Blocks.oreBlocks().get(id),
+                new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate deepslate ore Item: " + id);
+            }
+        }
+        return Collections.unmodifiableMap(items);
     }
 
     /** T127G-W-I2 (D100): netherrack-hosted ore items (Nether bedrock catalog). */
     private static Map<ResourceLocation, Supplier<? extends Item>> registerNetherrackOreItems() {
-        return registerHostOreItems(
-            "netherrack ore Item",
-            StarterOreBlockFamilies.Family::hasNetherrackOre,
-            StarterOreBlockFamilies.Family::netherrackOreId
-        );
+        Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            if (!family.hasNetherrackOre()) {
+                continue;
+            }
+            ResourceLocation id = family.netherrackOreId();
+            Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(),
+                Gt6Blocks.oreBlocks().get(id),
+                new Item.Properties()
+            );
+            if (items.putIfAbsent(id, item) != null) {
+                throw new IllegalStateException("Duplicate netherrack ore Item: " + id);
+            }
+        }
+        return Collections.unmodifiableMap(items);
     }
 
     /**
@@ -506,32 +553,19 @@ public final class Gt6Items {
      * BlocksGT.oreEndstone lane).
      */
     private static Map<ResourceLocation, Supplier<? extends Item>> registerEndStoneOreItems() {
-        return registerHostOreItems(
-            "endstone ore Item",
-            StarterOreBlockFamilies.Family::hasEndStoneOre,
-            StarterOreBlockFamilies.Family::endStoneOreId
-        );
-    }
-
-    /** ISSUE-180: shared body of the three host-ore BlockItem registrations. */
-    private static Map<ResourceLocation, Supplier<? extends Item>> registerHostOreItems(
-        String duplicateLabel,
-        java.util.function.Predicate<StarterOreBlockFamilies.Family> included,
-        java.util.function.Function<StarterOreBlockFamilies.Family, ResourceLocation> itemId
-    ) {
         Map<ResourceLocation, Supplier<? extends Item>> items = new LinkedHashMap<>();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
-            if (!included.test(family)) {
+            if (!family.hasEndStoneOre()) {
                 continue;
             }
-            ResourceLocation id = itemId.apply(family);
+            ResourceLocation id = family.endStoneOreId();
             Supplier<? extends Item> item = Gt6Registries.ITEMS.registerSimpleBlockItem(
                 id.getPath(),
                 Gt6Blocks.oreBlocks().get(id),
                 new Item.Properties()
             );
             if (items.putIfAbsent(id, item) != null) {
-                throw new IllegalStateException("Duplicate " + duplicateLabel + ": " + id);
+                throw new IllegalStateException("Duplicate endstone ore Item: " + id);
             }
         }
         return Collections.unmodifiableMap(items);
@@ -690,9 +724,17 @@ public final class Gt6Items {
     }
 
     private static void validateRuntimeRegistry() {
+        var expectedStandaloneItemIds = COMPLETE_CATALOG.standaloneItems().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
+        var expectedStandaloneBlockIds = COMPLETE_CATALOG.standaloneBlocks().stream()
+            .map(entry -> ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, entry.registryPath()))
+            .collect(java.util.stream.Collectors.toUnmodifiableSet());
         if (CATALOG_FORM_ITEMS.size() != 326
-                || CATALOG_STANDALONE_ITEMS.size() != 1_397
-                || CATALOG_BLOCK_ITEMS.size() != 101
+                || !CATALOG_STANDALONE_ITEMS.keySet().equals(expectedStandaloneItemIds)
+                || !CATALOG_BLOCK_ITEMS.keySet().equals(expectedStandaloneBlockIds)
                 || CATALOG_TRANSPORT_ITEMS.size() != 1_096
                 || COLORED_CLAY_PIT_ITEMS.size() != 4
                 || FLUID_BUCKETS.size() != COMPLETE_FLUID_CATALOG.entries().size()
@@ -706,9 +748,36 @@ public final class Gt6Items {
         validateItems(COLORED_CLAY_PIT_ITEMS);
         validateItems(CATALOG_MACHINE_BLOCK_ITEMS);
         validateItems(FLUID_BUCKETS);
-        validateItemsWithMessage(MATERIAL_FORM_ITEMS, "Starter Item registry mismatch");
-        validateItemsWithMessage(DEEPSLATE_ORE_ITEMS, "Deepslate ore Item registry mismatch");
-        validateItemsWithMessage(NETHERRACK_ORE_ITEMS, "Netherrack ore Item registry mismatch");
+        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
+                : MATERIAL_FORM_ITEMS.entrySet()) {
+            ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
+            if (!entry.getKey().equals(actualId)) {
+                throw new IllegalStateException(
+                    "Starter Item registry mismatch; expected " + entry.getKey()
+                        + " but found " + actualId
+                );
+            }
+        }
+        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
+                : DEEPSLATE_ORE_ITEMS.entrySet()) {
+            ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
+            if (!entry.getKey().equals(actualId)) {
+                throw new IllegalStateException(
+                    "Deepslate ore Item registry mismatch; expected " + entry.getKey()
+                        + " but found " + actualId
+                );
+            }
+        }
+        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
+                : NETHERRACK_ORE_ITEMS.entrySet()) {
+            ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
+            if (!entry.getKey().equals(actualId)) {
+                throw new IllegalStateException(
+                    "Netherrack ore Item registry mismatch; expected " + entry.getKey()
+                        + " but found " + actualId
+                );
+            }
+        }
 
         assertAbsent("bronze_ore");
         assertAbsent("bronze_crushed");
@@ -753,23 +822,6 @@ public final class Gt6Items {
         Map<ResourceLocation, Supplier<? extends Item>> items
     ) {
         items.forEach(Gt6Items::validateItem);
-    }
-
-    /** ISSUE-180: shared body of the three identical registry-check loops. */
-    private static void validateItemsWithMessage(
-        Map<ResourceLocation, Supplier<? extends Item>> items,
-        String message
-    ) {
-        for (Map.Entry<ResourceLocation, Supplier<? extends Item>> entry
-                : items.entrySet()) {
-            ResourceLocation actualId = BuiltInRegistries.ITEM.getKey(entry.getValue().get());
-            if (!entry.getKey().equals(actualId)) {
-                throw new IllegalStateException(
-                    message + "; expected " + entry.getKey()
-                        + " but found " + actualId
-                );
-            }
-        }
     }
 
     private static ResourceLocation bucketId(String fluidPath) {

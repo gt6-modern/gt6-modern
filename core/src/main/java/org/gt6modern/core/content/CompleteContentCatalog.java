@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.content;
 
-import org.gt6modern.core.catalog.TsvCatalogLoader;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -142,19 +142,26 @@ public final class CompleteContentCatalog {
     public List<StandaloneBlockCatalogEntry> standaloneBlocks() { return standaloneBlocks; }
 
     private static List<StandaloneItemCatalogEntry> uniqueItems(List<StandaloneItemCatalogEntry> values) {
-        return TsvCatalogLoader.uniqueSorted(
-            values, StandaloneItemCatalogEntry::registryPath, "Duplicate item ID: "
-        );
+        Set<String> ids = new LinkedHashSet<>();
+        values.forEach(value -> {
+            if (!ids.add(value.registryPath())) throw new IllegalArgumentException("Duplicate item ID: " + value.registryPath());
+        });
+        return values.stream().sorted(java.util.Comparator.comparing(StandaloneItemCatalogEntry::registryPath)).toList();
     }
 
     private static List<StandaloneBlockCatalogEntry> uniqueBlocks(List<StandaloneBlockCatalogEntry> values) {
-        return TsvCatalogLoader.uniqueSorted(
-            values, StandaloneBlockCatalogEntry::registryPath, "Duplicate block ID: "
-        );
+        Set<String> ids = new LinkedHashSet<>();
+        values.forEach(value -> {
+            if (!ids.add(value.registryPath())) throw new IllegalArgumentException("Duplicate block ID: " + value.registryPath());
+        });
+        return values.stream().sorted(java.util.Comparator.comparing(StandaloneBlockCatalogEntry::registryPath)).toList();
     }
 
     private static String decode(String value) {
-        return TsvCatalogLoader.decode(value);
+        if ("-".equals(value)) {
+            return "";
+        }
+        return new String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8);
     }
 
     private static Set<String> splitSet(String value) {

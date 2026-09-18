@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bone"
+    }
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:white"
+    },
+    "count": 1,
+    "id": "gt6modern:form_dust"
+  }
+}

@@ -16,7 +16,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.machine.BronzeSteamEngineBlockEntity;
-import org.gt6modern.core.machine.SteamEngineVisualBands;
+import org.gt6modern.neoforge.machine.SteamEngineVisualBands;
 
 /** Renders only the server-synchronized 32-band energy core on the Engine front. */
 public final class BronzeSteamEngineDynamicRenderer

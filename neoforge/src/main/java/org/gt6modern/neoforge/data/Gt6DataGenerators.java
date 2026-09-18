@@ -14,6 +14,8 @@ public final class Gt6DataGenerators {
     }
 
     private static void gatherData(GatherDataEvent event) {
+        event.getGenerator().addProvider(event.includeClient() || event.includeServer(),
+            new BasaltBrickDataProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeClient(),
             new StarterLanguageProvider(
@@ -56,10 +58,6 @@ public final class Gt6DataGenerators {
             event.includeClient(),
             new SurfaceRockAssetsProvider(event.getGenerator().getPackOutput())
         );
-        event.getGenerator().addProvider(
-            event.includeClient(),
-            new BumbleHiveAssetsProvider(event.getGenerator().getPackOutput())
-        );
         event.getGenerator().addProvider(event.includeClient(),
             new TreePlantAssetsProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
@@ -72,6 +70,24 @@ public final class Gt6DataGenerators {
                 event.getGenerator().getPackOutput(),
                 event.getExistingFileHelper()
             )
+        );
+        java.util.Map<net.minecraft.resources.ResourceLocation,
+            java.util.function.Supplier<net.minecraft.world.level.block.Block>> coloredBlocks =
+            new java.util.LinkedHashMap<>();
+        org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
+                coloredBlocks.put(id, block);
+            }
+        });
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new LegacyColoredMaterialAssetProvider(
+                event.getGenerator().getPackOutput(), event.getExistingFileHelper(), coloredBlocks)
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new LegacyGrassVariantAssetProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(
             event.includeClient(),
@@ -123,6 +139,29 @@ public final class Gt6DataGenerators {
         event.getGenerator().addProvider(
             event.includeServer(),
             new StarterFluidProcessingRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new FurnaceMirrorRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new VanillaRecipeOverrideProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new WoodNativeRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new FormingCraftingRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new ReviewedUniversalProcessingRecipeProvider(
+                event.getGenerator().getPackOutput(),
+                event.getLookupProvider()
+            )
         );
     }
 }

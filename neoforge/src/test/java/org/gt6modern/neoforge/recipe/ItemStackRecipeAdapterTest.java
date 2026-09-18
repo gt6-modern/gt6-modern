@@ -14,6 +14,8 @@ import org.gt6modern.core.form.MaterialFormStack;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.RegistryNames;
 import org.junit.jupiter.api.Test;
@@ -67,6 +69,34 @@ class ItemStackRecipeAdapterTest {
 
         assertTrue(adapter.toCoreInput(ItemStack.EMPTY).isEmpty());
         assertTrue(adapter.toCoreInput(new ItemStack(unrelated)).isEmpty());
+    }
+
+    @Test
+    void genericAndStarterCopperIngotsShareOneValidatedMaterialIdentity() {
+        var adapter = new ItemStackRecipeAdapter();
+        var copperIngot = new MaterialFormVariant(
+            StarterMaterials.COPPER, StarterMaterialForms.INGOT);
+
+        var generic = MaterialFormStacks.create(StarterMaterials.COPPER_ID, "ingot", 2);
+        assertEquals(new MaterialFormStack(copperIngot, 2),
+            adapter.toCoreInput(generic).orElseThrow());
+        assertEquals(new MaterialFormStack(copperIngot, 2),
+            adapter.toCoreInput(new ItemStack(starterItem(copperIngot), 2)).orElseThrow());
+
+        var missing = new ItemStack(generic.getItem());
+        assertTrue(adapter.toCoreInput(missing).isEmpty());
+
+        var malformed = new ItemStack(generic.getItem());
+        malformed.set(Gt6DataComponents.MATERIAL_ID.get(), "not a material id");
+        assertTrue(adapter.toCoreInput(malformed).isEmpty());
+
+        var unsupported = new ItemStack(generic.getItem());
+        unsupported.set(Gt6DataComponents.MATERIAL_ID.get(), StarterMaterials.IRON_ID.toString());
+        assertTrue(adapter.toCoreInput(unsupported).isEmpty());
+
+        var forged = new ItemStack(Items.STICK);
+        forged.set(Gt6DataComponents.MATERIAL_ID.get(), StarterMaterials.COPPER_ID.toString());
+        assertTrue(adapter.toCoreInput(forged).isEmpty());
     }
 
     @Test

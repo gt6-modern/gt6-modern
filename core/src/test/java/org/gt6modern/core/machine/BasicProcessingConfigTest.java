@@ -51,12 +51,41 @@ class BasicProcessingConfigTest {
     }
 
     @Test
+    void cryoMixerCatalogSpellingNormalizesToLoadedRecipeMap() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().entries().stream()
+            .filter(candidate -> candidate.recipeMapId().endsWith("/cryomixer"))
+            .findFirst()
+            .orElseThrow();
+
+        assertEquals("gt6modern:cryo_mixer",
+            BasicProcessingConfig.fromCatalog(entry).recipeMapId().toString());
+    }
+
+    @Test
+    void pressureWasherCatalogSpellingNormalizesToLoadedRecipeMap() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().ofFamily(MachineFamily.BASIC_PROCESSING)
+            .stream()
+            .filter(candidate -> candidate.recipeMapId().equals("gt6modern:recipe_map/pressurewasher"))
+            .findFirst()
+            .orElseThrow();
+
+        assertEquals("gt6modern:pressure_washer",
+            BasicProcessingConfig.fromCatalog(entry).recipeMapId().toString());
+    }
+
+    @Test
     void everyLoadedFluidOnlyRecipeHasACompatibleBasicMachineConsumer() {
         java.util.List<FluidProcessingRecipe> recipes = StarterFluidProcessingRecipes.all();
+        java.util.List<FluidProcessingRecipe> originalRecipes = recipes.stream()
+            .filter(recipe -> !recipe.id().value().path().contains("/f05_"))
+            .toList();
         java.util.List<MachineCatalogEntry> machines = MachineCatalog.loadDefault()
             .ofFamily(MachineFamily.BASIC_PROCESSING);
 
-        assertEquals(136, recipes.size());
+        // This is the complete generated fluid-only aggregate, not the older
+        // T127F chemistry slice whose size is locked by ChemFluidRecipeBatchTest.
+        assertEquals(330, recipes.size());
+        assertEquals(124, originalRecipes.size());
         for (FluidProcessingRecipe recipe : recipes) {
             assertTrue(machines.stream().map(BasicProcessingConfig::fromCatalog).anyMatch(config ->
                 config.recipeMapId().equals(recipe.recipeMapId())
@@ -66,7 +95,17 @@ class BasicProcessingConfigTest {
                         ))
             ), recipe.id().toString());
         }
-        assertEquals(35, machines.stream().filter(machine -> {
+        assertEquals(26, machines.stream().filter(machine -> {
+            BasicProcessingConfig config = BasicProcessingConfig.fromCatalog(machine);
+            return originalRecipes.stream().anyMatch(recipe ->
+                config.recipeMapId().equals(recipe.recipeMapId())
+                    && (recipe.requiredEnergy().unitsPerTick() == 0
+                        || config.acceptedEnergyType().equals(
+                            recipe.requiredEnergy().energyType()
+                        ))
+            );
+        }).count());
+        assertEquals(41, machines.stream().filter(machine -> {
             BasicProcessingConfig config = BasicProcessingConfig.fromCatalog(machine);
             return recipes.stream().anyMatch(recipe ->
                 config.recipeMapId().equals(recipe.recipeMapId())
