@@ -37,7 +37,13 @@ class FormTemplateTerminologyTest {
             String zh = zhForms.get(entry.getKey());
             assertTrue(zh != null && !zh.isBlank(), "missing zh form value: " + entry.getKey());
             assertFalse(zh.contains("形态（"), "placeholder zh form value: " + entry.getKey());
-            assertTrue(zh.contains("%1$s"), "zh form pattern must keep %1$s: " + entry.getKey());
+            // Mirror semantics: literal-name keys contributed by other domains
+            // (e.g. form.gt6modern.mold.* mold-shape names from main) carry no
+            // template placeholder in either locale; H05's discipline is that zh
+            // keeps %1$s wherever the English template encodes it.
+            if (entry.getValue().contains("%1$s")) {
+                assertTrue(zh.contains("%1$s"), "zh form pattern must keep %1$s: " + entry.getKey());
+            }
         }
     }
 
