@@ -17,12 +17,100 @@ import org.gt6modern.core.recipe.FluidProcessingRecipe;
 
 public final class UniversalProcessingRecipeManager {
     private static final Map<String, Supplier<? extends Collection<UniversalProcessingRecipe>>> DOMAINS = new TreeMap<>();
+    private static final Map<String, java.util.function.Function<HolderLookup.Provider,
+        ? extends Collection<UniversalProcessingRecipe>>> TAG_PRODUCERS = new TreeMap<>();
+    private static volatile Map<String,List<UniversalProcessingRecipe>> tagSnapshots = Map.of();
     private static final UniversalProcessingRecipeManager INSTANCE = new UniversalProcessingRecipeManager();
     private final ProcessingRecipeManager materialRecipes;
     private final FluidProcessingRecipeManager fluidRecipes;
     private volatile List<UniversalProcessingRecipe> recipes = List.of();
     private Cache cached;
     public static UniversalProcessingRecipeManager instance() { return INSTANCE; }
+    /** Register a prepare-only source domain; publication belongs to the shared tags-ready transaction. */
+    public static synchronized void registerReloadingDomain(String domainId,
+            java.util.function.Function<HolderLookup.Provider, ? extends Collection<UniversalProcessingRecipe>> prepare) {
+        java.util.Objects.requireNonNull(prepare,"prepare");
+        if(domainId==null||domainId.isBlank()) throw new IllegalArgumentException("Empty recipe domain");
+        if(DOMAINS.containsKey(domainId)) throw new IllegalArgumentException("Duplicate recipe domain: "+domainId);
+        TAG_PRODUCERS.put(domainId,prepare);
+        DOMAINS.put(domainId,()->tagSnapshots.getOrDefault(domainId,List.of()));
+    }
+    /** Prepare every registered tag domain and publish their validated generation together. */
+    public synchronized void refreshTagDomains(HolderLookup.Provider registries) {
+        java.util.Objects.requireNonNull(registries,"registries");
+        Map<String,java.util.function.Function<HolderLookup.Provider,
+            ? extends Collection<UniversalProcessingRecipe>>> producers;
+        synchronized(UniversalProcessingRecipeManager.class) { producers=new TreeMap<>(TAG_PRODUCERS); }
+        var replacements=new TreeMap<String,Collection<UniversalProcessingRecipe>>();
+        // No supplier may publish its result: a later producer can still fail.
+        for(var entry:producers.entrySet()) replacements.put(entry.getKey(),
+            List.copyOf(java.util.Objects.requireNonNull(entry.getValue().apply(registries))));
+        replaceReloadingDomains(replacements,registries);
+    }
+    /** Explicit source-domain refresh uses the same atomic managed-snapshot publication path. */
+    public synchronized void replaceReloadingDomains(
+            Map<String, ? extends Collection<UniversalProcessingRecipe>> replacements, HolderLookup.Provider registries) {
+        java.util.Objects.requireNonNull(replacements,"replacements");
+        java.util.Objects.requireNonNull(registries,"registries");
+        var normalized=new TreeMap<String,List<UniversalProcessingRecipe>>();
+        for(var entry:replacements.entrySet()) normalized.put(entry.getKey(),validateDomain(entry.getValue(),registries));
+        // Keep the same lock order as index(): instance -> publication -> domain registry.
+        synchronized(ProcessingRecipePublication.LOCK) {
+            synchronized(UniversalProcessingRecipeManager.class) {
+                for(String id:normalized.keySet()) if(!TAG_PRODUCERS.containsKey(id))
+                    throw new IllegalArgumentException("Unknown managed recipe domain: "+id);
+                var proposed=new TreeMap<>(tagSnapshots);
+                proposed.putAll(normalized);
+                var domains=new ArrayList<Collection<UniversalProcessingRecipe>>();
+                for(var entry:DOMAINS.entrySet()) domains.add(TAG_PRODUCERS.containsKey(entry.getKey())
+                    ? proposed.getOrDefault(entry.getKey(),List.of())
+                    : java.util.Objects.requireNonNull(entry.getValue().get()));
+                var materials=materialRecipes.recipes();
+                var fluids=fluidRecipes.recipes();
+                var frozenDomains=List.copyOf(domains);
+                var index=build(registries,recipes,materials,fluids,frozenDomains);
+                tagSnapshots=Map.copyOf(proposed);
+                cached=new Cache(registries,recipes,materials,fluids,frozenDomains,index);
+            }
+        }
+    }
+
+    /**
+     * Validate a complete prospective managed-domain replacement without publishing it.
+     * Native recipe edits use this before their own commit; the two managers remain
+     * deliberately separate transactions.
+     */
+    public synchronized Map<String, List<UniversalProcessingRecipe>> validateReloadingDomains(
+            Map<String, ? extends Collection<UniversalProcessingRecipe>> replacements,
+            HolderLookup.Provider registries) {
+        java.util.Objects.requireNonNull(replacements, "replacements");
+        java.util.Objects.requireNonNull(registries, "registries");
+        var normalized = new TreeMap<String, List<UniversalProcessingRecipe>>();
+        for (var entry : replacements.entrySet()) {
+            normalized.put(entry.getKey(), validateDomain(entry.getValue(), registries));
+        }
+        synchronized (ProcessingRecipePublication.LOCK) {
+            synchronized (UniversalProcessingRecipeManager.class) {
+                for (String id : normalized.keySet()) {
+                    if (!TAG_PRODUCERS.containsKey(id)) {
+                        throw new IllegalArgumentException(
+                            "Unknown managed recipe domain: " + id);
+                    }
+                }
+                var proposed = new TreeMap<>(tagSnapshots);
+                proposed.putAll(normalized);
+                var domains = new ArrayList<Collection<UniversalProcessingRecipe>>();
+                for (var entry : DOMAINS.entrySet()) {
+                    domains.add(TAG_PRODUCERS.containsKey(entry.getKey())
+                        ? proposed.getOrDefault(entry.getKey(), List.of())
+                        : java.util.Objects.requireNonNull(entry.getValue().get()));
+                }
+                build(registries, recipes, materialRecipes.recipes(), fluidRecipes.recipes(),
+                    List.copyOf(domains));
+            }
+        }
+        return java.util.Collections.unmodifiableMap(normalized);
+    }
     public UniversalProcessingRecipeManager() {
         this(ProcessingRecipeManager.instance(), FluidProcessingRecipeManager.instance());
         recipes = List.copyOf(org.gt6modern.core.recipe.generated.GeneratedReviewedUniversalRecipes.all());
@@ -32,6 +120,7 @@ public final class UniversalProcessingRecipeManager {
         this.materialRecipes = java.util.Objects.requireNonNull(materialRecipes);
         this.fluidRecipes = java.util.Objects.requireNonNull(fluidRecipes);
     }
+    public synchronized List<UniversalProcessingRecipe> recipes() { return recipes; }
     synchronized void replace(Collection<UniversalProcessingRecipe> recipes) {
         var replacement = List.copyOf(recipes);
         new UniversalRecipeIndex(replacement);
@@ -101,9 +190,11 @@ public final class UniversalProcessingRecipeManager {
     private static UniversalRecipeIndex build(HolderLookup.Provider registries,
             List<UniversalProcessingRecipe> universal, List<ProcessingRecipe> materials,
             List<FluidProcessingRecipe> fluids, List<Collection<UniversalProcessingRecipe>> domains) {
+        var context = UniversalProcessingRecipeJson.context(registries);
         var combined = new ArrayList<UniversalProcessingRecipe>();
-        for (var recipe : universal) combined.add(normalize(recipe, registries));
-        for (var domain : domains) for (var recipe : domain) combined.add(normalize(recipe, registries));
+        for (var recipe : universal) combined.add(normalizeShared(recipe, context));
+        for (var domain : domains) for (var recipe : domain)
+            combined.add(normalizeShared(recipe, context));
         var adapter = new ItemStackRecipeAdapter();
         for (var legacy : materials) {
             var inputs = legacy.itemInputs().stream().map(input -> new RecipeIngredient(
@@ -122,16 +213,45 @@ public final class UniversalProcessingRecipeManager {
         }
         return new UniversalRecipeIndex(combined);
     }
-    private static UniversalProcessingRecipe normalize(UniversalProcessingRecipe recipe,
-            HolderLookup.Provider registries) {
-        return UniversalProcessingRecipeJson.decode(
+    private static UniversalProcessingRecipe normalizeShared(UniversalProcessingRecipe recipe,
+            UniversalProcessingRecipeJson.Context context) {
+        var normalized = UniversalProcessingRecipeJson.decode(
             net.minecraft.resources.ResourceLocation.parse(recipe.id().toString()),
-            UniversalProcessingRecipeJson.encode(recipe, registries), registries);
+            UniversalProcessingRecipeJson.encode(recipe, context), context, recipe);
+        if (normalized.equals(recipe)) return recipe;
+        return new UniversalProcessingRecipe(
+            normalized.id().equals(recipe.id()) ? recipe.id() : normalized.id(),
+            normalized.recipeMapId().equals(recipe.recipeMapId())
+                ? recipe.recipeMapId() : normalized.recipeMapId(),
+            shareEqualElements(recipe.itemInputs(), normalized.itemInputs()),
+            shareEqualElements(recipe.itemOutputs(), normalized.itemOutputs()),
+            normalized.outputChances().equals(recipe.outputChances())
+                ? recipe.outputChances() : normalized.outputChances(),
+            shareEqualElements(recipe.fluidInputs(), normalized.fluidInputs()),
+            shareEqualElements(recipe.fluidOutputs(), normalized.fluidOutputs()),
+            normalized.durationTicks(),
+            normalized.energy().equals(recipe.energy()) ? recipe.energy() : normalized.energy(),
+            normalized.specialValue(),
+            normalized.flags().equals(recipe.flags()) ? recipe.flags() : normalized.flags(),
+            normalized.selector(),
+            normalized.energyProfile().equals(recipe.energyProfile())
+                ? recipe.energyProfile() : normalized.energyProfile());
+    }
+    private static <T> List<T> shareEqualElements(List<T> original, List<T> normalized) {
+        if (normalized.equals(original)) return original;
+        var shared = new ArrayList<T>(normalized.size());
+        for (int index = 0; index < normalized.size(); index++) {
+            var value = normalized.get(index);
+            shared.add(index < original.size() && value.equals(original.get(index))
+                ? original.get(index) : value);
+        }
+        return List.copyOf(shared);
     }
     /** Validate an off-side domain before its owner publishes a new immutable supplier snapshot. */
     public static List<UniversalProcessingRecipe> validateDomain(
             Collection<UniversalProcessingRecipe> recipes, HolderLookup.Provider registries) {
-        var normalized = recipes.stream().map(recipe -> normalize(recipe, registries)).toList();
+        var context = UniversalProcessingRecipeJson.context(registries);
+        var normalized = recipes.stream().map(recipe -> normalizeShared(recipe, context)).toList();
         new UniversalRecipeIndex(normalized);
         return normalized;
     }

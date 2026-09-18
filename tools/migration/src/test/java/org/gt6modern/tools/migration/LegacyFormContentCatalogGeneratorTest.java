@@ -36,15 +36,23 @@ class LegacyFormContentCatalogGeneratorTest {
         )).getAsJsonObject();
         assertEquals(452, summary.get("formDefinitionCount").getAsInt());
         assertEquals(326, summary.get("activeFormCount").getAsInt());
-        assertEquals(78_669, summary.get("materialFormVariantCount").getAsInt());
-        assertEquals(14, summary.get("reviewedVariantAdditionCount").getAsInt());
+        assertEquals(78_682, summary.get("materialFormVariantCount").getAsInt());
+        assertEquals(27, summary.get("reviewedVariantAdditionCount").getAsInt());
         assertEquals(1_397, summary.get("standaloneItemCount").getAsInt());
-        assertEquals(101, summary.get("standaloneBlockCount").getAsInt());
+        assertEquals(111, summary.get("standaloneBlockCount").getAsInt());
         String resource = first.files().get(
             "core/src/main/resources/org/gt6modern/core/content/generated/form-item-block-catalog.tsv"
         );
         assertTrue(resource.startsWith("schemaVersion\t1\n"));
         assertTrue(resource.contains("\nVARIANTS\t"));
+        // Set iteration order can differ between JVMs even when two in-process generations agree.
+        resource.lines().filter(line -> line.startsWith("FORM\t")).forEach(line -> {
+            String encoded = line.split("\t", -1)[11];
+            String tags = encoded.equals("-") ? "" : new String(java.util.Base64.getUrlDecoder().decode(encoded),
+                java.nio.charset.StandardCharsets.UTF_8);
+            var actual = java.util.Arrays.asList(tags.split("\u001f"));
+            assertEquals(actual.stream().sorted().toList(), actual, "Serialized form tags must have canonical order");
+        });
         assertFalse(resource.lines().anyMatch(line -> line.endsWith("\t")));
         assertTrue(first.files().get("migration/generated/form-item-block-catalog.json")
             .contains("no registry Cartesian product"));

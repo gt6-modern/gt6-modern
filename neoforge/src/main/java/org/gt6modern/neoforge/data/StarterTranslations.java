@@ -28,6 +28,9 @@ public final class StarterTranslations {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
+        translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
+            ? "温度：%1$s K" : "Temperature: %1$s K");
+        addMoldTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(
                 translationKey(registration),
@@ -41,6 +44,8 @@ public final class StarterTranslations {
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
+        FoodCannedNameTranslations.addTo(translations, locale);
+        translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         return Collections.unmodifiableMap(translations);
     }
 
@@ -71,6 +76,59 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.fluid_container.contents", chinese
             ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
         translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
+    }
+
+    private static void addMoldTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        String[][] messages = {
+            {"select_shape", "Use a Chisel to select the casting shape.", "使用凿子选择铸型。"},
+            {"produces", "Produces: %1$s", "产物：%1$s"},
+            {"auto_on", "Crucible auto-input: on", "坩埚自动输入：开启"},
+            {"auto_off", "Crucible auto-input: off", "坩埚自动输入：关闭"},
+            {"redstone_on", "Crucible auto-input requires redstone.", "坩埚自动输入需要红石信号。"},
+            {"redstone_off", "Crucible auto-input does not require redstone.", "坩埚自动输入无需红石信号。"},
+            {"reset", "Crucible auto-input: off; redstone requirement disabled.", "坩埚自动输入：关闭；红石要求已取消。"},
+            {"no_auto_direction", "No automatic input direction selected.", "尚未选择自动输入方向。"}
+        };
+        for (String[] message : messages) {
+            translations.put("message.gt6modern.mold." + message[0], message[chinese ? 2 : 1]);
+        }
+        String[][] forms = {
+            {"tool_head_builderwand", "Builder's Wand Cap", "建造魔杖端帽"},
+            {"billet", "Billet", "坯料"},
+            {"tool_head_raw_plow", "Raw Plow Head", "粗制犁头"},
+            {"stick_long", "Long Rod", "长杆"},
+            {"plate", "Plate", "板"},
+            {"casing_small", "Small Casing", "小型外壳"},
+            {"gear_gt", "Gear", "齿轮"},
+            {"gear_gt_small", "Small Gear", "小齿轮"},
+            {"ingot", "Ingot", "锭"},
+            {"tool_head_raw_axe_double", "Raw Double Axe Head", "粗制双刃斧头"},
+            {"tool_head_hammer", "Hammer Head", "锤头"},
+            {"stick", "Rod", "杆"},
+            {"tool_head_raw_chisel", "Raw Chisel Head", "粗制凿子头"},
+            {"tool_head_file", "File Head", "锉刀头"},
+            {"tool_head_raw_sword", "Raw Sword Blade", "粗制剑刃"},
+            {"tool_head_raw_hoe", "Raw Hoe Head", "粗制锄头"},
+            {"tool_head_raw_arrow", "Raw Arrow Head", "粗制箭头"},
+            {"tool_head_raw_axe", "Raw Axe Head", "粗制斧头"},
+            {"chunk_gt", "Chunk", "碎块"},
+            {"ring", "Ring", "环"},
+            {"plate_tiny", "Tiny Plate", "小型板"},
+            {"bolt", "Bolt", "螺栓"},
+            {"tool_head_raw_shovel", "Raw Shovel Head", "粗制锹头"},
+            {"tool_head_raw_spade", "Raw Spade Head", "粗制铲头"},
+            {"tool_head_raw_universal_spade", "Raw Universal Spade Head", "粗制万能铲头"},
+            {"tool_head_screwdriver", "Screwdriver Tip", "螺丝刀头"},
+            {"tool_head_raw_pickaxe", "Raw Pickaxe Head", "粗制镐头"},
+            {"tool_head_raw_saw", "Raw Saw Blade", "粗制锯片"},
+            {"tool_head_raw_sense", "Raw Scythe Blade", "粗制长柄镰刀刃"},
+            {"nugget", "Nugget", "粒"},
+            {"block_solid", "Solid Block", "固体块"}
+        };
+        for (String[] form : forms) {
+            translations.put("form.gt6modern.mold." + form[0], form[chinese ? 2 : 1]);
+        }
     }
 
     private static void addBedrockOreFloorTranslations(
@@ -2077,6 +2135,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "Redstone Emitter Cover"
                 );
+                translations.put("item.gt6modern.selector_tag", "Selector Tag");
                 translations.put("item.gt6modern.item_filter_cover", "Item Filter Cover");
                 translations.put("item.gt6modern.fluid_filter_cover", "Fluid Filter Cover");
                 translations.put("item.gt6modern.cover_controller", "Cover Controller");
@@ -2295,6 +2354,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "红石信号发射器覆板"
                 );
+                translations.put("item.gt6modern.selector_tag", "选择器标签");
                 translations.put("item.gt6modern.item_filter_cover", "物品过滤器覆板");
                 translations.put("item.gt6modern.fluid_filter_cover", "流体过滤器覆板");
                 translations.put("item.gt6modern.cover_controller", "覆板控制器");

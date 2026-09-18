@@ -38,6 +38,10 @@ public final class RuleMaterialProfiles {
         require(id);
         return Holder.EVALUATOR.oreMultiplier(id);
     }
+    public static MaterialId generifying(MaterialId id) {
+        require(id);
+        return Holder.EVALUATOR.generifying(id);
+    }
     public static long toolDurability(MaterialId id) {
         require(id);
         return Holder.EVALUATOR.toolDurability(id);

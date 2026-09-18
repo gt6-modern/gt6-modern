@@ -26,9 +26,10 @@ public final class StarterFluidProcessingRecipes {
     }
 
     public static List<FluidProcessingRecipe> all() {
-        return java.util.stream.Stream.concat(
+        return java.util.stream.Stream.of(
             java.util.stream.Stream.of(MOLTEN_BRONZE),
-            GeneratedReviewedFluidProcessingRecipes.all().stream()
-        ).toList();
+            GeneratedReviewedFluidProcessingRecipes.all().stream(),
+            org.gt6modern.core.recipe.rule.FoodFluidRuleCatalog.all().stream()
+        ).flatMap(java.util.function.Function.identity()).toList();
     }
 }
