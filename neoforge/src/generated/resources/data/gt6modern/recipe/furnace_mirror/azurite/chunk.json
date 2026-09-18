@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "gt6modern:material_id": "gt6modern:azurite"
+    },
+    "items": "gt6modern:form_chunk",
+    "strict": false
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:copper"
+    },
+    "count": 2,
+    "id": "gt6modern:form_nugget"
+  }
+}

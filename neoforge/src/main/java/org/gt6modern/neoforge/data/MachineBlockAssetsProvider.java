@@ -50,6 +50,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 cache,
                 entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
                     : entry.legacyId() == 10061 ? pipelineEndpointJson()
+                    : MortarBlockAssets.supports(entry) ? MortarBlockAssets.blockModel(entry)
                     : Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("models/block").resolve(path + ".json")

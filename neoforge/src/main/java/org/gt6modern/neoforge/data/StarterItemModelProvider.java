@@ -47,6 +47,8 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")
         ).texture("layer0", modLoc("item/legacy/cover/redstone_emitter"));
+        withExistingParent(Gt6Items.SELECTOR_TAG_ID.getPath(), mcLoc("item/generated"))
+            .texture("layer0", mcLoc("item/comparator"));
         withExistingParent(
             Gt6Items.ITEM_FILTER_COVER_ID.getPath(),
             mcLoc("item/generated")

@@ -80,8 +80,9 @@ class FluidProcessingRecipeTest {
             StarterEnergyTypes.KINETIC_ROTATION,
             15
         ).isPresent());
-        // Starter Bronze + 23 reviewed chem/fluid + 99 T128 Potions + the T128 Food L742 slice.
-        assertEquals(124, index.size());
+        // Complete aggregate: old 124-row starter/reviewed slice plus the
+        // current reviewed F05 fluid recipes.
+        assertEquals(330, index.size());
         assertTrue(index.findById(StarterFluidProcessingRecipes.MOLTEN_BRONZE.id()).isPresent());
     }
 

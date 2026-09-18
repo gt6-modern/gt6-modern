@@ -280,7 +280,6 @@ class Gt6BlocksTest {
         // hard-coded total after the rebase onto main.
         assertTrue(Gt6Blocks.selfDroppingBlockIds().containsAll(Gt6Blocks.oreBlocks().keySet()));
 
-
         for (String species : new String[] {"rubber", "maple", "willow", "bluemahoe", "hazel",
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(
@@ -309,7 +308,9 @@ class Gt6BlocksTest {
             );
         }
         assertEquals(119, Gt6Blocks.catalogFormBlocks().size());
-        assertEquals(101, Gt6Blocks.catalogStandaloneBlocks().size());
+        // F05 adds four wood slabs; the reviewed world-material family adds
+        // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
+        assertEquals(101 + 4 + 6, Gt6Blocks.catalogStandaloneBlocks().size());
         assertEquals(1_096, Gt6Blocks.catalogTransportBlocks().size());
         assertEquals(
             "transport/electric_cable/28066",

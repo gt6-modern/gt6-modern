@@ -70,6 +70,10 @@ final class RuleMaterialEvaluator {
         State state = states.get(id);
         return (state == null ? virtualById.get(id) : state).oreMultiplier;
     }
+    MaterialId generifying(MaterialId id) {
+        State state = states.get(id);
+        return (state == null ? virtualById.get(id) : state).targets.get("Generifying").materialId();
+    }
     Map<String, List<RuleMaterialTarget>> formByproducts() {
         Map<String, FormCatalogEntry> formsByLegacy = new LinkedHashMap<>();
         Map<String, List<RuleMaterialTarget>> result = new LinkedHashMap<>();
@@ -198,6 +202,9 @@ final class RuleMaterialEvaluator {
             case "lens" -> s.properties.add("LENSES");
             // OreDictMaterial1193-1195 retains the original int/max/byte operation order.
             case "setOreMultiplier" -> s.oreMultiplier = (byte) Math.max(1, (int) integer(s, a.getFirst()));
+            // OreDictMaterial880-885: null means self; this target is direct, always one U.
+            case "setGenerifying" -> s.targets.put("Generifying",
+                new RuleMaterialTarget(targetId(s, choose(s, a.getFirst())), MaterialAmount.ONE_WHOLE));
             case "remove" -> s.properties.remove(shortName(a.getFirst()));
             case "setStats" -> {
                 s.melt = integer(s, a.get(2)); s.boil = integer(s, a.get(3));
@@ -264,7 +271,7 @@ final class RuleMaterialEvaluator {
                 "setOriginalMod", "setTextures", "setRGBa", "setRGBaSolid", "setRGBaLiquid",
                 "setRGBaGas", "setRGBaPlasma", "stealLooks", "hide", "handle",
                 "setPriorityPrefix", "setFurnaceBurnTime", "addSourceOf",
-                "visDefault", "visName", "visPrefix", "setGenerifying", "setRegistration",
+                "visDefault", "visName", "visPrefix", "setRegistration",
                 "setBending", "setBurning", "setCompressing", "setCutting", "setSmashing",
                 "setWorking", "liquid", "gas", "plasma", "ores", "addIdenticalNames" -> { }
             default -> throw new IllegalArgumentException("Unresolved property call: " + call.name());
@@ -483,6 +490,18 @@ final class RuleMaterialEvaluator {
     }
     private void applySupplemental(String phase) {
         for (String[] row : supplemental) {
+            if (phase.equals("late") && row[0].equals("late-any")) {
+                // MT3395-3408 runs inside the same ordered late pass, never a transitive closure.
+                var members = any.get(row[1]);
+                if (members == null) throw new IllegalStateException("Unknown supplemental ANY group: " + row[1]);
+                for (MaterialId id : members) {
+                    State member = states.get(id);
+                    if (member == null || unresolved.containsKey(id)) continue;
+                    try { chain(member, row[2]); }
+                    catch (IllegalArgumentException failure) { unresolved.put(id, failure.getMessage()); }
+                }
+                continue;
+            }
             if (!row[0].equals(phase)) continue;
             var entry = catalog.resolveLegacySymbol("MT." + row[1]);
             if (entry.isEmpty()) entry = catalog.resolveLegacySymbol("MT.TECH." + row[1]);
@@ -535,7 +554,8 @@ final class RuleMaterialEvaluator {
             this.entry = entry;
             this.id = id;
             this.symbol = symbol;
-            for (String name : List.of("Forging", "Pulver", "Smelting", "Solidifying", "Crushing"))
+            // OreDictMaterial295 initializes the generifying target to this material and U.
+            for (String name : List.of("Forging", "Pulver", "Smelting", "Solidifying", "Crushing", "Generifying"))
                 targets.put(name, new RuleMaterialTarget(id, MaterialAmount.ONE_WHOLE));
         }
         RuleMaterialProfile profile() {

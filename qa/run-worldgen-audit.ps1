@@ -2,8 +2,6 @@
 # (T127G task 4 fix round: lands the pwsh lane used by tasks 3/4 so the two-run
 # deterministic evidence is reproducible on this sandbox; see task-4-report.md.)
 #
-#requires -Version 7.0
-
 # Ordinal-string discipline (CONVENTIONS 8.1, re-hit in task 4): any script that
 # reads the T120 material catalog or other legacy symbol tables MUST use
 # [StringComparer]::Ordinal dictionaries — PowerShell's default hashtables are
@@ -28,11 +26,8 @@ param(
     [int]$MaximumTotalMs = 180000,
     [int]$MaximumChunkMs = 30000,
     [int]$RconPort = 25595,
-    # ISSUE-188: the old default 25585 collided with the acceptance lane's
-    # RCON port (25585); the audit server now defaults to 25590 (mirrors the
-    # bash lane).
-    [int]$ServerPort = 25590,
-    [string]$GradleCommand = (Join-Path $PSScriptRoot '..\gradlew.bat')
+    [int]$ServerPort = 25585,
+    [string]$GradleCommand = 'C:\Users\huang\.gradle\wrapper\dists\gradle-9.2.1-bin\2t0n5ozlw9xmuyvbp7dnzaxug\gradle-9.2.1\bin\gradle.bat'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -89,29 +84,6 @@ function Write-RconPacket([System.IO.Stream]$Stream, [int]$RequestId, [int]$Type
     $Stream.Write($buffer, 0, $buffer.Length)
 }
 
-function Read-RconResponseId([System.IO.Stream]$Stream) {
-    # Reads one length-prefixed RCON packet and returns its response id
-    # (-1 means authentication was rejected by the server).
-    $header = [byte[]]::new(4)
-    $offset = 0
-    while ($offset -lt 4) {
-        # A healthy TCP response may deliver the four header bytes in any
-        # split; only a zero read (genuine EOF) means the connection died.
-        $read = $Stream.Read($header, $offset, 4 - $offset)
-        if ($read -le 0) { throw "rcon: truncated packet header (got $offset of 4 bytes)" }
-        $offset += $read
-    }
-    $length = [BitConverter]::ToInt32($header, 0)
-    $rest = [byte[]]::new($length)
-    $offset = 0
-    while ($offset -lt $length) {
-        $read = $Stream.Read($rest, $offset, $length - $offset)
-        if ($read -le 0) { throw "rcon: truncated packet body" }
-        $offset += $read
-    }
-    return [BitConverter]::ToInt32($rest, 0)
-}
-
 # The audit server writes summary.json but keeps running (the mod never stops
 # it; the bash lane force-kills via rcon 'stop'). Send the RCON stop command so
 # the blocking gradle runWorldgenAuditServer invocation exits cleanly.
@@ -123,10 +95,9 @@ function Stop-AuditServer([string]$RunName) {
         $client.SendTimeout = 5000
         $stream = $client.GetStream()
         Write-RconPacket $stream 1 3 $script:RconPassword   # login
-        $loginId = Read-RconResponseId $stream
-        if ($loginId -eq -1) { throw "rcon: authentication rejected (id -1)" }
+        $null = $stream.Read([byte[]]::new(64), 0, 64)
         Write-RconPacket $stream 2 2 'stop'                 # command
-        $null = Read-RconResponseId $stream
+        $null = $stream.Read([byte[]]::new(64), 0, 64)
         $stream.Close()
         $client.Close()
         Write-Log "Sent rcon stop for $RunName"
@@ -220,14 +191,7 @@ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
 
 # --- main -------------------------------------------------------------------
 
-# Safety gate must not require the directories to exist yet: on a clean
-# checkout neither the audit root nor neoforge\build has been created, and
-# Resolve-Path would abort the run before anything gets built.
-$auditRootFull = [System.IO.Path]::GetFullPath($script:AuditRoot)
-$buildRootFull = [System.IO.Path]::GetFullPath((Join-Path $script:RepositoryRoot 'neoforge\build'))
-# ISSUE-188: require the build root plus a separator prefix so a sibling such
-# as 'neoforge\build-worldgen-audit' cannot slip through the wildcard match.
-if ($auditRootFull -notlike (Join-Path $buildRootFull '*')) {
+if ((Resolve-Path $script:AuditRoot).Path -notlike "$((Resolve-Path (Join-Path $script:RepositoryRoot 'neoforge\build')).Path)*") {
     throw "Unsafe worldgen audit directory: $script:AuditRoot"
 }
 if (Test-Path -LiteralPath $script:AuditRoot) {

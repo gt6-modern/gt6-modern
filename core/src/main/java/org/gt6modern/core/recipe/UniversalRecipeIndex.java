@@ -15,7 +15,8 @@ public final class UniversalRecipeIndex {
             List<RecipeItemStack> items, List<FluidVolume> fluids, long maximumRate) {
         if(selector<0 || maximumRate<0) throw new IllegalArgumentException("Negative selector or maximum machine rate");
         for(var recipe:recipes) {
-            if(!recipe.recipeMapId().equals(map) || recipe.selector()!=selector
+            if(!recipe.energyProfile().isStandard()
+                    || !recipe.recipeMapId().equals(map) || recipe.selector()!=selector
                     || recipe.energy().unitsPerTick()>maximumRate) continue;
             var match=UniversalRecipeMatcher.match(recipe,items,fluids);
             if(match.isPresent()) return match;
@@ -28,7 +29,8 @@ public final class UniversalRecipeIndex {
             EnergyTypeId energyType, long unitsPerTick) {
         if (selector < 0 || unitsPerTick < 0) throw new IllegalArgumentException("Negative selector or available power");
         for (var recipe : recipes) {
-            if (!recipe.recipeMapId().equals(map) || recipe.selector() != selector
+            if (!recipe.energyProfile().isStandard()
+                    || !recipe.recipeMapId().equals(map) || recipe.selector() != selector
                     || recipe.energy().unitsPerTick() > unitsPerTick
                     || recipe.energy().unitsPerTick() > 0 && !recipe.energy().energyType().equals(energyType)) continue;
             var match = UniversalRecipeMatcher.match(recipe, items, fluids);
@@ -41,7 +43,8 @@ public final class UniversalRecipeIndex {
             List<RecipeItemStack> items, List<FluidVolume> fluids, long maximumRate) {
         if (maximumRate < 0) throw new IllegalArgumentException("Negative maximum manual rate");
         for (var recipe : recipes) {
-            if (!recipe.recipeMapId().equals(map) || recipe.selector() != 0
+            if (!recipe.energyProfile().isStandard()
+                    || !recipe.recipeMapId().equals(map) || recipe.selector() != 0
                     || recipe.energy().unitsPerTick() > maximumRate) continue;
             var match = UniversalRecipeMatcher.match(recipe, items, fluids);
             if (match.isPresent()) return match;
@@ -50,7 +53,8 @@ public final class UniversalRecipeIndex {
     }
 
     public boolean containsInput(RecipeMapId map, RecipeItemStack item) {
-        return recipes.stream().anyMatch(recipe -> recipe.recipeMapId().equals(map)
+        return recipes.stream().anyMatch(recipe -> recipe.energyProfile().isStandard()
+            && recipe.recipeMapId().equals(map)
             && recipe.itemInputs().stream().anyMatch(ingredient ->
                 ingredient.selector().matches(item, recipe.flags().noNBTChecks())));
     }

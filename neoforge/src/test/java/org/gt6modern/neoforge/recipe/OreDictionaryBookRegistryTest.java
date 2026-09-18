@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.recipe;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import com.google.gson.JsonObject;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.recipe.RecipeComponentPatch;
+import org.gt6modern.core.recipe.RecipeItemStack;
+import org.gt6modern.core.registry.NamespacedId;
+import org.junit.jupiter.api.Test;
+
+class OreDictionaryBookRegistryTest {
+    private static final RegistryAccess REGISTRIES =
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    @Test
+    void sourceSnapshotStartsFromBaseAndUsesLegacyItemIdentityWithoutComponents() {
+        var protectedDisc = stack("minecraft:music_disc_13", Map.of(component("test:variant"), "1"));
+        var newDisc = stack("example:music_disc", Map.of(component("test:variant"), "2"));
+
+        var prepared = OreDictionaryBookRegistry.prepareSource(
+            List.of(protectedDisc, newDisc), Map.of(protectedDisc.itemId(), 7));
+
+        assertEquals(Map.of(protectedDisc.itemId(), 7, newDisc.itemId(), 30), prepared.entries());
+    }
+
+    @Test
+    void aNewPublicationDropsRemovedSourceEntriesInsteadOfAccumulatingOldReloadState() {
+        var oldDisc = stack("example:old_disc", Map.of());
+        var newDisc = stack("example:new_disc", Map.of());
+        OreDictionaryBookRegistry.publish(OreDictionaryBookRegistry.prepareSource(
+            List.of(oldDisc), Map.of()));
+
+        var prepared = OreDictionaryBookRegistry.prepareSource(List.of(newDisc), Map.of());
+        assertEquals(30, OreDictionaryBookRegistry.tier(oldDisc).orElseThrow());
+        assertTrue(OreDictionaryBookRegistry.tier(newDisc).isEmpty(),
+            "prepare must stay off-side until the recipe generation succeeds");
+
+        OreDictionaryBookRegistry.publish(prepared);
+        assertTrue(OreDictionaryBookRegistry.tier(oldDisc).isEmpty());
+        assertEquals(30, OreDictionaryBookRegistry.tier(newDisc).orElseThrow());
+    }
+
+    @Test
+    void failedRecipeGenerationDoesNotPublishItsPreparedBookSnapshot() {
+        var oldDisc = stack("example:retained_disc", Map.of());
+        OreDictionaryBookRegistry.publish(OreDictionaryBookRegistry.prepareSource(
+            List.of(oldDisc), Map.of()));
+        var malformed = new JsonObject();
+
+        var failure = assertThrows(IllegalArgumentException.class, () -> Gt6ProcessingRecipes.reload(
+            new ProcessingRecipeManager(), new FluidProcessingRecipeManager(),
+            new UniversalProcessingRecipeManager(new ProcessingRecipeManager(),
+                new FluidProcessingRecipeManager()), REGISTRIES,
+            Map.of(), Map.of(), Map.of(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "malformed"), malformed)));
+        assertTrue(failure.getMessage().startsWith(
+            "Invalid universal recipe gt6modern:malformed:"));
+
+        assertEquals(30, OreDictionaryBookRegistry.tier(oldDisc).orElseThrow());
+    }
+
+    private static RecipeItemStack stack(String id, Map<NamespacedId, String> components) {
+        return new RecipeItemStack(NamespacedId.parse(id), 1, Set.of(), components,
+            new RecipeComponentPatch(components, Set.of()), Optional.empty());
+    }
+
+    private static NamespacedId component(String id) {
+        return NamespacedId.parse(id);
+    }
+}

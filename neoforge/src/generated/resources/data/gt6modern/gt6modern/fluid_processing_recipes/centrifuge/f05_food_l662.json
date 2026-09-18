@@ -1,0 +1,19 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:kinetic_rotation",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 50,
+      "fluid": "gt6modern:soymilk"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 50,
+      "fluid": "gt6modern:grcmilk_cream"
+    }
+  ],
+  "recipe_map": "gt6modern:centrifuge",
+  "selector": 0
+}

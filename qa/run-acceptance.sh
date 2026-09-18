@@ -5,10 +5,6 @@ set -Eeuo pipefail
 script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repository_root="$(cd -- "$script_directory/.." && pwd)"
 source "$script_directory/client-log-policy.sh"
-# ISSUE-188: shared lane boilerplate (log/fail/rcon/stop-server).
-GT6_LANE_SCRIPT_DIRECTORY="$script_directory"
-GT6_LANE_LABEL='acceptance'
-source "$script_directory/lane-common.sh"
 acceptance_root="$repository_root/neoforge/build/acceptance"
 runtime_root="$acceptance_root/runtime"
 server_directory="$runtime_root/server"
@@ -34,11 +30,12 @@ server_pid=''
 started_at="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 
 log() {
-    gt6_lane_log "$*"
+    printf '[GT6 acceptance] %s\n' "$*"
 }
 
 fail() {
-    gt6_lane_fail "$*"
+    printf '[GT6 acceptance] ERROR: %s\n' "$*" >&2
+    return 1
 }
 
 assert_text() {
@@ -56,7 +53,8 @@ assert_not_text() {
 }
 
 rcon() {
-    gt6_lane_rcon "$rcon_host" "$rcon_port" "$rcon_password" "$1"
+    perl "$script_directory/rcon.pl" \
+        "$rcon_host" "$rcon_port" "$rcon_password" "$1"
 }
 
 wait_for_block_text() {
@@ -139,9 +137,18 @@ stop_acceptance_server() {
         return 0
     fi
     current_step='stopping_dedicated_server'
-    GT6_LANE_SERVER_PID="$server_pid"
-    gt6_lane_stop_server
-    server_pid="$GT6_LANE_SERVER_PID"
+    rcon 'stop' >/dev/null 2>&1 || true
+    for _ in $(seq 1 60); do
+        if ! kill -0 "$server_pid" 2>/dev/null; then
+            wait "$server_pid" 2>/dev/null || true
+            server_pid=''
+            return 0
+        fi
+        sleep 1
+    done
+    kill "$server_pid" 2>/dev/null || true
+    wait "$server_pid" 2>/dev/null || true
+    server_pid=''
 }
 
 count_tests() {
@@ -236,8 +243,10 @@ trap on_exit EXIT
 cd "$repository_root"
 bash "$script_directory/tests/client-log-policy-test.sh"
 bash "$script_directory/tests/phase5-powered-chain-test.sh"
-# ISSUE-188: the former "Unsafe acceptance directory" case was always true —
-# acceptance_root is composed from repository_root, never user input.
+case "$acceptance_root" in
+    "$repository_root"/neoforge/build/acceptance) ;;
+    *) fail "Unsafe acceptance directory: $acceptance_root" ;;
+esac
 rm -rf -- "$acceptance_root"
 mkdir -p "$report_directory" "$client_directory"
 

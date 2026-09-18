@@ -27,7 +27,6 @@ import org.gt6modern.core.machine.EnergyMachineState;
 import org.gt6modern.core.machine.EnergyTickResult;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
-import org.gt6modern.core.machine.MachineEnergySides;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
@@ -38,8 +37,6 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.PacketEnergyNbt;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
-import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
-import org.gt6modern.neoforge.recipe.FluidProcessingRecipeManager;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
@@ -178,21 +175,10 @@ public final class MachineBlockEntity extends BlockEntity {
     /**
      * Native GT packet receiver boundary.  Generic catalog machines retain their
      * family-wide receive handler; solar panels are active emitters and expose none.
-     * Catalog rows that declare an {@code energyAcceptedSides} mask expose the
-     * handler only on the masked sides relative to the machine facing
-     * (ISSUE-178); rows without a mask keep the six-sided placeholder.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (survivalSteam != null) return survivalSteam.energy();
-        if (basicProcessing != null) {
-            if (side != null && !MachineEnergySides.sideAllowed(
-                MachineEnergySides.parseLegacyMask(entry.energyAcceptedSides()),
-                facing().ordinal(), side.ordinal()
-            )) {
-                return null;
-            }
-            return nativeHandler;
-        }
+        if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.
@@ -243,8 +229,9 @@ public final class MachineBlockEntity extends BlockEntity {
         }
         if (basicProcessing != null) {
             basicProcessing.tick(
-                ProcessingRecipeManager.instance().index(),
-                FluidProcessingRecipeManager.instance().index()
+                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                    .index(level.registryAccess()),
+                level.registryAccess()
             );
             return;
         }
@@ -293,7 +280,7 @@ public final class MachineBlockEntity extends BlockEntity {
             Gt6EnergyHandler receiver = level.getCapability(
                 Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, getBlockPos().relative(facing()), facing().getOpposite()
             );
-            if (receiver != null && receiver.energyType().equals(energyType(entry.energyEmitted()))) {
+            if (receiver != null && receiver.acceptsEnergyType(energyType(entry.energyEmitted()))) {
                 emitted = receiver.receive(new EnergyPacket(energyType(entry.energyEmitted()), offered, 1), false)
                     .acceptedPackets() > 0;
             }
@@ -359,7 +346,7 @@ public final class MachineBlockEntity extends BlockEntity {
     static long probeDemand(java.util.List<Gt6EnergyHandler> receivers, EnergyTypeId emitted) {
         long demand = 0;
         for (Gt6EnergyHandler receiver : receivers) {
-            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            if (receiver == null || !receiver.acceptsEnergyType(emitted)) continue;
             demand += receiver.receive(
                 new EnergyPacket(emitted, 1, PROBE_PACKET_COUNT), true
             ).acceptedPackets();
@@ -379,7 +366,7 @@ public final class MachineBlockEntity extends BlockEntity {
         long remaining = units;
         for (Gt6EnergyHandler receiver : receivers) {
             if (remaining <= 0) break;
-            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            if (receiver == null || !receiver.acceptsEnergyType(emitted)) continue;
             long accepted = receiver.receive(
                 new EnergyPacket(emitted, 1, remaining), false
             ).acceptedPackets();
