@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "gt6modern:block/bumble_hive/bottom",
-    "particle": "gt6modern:block/bumble_hive/side",
-    "side": "gt6modern:block/bumble_hive/side",
-    "top": "gt6modern:block/bumble_hive/top"
-  }
-}

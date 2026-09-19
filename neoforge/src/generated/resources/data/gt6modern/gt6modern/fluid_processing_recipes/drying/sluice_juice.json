@@ -14,16 +14,6 @@
       "fluid": "gt6modern:distilled_water"
     }
   ],
-  "item_output_chances": [
-    10000
-  ],
-  "item_outputs": [
-    {
-      "count": 1,
-      "form": "gt6modern:tiny_dust",
-      "material": "gt6modern:sluice_sand"
-    }
-  ],
   "recipe_map": "gt6modern:drying",
   "selector": 0
 }

@@ -2584,6 +2584,10 @@ public final class StarterTranslations {
     );
 
     private static String englishMaterialName(String material) {
+        String divergence = EN_CATALOG_NAME_DIVERGENCES.get(material);
+        if (divergence != null) {
+            return divergence;
+        }
         return T120_CATALOG
             .get(MaterialId.gt6Modern(material))
             .orElseThrow(() -> new IllegalArgumentException("Missing T120 material identity: " + material))
