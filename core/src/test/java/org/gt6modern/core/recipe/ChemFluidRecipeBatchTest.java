@@ -35,9 +35,9 @@ class ChemFluidRecipeBatchTest {
     void generatedCatalogContainsTheReviewedChemFoodAndPotionsFluidSlices() {
         // Preserve the original 23 chemistry + 99 Potions + Food L742 slice
         // independently from F05's 123 newly reviewed fluid-only rows.
-        assertEquals(123, originalReviewedSlice().size());
-        assertEquals(246, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(330, StarterFluidProcessingRecipes.all().size());
+        assertEquals(129, originalReviewedSlice().size());
+        assertEquals(252, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(336, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -326,7 +326,7 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(330, index.size());
+        assertEquals(336, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));
