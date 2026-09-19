@@ -311,7 +311,10 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
         }.collect { File source ->
             moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/')
         }.sort()
+        // Merged inventory: the two reviewed screens plus the P12-G08 Bumbliary
+        // machine screen (T113/D061 gate: still no shared UI widget library).
         List<String> expected = [
+            'src/main/java/org/gt6modern/neoforge/block/BumbliaryScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/ToolCraftingTableScreen.java'
         ]
