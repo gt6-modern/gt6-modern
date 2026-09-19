@@ -243,6 +243,15 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/water"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("electrolyzer/watergeothermal"),
                 StarterRecipeMaps.ELECTROLYZER,
                 0,
