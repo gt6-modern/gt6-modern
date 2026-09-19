@@ -100,7 +100,7 @@ public final class UniversalProcessingRecipeJson {
             case "empty_slot" -> new RecipeItemSelector.EmptySlot();
             case "catalog_material" -> new RecipeItemSelector.CatalogMaterial(
                 org.gt6modern.core.material.MaterialId.parse(selector.get("material").getAsString()),
-                selector.get("form").getAsString());
+                selector.get(selector.has("formPath") ? "formPath" : "form").getAsString());
             case "item" -> new RecipeItemSelector.Item(
                 requireItem(selector.get("id").getAsString(), registries), components, legacyNbt);
             case "tag" -> new RecipeItemSelector.Tag(

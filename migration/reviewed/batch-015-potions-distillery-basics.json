@@ -90,7 +90,7 @@
         {
           "selector": {
             "kind": "item",
-            "id": "minecraft:speckled_melon",
+            "id": "minecraft:glistering_melon_slice",
             "components": {}
           },
           "count": 1
@@ -470,7 +470,7 @@
         {
           "selector": {
             "kind": "item",
-            "id": "minecraft:speckled_melon",
+            "id": "minecraft:glistering_melon_slice",
             "components": {}
           },
           "count": 1
@@ -508,7 +508,7 @@
         {
           "selector": {
             "kind": "item",
-            "id": "minecraft:speckled_melon",
+            "id": "minecraft:glistering_melon_slice",
             "components": {}
           },
           "count": 1

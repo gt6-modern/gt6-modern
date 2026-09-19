@@ -82,7 +82,7 @@ class FluidProcessingRecipeTest {
         ).isPresent());
         // Complete aggregate: old 124-row starter/reviewed slice plus the
         // current reviewed F05 fluid recipes.
-        assertEquals(330, index.size());
+        assertEquals(342, index.size());
         assertTrue(index.findById(StarterFluidProcessingRecipes.MOLTEN_BRONZE.id()).isPresent());
     }
 

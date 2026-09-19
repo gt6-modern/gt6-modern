@@ -44,7 +44,7 @@ class AutoclaveGeneralizedRecipeBatchTest {
         // aggregate now carries 27 recipes — only the autoclave map belongs here.
         // P12-F03 batch-013 adds the sixteen Mixer Si/Mn hydration + Ca/Mg
         // carbonation rows (own test).
-        assertEquals(71, GeneratedReviewedGeneralizedRecipes.all().size());
+        assertEquals(83, GeneratedReviewedGeneralizedRecipes.all().size());
         assertEquals(12, autoclave.size());
         Set<String> ids = autoclave.stream()
             .map(recipe -> recipe.id().toString())

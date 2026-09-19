@@ -14,6 +14,46 @@
       "fluid": "minecraft:water"
     }
   ],
+  "item_output_chances": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "item_outputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:stone"
+    },
+    {
+      "count": 2,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:copper"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:tin"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:zinc"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:antimony"
+    },
+    {
+      "count": 1,
+      "form": "gt6modern:tiny_dust",
+      "material": "gt6modern:chromium"
+    }
+  ],
   "recipe_map": "gt6modern:centrifuge",
   "selector": 0
 }

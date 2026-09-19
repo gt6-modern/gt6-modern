@@ -21,6 +21,10 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 class FoodPotionUniversalDomainTest {
+    static {
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void registeredNetherWartReachesPotionDistillationWithoutAMaterialAlias() {
         // Potions L35: actual vanilla wart + 750 distilled water -> 750 awkward.

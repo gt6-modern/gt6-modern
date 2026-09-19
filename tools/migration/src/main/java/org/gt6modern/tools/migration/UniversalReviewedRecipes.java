@@ -40,14 +40,26 @@ final class UniversalReviewedRecipes {
             if (!file.startsWith("legacy-reference/") || !source.startsWith(root.resolve("legacy-reference"))
                     || !Files.isRegularFile(source)) throw new IllegalArgumentException("Invalid universal source " + file);
             String lines = text(provenance, "legacyLines");
-            if (!lines.matches("[1-9][0-9]*(?:-[1-9][0-9]*)?(?:,[1-9][0-9]*(?:-[1-9][0-9]*)?)*"))
+            if (!lines.matches("[1-9][0-9]*(?:-[1-9][0-9]*)?(?:,[1-9][0-9]*(?:-[1-9][0-9]*)?)*")) {
                 throw new IllegalArgumentException("Invalid source lines");
-            String[] bounds = lines.split("[-,]");
-            int first = Integer.parseInt(bounds[0]), last = Integer.parseInt(bounds[bounds.length - 1]);
+            }
             var sourceLines = Files.readAllLines(source);
-            if (last < first || last > sourceLines.size()) throw new IllegalArgumentException("Source lines out of range");
+            var selectedLineNumbers = new HashSet<Integer>();
+            var selectedSourceLines = new java.util.ArrayList<String>();
+            for (String group : lines.split(",")) {
+                String[] bounds = group.split("-");
+                int first = Integer.parseInt(bounds[0]);
+                int last = Integer.parseInt(bounds[bounds.length - 1]);
+                if (last < first || last > sourceLines.size()) {
+                    throw new IllegalArgumentException("Source lines out of range");
+                }
+                for (int line = first; line <= last; line++) {
+                    selectedLineNumbers.add(line);
+                    selectedSourceLines.add(sourceLines.get(line - 1));
+                }
+            }
             String symbol = text(provenance, "legacySymbol");
-            if (symbol.isBlank() || !String.join("\n", sourceLines.subList(first - 1, last)).contains(symbol)) {
+            if (symbol.isBlank() || !String.join("\n", selectedSourceLines).contains(symbol)) {
                 throw new IllegalArgumentException("Source symbol absent at reviewed lines: " + symbol);
             }
             var matchingKeys = new HashSet<String>();
@@ -58,7 +70,8 @@ final class UniversalReviewedRecipes {
                     var origin = entry.getAsJsonObject("source");
                     if (origin == null || !relativeSource.equals(text(origin, "path"))) continue;
                     long line = number(origin, "line");
-                    if (line >= first && line <= last && text(origin, "evidence").contains(symbol)) {
+                    if (line <= Integer.MAX_VALUE && selectedLineNumbers.contains((int) line)
+                            && text(origin, "evidence").contains(symbol)) {
                         matchingKeys.add(text(entry, "entryKey"));
                     }
                 }

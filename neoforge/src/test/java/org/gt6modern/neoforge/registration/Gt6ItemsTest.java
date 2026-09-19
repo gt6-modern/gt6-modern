@@ -19,7 +19,8 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(1535 + 11 * 7, Gt6Items.materialFormItems().size());
+        // P12-F03: +8 sluice/stone, +40 salt-family dust forms, +12 calcium/silica
+        assertEquals(1535 + 11 * 7 + 8 + 40 + 12, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds

@@ -295,7 +295,7 @@ public final class ProgressionReachabilityChecker {
                 if (separator >= 0) {
                     material = material.substring(separator + 1);
                 }
-                yield "item:" + material + "/" + selector.get("formPath").getAsString();
+                yield "item:" + material + "/" + selector.get(selector.has("formPath") ? "formPath" : "form").getAsString();
             }
             default -> throw new IllegalStateException(
                 "Unsupported universal item selector kind " + selector.get("kind").getAsString()

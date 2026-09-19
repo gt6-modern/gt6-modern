@@ -37,6 +37,10 @@ import org.gt6modern.core.content.ContentKind;
 import org.gt6modern.core.transport.CompleteTransportCatalog;
 
 class GeneratedStarterResourcesTest {
+    static {
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void semanticNoDeepLayersReuseGranitePresentationKeys() {
         var english = StarterTranslations.catalog(StarterTranslations.EN_US);
@@ -961,7 +965,7 @@ class GeneratedStarterResourcesTest {
         var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         var reviewed = GeneratedReviewedUniversalRecipes.all();
         var adapter = new ItemStackRecipeAdapter();
-        assertEquals(375, reviewed.size(), "The reviewed universal snapshot must be complete");
+        assertEquals(1073, reviewed.size(), "The reviewed universal snapshot must be complete");
         for (var expected : reviewed) {
             String resourcePath = "/data/" + expected.id().value().namespace()
                 + "/gt6modern/universal_recipes/" + expected.id().value().path() + ".json";

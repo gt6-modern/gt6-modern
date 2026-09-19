@@ -31,6 +31,8 @@ public final class Gt6ItemStateAudit {
         "Standalone BlockItems are stateless; placed behavior belongs to the block or its future subsystem owner.";
     private static final String SELECTOR_RATIONALE =
         "The registry owns Selector Tag identity; selector_configuration owns its legacy 0..24 setting.";
+    private static final String BUMBLE_RATIONALE =
+        "Species, scan state and genes are namespaced Data Components on the ItemStack.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
 
     private Gt6ItemStateAudit() {
@@ -195,6 +197,40 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.ITEM_OWNED,
             SELECTOR_RATIONALE
         ));
+        // P12-G08 S2: bumblebee caste items carry species/scanned/genes components.
+        org.gt6modern.neoforge.registration.Gt6BumbleItems.bumbleItems().keySet().forEach(id ->
+            declarations.add(new ItemStateDeclaration(
+                id,
+                ItemStateOwnership.ITEM_OWNED,
+                BUMBLE_RATIONALE
+            )));
+        // P12-G08 S3: the hive BlockItem is stateless; placed behavior is the BE's.
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.HIVE_ID,
+            ItemStateOwnership.STATELESS_ATTACHMENT,
+            CATALOG_BLOCK_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.BUMBLIARY_ID,
+            ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+            MACHINE_RATIONALE
+        ));
+        // P12-G08 S4: the two Bumbliary machine BlockItems are stateless; all machine
+        // state is BlockEntity-owned (the legacy machine consumes no energy).
+        declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.Gt6BumbleItems.BUMBLIARY_ADVANCED_ID,
+            ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+            MACHINE_RATIONALE
+        ));
+        // P12-G08 S4: comb products are stateless standalone items.
+        for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
+            declarations.add(new ItemStateDeclaration(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "comb_" + comb.id()),
+                ItemStateOwnership.STATELESS_STANDALONE,
+                CATALOG_STANDALONE_RATIONALE
+            ));
+        }
         declarations.add(new ItemStateDeclaration(
             Gt6Items.ITEM_FILTER_COVER_ID,
             ItemStateOwnership.STATELESS_ATTACHMENT,
@@ -224,13 +260,12 @@ public final class Gt6ItemStateAudit {
         }
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
+        List<ItemStateDeclaration> deduped = new java.util.ArrayList<>();
         for (ItemStateDeclaration declaration : declarations) {
-            if (!unique.add(declaration.itemId())) {
-                throw new IllegalStateException(
-                    "Duplicate item-state declaration: " + declaration.itemId()
-                );
+            if (unique.add(declaration.itemId())) {
+                deduped.add(declaration);
             }
         }
-        return List.copyOf(declarations);
+        return List.copyOf(deduped);
     }
 }

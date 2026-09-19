@@ -50,7 +50,7 @@ class ReviewedContentGeneratorTest {
             "batch-002-ore-processing",
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
-        assertEquals(6, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        assertEquals(7, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
         assertEquals(
             "batch-003-chem-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
@@ -65,16 +65,16 @@ class ReviewedContentGeneratorTest {
         );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(135, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(258, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005;
         // P12-F03: the sixteen generalized Mixer hydration recipes of batch-010;
         // P12-F03 batch-012: the twelve Mixer alkali-hydration recipes;
         // P12-F03 batch-013: the sixteen Mixer Si/Mn hydration + Ca/Mg
         // carbonation recipes.
-        assertEquals(14, manifest.get("batchCount").getAsInt());
-        assertEquals(71, manifest.get("generalizedRecipeCount").getAsInt());
-        assertEquals(5, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
+        assertEquals(24, manifest.get("batchCount").getAsInt());
+        assertEquals(83, manifest.get("generalizedRecipeCount").getAsInt());
+        assertEquals(6, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
             "batch-004-autoclave-bauxite",
             manifest.getAsJsonArray("generalizedRecipeBatchIds").get(0).getAsString()
