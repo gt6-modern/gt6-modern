@@ -43,22 +43,12 @@ public final class Gt6CreativeTabs {
                 addAll(Gt6Items.oreBlockItems(), added, output);
                 addAll(Gt6Items.coloredClayPitBlockItems(), added, output);
                 addAll(Gt6Items.fluidBuckets(), added, output);
-                // P12-G08 S2: bumblebees, one drone/princess stack per species
-                // (queen/dead hidden per the legacy per-variant flags).
-                for (org.gt6modern.core.bee.BumbleSpecies species
-                    : org.gt6modern.core.bee.BumbleSpeciesCatalog.all()) {
-                    for (Supplier<? extends Item> supplier
-                        : java.util.List.of(Gt6BumbleItems.DRONE, Gt6BumbleItems.PRINCESS)) {
-                        ItemStack stack = new ItemStack(supplier.get());
-                        stack.set(Gt6DataComponents.BUMBLE_SPECIES.get(), species.id());
-                        output.accept(stack);
-                    }
-                }
                 accept(Gt6Items.KINETIC_CRUSHER, added, output);
                 accept(Gt6Items.BRONZE_STEAM_ENGINE, added, output);
                 accept(Gt6Items.BRONZE_FLUID_PIPE, added, output);
                 accept(Gt6Items.BRASS_ITEM_PIPE, added, output);
                 accept(Gt6Items.REDSTONE_EMITTER_COVER, added, output);
+                accept(Gt6Items.SELECTOR_TAG, added, output);
                 accept(Gt6Items.ITEM_FILTER_COVER, added, output);
                 accept(Gt6Items.FLUID_FILTER_COVER, added, output);
                 accept(Gt6Items.COVER_CONTROLLER, added, output);

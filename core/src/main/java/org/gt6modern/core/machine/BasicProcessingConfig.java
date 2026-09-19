@@ -57,6 +57,10 @@ public record BasicProcessingConfig(
         String recipeMapPath = catalogMap.path().substring(prefix.length());
         if (recipeMapPath.equals("steamcracking")) {
             recipeMapPath = "steam_cracking";
+        } else if (recipeMapPath.equals("cryomixer")) {
+            recipeMapPath = "cryo_mixer";
+        } else if (recipeMapPath.equals("pressurewasher")) {
+            recipeMapPath = "pressure_washer";
         }
         RecipeMapId recipeMapId = new RecipeMapId(catalogMap.namespace(), recipeMapPath);
         String acceptedSymbol = entry.energyAccepted().trim();

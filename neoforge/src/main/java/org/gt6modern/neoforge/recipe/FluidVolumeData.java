@@ -27,11 +27,7 @@ public record FluidVolumeData(ResourceLocation fluid, long amountMb) {
 
     public FluidVolume toCore(DomainRegistry<FluidId, FluidDefinition> fluids) {
         FluidId id = new FluidId(fluid.getNamespace(), fluid.getPath());
-        // D143: vanilla water is a real runtime fluid outside the GT6 catalog;
-        // it is resolved by the platform at consumption time, not by the catalog.
-        if (!"minecraft:water".equals(fluid.toString())) {
-            fluids.require(id);
-        }
+        fluids.require(id);
         return new FluidVolume(id, amountMb);
     }
 

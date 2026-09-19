@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0,
+  "ingredient": {
+    "item": "gt6modern:standalone_multi_item_random_tools_3"
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:arsenic_copper"
+    },
+    "count": 1,
+    "id": "gt6modern:form_nugget"
+  },
+  "source": {
+    "legacyLines": "73",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemRandomTools.java",
+    "legacySymbol": "RM.add_smelting",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemRandomTools.java#L73#RM.add_smelting@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

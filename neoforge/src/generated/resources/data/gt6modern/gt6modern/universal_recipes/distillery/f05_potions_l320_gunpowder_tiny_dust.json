@@ -1,0 +1,38 @@
+{
+  "duration_ticks": 48,
+  "energy_type": "gt6modern:heat",
+  "energy_units_per_tick": 16,
+  "flags": {
+    "can_be_buffered": true,
+    "needs_empty_output": false,
+    "no_nbt_checks": true
+  },
+  "fluid_inputs": [
+    {
+      "amount_mb": 750,
+      "fluid": "gt6modern:potion_slowness_long"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 750,
+      "fluid": "gt6modern:potion_slowness_long_splash"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 9,
+      "selector": {
+        "form": "dust_tiny",
+        "kind": "catalog_material",
+        "material": "gt6modern:gunpowder"
+      }
+    }
+  ],
+  "output_chances": [],
+  "outputs": [],
+  "recipe_map": "gt6modern:distillery",
+  "schema_version": 2,
+  "selector": 0,
+  "special_value": 0
+}

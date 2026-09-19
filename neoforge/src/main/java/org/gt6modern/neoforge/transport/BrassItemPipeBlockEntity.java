@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -27,11 +28,14 @@ import org.gt6modern.core.transport.TransportNodeId;
 import org.gt6modern.core.transport.TransportType;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
 
 /** One-slot, one-stack-per-second medium Brass item-pipe endpoint and router. */
-public final class BrassItemPipeBlockEntity extends SideAttachmentBlockEntity
-        implements TypedTransportNodeHost {
+public final class BrassItemPipeBlockEntity extends BlockEntity
+        implements TypedTransportNodeHost, SideAttachmentHost {
     public static final long STEP_SIZE = 32_768;
     public static final int TRANSFER_CAPACITY_PER_SECOND = 1;
     private static final int ATTEMPT_INTERVAL_TICKS = 10;
@@ -44,6 +48,8 @@ public final class BrassItemPipeBlockEntity extends SideAttachmentBlockEntity
     private static final String TRANSFERS = "transfers";
     private static final String DISABLED_INPUTS = "disabled_inputs";
     private static final String DISABLED_OUTPUTS = "disabled_outputs";
+    private static final String ATTACHMENTS = "gt6modern_attachments";
+    private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
     private static final String SIDE_CONFIGURATION = "gt6modern_item_pipe_sides";
     private static final int VALID_SIDE_MASK = 0b11_1111;
 
@@ -54,6 +60,10 @@ public final class BrassItemPipeBlockEntity extends SideAttachmentBlockEntity
         }
     };
     private final Map<Direction, IItemHandler> sidedHandlers = createSidedHandlers();
+    private final SideAttachmentComponent attachments = new SideAttachmentComponent(
+        Gt6Attachments.REGISTRY,
+        this::attachmentChanged
+    );
     private Direction receivedFrom;
     private int disabledInputs;
     private int disabledOutputs;
@@ -76,8 +86,13 @@ public final class BrassItemPipeBlockEntity extends SideAttachmentBlockEntity
     }
 
     @Override
+    public SideAttachmentComponent attachments() {
+        return attachments;
+    }
+
+    @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
-        return defaultSupportsAttachment(requirement)
+        return SideAttachmentHost.super.supportsAttachment(requirement)
             || requirement == AttachmentHostRequirement.ITEM
             || requirement == AttachmentHostRequirement.ITEM_PIPE;
     }
@@ -375,7 +390,7 @@ public final class BrassItemPipeBlockEntity extends SideAttachmentBlockEntity
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put(PIPE_DATA, savePipeData(registries));
-        putAttachments(tag);
+        tag.put(ATTACHMENTS, attachments.savePersistent());
     }
 
     @Override
@@ -384,24 +399,50 @@ public final class BrassItemPipeBlockEntity extends SideAttachmentBlockEntity
         if (tag.contains(PIPE_DATA, Tag.TAG_COMPOUND)) {
             loadPipeData(tag.getCompound(PIPE_DATA), registries);
         }
-        loadAttachments(tag);
+        if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
+            attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
+        }
         applyAttachmentVisuals(tag);
     }
 
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = super.getUpdateTag(registries);
+        CompoundTag tag = new CompoundTag();
+        tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
         tag.put(SIDE_CONFIGURATION, sideConfigurationTag());
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        super.handleUpdateTag(tag, registries);
+        applyAttachmentVisuals(tag);
         applySideConfigurationUpdate(tag);
     }
 
-    protected void attachmentChanged() {
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    private void applyAttachmentVisuals(CompoundTag tag) {
+        if (!tag.contains(ATTACHMENT_VISUALS, Tag.TAG_COMPOUND)) {
+            return;
+        }
+        boolean changed = attachments.applyVisualUpdateTag(
+            tag.getCompound(ATTACHMENT_VISUALS)
+        );
+        if (changed && level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(
+                getBlockPos(),
+                state,
+                state,
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS
+            );
+        }
+    }
+
+    private void attachmentChanged() {
         setChanged();
         if (level == null || level.isClientSide) {
             return;

@@ -87,11 +87,6 @@ public final class CompleteAttachmentCatalog {
     public AttachmentRegistry createBehaviorRegistry() {
         AttachmentRegistry registry = new AttachmentRegistry();
         entries.forEach(entry -> registry.register(new CatalogAttachmentBehavior(entry)));
-        // ISSUE-184: handwritten cover behaviors override data-driven defaults
-        // for the IDs they own, providing real access-policy gating.
-        registry.replace(new org.gt6modern.core.attachment.covers.CoverControllerBehavior());
-        registry.replace(new org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior());
-        registry.replace(new org.gt6modern.core.attachment.covers.ShutterCoverBehavior());
         return registry;
     }
 

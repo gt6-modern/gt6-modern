@@ -89,6 +89,11 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // P12-H02 C1-second (T-H02-20): standalone blocks covered by
         // WorldBlockTextureCatalog use exact imported legacy iconsets textures.
         Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.block.LegacyGrassVariantBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
+                return;
+            }
             String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
             simpleBlockWithItem(
                 block.get(),
@@ -108,11 +113,6 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/amethyst_block"))
         ));
-        // ISSUE-182: the two connection pipes (bronze_fluid_pipe /
-        // brass_item_pipe) are NOT part of this catalog — their blockstates
-        // and models are owned solely by TransportConnectionModelProvider.
-        // Model names keep the "block/" + path convention, which resolves
-        // under models/block/ (no double-layer block/block/ path).
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));

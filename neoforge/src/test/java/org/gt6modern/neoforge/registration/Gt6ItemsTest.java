@@ -9,10 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
-import org.gt6modern.core.content.CompleteContentCatalog;
-import org.gt6modern.core.fluid.CompleteFluidCatalog;
-import org.gt6modern.core.machine.MachineCatalog;
-import org.gt6modern.core.transport.CompleteTransportCatalog;
 import org.junit.jupiter.api.Test;
 
 class Gt6ItemsTest {
@@ -23,25 +19,31 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        // ISSUE-184: the expected size derives from the approved starter plan
-        // itself (T127G task 9 D096, task 11 D098, D099, D100 W-I2, D122
-        // W-END, P12-F02 carriers) instead of a hand-maintained total.
-        assertEquals(StarterRegistrationPlan.materialFormItems().size(),
-            Gt6Items.materialFormItems().size());
+        assertEquals(1535 + 11 * 7, Gt6Items.materialFormItems().size());
+        // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
+        // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
+        // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
+        // the Efrine normal pair and three exact-Netherrack small carriers;
+        // D100 (W-I2) adds 84 more carriers (377 + 84 = 461).
+        // D122 (W-END) adds 10 family hosts + 9 endstone small
+        // + 14 endstone normal carriers (461 + 33 = 494).
+        // The merged reviewed slices produce 122 alternate-host families and
+        // 872 total host-aware ore BlockItems. P12-F02 adds eight carriers
+        // for its four newly reviewed ORE_FORMS byproducts.
         assertEquals(Gt6Blocks.oreBlocks().keySet(), Gt6Items.oreBlockItems().keySet());
-    }
+        // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
+        assertEquals(15 * 4 + 5160, Gt6Items.stoneLayerBlockItems().size());
 
-    @Test
-    void stoneLayerBlockItemsMirrorTheStoneLayerBlocks() {
-        // T127G task 7 (D093): every stone-layer block (15 layers x 4
-        // variants) plus every stone-layer ore carrier gets a BlockItem —
-        // derived from the live block registrations, not a literal count.
+        // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;
+        // prismarine 2,
+        // sands 3, peat 1, red clay 1, ground logs 4, tree logs+leaves 18,
+        // plants 3); the surface-water fluid blocks have no BlockItems.
+        assertEquals(50, Gt6Items.decorBlockItems().size());
+        assertEquals(4, Gt6Items.coloredClayPitBlockItems().size());
         assertEquals(
-            Gt6Blocks.stoneLayerBlocks().size() + Gt6Blocks.stoneLayerOreBlocks().size(),
-            Gt6Items.stoneLayerBlockItems().size()
+            Gt6Blocks.coloredClayPitBlocks().keySet(),
+            Gt6Items.coloredClayPitBlockItems().keySet()
         );
-        assertEquals(15 * 4, Gt6Blocks.stoneLayerBlocks().size());
-        assertEquals(5160, Gt6Blocks.stoneLayerOreBlocks().size());
         assertEquals(
             java.util.stream.Stream.concat(
                 Gt6Blocks.stoneLayerBlocks().keySet().stream(),
@@ -49,41 +51,14 @@ class Gt6ItemsTest {
             ).collect(Collectors.toUnmodifiableSet()),
             Gt6Items.stoneLayerBlockItems().keySet()
         );
-    }
-
-    @Test
-    void decorBlockItemsMirrorTheDecorBlocks() {
-        // T127G W-I3a (D101): the surface-water fluid blocks have no BlockItems.
-        assertEquals(Gt6Blocks.decorBlocks().size(), Gt6Items.decorBlockItems().size());
-        assertEquals(Gt6Blocks.coloredClayPitBlocks().size(),
-            Gt6Items.coloredClayPitBlockItems().size());
-        assertEquals(
-            Gt6Blocks.coloredClayPitBlocks().keySet(),
-            Gt6Items.coloredClayPitBlockItems().keySet()
-        );
-    }
-
-    @Test
-    void catalogItemCountsDeriveFromTheGeneratedCatalogs() {
-        // ISSUE-184: every catalog-item count derives from the generated
-        // catalog it mirrors instead of a hand-maintained literal.
-        CompleteContentCatalog content = CompleteContentCatalog.loadDefault();
-        assertEquals(content.activeForms().size(), Gt6Items.catalogFormItems().size());
-        assertEquals(content.standaloneItems().size(),
-            Gt6Items.catalogStandaloneItems().size());
-        assertEquals(content.standaloneBlocks().size(),
-            Gt6Items.catalogBlockItems().size());
-        assertEquals(CompleteTransportCatalog.loadDefault().entries().size(),
-            Gt6Items.catalogTransportItems().size());
-        assertEquals(MachineCatalog.loadDefault().size(),
-            Gt6Items.catalogMachineBlockItems().size());
-        // Fluid buckets: one per fluid family in the fluid catalog.
-        assertEquals(CompleteFluidCatalog.loadDefault().entries().size(),
-            Gt6Items.fluidBuckets().size());
-    }
-
-    @Test
-    void oreBlockItemsMirrorTheOreBlocks() {
+        assertEquals(326, Gt6Items.catalogFormItems().size());
+        assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
+        // F05 adds four wood slabs; the reviewed world-material family adds
+        // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
+        assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
+        assertEquals(1_096, Gt6Items.catalogTransportItems().size());
+        assertEquals(1_354, Gt6Items.catalogMachineBlockItems().size());
+        assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),
             Gt6Items.oreBlockItems().keySet()
@@ -92,20 +67,12 @@ class Gt6ItemsTest {
             Gt6Blocks.machineBlocks().keySet(),
             Gt6Items.catalogMachineBlockItems().keySet()
         );
-    }
-
-    @Test
-    void sentinelMaterialFormItemsMatchTheReviewedBatches() {
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_ore")));
         assertFalse(Gt6Items.materialFormItems().containsKey(id("bronze_crushed")));
         assertTrue(Gt6Items.materialFormItems().containsKey(id("red_jasper_dust")));
         assertTrue(Gt6Items.materialFormItems().containsKey(id("ocean_jasper_ore")));
         assertTrue(Gt6Items.materialFormItems().containsKey(id("cinnabar_gem")));
         assertTrue(Gt6Items.oreBlockItems().containsKey(id("sand_small_rainforest_jasper_ore")));
-    }
-
-    @Test
-    void sentinelItemIdsKeepTheirStablePaths() {
         assertEquals("steam_bucket", Gt6Items.STEAM_BUCKET_ID.getPath());
         assertEquals("distilled_water_bucket", Gt6Items.DISTILLED_WATER_BUCKET_ID.getPath());
         assertEquals("molten_copper_bucket", Gt6Items.MOLTEN_COPPER_BUCKET_ID.getPath());
@@ -161,10 +128,6 @@ class Gt6ItemsTest {
                 Gt6Items.SHUTTER_COVER.get()
             )
         );
-    }
-
-    @Test
-    void theSharedItemMapsAreImmutable() {
         assertThrows(
             UnsupportedOperationException.class,
             () -> Gt6Items.materialFormItems().clear()

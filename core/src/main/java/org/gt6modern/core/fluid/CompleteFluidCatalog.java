@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
-import org.gt6modern.core.catalog.TsvCatalogLoader;
 import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.core.registry.NamespacedId;
 
@@ -234,7 +233,7 @@ public final class CompleteFluidCatalog {
     }
 
     private static String decode(String value) {
-        return TsvCatalogLoader.decode(value);
+        return new String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8);
     }
 
     private static List<String> split(String value) {

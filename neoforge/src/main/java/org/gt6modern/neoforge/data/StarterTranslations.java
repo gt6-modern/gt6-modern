@@ -28,6 +28,9 @@ public final class StarterTranslations {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
+        translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
+            ? "温度：%1$s K" : "Temperature: %1$s K");
+        addMoldTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(
                 translationKey(registration),
@@ -38,11 +41,11 @@ public final class StarterTranslations {
         addBedrockOreFloorTranslations(translations, locale);
         addStoneLayerTranslations(translations, locale);
         addDecorBlockTranslations(translations, locale);
-        addBumbliaryTranslations(translations, locale);
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
-        addMachineVariantTranslations(translations, locale);
+        FoodCannedNameTranslations.addTo(translations, locale);
+        translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         return Collections.unmodifiableMap(translations);
     }
 
@@ -59,8 +62,6 @@ public final class StarterTranslations {
         translations.put("death.attack.gt6modern.fat", chinese
             ? "%1$s 心脏病发作了" : "%1$s got a Heart Attack");
         translations.put("death.attack.gt6modern.exploded", chinese ? "%1$s 炸开了" : "%1$s exploded");
-        translations.put("death.attack.gt6modern.bumble", chinese
-            ? "%1$s 对熊蜂过敏" : "%1$s was allergic to Bumblebees");
         translations.put("message.gt6modern.pipeline.is_target", chinese ? "此端点是接收目标" : "Is the target");
         translations.put("message.gt6modern.pipeline.has_target", chinese ? "已找到目标" : "Has target");
         translations.put("message.gt6modern.pipeline.no_target", chinese ? "没有已加载的目标" : "Has no loaded target");
@@ -75,6 +76,59 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.fluid_container.contents", chinese
             ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
         translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
+    }
+
+    private static void addMoldTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        String[][] messages = {
+            {"select_shape", "Use a Chisel to select the casting shape.", "使用凿子选择铸型。"},
+            {"produces", "Produces: %1$s", "产物：%1$s"},
+            {"auto_on", "Crucible auto-input: on", "坩埚自动输入：开启"},
+            {"auto_off", "Crucible auto-input: off", "坩埚自动输入：关闭"},
+            {"redstone_on", "Crucible auto-input requires redstone.", "坩埚自动输入需要红石信号。"},
+            {"redstone_off", "Crucible auto-input does not require redstone.", "坩埚自动输入无需红石信号。"},
+            {"reset", "Crucible auto-input: off; redstone requirement disabled.", "坩埚自动输入：关闭；红石要求已取消。"},
+            {"no_auto_direction", "No automatic input direction selected.", "尚未选择自动输入方向。"}
+        };
+        for (String[] message : messages) {
+            translations.put("message.gt6modern.mold." + message[0], message[chinese ? 2 : 1]);
+        }
+        String[][] forms = {
+            {"tool_head_builderwand", "Builder's Wand Cap", "建造魔杖端帽"},
+            {"billet", "Billet", "坯料"},
+            {"tool_head_raw_plow", "Raw Plow Head", "粗制犁头"},
+            {"stick_long", "Long Rod", "长杆"},
+            {"plate", "Plate", "板"},
+            {"casing_small", "Small Casing", "小型外壳"},
+            {"gear_gt", "Gear", "齿轮"},
+            {"gear_gt_small", "Small Gear", "小齿轮"},
+            {"ingot", "Ingot", "锭"},
+            {"tool_head_raw_axe_double", "Raw Double Axe Head", "粗制双刃斧头"},
+            {"tool_head_hammer", "Hammer Head", "锤头"},
+            {"stick", "Rod", "杆"},
+            {"tool_head_raw_chisel", "Raw Chisel Head", "粗制凿子头"},
+            {"tool_head_file", "File Head", "锉刀头"},
+            {"tool_head_raw_sword", "Raw Sword Blade", "粗制剑刃"},
+            {"tool_head_raw_hoe", "Raw Hoe Head", "粗制锄头"},
+            {"tool_head_raw_arrow", "Raw Arrow Head", "粗制箭头"},
+            {"tool_head_raw_axe", "Raw Axe Head", "粗制斧头"},
+            {"chunk_gt", "Chunk", "碎块"},
+            {"ring", "Ring", "环"},
+            {"plate_tiny", "Tiny Plate", "小型板"},
+            {"bolt", "Bolt", "螺栓"},
+            {"tool_head_raw_shovel", "Raw Shovel Head", "粗制锹头"},
+            {"tool_head_raw_spade", "Raw Spade Head", "粗制铲头"},
+            {"tool_head_raw_universal_spade", "Raw Universal Spade Head", "粗制万能铲头"},
+            {"tool_head_screwdriver", "Screwdriver Tip", "螺丝刀头"},
+            {"tool_head_raw_pickaxe", "Raw Pickaxe Head", "粗制镐头"},
+            {"tool_head_raw_saw", "Raw Saw Blade", "粗制锯片"},
+            {"tool_head_raw_sense", "Raw Scythe Blade", "粗制长柄镰刀刃"},
+            {"nugget", "Nugget", "粒"},
+            {"block_solid", "Solid Block", "固体块"}
+        };
+        for (String[] form : forms) {
+            translations.put("form.gt6modern.mold." + form[0], form[chinese ? 2 : 1]);
+        }
     }
 
     private static void addBedrockOreFloorTranslations(
@@ -200,41 +254,8 @@ public final class StarterTranslations {
      * strings of BlocksGT.Sands/BlockDiggable/prismarine/tree saplings;
      * the water fluids use the T127C fluid names).
      */
-    /** P12-G08 S4: Bumbliary machines and the 20 GT6-native comb products. */
-    private static void addBumbliaryTranslations(Map<String, String> translations, String locale) {
+    private static void addDecorBlockTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
-        // zh names from the reviewed community reconciliation list ("大黄蜂蜂屋").
-        put(translations, chinese, "bumbliary", "Bumbliary", "大黄蜂蜂屋");
-        put(translations, chinese, "bumbliary_advanced", "Advanced Bumbliary", "高级大黄蜂蜂屋");
-        String[][] combs = {
-            {"honey", "Honey Comb", "蜂蜜巢脾"},
-            {"water", "Water Comb", "水巢脾"},
-            {"magic", "Magic Comb", "魔法巢脾"},
-            {"nether", "Nether Comb", "下界巢脾"},
-            {"end", "End Comb", "末地巢脾"},
-            {"rock", "Rock Comb", "岩石巢脾"},
-            {"jungle", "Jungle Comb", "丛林巢脾"},
-            {"frozen", "Frozen Comb", "冰冻巢脾"},
-            {"shroom", "Shroom Comb", "蘑菇巢脾"},
-            {"sandy", "Sandy Comb", "沙质巢脾"},
-            {"clay", "Clay Comb", "粘土巢脾"},
-            {"sticky", "Sticky Comb", "粘性巢脾"},
-            {"royal", "Royal Comb", "王者巢脾"},
-            {"soul", "Soul Comb", "灵魂巢脾"},
-            {"amnesic", "Amnesic Comb", "遗忘巢脾"},
-            {"military", "Military Comb", "军用巢脾"},
-            {"pyro", "Pyro Comb", "炎术巢脾"},
-            {"cryo", "Cryo Comb", "冰术巢脾"},
-            {"aero", "Aero Comb", "气术巢脾"},
-            {"tera", "Tera Comb", "岩术巢脾"},
-        };
-        for (String[] comb : combs) {
-            translations.put("item.gt6modern.comb_" + comb[0],
-                chinese ? comb[2] : comb[1]);
-        }
-    }
-
-    private static void addDecorBlockTranslations(Map<String, String> translations, String locale) {        boolean chinese = locale.equals(ZH_CN);
         // Prismarine pair.
         put(translations, chinese, "prismarine_dark", "Dark Prismarine", "暗海晶石");
         put(translations, chinese, "prismarine_light", "Light Prismarine", "亮海晶石");
@@ -502,844 +523,6 @@ public final class StarterTranslations {
             );
         });
     }
-
-    /**
-     * P12-H05 S1: per-variant machine display names for every catalog row that carries a
-     * literal legacy name (see {@code docs/reports/P12-H05-GAP-PLAN.md}). Material
-     * parameterized rows keep the family-template placeholder (slice S2).
-     */
-    private static void addMachineVariantTranslations(Map<String, String> translations, String locale) {
-        boolean chinese = locale.equals(ZH_CN);
-        for (org.gt6modern.core.machine.MachineCatalogEntry entry
-                : org.gt6modern.core.machine.MachineCatalog.loadDefault().entries()) {
-            if (isSpecialCasedMachineName(entry)) {
-                continue;
-            }
-            String key = org.gt6modern.neoforge.machine.MachineBlockItem.variantKey(entry);
-            if (entry.hasStaticLocalizedName()) {
-                String english = entry.localisedName();
-                translations.put(key, chinese ? chineseMachineVariantName(english) : english);
-            } else if (entry.hasReplayableLocalizedName()) {
-                translations.put(key, replayParameterizedMachineName(entry, chinese));
-            }
-            // Rows with collapsed material/tier loops (hasReplayableLocalizedName()
-            // false) intentionally keep the family-template placeholder.
-        }
-    }
-
-    /** Legacy {@code CS.VN} voltage-tier display codes (pinned CS.java L154). */
-    private static final String[] LEGACY_VOLTAGE_NAMES = {
-        "ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM",
-        "UV", "PUV1", "PUV2", "PUV3", "PUV4", "PUV5", "XV", "XV"
-    };
-
-    /**
-     * P12-H05 S2: replay a legacy {@code aMat.getLocal()}-style concatenation into a
-     * concrete per-variant name. English replays the legacy expression verbatim
-     * (material local names per the pinned {@code setLocal}/factory evidence in
-     * {@code migration/generated/material-catalog.json}); Simplified Chinese rebuilds
-     * the name from reviewed literal pieces plus the reviewed material terminology.
-     * Both directions are fail-closed: an unresolved material, an unknown voltage
-     * index, or a missing zh piece aborts datagen instead of falling back silently.
-     */
-    /**
-     * Legacy any-alias materials (pinned {@code gregapi/data/ANY.java}): symbol
-     * groups without a T120 identity that still carry their own display name
-     * ({@code Quartz = any("Quartz") ... setLocal("Quartz")}, L72/L131).
-     */
-    private static final Map<String, String[]> LEGACY_ANY_ALIAS_NAMES = Map.of(
-        "ANY.Quartz", new String[] {"Quartz", "石英"}
-    );
-
-    static String replayParameterizedMachineName(
-        org.gt6modern.core.machine.MachineCatalogEntry entry, boolean chinese
-    ) {
-        String materialEnglish = null;
-        String materialChinese = null;
-        if (!entry.materialId().isEmpty()) {
-            String path = entry.materialId().substring(entry.materialId().indexOf(':') + 1);
-            materialEnglish = machineMaterialEnglishName(path);
-            materialChinese = reviewedChineseMaterialName(path);
-        } else if (!entry.materialExpression().isEmpty()) {
-            String[] alias = LEGACY_ANY_ALIAS_NAMES.get(entry.materialExpression());
-            if (alias == null) {
-                throw new IllegalStateException(
-                    "Unresolved machine material expression: " + entry.materialExpression()
-                        + " (" + entry.id() + ")"
-                );
-            }
-            materialEnglish = alias[0];
-            materialChinese = alias[1];
-        }
-        StringBuilder english = new StringBuilder();
-        StringBuilder simplified = new StringBuilder();
-        java.util.regex.Matcher voltage = java.util.regex.Pattern.compile("VN\\[(\\d+)\\]").matcher("");
-        for (String rawToken : entry.localisedName().split("\\+")) {
-            String token = rawToken.trim();
-            if (voltage.reset(token).matches()) {
-                int index = Integer.parseInt(voltage.group(1));
-                if (index < 0 || index >= LEGACY_VOLTAGE_NAMES.length) {
-                    throw new IllegalStateException(
-                        "Unknown legacy voltage index in machine name: " + token
-                            + " (" + entry.id() + ")"
-                    );
-                }
-                String code = LEGACY_VOLTAGE_NAMES[index];
-                english.append(code);
-                simplified.append(code);
-            } else if (token.contains("getLocal()") || token.contains("mNameLocal")) {
-                if (materialEnglish == null) {
-                    throw new IllegalStateException(
-                        "Machine name references a material without a resolved material id: "
-                            + entry.id() + " -> " + entry.localisedName()
-                    );
-                }
-                english.append(materialEnglish);
-                simplified.append(materialChinese);
-            } else {
-                String literal = token.replace("\"", "");
-                english.append(literal);
-                simplified.append(chinese ? chineseMachineNamePiece(literal, entry) : literal);
-            }
-        }
-        return chinese ? simplified.toString() : english.toString();
-    }
-
-    /** Strict zh piece lookup; every replayed literal must have a reviewed piece. */
-    private static String chineseMachineNamePiece(
-        String literal, org.gt6modern.core.machine.MachineCatalogEntry entry
-    ) {
-        String piece = ZH_CN_MACHINE_NAME_PIECES.get(literal);
-        if (piece == null) {
-            throw new IllegalStateException(
-                "Missing zh_cn machine name piece review entry: \"" + literal
-                    + "\" (" + entry.id() + ")"
-            );
-        }
-        return piece;
-    }
-
-    /** Strict zh material term lookup over the reviewed material terminology. */
-    private static String reviewedChineseMaterialName(String materialPath) {
-        String term = ZH_CN_MATERIAL_NAMES.get(materialPath);
-        if (term == null) {
-            throw new IllegalArgumentException(
-                "Missing Simplified Chinese material name for machine naming: " + materialPath
-            );
-        }
-        return term;
-    }
-
-    /**
-     * Legacy {@code OreDictMaterial.getLocal()} display names for every material
-     * referenced by machine names, from the pinned MT.java {@code setLocal} calls
-     * and factory display names (migration/generated/material-catalog.json).
-     * Distinct from {@link #englishMaterialName} wherever legacy setLocal diverges
-     * from the ore-dictionary identity (e.g. "Red Granite" vs "GraniteRed").
-     */
-    private static final Map<String, String> MACHINE_MATERIAL_LOCAL_NAMES = Map.ofEntries(
-        Map.entry("adamantium", "Adamantium"),
-        Map.entry("aluminium", "Aluminium"),
-        Map.entry("arsenic_bronze", "Arsenic Bronze"),
-        Map.entry("arsenic_copper", "Arsenic Copper"),
-        Map.entry("basalt", "Basalt"),
-        Map.entry("bedrock_hsla_alloy", "Bedrock-HSLA-Alloy"),
-        Map.entry("betweenstone", "Betweenstone"),
-        Map.entry("bismuth", "Bismuth"),
-        Map.entry("black", "Black"),
-        Map.entry("black_steel", "Black Steel"),
-        Map.entry("blackstone", "Blackstone"),
-        Map.entry("blue_steel", "Blue Steel"),
-        Map.entry("brass", "Brass"),
-        Map.entry("bronze", "Bronze"),
-        Map.entry("carbon", "Carbon"),
-        Map.entry("ceramic", "Ceramic"),
-        Map.entry("chromium", "Chromium"),
-        Map.entry("compat/neutronium", "Neutronium"),
-        Map.entry("dark_iron", "Dark Iron"),
-        Map.entry("desh", "Desh"),
-        Map.entry("draconium", "Draconium"),
-        Map.entry("draconium_awakened", "Awakened Draconium"),
-        Map.entry("duranium", "Duranium Alloy"),
-        Map.entry("efrine", "Efrine"),
-        Map.entry("elven_elementium", "Elementium"),
-        Map.entry("electrum", "Electrum"),
-        Map.entry("enderium", "Enderium"),
-        Map.entry("enderium_base", "Enderium Base"),
-        Map.entry("fiery_steel", "Fiery Steel"),
-        Map.entry("gaia_spirit", "Gaia Spirit"),
-        Map.entry("gold", "Gold"),
-        Map.entry("granite_black", "Black Granite"),
-        Map.entry("granite_red", "Red Granite"),
-        Map.entry("holystone", "Holystone"),
-        Map.entry("hsla_steel", "HSLA-Steel"),
-        Map.entry("hsla_tungsten_alloy", "Tungsten Alloy"),
-        Map.entry("infinity", "Infinity"),
-        Map.entry("invar", "Invar"),
-        Map.entry("iridium", "Iridium"),
-        Map.entry("ironwood", "Ironwood"),
-        Map.entry("knightmetal", "Knightmetal"),
-        Map.entry("lead", "Lead"),
-        Map.entry("livingrock", "Livingrock"),
-        Map.entry("lumium", "Lumium"),
-        Map.entry("manasteel", "Manasteel"),
-        Map.entry("meteoric_iron", "Meteoric Iron"),
-        Map.entry("meteoric_steel", "Meteoric Steel"),
-        Map.entry("molybdenum", "Molybdenum"),
-        Map.entry("nether_brick", "Nether Brick"),
-        Map.entry("netherite", "Netherite"),
-        Map.entry("niobium", "Niobium"),
-        Map.entry("niobium_titanium", "Niobium Titanium"),
-        Map.entry("octine", "Octine"),
-        Map.entry("osmium_elemental", "Osmium"),
-        Map.entry("palladium", "Palladium"),
-        Map.entry("plastic", "Plastic"),
-        Map.entry("red_alloy", "Red Alloy"),
-        Map.entry("red_steel", "Red Steel"),
-        Map.entry("signalum", "Signalum"),
-        Map.entry("stainless_steel", "Stainless Steel"),
-        Map.entry("steel", "Steel"),
-        Map.entry("steel_galvanized", "Galvanized Steel"),
-        Map.entry("stone", "Stone"),
-        Map.entry("syrmorite", "Syrmorite"),
-        Map.entry("tantalum", "Tantalum"),
-        Map.entry("tantalum_hafnium_carbide", "Tantalum Hafnium Carbide"),
-        Map.entry("terrasteel", "Terrasteel"),
-        Map.entry("thaumium", "Thaumium"),
-        Map.entry("tin", "Tin"),
-        Map.entry("tin_alloy", "Tin Alloy"),
-        Map.entry("titanium", "Titanium"),
-        Map.entry("titanium_gold", "Titanium-Gold"),
-        Map.entry("titanium_iridium", "Iritanium"),
-        Map.entry("trinaquadalloy", "Trinaquadalloy"),
-        Map.entry("trinitanium", "Trinitanium"),
-        Map.entry("trinium", "Trinium"),
-        Map.entry("tungsten", "Tungsten"),
-        Map.entry("tungsten_carbide", "Tungsten Carbide"),
-        Map.entry("tungstensteel", "Tungstensteel"),
-        Map.entry("ultimet", "Ultimet"),
-        Map.entry("umber", "Umberstone"),
-        Map.entry("vanadium", "Vanadium"),
-        Map.entry("vanadium_steel", "Vanadiumsteel"),
-        Map.entry("void_metal", "Void Metal"),
-        Map.entry("wax", "Wax"),
-        Map.entry("wax_amnesic", "Amnesic Wax"),
-        Map.entry("wax_bee", "Bees Wax"),
-        Map.entry("wax_magic", "Magic Wax"),
-        Map.entry("wax_paraffin", "Paraffin Wax"),
-        Map.entry("wax_plant", "Plant Wax"),
-        Map.entry("wax_refractory", "Refractory Wax"),
-        Map.entry("wax_soulful", "Soulful Wax"),
-        Map.entry("workers_alloy", "Workers Alloy"),
-        Map.entry("wood", "Wood")
-    );
-
-    private static String machineMaterialEnglishName(String materialPath) {
-        String local = MACHINE_MATERIAL_LOCAL_NAMES.get(materialPath);
-        if (local == null) {
-            throw new IllegalArgumentException(
-                "Missing legacy local name for machine material: " + materialPath
-            );
-        }
-        return local;
-    }
-
-    /** Entries whose legacyId already resolves a dedicated bootstrap key in getName(). */
-    static boolean isSpecialCasedMachineName(org.gt6modern.core.machine.MachineCatalogEntry entry) {        int legacyId = entry.legacyId();
-        if (legacyId == 1102 || legacyId == 1202) return true;
-        return entry.family() == org.gt6modern.core.machine.MachineFamily.PLACEABLE
-            && (legacyId == 32736 || legacyId >= 32760 && legacyId <= 32762);
-    }
-
-    private static String chineseMachineVariantName(String english) {
-        String chinese = ZH_CN_MACHINE_VARIANT_NAMES.get(english);
-        if (chinese == null) {
-            throw new IllegalStateException(
-                "Missing zh_cn machine variant name review entry: " + english
-            );
-        }
-        return chinese;
-    }
-
-    /**
-     * P12-H05 S2: reviewed Simplified Chinese pieces for replaying legacy machine
-     * name concatenations. Keys are the exact literal fragments of the legacy
-     * {@code Loader_MultiTileEntities} display-name expressions (quote marks and
-     * code-alignment padding removed, inner spacing preserved); the material and
-     * voltage tokens splice between them. Every piece is fail-closed in datagen.
-     */
-    private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
-        Map.entry(" Anvil", "砧"),
-        Map.entry(" Axle", "轴"),
-        Map.entry(" Cable", "线缆"),
-        Map.entry(" Gearbox", "齿轮箱"),
-        Map.entry(" Rotation Engine", "旋转引擎"),
-        Map.entry(" Transformer Gearbox", "变压器齿轮箱"),
-        Map.entry(" Wire", "线"),
-        Map.entry(" Wirelamp", "丝灯"),
-        Map.entry("-", "-"),
-        Map.entry(")", "）"),
-        // Heads: "<machine> (" opens the material parenthesizer.
-        Map.entry("Alkaline Battery (", "碱性电池（"),
-        Map.entry("Autocrafter (", "自动合成机（"),
-        Map.entry("Automatic Hammer (", "自动锤（"),
-        Map.entry("Automatic Igniter (", "自动点火器（"),
-        Map.entry("Basin (", "盆（"),
-        Map.entry("Boxinator (", "装箱机（"),
-        Map.entry("Buildcraft Assembly Laser (", "BuildCraft 组装激光器（"),
-        Map.entry("Bumblelyzer (", "蜂类分析仪（"),
-        Map.entry("Burner Mixer (", "燃烧混合机（"),
-        Map.entry("Burning Box (Gas, ", "燃气燃烧箱（"),
-        Map.entry("Burning Box (Liquid, ", "液体燃烧箱（"),
-        Map.entry("Burning Box (Solid, ", "固体燃烧箱（"),
-        Map.entry("Buzzsaw (", "电锯（"),
-        Map.entry("Canning Machine (", "装罐机（"),
-        Map.entry("Capsule-Cell-Container (", "胶囊电池容器（"),
-        Map.entry("Catalytic Cracker (", "催化裂化机（"),
-        Map.entry("Centrifuge (", "离心机（"),
-        Map.entry("Cluster Mill (", "多辊轧机（"),
-        Map.entry("Compressor (", "压缩机（"),
-        Map.entry("Crucible Crossing (", "十字坩埚架（"),
-        Map.entry("Crucible Faucet (", "坩埚龙头（"),
-        Map.entry("Crusher (", "破碎机（"),
-        Map.entry("Crystallisation Crucible (", "结晶坩埚（"),
-        Map.entry("Dense Burning Box (Gas, ", "致密燃气燃烧箱（"),
-        Map.entry("Dense Burning Box (Liquid, ", "致密液体燃烧箱（"),
-        Map.entry("Dense Burning Box (Solid, ", "致密固体燃烧箱（"),
-        Map.entry("Dense Fluidized Bed Burning Box (", "致密流化床燃烧箱（"),
-        Map.entry("Dense Heat Exchanger (", "致密热交换机（"),
-        Map.entry("Diesel Engine (", "柴油机（"),
-        Map.entry("Distillery (", "蒸馏机（"),
-        Map.entry("Dryer (", "干燥机（"),
-        Map.entry("Electric CO2 Laser (", "电动 CO2 激光器（"),
-        Map.entry("Electric Dynamo (", "电动发电机（"),
-        Map.entry("Electric Engine (", "电动引擎（"),
-        Map.entry("Electric Heater (", "电热器（"),
-        Map.entry("Electric Loom (", "电动织机（"),
-        Map.entry("Electric Mixer (", "电动搅拌机（"),
-        Map.entry("Electric Motor (", "电动机（"),
-        Map.entry("Electric Sifter (", "电动筛选机（"),
-        Map.entry("Electrolyzer (", "电解机（"),
-        Map.entry("Electromagnet (", "电磁铁（"),
-        Map.entry("Extruder (", "挤出机（"),
-        Map.entry("Fluidized Bed Burning Box (", "流化床燃烧箱（"),
-        Map.entry("Flux Dynamo (", "通量发电机（"),
-        Map.entry("Flux Engine (", "通量引擎（"),
-        Map.entry("Flux Heater (", "通量加热器（"),
-        Map.entry("Flux Laser (", "通量激光器（"),
-        Map.entry("Flux Magnet (", "通量磁体（"),
-        Map.entry("Flux Motor (", "通量电动机（"),
-        Map.entry("Heat Exchanger (", "热交换机（"),
-        Map.entry("Injector (", "注入机（"),
-        Map.entry("Laminator (", "层压机（"),
-        Map.entry("Laser Absorber (", "激光吸收器（"),
-        Map.entry("Lathe (", "车床（"),
-        Map.entry("Lead-Acid Battery (", "铅酸电池（"),
-        Map.entry("Lightning Processor (", "闪电处理器（"),
-        Map.entry("Lithium-Cobalt Battery (", "锂钴电池（"),
-        Map.entry("Lithium-Manganese Battery (", "锂锰电池（"),
-        Map.entry("Logistics Mass Storage (", "物流海量存储（"),
-        Map.entry("Long Distance Transformer Endpoint (", "远距离变压器端点（"),
-        Map.entry("Loom (", "织机（"),
-        Map.entry("Low Heat Extruder (", "低温挤出机（"),
-        Map.entry("Magnetic Separator (", "磁选机（"),
-        Map.entry("Mixer (", "搅拌机（"),
-        Map.entry("Mold (", "模具（"),
-        Map.entry("Nanoscale Fabricator (", "纳米制造机（"),
-        Map.entry("Nickel-Cadmium Battery (", "镍镉电池（"),
-        Map.entry("Oven (", "烤炉（"),
-        Map.entry("Plantalyzer (", "植物分析仪（"),
-        Map.entry("Polarizer (", "极化机（"),
-        Map.entry("Press (", "压机（"),
-        Map.entry("Pressure Washer (", "高压清洗机（"),
-        Map.entry("Printer (", "打印机（"),
-        Map.entry("Roasting Oven (", "焙烧炉（"),
-        Map.entry("Roll Bender (", "辊弯机（"),
-        Map.entry("Roll Former (", "辊压成型机（"),
-        Map.entry("Rolling Mill (", "轧机（"),
-        Map.entry("Rotational Pump (", "旋转泵（"),
-        Map.entry("Sanding Machine (", "打磨机（"),
-        Map.entry("Scanner (Visuals, ", "扫描仪（视觉，"),
-        Map.entry("Shredder (", "撕碎机（"),
-        Map.entry("Sifter (", "筛选机（"),
-        Map.entry("Slicer (", "切片机（"),
-        Map.entry("Sluice (", "洗矿槽（"),
-        Map.entry("Smelter (", "冶炼炉（"),
-        Map.entry("Smelting Crucible (", "熔炼坩埚（"),
-        Map.entry("Squeezer (", "挤压机（"),
-        Map.entry("Steam Boiler Tank (", "蒸汽锅炉罐（"),
-        Map.entry("Steam Cracker (", "蒸汽裂化机（"),
-        Map.entry("Steam Engine (", "蒸汽引擎（"),
-        Map.entry("Steam Turbine (", "汽轮机（"),
-        Map.entry("Strong Steam Boiler Tank (", "强力蒸汽锅炉罐（"),
-        Map.entry("Strong Steam Engine (", "强力蒸汽引擎（"),
-        Map.entry("Thermoelectric Cooler (", "温差冷却器（"),
-        Map.entry("Thermofluxic Cooler (", "热通量冷却器（"),
-        Map.entry("Transformer (", "变压器（"),
-        Map.entry("Unboxinator (", "拆箱机（"),
-        Map.entry("Wiremill (", "拉丝机（"),
-        // Prefixes that carry the material before a trailing noun piece.
-        Map.entry("Custom ", "定制"),
-        Map.entry("Huge ", "巨型"),
-        Map.entry("Large ", "大型"),
-        Map.entry("Medium ", "中型"),
-        Map.entry("Small ", "小型")
-    );
-
-    /**
-     * Reviewed zh_cn machine display names keyed by the exact legacy English catalog
-     * name. Material terms reuse the reviewed {@link #ZH_CN_MATERIAL_NAMES} vocabulary.
-     */
-    private static final Map<String, String> ZH_CN_MACHINE_VARIANT_NAMES = Map.<String, String>ofEntries(
-        // Walls and dense walls.
-        Map.entry("Wood Wall", "木墙"),
-        Map.entry("Bronze Wall", "青铜墙"),
-        Map.entry("Lead Wall", "铅墙"),
-        Map.entry("Steel Wall", "钢墙"),
-        Map.entry("Stainless Steel Wall", "不锈钢墙"),
-        Map.entry("Galvanized Steel Wall", "镀锌钢墙"),
-        Map.entry("Titanium Wall", "钛墙"),
-        Map.entry("Tungsten Wall", "钨墙"),
-        Map.entry("Tungstensteel Wall", "钨钢墙"),
-        Map.entry("Invar Wall", "因瓦合金墙"),
-        Map.entry("Adamantium Wall", "亚德曼金属墙"),
-        Map.entry("Tantalum Hafnium Carbide Wall", "钽铪碳化物墙"),
-        Map.entry("Dense Bronze Wall", "致密青铜墙"),
-        Map.entry("Dense Lead Wall", "致密铅墙"),
-        Map.entry("Dense Steel Wall", "致密钢墙"),
-        Map.entry("Dense Stainless Steel Wall", "致密不锈钢墙"),
-        Map.entry("Dense Galvanized Steel Wall", "致密镀锌钢墙"),
-        Map.entry("Dense Titanium Wall", "致密钛墙"),
-        Map.entry("Dense Tungsten Wall", "致密钨墙"),
-        Map.entry("Dense Tungstensteel Wall", "致密钨钢墙"),
-        Map.entry("Dense Invar Wall", "致密因瓦合金墙"),
-        Map.entry("Dense Adamantium Wall", "致密亚德曼金属墙"),
-        Map.entry("Dense Tantalum Hafnium Carbide Wall", "致密钽铪碳化物墙"),
-        // Drums.
-        Map.entry("Bronze Drum", "青铜鼓"),
-        Map.entry("Stainless Steel Drum", "不锈钢鼓"),
-        Map.entry("Invar Drum", "因瓦合金鼓"),
-        Map.entry("Titanium Drum", "钛鼓"),
-        Map.entry("Tungsten Drum", "钨鼓"),
-        Map.entry("Tungstensteel Drum", "钨钢鼓"),
-        Map.entry("Tungsten Alloy Drum", "钨合金鼓"),
-        Map.entry("Adamantium Drum", "亚德曼金属鼓"),
-        Map.entry("Thaumium Drum", "神秘锭鼓"),
-        Map.entry("Manasteel Drum", "魔钢鼓"),
-        Map.entry("Voidmetal Drum", "虚空金属鼓"),
-        Map.entry("Draconium Drum", "龙锭鼓"),
-        Map.entry("Awakened Draconium Drum", "觉醒龙锭鼓"),
-        Map.entry("Infinity Drum", "无限鼓"),
-        Map.entry("Gaia Drum", "盖亚鼓"),
-        Map.entry("Desh Drum", "德什鼓"),
-        Map.entry("Efrine Drum", "艾弗林鼓"),
-        Map.entry("Syrmorite Drum", "瑟莫矿鼓"),
-        // Tank main valves.
-        Map.entry("Wood Tank Main Valve", "木制储罐主阀"),
-        Map.entry("Small Invar Tank Main Valve", "小型因瓦合金储罐主阀"),
-        Map.entry("Small Stainless Steel Tank Main Valve", "小型不锈钢储罐主阀"),
-        Map.entry("Small Titanium Tank Main Valve", "小型钛储罐主阀"),
-        Map.entry("Small Tungsten Tank Main Valve", "小型钨储罐主阀"),
-        Map.entry("Small Tungstensteel Tank Main Valve", "小型钨钢储罐主阀"),
-        Map.entry("Small Adamantium Tank Main Valve", "小型亚德曼金属储罐主阀"),
-        Map.entry("Large Invar Tank Main Valve", "大型因瓦合金储罐主阀"),
-        Map.entry("Large Stainless Steel Tank Main Valve", "大型不锈钢储罐主阀"),
-        Map.entry("Large Titanium Tank Main Valve", "大型钛储罐主阀"),
-        Map.entry("Large Tungsten Tank Main Valve", "大型钨储罐主阀"),
-        Map.entry("Large Tungstensteel Tank Main Valve", "大型钨钢储罐主阀"),
-        Map.entry("Large Adamantium Tank Main Valve", "大型亚德曼金属储罐主阀"),
-        Map.entry("Small Dense Invar Tank Main Valve", "小型致密因瓦合金储罐主阀"),
-        Map.entry("Small Dense Stainless Steel Tank Main Valve", "小型致密不锈钢储罐主阀"),
-        Map.entry("Small Dense Titanium Tank Main Valve", "小型致密钛储罐主阀"),
-        Map.entry("Small Dense Tungsten Tank Main Valve", "小型致密钨储罐主阀"),
-        Map.entry("Small Dense Tungstensteel Tank Main Valve", "小型致密钨钢储罐主阀"),
-        Map.entry("Small Dense Adamantium Tank Main Valve", "小型致密亚德曼金属储罐主阀"),
-        Map.entry("Large Dense Invar Tank Main Valve", "大型致密因瓦合金储罐主阀"),
-        Map.entry("Large Dense Stainless Steel Tank Main Valve", "大型致密不锈钢储罐主阀"),
-        Map.entry("Large Dense Titanium Tank Main Valve", "大型致密钛储罐主阀"),
-        Map.entry("Large Dense Tungsten Tank Main Valve", "大型致密钨储罐主阀"),
-        Map.entry("Large Dense Tungstensteel Tank Main Valve", "大型致密钨钢储罐主阀"),
-        Map.entry("Large Dense Adamantium Tank Main Valve", "大型致密亚德曼金属储罐主阀"),
-        // Boilers, dynamos and turbine housings.
-        Map.entry("Invar Boiler Main Barometer", "因瓦合金锅炉主气压计"),
-        Map.entry("Stainless Steel Boiler Main Barometer", "不锈钢锅炉主气压计"),
-        Map.entry("Titanium Boiler Main Barometer", "钛锅炉主气压计"),
-        Map.entry("Tungstensteel Boiler Main Barometer", "钨钢锅炉主气压计"),
-        Map.entry("Adamantium Boiler Main Barometer", "亚德曼金属锅炉主气压计"),
-        Map.entry("Stainless Steel Dynamo Main Housing", "不锈钢发电机主机壳"),
-        Map.entry("Titanium Dynamo Main Housing", "钛发电机主机壳"),
-        Map.entry("Tungstensteel Dynamo Main Housing", "钨钢发电机主机壳"),
-        Map.entry("Adamantium Dynamo Main Housing", "亚德曼金属发电机主机壳"),
-        Map.entry("Graphene Gas Turbine Main Housing", "石墨烯燃气轮机主机壳"),
-        Map.entry("Magnalium Gas Turbine Main Housing", "铝镁合金燃气轮机主机壳"),
-        Map.entry("Trinitanium Gas Turbine Main Housing", "特里尼坦燃气轮机主机壳"),
-        Map.entry("Vibramantium Gas Turbine Main Housing", "振德曼金属燃气轮机主机壳"),
-        Map.entry("Graphene Steam Turbine Main Housing", "石墨烯汽轮机主机壳"),
-        Map.entry("Magnalium Steam Turbine Main Housing", "铝镁合金汽轮机主机壳"),
-        Map.entry("Trinitanium Steam Turbine Main Housing", "特里尼坦汽轮机主机壳"),
-        Map.entry("Vibramantium Steam Turbine Main Housing", "振德曼金属汽轮机主机壳"),
-        // Nozzles, funnels, taps, measuring pots, gas cylinders.
-        Map.entry("Adamantium Nozzle", "亚德曼金属喷嘴"),
-        Map.entry("Stainless Nozzle", "不锈钢喷嘴"),
-        Map.entry("Steel Nozzle", "钢喷嘴"),
-        Map.entry("Tungsten Nozzle", "钨喷嘴"),
-        Map.entry("Tantalum Hafnium Carbide Nozzle", "钽铪碳化物喷嘴"),
-        Map.entry("Plastic Nozzle", "塑料喷嘴"),
-        Map.entry("Adamantium Cap Nozzle", "亚德曼金属顶盖喷嘴"),
-        Map.entry("Stainless Cap Nozzle", "不锈钢顶盖喷嘴"),
-        Map.entry("Tantalum Hafnium Carbide Cap Nozzle", "钽铪碳化物顶盖喷嘴"),
-        Map.entry("Plastic Cap Nozzle", "塑料顶盖喷嘴"),
-        Map.entry("Ceramic Funnel", "陶瓷漏斗"),
-        Map.entry("Plastic Funnel", "塑料漏斗"),
-        Map.entry("Adamantium Funnel", "亚德曼金属漏斗"),
-        Map.entry("Stainless Funnel", "不锈钢漏斗"),
-        Map.entry("Tungsten Funnel", "钨漏斗"),
-        Map.entry("Tantalum Hafnium Carbide Funnel", "钽铪碳化物漏斗"),
-        Map.entry("Ceramic Tap", "陶瓷龙头"),
-        Map.entry("Plastic Tap", "塑料龙头"),
-        Map.entry("Stainless Tap", "不锈钢龙头"),
-        Map.entry("Adamantium Tap", "亚德曼金属龙头"),
-        Map.entry("Tungsten Tap", "钨龙头"),
-        Map.entry("Tantalum Hafnium Carbide Tap", "钽铪碳化物龙头"),
-        Map.entry("Ceramic Measuring Pot", "陶瓷量杯"),
-        Map.entry("Stainless Measuring Pot", "不锈钢量杯"),
-        Map.entry("Tungsten Measuring Pot", "钨量杯"),
-        Map.entry("Tantalum Hafnium Carbide Measuring Pot", "钽铪碳化物量杯"),
-        Map.entry("Steel Barometer Gas Cylinder", "钢气压计气瓶"),
-        Map.entry("Stainless Barometer Gas Cylinder", "不锈钢气压计气瓶"),
-        Map.entry("Tungsten Barometer Gas Cylinder", "钨气压计气瓶"),
-        Map.entry("Tantalum Hafnium Carbide Barometer Gas Cylinder", "钽铪碳化物气压计气瓶"),
-        // Reactor rods.
-        Map.entry("Empty Reactor Rod", "空反应堆棒"),
-        Map.entry("Neutron Moderator Rod", "中子慢化棒"),
-        Map.entry("Neutron Reflector Rod", "中子反射棒"),
-        Map.entry("Neutron Absorber Rod", "中子吸收棒"),
-        Map.entry("Lithium Breeder Rod", "锂增殖棒"),
-        Map.entry("Tritium Enriched Rod", "氚浓缩棒"),
-        Map.entry("Thorium-232 Fuel Rod", "钍-232 燃料棒"),
-        Map.entry("Thorium-232 Breeder Rod", "钍-232 增殖棒"),
-        Map.entry("Uranium-233 Fuel Rod", "铀-233 燃料棒"),
-        Map.entry("Uranium-233 Enriched Rod", "铀-233 浓缩棒"),
-        Map.entry("Uranium-235 Fuel Rod", "铀-235 燃料棒"),
-        Map.entry("Uranium-238 Fuel Rod", "铀-238 燃料棒"),
-        Map.entry("Uranium-238 Breeder Rod", "铀-238 增殖棒"),
-        Map.entry("Plutonium-239 Fuel Rod", "钚-239 燃料棒"),
-        Map.entry("Plutonium-239 Enriched Rod", "钚-239 浓缩棒"),
-        Map.entry("Plutonium-241 Fuel Rod", "钚-241 燃料棒"),
-        Map.entry("Plutonium-243 Fuel Rod", "钚-243 燃料棒"),
-        Map.entry("Plutonium-244 Fuel Rod", "钚-244 燃料棒"),
-        Map.entry("Americium-241 Fuel Rod", "镅-241 燃料棒"),
-        Map.entry("Americium-245 Fuel Rod", "镅-245 燃料棒"),
-        Map.entry("Depleted Thorium-232 Fuel Rod", "乏钍-232 燃料棒"),
-        Map.entry("Depleted Uranium-233 Fuel Rod", "乏铀-233 燃料棒"),
-        Map.entry("Depleted Uranium-235 Fuel Rod", "乏铀-235 燃料棒"),
-        Map.entry("Depleted Uranium-238 Fuel Rod", "乏铀-238 燃料棒"),
-        Map.entry("Depleted Plutonium-239 Fuel Rod", "乏钚-239 燃料棒"),
-        Map.entry("Depleted Plutonium-241 Fuel Rod", "乏钚-241 燃料棒"),
-        Map.entry("Depleted Plutonium-243 Fuel Rod", "乏钚-243 燃料棒"),
-        Map.entry("Depleted Plutonium-244 Fuel Rod", "乏钚-244 燃料棒"),
-        Map.entry("Depleted Americium-241 Fuel Rod", "乏镅-241 燃料棒"),
-        Map.entry("Depleted Americium-245 Fuel Rod", "乏镅-245 燃料棒"),
-        Map.entry("Yellorium Fuel Rod", "黄铀燃料棒"),
-        Map.entry("Depleted Yellorium Fuel Rod", "乏黄铀燃料棒"),
-        Map.entry("Blutonium Fuel Rod", "蓝钚燃料棒"),
-        Map.entry("Depleted Blutonium Fuel Rod", "乏蓝钚燃料棒"),
-        Map.entry("Cyanite Fuel Rod", "青晶石燃料棒"),
-        Map.entry("Depleted Cyanite Fuel Rod", "乏青晶石燃料棒"),
-        Map.entry("Ludicrite Fuel Rod", "卢迪矿燃料棒"),
-        Map.entry("Depleted Ludicrite Fuel Rod", "乏卢迪矿燃料棒"),
-        Map.entry("Naquadah Breeder Rod", "那夸达增殖棒"),
-        Map.entry("Enriched Naquadah Fuel Rod", "浓缩那夸达燃料棒"),
-        Map.entry("Depleted Enriched Naquadah Fuel Rod", "乏浓缩那夸达燃料棒"),
-        Map.entry("Enriched Naquadah Enriched Rod", "浓缩那夸达浓缩棒"),
-        Map.entry("Naquadria Fuel Rod", "那夸德里亚燃料棒"),
-        Map.entry("Depleted Naquadria Fuel Rod", "乏那夸德里亚燃料棒"),
-        // Tiered machines.
-        Map.entry("Freezer (T1)", "冷冻机 (T1)"),
-        Map.entry("Freezer (T2)", "冷冻机 (T2)"),
-        Map.entry("Freezer (T3)", "冷冻机 (T3)"),
-        Map.entry("Freezer (T4)", "冷冻机 (T4)"),
-        Map.entry("Freezer (T5)", "冷冻机 (T5)"),
-        Map.entry("Cryo Mixer (T1)", "低温混合机 (T1)"),
-        Map.entry("Cryo Mixer (T2)", "低温混合机 (T2)"),
-        Map.entry("Cryo Mixer (T3)", "低温混合机 (T3)"),
-        Map.entry("Cryo Mixer (T4)", "低温混合机 (T4)"),
-        Map.entry("Cryo Mixer (T5)", "低温混合机 (T5)"),
-        Map.entry("Laser Engraver (T1)", "激光雕刻机 (T1)"),
-        Map.entry("Laser Engraver (T2)", "激光雕刻机 (T2)"),
-        Map.entry("Laser Engraver (T3)", "激光雕刻机 (T3)"),
-        Map.entry("Laser Engraver (T4)", "激光雕刻机 (T4)"),
-        Map.entry("Laser Engraver (T5)", "激光雕刻机 (T5)"),
-        Map.entry("Laser Welder (T1)", "激光焊接机 (T1)"),
-        Map.entry("Laser Welder (T2)", "激光焊接机 (T2)"),
-        Map.entry("Laser Welder (T3)", "激光焊接机 (T3)"),
-        Map.entry("Laser Welder (T4)", "激光焊接机 (T4)"),
-        Map.entry("Laser Welder (T5)", "激光焊接机 (T5)"),
-        Map.entry("Matter Fabricator (T1)", "物质制造机 (T1)"),
-        Map.entry("Matter Fabricator (T2)", "物质制造机 (T2)"),
-        Map.entry("Matter Fabricator (T3)", "物质制造机 (T3)"),
-        Map.entry("Matter Fabricator (T4)", "物质制造机 (T4)"),
-        Map.entry("Matter Fabricator (T5)", "物质制造机 (T5)"),
-        Map.entry("Matter Replicator (T1)", "物质复制机 (T1)"),
-        Map.entry("Matter Replicator (T2)", "物质复制机 (T2)"),
-        Map.entry("Matter Replicator (T3)", "物质复制机 (T3)"),
-        Map.entry("Matter Replicator (T4)", "物质复制机 (T4)"),
-        Map.entry("Matter Replicator (T5)", "物质复制机 (T5)"),
-        Map.entry("Quantum Energizer (T1)", "量子充能器 (T1)"),
-        Map.entry("Quantum Energizer (T2)", "量子充能器 (T2)"),
-        Map.entry("Quantum Energizer (T3)", "量子充能器 (T3)"),
-        Map.entry("Quantum Energizer (T4)", "量子充能器 (T4)"),
-        Map.entry("Quantum Energizer (T5)", "量子充能器 (T5)"),
-        Map.entry("Molecular Scanner (T3)", "分子扫描仪 (T3)"),
-        // Energium crystals and power cells.
-        Map.entry("Red Energium Crystal (T0)", "红色能量水晶 (T0)"),
-        Map.entry("Red Energium Crystal (T1)", "红色能量水晶 (T1)"),
-        Map.entry("Red Energium Crystal (T2)", "红色能量水晶 (T2)"),
-        Map.entry("Red Energium Crystal (T3)", "红色能量水晶 (T3)"),
-        Map.entry("Red Energium Crystal (T4)", "红色能量水晶 (T4)"),
-        Map.entry("Red Energium Crystal (T5)", "红色能量水晶 (T5)"),
-        Map.entry("Cyan Energium Crystal (T0)", "青色能量水晶 (T0)"),
-        Map.entry("Cyan Energium Crystal (T1)", "青色能量水晶 (T1)"),
-        Map.entry("Cyan Energium Crystal (T2)", "青色能量水晶 (T2)"),
-        Map.entry("Cyan Energium Crystal (T3)", "青色能量水晶 (T3)"),
-        Map.entry("Cyan Energium Crystal (T4)", "青色能量水晶 (T4)"),
-        Map.entry("Cyan Energium Crystal (T5)", "青色能量水晶 (T5)"),
-        Map.entry("Power Cell (Empty)", "电力电池（空）"),
-        Map.entry("Power Cell (Hydrogen)", "电力电池（氢）"),
-        Map.entry("Aneutronic Fusion Power Cell (Empty)", "无中子聚变电力电池（空）"),
-        Map.entry("Aneutronic Fusion Power Cell (Helium-3)", "无中子聚变电力电池（氦-3）"),
-        Map.entry("Zero-Point-Module (ZPM)", "零点模块（ZPM）"),
-        Map.entry("ZPM Decharger (Electric)", "ZPM 放电器（电力）"),
-        Map.entry("ZPM Decharger (Quantum)", "ZPM 放电器（量子）"),
-        Map.entry("Von da Graagg Generator", "冯·达·格拉格发电机"),
-        // Large multiblocks.
-        Map.entry("Large Crusher", "大型破碎机"),
-        Map.entry("Large Shredder", "大型撕碎机"),
-        Map.entry("Large Squeezer", "大型挤压机"),
-        Map.entry("Large Sluice", "大型洗矿槽"),
-        Map.entry("Large Autoclave", "大型高压釜"),
-        Map.entry("Large Bathing Vat", "大型浴槽"),
-        Map.entry("Large Batch Mixer", "大型间歇混合机"),
-        Map.entry("Large Coagulator Array", "大型凝聚器阵列"),
-        Map.entry("Large Centrifuge", "大型离心机"),
-        Map.entry("Large Fermenter", "大型发酵机"),
-        Map.entry("Large Heat Exchanger", "大型热交换机"),
-        Map.entry("Large Electrolyzer", "大型电解机"),
-        Map.entry("Large Electric Oven", "大型电烤箱"),
-        Map.entry("Large Matter Fabricator", "大型物质制造机"),
-        Map.entry("Large Copper Coil", "大型铜线圈"),
-        Map.entry("Large Iridium Coil", "大型铱线圈"),
-        Map.entry("Large Nichrome Coil", "大型镍铬合金线圈"),
-        Map.entry("Large Niobium-Titanium Coil", "大型铌钛合金线圈"),
-        Map.entry("Large Osmium Coil", "大型锇线圈"),
-        Map.entry("Large Carborundum Coil", "大型金刚砂线圈"),
-        Map.entry("Large Steel Crucible", "大型钢坩埚"),
-        Map.entry("Large Invar Crucible", "大型因瓦合金坩埚"),
-        Map.entry("Large Stainless Steel Crucible", "大型不锈钢坩埚"),
-        Map.entry("Large Titanium Crucible", "大型钛坩埚"),
-        Map.entry("Large Tungsten Crucible", "大型钨坩埚"),
-        Map.entry("Large Tungstensteel Crucible", "大型钨钢坩埚"),
-        Map.entry("Large Adamantium Crucible", "大型亚德曼金属坩埚"),
-        Map.entry("Large Tantalum Hafnium Carbide Crucible", "大型钽铪碳化物坩埚"),
-        Map.entry("Implosion Compressor", "内爆压缩机"),
-        Map.entry("Fusion Reactor", "聚变反应堆"),
-        Map.entry("Nuclear Reactor Core (1x1)", "核反应堆堆芯（1×1）"),
-        Map.entry("Nuclear Reactor Core (2x2)", "核反应堆堆芯（2×2）"),
-        Map.entry("Distillation Tower", "蒸馏塔"),
-        Map.entry("Distillation Tower Part", "蒸馏塔部件"),
-        Map.entry("Cryo Distillation Tower", "低温蒸馏塔"),
-        Map.entry("Lightning Rod", "避雷针"),
-        Map.entry("Lightning Rod Electric Output", "避雷针电力输出"),
-        // Barrels.
-        Map.entry("Wooden Barrel", "木桶"),
-        Map.entry("Wooden Barrel (Cheap)", "简陋木桶"),
-        Map.entry("Wooden Item Barrel", "木制物品桶"),
-        Map.entry("Wooden Item Barrel (Cheap)", "简陋木制物品桶"),
-        Map.entry("Greatwood Barrel", "伟木桶"),
-        Map.entry("Greatwood Item Barrel", "伟木物品桶"),
-        Map.entry("Silverwood Barrel", "银叶木桶"),
-        Map.entry("Silverwood Item Barrel", "银叶木物品桶"),
-        Map.entry("Livingwood Barrel", "活木桶"),
-        Map.entry("Livingwood Item Barrel", "活木物品桶"),
-        Map.entry("Dreamwood Barrel", "梦境木桶"),
-        Map.entry("Dreamwood Item Barrel", "梦境木物品桶"),
-        Map.entry("Ironwood Barrel", "铁木桶"),
-        Map.entry("Ironwood Item Barrel", "铁木物品桶"),
-        Map.entry("Shimmerwood Barrel", "微光木桶"),
-        Map.entry("Shimmerwood Item Barrel", "微光木物品桶"),
-        Map.entry("Weedwood Barrel", "杂草木桶"),
-        Map.entry("Weedwood Item Barrel", "杂草木物品桶"),
-        Map.entry("Skyroot Barrel", "天根木桶"),
-        Map.entry("Skyroot Item Barrel", "天根木物品桶"),
-        Map.entry("Rainbowood Barrel", "虹木桶"),
-        // Bathing, kitchen and workshop machines.
-        Map.entry("Autoclave", "高压釜"),
-        Map.entry("Bath", "浴槽"),
-        Map.entry("Bathing Pot", "浴锅"),
-        Map.entry("Bathing Pot Table", "浴锅台"),
-        Map.entry("Wooden Bathing Pot", "木制浴锅"),
-        Map.entry("Wooden Bathing Pot Table", "木制浴锅台"),
-        Map.entry("Coke Oven", "焦炉"),
-        Map.entry("Fire Bricks", "耐火砖"),
-        Map.entry("Brick Burning Box (Solid)", "砖砌固体燃烧箱"),
-        Map.entry("Juicer", "榨汁机"),
-        Map.entry("Fermenter", "发酵机"),
-        Map.entry("Melter", "熔化炉"),
-        Map.entry("Grindstone", "磨石"),
-        Map.entry("Mortar", "研钵"),
-        Map.entry("Sifting Table", "筛选台"),
-        Map.entry("Coagulator", "凝聚器"),
-        Map.entry("Generifier", "泛化器"),
-        Map.entry("Ceramic Jug", "陶瓷壶"),
-        Map.entry("Porcelain Cup", "瓷杯"),
-        Map.entry("Ceramic Bowl", "陶瓷碗"),
-        Map.entry("Ceramic Bowl Table", "陶瓷碗台"),
-        Map.entry("Thermos Can", "保温罐"),
-        // Filters and logistics.
-        Map.entry("Filter (Items)", "过滤器（物品）"),
-        Map.entry("Filter (Fluids)", "过滤器（流体）"),
-        Map.entry("Filter (Items & Fluids)", "过滤器（物品与流体）"),
-        Map.entry("Filter (Ore-Dictionary Prefixes)", "过滤器（矿辞前缀）"),
-        Map.entry("Logistics Core", "物流核心"),
-        Map.entry("Logistics Tank", "物流储罐"),
-        Map.entry("Logistics Wire", "物流线缆"),
-        Map.entry("Inventory Bridge", "物品栏桥"),
-        Map.entry("Inventory Extender", "物品栏扩展器"),
-        Map.entry("Tank Bridge", "储罐桥"),
-        Map.entry("Tank Extender", "储罐扩展器"),
-        Map.entry("Inventory and Tank Bridge", "物品栏与储罐桥"),
-        Map.entry("Inventory and Tank Extender", "物品栏与储罐扩展器"),
-        Map.entry("Universal Bridge", "通用桥"),
-        Map.entry("Universal Extender", "通用扩展器"),
-        Map.entry("HDD Switch", "HDD 开关"),
-        Map.entry("USB Switch", "USB 开关"),
-        Map.entry("Storage Inserter", "存储插入器"),
-        Map.entry("Ender Garbage Bin", "末影垃圾桶"),
-        Map.entry("Ender Garbage Dump", "末影垃圾场"),
-        // Wooden transmission family.
-        Map.entry("Hand Crank", "手摇曲柄"),
-        Map.entry("Huge Wooden Axle", "巨型木轴"),
-        Map.entry("Large Wooden Axle", "大型木轴"),
-        Map.entry("Medium Wooden Axle", "中型木轴"),
-        Map.entry("Small Wooden Axle", "小型木轴"),
-        Map.entry("Wooden Rotation Engine", "木制旋转引擎"),
-        Map.entry("Wooden Transformer Gearbox", "木制变压器齿轮箱"),
-        Map.entry("Custom Wooden Gearbox", "定制木制齿轮箱"),
-        // World content and placeables.
-        Map.entry("Fluid Spring", "流体泉"),
-        Map.entry("Berry Bush", "浆果丛"),
-        Map.entry("Universal Plant Pot", "通用花盆"),
-        Map.entry("Tapped Maple", "已开孔枫树"),
-        Map.entry("Tapped Rainbowood", "已开孔虹木"),
-        Map.entry("Bumble Hive", "大黄蜂巢"),
-        Map.entry("Bumbliary", "大黄蜂蜂屋"),
-        Map.entry("Advanced Bumbliary", "高级大黄蜂蜂屋"),
-        // Miniature portals.
-        Map.entry("Miniature Aether Portal", "微型天境传送门"),
-        Map.entry("Miniature Alfheim Portal", "微型阿尔夫海姆传送门"),
-        Map.entry("Miniature Aqua Cavern Dimension Portal", "微型水之洞窟维度传送门"),
-        Map.entry("Miniature Atum Portal", "微型阿图姆传送门"),
-        Map.entry("Miniature Betweenlands Portal", "微型隙间之地传送门"),
-        Map.entry("Miniature Candy Portal", "微型糖果传送门"),
-        Map.entry("Miniature Caveland Dimension Portal", "微型洞穴大陆维度传送门"),
-        Map.entry("Miniature Cavenia Dimension Portal", "微型卡维尼亚维度传送门"),
-        Map.entry("Miniature Cavern Dimension Portal", "微型洞窟维度传送门"),
-        Map.entry("Miniature Caveworld Dimension Portal", "微型洞穴世界维度传送门"),
-        Map.entry("Miniature Deep Dark Portal", "微型深暗之域传送门"),
-        Map.entry("Miniature End Portal", "微型末地传送门"),
-        Map.entry("Miniature Enviromine Portal", "微型环境矿穴传送门"),
-        Map.entry("Miniature Erebus Portal", "微型冥府传送门"),
-        Map.entry("Miniature Last Millenium Portal", "微型最后的千年传送门"),
-        Map.entry("Miniature Mining Dimension Portal", "微型采矿维度传送门"),
-        Map.entry("Miniature Nether Portal", "微型下界传送门"),
-        Map.entry("Miniature Tropics Portal", "微型热带传送门"),
-        Map.entry("Miniature Twilight Portal", "微型暮色传送门"),
-        // Sensors.
-        Map.entry("Progress Sensor", "进度传感器"),
-        Map.entry("Tachometer Sensor", "转速计传感器"),
-        Map.entry("Thermometer Sensor", "温度计传感器"),
-        Map.entry("Chronometer Sensor", "计时器传感器"),
-        Map.entry("Geiger Counter Sensor", "盖革计数器传感器"),
-        Map.entry("Electrometer Sensor", "电量计传感器"),
-        Map.entry("Luminometer Sensor", "光度计传感器"),
-        Map.entry("Laser-O-Meter Sensor", "激光计量传感器"),
-        Map.entry("Bucket-O-Meter Sensor", "桶计量传感器"),
-        Map.entry("Kilo-Bucket-O-Meter Sensor", "千桶计量传感器"),
-        Map.entry("Gibbl-O-Meter Sensor", "Gibbl 计量传感器"),
-        Map.entry("Kilo-Gibbl-O-Meter Sensor", "千Gibbl 计量传感器"),
-        Map.entry("Item-O-Meter Sensor", "物品计量传感器"),
-        Map.entry("Fluid-O-Meter Sensor", "流体计量传感器"),
-        Map.entry("Stack-O-Meter Sensor", "组计量传感器"),
-        Map.entry("Player Counter Sensor", "玩家计数传感器"),
-        Map.entry("TPS Sensor", "TPS 传感器"),
-        Map.entry("Light Weight-O-Meter Sensor", "轻量计量传感器"),
-        Map.entry("Medium Weight-O-Meter Sensor", "中量计量传感器"),
-        Map.entry("Heavy Weight-O-Meter Sensor", "重量计量传感器"),
-        Map.entry("Super Heavy Weight-O-Meter Sensor", "超重量计量传感器"),
-        // Material items, placeables and misc.
-        Map.entry("Plastic Canister", "塑料罐"),
-        Map.entry("Plastic Storage Box (128)", "塑料储物箱 (128)"),
-        Map.entry("Plastic Storage Box (256)", "塑料储物箱 (256)"),
-        Map.entry("Plastic Storage Box (512)", "塑料储物箱 (512)"),
-        Map.entry("Plastic Storage Box (1024)", "塑料储物箱 (1024)"),
-        Map.entry("Mossy Stone Chest", "苔石箱"),
-        Map.entry("C-Foam Block", "C 泡沫块"),
-        Map.entry("C-Foam Panel", "C 泡沫板"),
-        Map.entry("Concrete Panel", "混凝土板"),
-        Map.entry("Asphalt Panel", "沥青板"),
-        Map.entry("Wooden Panel", "木质板"),
-        Map.entry("Wooden Bookshelf", "木书架"),
-        Map.entry("Wooden Bottlecrate", "木制瓶架"),
-        Map.entry("Greg o'Lantern", "Greg 南瓜灯"),
-        Map.entry("Dynamite", "炸药"),
-        Map.entry("Strong Dynamite", "强力炸药"),
-        Map.entry("Boomstick", "爆破棍"),
-        Map.entry("Sandwich", "三明治"),
-        Map.entry("Scrap", "碎料"),
-        Map.entry("Coin", "硬币"),
-        Map.entry("Coinage Mold", "铸币模具"),
-        Map.entry("Rope", "绳索"),
-        Map.entry("Silk Rope", "丝绳"),
-        Map.entry("Steel Rope", "钢丝绳"),
-        Map.entry("Vine Rope", "藤绳"),
-        Map.entry("Grass Rope", "草绳"),
-        Map.entry("Plastic Rope", "塑料绳"),
-        Map.entry("Plates", "板材"),
-        Map.entry("Ingots", "锭"),
-        Map.entry("Gem Plates", "宝石板材"),
-        Map.entry("Loot Crate", "战利品箱"),
-        Map.entry("Supporter Certificate", "支持者证书"),
-        Map.entry("Long Distance Fluid Pipeline Endpoint", "长距离流体管道端点"),
-        Map.entry("Long Distance Item Pipeline Endpoint", "长距离物品管道端点"),
-        Map.entry("Laser Fiber Wire", "激光光纤线缆"),
-        Map.entry("Heat Transmitter", "传热器"),
-        Map.entry("Ventilation Unit", "通风装置"),
-        Map.entry("Shredder Blades", "撕碎机刀片"),
-        Map.entry("Crusher Wheels", "破碎机滚轮"),
-        Map.entry("Centrifuge Part", "离心机部件"),
-        Map.entry("Sluice Part", "洗矿槽部件"),
-        Map.entry("Electrolyzer Part", "电解机部件"),
-        Map.entry("Magic Field Absorber", "魔力场吸收器"),
-        Map.entry("Bedrock Mining Drill Controller", "基岩采矿钻控制器"),
-        Map.entry("Bedrock Mining Drill Head", "基岩采矿钻头"),
-        Map.entry("Solar Panel (Germanium)", "太阳能板（锗）"),
-        Map.entry("Solar Panel (Silicon)", "太阳能板（硅）"),
-        Map.entry("Rock", "岩石"),
-        Map.entry("Stick", "木棍"),
-        Map.entry("Advanced Button", "高级按钮"),
-        Map.entry("Cobalt-60 Fuel Rod", "钴-60 燃料棒"),
-        Map.entry("Depleted Cobalt-60 Fuel Rod", "乏钴-60 燃料棒"),
-        Map.entry("Control Quadcore Processor Unit", "控制型四核处理器单元"),
-        Map.entry("Conversion Quadcore Processor Unit", "转换型四核处理器单元"),
-        Map.entry("Logic Quadcore Processor Unit", "逻辑型四核处理器单元"),
-        Map.entry("Storage Quadcore Processor Unit", "存储型四核处理器单元"),
-        Map.entry("Versatile Quadcore Processor Unit", "通用型四核处理器单元"),
-        Map.entry("Dust Funnel", "粉尘漏斗"),
-        Map.entry("Netherite Drum", "下界合金鼓"),
-        Map.entry("Steel Cap Nozzle", "钢顶盖喷嘴"),
-        Map.entry("Tantalum Hafnium Carbide Drum", "钽铪碳化物鼓"),
-        Map.entry("Tungsten Cap Nozzle", "钨顶盖喷嘴")
-    );
 
     private static String englishFormPattern(FormCatalogEntry form) {
         String pattern = (form.preMaterial() + "%1$s" + form.postMaterial()).strip();
@@ -2624,10 +1807,6 @@ public final class StarterTranslations {
             Map.entry("clay_brown", "棕黏土"),
             Map.entry("clay_compound", "黏土混合物"),
             Map.entry("clay_red", "红黏土"),
-            // P12-H05 S2: Neutronium (legacy MT.Neutronium, the Electric_T[10+]
-            // tier member) enters machine display names; term follows the
-            // reviewed element-style naming convention.
-            Map.entry("compat/neutronium", "中子素"),
             Map.entry("coal", "煤"),
             Map.entry("coal_coke", "焦炭"),
             Map.entry("construction_foam", "建筑泡沫"),
@@ -2957,6 +2136,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "Redstone Emitter Cover"
                 );
+                translations.put("item.gt6modern.selector_tag", "Selector Tag");
                 translations.put("item.gt6modern.item_filter_cover", "Item Filter Cover");
                 translations.put("item.gt6modern.fluid_filter_cover", "Fluid Filter Cover");
                 translations.put("item.gt6modern.cover_controller", "Cover Controller");
@@ -3124,10 +2304,6 @@ public final class StarterTranslations {
                     "GT6 Modern language resources are active."
                 );
                 addMachineTranslations(translations, locale);
-                // P12-H05 S2: the bumblebee names were only emitted for zh_cn
-                // (pre-existing drift: the committed en_us.json carried them from
-                // an older generator). Both locales need the same key set.
-                addBumbleTranslations(translations, locale);
             }
             case ZH_CN -> {
                 translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s 旋转轴");
@@ -3179,6 +2355,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "红石信号发射器覆板"
                 );
+                translations.put("item.gt6modern.selector_tag", "选择器标签");
                 translations.put("item.gt6modern.item_filter_cover", "物品过滤器覆板");
                 translations.put("item.gt6modern.fluid_filter_cover", "流体过滤器覆板");
                 translations.put("item.gt6modern.cover_controller", "覆板控制器");
@@ -3338,7 +2515,6 @@ public final class StarterTranslations {
                     "GT6 Modern 语言资源已启用。"
                 );
                 addMachineTranslations(translations, locale);
-        addBumbleTranslations(translations, locale);
             }
             default -> throw new IllegalArgumentException("Unsupported generated locale: " + locale);
         }
@@ -3408,10 +2584,6 @@ public final class StarterTranslations {
     );
 
     private static String englishMaterialName(String material) {
-        String divergence = EN_CATALOG_NAME_DIVERGENCES.get(material);
-        if (divergence != null) {
-            return divergence;
-        }
         return T120_CATALOG
             .get(MaterialId.gt6Modern(material))
             .orElseThrow(() -> new IllegalArgumentException("Missing T120 material identity: " + material))

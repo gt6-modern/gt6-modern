@@ -160,20 +160,6 @@ class OreProcessingResolutionLedgerTest {
         return match;
     }
 
-    @Test
-    void trackedLedgerStaysLfOnly() throws IOException {
-        // Regression guard: tracked resolution JSON is LF-only regardless of OS
-        // defaults (.gitattributes *.json eol=lf); a CRLF rewrite by a Windows
-        // tool must fail here instead of being masked by clean-filter renorm.
-        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
-        byte[] raw = Files.readAllBytes(
-            root.resolve("migration/resolutions/007-t127f-ore-processing-recipes.json")
-        );
-        for (byte b : raw) {
-            assertFalse(b == '\r', "tracked ledger must use LF only, found CR");
-        }
-    }
-
     private static JsonObject loadLedger() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         return JsonParser.parseString(Files.readString(

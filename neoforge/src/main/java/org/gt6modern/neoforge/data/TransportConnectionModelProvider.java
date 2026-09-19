@@ -26,26 +26,19 @@ public final class TransportConnectionModelProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> writes = new ArrayList<>();
-        for (ResourceLocation id : ownedConnectionPipeIds()) {
-            addTransport(
-                cache,
-                writes,
-                id,
-                id.equals(Gt6Blocks.BRONZE_FLUID_PIPE_ID)
-                    ? "minecraft:block/cut_copper"
-                    : "minecraft:block/yellow_terracotta"
-            );
-        }
+        addTransport(
+            cache,
+            writes,
+            Gt6Blocks.BRONZE_FLUID_PIPE_ID,
+            "minecraft:block/cut_copper"
+        );
+        addTransport(
+            cache,
+            writes,
+            Gt6Blocks.BRASS_ITEM_PIPE_ID,
+            "minecraft:block/yellow_terracotta"
+        );
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
-    }
-
-    /**
-     * ISSUE-182: the only two blockstates this provider owns — the shared
-     * single-writer guarantee is locked by
-     * {@code TransportPipeBlockstateOwnershipTest}.
-     */
-    public static List<ResourceLocation> ownedConnectionPipeIds() {
-        return List.of(Gt6Blocks.BRONZE_FLUID_PIPE_ID, Gt6Blocks.BRASS_ITEM_PIPE_ID);
     }
 
     @Override
