@@ -56,7 +56,7 @@ class OreProcessingRuleCatalogTest {
             forward.stream().map(ProcessingRecipe::id).sorted().toList(),
             forward.stream().map(ProcessingRecipe::id).toList()
         );
-        assertEquals(316, forward.size());
+        assertEquals(364, forward.size());
 
         assertCrusher(forward, "copper", "copper", 2, 128);
         assertCrusher(forward, "gold", "gold", 2, 384);
@@ -291,7 +291,7 @@ class OreProcessingRuleCatalogTest {
     @Test
     void sluiceKeepsEightOrderedByproductSlotsAndMainMaterialFallbacks() {
         List<ProcessingRecipe> recipes = expand(PROFILES);
-        ProcessingRecipe normal = require(recipes, "sluice/copper_crushed");
+        ProcessingRecipe normal = require(recipes, "sluice/copper_crushed_minecraft_water");
         assertEquals(StarterRecipeMaps.SLUICE, normal.recipeMapId());
         assertEquals(144, normal.durationTicks());
         assertEquals(
@@ -320,7 +320,7 @@ class OreProcessingRuleCatalogTest {
             normal.fluidOutputs()
         );
 
-        ProcessingRecipe tiny = require(recipes, "sluice/copper_crushed_tiny");
+        ProcessingRecipe tiny = require(recipes, "sluice/copper_crushed_tiny_minecraft_water");
         assertEquals(16, tiny.durationTicks());
         assertTrue(outputCounts(tiny).stream().allMatch(count -> count == 1));
         assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 100)), tiny.fluidInputs());
@@ -329,13 +329,29 @@ class OreProcessingRuleCatalogTest {
             tiny.fluidOutputs()
         );
 
+        // The Sluice accepts every member of the legacy water family with
+        // identical products (legacy Loader_Recipes_Ores FL.waters() loop).
+        for (FluidId water : List.of(
+            StarterFluids.WATER,
+            FluidId.gt6Modern("potion_mineralwater"),
+            StarterFluids.DISTILLED_WATER,
+            FluidId.gt6Modern("spectral_dew")
+        )) {
+            String suffix = "_" + water.value().namespace() + '_' + water.value().path();
+            ProcessingRecipe family = require(recipes, "sluice/copper_crushed" + suffix);
+            assertEquals(List.of(new FluidVolume(water, 900)), family.fluidInputs());
+            assertEquals(outputMaterials(normal), outputMaterials(family));
+            assertEquals(outputForms(normal), outputForms(family));
+            assertEquals(outputCounts(normal), outputCounts(family));
+        }
+
         OreProcessingProfile copper = profile("copper");
         List<MaterialId> swapped = new ArrayList<>(copper.byproducts());
         Collections.swap(swapped, 0, 1);
         ProcessingRecipe swappedRecipe = require(
             expand(List.of(copyWithByproducts(copper, swapped)), List.of(),
                 CompleteContentCatalog.loadDefault()),
-            "sluice/copper_crushed"
+            "sluice/copper_crushed_minecraft_water"
         );
         assertNotEquals(outputMaterials(normal), outputMaterials(swappedRecipe));
         assertEquals("gold", outputMaterials(swappedRecipe).get(1));

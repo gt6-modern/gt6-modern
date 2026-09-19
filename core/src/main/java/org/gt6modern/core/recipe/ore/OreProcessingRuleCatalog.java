@@ -265,25 +265,31 @@ public final class OreProcessingRuleCatalog {
             throw new IllegalArgumentException("Missing required fluid: " + SLUICE_JUICE);
         }
         List<Material> selected = selectWithFallback(byproducts, material, 8);
-        putCandidate(recipes, sluiceRecipe(
-            material,
-            selected,
-            false,
-            forms,
-            content
-        ));
-        putCandidate(recipes, sluiceRecipe(
-            material,
-            selected,
-            true,
-            forms,
-            content
-        ));
+        for (FluidId water : WATER_FAMILY) {
+            requireFluid(fluids, water);
+            putCandidate(recipes, sluiceRecipe(
+                material,
+                selected,
+                water,
+                false,
+                forms,
+                content
+            ));
+            putCandidate(recipes, sluiceRecipe(
+                material,
+                selected,
+                water,
+                true,
+                forms,
+                content
+            ));
+        }
     }
 
     private static ProcessingRecipe sluiceRecipe(
         Material material,
         List<Material> byproducts,
+        FluidId water,
         boolean tiny,
         MaterialFormRegistry forms,
         CompleteContentCatalog content
@@ -304,12 +310,14 @@ public final class OreProcessingRuleCatalog {
             content
         )));
         return processingRecipe(
-            RecipeId.gt6Modern("sluice/" + path(material.id()) + '_' + inputForm),
+            RecipeId.gt6Modern(
+                "sluice/" + path(material.id()) + '_' + inputForm + '_' + fluidPath(water)
+            ),
             StarterRecipeMaps.SLUICE,
             input,
             outputs,
             SLUICE_CHANCES,
-            List.of(new FluidVolume(StarterFluids.WATER, fluidAmount)),
+            List.of(new FluidVolume(water, fluidAmount)),
             List.of(new FluidVolume(SLUICE_JUICE, fluidAmount)),
             duration
         );
