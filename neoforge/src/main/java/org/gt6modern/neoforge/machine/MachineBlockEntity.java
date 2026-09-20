@@ -31,7 +31,6 @@ import org.gt6modern.core.machine.EnergyMachineState;
 import org.gt6modern.core.machine.EnergyTickResult;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
-import org.gt6modern.core.machine.MachineEnergySides;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
@@ -42,8 +41,6 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
 import org.gt6modern.neoforge.energy.PacketEnergyNbt;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
-import org.gt6modern.neoforge.recipe.ProcessingRecipeManager;
-import org.gt6modern.neoforge.recipe.FluidProcessingRecipeManager;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
@@ -67,8 +64,6 @@ public final class MachineBlockEntity extends BlockEntity {
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
-    /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
-    private SensorRuntime sensor;
     /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
     private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
     /**
@@ -136,7 +131,6 @@ public final class MachineBlockEntity extends BlockEntity {
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
-        this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING) {
@@ -225,21 +219,10 @@ public final class MachineBlockEntity extends BlockEntity {
     /**
      * Native GT packet receiver boundary.  Generic catalog machines retain their
      * family-wide receive handler; solar panels are active emitters and expose none.
-     * Catalog rows that declare an {@code energyAcceptedSides} mask expose the
-     * handler only on the masked sides relative to the machine facing
-     * (ISSUE-178); rows without a mask keep the six-sided placeholder.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
         if (survivalSteam != null) return survivalSteam.energy();
-        if (basicProcessing != null) {
-            if (side != null && !MachineEnergySides.sideAllowed(
-                MachineEnergySides.parseLegacyMask(entry.energyAcceptedSides()),
-                facing().ordinal(), side.ordinal()
-            )) {
-                return null;
-            }
-            return nativeHandler;
-        }
+        if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
         // ISSUE-178 S1c: cover access policy gates the native energy handler
         // (allowsConnection flag); solar panels still never expose a receiver.
@@ -291,29 +274,6 @@ public final class MachineBlockEntity extends BlockEntity {
 
     public SolarPanelSnapshot solarState() {
         return solar == null ? null : solar.snapshot();
-    }
-
-    /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
-    public int sensorRedstoneOn(Direction side) {
-        if (sensor == null) return 0;
-        // Legacy isProvidingWeakPower2: no output toward the connected neighbour.
-        return side == facing() ? 0 : sensor.state().redstone();
-    }
-
-    /** Current sensor runtime state, or null for non-sensor machines. */
-    public org.gt6modern.core.machine.sensor.SensorState sensorState() {
-        return sensor == null ? null : sensor.state();
-    }
-
-    /** Server-authoritative empty-hand interaction: cycle the sensor mode. */
-    public boolean cycleSensorModeByPlayer() {
-        if (sensor == null) return false;
-        sensor.state().cycleMode();
-        setChanged();
-        if (getLevel() != null && !getLevel().isClientSide) {
-            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
-        }
-        return true;
     }
 
     /**
@@ -375,21 +335,15 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
-        if (sensor != null) {
-            if (sensor.tick(level, getBlockPos(), facing())) {
-                setChanged();
-                level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
-            }
-            return;
-        }
         if (survivalSteam != null) {
             survivalSteam.tick(level, getBlockPos(), facing());
             return;
         }
         if (basicProcessing != null) {
             basicProcessing.tick(
-                ProcessingRecipeManager.instance().index(),
-                FluidProcessingRecipeManager.instance().index()
+                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                    .index(level.registryAccess()),
+                level.registryAccess()
             );
             return;
         }
@@ -438,7 +392,7 @@ public final class MachineBlockEntity extends BlockEntity {
             Gt6EnergyHandler receiver = level.getCapability(
                 Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, getBlockPos().relative(facing()), facing().getOpposite()
             );
-            if (receiver != null && receiver.energyType().equals(energyType(entry.energyEmitted()))) {
+            if (receiver != null && receiver.acceptsEnergyType(energyType(entry.energyEmitted()))) {
                 emitted = receiver.receive(new EnergyPacket(energyType(entry.energyEmitted()), offered, 1), false)
                     .acceptedPackets() > 0;
             }
@@ -504,7 +458,7 @@ public final class MachineBlockEntity extends BlockEntity {
     static long probeDemand(java.util.List<Gt6EnergyHandler> receivers, EnergyTypeId emitted) {
         long demand = 0;
         for (Gt6EnergyHandler receiver : receivers) {
-            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            if (receiver == null || !receiver.acceptsEnergyType(emitted)) continue;
             demand += receiver.receive(
                 new EnergyPacket(emitted, 1, PROBE_PACKET_COUNT), true
             ).acceptedPackets();
@@ -524,7 +478,7 @@ public final class MachineBlockEntity extends BlockEntity {
         long remaining = units;
         for (Gt6EnergyHandler receiver : receivers) {
             if (remaining <= 0) break;
-            if (receiver == null || !receiver.energyType().equals(emitted)) continue;
+            if (receiver == null || !receiver.acceptsEnergyType(emitted)) continue;
             long accepted = receiver.receive(
                 new EnergyPacket(emitted, 1, remaining), false
             ).acceptedPackets();
@@ -607,14 +561,6 @@ public final class MachineBlockEntity extends BlockEntity {
             solarTag.putBoolean("sky_visible", state.skyVisible());
             machine.put(SOLAR, solarTag);
         }
-        // P12-E08 S2: persist sensor mode/set point; redstone is re-derived on load.
-        if (sensor != null) {
-            CompoundTag sensorTag = new CompoundTag();
-            sensorTag.putInt(SCHEMA, 1);
-            sensorTag.putInt("mode", sensor.state().mode().legacyByte());
-            sensorTag.putInt("set_point", sensor.state().setPoint());
-            machine.put("sensor", sensorTag);
-        }
         // ISSUE-178 S1c: persist cover attachment side assignments.
         if (!sideAttachments.attachments().isEmpty()) {
             net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
@@ -696,19 +642,6 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar = new SolarPanelState(expectedSolarOutput(entry));
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
-            }
-        }
-        // P12-E08 S2: restore sensor mode/set point (fail closed like the solar state).
-        if (sensor != null && machine.contains("sensor", Tag.TAG_COMPOUND)) {
-            try {
-                CompoundTag sensorTag = machine.getCompound("sensor");
-                if (sensorTag.getInt(SCHEMA) != 1) throw new IllegalArgumentException("unsupported sensor schema");
-                sensor.load(
-                    org.gt6modern.core.machine.sensor.SensorMode.ofLegacyByte(sensorTag.getInt("mode")),
-                    sensorTag.getInt("set_point")
-                );
-            } catch (IllegalArgumentException exception) {
-                LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
             }
         }
         // ISSUE-178 S1c: restore cover attachment side assignments.

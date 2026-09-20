@@ -21,14 +21,6 @@ public final class Gt6Menus {
             () -> new MenuType<>(CrusherMenu::new, FeatureFlags.VANILLA_SET)
         );
 
-    /** P12-G08 S4: the 36-slot Bumbliary machine menu. */
-    public static final Supplier<MenuType<org.gt6modern.neoforge.block.BumbliaryMenu>>
-        BUMBLIARY = Gt6Registries.MENUS.register(
-            "bumbliary",
-            () -> new MenuType<>(org.gt6modern.neoforge.block.BumbliaryMenu::new,
-                FeatureFlags.VANILLA_SET)
-        );
-
     private Gt6Menus() {
     }
 

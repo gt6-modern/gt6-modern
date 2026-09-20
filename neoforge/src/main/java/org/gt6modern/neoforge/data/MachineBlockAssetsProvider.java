@@ -331,7 +331,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * catalyticcracker 20481-20484, steamcracker 20491-20494,
      * lightning 20501-20505 (batch 8);
      * sander 20511-20514, burnmixer 20521-20524, plantalyzer 20531-20535,
-     * bumblelyzer 20541-20545, debarker 20551-20554, freezer 20561-20565 (batch 9);
+     * debarker 20551-20554, freezer 20561-20565 (batch 9);
      * cryomixer 20571-20575, boxinator 20581-20585, unboxinator 20591-20595
      * and the single-machine rows coagulator 22000, generifier 22001, bath 22002,
      * fermenter 22003, autoclave 22004, melter 22010 (batch 10, final).
@@ -384,7 +384,6 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(20511, "sander"), Map.entry(20512, "sander"), Map.entry(20513, "sander"), Map.entry(20514, "sander"),
         Map.entry(20521, "burnmixer"), Map.entry(20522, "burnmixer"), Map.entry(20523, "burnmixer"), Map.entry(20524, "burnmixer"),
         Map.entry(20531, "plantalyzer"), Map.entry(20532, "plantalyzer"), Map.entry(20533, "plantalyzer"), Map.entry(20534, "plantalyzer"), Map.entry(20535, "plantalyzer"),
-        Map.entry(20541, "bumblelyzer"), Map.entry(20542, "bumblelyzer"), Map.entry(20543, "bumblelyzer"), Map.entry(20544, "bumblelyzer"), Map.entry(20545, "bumblelyzer"),
         Map.entry(20551, "debarker"), Map.entry(20552, "debarker"), Map.entry(20553, "debarker"), Map.entry(20554, "debarker"),
         Map.entry(20561, "freezer"), Map.entry(20562, "freezer"), Map.entry(20563, "freezer"), Map.entry(20564, "freezer"), Map.entry(20565, "freezer"),
         Map.entry(20571, "cryomixer"), Map.entry(20572, "cryomixer"), Map.entry(20573, "cryomixer"), Map.entry(20574, "cryomixer"), Map.entry(20575, "cryomixer"),
@@ -825,8 +824,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * nozzle,capnozzle}, rope machines/tools/rope (single colored texture), crank
      * machines/tools/crank (frontspin animation not ported), bathing pots
      * machines/tools/bathing_pot(_wood) with the table variants using the tableside/
-     * tablebottom names (inner insides render pass not ported), bumbliaries
-     * machines/tools/bumbliary, hive nature/bumblehive, plant pot machines/plantpot,
+     * tablebottom names (inner insides render pass not ported), plant pot machines/plantpot,
      * dust funnel machines/tools/dust_funnel (hole face not referenced by the cube
      * shell), ingot/plate/plate-gem/scrap displays machines/placeables/* (top/sides),
      * CFoam iconsets CFOAM_HARDENED (fresh/owned variants not ported), coin iconsets
@@ -865,9 +863,6 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(32062, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
         Map.entry(32082, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
         Map.entry(32111, new S7Texture("tools/crank", "front", "front", "front", false)),
-        Map.entry(32741, new S7Texture("tools/bumbliary", "top", "bottom", "sides", false)),
-        Map.entry(32007, new S7Texture("tools/bumbliary", "top", "bottom", "sides", false)),
-        Map.entry(32755, new S7Texture("nature/bumblehive", "top", "bottom", "side", false)),
         Map.entry(32065, new S7Texture("plantpot", "top", "bottom", "side", false)),
         Map.entry(32704, new S7Texture("tools/dust_funnel", "top", "bottom", "sides", false)),
         Map.entry(32708, new S7Texture("tools/bathing_pot", "top", "bottom", "sides", false)),
