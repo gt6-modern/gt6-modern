@@ -535,15 +535,11 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 
 ---
 
-### D150 — Generated catalog TSVs share one loader with the dash empty-placeholder ruling
-
-- **Status:** Accepted (ISSUE-173 refactor, 2026-09-09)
-- **Task:** P12-H02 (C4 follow-up, issue #173)
-- **Context:** The six generated catalog loaders (CompleteEnergyCatalog, CompleteFluidCatalog, MaterialCatalog, CompleteContentCatalog, MachineCatalog, CompleteTransportCatalog) duplicated the same loadDefault skeleton (resource open, header validation, blank skip, strict field count, row parse), and three of them (Content, Machine, Transport) decoded a lone `-` field to the empty string while Energy, Fluid and Material had no such handling.
-- **Decision:** A shared `TsvCatalogLoader` (core.catalog) now owns the skeleton (`loadRows`) and the Base64-url field decoder. Unified ruling: a lone `-` field decodes to the empty string in every generated catalog. Verified safe: the energy, fluid and material TSVs contain zero bare-dash fields today, so their decoded values are unchanged; if a future generated row ever carries `-`, it now deterministically means "empty" instead of failing or yielding garbage.
-- **Legacy behavior:** Legacy GT6 read these registrations from code with material defaults; the dash convention is a modern generator artifact, not legacy semantics.
-- **Consequences:** All six catalogs also gain memoized `loadDefault` (Energy and Material previously re-parsed per call), and `CompleteContentCatalog.uniqueItems/uniqueBlocks` collapse into the shared `uniqueSorted` helper. Behavior zero change verified by the full core/neoforge suites and runData double pass (written:0).
-- **Tests or evidence:** Focused energy/material/machine/recipe-rule suites green; runData double pass written:0 on branch agent/agents-steam/issue-176-energy-buffer.
-
----
-
+### D151 — E08 S3b: the portal redstone/comparator relay ports the staged/commit/debounce arrays exactly; the analog output is emitted unsided as the strongest face
+- **Status:** Accepted
+- **Date:** 2026-09-18
+- **Task:** P12-E08 S3b (redstone/comparator relay, closing the D149 deferral)
+- **Context:** D149 deferred the legacy redstone/comparator relay because the modern machine shell had no per-side redstone output channel. The relay needs one anyway: portals are the first PORTAL-family emitters.
+- **Decision:** core machine.portal PortalRedstoneRelay ports the legacy arrays exactly: staged writes max-latch 0..15 (UT.Code.bind_), commit on the receiver's next tick with block updates, faces without a fresh sample drop through the 20-tick debounce (wRedstone >= 20), disableThisPortal zeroes emitted values and stages a fresh zero on the partner. Cross-dimension staging goes through a node-id registry (neoforge PortalRedstoneChannels) instead of legacy direct mTarget array writes; unregistered targets drop writes like a stale legacy reference. Sampling reads the modern Level.getSignal plus the neighbour's analog output per face. MachineBlock declares portal states as signal sources and emits getSignal(face) = committed relay face. Intentional differences: (a) the modern analog-output channel (hasAnalogOutputSignal/getAnalogOutputSignal) is unsided, so portals emit the strongest committed comparator face rather than a per-face value; (b) relay state stays in-memory (nothing persisted), matching legacy; (c) comparator sampling reads the adjacent block's analog output directly, not legacy's conductor-chain probe, which legacy portals themselves never reached through a conductor.
+- **Legacy behavior:** gregtech/tileentity/portals/MultiTileEntityMiniPortal.java (onTickStart L111-165 receiver phase, onTick L176-179 sampling, relay L338-348, disableThisPortal L213-225), gregapi/util/UT.java bind_ L1547.
+- **Tests or evidence:** PortalRedstoneRelayTest (commit latency, max-latch, clamp band, exact 20-tick drop, debounce reset, disable, face rejection), PortalRedstoneChannelsTest (registry staging/drop, unregister, null-safe runtime outputs, paired staging through one channel); :core:test/:neoforge:test green; ./gradlew build green.

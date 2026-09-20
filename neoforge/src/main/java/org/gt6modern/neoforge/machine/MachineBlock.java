@@ -123,6 +123,48 @@ public class MachineBlock extends BaseEntityBlock {
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
     }
 
+
+    @Override
+    public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+        net.minecraft.core.Direction direction) {
+        // P12-E08 S3b: legacy isProvidingWeakPower(OPOS[side]) → mRedstone[side];
+        // the emitted face carries the committed relay face of the same index.
+        if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.portal() != null) {
+            return machine.portal().redstoneOutput(direction.ordinal());
+        }
+        return super.getSignal(state, level, pos, direction);
+    }
+
+    /**
+     * P12-E08 S3b: legacy getComparatorInputOverride(side) → mComparator[side].
+     * The modern analog-output channel is unsided, so the strongest committed
+     * face is emitted (intentional difference recorded in the slice report).
+     */
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return isPortal() || super.hasAnalogOutputSignal(state);
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.portal() != null) {
+            return machine.portal().comparatorOutput();
+        }
+        return super.getAnalogOutputSignal(state, level, pos);
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        // Portals are signal sources only while paired-and-receiving; the
+        // committed relay values are zero otherwise, so a constant source
+        // declaration keeps the neighbour update graph stable.
+        return isPortal() || super.isSignalSource(state);
+    }
+
+
+
     @Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
