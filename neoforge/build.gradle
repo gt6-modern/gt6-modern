@@ -312,6 +312,9 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
             moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/')
         }.sort()
         List<String> expected = [
+            // P12-G08 S4: BumbliaryScreen is a third real machine screen; still no
+            // shared widget contract (T113/D061 inventory updated).
+            'src/main/java/org/gt6modern/neoforge/block/BumbliaryScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/ToolCraftingTableScreen.java'
         ]

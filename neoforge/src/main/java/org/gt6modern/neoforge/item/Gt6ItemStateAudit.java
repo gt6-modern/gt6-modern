@@ -224,13 +224,6 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.VANILLA_DURABILITY,
             "The Prospector's durability bar is vanilla item durability; probing is stateless."
         ));
-        // G03: the Prospector carries only vanilla durability state; probing
-        // is a stateless server-side action.
-        declarations.add(new ItemStateDeclaration(
-            Gt6Items.PROSPECTOR_ID,
-            ItemStateOwnership.VANILLA_DURABILITY,
-            "The Prospector's durability bar is vanilla item durability; probing is stateless."
-        ));
         for (ResourceLocation bucketId : Gt6Items.fluidBuckets().keySet()) {
             declarations.add(new ItemStateDeclaration(
                 bucketId,

@@ -54,6 +54,16 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             Gt6Items.PROSPECTOR_ID.getPath(),
             mcLoc("item/handheld")
         ).texture("layer0", mcLoc("item/iron_pickaxe"));
+        // P12-G08 S2: bumblebee caste placeholder icons (legacy per-variant art is
+        // an asset provenance follow-up; vanilla honeycomb placeholder for now).
+        for (String caste : new String[] {"bumble_drone", "bumble_princess", "bumble_queen"}) {
+            withExistingParent(caste, mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/honeycomb"));
+        }
+        withExistingParent(
+            Gt6Items.PROSPECTOR_ID.getPath(),
+            mcLoc("item/handheld")
+        ).texture("layer0", mcLoc("item/iron_pickaxe"));
 
         withExistingParent(Gt6Items.SELECTOR_TAG_ID.getPath(), mcLoc("item/generated"))
             .texture("layer0", mcLoc("item/comparator"));

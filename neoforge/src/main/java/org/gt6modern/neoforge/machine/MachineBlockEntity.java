@@ -392,8 +392,9 @@ public final class MachineBlockEntity extends BlockEntity {
             // P12-E09 S4: legacy multiblock machines only process while formed.
             if (basicProcessing != null && multiblockController.formedState().formed()) {
                 basicProcessing.tick(
-                    ProcessingRecipeManager.instance().index(),
-                    FluidProcessingRecipeManager.instance().index()
+                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                    .index(level.registryAccess()),
+                level.registryAccess()
                 );
             }
             // P12-E09 S5: formed energy/storage controllers emit their production through
