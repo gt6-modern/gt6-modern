@@ -675,10 +675,9 @@ public final class ReviewedContentGenerator {
     private static void validateFluidVolumes(List<FluidVolumeDef> volumes, String modernId) {
         Set<String> seen = new HashSet<>();
         for (FluidVolumeDef volume : volumes) {
-            if (!FLUID_ID.matcher(volume.fluid()).matches()
-                && !"minecraft:water".equals(volume.fluid())) {
+            if (!FLUID_ID.matcher(volume.fluid()).matches() && !volume.fluid().equals("minecraft:water")) {
                 throw new IllegalArgumentException(
-                    "Fluid id must be a gt6modern identity: " + volume.fluid()
+                    "Fluid id must be a gt6modern identity or the existing native water identity: " + volume.fluid()
                 );
             }
             if (volume.amountMb() <= 0) {
@@ -938,14 +937,6 @@ public final class ReviewedContentGenerator {
             import org.gt6modern.core.fluid.FluidVolume;
             import org.gt6modern.core.recipe.EnergyRequirement;
             import org.gt6modern.core.recipe.FluidProcessingRecipe;
-            import org.gt6modern.core.form.MaterialFormId;
-            import org.gt6modern.core.form.MaterialFormRegistry;
-            import org.gt6modern.core.form.MaterialFormStack;
-            import org.gt6modern.core.form.MaterialFormVariant;
-            import org.gt6modern.core.form.StarterMaterialForms;
-            import org.gt6modern.core.material.MaterialId;
-            import org.gt6modern.core.material.MaterialRegistry;
-            import org.gt6modern.core.material.StarterMaterials;
             import org.gt6modern.core.recipe.RecipeId;
             import org.gt6modern.core.recipe.StarterRecipeMaps;
 
@@ -1111,7 +1102,20 @@ public final class ReviewedContentGenerator {
         return source.toString();
     }
 
-    private static java.util.List<StackDef> stacks(com.google.gson.JsonArray array) {        java.util.List<StackDef> stacks = new java.util.ArrayList<>();        if (array != null) {            for (com.google.gson.JsonElement element : array) {                com.google.gson.JsonObject object = element.getAsJsonObject();                stacks.add(new StackDef(                    string(object, "material"),                    string(object, "form"),                    number(object, "count")                ));            }        }        return stacks;    }    private static java.util.List<Integer> chances(com.google.gson.JsonArray array) {        java.util.List<Integer> chances = new java.util.ArrayList<>();        if (array != null) {            for (com.google.gson.JsonElement element : array) {                chances.add(element.getAsInt());            }        }        return chances;    }    private static String itemInputsJava(GeneralizedRecipeDef recipe) {
+    private static java.util.List<StackDef> stacks(com.google.gson.JsonArray array) {
+        java.util.List<StackDef> stacks = new java.util.ArrayList<>();
+        if (array != null) {
+            for (com.google.gson.JsonElement element : array) {
+                com.google.gson.JsonObject object = element.getAsJsonObject();
+                stacks.add(new StackDef(
+                    string(object, "material"),
+                    string(object, "form"),
+                    number(object, "count")
+                ));
+            }
+        }
+        return stacks;
+    }    private static java.util.List<Integer> chances(com.google.gson.JsonArray array) {        java.util.List<Integer> chances = new java.util.ArrayList<>();        if (array != null) {            for (com.google.gson.JsonElement element : array) {                chances.add(element.getAsInt());            }        }        return chances;    }    private static String itemInputsJava(GeneralizedRecipeDef recipe) {
         return recipe.itemInputs().stream()
             .map(input -> "input(materials, forms, \"" + input.material() + "\", \""
                 + input.form() + "\", " + input.count() + ")")
