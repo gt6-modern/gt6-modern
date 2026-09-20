@@ -74,7 +74,7 @@ from the retained LEATHER material's gameplay properties.
 
 ## Reviewed differences
 
-D142 permits modern semantic templates for external forms whose original mod
+D152 permits modern semantic templates for external forms whose original mod
 provided the image. These are not described as imported GT originals. External
 planet/stone ore hosts without a GT-owned surface use the explicit neutral
 stone-host adaptation. Old T128 six-image compatibility assets/hash checks are
@@ -85,7 +85,7 @@ tables, not a flat wire sprite on a full cube. Pipe side and end textures differ
 restrictive pipes add the source restrictor overlay. Cable insulation uses the
 source unpainted gray (64,64,64) independently of core material modulation.
 The externally declared cableGt16 has no matching source cable registration;
-its full-diameter template is a D142 display adaptation, not a new cable behavior.
+its full-diameter template is a D152 display adaptation, not a new cable behavior.
 Ordinary rail source models retain ten directions; powered/detector families
 retain six directions at each active bit value. These resource variants do not
 register minecart/redstone behaviors or invent runtime rail state.

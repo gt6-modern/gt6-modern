@@ -33,7 +33,7 @@ P12-H02 — 完整材料、形态、物品与通用方块呈现。当前集成�
 
 ### Intentional differences
 
-D142 记录现代语义模板边界：外部模组拥有原图的形态使用明确的现代模板；无 GT 自有表面的外部矿物 host 使用中性 stone-host；薄连接器使用体积模型，源未注册的 cableGt16 使用全直径模板。未知但语法有效的工具材质显示 magenta NONE fallback，不修改保存状态或赋予能力。
+D152 记录现代语义模板边界：外部模组拥有原图的形态使用明确的现代模板；无 GT 自有表面的外部矿物 host 使用中性 stone-host；薄连接器使用体积模型，源未注册的 cableGt16 使用全直径模板。未知但语法有效的工具材质显示 magenta NONE fallback，不修改保存状态或赋予能力。
 
 ### Validation
 
@@ -45,7 +45,7 @@ D142 记录现代语义模板边界：外部模组拥有原图的形态使用明
 
 ### Documentation updated
 
-新增 D142，更新 `LEGACY_MAPPING.md`、`PARITY_MATRIX.md`、本报告及
+新增 D152，更新 `LEGACY_MAPPING.md`、`PARITY_MATRIX.md`、本报告及
 `docs/topics/MATERIAL_PRESENTATION.md`；最终认领与 Phase 12 状态只标记 H02，不修改另一 owner 的 #203 认领行，也不宣称 F04/F05/E04 包完成。
 
 ### Risks / TODO

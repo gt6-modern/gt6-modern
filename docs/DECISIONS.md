@@ -548,7 +548,7 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 ---
 
 
-### D151 — P12-H02 uses complete source presentation families with bounded modern semantic templates
+### D152 — P12-H02 uses complete source presentation families with bounded modern semantic templates
 
 - **Status:** Published as PR #205; pending merge and external review
 - **Date:** 2026-09-09
