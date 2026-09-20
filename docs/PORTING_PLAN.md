@@ -1294,14 +1294,15 @@ behavior. Boundary/unit tests, full build, deterministic datagen and screenshot
 Extract reusable widgets only after multiple real machine UIs prove the need.
 
 Completed as an explicit no-extraction gate under D061. The current modern code
-contains exactly one real container screen, `CrusherScreen`; the Steam Engine is
-world-interaction driven and has no invented menu. One screen cannot prove a
-stable reusable widget contract, so T113 adds no runtime base screen, widget
-hierarchy or copied legacy GUI framework. `verifyMachineUiExtractionGate` keeps
-that inventory machine checked and requires a deliberate revisit when a second
-real machine screen appears. Existing menu/state tests and the full build remain
-the acceptance boundary; no screenshot is required because presentation did not
-change.
+contains two reviewed container screens: `CrusherScreen` presents a furnace-like
+two-slot process with progress and energy, while `ToolCraftingTableScreen`
+presents a variable source/storage slot grid without those widgets. Their only
+overlap is Minecraft's container-screen lifecycle, so they do not prove a stable
+GT6 widget contract and T113 still adds no runtime base screen, widget hierarchy
+or copied legacy GUI framework. `verifyMachineUiExtractionGate` keeps that exact
+inventory machine checked and requires another deliberate review when it
+changes. Existing menu/state tests and the full build remain the acceptance
+boundary.
 
 ---
 

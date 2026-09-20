@@ -3,6 +3,10 @@
     "gt6modern:small_salt_ore",
     "gt6modern:deepslate_small_salt_ore",
     "gt6modern:gravel_small_salt_ore",
-    "gt6modern:sand_small_salt_ore"
+    "gt6modern:sand_small_salt_ore",
+    "gt6modern:stone_layer_stone__salt_small_ore",
+    "gt6modern:stone_layer_deepslate_stone__salt_small_ore",
+    "gt6modern:stone_layer_limestone__salt_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__salt_small_ore"
   ]
 }

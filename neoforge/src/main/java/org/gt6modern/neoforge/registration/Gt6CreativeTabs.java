@@ -6,13 +6,10 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.gt6modern.core.Gt6ModernCore;
@@ -25,16 +22,6 @@ import org.gt6modern.core.Gt6ModernCore;
  * follow-up polish once per-variant naming (T127H) lands.
  */
 public final class Gt6CreativeTabs {
-    // BlockColored source maxMeta16. Deliberately excludes unrelated state schemas.
-    private static final Set<String> COLOR_PALETTES = Set.of("asphalt", "cfoam", "cfoam_fresh",
-        "concrete", "concrete_reinforced", "glass", "glass_glow");
-    private static final Set<String> FOUR_VARIANT_PALETTES = Set.of(
-        "beam_1", "beam_1_fireproof", "beam_2", "beam_2_fireproof",
-        "beam_3", "beam_3_fireproof", "bale_crop", "bale_grass"
-    );
-    private static final Set<String> SIXTEEN_VARIANT_PALETTES = Set.of(
-        "planks", "planks_fireproof", "planks_slab", "planks_fireproof_slab"
-    );
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
         DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Gt6ModernCore.MOD_ID);
 
@@ -61,6 +48,7 @@ public final class Gt6CreativeTabs {
                 accept(Gt6Items.BRONZE_FLUID_PIPE, added, output);
                 accept(Gt6Items.BRASS_ITEM_PIPE, added, output);
                 accept(Gt6Items.REDSTONE_EMITTER_COVER, added, output);
+                accept(Gt6Items.SELECTOR_TAG, added, output);
                 accept(Gt6Items.ITEM_FILTER_COVER, added, output);
                 accept(Gt6Items.FLUID_FILTER_COVER, added, output);
                 accept(Gt6Items.COVER_CONTROLLER, added, output);
@@ -85,26 +73,7 @@ public final class Gt6CreativeTabs {
     ) {
         Item resolved = item.get();
         if (added.add(resolved)) {
-            var id = BuiltInRegistries.ITEM.getKey(resolved);
-            String path = id.getPath();
-            if (id.getNamespace().equals(Gt6ModernCore.MOD_ID) && COLOR_PALETTES.contains(path)) {
-                for (int color = 0; color < 16; color++) {
-                    ItemStack stack = new ItemStack(resolved);
-                    stack.set(DataComponents.BLOCK_STATE, new BlockItemStateProperties(Map.of("color", Integer.toString(color))));
-                    output.accept(stack);
-                }
-            } else if (id.getNamespace().equals(Gt6ModernCore.MOD_ID)
-                    && (FOUR_VARIANT_PALETTES.contains(path) || SIXTEEN_VARIANT_PALETTES.contains(path))) {
-                int variants = FOUR_VARIANT_PALETTES.contains(path) ? 4 : 16;
-                for (int variant = 0; variant < variants; variant++) {
-                    ItemStack stack = new ItemStack(resolved);
-                    stack.set(DataComponents.BLOCK_STATE,
-                        new BlockItemStateProperties(Map.of("variant", Integer.toString(variant))));
-                    output.accept(stack);
-                }
-            } else {
-                output.accept(new ItemStack(resolved));
-            }
+            output.accept(new ItemStack(resolved));
         }
     }
 }

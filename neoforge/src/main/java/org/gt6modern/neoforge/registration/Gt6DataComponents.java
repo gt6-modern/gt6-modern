@@ -44,6 +44,14 @@ public final class Gt6DataComponents {
                 .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(CoinItemStateCodecs.CODEC))
                 .build());
 
+    /** Legacy ItemIntegratedCircuit metadata, retained independently of each consumer's accepted range. */
+    public static final Supplier<DataComponentType<Integer>> SELECTOR_CONFIGURATION =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("selector_configuration", () ->
+            DataComponentType.<Integer>builder()
+                .persistent(Codec.intRange(0, 24))
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build());
+
     /** Immutable, codec-backed contents carried by portable catalog fluid containers. */
     public static final Supplier<DataComponentType<SimpleFluidContent>> PORTABLE_FLUID_CONTENT =
         Gt6Registries.DATA_COMPONENT_TYPES.register(

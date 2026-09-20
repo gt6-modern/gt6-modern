@@ -90,7 +90,7 @@ class StoneLayerBiomeTagsTest {
             // L252: ocean family + beach/coldBeach/stoneBeach/mushroomIslandShore.
             Map.entry(StoneLayerBiomeGroup.OCEAN_BEACH, List.of(
                 "#minecraft:is_ocean", "#minecraft:is_beach",
-                "minecraft:stony_shore", "minecraft:mushroom_field_shore")),
+                "minecraft:stony_shore", "minecraft:mushroom_fields")),
             // L249: river/frozenRiver.
             Map.entry(StoneLayerBiomeGroup.RIVER_LAKE, List.of(
                 "minecraft:river", "minecraft:frozen_river")),
@@ -108,7 +108,7 @@ class StoneLayerBiomeTagsTest {
             Map.entry(StoneLayerBiomeGroup.SAVANNA, List.of("#minecraft:is_savanna")),
             // L286: mushroomIsland/mushroomIslandShore.
             Map.entry(StoneLayerBiomeGroup.SHROOM, List.of(
-                "minecraft:mushroom_fields", "minecraft:mushroom_field_shore")),
+                "minecraft:mushroom_fields")),
             // L271: forest/forestHills/roofedForest/birchForest(+Hills) +
             // "Flower Forest"/"Birch Hills".
             Map.entry(StoneLayerBiomeGroup.WOODS, List.of(

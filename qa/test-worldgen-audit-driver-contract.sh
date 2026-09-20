@@ -96,6 +96,17 @@ if ($mode eq 'vanilla_baseline') {
 
 if ($scenario eq 'replacement-zero') {
     # Valid control: no mutation.
+} elsif ($scenario =~ /^source-block-([a-z_]+)$/) {
+    my $block = "minecraft:$1";
+    for my $report ($a, $b) {
+        push @{$report->{counts}}, {
+            block => $block, minimum_y => 0, maximum_y_exclusive => 32,
+            biome => 'minecraft:plains', count => 7
+        };
+        push @{$report->{block_totals}}, { block => $block, count => 7 };
+        $report->{observed_ore_blocks} += 7;
+    }
+
 } elsif ($scenario eq 'repeated-wrong-config') {
     $a->{configuration_digest} = '0' x 64;
     $b->{configuration_digest} = '0' x 64;
@@ -306,6 +317,20 @@ assert_accepted baseline-block-relative-exact vanilla_baseline minecraft:overwor
 assert_rejected baseline-block-relative-over vanilla_baseline minecraft:overworld 'block[- ]total drift'
 assert_rejected replacement-bucket-delta gt6_replacement minecraft:overworld 'replacement bucket differs'
 assert_rejected replacement-block-delta gt6_replacement minecraft:overworld 'replacement block[- ]total drift'
+
+# D139: only exact source-declared ordinary iron/gold among the tracked IDs
+# may occur in the Overworld replacement. No copper, deep, or raw-metal waiver.
+assert_accepted source-block-iron_ore gt6_replacement minecraft:overworld
+assert_accepted source-block-gold_ore gt6_replacement minecraft:overworld
+for block in copper_ore deepslate_copper_ore deepslate_iron_ore deepslate_gold_ore raw_copper_block raw_iron_block; do
+    assert_rejected "source-block-$block" gt6_replacement minecraft:overworld 'still contains.*vanilla.*ore'
+done
+for dimension in minecraft:the_nether minecraft:the_end; do
+    for block in iron_ore gold_ore; do
+        assert_rejected "source-block-$block" gt6_replacement "$dimension" 'still contains.*vanilla.*ore'
+    done
+done
+
 
 assert_configuration() {
     local mode="$1"

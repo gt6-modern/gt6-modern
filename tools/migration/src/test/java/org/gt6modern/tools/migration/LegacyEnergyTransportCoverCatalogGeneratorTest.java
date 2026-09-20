@@ -30,7 +30,7 @@ class LegacyEnergyTransportCoverCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/energy-transport-cover-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(4, summary.get("energyFamilyCount").getAsInt());
+        assertEquals(7, summary.get("energyFamilyCount").getAsInt());
         assertEquals(1_096, summary.get("transportDefinitionCount").getAsInt());
         assertEquals(83, summary.get("attachmentDefinitionCount").getAsInt());
         assertEquals(77, summary.get("itemBackedAttachmentCount").getAsInt());

@@ -12,8 +12,14 @@ import org.gt6modern.neoforge.block.CatalogColoredBlock;
 
 /** CS.java DYES_INT source order, not the modern DyeColor RGB palette. */
 public final class StandaloneBlockColors {
-    private static final Set<String> IDS = Set.of("asphalt", "cfoam", "cfoam_fresh", "concrete",
-        "concrete_reinforced", "glass", "glass_glow");
+    private static final Set<String> IDS = Set.of(
+        "asphalt", "asphalt_slab", "cfoam", "cfoam_fresh", "cfoam_slab",
+        "concrete", "concrete_slab", "concrete_reinforced", "concrete_reinforced_slab",
+        "glass", "glass_slab", "glass_glow", "glass_glow_slab"
+    );
+    private static final Set<String> MACHINE_IDS = Set.of(
+        "machine/placeable/324522090", "machine/placeable/324682094", "machine/placeable/324842098"
+    );
     private static final int[] COLORS = {0xff202020, 0xffff0000, 0xff00ff00, 0xff604000,
         0xff0000ff, 0xff800080, 0xff00ffff, 0xffc0c0c0, 0xff808080, 0xffffc0c0,
         0xff80ff80, 0xffffff00, 0xff8080ff, 0xffff00ff, 0xffff8000, 0xffffffff};
@@ -21,6 +27,7 @@ public final class StandaloneBlockColors {
     private StandaloneBlockColors() { }
 
     public static boolean contains(String path) { return IDS.contains(path); }
+    public static boolean containsMachine(String path) { return MACHINE_IDS.contains(path); }
 
     public static int item(ItemStack stack, int tint) {
         if (tint != 0) return -1;

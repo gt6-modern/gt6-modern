@@ -5,5 +5,8 @@ package org.gt6modern.core.energy;
 public enum EnergyAmountMeaning {
     AMPERAGE,
     POWER,
-    HEAT
+    HEAT,
+    COLD,
+    MILLI_VIS,
+    FREQUENCY
 }

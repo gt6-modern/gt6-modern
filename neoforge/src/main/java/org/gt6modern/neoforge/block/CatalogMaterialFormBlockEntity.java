@@ -5,7 +5,6 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
@@ -28,10 +27,6 @@ public final class CatalogMaterialFormBlockEntity extends BlockEntity {
     public void setMaterialId(@Nullable String materialId) {
         this.materialId = materialId;
         setChanged();
-        if (level != null) {
-            requestModelDataUpdate();
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
     }
 
     @Override
@@ -47,24 +42,5 @@ public final class CatalogMaterialFormBlockEntity extends BlockEntity {
         int schema = tag.contains("schema") ? tag.getInt("schema") : SCHEMA_VERSION;
         if (schema != SCHEMA_VERSION) throw new IllegalStateException("Unsupported material-form block schema: " + schema);
         materialId = tag.contains("material") ? tag.getString("material") : null;
-        if (level != null && level.isClientSide) {
-            requestModelDataUpdate();
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);
-    }
-
-    @Override
-    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
-        loadAdditional(tag, registries);
-    }
-
-    @Override
-    public ClientboundBlockEntityDataPacket getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
     }
 }

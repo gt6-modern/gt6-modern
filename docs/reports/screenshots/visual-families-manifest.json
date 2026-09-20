@@ -10,7 +10,7 @@
       "family": "cross-plant",
       "representative": "bedrock_indicator_alpine_catchfly",
       "blockstate": "assets/gt6modern/blockstates/bedrock_indicator_alpine_catchfly.json",
-      "members": 30,
+      "members": 26,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -18,7 +18,7 @@
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
-      "members": 1115,
+      "members": 6426,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -32,25 +32,25 @@
     },
     {
       "family": "machine-oriented",
-      "representative": "bronze_steam_engine",
-      "blockstate": "assets/gt6modern/blockstates/bronze_steam_engine.json",
-      "members": 10,
+      "representative": "asphalt_slab",
+      "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
+      "members": 13,
       "screenshot": null,
       "status": "pending-real-client"
     },
     {
       "family": "multipart-connection",
-      "representative": "bars_adamantium",
-      "blockstate": "assets/gt6modern/blockstates/bars_adamantium.json",
-      "members": 8,
+      "representative": "brass_item_pipe",
+      "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
+      "members": 2,
       "screenshot": null,
       "status": "pending-real-client"
     },
     {
       "family": "plain-cube",
-      "representative": "asphalt",
-      "blockstate": "assets/gt6modern/blockstates/asphalt.json",
-      "members": 2483,
+      "representative": "bale_crop",
+      "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
+      "members": 2583,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -63,18 +63,10 @@
       "status": "pending-real-client"
     },
     {
-      "family": "rotated-multi-variant",
-      "representative": "bale_crop",
-      "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 8,
-      "screenshot": null,
-      "status": "pending-real-client"
-    },
-    {
       "family": "single-variant",
       "representative": "machine/fluid_tank/32077",
       "blockstate": "assets/gt6modern/blockstates/machine/fluid_tank/32077.json",
-      "members": 35,
+      "members": 49,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -82,7 +74,7 @@
       "family": "top-bottom-side",
       "representative": "fluid_spring_indicator_grass",
       "blockstate": "assets/gt6modern/blockstates/fluid_spring_indicator_grass.json",
-      "members": 1,
+      "members": 2,
       "screenshot": null,
       "status": "pending-real-client"
     }

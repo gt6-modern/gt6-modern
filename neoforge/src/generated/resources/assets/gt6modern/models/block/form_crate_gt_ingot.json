@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/block",
-  "block": true,
-  "form": "crate_gt_ingot",
-  "loader": "gt6modern:material_form"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gt6modern:block/material/metallic/crate_gt_ingot"
+  }
 }

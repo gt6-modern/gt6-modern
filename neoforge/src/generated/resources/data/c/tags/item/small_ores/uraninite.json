@@ -2,6 +2,23 @@
   "values": [
     "gt6modern:gravel_small_uraninite_ore",
     "gt6modern:sand_small_uraninite_ore",
-    "gt6modern:netherrack_small_uraninite_ore"
+    "gt6modern:netherrack_small_uraninite_ore",
+    "gt6modern:stone_layer_deepslate_stone__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__uraninite_small_ore",
+    "gt6modern:stone_layer_granite_red__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__uraninite_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__uraninite_small_ore"
   ]
 }

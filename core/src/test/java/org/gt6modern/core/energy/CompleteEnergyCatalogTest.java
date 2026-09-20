@@ -11,11 +11,11 @@ import org.junit.jupiter.api.Test;
 
 class CompleteEnergyCatalogTest {
     @Test
-    void loadsFourDistinctNativeGtFamilies() {
+    void loadsSevenDistinctSourceFamilies() {
         CompleteEnergyCatalog catalog = CompleteEnergyCatalog.loadDefault();
 
-        assertEquals(4, catalog.entries().size());
-        assertEquals(Set.of("EU", "RU", "KU", "HU"), catalog.entries().stream()
+        assertEquals(7, catalog.entries().size());
+        assertEquals(Set.of("EU", "RU", "KU", "HU", "CU", "VIS_IGNIS", "LU"), catalog.entries().stream()
             .map(EnergyFamilyDefinition::legacySymbol).collect(Collectors.toSet()));
 
         EnergyFamilyDefinition eu = catalog.require(StarterEnergyTypes.ELECTRICITY);

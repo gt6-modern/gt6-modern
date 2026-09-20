@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "formDefinitionCount": 452,
-  "materialFormVariantCount": 78669,
+  "materialFormVariantCount": 78682,
   "standaloneItemCount": 1397,
-  "standaloneBlockCount": 105,
+  "standaloneBlockCount": 111,
   "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product.",
   "variantRepresentation": {
     "runtimeIdentity": "One form container plus a stable namespaced material Data Component; no numeric ordinals and no registry Cartesian product.",
@@ -21157,7 +21157,7 @@
     },
     {
       "materialId": "gt6modern:blue_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -21171,6 +21171,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -26894,7 +26895,7 @@
     },
     {
       "materialId": "gt6modern:coal",
-      "variantCount": 75,
+      "variantCount": 77,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -26907,6 +26908,7 @@
         "block_ingot",
         "block_plate",
         "block_plate_gem",
+        "block_raw",
         "block_solid",
         "bolt",
         "bullet_gt_large",
@@ -26947,6 +26949,7 @@
         "ingot",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -44047,7 +44050,7 @@
     },
     {
       "materialId": "gt6modern:green_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -44061,6 +44064,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -50744,7 +50748,7 @@
     },
     {
       "materialId": "gt6modern:iron",
-      "variantCount": 135,
+      "variantCount": 136,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -50806,6 +50810,7 @@
         "minecart_wheels",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -53635,7 +53640,7 @@
     },
     {
       "materialId": "gt6modern:lignite",
-      "variantCount": 76,
+      "variantCount": 78,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -53648,6 +53653,7 @@
         "block_ingot",
         "block_plate",
         "block_plate_gem",
+        "block_raw",
         "block_solid",
         "bolt",
         "bullet_gt_large",
@@ -53689,6 +53695,7 @@
         "ingot",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -64919,7 +64926,7 @@
     },
     {
       "materialId": "gt6modern:oil_shale",
-      "variantCount": 34,
+      "variantCount": 35,
       "formPaths": [
         "block_dust",
         "chemtube",
@@ -64942,6 +64949,7 @@
         "dust_small",
         "dust_tiny",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -65540,7 +65548,7 @@
     },
     {
       "materialId": "gt6modern:orange_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -65554,6 +65562,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -71970,7 +71979,7 @@
     },
     {
       "materialId": "gt6modern:purple_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -71984,6 +71993,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -75980,7 +75990,7 @@
     },
     {
       "materialId": "gt6modern:ruby",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -75994,6 +76004,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -76881,7 +76892,7 @@
     },
     {
       "materialId": "gt6modern:sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -76895,6 +76906,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -96142,7 +96154,7 @@
     },
     {
       "materialId": "gt6modern:yellow_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -96156,6 +96168,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -97239,6 +97252,13 @@
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     },
     {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:blue_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L698 and L704 emit Blue Sapphire boules."
+    },
+    {
       "batchId": "t127g-w-i3c-nether-crystals",
       "materialId": "gt6modern:chalcopyrite",
       "formPath": "ore_raw",
@@ -97251,6 +97271,20 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:coal",
+      "formPath": "block_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "OP.blockRaw delegates availability to OP.oreRaw, and Loader_PrefixBlocks registers the corresponding PrefixBlock carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:coal",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.coal() includes G_GEM_ORES; OP.oreRaw uses the ORES condition, and Loader_Items registers its PrefixItem carrier for this source Coke Oven input."
     },
     {
       "batchId": "t127g-w-i3c-nether-crystals",
@@ -97267,11 +97301,39 @@
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     },
     {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:green_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L695 and L701 emit Green Sapphire boules."
+    },
+    {
+      "batchId": "e04-smeltery-source-carrier",
+      "materialId": "gt6modern:iron",
+      "formPath": "ore_raw",
+      "obtainability": "E04_SMELTERY_SOURCE",
+      "reason": "MT.java L414 gives MT.Fe G_INGOT_MACHINE_ORES; OP.java L133 gates oreRaw on ORES, Loader_Items.java L100 registers its PrefixItem, and LoaderUnificationTargets.java L1181 records the optional EtFu raw_ore target. This finite carrier does not claim a minecraft:raw_iron alias."
+    },
+    {
       "batchId": "t127g-w-i3c-nether-crystals",
       "materialId": "gt6modern:kesterite",
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:lignite",
+      "formPath": "block_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "OP.blockRaw delegates availability to OP.oreRaw, and Loader_PrefixBlocks registers the corresponding PrefixBlock carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:lignite",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.lignite() includes G_GEM_ORES; OP.oreRaw uses the ORES condition, and Loader_Items registers its PrefixItem carrier for this source Coke Oven input."
     },
     {
       "batchId": "t127g-w-f1-surface-rocks",
@@ -97288,11 +97350,46 @@
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     },
     {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:oil_shale",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.Oilshale routes through oredustcent to oredust and its G_DUST_ORES properties; OP.oreRaw uses the ORES condition and Loader_Items registers the PrefixItem carrier."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:orange_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L697 and L703 emit Orange Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:purple_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L699 and L705 emit Purple Sapphire boules."
+    },
+    {
       "batchId": "t127g-w-i3c-nether-crystals",
       "materialId": "gt6modern:pyrite",
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:ruby",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L700 and L706 emit Ruby boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L692-L693 emits Sapphire boules."
     },
     {
       "batchId": "t127g-w-i3c-nether-crystals",
@@ -97321,6 +97418,13 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:yellow_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L696 and L702 emit Yellow Sapphire boules."
     }
   ],
   "standaloneItems": [
@@ -119694,6 +119798,21 @@
       }
     },
     {
+      "sourceEntryKey": "blocks/gt.block.asphalt-48986bd293ba3d93/slab.0",
+      "registryId": "gt6modern:asphalt_slab",
+      "legacyIdentity": "gt.block.asphalt.slab.0",
+      "enUs": "Asphalt Slab",
+      "zhCn": "沥青台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockAsphalt; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
       "sourceEntryKey": "blocks/gt.block.bale.crop-d80d6f2a5cc5b64d",
       "registryId": "gt6modern:bale_crop",
       "legacyIdentity": "gt.block.bale.crop",
@@ -120024,6 +120143,21 @@
       }
     },
     {
+      "sourceEntryKey": "blocks/gt.block.cfoam-c1377282678a7535/slab.0",
+      "registryId": "gt6modern:cfoam_slab",
+      "legacyIdentity": "gt.block.cfoam.slab.0",
+      "enUs": "Cfoam Slab",
+      "zhCn": "建筑泡沫台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockCFoam; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
       "sourceEntryKey": "blocks/gt.block.concrete-623e5683afd39844",
       "registryId": "gt6modern:concrete",
       "legacyIdentity": "gt.block.concrete",
@@ -120051,6 +120185,36 @@
       "source": {
         "line": 67,
         "evidence": "VISUALLY_OPAQUE_BLOCKS.add(BlocksGT.ConcreteReinforced = new BlockConcreteReinforced (\"gt.block.concrete.reinforced\"));"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.concrete.reinforced-68a232915093b2c8/slab.0",
+      "registryId": "gt6modern:concrete_reinforced_slab",
+      "legacyIdentity": "gt.block.concrete.reinforced.slab.0",
+      "enUs": "Concrete Reinforced Slab",
+      "zhCn": "钢筋混凝土台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockConcreteReinforced; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.concrete-623e5683afd39844/slab.0",
+      "registryId": "gt6modern:concrete_slab",
+      "legacyIdentity": "gt.block.concrete.slab.0",
+      "enUs": "Concrete Slab",
+      "zhCn": "混凝土台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockConcrete; source canonical .slab.0 item; color and six world-side variants share that identity"
       }
     },
     {
@@ -120231,6 +120395,36 @@
       "source": {
         "line": 73,
         "evidence": "BlocksGT.GlowGlass = new BlockGlassGlow (\"gt.block.glass.glow\");"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.glass.glow-75642d649fe1d92a/slab.0",
+      "registryId": "gt6modern:glass_glow_slab",
+      "legacyIdentity": "gt.block.glass.glow.slab.0",
+      "enUs": "Glass Glow Slab",
+      "zhCn": "发光玻璃台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockGlassGlow; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.glass-e43e49a3b34ddbf7/slab.0",
+      "registryId": "gt6modern:glass_slab",
+      "legacyIdentity": "gt.block.glass.slab.0",
+      "enUs": "Glass Slab",
+      "zhCn": "玻璃台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockGlassClear; source canonical .slab.0 item; color and six world-side variants share that identity"
       }
     },
     {

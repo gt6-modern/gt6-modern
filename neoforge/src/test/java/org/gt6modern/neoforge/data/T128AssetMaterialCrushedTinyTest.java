@@ -181,19 +181,19 @@ class T128AssetMaterialCrushedTinyTest {
     @Test
     void crushedTinyFormAndGeneratedModelsSelectOnlyTheSixLockedTargets() throws IOException {
         assertEquals(
-            "gt6modern:item/material_family/metallic/crushedtiny",
+            "gt6modern:item/material/metallic/crushed_tiny",
             StarterMaterialTextureCatalog.itemTexture(
                 StarterMaterials.IRON, StarterMaterialForms.CRUSHED_TINY
             ).toString()
         );
         assertEquals(
-            "gt6modern:item/material_family/copper/crushedtiny",
+            "gt6modern:item/material/copper/crushed_tiny",
             StarterMaterialTextureCatalog.itemTexture(
                 StarterMaterials.COPPER, StarterMaterialForms.CRUSHED_TINY
             ).toString()
         );
         assertEquals(
-            "gt6modern:item/material_family/shiny/crushedtiny",
+            "gt6modern:item/material/shiny/crushed_tiny",
             StarterMaterialTextureCatalog.itemTexture(
                 StarterMaterials.GOLD, StarterMaterialForms.CRUSHED_TINY
             ).toString()
@@ -232,9 +232,8 @@ class T128AssetMaterialCrushedTinyTest {
             model,
             layer,
             "assets/gt6modern/textures/item/material/" + modernFamily + "/" + modernFile,
-            "gt6modern:item/material_family/" + modernFamily + "/"
+            "gt6modern:item/material/" + modernFamily + "/"
                 + modernFile.substring(0, modernFile.length() - ".png".length())
-                    .replace("crushed_tiny", "crushedtiny")
         );
     }
 

@@ -9,23 +9,18 @@ import org.gt6modern.core.material.MaterialId;
  * T127G task 8 (D094): the migrated {@code StoneLayerOres} assignment
  * tables of the legacy stone-layer pass.
  *
- * <p>Slice: the 42-site DEEPSLATE special-layer table
- * (Loader_Worldgen.java L61-L104) — 36 unconditional sites migrated, the 6
- * mod-gated sites (Salt L98, Nikolite L99, Draconium L100, HexoriumBlack
- * L102, HexoriumWhite L103, DeepIron L104... precisely L98-L103 plus the
- * HEX/MET slots) are absent in a clean install exactly as in legacy — plus
- * the layer-interface conversion ores ({@code StoneLayer.MAP} via
- * {@code bothsides}/{@code topbottom}, L481-L571) restricted to the 11
- * site lines whose both rock endpoints are among the 8 layers migrated by
- * task 7. The 156 inline in-layer sites (L104-L480) and the remaining
- * interface pairs attach to not-yet-migrated rock layers and stay deferred
- * to the next layer batches.</p>
+ * <p>The existing 36 clean-install DEEPSLATE sites are retained. P12-G04
+ * includes every active interface registration at Loader_Worldgen L481-L571:
+ * 19 bothsides and two topbottom registrations yield 40 directed pairs and
+ * 83 directed site occurrences. Inline tables are owned by the 123 ordered
+ * layer shares through {@link CompleteStoneLayerSites}; 33 optional-mod-only
+ * inline calls remain absent in a clean install, as in the pinned source.</p>
  *
  * <p>Legacy placed interface/inline ores through the layer's ore block for
  * the ore material; the explicit mod-block constructor targets
  * (MD.EtFu deepslate ores, BoP/TC/AM2 ores) are all {@code ST.valid ==
- * false} in a clean install, so {@code mBlock == null} and the material
- * path is the only surviving semantics — exactly what this table stores.
+ * false} in a clean install. The separate inline table also retains the nine
+ * explicit vanilla target sites rather than treating them as material carriers.
  * Y bands carry the D092 remap {@code y' = y - 64}, bottom clamped at
  * -60; chances are stored as the legacy {@code U/n} divisor and re-derived
  * by {@link StoneLayerOreSite#chanceOf(int)}.</p>
@@ -152,37 +147,125 @@ public final class StoneLayerOreTables {
      * per-pair unique, but order is kept for auditability).
      */
     public static final List<InterfaceEntry> INTERFACE_ENTRIES = List.of(
-        // L502 bothsides(Limestone, Basalt): Ilmenite U8 0-32; TiO2 U12 0-32
+        interfaceEntry("coal", "stone",
+            interfaceSite("amber", 4, 30, 70, StoneLayerBiomeGroup.OCEAN_BEACH),
+            interfaceSite("amber", 8, 30, 70, StoneLayerBiomeGroup.RIVER_LAKE),
+            interfaceSite("dominican_amber", 8, 30, 70, StoneLayerBiomeGroup.SHROOM)),
+        interfaceEntry("stone", "coal",
+            interfaceSite("amber", 4, 30, 70, StoneLayerBiomeGroup.OCEAN_BEACH),
+            interfaceSite("amber", 8, 30, 70, StoneLayerBiomeGroup.RIVER_LAKE),
+            interfaceSite("dominican_amber", 8, 30, 70, StoneLayerBiomeGroup.SHROOM)),
+        interfaceEntry("lignite", "stone",
+            interfaceSite("amber", 4, 30, 70, StoneLayerBiomeGroup.OCEAN_BEACH),
+            interfaceSite("amber", 8, 30, 70, StoneLayerBiomeGroup.RIVER_LAKE),
+            interfaceSite("dominican_amber", 8, 30, 70, StoneLayerBiomeGroup.SHROOM)),
+        interfaceEntry("stone", "lignite",
+            interfaceSite("amber", 4, 30, 70, StoneLayerBiomeGroup.OCEAN_BEACH),
+            interfaceSite("amber", 8, 30, 70, StoneLayerBiomeGroup.RIVER_LAKE),
+            interfaceSite("dominican_amber", 8, 30, 70, StoneLayerBiomeGroup.SHROOM)),
+        interfaceEntry("oil_shale", "stone",
+            interfaceSite("amber", 4, 30, 70, StoneLayerBiomeGroup.OCEAN_BEACH),
+            interfaceSite("amber", 8, 30, 70, StoneLayerBiomeGroup.RIVER_LAKE),
+            interfaceSite("dominican_amber", 8, 30, 70, StoneLayerBiomeGroup.SHROOM)),
+        interfaceEntry("stone", "oil_shale",
+            interfaceSite("amber", 4, 30, 70, StoneLayerBiomeGroup.OCEAN_BEACH),
+            interfaceSite("amber", 8, 30, 70, StoneLayerBiomeGroup.RIVER_LAKE),
+            interfaceSite("dominican_amber", 8, 30, 70, StoneLayerBiomeGroup.SHROOM)),
+        interfaceEntry("komatiite", "basalt",
+            interfaceSite("perlite", 4, 0, 16)),
+        interfaceEntry("basalt", "komatiite",
+            interfaceSite("perlite", 4, 0, 16)),
+        interfaceEntry("gabbro", "basalt",
+            interfaceSite("perlite", 4, 0, 16)),
+        interfaceEntry("basalt", "gabbro",
+            interfaceSite("perlite", 4, 0, 16)),
         interfaceEntry("limestone", "basalt",
             interfaceSite("ilmenite", 8, 0, 32),
-            site("rutile", 12, 0, 32)),
+            interfaceSite("rutile", 12, 0, 32)),
         interfaceEntry("basalt", "limestone",
             interfaceSite("ilmenite", 8, 0, 32),
-            site("rutile", 12, 0, 32)),
-        // L555 bothsides(GraniteBlack, Marble): Lapis U8; Sodalite U16;
-        // Lazurite U16; Pyrite U16, all 0-48
+            interfaceSite("rutile", 12, 0, 32)),
+        interfaceEntry("dolomite", "diorite",
+            interfaceSite("opal", 64, 48, 64),
+            interfaceSite("diatomite", 16, 16, 64)),
+        interfaceEntry("dolomite", "sylvite",
+            interfaceSite("iodine_salt", 12, 32, 64)),
+        interfaceEntry("sylvite", "dolomite",
+            interfaceSite("iodine_salt", 12, 32, 64)),
+        interfaceEntry("dolomite", "quartzite",
+            interfaceSite("kyanite", 16, 32, 72),
+            interfaceSite("lepidolite", 32, 16, 48),
+            interfaceSite("spodumene", 32, 32, 64),
+            interfaceSite("tantalite", 128, 16, 48),
+            interfaceSite("columbite", 128, 16, 48),
+            interfaceSite("coltan", 32, 8, 56)),
+        interfaceEntry("quartzite", "dolomite",
+            interfaceSite("kyanite", 16, 32, 72),
+            interfaceSite("lepidolite", 32, 16, 48),
+            interfaceSite("spodumene", 32, 32, 64),
+            interfaceSite("tantalite", 128, 16, 48),
+            interfaceSite("columbite", 128, 16, 48),
+            interfaceSite("coltan", 32, 8, 56)),
+        interfaceEntry("talc", "salt",
+            interfaceSite("borax", 8, 16, 48)),
+        interfaceEntry("salt", "talc",
+            interfaceSite("borax", 8, 16, 48)),
+        interfaceEntry("chalk", "quartzite",
+            interfaceSite("asbestos", 4, 0, 48),
+            interfaceSite("talc", 4, 0, 80),
+            interfaceSite("glauconite", 4, 32, 80)),
+        interfaceEntry("quartzite", "chalk",
+            interfaceSite("asbestos", 4, 0, 48),
+            interfaceSite("talc", 4, 0, 80),
+            interfaceSite("glauconite", 4, 32, 80)),
+        interfaceEntry("rhyolite", "quartzite",
+            interfaceSite("alunite", 4, 32, 80)),
+        interfaceEntry("quartzite", "rhyolite",
+            interfaceSite("alunite", 4, 32, 80)),
+        interfaceEntry("gneiss", "gypsum",
+            interfaceSite("mirabilite", 8, 16, 64),
+            interfaceSite("trona", 8, 16, 64)),
+        interfaceEntry("gypsum", "gneiss",
+            interfaceSite("mirabilite", 8, 16, 64),
+            interfaceSite("trona", 8, 16, 64)),
+        interfaceEntry("granite", "salt",
+            interfaceSite("zeolite", 8, 16, 48)),
+        interfaceEntry("salt", "granite",
+            interfaceSite("zeolite", 8, 16, 48)),
+        interfaceEntry("granite", "sylvite",
+            interfaceSite("pollucite", 8, 16, 48)),
+        interfaceEntry("sylvite", "granite",
+            interfaceSite("pollucite", 8, 16, 48)),
+        interfaceEntry("granite_red", "gneiss",
+            interfaceSite("vermiculite", 8, 48, 80),
+            interfaceSite("asbestos", 64, 16, 48)),
+        interfaceEntry("gneiss", "granite_red",
+            interfaceSite("vermiculite", 8, 48, 80),
+            interfaceSite("asbestos", 64, 16, 48)),
+        interfaceEntry("granite_black", "gneiss",
+            interfaceSite("mica", 8, 16, 48),
+            interfaceSite("biotite", 16, 16, 48)),
+        interfaceEntry("gneiss", "granite_black",
+            interfaceSite("mica", 8, 16, 48),
+            interfaceSite("biotite", 16, 16, 48)),
         interfaceEntry("granite_black", "marble",
             interfaceSite("lapis", 8, 0, 48),
-            site("sodalite", 16, 0, 48),
-            site("lazurite", 16, 0, 48),
-            site("pyrite", 16, 0, 48)),
+            interfaceSite("sodalite", 16, 0, 48),
+            interfaceSite("lazurite", 16, 0, 48),
+            interfaceSite("pyrite", 16, 0, 48)),
         interfaceEntry("marble", "granite_black",
             interfaceSite("lapis", 8, 0, 48),
-            site("sodalite", 16, 0, 48),
-            site("lazurite", 16, 0, 48),
-            site("pyrite", 16, 0, 48)),
-        // L561 topbottom(GraniteBlack, Basalt): Diamond U64 0-32;
-        // DiamondPink U32 0-32 (JUNGLE); Graphite U8 0-32
+            interfaceSite("sodalite", 16, 0, 48),
+            interfaceSite("lazurite", 16, 0, 48),
+            interfaceSite("pyrite", 16, 0, 48)),
         interfaceEntry("granite_black", "basalt",
             interfaceSite("diamond", 64, 0, 32),
-            site("pink_diamond", 32, 0, 32, StoneLayerBiomeGroup.JUNGLE),
-            site("graphite", 8, 0, 32)),
-        // L566 bothsides(GraniteBlack, Granite): Zircon U24 0-32
+            interfaceSite("pink_diamond", 32, 0, 32, StoneLayerBiomeGroup.JUNGLE),
+            interfaceSite("graphite", 8, 0, 32)),
         interfaceEntry("granite_black", "granite",
             interfaceSite("zircon", 24, 0, 32)),
         interfaceEntry("granite", "granite_black",
             interfaceSite("zircon", 24, 0, 32)),
-        // L569 bothsides(GraniteBlack, GraniteRed): Zircon U24 0-32
         interfaceEntry("granite_black", "granite_red",
             interfaceSite("zircon", 24, 0, 32)),
         interfaceEntry("granite_red", "granite_black",

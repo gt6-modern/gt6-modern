@@ -18,6 +18,42 @@ public final class GeneratedReviewedFluidProcessingRecipes {
     public static List<FluidProcessingRecipe> all() {
         return List.of(
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("centrifuge/f05_food_l660"),
+                StarterRecipeMaps.CENTRIFUGE,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:milk"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grcmilk_cream"), 50)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("centrifuge/f05_food_l661"),
+                StarterRecipeMaps.CENTRIFUGE,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grcmilk_milk"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grcmilk_cream"), 50)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("centrifuge/f05_food_l662"),
+                StarterRecipeMaps.CENTRIFUGE,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:soymilk"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grcmilk_cream"), 50)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("centrifuge/f05_food_l663"),
+                StarterRecipeMaps.CENTRIFUGE,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:coconutmilk"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:coconutcream"), 50)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("centrifuge/heavy_water"),
                 StarterRecipeMaps.CENTRIFUGE,
                 0,
@@ -54,6 +90,87 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 64)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l566"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:cactuswater"), 100)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 50)),
+                80,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l568"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicelemon"), 4)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_alcopops"), 2)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l569"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicelime"), 4)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_alcopops"), 2)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l570"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potatojuice"), 4)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_vodka"), 2)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l571"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumwhite"), 2)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumdark"), 1)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l572"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:short_mead"), 2)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:mead"), 1)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l573"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_vodka"), 2)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_vodka"), 1)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("distillery/f05_food_l574"),
+                StarterRecipeMaps.DISTILLERY,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumdark"), 2)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumdark"), 1)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("drying/f05_food_l658"),
+                StarterRecipeMaps.DRYING,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:cactuswater"), 200)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 50)),
+                100,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("drying/potion_mineralwater"),
                 StarterRecipeMaps.DRYING,
                 0,
@@ -78,6 +195,375 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:watergeothermal"), 25)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 20)),
                 16,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l605"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:milk"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:spoiledmilk"), 50)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l606"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grcmilk_milk"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:spoiledmilk"), 50)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l607"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:honeydew"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:short_mead"), 50)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l608"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicepear"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_ciderapple"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l609"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicepeach"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_ciderapple"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l610"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicepineapple"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_winepineapple"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l611"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_ciderapple"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l612"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grc_applecider0"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_ciderapple"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l613"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_ciderapple"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:applevinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l614"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_goldenapplejuice"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_goldencider"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l615"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_idunsapplejuice"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_notchesbrew"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l616"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ricewater"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_sake"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l617"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_mashwheat"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_whiskeywheat"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l618"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_whiskeywheat"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:glenmckenner"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l619"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wheathopsmash"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:beer"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l620"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hopsmash"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:darkbeer"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l621"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:darkbeer"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_dragonblood"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l622"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:reedwater"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumwhite"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l623"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumwhite"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:canevinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l624"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_rumdark"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:canevinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l625"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_sake"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ricevinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l626"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_winered"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:vinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l627"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_winewhite"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:vinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l628"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:vinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l629"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ricardosanchez"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:vinegar"), 10)),
+                128,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l630"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceredgrape"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_winered"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l631"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicewhitegrape"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_winewhite"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l632"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grapejuice"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l633"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grc_grapewine0"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ricardosanchez"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l634"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapricot"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l635"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicebanana"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l636"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicecarrot"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l637"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicecherry"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l638"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicelemon"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:limoncello"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l639"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicelime"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:limoncello"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l640"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceorange"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:limoncello"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l641"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:kiwijuice"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:limoncello"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l642"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicecranberry"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l643"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceelderberry"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l644"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("fermenter/f05_food_l645"),
+                StarterRecipeMaps.FERMENTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicetomato"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wine"), 25)),
+                64,
                 new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
@@ -702,6 +1188,87 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l699"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:sunflower_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l700"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceolive"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l701"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:nut_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l702"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hemp_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l703"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:lin_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l704"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:seed_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l705"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:fish_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l706"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:whale_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("melter/f05_food_l707"),
+                StarterRecipeMaps.MELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 1)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("mixer/aqua_regia"),
                 StarterRecipeMaps.MIXER,
                 0,
@@ -726,6 +1293,465 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 List.of(new FluidVolume(FluidId.parse("gt6modern:sulfur_trioxide"), 4000), new FluidVolume(FluidId.parse("gt6modern:sulfuric_acid"), 7000)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:disulfuric_acid"), 11000)),
                 176,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l552"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:royaljelly"), 100), new FluidVolume(FluidId.parse("gt6modern:honeydew"), 200)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_ambrosia"), 400)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l727"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_mashwheat"), 50), new FluidVolume(FluidId.parse("gt6modern:hopsmash"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:wheathopsmash"), 100)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l739"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_lemonade"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_vodka"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_leninade"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l740"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicepineapple"), 150), new FluidVolume(FluidId.parse("gt6modern:coconutcream"), 50), new FluidVolume(FluidId.parse("gt6modern:binnie_rumwhite"), 50)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:pina_colada"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l743"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_darkcoffee"), 125), new FluidVolume(FluidId.parse("gt6modern:grcmilk_milk"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_coffee"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l744"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_darkcoffee"), 125), new FluidVolume(FluidId.parse("gt6modern:soymilk"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_coffee"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l779"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l780"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicewhitegrape"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l781"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grapejuice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l782"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceredgrape"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l783"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grc_grapewine0"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l784"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juicewhitegrape"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l785"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grapejuice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l786"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceredgrape"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l787"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grc_grapewine0"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_laxative"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l789"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:rainbowsap"), 125), new FluidVolume(FluidId.parse("gt6modern:potion_ambrosia"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:medicine_heal"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l792"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:juice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:fruitsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l793"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicepineapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:pineapplesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l794"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapple"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:applesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l795"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:grc_applecider0"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:applesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l796"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceapricot"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:apricotsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l797"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicebanana"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:bananasmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l798"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:blackberryjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:blackberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l799"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:blueberryjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:blueberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l800"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicecherry"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:cherrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l801"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicecranberry"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:cranberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l802"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:currantjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:currantsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l803"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceelderberry"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:elderberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l804"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:gooseberryjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:gooseberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l805"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceredgrape"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:redgrapesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l806"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicewhitegrape"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:whitegrapesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l807"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:grapejuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grapesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l808"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:grc_grapewine0"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:purplegrapesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l809"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicegrapefruit"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:grapefruitsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l810"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:kiwijuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:kiwismoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l811"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicelemon"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:lemonsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l812"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicelime"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:limesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l813"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:melonjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:melonsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l814"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceorange"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:orangesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l815"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:persimmonjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:persimmonsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l816"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicepeach"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:peachsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l817"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juicepear"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:pearsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l818"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:binnie_juiceplum"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:plumsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l819"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:raspberryjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:raspberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l820"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:strawberryjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:strawberrysmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l821"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:mangojuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:mangosmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l822"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:starfruitjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:starfruitsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l823"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:figjuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:figsmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l824"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:pomegranatejuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:pomegranatesmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l825"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:papayajuice"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:papayasmoothie"), 250)),
+                16,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("mixer/f05_food_l826"),
+                StarterRecipeMaps.MIXER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 125), new FluidVolume(FluidId.parse("gt6modern:coconutmilk"), 125)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:coconutsmoothie"), 250)),
+                16,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
             new FluidProcessingRecipe(
@@ -759,7 +1785,7 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/hydrosulfuric_acid"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 1000), new FluidVolume(FluidId.parse("gt6modern:molten_sulfur"), 500)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 1000), new FluidVolume(FluidId.parse("gt6modern:molten_sulfur"), 72)),
                 List.of(new FluidVolume(FluidId.parse("gt6modern:hydrosulfuric_acid"), 1500)),
                 24,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
@@ -1065,8 +2091,8 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/uranium_235_from_u235f4"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 2000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235_tetrafluoride"), 5000)),
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 6000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235"), 1000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 288), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235_tetrafluoride"), 720)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 864), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_235"), 144)),
                 112,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
@@ -1074,8 +2100,8 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/uranium_238_from_u238f4"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 2000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_238_tetrafluoride"), 5000)),
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 6000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 1000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 288), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_238_tetrafluoride"), 720)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 864), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 144)),
                 112,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
             ),
@@ -1083,10 +2109,91 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 RecipeId.gt6Modern("mixer/uranium_from_uf4"),
                 StarterRecipeMaps.MIXER,
                 0,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 2000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_tetrafluoride"), 5000)),
-                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 6000), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 1000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_calcium"), 288), new FluidVolume(FluidId.parse("gt6modern:molten_uranium_tetrafluoride"), 720)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:molten_fluorite"), 864), new FluidVolume(FluidId.parse("gt6modern:molten_uranium"), 144)),
                 112,
                 new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l709"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:sunflower_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l710"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:binnie_juiceolive"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l711"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:nut_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l712"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hemp_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l713"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:lin_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l714"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:seed_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l715"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:fish_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l716"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:whale_oil"), 1)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hotfryingoil"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("smelter/f05_food_l717"),
+                StarterRecipeMaps.SMELTER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:ice"), 1)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1)),
+                1,
+                new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
                 RecipeId.gt6Modern("smelter/molten_copper_to_annealed_copper"),

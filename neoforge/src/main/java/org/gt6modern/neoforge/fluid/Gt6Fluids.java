@@ -10,8 +10,6 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
@@ -25,7 +23,7 @@ import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidPhase;
 import org.gt6modern.core.fluid.StarterFluids;
-import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.core.material.RgbaColor;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
 /** Complete T127C GT6-owned fluid registration surface. */
@@ -35,8 +33,6 @@ public final class Gt6Fluids {
     public static final DeferredRegister<Fluid> FLUIDS =
         DeferredRegister.create(BuiltInRegistries.FLUID, Gt6ModernCore.MOD_ID);
     private static final CompleteFluidCatalog CATALOG = CompleteFluidCatalog.loadDefault();
-    private static final FluidPresentationCatalog PRESENTATION =
-        FluidPresentationCatalog.loadDefault();
     private static final Map<FluidId, RegisteredFluid> REGISTRATIONS = registerCatalog();
 
     public static final Supplier<FluidType> STEAM_TYPE = registration(StarterFluids.STEAM).type();
@@ -92,8 +88,21 @@ public final class Gt6Fluids {
     }
 
     /**
+     * Shared still/flowing sprite used by every GT6-owned {@link FluidType}
+     * (fixes issue #38). The paths live under {@code textures/block/fluid/}
+     * so the block atlas (source directories "block"/"item", like vanilla
+     * {@code block/water_still}) stitches them — {@code FluidSpriteCache}
+     * resolves these ids against the block atlas, and a
+     * {@code textures/fluid/} path would silently stay unstitched.
+     */
+    static final ResourceLocation CLIENT_STILL_TEXTURE =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "block/fluid/still");
+    static final ResourceLocation CLIENT_FLOWING_TEXTURE =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "block/fluid/flowing");
+
+    /**
      * Builds the {@link FluidType} for a catalog entry. The client surface
-     * (the source icon shared by still/flowing and its source RGB tint) is
+     * (still/flowing sprites and the tint derived from the catalog color) is
      * installed through {@link FluidType#initializeClient} because the
      * {@link FluidType.Properties} builder of NeoForge 21.1.230 has no texture
      * setters; without extensions {@code IClientFluidTypeExtensions} defaults
@@ -114,24 +123,25 @@ public final class Gt6Fluids {
                 .pathType(null)
                 .adjacentPathType(null);
         }
-        FluidPresentationCatalog.Resolved appearance = PRESENTATION.require(entry.id());
+        RgbaColor color = entry.definition().color();
+        int tint = 0xFF000000 | (color.red() << 16) | (color.green() << 8) | color.blue();
         return new FluidType(properties) {
             @Override
             public void initializeClient(Consumer<IClientFluidTypeExtensions> consumer) {
                 consumer.accept(new IClientFluidTypeExtensions() {
                     @Override
                     public ResourceLocation getStillTexture() {
-                        return appearance.texture();
+                        return CLIENT_STILL_TEXTURE;
                     }
 
                     @Override
                     public ResourceLocation getFlowingTexture() {
-                        return appearance.texture();
+                        return CLIENT_FLOWING_TEXTURE;
                     }
 
                     @Override
                     public int getTintColor() {
-                        return appearance.tint();
+                        return tint;
                     }
                 });
             }
@@ -168,31 +178,11 @@ public final class Gt6Fluids {
         }
 
         private BaseFlowingFluid.Properties properties() {
-            BaseFlowingFluid.Properties properties = new BaseFlowingFluid.Properties(
-                type, source, flowing
-            )
+            return new BaseFlowingFluid.Properties(type, source, flowing)
                 .bucket(this::bucket)
                 .slopeFindDistance(1)
                 .levelDecreasePerBlock(1)
                 .tickRate(entry.phase() == FluidPhase.GAS ? 2 : 5);
-            Supplier<? extends LiquidBlock> block = worldBlock();
-            if (block != null) {
-                properties.block(block);
-            }
-            return properties;
-        }
-
-        private Supplier<? extends LiquidBlock> worldBlock() {
-            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                Gt6ModernCore.MOD_ID,
-                entry.id().value().path()
-            );
-            Supplier<Block> block = Gt6Blocks.fluidBodyBlocks().get(id);
-            if (block == null) {
-                block = Gt6Blocks.surfaceWaterBlocks().get(id);
-            }
-            Supplier<Block> resolved = block;
-            return resolved == null ? null : () -> (LiquidBlock) resolved.get();
         }
 
         private Item bucket() {

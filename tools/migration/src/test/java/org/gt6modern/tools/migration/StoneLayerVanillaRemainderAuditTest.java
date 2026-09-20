@@ -142,7 +142,8 @@ class StoneLayerVanillaRemainderAuditTest {
         // tiger-eye-B integration from main: +3 fm rows flip to MIGRATED_NOW.
         // bedrock-flowers integration (#77): mc-bedrock-flowers flips to MIGRATED_NOW (+1).
         // The merged stone-site slice migrates Balas Ruby and Spinel (+2/-2).
-        assertEquals(81, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt());
+        assertEquals(81, summary.getAsJsonObject("byRuling").get("MIGRATED_NOW").getAsInt()); // P12-G02 custom runtime
+
         assertEquals(3, summary.getAsJsonObject("byRuling").get("DEFERRED-MATERIAL").getAsInt());
         assertEquals(130, summary.getAsJsonObject("byRuling").get("PHASE_13_COMPAT").getAsInt()); // +1 Wastelands compat row
         assertEquals("grouped count lock: 76", specialCase(ledger, "sl-group-site-remainder")); // + granite 1: 94 - 18 migrated

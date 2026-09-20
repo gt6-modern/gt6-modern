@@ -5,7 +5,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.material.Fluids;
@@ -15,6 +17,8 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
 class MeasuringPotBlockEntityTest {
+    private static final RegistryAccess REGISTRIES =
+        RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
     @Test
     void topPortAndHalfHeightShapeAreLiteralPlatformContracts() {
         MeasuringPotBlock block = (MeasuringPotBlock) Gt6Blocks.machineBlocks().values().stream()
@@ -41,10 +45,10 @@ class MeasuringPotBlockEntityTest {
         original.fluidHandler(Direction.UP).fill(new FluidStack(Fluids.LAVA, 800), IFluidHandler.FluidAction.EXECUTE);
         original.state().setLimit(100);
         CompoundTag saved = new CompoundTag();
-        original.saveAdditional(saved, null);
+        original.saveAdditional(saved, REGISTRIES);
 
         MeasuringPotBlockEntity restored = pot();
-        restored.loadAdditional(saved, null);
+        restored.loadAdditional(saved, REGISTRIES);
         assertEquals(100, restored.state().limitMb());
         assertTrue(restored.fluidHandler(Direction.UP).getFluidInTank(0).is(Fluids.LAVA));
         assertEquals(800, restored.fluidHandler(Direction.UP).getFluidInTank(0).getAmount());
@@ -171,13 +175,20 @@ class MeasuringPotBlockEntityTest {
     }
 
     @Test
-    void funnelRejectsComponentBearingFluidBeforeMutatingThePot() {
+    void funnelPreservesComponentBearingFluidThroughExactInsertionAndRollback() {
         MeasuringPotBlockEntity pot = pot();
         FluidStack namedWater = new FluidStack(Fluids.WATER, 400);
         namedWater.set(DataComponents.CUSTOM_NAME, Component.literal("must not be discarded"));
         try (FluidFunnelTransactionalTarget target = pot.openFluidFunnelTarget(Direction.UP)) {
-            assertEquals(0, target.fill(namedWater, true));
-            assertEquals(0, target.fill(namedWater, false));
+            assertEquals(400, target.fill(namedWater, true));
+            assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).isEmpty());
+            assertEquals(400, target.fill(namedWater, false));
+            FluidStack stored = pot.fluidHandler(Direction.UP).getFluidInTank(0);
+            assertEquals(400, stored.getAmount());
+            assertTrue(FluidStack.isSameFluidSameComponents(namedWater, stored));
+            FluidStack rolledBack = target.removeExactly(namedWater);
+            assertEquals(400, rolledBack.getAmount());
+            assertTrue(FluidStack.isSameFluidSameComponents(namedWater, rolledBack));
         }
         assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).isEmpty());
     }
@@ -211,7 +222,7 @@ class MeasuringPotBlockEntityTest {
     }
 
     private static void assertUnchangedAfterLoad(MeasuringPotBlockEntity pot, CompoundTag tag) {
-        pot.loadAdditional(tag, null);
+        pot.loadAdditional(tag, REGISTRIES);
         assertEquals(100, pot.state().limitMb());
         assertTrue(pot.fluidHandler(Direction.UP).getFluidInTank(0).is(Fluids.LAVA));
         assertEquals(800, pot.fluidHandler(Direction.UP).getFluidInTank(0).getAmount());

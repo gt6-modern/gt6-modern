@@ -1,5 +1,15 @@
 {
-  "parent": "neoforge:item/bucket",
-  "fluid": "gt6modern:molten_void_metal",
-  "loader": "neoforge:fluid_container"
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "1": {
+        "color": "FF966142"
+      }
+    }
+  },
+  "textures": {
+    "layer0": "gt6modern:item/form_shape/bucket",
+    "layer1": "gt6modern:item/form_shape/bucket_fill"
+  }
 }

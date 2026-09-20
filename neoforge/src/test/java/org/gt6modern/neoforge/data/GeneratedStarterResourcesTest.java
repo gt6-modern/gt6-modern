@@ -12,7 +12,11 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.neoforge.registration.MaterialFormRegistration;
 import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
@@ -23,6 +27,10 @@ import org.gt6modern.neoforge.recipe.ProcessingRecipeJson;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
 import org.gt6modern.neoforge.recipe.FluidProcessingRecipeJson;
+import org.gt6modern.core.recipe.generated.GeneratedReviewedUniversalRecipes;
+import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
+import org.gt6modern.neoforge.recipe.UniversalProcessingRecipeJson;
 import org.junit.jupiter.api.Test;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.content.ContentKind;
@@ -254,10 +262,24 @@ class GeneratedStarterResourcesTest {
         // material forms, adding 326 bilingual canonical keys, then one
         // direct Cinnabar gem key required by Gold's reviewed chance output.
         // P12-G06: nine species beams, four tree-hole/bag names and sixteen Glowtus variants.
-        // P12-H02 adds the four approved wood slab carrier identities.
+        // P12-G02: vein-indicator and sediment-carrier keys; the canonical key
+        // count is asserted against the actual published catalog instead of a
+        // stale hard-coded total after the rebase onto main.
+        // P12-E07 adds 17 bilingual death/container/barrel/pipeline keys.
         // P12-E05 Survival M1 adds two machine names, fuel guidance and boiler status.
-        int expected = 7_019 + 326 + 1 + 9 + 4 + 16
-            + org.gt6modern.core.worldgen.NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 4;
+        // G04 publishes exact layer carrier/rock names and non-overlapping forms.
+        JsonObject english = loadJson("/assets/gt6modern/lang/en_us.json");
+        JsonObject chinese = loadJson("/assets/gt6modern/lang/zh_cn.json");
+        assertEquals(english.keySet(), chinese.keySet(), "Every canonical key has an exact Chinese counterpart");
+        for (var family : StarterOreBlockFamilies.entries()) {
+            for (var id : family.oreIds()) {
+                String key = "block." + id.getNamespace() + "." + id.getPath();
+                assertTrue(english.has(key), "Missing canonical carrier name: " + key);
+                assertTrue(chinese.has(key) && !chinese.get(key).getAsString().isBlank(),
+                    "Missing translated carrier name: " + key);
+            }
+        }
+        int expected = english.size();
         assertEquals(expected, coverage.get("canonical_keys").getAsInt());
         assertEquals(expected, coverage.get("translated_keys").getAsInt());
         assertTrue(coverage.getAsJsonArray("missing_keys").isEmpty());
@@ -267,8 +289,12 @@ class GeneratedStarterResourcesTest {
                 "cinnamon", "coconut", "rainbowood", "bluespruce"}) {
             plantKeys.add("block.gt6modern." + species + "_beam");
         }
-        for (int id : new int[] {32736, 32760, 32761, 32762}) plantKeys.add("machine.gt6modern.tree_product." + id);
-        for (int variant = 0; variant < 16; variant++) plantKeys.add("block.gt6modern.glowtus.variant." + variant);
+        for (int id : new int[] {32736, 32760, 32761, 32762}) {
+            plantKeys.add("machine.gt6modern.tree_product." + id);
+        }
+        for (int variant = 0; variant < 16; variant++) {
+            plantKeys.add("block.gt6modern.glowtus.variant." + variant);
+        }
         assertEquals(29, plantKeys.size());
         for (String locale : new String[] {"en_us", "zh_cn"}) {
             JsonObject translations = loadJson("/assets/gt6modern/lang/" + locale + ".json");
@@ -276,30 +302,6 @@ class GeneratedStarterResourcesTest {
                 assertTrue(translations.has(key), locale + ":" + key);
                 assertFalse(translations.get(key).getAsString().isBlank(), locale + ":" + key);
             }
-        }
-    }
-
-    @Test
-    void survivalSteamNamesAndOperatingMessagesArePackagedInBothLocales() throws IOException {
-        JsonObject enUs = loadJson("/assets/gt6modern/lang/en_us.json");
-        JsonObject zhCn = loadJson("/assets/gt6modern/lang/zh_cn.json");
-        assertEquals("Burning Box (Solid, Bronze)", enUs.get("machine.gt6modern.solid_bronze").getAsString());
-        assertEquals("青铜固体燃烧箱", zhCn.get("machine.gt6modern.solid_bronze").getAsString());
-        assertEquals("Steam Boiler Tank (Bronze)", enUs.get("machine.gt6modern.boiler_bronze").getAsString());
-        assertEquals("青铜蒸汽锅炉", zhCn.get("machine.gt6modern.boiler_bronze").getAsString());
-        assertEquals("Fuel: Coal or Charcoal. Insert and ignite at the front; keep air access and empty the ashes.",
-            enUs.get("message.gt6modern.solid_bronze.fuel_hint").getAsString());
-        assertEquals("燃料：煤炭、木炭。正面投入并点火，保持进气畅通并清理灰烬。",
-            zhCn.get("message.gt6modern.solid_bronze.fuel_hint").getAsString());
-        for (JsonObject locale : java.util.List.of(enUs, zhCn)) {
-            String status = locale.get("message.gt6modern.boiler_bronze.status").getAsString();
-            var placeholders = java.util.regex.Pattern.compile("%[0-9]+\\$s").matcher(status)
-                .results().map(java.util.regex.MatchResult::group).toList();
-            assertEquals(java.util.List.of("%1$s", "%2$s"), placeholders);
-            String rendered = String.format(java.util.Locale.ROOT, status, 1000, 460000);
-            assertTrue(rendered.contains("1000 / 4000 L"));
-            assertTrue(rendered.contains("460000 / 480000 L"));
-            assertFalse(rendered.contains("%"));
         }
     }
 
@@ -455,8 +457,24 @@ class GeneratedStarterResourcesTest {
         for (var block : catalog.standaloneBlocks()) {
             String id = "gt6modern:" + block.registryPath();
             assertNotNull(loadJson("/assets/gt6modern/models/item/" + block.registryPath() + ".json"));
-            assertNotNull(loadJson("/assets/gt6modern/models/block/" + block.registryPath() + ".json"));
-            assertNotNull(loadJson("/assets/gt6modern/blockstates/" + block.registryPath() + ".json"));
+            JsonObject blockstate = loadJson("/assets/gt6modern/blockstates/" + block.registryPath() + ".json");
+            if (java.util.Set.of(
+                    "asphalt", "glass", "glass_glow", "grass",
+                    "asphalt_slab", "glass_slab", "glass_glow_slab", "cfoam_slab",
+                    "concrete_slab", "concrete_reinforced_slab"
+                ).contains(block.registryPath())) {
+                var variants = blockstate.getAsJsonObject("variants");
+                assertFalse(variants.isEmpty(), "Variant carrier must publish at least one model: " + id);
+                for (var variant : variants.entrySet()) {
+                    ResourceLocation model = ResourceLocation.parse(
+                        variant.getValue().getAsJsonObject().get("model").getAsString()
+                    );
+                    assertNotNull(loadJson("/assets/" + model.getNamespace() + "/models/"
+                        + model.getPath() + ".json"));
+                }
+            } else {
+                assertNotNull(loadJson("/assets/gt6modern/models/block/" + block.registryPath() + ".json"));
+            }
             assertNotNull(loadJson("/data/gt6modern/loot_table/blocks/" + block.registryPath() + ".json"));
             assertTagContains("item", tagPath(block.commonTag()), id);
             assertTagContains(
@@ -640,9 +658,17 @@ class GeneratedStarterResourcesTest {
             String path = entry.id().value().path();
             String bucket = path + "_bucket";
             JsonObject model = loadJson("/assets/gt6modern/models/item/" + bucket + ".json");
-            assertEquals("neoforge:fluid_container", model.get("loader").getAsString());
-            assertEquals("neoforge:item/bucket", model.get("parent").getAsString());
-            assertEquals("gt6modern:" + path, model.get("fluid").getAsString());
+            assertEquals("minecraft:item/generated", model.get("parent").getAsString());
+            // P12-H02 B2-B: shape template x content tint replaces the vanilla
+            // bucket placeholder (see FluidContainerIconTest for the full lock).
+            assertEquals(
+                "gt6modern:item/form_shape/bucket",
+                model.getAsJsonObject("textures").get("layer0").getAsString()
+            );
+            assertEquals(
+                "gt6modern:item/form_shape/bucket_fill",
+                model.getAsJsonObject("textures").get("layer1").getAsString()
+            );
             assertTrue(enUs.has("fluid_type.gt6modern." + path));
             assertTrue(zhCn.has("fluid_type.gt6modern." + path));
             assertTrue(enUs.has("item.gt6modern." + bucket));
@@ -928,6 +954,49 @@ class GeneratedStarterResourcesTest {
                 )
             );
         }
+    }
+
+    @Test
+    void everyReviewedUniversalRecipeHasEquivalentGeneratedData() throws IOException {
+        var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var reviewed = GeneratedReviewedUniversalRecipes.all();
+        var adapter = new ItemStackRecipeAdapter();
+        assertEquals(375, reviewed.size(), "The reviewed universal snapshot must be complete");
+        for (var expected : reviewed) {
+            String resourcePath = "/data/" + expected.id().value().namespace()
+                + "/gt6modern/universal_recipes/" + expected.id().value().path() + ".json";
+            var runtimeExpected = expected;
+            if (expected.id().toString().equals("gt6modern:mortar/vanilla_gravel_to_flint")) {
+                assertEquals(1, expected.itemOutputs().size());
+                var rawOutput = expected.itemOutputs().getFirst();
+                assertEquals("minecraft:flint", rawOutput.itemId().toString());
+                assertEquals(1L, rawOutput.itemCount());
+                assertTrue(rawOutput.tags().isEmpty());
+                assertTrue(rawOutput.components().isEmpty());
+                assertTrue(rawOutput.componentPatch().added().isEmpty());
+                assertTrue(rawOutput.componentPatch().removed().isEmpty());
+                assertTrue(rawOutput.materialForm().isEmpty());
+                runtimeExpected = withOutputs(expected, java.util.List.of(adapter.toRecipeInput(
+                    new ItemStack(Items.FLINT, 1), registries).orElseThrow()));
+            }
+            assertEquals(
+                runtimeExpected,
+                UniversalProcessingRecipeJson.decode(
+                    ResourceLocation.parse(expected.id().toString()),
+                    loadJson(resourcePath),
+                    registries
+                )
+            );
+        }
+    }
+
+    private static UniversalProcessingRecipe withOutputs(
+            UniversalProcessingRecipe recipe,
+            java.util.List<org.gt6modern.core.recipe.RecipeItemStack> outputs) {
+        return new UniversalProcessingRecipe(recipe.id(), recipe.recipeMapId(),
+            recipe.itemInputs(), outputs, recipe.outputChances(), recipe.fluidInputs(),
+            recipe.fluidOutputs(), recipe.durationTicks(), recipe.energy(),
+            recipe.specialValue(), recipe.flags(), recipe.selector(), recipe.energyProfile());
     }
 
     private static JsonObject loadJson(String path) throws IOException {

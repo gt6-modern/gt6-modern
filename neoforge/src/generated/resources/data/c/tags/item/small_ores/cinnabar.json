@@ -4,6 +4,24 @@
     "gt6modern:deepslate_small_cinnabar_ore",
     "gt6modern:gravel_small_cinnabar_ore",
     "gt6modern:sand_small_cinnabar_ore",
-    "gt6modern:netherrack_small_cinnabar_ore"
+    "gt6modern:netherrack_small_cinnabar_ore",
+    "gt6modern:stone_layer_stone__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_stone__cinnabar_small_ore",
+    "gt6modern:stone_layer_komatiite__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_basalt__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_andesite__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_marble__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_limestone__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_granite__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_diorite__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_shale__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_slate__cinnabar_small_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__cinnabar_small_ore"
   ]
 }

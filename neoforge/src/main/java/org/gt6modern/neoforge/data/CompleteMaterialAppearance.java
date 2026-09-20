@@ -10,7 +10,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
-import org.gt6modern.core.fluid.FluidPhase;
 
 /**
  * Resolves only the visual arguments of the reviewed, pinned MT factory data.
@@ -18,132 +17,6 @@ import org.gt6modern.core.fluid.FluidPhase;
  * Unknown color or texture expressions fail closed instead of becoming metallic.
  */
 public final class CompleteMaterialAppearance {
-    public enum Face { DOWN, UP, NORTH, SOUTH, WEST, EAST }
-
-    public record Surface(String baseTexture, Map<Face, String> faceOverrides,
-                          java.util.Optional<String> overlayTexture, int argb, boolean emissive) {
-        public Surface { faceOverrides = Map.copyOf(faceOverrides); }
-        public String texture(Face face) { return faceOverrides.getOrDefault(face, baseTexture); }
-    }
-
-    /** No-argument source surface calls used by solidified/molten contents. */
-    public static Surface smooth(MaterialId id) { return surface(id, false); }
-    public static Surface molten(MaterialId id) { return surface(id, true); }
-
-    private static Surface surface(MaterialId id, boolean molten) {
-        var entry = CATALOG.get(id).orElse(null);
-        if (entry == null) {
-            var target = TECHNICAL_LOOKS.get(id);
-            if (target == null) return familySurface(display(id), "blocksolid", false);
-            // ANY.stealLooks copies texture families and phase colors, never cached surfaces.
-            return familySurface(molten ? liquidAppearance(target) : require(target),
-                molten ? "molten" : "blocksolid", molten
-                    || org.gt6modern.core.recipe.rule.RuleMaterialProfiles.require(id).hasProperty("GLOWING"));
-        }
-        String symbol = entry.legacySymbol();
-        // LoaderItemList.java:718–748. These are copied block colors, not material tints.
-        if (molten) {
-            String copied = switch (symbol) {
-                case "MT.H2O", "MT.Steam", "MT.FreshWater", "MT.DistWater", "MT.Ice", "MT.Snow" -> "water_still";
-                case "MT.Glowstone" -> "glowstone";
-                case "MT.Lava", "MT.Obsidian" -> "lava_still";
-                default -> null;
-            };
-            if (copied != null) return copied("minecraft:block/" + copied, 0xffffffff, !copied.equals("water_still"));
-            return familySurface(liquidAppearance(id), "molten", true);
-        }
-        String vanilla = switch (symbol) {
-            case "MT.H2O", "MT.Steam", "MT.FreshWater", "MT.DistWater", "MT.Ice" -> "packed_ice";
-            case "MT.Snow" -> "snow";
-            case "MT.Glowstone" -> "glowstone";
-            case "MT.Lava", "MT.Obsidian" -> "obsidian";
-            case "MT.Coal", "MT.Charcoal" -> "coal_block";
-            case "MT.Lapis" -> "lapis_block";
-            case "MT.Diamond" -> "diamond_block";
-            case "MT.Emerald" -> "emerald_block";
-            case "MT.Sand" -> "sand";
-            case "MT.RedSand" -> "red_sand";
-            case "MT.SoulSand" -> "soul_sand";
-            case "MT.Stone" -> "smooth_stone";
-            case "MT.Glass" -> "glass";
-            case "MT.Ceramic" -> "terracotta";
-            case "MT.Au" -> "gold_block";
-            case "MT.Fe" -> "iron_block";
-            case "MT.Redstone" -> "redstone_block";
-            case "MT.Endstone" -> "end_stone";
-            case "MT.Netherrack" -> "netherrack";
-            case "MT.NetherBrick" -> "nether_bricks";
-            case "MT.Bedrock" -> "bedrock";
-            case "MT.Clay" -> "clay";
-            case "MT.Brick" -> "bricks";
-            default -> null;
-        };
-        if (vanilla != null) return copied("minecraft:block/" + vanilla, 0xffffffff, vanilla.equals("glowstone"));
-        if (symbol.equals("MT.NetherQuartz")) return new Surface("minecraft:block/quartz_block_side",
-            Map.of(Face.UP, "minecraft:block/quartz_block_top", Face.DOWN, "minecraft:block/quartz_block_bottom"),
-            java.util.Optional.empty(), 0xffffffff, false);
-        // BlockStones.java:198–199, exact Loader_Rocks registrations.
-        String stone = switch (symbol) {
-            case "MT.STONES.GraniteBlack" -> "granite.black";
-            case "MT.STONES.GraniteRed" -> "granite.red";
-            case "MT.STONES.Basalt" -> "basalt";
-            case "MT.STONES.Marble" -> "marble";
-            case "MT.STONES.Limestone" -> "limestone";
-            case "MT.STONES.Granite" -> "granite";
-            case "MT.STONES.Diorite" -> "diorite";
-            case "MT.STONES.Andesite" -> "andesite";
-            case "MT.STONES.Komatiite" -> "komatiite";
-            case "MT.STONES.Greenschist" -> "greenschist";
-            case "MT.STONES.Blueschist" -> "blueschist";
-            case "MT.STONES.Kimberlite" -> "kimberlite";
-            case "MT.STONES.Quartzite" -> "quartzite";
-            case "MT.PrismarineLight" -> "prismarine.light";
-            case "MT.PrismarineDark" -> "prismarine.dark";
-            case "MT.STONES.Slate" -> "slate";
-            case "MT.STONES.Shale" -> "shale";
-            default -> null;
-        };
-        if (stone != null) return copied("gt6modern:block/legacy/stone_hosts/gt.stone." + stone + "/smooth", 0xffffffff, false);
-        String icon = switch (symbol) {
-            case "MT.UNUSED.Mud" -> "mud";
-            case "MT.ClayBrown" -> "clay_brown";
-            case "MT.Peat" -> "turf";
-            case "MT.ClayRed" -> "clay_red";
-            case "MT.Bentonite" -> "clay_yellow";
-            case "MT.Palygorskite" -> "clay_blue";
-            case "MT.Kaolinite" -> "clay_white";
-            case "MT.Concrete" -> "concrete";
-            case "MT.ConstructionFoam" -> "cfoam_hardened";
-            case "MT.Asphalt" -> "asphalt";
-            default -> null;
-        };
-        if (icon != null) return copied("gt6modern:block/legacy/standalone/iconsets/" + icon,
-            symbol.equals("MT.Asphalt") ? 0xff202020
-                : symbol.equals("MT.Concrete") || symbol.equals("MT.ConstructionFoam") ? 0xffc0c0c0 : 0xffffffff, false);
-        return familySurface(require(id), "blocksolid",
-            org.gt6modern.core.recipe.rule.RuleMaterialProfiles.require(id).hasProperty("GLOWING"));
-    }
-
-    private static Surface copied(String texture, int color, boolean emissive) {
-        return new Surface(texture, Map.of(), java.util.Optional.empty(), color, emissive);
-    }
-
-    private static Appearance liquidAppearance(MaterialId id) {
-        var entry = CATALOG.get(id).orElseThrow();
-        Appearance liquid = factory(entry.factory(), entry.factoryArgumentExpressions(), 0);
-        for (String call : entry.propertyCallExpressions()) {
-            liquid = applyVisualCall(liquid, call.startsWith("setRGBaLiquid(")
-                ? "setRGBa(" + call.substring("setRGBaLiquid(".length()) : call, Map.of());
-        }
-        return liquid;
-    }
-
-    private static Surface familySurface(Appearance value, String form, boolean emissive) {
-        String path = "gt6modern:block/material_family/"
-            + value.textureSet().toLowerCase(java.util.Locale.ROOT) + "/" + form;
-        return new Surface(path, Map.of(), java.util.Optional.of(path + "_overlay"), value.argb(), emissive);
-    }
-
     public record Appearance(String textureSet, int argb) {
         public Appearance {
             if (!textureSet.matches("[A-Z_]+")) {
@@ -164,10 +37,6 @@ public final class CompleteMaterialAppearance {
     }
 
     private static final MaterialCatalog CATALOG = MaterialCatalog.loadDefault();
-    // Exact current E04 consumers: ANY.java:131,133, not an arbitrary ANY member.
-    private static final Map<MaterialId, MaterialId> TECHNICAL_LOOKS = Map.of(
-        MaterialId.gt6Modern("any/quartz"), MaterialId.gt6Modern("milky_quartz"),
-        MaterialId.gt6Modern("any/w"), MaterialId.gt6Modern("tungsten"));
     private static final Map<String, List<Factory>> FACTORIES = new ConcurrentHashMap<>();
     private static final Map<MaterialId, Appearance> CACHE = new ConcurrentHashMap<>();
     private static final Pattern NUMBER = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?[LlFfDd]?");
@@ -177,13 +46,10 @@ public final class CompleteMaterialAppearance {
 
     /** Invalid user-supplied component identities stay visible without changing the stack. */
     public static Appearance display(MaterialId id) {
-        return CATALOG.get(id).isEmpty() && !TECHNICAL_LOOKS.containsKey(id)
-            ? new Appearance("NONE", 0xffff00ff) : require(id);
+        return CATALOG.get(id).isEmpty() ? new Appearance("NONE", 0xffff00ff) : require(id);
     }
 
     public static Appearance require(MaterialId id) {
-        var target = TECHNICAL_LOOKS.get(id);
-        if (target != null) return require(target);
         return CACHE.computeIfAbsent(id, materialId -> {
             var entry = CATALOG.get(materialId).orElseThrow(() ->
                 new IllegalArgumentException("Unknown material appearance: " + materialId));
@@ -193,28 +59,6 @@ public final class CompleteMaterialAppearance {
             }
             return result;
         });
-    }
-
-    /** Exact phase tint/family used by FL material factory calls; no surface semantics. */
-    public static Appearance fluidAppearance(MaterialId id, FluidPhase phase) {
-        var entry = CATALOG.get(id).orElseThrow(() ->
-            new IllegalArgumentException("Unknown fluid material appearance: " + id));
-        Appearance result = factory(entry.factory(), entry.factoryArgumentExpressions(), 0);
-        String phaseCall = switch (phase) {
-            case LIQUID -> "setRGBaLiquid(";
-            case GAS -> "setRGBaGas(";
-            case PLASMA -> "setRGBaPlasma(";
-            case SOLID -> "setRGBaSolid(";
-        };
-        for (String call : entry.propertyCallExpressions()) {
-            if (call.startsWith("setRGBa(") || call.startsWith("setTextures(")) {
-                result = applyVisualCall(result, call, Map.of());
-            } else if (call.startsWith(phaseCall)) {
-                result = applyVisualCall(result,
-                    "setRGBa(" + call.substring(phaseCall.length()), Map.of());
-            }
-        }
-        return result;
     }
 
     private static Appearance factory(String name, List<String> arguments, int depth) {

@@ -82,7 +82,7 @@ public final class BasicProcessingPlanner {
         return constrainBatch(config, recipe.durationTicks(), rate, maximum);
     }
 
-    private static int constrainBatch(
+    static int constrainBatch(
         BasicProcessingConfig config,
         long durationTicks,
         long rate,
@@ -252,7 +252,7 @@ public final class BasicProcessingPlanner {
             .toList();
     }
 
-    private static long applyEfficiency(long duration, long efficiency) {
+    static long applyEfficiency(long duration, long efficiency) {
         long numerator = Math.multiplyExact(duration, BasicProcessingConfig.FULL_EFFICIENCY);
         return Math.floorDiv(Math.addExact(numerator, efficiency - 1), efficiency);
     }

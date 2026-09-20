@@ -1,6 +1,12 @@
 {
   "values": [
     "gt6modern:salt_ore",
-    "gt6modern:deepslate_salt_ore"
+    "gt6modern:deepslate_salt_ore",
+    "gt6modern:gravel_salt_ore",
+    "gt6modern:sand_salt_ore",
+    "gt6modern:stone_layer_stone__salt_ore",
+    "gt6modern:stone_layer_deepslate_stone__salt_ore",
+    "gt6modern:stone_layer_limestone__salt_ore",
+    "gt6modern:stone_layer_deepslate_limestone__salt_ore"
   ]
 }

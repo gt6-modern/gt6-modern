@@ -131,11 +131,11 @@ class ProcessedMaterialAssetResolutionTest {
                 );
                 assertEquals("neoforge:item_layers", model.get("loader").getAsString());
                 JsonObject textures = model.getAsJsonObject("textures");
-                String presentation = "gt6modern:item/material_family/" + family.modern()
-                    + "/" + form.legacy().toLowerCase(java.util.Locale.ROOT);
-                assertEquals(presentation,
+                assertEquals("gt6modern:item/material/" + family.modern() + "/"
+                        + form.modern(),
                     textures.get("layer0").getAsString());
-                assertEquals(presentation + "_overlay",
+                assertEquals("gt6modern:item/material/" + family.modern() + "/"
+                        + form.modern() + "_overlay",
                     textures.get("layer1").getAsString());
             }
         }

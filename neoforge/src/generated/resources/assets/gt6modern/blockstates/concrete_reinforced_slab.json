@@ -1,0 +1,804 @@
+{
+  "variants": {
+    "color=0,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0"
+    },
+    "color=0,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0"
+    },
+    "color=0,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 90,
+      "y": 90
+    },
+    "color=0,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 90,
+      "y": 90
+    },
+    "color=0,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 90
+    },
+    "color=0,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 90
+    },
+    "color=0,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 270
+    },
+    "color=0,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 270
+    },
+    "color=0,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 180
+    },
+    "color=0,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 180
+    },
+    "color=0,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 90,
+      "y": 270
+    },
+    "color=0,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_0",
+      "x": 90,
+      "y": 270
+    },
+    "color=1,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1"
+    },
+    "color=1,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1"
+    },
+    "color=1,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 90,
+      "y": 90
+    },
+    "color=1,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 90,
+      "y": 90
+    },
+    "color=1,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 90
+    },
+    "color=1,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 90
+    },
+    "color=1,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 270
+    },
+    "color=1,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 270
+    },
+    "color=1,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 180
+    },
+    "color=1,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 180
+    },
+    "color=1,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 90,
+      "y": 270
+    },
+    "color=1,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_1",
+      "x": 90,
+      "y": 270
+    },
+    "color=10,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10"
+    },
+    "color=10,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10"
+    },
+    "color=10,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 90,
+      "y": 90
+    },
+    "color=10,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 90,
+      "y": 90
+    },
+    "color=10,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 90
+    },
+    "color=10,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 90
+    },
+    "color=10,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 270
+    },
+    "color=10,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 270
+    },
+    "color=10,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 180
+    },
+    "color=10,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 180
+    },
+    "color=10,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 90,
+      "y": 270
+    },
+    "color=10,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_10",
+      "x": 90,
+      "y": 270
+    },
+    "color=11,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11"
+    },
+    "color=11,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11"
+    },
+    "color=11,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 90,
+      "y": 90
+    },
+    "color=11,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 90,
+      "y": 90
+    },
+    "color=11,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 90
+    },
+    "color=11,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 90
+    },
+    "color=11,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 270
+    },
+    "color=11,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 270
+    },
+    "color=11,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 180
+    },
+    "color=11,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 180
+    },
+    "color=11,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 90,
+      "y": 270
+    },
+    "color=11,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_11",
+      "x": 90,
+      "y": 270
+    },
+    "color=12,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12"
+    },
+    "color=12,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12"
+    },
+    "color=12,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 90,
+      "y": 90
+    },
+    "color=12,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 90,
+      "y": 90
+    },
+    "color=12,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 90
+    },
+    "color=12,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 90
+    },
+    "color=12,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 270
+    },
+    "color=12,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 270
+    },
+    "color=12,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 180
+    },
+    "color=12,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 180
+    },
+    "color=12,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 90,
+      "y": 270
+    },
+    "color=12,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_12",
+      "x": 90,
+      "y": 270
+    },
+    "color=13,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13"
+    },
+    "color=13,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13"
+    },
+    "color=13,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 90,
+      "y": 90
+    },
+    "color=13,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 90,
+      "y": 90
+    },
+    "color=13,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 90
+    },
+    "color=13,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 90
+    },
+    "color=13,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 270
+    },
+    "color=13,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 270
+    },
+    "color=13,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 180
+    },
+    "color=13,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 180
+    },
+    "color=13,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 90,
+      "y": 270
+    },
+    "color=13,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_13",
+      "x": 90,
+      "y": 270
+    },
+    "color=14,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14"
+    },
+    "color=14,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14"
+    },
+    "color=14,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 90,
+      "y": 90
+    },
+    "color=14,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 90,
+      "y": 90
+    },
+    "color=14,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 90
+    },
+    "color=14,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 90
+    },
+    "color=14,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 270
+    },
+    "color=14,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 270
+    },
+    "color=14,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 180
+    },
+    "color=14,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 180
+    },
+    "color=14,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 90,
+      "y": 270
+    },
+    "color=14,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_14",
+      "x": 90,
+      "y": 270
+    },
+    "color=15,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15"
+    },
+    "color=15,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15"
+    },
+    "color=15,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 90,
+      "y": 90
+    },
+    "color=15,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 90,
+      "y": 90
+    },
+    "color=15,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 90
+    },
+    "color=15,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 90
+    },
+    "color=15,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 270
+    },
+    "color=15,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 270
+    },
+    "color=15,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 180
+    },
+    "color=15,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 180
+    },
+    "color=15,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 90,
+      "y": 270
+    },
+    "color=15,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_15",
+      "x": 90,
+      "y": 270
+    },
+    "color=2,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2"
+    },
+    "color=2,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2"
+    },
+    "color=2,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 90,
+      "y": 90
+    },
+    "color=2,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 90,
+      "y": 90
+    },
+    "color=2,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 90
+    },
+    "color=2,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 90
+    },
+    "color=2,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 270
+    },
+    "color=2,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 270
+    },
+    "color=2,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 180
+    },
+    "color=2,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 180
+    },
+    "color=2,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 90,
+      "y": 270
+    },
+    "color=2,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_2",
+      "x": 90,
+      "y": 270
+    },
+    "color=3,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3"
+    },
+    "color=3,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3"
+    },
+    "color=3,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 90,
+      "y": 90
+    },
+    "color=3,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 90,
+      "y": 90
+    },
+    "color=3,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 90
+    },
+    "color=3,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 90
+    },
+    "color=3,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 270
+    },
+    "color=3,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 270
+    },
+    "color=3,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 180
+    },
+    "color=3,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 180
+    },
+    "color=3,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 90,
+      "y": 270
+    },
+    "color=3,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_3",
+      "x": 90,
+      "y": 270
+    },
+    "color=4,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4"
+    },
+    "color=4,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4"
+    },
+    "color=4,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 90,
+      "y": 90
+    },
+    "color=4,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 90,
+      "y": 90
+    },
+    "color=4,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 90
+    },
+    "color=4,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 90
+    },
+    "color=4,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 270
+    },
+    "color=4,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 270
+    },
+    "color=4,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 180
+    },
+    "color=4,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 180
+    },
+    "color=4,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 90,
+      "y": 270
+    },
+    "color=4,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_4",
+      "x": 90,
+      "y": 270
+    },
+    "color=5,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5"
+    },
+    "color=5,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5"
+    },
+    "color=5,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 90,
+      "y": 90
+    },
+    "color=5,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 90,
+      "y": 90
+    },
+    "color=5,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 90
+    },
+    "color=5,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 90
+    },
+    "color=5,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 270
+    },
+    "color=5,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 270
+    },
+    "color=5,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 180
+    },
+    "color=5,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 180
+    },
+    "color=5,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 90,
+      "y": 270
+    },
+    "color=5,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_5",
+      "x": 90,
+      "y": 270
+    },
+    "color=6,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6"
+    },
+    "color=6,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6"
+    },
+    "color=6,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 90,
+      "y": 90
+    },
+    "color=6,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 90,
+      "y": 90
+    },
+    "color=6,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 90
+    },
+    "color=6,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 90
+    },
+    "color=6,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 270
+    },
+    "color=6,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 270
+    },
+    "color=6,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 180
+    },
+    "color=6,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 180
+    },
+    "color=6,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 90,
+      "y": 270
+    },
+    "color=6,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_6",
+      "x": 90,
+      "y": 270
+    },
+    "color=7,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7"
+    },
+    "color=7,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7"
+    },
+    "color=7,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 90,
+      "y": 90
+    },
+    "color=7,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 90,
+      "y": 90
+    },
+    "color=7,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 90
+    },
+    "color=7,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 90
+    },
+    "color=7,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 270
+    },
+    "color=7,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 270
+    },
+    "color=7,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 180
+    },
+    "color=7,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 180
+    },
+    "color=7,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 90,
+      "y": 270
+    },
+    "color=7,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_7",
+      "x": 90,
+      "y": 270
+    },
+    "color=8,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8"
+    },
+    "color=8,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8"
+    },
+    "color=8,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 90,
+      "y": 90
+    },
+    "color=8,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 90,
+      "y": 90
+    },
+    "color=8,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 90
+    },
+    "color=8,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 90
+    },
+    "color=8,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 270
+    },
+    "color=8,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 270
+    },
+    "color=8,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 180
+    },
+    "color=8,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 180
+    },
+    "color=8,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 90,
+      "y": 270
+    },
+    "color=8,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_8",
+      "x": 90,
+      "y": 270
+    },
+    "color=9,facing=down,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9"
+    },
+    "color=9,facing=down,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9"
+    },
+    "color=9,facing=east,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 90,
+      "y": 90
+    },
+    "color=9,facing=east,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 90,
+      "y": 90
+    },
+    "color=9,facing=north,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 90
+    },
+    "color=9,facing=north,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 90
+    },
+    "color=9,facing=south,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 270
+    },
+    "color=9,facing=south,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 270
+    },
+    "color=9,facing=up,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 180
+    },
+    "color=9,facing=up,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 180
+    },
+    "color=9,facing=west,waterlogged=false": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 90,
+      "y": 270
+    },
+    "color=9,facing=west,waterlogged=true": {
+      "model": "gt6modern:block/concrete_reinforced_slab_variant_9",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

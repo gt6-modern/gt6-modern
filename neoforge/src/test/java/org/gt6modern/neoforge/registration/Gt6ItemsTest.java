@@ -19,7 +19,7 @@ class Gt6ItemsTest {
             .collect(Collectors.toUnmodifiableSet());
 
         assertEquals(planned, Gt6Items.materialFormItems().keySet());
-        assertEquals(1535, Gt6Items.materialFormItems().size());
+        assertEquals(1535 + 11 * 7, Gt6Items.materialFormItems().size());
         // T127G task 9 (D096): +5 stone-host ore items (122 families x 2
         // hosts + 114 small = 358); task 11 (D098): nikolite family + 5 gem
         // small-ore hosts (123 families x 2 + 126 small = 372); D099 adds
@@ -30,9 +30,10 @@ class Gt6ItemsTest {
         // The merged reviewed slices produce 122 alternate-host families and
         // 872 total host-aware ore BlockItems. P12-F02 adds eight carriers
         // for its four newly reviewed ORE_FORMS byproducts.
-        assertEquals(928, Gt6Items.oreBlockItems().size());
+        assertEquals(Gt6Blocks.oreBlocks().keySet(), Gt6Items.oreBlockItems().keySet());
         // T127G task 7 (D093): 8 rock materials x stone/deepslate hosts.
-        assertEquals(16, Gt6Items.stoneLayerBlockItems().size());
+        assertEquals(15 * 4 + 5160, Gt6Items.stoneLayerBlockItems().size());
+
         // T127G W-I3a (D101): 32 decoration BlockItems (red clay joins;
         // prismarine 2,
         // sands 3, peat 1, red clay 1, ground logs 4, tree logs+leaves 18,
@@ -44,12 +45,17 @@ class Gt6ItemsTest {
             Gt6Items.coloredClayPitBlockItems().keySet()
         );
         assertEquals(
-            Gt6Blocks.stoneLayerBlocks().keySet(),
+            java.util.stream.Stream.concat(
+                Gt6Blocks.stoneLayerBlocks().keySet().stream(),
+                Gt6Blocks.stoneLayerOreBlocks().keySet().stream()
+            ).collect(Collectors.toUnmodifiableSet()),
             Gt6Items.stoneLayerBlockItems().keySet()
         );
         assertEquals(326, Gt6Items.catalogFormItems().size());
         assertEquals(1_397, Gt6Items.catalogStandaloneItems().size());
-        assertEquals(105, Gt6Items.catalogBlockItems().size());
+        // F05 adds four wood slabs; the reviewed world-material family adds
+        // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
+        assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
         assertEquals(1_354, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());

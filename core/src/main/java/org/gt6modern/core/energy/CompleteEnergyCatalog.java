@@ -15,7 +15,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-/** Complete native EU, RU, KU and HU semantic catalog extracted from GT6. */
+/** Supported source EU, RU, KU, HU, CU, LU and Ignis milliVis energy semantics. */
 public final class CompleteEnergyCatalog {
     public static final String RESOURCE =
         "/org/gt6modern/core/energy/generated/energy-family-catalog.tsv";

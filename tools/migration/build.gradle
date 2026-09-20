@@ -10,6 +10,51 @@ application {
     mainClass = 'org.gt6modern.tools.migration.LegacyInventoryGenerator'
 }
 
+def drinkLegacySourceDirectory = rootProject.layout.projectDirectory.dir('legacy-reference/src').asFile
+
+tasks.register('generateDrinkFluidCatalog', JavaExec) {
+    group = 'migration'
+    description = 'Generates E07 pinned drink rules and complete source/compatibility audit.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyDrinkFluidCatalogGenerator'
+    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    onlyIf { drinkLegacySourceDirectory.isDirectory() }
+}
+
+def verifyDrinkFluidCatalog = tasks.register('verifyDrinkFluidCatalog', JavaExec) {
+    group = 'verification'
+    description = 'Verifies deterministic E07 drink rules and source coverage.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.LegacyDrinkFluidCatalogGenerator'
+    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
+    onlyIf { drinkLegacySourceDirectory.isDirectory() }
+}
+tasks.named('check') { dependsOn verifyDrinkFluidCatalog }
+
+tasks.register('generateAlloyRules', JavaExec) {
+    group = 'migration'
+    description = 'Projects pinned F04 alloy declarations and additional crucible recipes.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.AlloyRuleSourceGenerator'
+    args 'generate', providers.gradleProperty('legacy_reference_root')
+        .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath).get(),
+        rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
+tasks.register('verifyAlloyRules', JavaExec) {
+    group = 'verification'
+    description = 'Verifies the exact source-projected F04 alloy catalog.'
+    dependsOn classes
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.gt6modern.tools.migration.AlloyRuleSourceGenerator'
+    args 'verify', providers.gradleProperty('legacy_reference_root')
+        .orElse(rootProject.layout.projectDirectory.dir('legacy-reference').asFile.absolutePath).get(),
+        rootProject.layout.projectDirectory.asFile.absolutePath
+}
+
 dependencies {
     implementation project(':core')
     implementation 'com.google.code.gson:gson:2.11.0'
@@ -86,15 +131,6 @@ tasks.register('generateFluidCatalog', JavaExec) {
     args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
-tasks.register('generateFluidPresentationCatalog', JavaExec) {
-    group = 'migration'
-    description = 'Generates the H02 visual-only source fluid presentation catalog.'
-    dependsOn classes
-    classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'org.gt6modern.tools.migration.LegacyFluidPresentationCatalogGenerator'
-    args 'generate', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
-}
-
 tasks.register('generateEnergyTransportCoverCatalog', JavaExec) {
     group = 'migration'
     description = 'Generates the complete T127D energy, transport and cover catalog.'
@@ -120,15 +156,6 @@ def verifyFluidCatalog = tasks.register('verifyFluidCatalog', JavaExec) {
     dependsOn classes
     classpath = sourceSets.main.runtimeClasspath
     mainClass = 'org.gt6modern.tools.migration.LegacyFluidCatalogGenerator'
-    args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
-}
-
-def verifyFluidPresentationCatalog = tasks.register('verifyFluidPresentationCatalog', JavaExec) {
-    group = 'verification'
-    description = 'Verifies the H02 visual-only source fluid presentation catalog.'
-    dependsOn classes
-    classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'org.gt6modern.tools.migration.LegacyFluidPresentationCatalogGenerator'
     args 'verify', '--repo-root', rootProject.layout.projectDirectory.asFile.absolutePath
 }
 
@@ -358,9 +385,8 @@ def verifyRuleMaterialSource = tasks.register('verifyRuleMaterialSource', JavaEx
 }
 
 tasks.named('check') {
-    dependsOn verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
-        verifyFormContentCatalog, verifyFluidCatalog, verifyFluidPresentationCatalog,
-        verifyEnergyTransportCoverCatalog,
+    dependsOn verifyAlloyRules, verifyLegacyInventory, verifyReviewedContent, verifyMaterialCatalog,
+        verifyFormContentCatalog, verifyFluidCatalog, verifyEnergyTransportCoverCatalog,
         verifyMachineCatalog, verifyRecipeCatalog, verifyVanillaRecipeChanges,
         verifyProgressionReport,
         verifyOreDictRecipeRuleAudit,
@@ -394,7 +420,9 @@ def skipWithoutLegacyReference = { String taskName ->
     }
 }
 
-['generateLegacyInventory',
+['generateAlloyRules',
+ 'verifyAlloyRules',
+ 'generateLegacyInventory',
  'verifyLegacyInventory',
  'generateMaterialCatalog',
  'verifyMaterialCatalog',
@@ -402,8 +430,6 @@ def skipWithoutLegacyReference = { String taskName ->
  'verifyFormContentCatalog',
  'generateFluidCatalog',
  'verifyFluidCatalog',
- 'generateFluidPresentationCatalog',
- 'verifyFluidPresentationCatalog',
  'generateEnergyTransportCoverCatalog',
  'verifyEnergyTransportCoverCatalog',
  'generateMachineCatalog',
@@ -423,11 +449,11 @@ def skipWithoutLegacyReference = { String taskName ->
 // unchanged. Each task records a private marker file under build/ as its only
 // output so Gradle can skip no-op runs; markers are never tracked. Verify
 // tasks write nothing else; generate tasks keep their tracked outputs.
-def migrationExecTasks = ['generateLegacyInventory', 'verifyLegacyInventory',
+def migrationExecTasks = ['generateAlloyRules', 'verifyAlloyRules',
+    'generateLegacyInventory', 'verifyLegacyInventory',
     'generateMaterialCatalog', 'verifyMaterialCatalog',
     'generateFormContentCatalog', 'verifyFormContentCatalog',
     'generateFluidCatalog', 'verifyFluidCatalog',
-    'generateFluidPresentationCatalog', 'verifyFluidPresentationCatalog',
     'generateEnergyTransportCoverCatalog', 'verifyEnergyTransportCoverCatalog',
     'generateMachineCatalog', 'verifyMachineCatalog',
     'generateRecipeCatalog', 'verifyRecipeCatalog',

@@ -29,6 +29,8 @@ public final class Gt6ItemStateAudit {
         "Standalone identity is the registry key; only the declared vanilla component family may vary.";
     private static final String CATALOG_BLOCK_RATIONALE =
         "Standalone BlockItems are stateless; placed behavior belongs to the block or its future subsystem owner.";
+    private static final String SELECTOR_RATIONALE =
+        "The registry owns Selector Tag identity; selector_configuration owns its legacy 0..24 setting.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
 
     private Gt6ItemStateAudit() {
@@ -65,6 +67,9 @@ public final class Gt6ItemStateAudit {
 
     private static List<ItemStateDeclaration> buildDeclarations() {
         List<ItemStateDeclaration> declarations = new ArrayList<>();
+        Gt6Items.LONG_DISTANCE_FLUID_SEGMENT_ITEMS.keySet().forEach(id -> declarations.add(
+            new ItemStateDeclaration(id, ItemStateOwnership.STATELESS_TRANSPORT_BLOCK, TRANSPORT_RATIONALE)
+        ));
         Gt6Items.materialFormItems().keySet().forEach(id -> declarations.add(
             new ItemStateDeclaration(
                 id,
@@ -156,6 +161,11 @@ public final class Gt6ItemStateAudit {
             new ItemStateDeclaration(id, ItemStateOwnership.STATELESS_BLOCK, CATALOG_BLOCK_RATIONALE)
         ));
         declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.BasaltBrickContent.ID,
+            ItemStateOwnership.STATELESS_BLOCK,
+            "Source basalt BRICK3 is carried by its independent registry ID; it has no per-item state."
+        ));
+        declarations.add(new ItemStateDeclaration(
             Gt6Blocks.KINETIC_CRUSHER_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,
             MACHINE_RATIONALE
@@ -179,6 +189,11 @@ public final class Gt6ItemStateAudit {
             Gt6Items.REDSTONE_EMITTER_COVER_ID,
             ItemStateOwnership.STATELESS_ATTACHMENT,
             ATTACHMENT_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.SELECTOR_TAG_ID,
+            ItemStateOwnership.ITEM_OWNED,
+            SELECTOR_RATIONALE
         ));
         declarations.add(new ItemStateDeclaration(
             Gt6Items.ITEM_FILTER_COVER_ID,

@@ -13,18 +13,18 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidType;
 import org.gt6modern.core.fluid.FluidCatalogEntry;
+import org.gt6modern.core.material.RgbaColor;
 import org.junit.jupiter.api.Test;
 
 /**
  * Regression lock for issue #38: every GT6-owned FluidType must install
  * client extensions whose still/flowing sprites are non-null (the
  * NeoForge 21.1.230 defaults return null and NPE inside FluidSpriteCache)
- * and whose source-derived sprite and tint match the visual-only presentation catalog.
+ * and whose tint reproduces the catalog color RGB.
  */
 class FluidTypeClientExtensionTest {
     @Test
     void everyCatalogFluidTypeInstallsNonNullStillAndFlowingSprites() {
-        FluidPresentationCatalog presentation = FluidPresentationCatalog.loadDefault();
         int count = 0;
         for (FluidCatalogEntry entry : Gt6Fluids.catalog().entries()) {
             FluidType type = Gt6Fluids.createFluidType(entry);
@@ -34,11 +34,14 @@ class FluidTypeClientExtensionTest {
             IClientFluidTypeExtensions extensions = installed.get(0);
             assertNotNull(extensions.getStillTexture(), "still sprite for " + entry.id());
             assertNotNull(extensions.getFlowingTexture(), "flowing sprite for " + entry.id());
-            FluidPresentationCatalog.Resolved expected = presentation.require(entry.id());
-            assertEquals(expected.texture(), extensions.getStillTexture(),
-                "source still sprite for " + entry.id());
-            assertEquals(expected.texture(), extensions.getFlowingTexture(),
-                "source flowing sprite for " + entry.id());
+            assertEquals(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "block/fluid/still"),
+                extensions.getStillTexture(),
+                "still sprite id (block-atlas path) for " + entry.id());
+            assertEquals(
+                ResourceLocation.fromNamespaceAndPath("gt6modern", "block/fluid/flowing"),
+                extensions.getFlowingTexture(),
+                "flowing sprite id (block-atlas path) for " + entry.id());
             count++;
         }
         // The issue headline says 833, but that counts every fluid-catalog.tsv
@@ -75,14 +78,14 @@ class FluidTypeClientExtensionTest {
     }
 
     @Test
-    void tintReproducesTheSourcePresentationRgb() {
-        FluidPresentationCatalog presentation = FluidPresentationCatalog.loadDefault();
+    void tintReproducesTheCatalogColorRgb() {
         for (FluidCatalogEntry entry : Gt6Fluids.catalog().entries()) {
             FluidType type = Gt6Fluids.createFluidType(entry);
             List<IClientFluidTypeExtensions> installed = new ArrayList<>();
             type.initializeClient(installed::add);
-            int expected = presentation.require(entry.id()).tint();
-            assertEquals(expected, installed.get(0).getTintColor(), "source tint for " + entry.id());
+            RgbaColor color = entry.definition().color();
+            int expected = 0xFF000000 | (color.red() << 16) | (color.green() << 8) | color.blue();
+            assertEquals(expected, installed.get(0).getTintColor(), "tint for " + entry.id());
         }
     }
 }

@@ -21,16 +21,30 @@ public final class MeasuringPotBlockEntity extends BlockEntity
     private final NamespacedId machineId;
     private final MeasuringPotState state = new MeasuringPotState();
     private boolean attachmentSessionOpen;
-    private final MeasuringPotFluidTank tank = new MeasuringPotFluidTank(
-        state, this::setChanged, () -> !attachmentSessionOpen
-    );
+    private final MeasuringPotFluidTank tank;
 
     public MeasuringPotBlockEntity(BlockPos pos, BlockState blockState) {
         super(Gt6BlockEntities.MEASURING_POT.get(), pos, blockState);
         this.machineId = ((MeasuringPotBlock) blockState.getBlock()).machineId();
+        var entry = org.gt6modern.core.machine.MachineCatalog.loadDefault().entries().stream()
+            .filter(value -> value.id().equals(machineId)).findFirst().orElseThrow();
+        long melting = org.gt6modern.core.recipe.rule.RuleMaterialProfiles.require(
+            org.gt6modern.core.material.MaterialId.parse(entry.materialId())).meltingPointKelvin();
+        tank = new MeasuringPotFluidTank(state, this::setChanged, () -> !attachmentSessionOpen,
+            stack -> CeramicJugFluidPolicy.classify(stack).filter(fluid ->
+                org.gt6modern.core.machine.MeasuringPotFluidPolicy.allows(entry.legacyId(), melting, fluid)).isPresent());
     }
 
     public MeasuringPotState state() { return state; }
+    public void writeToItem(net.minecraft.world.item.ItemStack stack) {
+        AdjustableContainerItemFluidHandler.write(stack, this, DATA, machineId.toString(), tank.save(), state.contents().isPresent());
+    }
+    public boolean loadFromItem(net.minecraft.world.item.ItemStack stack) {
+        if (attachmentSessionOpen) return false;
+        boolean loaded = AdjustableContainerItemFluidHandler.read(stack, DATA, "gt6modern:measuring_pot", machineId.toString(), tank::load);
+        if (loaded) setChanged();
+        return loaded;
+    }
     public IFluidHandler fluidHandler(Direction side) { return side == Direction.UP ? tank : null; }
 
     @Override
@@ -70,7 +84,7 @@ public final class MeasuringPotBlockEntity extends BlockEntity
 
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        CompoundTag data = tank.save();
+        CompoundTag data = tank.save(registries);
         data.putString(MACHINE_ID, machineId.toString());
         tag.put(DATA, data);
     }
@@ -84,7 +98,7 @@ public final class MeasuringPotBlockEntity extends BlockEntity
                     || !machineId.toString().equals(data.getString(MACHINE_ID))) {
                 throw new IllegalArgumentException("Wrong measuring pot machine id");
             }
-            tank.load(data);
+            tank.load(data, registries);
         } catch (IllegalArgumentException ignored) {
             // Fail closed: leave this freshly constructed state untouched and let the chunk load.
         }
@@ -93,6 +107,7 @@ public final class MeasuringPotBlockEntity extends BlockEntity
     private final class DrainSession implements FluidTapTransactionalSource {
         private final org.gt6modern.core.machine.MeasuringPotSnapshot openingSnapshot =
             state.snapshot();
+        private final net.neoforged.neoforge.fluids.FluidStack openingIdentity = tank.getFluidInTank(0);
         private boolean closed;
 
         @Override public int getTanks() { requireOpen(); return tank.getTanks(); }
@@ -119,7 +134,11 @@ public final class MeasuringPotBlockEntity extends BlockEntity
             requireOpen(); return tank.drainForTap(maximum, action);
         }
         @Override public void restoreExactly(net.neoforged.neoforge.fluids.FluidStack stack) {
-            requireOpen(); tank.restoreForTapExactly(stack, openingSnapshot);
+            requireOpen();
+            if (!net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(openingIdentity, stack)) {
+                throw new IllegalStateException("Tap rollback component identity changed");
+            }
+            tank.restoreForTapExactly(stack, openingSnapshot);
         }
         @Override public void close() {
             if (closed) return;
@@ -135,15 +154,12 @@ public final class MeasuringPotBlockEntity extends BlockEntity
 
     private final class FunnelSession implements FluidFunnelTransactionalTarget {
         private final org.gt6modern.core.machine.MeasuringPotSnapshot openingSnapshot = state.snapshot();
+        private final CompoundTag openingData = tank.save();
         private boolean used;
         private boolean closed;
         @Override public int fill(net.neoforged.neoforge.fluids.FluidStack stack, boolean simulate) {
             requireOpen();
             if (used) return 0;
-            // The core measuring-pot model has no component persistence. Reject before mutation.
-            if (!net.neoforged.neoforge.fluids.FluidStack.isSameFluidSameComponents(
-                stack, new net.neoforged.neoforge.fluids.FluidStack(stack.getFluid(), stack.getAmount())
-            )) return 0;
             int filled = tank.fillInternal(stack, simulate
                 ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
             if (!simulate && filled > 0) used = true;
@@ -170,7 +186,7 @@ public final class MeasuringPotBlockEntity extends BlockEntity
                 )) {
                 return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
             }
-            state.restore(openingSnapshot);
+            tank.load(openingData);
             setChanged();
             used = false;
             return stack.copy();

@@ -1,54 +1,7 @@
 {
   "variants": {
-    "facing=down,waterlogged=false": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0"
-    },
-    "facing=down,waterlogged=true": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0"
-    },
-    "facing=east,waterlogged=false": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 270,
-      "y": 90
-    },
-    "facing=east,waterlogged=true": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 270,
-      "y": 90
-    },
-    "facing=north,waterlogged=false": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 270
-    },
-    "facing=north,waterlogged=true": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 270
-    },
-    "facing=south,waterlogged=false": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 90
-    },
-    "facing=south,waterlogged=true": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 90
-    },
-    "facing=up,waterlogged=false": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 180
-    },
-    "facing=up,waterlogged=true": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 180
-    },
-    "facing=west,waterlogged=false": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 270,
-      "y": 270
-    },
-    "facing=west,waterlogged=true": {
-      "model": "gt6modern:block/planks2_fireproof_slab_source_0",
-      "x": 270,
-      "y": 270
+    "": {
+      "model": "gt6modern:block/planks2_fireproof_slab"
     }
   }
 }

@@ -7,10 +7,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
+import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.tag.MaterialFormItemTag;
 import org.gt6modern.neoforge.tag.MaterialFormTagNames;
@@ -31,6 +33,12 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
 
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
+        for (var binding : org.gt6modern.core.food.FoodItemTagBindings.all()) {
+            tag(net.minecraft.tags.TagKey.create(Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.parse(binding.tag().toString())))
+                .add(ResourceKey.create(Registries.ITEM,
+                    net.minecraft.resources.ResourceLocation.parse(binding.item().toString())));
+        }
         CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
         catalog.activeForms().forEach(form -> {
             var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
@@ -64,11 +72,27 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                 ResourceKey.create(Registries.ITEM, entry.registration().itemId())
             );
         }
+        var ironIngotTag = StarterMaterialFormTags.entries().stream()
+            .filter(entry -> entry.registration().variant().materialId()
+                .equals(StarterMaterials.IRON_ID)
+                && entry.registration().variant().formId()
+                    .equals(StarterMaterialForms.INGOT.id()))
+            .findFirst().orElseThrow(() ->
+                new IllegalStateException("Missing starter iron ingot tag"));
+        // LoaderUnificationTargets.java L1299: vanilla iron is the reviewed
+        // OP.ingot + MT.Fe unification target.
+        tag(ironIngotTag.tag()).add(ResourceKey.create(
+            Registries.ITEM, ResourceLocation.withDefaultNamespace("iron_ingot")));
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             tag(MaterialFormTagNames.itemTag(new MaterialFormVariant(
                 family.material(),
                 StarterMaterialForms.ORE
             ))).add(ResourceKey.create(Registries.ITEM, family.deepslateId()));
+            for (var id : family.sedimentOreIds()) {
+                tag(MaterialFormTagNames.itemTag(new MaterialFormVariant(
+                    family.material(), StarterMaterialForms.ORE)))
+                    .add(ResourceKey.create(Registries.ITEM, id));
+            }
             // T127G-W-I2 (D100): the netherrack normal-ore carriers join the
             // same material's ore tag.
             if (family.hasNetherrackOre()) {
@@ -91,6 +115,14 @@ public final class StarterItemTagsProvider extends TagsProvider<Item> {
                     appender.add(ResourceKey.create(Registries.ITEM, id));
                 }
             }
+        }
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            var tagId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                "c", (entry.small() ? "small_ores/" : "ores/") + entry.material().value().path());
+            var itemId = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path());
+            tag(net.minecraft.tags.TagKey.create(Registries.ITEM, tagId))
+                .add(ResourceKey.create(Registries.ITEM, itemId));
         }
     }
 

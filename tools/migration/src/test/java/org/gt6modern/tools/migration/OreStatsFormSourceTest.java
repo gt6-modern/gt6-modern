@@ -27,34 +27,39 @@ class OreStatsFormSourceTest {
         assertTrue(tags.containsAll(Set.of("MATERIAL_BASED", "UNIFICATABLE", "ORE", "TOOLTIP_ENCHANTS", "STANDARD_ORE")));
     }
 
-    @Test void inheritedOrePredicateDoesNotAuthorizeBulkHostPrefixRegistration() throws IOException {
+    @Test void rawOreAvailabilityIncludesReviewedCarriersWithoutBecomingACartesianProduct() throws IOException {
         var catalog = catalog();
-        assertFalse(supports(catalog, "iron", "ore_raw"), "setOreStats metadata is not a registry approval for iron ore_raw");
-        assertFalse(supports(catalog, "hematite", "ore_raw"), "setOreStats metadata is not a registry approval for hematite ore_raw");
-        assertFalse(supports(catalog, "paper", "ore_raw"), "setOreStats is ORES, not permission for every material");
-        assertFalse(supports(catalog, "iron", "block_raw"), "an oreRaw condition cannot indirectly approve its storage block");
-        assertFalse(supports(catalog, "iron", "crate_gt_raw"), "an oreRaw condition cannot indirectly approve its partial crate");
-        assertFalse(supports(catalog, "iron", "crate_gt64_raw"), "a chained crate condition retains the same approval boundary");
+        assertTrue(supports(catalog, "iron"), "Actual iron ore_raw must survive the source-derived catalog");
+        assertTrue(supports(catalog, "arsenopyrite"), "Reviewed arsenopyrite ore_raw must survive the source-derived catalog");
+        assertFalse(supports(catalog, "paper"), "setOreStats is ORES, not permission for every material");
     }
 
     @Test void restoredSourceAvailabilityKeepsAllFourteenReviewedWorldgenProvenanceRecords() throws IOException {
         var catalog = catalog();
         var proofs = catalog.getAsJsonArray("reviewedVariantAdditions");
-        assertEquals(14, proofs.size());
+        assertEquals(27, proofs.size());
         for (var element : proofs) {
             var proof = element.getAsJsonObject();
             String id = proof.get("materialId").getAsString();
-            assertEquals("ore_raw", proof.get("formPath").getAsString());
-            assertTrue(supports(catalog, id.substring("gt6modern:".length()), "ore_raw"), id);
+            String form = proof.get("formPath").getAsString();
+            assertTrue(supports(catalog, id.substring("gt6modern:".length()), form), id + "/" + form);
             assertFalse(proof.get("reason").getAsString().isBlank());
         }
+        var worldgen = proofs.asList().stream().map(element -> element.getAsJsonObject())
+            .filter(proof -> proof.get("batchId").getAsString().startsWith("t127g-"))
+            .toList();
+        assertEquals(14, worldgen.size());
+        worldgen.forEach(proof -> assertEquals("ore_raw", proof.get("formPath").getAsString()));
     }
 
-    private static boolean supports(JsonObject catalog, String material, String form) {
+    private static boolean supports(JsonObject catalog, String material) {
+        return supports(catalog, material, "ore_raw");
+    }
+    private static boolean supports(JsonObject catalog, String material, String formPath) {
         return catalog.getAsJsonArray("materialFormVariants").asList().stream().map(element -> element.getAsJsonObject())
             .filter(row -> row.get("materialId").getAsString().equals("gt6modern:" + material))
             .anyMatch(row -> row.getAsJsonArray("formPaths").asList().stream()
-                .anyMatch(candidate -> candidate.getAsString().equals(form)));
+                .anyMatch(form -> form.getAsString().equals(formPath)));
     }
     private static JsonObject catalog() throws IOException {
         return JsonParser.parseString(LegacyFormContentCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")))

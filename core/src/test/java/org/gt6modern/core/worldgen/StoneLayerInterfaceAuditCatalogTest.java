@@ -168,34 +168,18 @@ class StoneLayerInterfaceAuditCatalogTest {
     }
 
     @Test
-    void currentMainConservesNineMigratedOneReadyAndThirtyDeferredPairs() {
+    void allFortyDefinedPairsAreMigratedButOnlyTwentySixHaveNaturalEndpoints() {
         List<AuditEntry> audit = StoneLayerInterfaceAuditCatalog.currentMainAudit();
         assertEquals(40, audit.size());
-        assertEquals(9, count(audit, Disposition.ALREADY_MIGRATED));
-        assertEquals(1, count(audit, Disposition.RUNTIME_READY_NEW));
-        assertEquals(30, count(audit, Disposition.DEFERRED_ENDPOINT_NOT_READY));
-        assertEquals(40, 9 + 1 + 30);
+        assertEquals(40, count(audit, Disposition.ALREADY_MIGRATED));
+        assertEquals(0, count(audit, Disposition.RUNTIME_READY_NEW));
+        assertEquals(0, count(audit, Disposition.DEFERRED_ENDPOINT_NOT_READY));
         assertEquals(83, audit.stream().map(AuditEntry::pair)
             .mapToInt(pair -> pair.sites().size()).sum());
-        assertEquals(19, audit.stream()
-            .filter(entry -> entry.disposition() == Disposition.ALREADY_MIGRATED)
-            .map(AuditEntry::pair)
-            .mapToInt(pair -> pair.sites().size()).sum());
-        assertEquals(62, audit.stream()
-            .filter(entry -> entry.disposition() == Disposition.DEFERRED_ENDPOINT_NOT_READY)
-            .map(AuditEntry::pair)
-            .mapToInt(pair -> pair.sites().size()).sum());
-
-        assertTrue(audit.stream()
-            .filter(entry -> entry.disposition() == Disposition.ALREADY_MIGRATED)
-            .allMatch(AuditEntry::bothEndpointsRuntimeReady));
-        assertTrue(audit.stream()
-            .filter(entry -> entry.disposition() == Disposition.DEFERRED_ENDPOINT_NOT_READY)
-            .noneMatch(AuditEntry::bothEndpointsRuntimeReady));
-
-        Set<String> auditedMigrated = audit.stream()
-            .filter(entry -> entry.disposition() == Disposition.ALREADY_MIGRATED)
-            .map(entry -> key(entry.pair()))
+        // Coal/Oilshale/Sylvite/Salt/Gypsum have no source LAYERS.add;
+        // defining their interface table must not invent natural layer shares.
+        assertEquals(26, audit.stream().filter(AuditEntry::bothEndpointsRuntimeReady).count());
+        Set<String> auditedMigrated = audit.stream().map(entry -> key(entry.pair()))
             .collect(Collectors.toSet());
         Set<String> runtimeMigrated = StoneLayerOreTables.INTERFACE_ENTRIES.stream()
             .map(entry -> path(entry.topMaterial()) + ">" + path(entry.bottomMaterial()))

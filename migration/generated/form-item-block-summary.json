@@ -4,14 +4,14 @@
   "formDefinitionCount": 452,
   "activeFormCount": 326,
   "unusedFormCount": 126,
-  "materialFormVariantCount": 78669,
-  "reviewedVariantAdditionCount": 14,
+  "materialFormVariantCount": 78682,
+  "reviewedVariantAdditionCount": 27,
   "standaloneItemCount": 1397,
-  "standaloneBlockCount": 105,
+  "standaloneBlockCount": 111,
   "variantKindCounts": {
     "ARMOR": 2515,
-    "BLOCK": 10062,
-    "ITEM": 43830,
+    "BLOCK": 10068,
+    "ITEM": 43837,
     "TOOL": 22262
   },
   "standaloneFamilyCounts": {
@@ -25,7 +25,7 @@
     "TOOL": 67
   },
   "blockFamilyCounts": {
-    "BUILDING": 22,
+    "BUILDING": 28,
     "FLUID": 9,
     "ORE": 3,
     "TRANSPORT": 33,

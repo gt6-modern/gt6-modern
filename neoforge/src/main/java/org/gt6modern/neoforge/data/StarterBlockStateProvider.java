@@ -61,26 +61,49 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                     )
                 );
             });
-        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> simpleBlockWithItem(
-            block.get(), models().withExistingParent(id.getPath(), mcLoc("block/block"))
-                .customLoader(MaterialFormModelBuilder::new).form(id.getPath().substring(5), true).end()
-        ));
-        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
-            if (StandaloneBlockColors.contains(id.getPath())) {
-                String icon = switch (id.getPath()) {
-                    case "cfoam" -> "cfoam_hardened";
-                    case "cfoam_fresh" -> "cfoam_fresh";
-                    case "glass", "glass_glow" -> "glass_clear";
-                    default -> id.getPath();
-                };
-                var model = models().cubeAll(id.getPath(), modLoc("block/legacy/standalone/iconsets/" + icon));
-                model.element().from(0, 0, 0).to(16, 16, 16)
-                    .allFaces((direction, face) -> face.texture("#all").tintindex(0).cullface(direction)).end();
-                if (id.getPath().startsWith("glass")) model.renderType("minecraft:translucent");
-                simpleBlockWithItem(block.get(), model);
-            } else {
-                standaloneBlock(id.getPath(), block.get());
+        // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
+        // blockstate + item model here, while FormOreHostModelProvider owns
+        // the host-aware ore block model (D136 untinted mask).
+        Gt6Blocks.catalogFormBlocks().forEach((id, block) -> {
+            if (FormOreHostCatalog.isFormOreBlock(id.getPath())) {
+                simpleBlockWithItem(
+                    block.get(),
+                    new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
+                );
+                return;
             }
+            // P12-H02 C1-first (T-H02-17): form blocks with a direct legacy
+            // METALLIC shape match use the exact imported CC0 texture; the
+            // remaining forms keep the iron placeholder until their batch.
+            String texture = FormBlockShapeCatalog.legacyShapeTexture(id.getPath());
+            simpleBlockWithItem(
+                block.get(),
+                models().cubeAll(
+                    id.getPath(),
+                    texture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(texture)
+                        : mcLoc("block/iron_block")
+                )
+            );
+        });
+        // P12-H02 C1-second (T-H02-20): standalone blocks covered by
+        // WorldBlockTextureCatalog use exact imported legacy iconsets textures.
+        Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.block.LegacyGrassVariantBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialBlock.handles(id.getPath())
+                || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
+                return;
+            }
+            String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
+            simpleBlockWithItem(
+                block.get(),
+                models().cubeAll(
+                    id.getPath(),
+                    worldTexture != null
+                        ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
+                        : mcLoc("block/stone")
+                )
+            );
         });
         // T127G-W-F2b (D105): exact imported legacy clay textures.
         Gt6Blocks.coloredClayPitBlocks().forEach((id, block) -> simpleBlockWithItem(
@@ -99,6 +122,9 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 family.deepslateId(),
                 Gt6Blocks.oreBlocks().get(family.deepslateId()).get()
             );
+            for (var id : family.sedimentOreIds()) {
+                staticMaterialOre(id, Gt6Blocks.oreBlocks().get(id).get());
+            }
             // T127G task 6 (D092): host-aware small-ore blocks.
             if (family.hasSmallOre()) {
                 staticMaterialOre(
@@ -150,6 +176,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 );
             }
         }
+        Gt6Blocks.stoneLayerOreBlocks().forEach((id, block) -> staticMaterialOre(id, block.get()));
         // T127G task 7 (D093): stone-layer blockstates + items (models come
         // from StaticMaterialModelProvider's tinted host cubes).
         Gt6Blocks.stoneLayerBlocks().forEach((id, block) -> simpleBlockWithItem(
@@ -194,8 +221,15 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
             } else if (block.get() instanceof org.gt6modern.neoforge.block.BushBlock bush) {
                 // TreePlantAssetsProvider owns every berry/age/attachment variant and item.
             } else {
+                // P12-H02 C1-second (T-H02-20): covered decor blocks use
+                // exact imported legacy iconsets textures.
+                String worldTexture = WorldBlockTextureCatalog.worldTexture(path);
                 simpleBlockWithItem(
-                    block.get(), models().cubeAll(path, mcLoc("block/stone"))
+                    block.get(), models().cubeAll(path,
+                        worldTexture != null
+                            ? net.minecraft.resources.ResourceLocation.parse(worldTexture)
+                            : mcLoc("block/stone")
+                    )
                 );
             }
         });
@@ -238,184 +272,5 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         return new ModelFile.UncheckedModelFile(
             modLoc("block/" + blockName + "_" + stateName)
         );
-    }
-
-    private void standaloneBlock(String path, net.minecraft.world.level.block.Block block) {
-        var definition = StandaloneBlockVisuals.require(path);
-        java.util.List<ModelFile> variants = new java.util.ArrayList<>();
-        for (int index = 0; index < definition.variants().size(); index++) {
-            var variant = definition.variants().get(index);
-            int sourceIndex = definition.shape() == StandaloneBlockVisuals.Shape.RAIL ? variant.sourceMeta() : index;
-            variants.add(standaloneModel(path + "_source_" + sourceIndex, definition.shape(), variant));
-            if (definition.shape() == StandaloneBlockVisuals.Shape.PATH)
-                pathModel(path + "_source_half_" + sourceIndex, variant, 7);
-        }
-        if (block instanceof net.minecraft.world.level.block.IronBarsBlock bars) {
-            connectedBars(path, bars, definition.variants().getFirst());
-        } else {
-            var variantProperty = block.getStateDefinition().getProperty("variant");
-            var axisProperty = block.getStateDefinition().getProperty("axis");
-            var facingProperty = block.getStateDefinition().getProperty("facing");
-            getVariantBuilder(block).forAllStates(state -> {
-                int variant = variantProperty == null ? 0 : Integer.parseInt(serialized(state, variantProperty));
-                String axis = axisProperty == null ? "y" : serialized(state, axisProperty);
-                int rotationX = axis.equals("y") ? 0 : 90;
-                int rotationY = axis.equals("x") ? 90 : 0;
-                if (definition.shape() == StandaloneBlockVisuals.Shape.SLAB && facingProperty != null) {
-                    int[] rotation = slabRotation(serialized(state, facingProperty));
-                    rotationX = rotation[0];
-                    rotationY = rotation[1];
-                }
-                return net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
-                    .modelFile(variants.get(variant)).rotationX(rotationX).rotationY(rotationY).build();
-            });
-            if (variantProperty != null) {
-                var item = itemModels().withExistingParent(path, variants.getFirst().getLocation());
-                for (int index = 1; index < variants.size(); index++) {
-                    item.override().predicate(modLoc("variant"), index / 16.0F).model(variants.get(index)).end();
-                }
-            } else simpleBlockItem(block, variants.getFirst());
-        }
-        // Stable base resource remains available to existing references.
-        models().withExistingParent(path, variants.getFirst().getLocation());
-    }
-
-    private static <T extends Comparable<T>> String serialized(net.minecraft.world.level.block.state.BlockState state,
-            net.minecraft.world.level.block.state.properties.Property<T> property) {
-        return property.getName(state.getValue(property));
-    }
-
-    private static int[] slabRotation(String facing) {
-        return new int[]{
-            switch (facing) { case "up" -> 180; case "north", "east", "west" -> 270; case "south" -> 90; default -> 0; },
-            switch (facing) { case "east" -> 90; case "west" -> 270; default -> 0; }
-        };
-    }
-
-    private ModelFile standaloneModel(String name, StandaloneBlockVisuals.Shape shape, StandaloneBlockVisuals.Variant v) {
-        if (shape == StandaloneBlockVisuals.Shape.PATH) return pathModel(name, v, 15);
-        if (shape == StandaloneBlockVisuals.Shape.RAIL) return railModel(name, v);
-        if (shape == StandaloneBlockVisuals.Shape.CROSS)
-            return models().cross(name, v.side()).renderType("minecraft:cutout");
-        var model = models().withExistingParent(name, mcLoc("block/block"))
-            .texture("side", v.side()).texture("top", v.top()).texture("bottom", v.bottom()).texture("particle", v.side());
-        switch (shape) {
-            case CUBE, AXIS, LEAVES, FLUID -> box(model, v, 0, 0, 0, 16, 16, 16);
-            case SLAB -> box(model, v, 0, 0, 0, 16, 8, 16);
-            case PATH -> box(model, v, 0, 0, 0, 16, 15, 16);
-            case LILYPAD, RAIL -> box(model, v, 0, 1, 0, 16, 1, 16);
-            case BARS -> {
-                // Source BlockBaseBars item lattice: six one-pixel members.
-                box(model, v, 0, 0, 7, 1, 16, 8);
-                box(model, v, 15, 0, 7, 16, 16, 8);
-                box(model, v, 1, 0, 7, 15, 1, 8);
-                box(model, v, 1, 15, 7, 15, 16, 8);
-                box(model, v, 5, 1, 7, 6, 15, 8);
-                box(model, v, 10, 1, 7, 11, 15, 8);
-            }
-            case SPIKES -> {
-                if (v.sourceMeta() % 8 >= 6) {
-                    // BlockBaseSpike.SpikeRendererOmni: center and twelve rods.
-                    box(model, v, 4, 4, 4, 12, 12, 12);
-                    for (int a : new int[]{5, 10}) for (int b : new int[]{5, 10}) {
-                        box(model, v, 0, a, b, 16, a + 1, b + 1);
-                        box(model, v, a, 0, b, a + 1, 16, b + 1);
-                        box(model, v, a, b, 0, a + 1, b + 1, 16);
-                    }
-                } else {
-                    // Ordinary (not April Fool) thirteen-pass shape in all six source orientations.
-                    spikeBox(model, v, 0, 0, 0, 16, 2, 16);
-                    for (int x : new int[]{4, 11}) for (int z : new int[]{4, 11}) {
-                        spikeBox(model, v, x, 1, z, x + 1, 15, z + 1);
-                        spikeBox(model, v, x - 1, 1, z - 1, x + 2, 11, z + 2);
-                        spikeBox(model, v, x - 2, 1, z - 2, x + 3, 7, z + 3);
-                    }
-                }
-            }
-            default -> throw new IllegalArgumentException("Unhandled standalone shape: " + shape);
-        }
-        if (shape == StandaloneBlockVisuals.Shape.FLUID) model.renderType("minecraft:translucent");
-        else if (shape == StandaloneBlockVisuals.Shape.LEAVES || shape == StandaloneBlockVisuals.Shape.LILYPAD
-                || shape == StandaloneBlockVisuals.Shape.RAIL) model.renderType("minecraft:cutout");
-        return model;
-    }
-
-    private ModelFile pathModel(String name, StandaloneBlockVisuals.Variant v, int height) {
-        var model = models().withExistingParent(name, mcLoc("block/block"))
-            .texture("side", v.side()).texture("top", v.top()).texture("bottom", v.bottom())
-            .texture("particle", v.side()).texture("path_overlay", modLoc(
-                "block/legacy/standalone/iconsets/" + (height == 7 ? "path_slab" : "path_side")))
-            .renderType("minecraft:cutout");
-        box(model, v, 0, 0, 0, 16, height, 16);
-        model.element().from(0, 0, 0).to(16, height, 16)
-            .face(net.minecraft.core.Direction.NORTH).texture("#path_overlay").end()
-            .face(net.minecraft.core.Direction.SOUTH).texture("#path_overlay").end()
-            .face(net.minecraft.core.Direction.WEST).texture("#path_overlay").end()
-            .face(net.minecraft.core.Direction.EAST).texture("#path_overlay").end().end();
-        return model;
-    }
-
-    private ModelFile railModel(String name, StandaloneBlockVisuals.Variant v) {
-        boolean curved = v.side().getPath().contains("rail_turned_");
-        int direction = curved ? v.sourceMeta() : v.sourceMeta() & 7;
-        String parent = switch (direction) {
-            case 2, 4 -> "template_rail_raised_ne";
-            case 3, 5 -> "template_rail_raised_sw";
-            default -> "rail_flat";
-        };
-        var model = models().withExistingParent(name, mcLoc("block/" + parent))
-            .texture("rail", v.side()).texture("particle", v.side()).renderType("minecraft:cutout");
-        int rotation = curved ? (direction - 6) * 90 : direction == 1 || direction == 2 || direction == 3 ? 90 : 0;
-        if (rotation != 0) model.rootTransforms().rotation(0, -rotation, 0, true)
-            .origin(new org.joml.Vector3f(0.5F, 0.5F, 0.5F)).end();
-        return model;
-    }
-
-    private static void box(net.neoforged.neoforge.client.model.generators.BlockModelBuilder model,
-            StandaloneBlockVisuals.Variant v, float x1, float y1, float z1, float x2, float y2, float z2) {
-        model.element().from(x1, y1, z1).to(x2, y2, z2).color(v.argb())
-            .allFaces((direction, face) -> face.texture(switch (direction) {
-                case UP -> "#top"; case DOWN -> "#bottom"; default -> "#side";
-            })).end();
-        if (v.side().getPath().startsWith("block/material_family/")) {
-            model.texture("overlay", net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                v.side().getNamespace(), v.side().getPath() + "_overlay"));
-            model.element().from(x1, y1, z1).to(x2, y2, z2)
-                .allFaces((direction, face) -> face.texture("#overlay")).end();
-        }
-    }
-
-    private static void spikeBox(net.neoforged.neoforge.client.model.generators.BlockModelBuilder model,
-            StandaloneBlockVisuals.Variant v, float x1, float y1, float z1, float x2, float y2, float z2) {
-        switch (v.sourceMeta() % 8) {
-            case 0 -> box(model, v, x1, y1, z1, x2, y2, z2);
-            case 1 -> box(model, v, x1, 16 - y2, z1, x2, 16 - y1, z2);
-            case 2 -> box(model, v, x1, z1, y1, x2, z2, y2);
-            case 3 -> box(model, v, x1, z1, 16 - y2, x2, z2, 16 - y1);
-            case 4 -> box(model, v, y1, x1, z1, y2, x2, z2);
-            case 5 -> box(model, v, 16 - y2, x1, z1, 16 - y1, x2, z2);
-            default -> throw new IllegalArgumentException("Omnidirectional spikes use their own source geometry");
-        }
-    }
-
-    private void connectedBars(String path, net.minecraft.world.level.block.IronBarsBlock block,
-            StandaloneBlockVisuals.Variant v) {
-        var post = models().withExistingParent(path + "_post", mcLoc("block/block"))
-            .texture("side", v.side()).texture("top", v.top()).texture("bottom", v.bottom()).texture("particle", v.side());
-        box(post, v, 7, 0, 7, 9, 16, 9);
-        var arm = models().withExistingParent(path + "_arm", mcLoc("block/block"))
-            .texture("side", v.side()).texture("top", v.top()).texture("bottom", v.bottom()).texture("particle", v.side());
-        box(arm, v, 7, 0, 0, 9, 1, 8);
-        box(arm, v, 7, 15, 0, 9, 16, 8);
-        box(arm, v, 7, 1, 2, 9, 15, 3);
-        var multipart = getMultipartBuilder(block);
-        multipart.part().modelFile(post).addModel().end();
-        var directions = java.util.List.of(net.minecraft.world.level.block.PipeBlock.NORTH,
-            net.minecraft.world.level.block.PipeBlock.EAST, net.minecraft.world.level.block.PipeBlock.SOUTH,
-            net.minecraft.world.level.block.PipeBlock.WEST);
-        for (int i = 0; i < directions.size(); i++) {
-            multipart.part().modelFile(arm).rotationY(i * 90).addModel().condition(directions.get(i), true).end();
-        }
-        simpleBlockItem(block, new ModelFile.UncheckedModelFile(modLoc("block/" + path + "_source_0")));
     }
 }

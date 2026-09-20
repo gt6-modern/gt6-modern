@@ -198,7 +198,7 @@ class AdvancedCraftingToolRecipeAuditTest {
         );
         assertContains(itemRegistry, "entry.stateOwnership().equals(\"VANILLA_DURABILITY\")");
         assertContains(itemRegistry, "properties.durability(256);");
-        assertContains(itemRegistry, "return new Item(properties);");
+        assertContains(itemRegistry, ".orElseGet(() -> new Item(properties));");
     }
 
     @Test

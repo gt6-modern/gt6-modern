@@ -20,6 +20,14 @@ import org.gt6modern.neoforge.machine.ThermosBlockEntity;
 import org.gt6modern.neoforge.machine.BronzeDrumBlockEntity;
 import org.gt6modern.neoforge.machine.RotationalPumpBlockEntity;
 import org.gt6modern.neoforge.machine.HandCrankBlockEntity;
+import org.gt6modern.neoforge.machine.ToolAnvilBlockEntity;
+import org.gt6modern.neoforge.machine.ToolAnvilBlock;
+import org.gt6modern.neoforge.machine.ToolCraftingTableBlock;
+import org.gt6modern.neoforge.machine.ToolCraftingTableBlockEntity;
+import org.gt6modern.neoforge.machine.ToolSmelteryBlock;
+import org.gt6modern.neoforge.machine.ToolSmelteryBlockEntity;
+import org.gt6modern.neoforge.machine.AutoToolBlock;
+import org.gt6modern.neoforge.machine.AutoToolBlockEntity;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
@@ -30,6 +38,14 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlockEntity>> LONG_DISTANCE_FLUID_PIPELINE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("long_distance_fluid_pipeline", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlockEntity::new,
+            Set.of(Gt6Blocks.machineBlocks().get(net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/fluid_tank/10061")).get()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.CatalogFluidStorageBlockEntity>> CATALOG_FLUID_STORAGE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("catalog_fluid_storage", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.CatalogFluidStorageBlockEntity::new, Gt6Blocks.catalogFluidStorageBlocks(), null));
+
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.SapBagBlockEntity>> SAP_BAG =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("sap_bag", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.block.SapBagBlockEntity::new,
@@ -107,11 +123,75 @@ public final class Gt6BlockEntities {
                 RotationalPumpBlockEntity::new, Gt6Blocks.rotationalPumpBlocks(), null
             )
         );
+    public static final Supplier<BlockEntityType<AutoToolBlockEntity>> AUTO_TOOL =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("auto_tool", () -> new BlockEntityType<>(
+            AutoToolBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof AutoToolBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolCoinBlockEntity>> TOOL_COIN =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_coin", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.ToolCoinBlockEntity::new,
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolCoinBlock).toList()), null
+        ));
+    public static final Supplier<BlockEntityType<ToolSmelteryBlockEntity>> TOOL_SMELTERY =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_smeltery", () -> new BlockEntityType<>(
+            ToolSmelteryBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof ToolSmelteryBlock).toList()), null
+        ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolFaucetBlockEntity>> TOOL_FAUCET =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_faucet", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolFaucetBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolFaucetBlock).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolMoldBlockEntity>> TOOL_MOLD =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_mold", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolMoldBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block.getClass() == org.gt6modern.neoforge.machine.ToolMoldBlock.class).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolBasinBlockEntity>> TOOL_BASIN =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_basin", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolBasinBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolBasinBlock).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolJuicerBlockEntity>> TOOL_JUICER =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_juicer", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolJuicerBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolJuicerBlock).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolMixingBowlBlockEntity>> TOOL_MIXING_BOWL =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_mixing_bowl", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolMixingBowlBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolMixingBowlBlock).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolCoinageBlockEntity>> TOOL_COINAGE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_coinage", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolCoinageBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolCoinageBlock).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolSiftingBlockEntity>> TOOL_SIFTING =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_sifting", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolSiftingBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolSiftingBlock).toList()), null));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolGrindstoneBlockEntity>> TOOL_GRINDSTONE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_grindstone", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.ToolGrindstoneBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolGrindstoneBlock).toList()), null));
+    public static final Supplier<BlockEntityType<ToolCraftingTableBlockEntity>> TOOL_CRAFTING_TABLE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_crafting_table", () -> new BlockEntityType<>(
+            ToolCraftingTableBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof ToolCraftingTableBlock).toList()), null
+        ));
+    public static final Supplier<BlockEntityType<ToolAnvilBlockEntity>> TOOL_ANVIL =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_anvil", () -> new BlockEntityType<>(
+            ToolAnvilBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof ToolAnvilBlock).toList()), null
         ));
     public static final Supplier<BlockEntityType<HandCrankBlockEntity>> HAND_CRANK =
         Gt6Registries.BLOCK_ENTITY_TYPES.register(

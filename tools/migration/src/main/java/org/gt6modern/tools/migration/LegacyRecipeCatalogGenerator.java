@@ -53,7 +53,7 @@ public final class LegacyRecipeCatalogGenerator {
 
     /** Receiver plus addRecipe-family method name. */
     private static final Pattern CALL_PATTERN = Pattern.compile(
-        "([A-Za-z_$][A-Za-z0-9_$.]*)\\s*\\.\\s*(addRecipe\\d*|addFakeRecipe)\\s*\\("
+        "([A-Za-z_$][A-Za-z0-9_$.]*)\\s*\\.\\s*(addRecipe(?:\\d*|X)|addFakeRecipe)\\s*\\("
     );
     private static final Pattern RM_RECEIVER = Pattern.compile(
         "RM\\.([A-Za-z_$][A-Za-z0-9_$]*)"

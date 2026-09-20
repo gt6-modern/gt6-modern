@@ -1,6 +1,14 @@
 {
   "parent": "minecraft:item/generated",
-  "block": false,
-  "form": "plate_dense",
-  "loader": "gt6modern:material_form"
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "0": {
+        "color": "FFD8D8D8"
+      }
+    }
+  },
+  "textures": {
+    "layer0": "gt6modern:item/form_shape/plate"
+  }
 }

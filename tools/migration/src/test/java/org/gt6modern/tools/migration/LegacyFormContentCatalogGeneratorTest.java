@@ -36,10 +36,10 @@ class LegacyFormContentCatalogGeneratorTest {
         )).getAsJsonObject();
         assertEquals(452, summary.get("formDefinitionCount").getAsInt());
         assertEquals(326, summary.get("activeFormCount").getAsInt());
-        assertEquals(78_669, summary.get("materialFormVariantCount").getAsInt());
-        assertEquals(14, summary.get("reviewedVariantAdditionCount").getAsInt());
+        assertEquals(78_682, summary.get("materialFormVariantCount").getAsInt());
+        assertEquals(27, summary.get("reviewedVariantAdditionCount").getAsInt());
         assertEquals(1_397, summary.get("standaloneItemCount").getAsInt());
-        assertEquals(105, summary.get("standaloneBlockCount").getAsInt());
+        assertEquals(111, summary.get("standaloneBlockCount").getAsInt());
         String resource = first.files().get(
             "core/src/main/resources/org/gt6modern/core/content/generated/form-item-block-catalog.tsv"
         );

@@ -1,6 +1,23 @@
 {
   "values": [
     "gt6modern:amethyst_ore",
-    "gt6modern:deepslate_amethyst_ore"
+    "gt6modern:deepslate_amethyst_ore",
+    "gt6modern:stone_layer_deepslate_stone__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_komatiite__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_kimberlite__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_basalt__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_andesite__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_marble__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_limestone__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_granite_black__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_granite_red__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_granite__amethyst_ore",
+    "gt6modern:stone_layer_diorite__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_diorite__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_greenschist__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_blueschist__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_shale__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_slate__amethyst_ore",
+    "gt6modern:stone_layer_deepslate_quartzite__amethyst_ore"
   ]
 }

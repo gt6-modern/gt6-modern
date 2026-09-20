@@ -169,7 +169,7 @@ class T128FluidAssetResolutionFTest {
     }
 
     @Test
-    void modernRuntimeKeepsPinnedSpritesAfterSourcePresentationUpgrade() throws Exception {
+    void modernRuntimeStillUsesThePinnedSharedSpritesAndCatalogTint() throws Exception {
         Path textureRoot = ROOT.resolve(
             "neoforge/src/main/resources/assets/gt6modern/textures/block/fluid");
         assertEquals(STILL_SHA256, sha256(textureRoot.resolve("still.png")));
@@ -178,18 +178,16 @@ class T128FluidAssetResolutionFTest {
         String runtime = Files.readString(ROOT.resolve(
             "neoforge/src/main/java/org/gt6modern/neoforge/fluid/Gt6Fluids.java"
         ), StandardCharsets.UTF_8);
-        assertTrue(runtime.contains("FluidPresentationCatalog.loadDefault()"));
-        assertTrue(runtime.contains("PRESENTATION.require(entry.id())"));
-        assertTrue(runtime.contains("appearance.texture()"));
-        assertTrue(runtime.contains("appearance.tint()"));
+        assertTrue(runtime.contains("\"block/fluid/still\""));
+        assertTrue(runtime.contains("\"block/fluid/flowing\""));
+        assertTrue(runtime.contains("RgbaColor color = entry.definition().color();"));
+        assertTrue(runtime.contains("int tint = 0xFF000000"));
         assertTrue(runtime.contains("public int getTintColor()"));
 
         assertTrue(Files.isRegularFile(ROOT.resolve(
             "core/src/test/java/org/gt6modern/core/fluid/CompleteFluidCatalogTest.java")));
         assertTrue(Files.isRegularFile(ROOT.resolve(
             "neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java")));
-        assertTrue(Files.isRegularFile(ROOT.resolve(
-            "neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidSourceAppearanceTest.java")));
     }
 
     @Test
@@ -341,3 +339,4 @@ class T128FluidAssetResolutionFTest {
     ) {
     }
 }
+

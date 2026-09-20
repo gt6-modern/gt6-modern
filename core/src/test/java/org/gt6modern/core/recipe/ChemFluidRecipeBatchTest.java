@@ -33,9 +33,11 @@ class ChemFluidRecipeBatchTest {
 
     @Test
     void generatedCatalogContainsTheReviewedChemFoodAndPotionsFluidSlices() {
-        // 23 chemistry/fluid + 99 T128 Potions + 1 T128 Food L742 reviewed fluid recipes.
-        assertEquals(123, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(124, StarterFluidProcessingRecipes.all().size());
+        // Preserve the original 23 chemistry + 99 Potions + Food L742 slice
+        // independently from F05's 123 newly reviewed fluid-only rows.
+        assertEquals(123, originalReviewedSlice().size());
+        assertEquals(246, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(330, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -58,6 +60,8 @@ class ChemFluidRecipeBatchTest {
             if (recipe.recipeMapId().equals(StarterRecipeMaps.FERMENTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.SMELTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.DRYING)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.DISTILLERY)
+                || recipe.recipeMapId().equals(StarterRecipeMaps.MELTER)
                 || recipe.recipeMapId().equals(StarterRecipeMaps.STEAM_CRACKING)) {
                 assertEquals(StarterEnergyTypes.HEAT, recipe.requiredEnergy().energyType());
             } else if (recipe.recipeMapId().equals(StarterRecipeMaps.CENTRIFUGE)) {
@@ -126,7 +130,7 @@ class ChemFluidRecipeBatchTest {
         FluidProcessingRecipe h2s = recipe("mixer/hydrosulfuric_acid");
         assertEquals(List.of(
             new FluidVolume(id("hydrogen"), 1_000),
-            new FluidVolume(id("molten_sulfur"), 500)
+            new FluidVolume(id("molten_sulfur"), 72)
         ), h2s.fluidInputs());
         assertEquals(
             List.of(new FluidVolume(id("hydrosulfuric_acid"), 1_500)),
@@ -197,31 +201,31 @@ class ChemFluidRecipeBatchTest {
         // L179-L181: calciothermic uranium tetrafluoride reduction family.
         FluidProcessingRecipe uf4 = recipe("mixer/uranium_from_uf4");
         assertEquals(List.of(
-            new FluidVolume(id("molten_calcium"), 2_000),
-            new FluidVolume(id("molten_uranium_tetrafluoride"), 5_000)
+            new FluidVolume(id("molten_calcium"), 288),
+            new FluidVolume(id("molten_uranium_tetrafluoride"), 720)
         ), uf4.fluidInputs());
         assertEquals(List.of(
-            new FluidVolume(id("molten_fluorite"), 6_000),
-            new FluidVolume(id("molten_uranium"), 1_000)
+            new FluidVolume(id("molten_fluorite"), 864),
+            new FluidVolume(id("molten_uranium"), 144)
         ), uf4.fluidOutputs());
         assertEquals(112, uf4.durationTicks());
         FluidProcessingRecipe u238 = recipe("mixer/uranium_238_from_u238f4");
         assertEquals(List.of(
-            new FluidVolume(id("molten_calcium"), 2_000),
-            new FluidVolume(id("molten_uranium_238_tetrafluoride"), 5_000)
+            new FluidVolume(id("molten_calcium"), 288),
+            new FluidVolume(id("molten_uranium_238_tetrafluoride"), 720)
         ), u238.fluidInputs());
         assertEquals(List.of(
-            new FluidVolume(id("molten_fluorite"), 6_000),
-            new FluidVolume(id("molten_uranium"), 1_000)
+            new FluidVolume(id("molten_fluorite"), 864),
+            new FluidVolume(id("molten_uranium"), 144)
         ), u238.fluidOutputs());
         FluidProcessingRecipe u235 = recipe("mixer/uranium_235_from_u235f4");
         assertEquals(List.of(
-            new FluidVolume(id("molten_calcium"), 2_000),
-            new FluidVolume(id("molten_uranium_235_tetrafluoride"), 5_000)
+            new FluidVolume(id("molten_calcium"), 288),
+            new FluidVolume(id("molten_uranium_235_tetrafluoride"), 720)
         ), u235.fluidInputs());
         assertEquals(List.of(
-            new FluidVolume(id("molten_fluorite"), 6_000),
-            new FluidVolume(id("molten_uranium_235"), 1_000)
+            new FluidVolume(id("molten_fluorite"), 864),
+            new FluidVolume(id("molten_uranium_235"), 144)
         ), u235.fluidOutputs());
     }
 
@@ -322,7 +326,7 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(124, index.size());
+        assertEquals(330, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));
@@ -335,11 +339,20 @@ class ChemFluidRecipeBatchTest {
             .orElseThrow();
     }
 
+    private static List<FluidProcessingRecipe> originalReviewedSlice() {
+        return GeneratedReviewedFluidProcessingRecipes.all().stream()
+            .filter(recipe -> !recipe.id().value().path().contains("/f05_"))
+            .toList();
+    }
+
     private static FluidId id(String path) {
         return FluidId.gt6Modern(path);
     }
 
     private static void assertKnownFluid(FluidId fluidId, FluidProcessingRecipe recipe) {
+        if (fluidId.equals(FluidId.parse("minecraft:water"))) {
+            return;
+        }
         assertTrue(
             FLUIDS.get(fluidId).isPresent(),
             "fluid missing from the complete T127C catalog: " + fluidId

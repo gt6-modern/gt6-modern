@@ -1,6 +1,10 @@
 {
   "values": [
     "gt6modern:azurite_ore",
-    "gt6modern:deepslate_azurite_ore"
+    "gt6modern:deepslate_azurite_ore",
+    "gt6modern:gravel_azurite_ore",
+    "gt6modern:sand_azurite_ore",
+    "gt6modern:stone_layer_limestone__azurite_ore",
+    "gt6modern:stone_layer_deepslate_limestone__azurite_ore"
   ]
 }

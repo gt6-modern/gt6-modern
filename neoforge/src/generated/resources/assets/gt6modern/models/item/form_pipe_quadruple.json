@@ -1,6 +1,14 @@
 {
-  "parent": "minecraft:block/block",
-  "block": false,
-  "form": "pipe_quadruple",
-  "loader": "gt6modern:material_form"
+  "parent": "minecraft:item/generated",
+  "loader": "neoforge:item_layers",
+  "neoforge_data": {
+    "layers": {
+      "0": {
+        "color": "FFD8D8D8"
+      }
+    }
+  },
+  "textures": {
+    "layer0": "gt6modern:item/form_shape/pipe"
+  }
 }

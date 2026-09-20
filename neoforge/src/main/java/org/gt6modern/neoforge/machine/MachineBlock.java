@@ -27,7 +27,7 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
 
 /** Catalog-driven world shell for every T127E machine variant. */
-public final class MachineBlock extends BaseEntityBlock {
+public class MachineBlock extends BaseEntityBlock {
     public static final MapCodec<MachineBlock> CODEC = simpleCodec(MachineBlock::new);
     private final NamespacedId machineId;
     private final MachineCatalogEntry entry;

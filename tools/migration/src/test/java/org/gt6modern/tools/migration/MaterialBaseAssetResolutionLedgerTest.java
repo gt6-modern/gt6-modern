@@ -158,18 +158,11 @@ class MaterialBaseAssetResolutionLedgerTest {
             Path modern = ROOT.resolve(modernRelativePath(asset.target()));
             assertEquals(expectedSha, sha256(Files.readAllBytes(legacy)), "legacy " + asset.target());
             assertEquals(expectedSha, sha256(Files.readAllBytes(modern)), "modern " + asset.target());
-            String presentationResource = presentationResourceId(resourceId);
-            Path presentation = ROOT.resolve(modernRelativePath(resourceTarget(presentationResource)));
-            assertEquals(expectedSha, sha256(Files.readAllBytes(presentation)),
-                "presentation " + presentationResource);
-            assertTrue(usedTextures.contains(presentationResource),
-                "no model uses " + presentationResource);
+            assertTrue(usedTextures.contains(resourceId), "no model uses " + resourceId);
         }
         assertEquals(
             36,
-            EXPECTED_SHA256_BY_RESOURCE_ID.keySet().stream()
-                .map(MaterialBaseAssetResolutionLedgerTest::presentationResourceId)
-                .filter(usedTextures::contains).count()
+            EXPECTED_SHA256_BY_RESOURCE_ID.keySet().stream().filter(usedTextures::contains).count()
         );
     }
 
@@ -288,12 +281,6 @@ class MaterialBaseAssetResolutionLedgerTest {
 
     private static String modernRelativePath(String target) {
         return "neoforge/src/main/resources/" + target;
-    }
-
-    private static String presentationResourceId(String resourceId) {
-        return resourceId.replace("item/material/", "item/material_family/")
-            .replace("/small_dust", "/dustsmall")
-            .replace("/tiny_dust", "/dusttiny");
     }
 
     private static String resourceTarget(String resourceId) {

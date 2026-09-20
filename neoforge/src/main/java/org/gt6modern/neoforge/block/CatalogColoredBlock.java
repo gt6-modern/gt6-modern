@@ -48,11 +48,6 @@ public final class CatalogColoredBlock extends Block {
 
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        List<ItemStack> drops = super.getDrops(state, builder);
-        var color = coloredStack(state).get(DataComponents.BLOCK_STATE);
-        for (ItemStack drop : drops) {
-            if (drop.is(asItem())) drop.set(DataComponents.BLOCK_STATE, color);
-        }
-        return drops;
+        return List.of(coloredStack(state));
     }
 }

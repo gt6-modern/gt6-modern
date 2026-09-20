@@ -27,6 +27,10 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        addFluidContainerTranslations(translations, locale);
+        translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
+            ? "温度：%1$s K" : "Temperature: %1$s K");
+        addMoldTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(
                 translationKey(registration),
@@ -40,7 +44,91 @@ public final class StarterTranslations {
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
+        FoodCannedNameTranslations.addTo(translations, locale);
+        translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addFluidContainerTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("death.attack.gt6modern.alcohol", chinese
+            ? "%1$s 死于酒精中毒" : "%1$s died from alcohol poisoning");
+        translations.put("death.attack.gt6modern.caffeine", chinese
+            ? "%1$s 摄入了过量咖啡因" : "%1$s overdosed on caffeine");
+        translations.put("death.attack.gt6modern.dehydration", chinese
+            ? "%1$s 摄入了致命剂量的盐" : "%1$s took more than the deadly dose of Salt");
+        translations.put("death.attack.gt6modern.sugar", chinese
+            ? "%1$s 死于糖尿病" : "%1$s died of Diabetes");
+        translations.put("death.attack.gt6modern.fat", chinese
+            ? "%1$s 心脏病发作了" : "%1$s got a Heart Attack");
+        translations.put("death.attack.gt6modern.exploded", chinese ? "%1$s 炸开了" : "%1$s exploded");
+        translations.put("message.gt6modern.pipeline.is_target", chinese ? "此端点是接收目标" : "Is the target");
+        translations.put("message.gt6modern.pipeline.has_target", chinese ? "已找到目标" : "Has target");
+        translations.put("message.gt6modern.pipeline.no_target", chinese ? "没有已加载的目标" : "Has no loaded target");
+        translations.put("message.gt6modern.pipeline.sender", chinese ? "发送端坐标：X %s，Y %s，Z %s" : "Sender at: X %s Y %s Z %s");
+        translations.put("message.gt6modern.pipeline.target_hint", chinese ? "目标应在：X %s，Y %s，Z %s" : "Target should be around: X %s Y %s Z %s");
+        translations.put("message.gt6modern.barrel.sealed", chinese ? "已密封" : "Sealed");
+        translations.put("message.gt6modern.barrel.normal", chinese ? "普通模式" : "Normal");
+        translations.put("message.gt6modern.barrel.auto_output_enabled", chinese
+            ? "将根据重力与物态填充上下相邻储罐" : "Will fill vertically adjacent tanks depending on gravity and state of matter");
+        translations.put("message.gt6modern.barrel.auto_output_disabled", chinese
+            ? "不会填充上下相邻储罐" : "Will not fill vertically adjacent tanks");
+        translations.put("message.gt6modern.fluid_container.contents", chinese
+            ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
+        translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
+    }
+
+    private static void addMoldTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        String[][] messages = {
+            {"select_shape", "Use a Chisel to select the casting shape.", "使用凿子选择铸型。"},
+            {"produces", "Produces: %1$s", "产物：%1$s"},
+            {"auto_on", "Crucible auto-input: on", "坩埚自动输入：开启"},
+            {"auto_off", "Crucible auto-input: off", "坩埚自动输入：关闭"},
+            {"redstone_on", "Crucible auto-input requires redstone.", "坩埚自动输入需要红石信号。"},
+            {"redstone_off", "Crucible auto-input does not require redstone.", "坩埚自动输入无需红石信号。"},
+            {"reset", "Crucible auto-input: off; redstone requirement disabled.", "坩埚自动输入：关闭；红石要求已取消。"},
+            {"no_auto_direction", "No automatic input direction selected.", "尚未选择自动输入方向。"}
+        };
+        for (String[] message : messages) {
+            translations.put("message.gt6modern.mold." + message[0], message[chinese ? 2 : 1]);
+        }
+        String[][] forms = {
+            {"tool_head_builderwand", "Builder's Wand Cap", "建造魔杖端帽"},
+            {"billet", "Billet", "坯料"},
+            {"tool_head_raw_plow", "Raw Plow Head", "粗制犁头"},
+            {"stick_long", "Long Rod", "长杆"},
+            {"plate", "Plate", "板"},
+            {"casing_small", "Small Casing", "小型外壳"},
+            {"gear_gt", "Gear", "齿轮"},
+            {"gear_gt_small", "Small Gear", "小齿轮"},
+            {"ingot", "Ingot", "锭"},
+            {"tool_head_raw_axe_double", "Raw Double Axe Head", "粗制双刃斧头"},
+            {"tool_head_hammer", "Hammer Head", "锤头"},
+            {"stick", "Rod", "杆"},
+            {"tool_head_raw_chisel", "Raw Chisel Head", "粗制凿子头"},
+            {"tool_head_file", "File Head", "锉刀头"},
+            {"tool_head_raw_sword", "Raw Sword Blade", "粗制剑刃"},
+            {"tool_head_raw_hoe", "Raw Hoe Head", "粗制锄头"},
+            {"tool_head_raw_arrow", "Raw Arrow Head", "粗制箭头"},
+            {"tool_head_raw_axe", "Raw Axe Head", "粗制斧头"},
+            {"chunk_gt", "Chunk", "碎块"},
+            {"ring", "Ring", "环"},
+            {"plate_tiny", "Tiny Plate", "小型板"},
+            {"bolt", "Bolt", "螺栓"},
+            {"tool_head_raw_shovel", "Raw Shovel Head", "粗制锹头"},
+            {"tool_head_raw_spade", "Raw Spade Head", "粗制铲头"},
+            {"tool_head_raw_universal_spade", "Raw Universal Spade Head", "粗制万能铲头"},
+            {"tool_head_screwdriver", "Screwdriver Tip", "螺丝刀头"},
+            {"tool_head_raw_pickaxe", "Raw Pickaxe Head", "粗制镐头"},
+            {"tool_head_raw_saw", "Raw Saw Blade", "粗制锯片"},
+            {"tool_head_raw_sense", "Raw Scythe Blade", "粗制长柄镰刀刃"},
+            {"nugget", "Nugget", "粒"},
+            {"block_solid", "Solid Block", "固体块"}
+        };
+        for (String[] form : forms) {
+            translations.put("form.gt6modern.mold." + form[0], form[chinese ? 2 : 1]);
+        }
     }
 
     private static void addBedrockOreFloorTranslations(
@@ -97,6 +185,16 @@ public final class StarterTranslations {
                         ? "下界岩小" + simplifiedChineseMaterialName(path) + "矿石"
                         : "Netherrack Small " + englishMaterialName(path) + " Ore"
                 );
+            }
+            if (family.hasSedimentOre()) {
+                translations.put("block.gt6modern." + family.gravelOreId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "砂砾" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Gravel " + englishMaterialName(path) + " Ore");
+                translations.put("block.gt6modern." + family.sandOreId().getPath(),
+                    locale.equals(ZH_CN)
+                        ? "沙子" + simplifiedChineseMaterialName(path) + "矿石"
+                        : "Sand " + englishMaterialName(path) + " Ore");
             }
             if (family.hasGravelSmallOre()) {
                 translations.put(
@@ -293,8 +391,24 @@ public final class StarterTranslations {
 
     private static void addStoneLayerTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            String hostPath = entry.host().path().replaceFirst("^deepslate_", "");
+            String host = entry.host().namespace().equals("minecraft")
+                ? (chinese ? "石" : "Stone")
+                : (chinese ? stoneLayerChineseName(hostPath) : stoneLayerEnglishName(hostPath));
+            String ore = entry.material().value().path();
+            String name = chinese
+                ? (entry.deepslate() ? "深层" : "") + host + "·" + (entry.small() ? "小" : "")
+                    + simplifiedChineseMaterialName(ore) + "矿石"
+                : (entry.deepslate() ? "Deepslate " : "") + host + " " + (entry.small() ? "Small " : "")
+                    + englishMaterialName(ore) + " Ore";
+            translations.put("block.gt6modern." + entry.id().path(), name);
+        }
         for (var definition
                 : org.gt6modern.core.worldgen.OverworldStoneLayers.layers()) {
+            if (!definition.stoneBlock().namespace().equals("gt6modern")) {
+                continue;
+            }
             // D118 noDeep entries keep sulfur/lignite as semantic materials,
             // but their clean-install physical presentation is Granite.
             String path = definition.stoneBlock().path();
@@ -308,6 +422,10 @@ public final class StarterTranslations {
                 "block.gt6modern." + definition.deepslateBlock().path(),
                 chinese ? "深层" + chineseName : "Deepslate " + english
             );
+            translations.put("block.gt6modern.cobble_" + path,
+                chinese ? chineseName + "圆石" : english + " Cobblestone");
+            translations.put("block.gt6modern.mossy_" + path,
+                chinese ? "苔藓" + chineseName + "圆石" : "Mossy " + english + " Cobblestone");
         }
     }
 
@@ -321,6 +439,13 @@ public final class StarterTranslations {
             case "granite_red" -> "Red Granite"; // legacy setLocal alias, MT.java L3829
             case "granite" -> "Granite";
             case "diorite" -> "Diorite";
+            case "komatiite" -> "Komatiite";
+            case "kimberlite" -> "Kimberlite";
+            case "greenschist" -> "Green Schist";
+            case "blueschist" -> "Blue Schist";
+            case "shale" -> "Shale";
+            case "slate" -> "Slate";
+            case "quartzite" -> "Quartzite";
             default -> throw new IllegalArgumentException(
                 "Unknown stone layer rock: " + path
             );
@@ -337,6 +462,13 @@ public final class StarterTranslations {
             case "granite_red" -> "红花岗岩";
             case "granite" -> "花岗岩";
             case "diorite" -> "闪长岩";
+            case "komatiite" -> "科马提岩";
+            case "kimberlite" -> "金伯利岩";
+            case "greenschist" -> "绿片岩";
+            case "blueschist" -> "蓝片岩";
+            case "shale" -> "页岩";
+            case "slate" -> "板岩";
+            case "quartzite" -> "石英岩";
             default -> throw new IllegalArgumentException(
                 "Unknown stone layer rock: " + path
             );
@@ -2003,6 +2135,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "Redstone Emitter Cover"
                 );
+                translations.put("item.gt6modern.selector_tag", "Selector Tag");
                 translations.put("item.gt6modern.item_filter_cover", "Item Filter Cover");
                 translations.put("item.gt6modern.fluid_filter_cover", "Fluid Filter Cover");
                 translations.put("item.gt6modern.cover_controller", "Cover Controller");
@@ -2221,6 +2354,7 @@ public final class StarterTranslations {
                     "item.gt6modern.redstone_emitter_cover",
                     "红石信号发射器覆板"
                 );
+                translations.put("item.gt6modern.selector_tag", "选择器标签");
                 translations.put("item.gt6modern.item_filter_cover", "物品过滤器覆板");
                 translations.put("item.gt6modern.fluid_filter_cover", "流体过滤器覆板");
                 translations.put("item.gt6modern.cover_controller", "覆板控制器");
@@ -2722,6 +2856,10 @@ public final class StarterTranslations {
 
     private static String simplifiedChineseMaterialName(String material) {
         String curated = ZH_CN_FORM_REVIEWED_MATERIAL_NAMES.get(material);
+        if (curated == null && org.gt6modern.core.material.CompleteStoneLayerMaterials.values()
+            .stream().anyMatch(entry -> entry.id().value().path().equals(material))) {
+            curated = ZH_CN_MATERIAL_NAMES.get(material);
+        }
         if (curated == null) {
             throw new IllegalArgumentException(
                 "Missing Simplified Chinese material name: " + material

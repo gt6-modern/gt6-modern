@@ -6,5 +6,6 @@ public enum EnergySizeMeaning {
     VOLTAGE,
     ROTATION_SPEED,
     PUSH_PULL,
-    IRRELEVANT
+    IRRELEVANT,
+    BEAM_STRENGTH
 }

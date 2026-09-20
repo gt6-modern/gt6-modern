@@ -38,6 +38,12 @@ public final class WorldgenAuditPolicy {
         "minecraft:redstone_ore",
         "minecraft:deepslate_redstone_ore"
     );
+    /** D139: only Loader_Worldgen L163-L173's nine sites may use these eight targets. */
+    public static final Set<NamespacedId> STONE_LAYER_EXPLICIT_TARGETS = ids(
+        "minecraft:emerald_ore", "minecraft:diamond_ore", "minecraft:lapis_ore",
+        "minecraft:redstone_ore", "minecraft:gold_ore", "minecraft:iron_ore",
+        "minecraft:coal_ore", "minecraft:infested_stone"
+    );
     public static final NamespacedId NETHER_GOLD_ORE = NamespacedId.parse(
         "minecraft:nether_gold_ore"
     );
@@ -160,6 +166,7 @@ public final class WorldgenAuditPolicy {
         TreeSet<NamespacedId> all = new TreeSet<>(VANILLA_OVERWORLD_METAL_ORES);
         all.addAll(VANILLA_OVERWORLD_COAL_ORES);
         all.addAll(VANILLA_OVERWORLD_GEM_ORES);
+        all.addAll(STONE_LAYER_EXPLICIT_TARGETS);
         all.add(NETHER_GOLD_ORE);
         all.addAll(VANILLA_NOISE_VEIN_RAW_BLOCKS);
         all.addAll(GT6_REPLACEMENT_ORES);
@@ -243,13 +250,18 @@ public final class WorldgenAuditPolicy {
                 }
             }
             case GT6_REPLACEMENT -> {
-                if (vanillaTotal != 0) {
+                // D139 keeps all five vanilla feature-removal modifiers.
+                // Their absence is verified against runtime biome feature
+                // lists; stone-layer-owned explicit normal targets are not
+                // proof of a vanilla-feature leak. Copper/deep variants stay
+                // forbidden, and the Nether/End branch above is unchanged.
+                if (unexpectedVanillaTotal(snapshot, VANILLA_OVERWORLD_METAL_ORES) != 0) {
                     violations.add("replacement_contains_vanilla_overworld_metal_ore");
                 }
-                if (snapshot.blockTotal(VANILLA_OVERWORLD_COAL_ORES) != 0) {
+                if (unexpectedVanillaTotal(snapshot, VANILLA_OVERWORLD_COAL_ORES) != 0) {
                     violations.add("replacement_contains_vanilla_overworld_coal_ore");
                 }
-                if (snapshot.blockTotal(VANILLA_OVERWORLD_GEM_ORES) != 0) {
+                if (unexpectedVanillaTotal(snapshot, VANILLA_OVERWORLD_GEM_ORES) != 0) {
                     violations.add("replacement_contains_vanilla_overworld_gem_ore");
                 }
                 if (vanillaNoiseVeinRawTotal != 0) {
@@ -264,6 +276,12 @@ public final class WorldgenAuditPolicy {
             }
         }
         return List.copyOf(violations);
+    }
+
+    private static long unexpectedVanillaTotal(WorldgenDistributionSnapshot snapshot,
+        Set<NamespacedId> family) {
+        return snapshot.blockTotal(family.stream()
+            .filter(id -> !STONE_LAYER_EXPLICIT_TARGETS.contains(id)).toList());
     }
 
     public static void requireValid(WorldgenDistributionSnapshot snapshot) {
@@ -327,6 +345,14 @@ public final class WorldgenAuditPolicy {
             ids.add(NamespacedId.parse("gt6modern:gravel_small_" + path + "_ore"));
             ids.add(NamespacedId.parse("gt6modern:sand_small_" + path + "_ore"));
         }
+        for (var definition : org.gt6modern.core.worldgen.StarterOverworldOreVeins
+            .catalog().definitions()) {
+            for (var material : definition.materials().distinctMaterials()) {
+                String path = material.value().path();
+                ids.add(NamespacedId.parse("gt6modern:gravel_" + path + "_ore"));
+                ids.add(NamespacedId.parse("gt6modern:sand_" + path + "_ore"));
+            }
+        }
         for (var definition
                 : org.gt6modern.core.worldgen.NetherSmallOres.catalog().definitions()) {
             String path = definition.primaryMaterial().value().path();
@@ -359,6 +385,8 @@ public final class WorldgenAuditPolicy {
         for (String path : endOrePaths) {
             ids.add(NamespacedId.parse("gt6modern:end_stone_" + path + "_ore"));
         }
+        org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()
+            .forEach(entry -> ids.add(entry.id()));
         return Set.copyOf(ids);
     }
 }
