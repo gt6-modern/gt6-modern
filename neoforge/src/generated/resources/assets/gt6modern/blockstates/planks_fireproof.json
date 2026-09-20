@@ -1,52 +1,7 @@
 {
   "variants": {
-    "variant=0": {
-      "model": "gt6modern:block/planks_fireproof_source_0"
-    },
-    "variant=1": {
-      "model": "gt6modern:block/planks_fireproof_source_1"
-    },
-    "variant=10": {
-      "model": "gt6modern:block/planks_fireproof_source_10"
-    },
-    "variant=11": {
-      "model": "gt6modern:block/planks_fireproof_source_11"
-    },
-    "variant=12": {
-      "model": "gt6modern:block/planks_fireproof_source_12"
-    },
-    "variant=13": {
-      "model": "gt6modern:block/planks_fireproof_source_13"
-    },
-    "variant=14": {
-      "model": "gt6modern:block/planks_fireproof_source_14"
-    },
-    "variant=15": {
-      "model": "gt6modern:block/planks_fireproof_source_15"
-    },
-    "variant=2": {
-      "model": "gt6modern:block/planks_fireproof_source_2"
-    },
-    "variant=3": {
-      "model": "gt6modern:block/planks_fireproof_source_3"
-    },
-    "variant=4": {
-      "model": "gt6modern:block/planks_fireproof_source_4"
-    },
-    "variant=5": {
-      "model": "gt6modern:block/planks_fireproof_source_5"
-    },
-    "variant=6": {
-      "model": "gt6modern:block/planks_fireproof_source_6"
-    },
-    "variant=7": {
-      "model": "gt6modern:block/planks_fireproof_source_7"
-    },
-    "variant=8": {
-      "model": "gt6modern:block/planks_fireproof_source_8"
-    },
-    "variant=9": {
-      "model": "gt6modern:block/planks_fireproof_source_9"
+    "": {
+      "model": "gt6modern:block/planks_fireproof"
     }
   }
 }

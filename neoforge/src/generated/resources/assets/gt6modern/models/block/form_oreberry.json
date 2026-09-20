@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/block",
-  "block": true,
-  "form": "oreberry",
-  "loader": "gt6modern:material_form"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "minecraft:block/iron_block"
+  }
 }

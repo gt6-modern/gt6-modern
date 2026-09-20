@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gt6modern:item/legacy/standalone/gt.multiitem.bottles/32135"
+    "layer0": "minecraft:item/glass_bottle"
   }
 }

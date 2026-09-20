@@ -9,7 +9,7 @@
     }
   },
   "textures": {
-    "layer0": "gt6modern:item/material_family/cube_shiny/crushedpurified",
-    "layer1": "gt6modern:item/material_family/cube_shiny/crushedpurified_overlay"
+    "layer0": "gt6modern:item/material/metallic/crushed_purified",
+    "layer1": "gt6modern:item/material/metallic/crushed_purified_overlay"
   }
 }

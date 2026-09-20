@@ -9,7 +9,7 @@
     }
   },
   "textures": {
-    "layer0": "gt6modern:item/material_family/shiny/dust",
-    "layer1": "gt6modern:item/material_family/shiny/dust_overlay"
+    "layer0": "gt6modern:item/material/shiny/dust",
+    "layer1": "gt6modern:item/material/shiny/dust_overlay"
   }
 }

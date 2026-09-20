@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/rail_road_source_0"
+      "model": "gt6modern:block/rail_road"
     }
   }
 }

@@ -99,7 +99,7 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "host": "minecraft:block/stone",
-    "ore": "gt6modern:block/material_family/flint/ore",
+    "ore": "gt6modern:block/material/metallic/ore",
     "particle": "minecraft:block/stone"
   }
 }

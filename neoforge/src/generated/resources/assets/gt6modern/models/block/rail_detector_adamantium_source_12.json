@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/template_rail_raised_ne",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "gt6modern:block/legacy/standalone/iconsets/rail_detector_active_adamantium",
-    "rail": "gt6modern:block/legacy/standalone/iconsets/rail_detector_active_adamantium"
-  }
-}

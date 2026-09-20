@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "gt6modern:item/legacy/standalone/gt.multiitem.randomtools/11002",
-    "layer1": "gt6modern:item/legacy/tool/iconsets/compass_s"
-  }
-}

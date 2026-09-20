@@ -99,7 +99,7 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "host": "minecraft:block/netherrack",
-    "ore": "gt6modern:block/material_family/copper/ore",
+    "ore": "gt6modern:block/material/copper/ore",
     "particle": "minecraft:block/netherrack"
   }
 }

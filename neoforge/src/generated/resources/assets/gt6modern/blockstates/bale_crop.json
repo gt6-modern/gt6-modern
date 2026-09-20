@@ -1,52 +1,7 @@
 {
   "variants": {
-    "axis=x,variant=0": {
-      "model": "gt6modern:block/bale_crop_source_0",
-      "x": 90,
-      "y": 90
-    },
-    "axis=x,variant=1": {
-      "model": "gt6modern:block/bale_crop_source_1",
-      "x": 90,
-      "y": 90
-    },
-    "axis=x,variant=2": {
-      "model": "gt6modern:block/bale_crop_source_2",
-      "x": 90,
-      "y": 90
-    },
-    "axis=x,variant=3": {
-      "model": "gt6modern:block/bale_crop_source_3",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y,variant=0": {
-      "model": "gt6modern:block/bale_crop_source_0"
-    },
-    "axis=y,variant=1": {
-      "model": "gt6modern:block/bale_crop_source_1"
-    },
-    "axis=y,variant=2": {
-      "model": "gt6modern:block/bale_crop_source_2"
-    },
-    "axis=y,variant=3": {
-      "model": "gt6modern:block/bale_crop_source_3"
-    },
-    "axis=z,variant=0": {
-      "model": "gt6modern:block/bale_crop_source_0",
-      "x": 90
-    },
-    "axis=z,variant=1": {
-      "model": "gt6modern:block/bale_crop_source_1",
-      "x": 90
-    },
-    "axis=z,variant=2": {
-      "model": "gt6modern:block/bale_crop_source_2",
-      "x": 90
-    },
-    "axis=z,variant=3": {
-      "model": "gt6modern:block/bale_crop_source_3",
-      "x": 90
+    "": {
+      "model": "gt6modern:block/bale_crop"
     }
   }
 }

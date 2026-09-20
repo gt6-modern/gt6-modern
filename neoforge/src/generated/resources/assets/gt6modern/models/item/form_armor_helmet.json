@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "block": false,
-  "form": "armor_helmet",
-  "loader": "gt6modern:material_form"
+  "textures": {
+    "layer0": "minecraft:item/iron_chestplate"
+  }
 }

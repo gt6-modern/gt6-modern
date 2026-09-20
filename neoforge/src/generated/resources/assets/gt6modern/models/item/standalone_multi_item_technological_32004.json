@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "gt6modern:item/legacy/standalone/gt.multiitem.technological/32004"
+    "layer0": "minecraft:item/iron_nugget"
   }
 }

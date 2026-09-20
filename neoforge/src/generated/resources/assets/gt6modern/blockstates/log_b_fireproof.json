@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "gt6modern:block/log_b_fireproof_source_0"
+      "model": "gt6modern:block/log_b_fireproof"
     }
   }
 }

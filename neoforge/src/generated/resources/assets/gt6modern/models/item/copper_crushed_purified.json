@@ -9,7 +9,7 @@
     }
   },
   "textures": {
-    "layer0": "gt6modern:item/material_family/copper/crushedpurified",
-    "layer1": "gt6modern:item/material_family/copper/crushedpurified_overlay"
+    "layer0": "gt6modern:item/material/copper/crushed_purified",
+    "layer1": "gt6modern:item/material/copper/crushed_purified_overlay"
   }
 }

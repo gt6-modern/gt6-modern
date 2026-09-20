@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "block": false,
-  "form": "tool_shovel",
-  "loader": "gt6modern:material_form"
+  "textures": {
+    "layer0": "minecraft:item/iron_pickaxe"
+  }
 }

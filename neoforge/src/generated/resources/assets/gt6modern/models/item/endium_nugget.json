@@ -9,7 +9,7 @@
     }
   },
   "textures": {
-    "layer0": "gt6modern:item/material_family/shiny/nugget",
-    "layer1": "gt6modern:item/material_family/shiny/nugget_overlay"
+    "layer0": "gt6modern:item/material/metallic/nugget",
+    "layer1": "gt6modern:item/material/metallic/nugget_overlay"
   }
 }

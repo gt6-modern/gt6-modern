@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
-  "block": false,
-  "form": "tool_head_raw_spade",
-  "loader": "gt6modern:material_form"
+  "textures": {
+    "layer0": "minecraft:item/iron_pickaxe"
+  }
 }
