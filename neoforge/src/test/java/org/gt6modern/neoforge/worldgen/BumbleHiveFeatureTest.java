@@ -73,6 +73,15 @@ class BumbleHiveFeatureTest {
     }
 
     @Test
+    void waterHostDetectionMatchesLegacyWater() {
+        // Blocks.WATER covers still and flowing states ({@code BlockWaterlike} in legacy).
+        assertTrue(BumbleHiveFeature.isWaterHost(Blocks.WATER.defaultBlockState()));
+        assertFalse(BumbleHiveFeature.isWaterHost(Blocks.LAVA.defaultBlockState()));
+        assertFalse(BumbleHiveFeature.isWaterHost(Blocks.SAND.defaultBlockState()));
+        assertFalse(BumbleHiveFeature.isWaterHost(Blocks.STONE.defaultBlockState()));
+    }
+
+    @Test
     void stockedBeesCarrySpeciesGenesAndCombLikeLegacyPlaceHive() {
         BumbleGenes genes = BumbleGenes.generate(300, 0.5F, true, true, false, FIXED);
         HiveSeed seed = new HiveSeed(0x00FF00, 600);

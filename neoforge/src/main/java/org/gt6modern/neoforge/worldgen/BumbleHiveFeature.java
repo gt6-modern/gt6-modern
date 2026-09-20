@@ -79,8 +79,9 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
             return placeSurfacePass(level, random, x, z) || placed;
         }
         if (Level.NETHER.equals(level.getLevel().dimension())) {
-            return placePocket(level, random, x, z, 16, 112, Blocks.NETHERRACK,
-                WorldgenHives.NETHER);
+            // Legacy L105: 16+nextInt(bedrock ? 224 : 96) — ceiling dims reach y 239.
+            return placePocket(level, random, x, z, 16, netherMaxY(level, x, z),
+                Blocks.NETHERRACK, WorldgenHives.NETHER);
         }
         if (Level.END.equals(level.getLevel().dimension())) {
             if (random.nextInt(3) > 0) return false; // legacy: only 1/3 of chunks
@@ -91,14 +92,19 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
 
     // ------------------------------------------------------------------ Overworld
 
-    /** Legacy cave branch: y 8..27 stone pockets holding the rock hive (species 500). */
+    /**
+     * Legacy cave branch (DIM_OVERWORLD L127-140): the full y 8..27 column is
+     * scanned and the first enclosed stone pocket holds the rock hive (species 500).
+     */
     static boolean placeCavePass(WorldGenLevel level, RandomGenerator random, int x, int z) {
-        int y = 8 + random.nextInt(20);
-        BlockPos pos = new BlockPos(x, y, z);
-        if (!level.getBlockState(pos).is(Blocks.STONE)) return false;
-        if (!isEnclosedPocket(level, pos)) return false;
-        return stockHive(level, pos, WorldgenHives.CAVE,
-            environmentGenes(level, pos, random));
+        for (int y = 8; y < 28; y++) {
+            BlockPos pos = new BlockPos(x, y, z);
+            if (!level.getBlockState(pos).is(Blocks.STONE)) continue;
+            if (!isEnclosedPocket(level, pos)) continue;
+            return stockHive(level, pos, WorldgenHives.CAVE,
+                environmentGenes(level, pos, random));
+        }
+        return false;
     }
 
     /** Legacy surface branch: first solid contact hosts the site-classified hive. */
@@ -116,22 +122,46 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         return false;
     }
 
-    /** Legacy horizontal-down neighbour scan around the surface contact block. */
+    /**
+     * Legacy horizontal-down scan (L148-188): the five sides gate eligibility only —
+     * the hive always sits at {@code (x, y-1, z)}, directly below the contact. A
+     * water neighbour below/next to the contact short-circuits to the light-blue
+     * water hive before any biome category (legacy L155-156).
+     */
     static boolean placeBesideContact(WorldGenLevel level, RandomGenerator random,
         BlockPos contact) {
         for (Direction side : List.of(Direction.NORTH, Direction.SOUTH,
             Direction.EAST, Direction.WEST, Direction.DOWN)) {
-            BlockPos target = contact.relative(side).below();
-            if (!isPlaceable(level.getBlockState(target))) continue;
-            HiveSeed seed = WorldgenHives.resolveSurface(
-                biomeCategories(level.getBiome(target)),
-                classifyHost(level.getBlockState(contact)));
+            BlockState neighbour = level.getBlockState(contact.relative(side).below());
+            if (!isPlaceable(neighbour)) continue;
+            HiveSeed seed = isWaterHost(neighbour)
+                ? WorldgenHives.WATER
+                : WorldgenHives.resolveSurface(
+                    biomeCategories(level.getBiome(contact)),
+                    classifyHost(level.getBlockState(contact)));
+            BlockPos target = contact.below();
             return stockHive(level, target, seed, environmentGenes(level, target, random));
         }
         return false;
     }
 
+    /** Legacy L155 water test: still or flowing water ({@code BlockWaterlike}). */
+    static boolean isWaterHost(BlockState state) {
+        return state.is(Blocks.WATER);
+    }
+
     // --------------------------------------------------------------- Nether / End
+
+    /**
+     * Legacy nether pick range (L105): with a bedrock ceiling at the top of the
+     * build range the draw is 16+nextInt(224) (y 16..239), otherwise 16+nextInt(96)
+     * (y 16..111). The upper bound is clamped to the dimension's build height.
+     */
+    static int netherMaxY(WorldGenLevel level, int x, int z) {
+        BlockPos top = new BlockPos(x, level.getMaxBuildHeight() - 1, z);
+        boolean bedrockCeiling = level.getBlockState(top).is(Blocks.BEDROCK);
+        return Math.min(bedrockCeiling ? 16 + 224 : 16 + 96, level.getMaxBuildHeight());
+    }
 
     static boolean placePocket(WorldGenLevel level, RandomGenerator random, int x, int z,
         int minY, int maxYExclusive, Block host, HiveSeed seed) {

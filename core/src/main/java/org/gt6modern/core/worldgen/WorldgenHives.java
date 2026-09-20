@@ -8,10 +8,11 @@ import org.gt6modern.core.bee.BumbleComb;
  * Pure habitat → hive-seed rules for wild bumblehive world generation.
  *
  * <p>Behavioral port of {@code gregtech.worldgen.WorldgenHives} (pinned legacy
- * {@code 3703e403}): the surface pass classifies the hive site first by the
- * surrounding biome categories (in the exact legacy check order) and then by the
- * host block under/next to the contact block; the fallback is the magical purple
- * hive so every land biome can host one. Each seed carries the legacy paint color
+ * {@code 3703e403}): the surface pass short-circuits a water host to the
+ * light-blue water hive (legacy L155-156), then classifies the hive site by the
+ * surrounding biome categories (in the exact legacy check order) and finally by
+ * the host block under/next to the contact block; the fallback is the magical
+ * purple hive so every land biome can host one. Each seed carries the legacy paint color
  * and the species id of the stocked bees (a {@code BumbleSpeciesCatalog} family
  * base id: 0 normal, 100 water, 200 magic, 300 nether, 400 end, 500 rock,
  * 600 jungle, 700 frozen, 800 shroom, 900 sandy).</p>
@@ -46,6 +47,7 @@ public final class WorldgenHives {
 
     /** Host-block kinds the surface pass consults, in legacy check order. */
     public enum HiveHost {
+        WATER,
         MYCELIUM,
         RED_SAND,
         SAND,
@@ -76,6 +78,8 @@ public final class WorldgenHives {
     public static final HiveSeed NETHER = new HiveSeed(COLOR_NETHER, 300);
     /** End dimension branch: cyan, species 400. */
     public static final HiveSeed END = new HiveSeed(COLOR_END, 400);
+    /** Water host beside the surface contact (legacy {@code Blocks.water} branch): light blue, species 100. */
+    public static final HiveSeed WATER = new HiveSeed(COLOR_LIGHT_BLUE, 100);
 
     private WorldgenHives() {
     }
@@ -89,6 +93,9 @@ public final class WorldgenHives {
      * @param host       classified host block at the site
      */
     public static HiveSeed resolveSurface(List<HiveBiomeCategory> categories, HiveHost host) {
+        // Legacy L155-156: a water block beside/below the contact short-circuits to the
+        // light-blue water hive before any biome category is consulted (lake/sea edges).
+        if (host == HiveHost.WATER) return WATER;
         if (categories != null) {
             if (categories.contains(HiveBiomeCategory.MAGICAL)) return new HiveSeed(COLOR_PURPLE, 200);
             if (categories.contains(HiveBiomeCategory.VOLCANIC)) return new HiveSeed(COLOR_BLACK, 300);
@@ -108,6 +115,7 @@ public final class WorldgenHives {
     /** Host-only classification tail of {@link #resolveSurface}. */
     public static HiveSeed resolveHost(HiveHost host) {
         return switch (host) {
+            case WATER -> WATER; // short-circuited in resolveSurface; unreachable in the tail
             case MYCELIUM -> new HiveSeed(COLOR_PINK, 800);
             case RED_SAND -> new HiveSeed(COLOR_RED, 900);
             case SAND -> new HiveSeed(COLOR_YELLOW, 900);

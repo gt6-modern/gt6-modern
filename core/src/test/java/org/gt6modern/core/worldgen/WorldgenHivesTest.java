@@ -60,6 +60,18 @@ class WorldgenHivesTest {
     }
 
     @Test
+    void waterHostShortCircuitsBeforeBiomeCategories() {
+        // Legacy L155-156: water beside/below the contact wins over every biome class.
+        assertEquals(new HiveSeed(0x8080FF, 100), WorldgenHives.WATER);
+        assertEquals(WorldgenHives.WATER, WorldgenHives.resolveSurface(
+            List.of(HiveBiomeCategory.FROZEN, HiveBiomeCategory.JUNGLE), HiveHost.WATER));
+        assertEquals(WorldgenHives.WATER, WorldgenHives.resolveSurface(
+            List.of(HiveBiomeCategory.MAGICAL), HiveHost.WATER));
+        assertEquals(WorldgenHives.WATER, WorldgenHives.resolveSurface(null, HiveHost.WATER));
+        assertEquals(WorldgenHives.WATER, WorldgenHives.resolveHost(HiveHost.WATER));
+    }
+
+    @Test
     void caveNetherAndEndBranchesAreFixedSeeds() {
         assertEquals(new HiveSeed(0xC0C0C0, 500), WorldgenHives.CAVE);
         assertEquals(new HiveSeed(0xAA0000, 300), WorldgenHives.NETHER);

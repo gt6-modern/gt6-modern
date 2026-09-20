@@ -324,6 +324,20 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
                     'adding or extracting shared UI components.'
             )
         }
+        // Menu-screen pairing: every real machine screen must be registered for its
+        // menu type in Gt6Client.registerScreens (PR #268 review: the Bumbliary
+        // screen existed but was never registered).
+        def clientSource = moduleRoot.toPath()
+            .resolve('src/main/java/org/gt6modern/neoforge/client/Gt6Client.java')
+            .getText('UTF-8')
+        ['BumbliaryScreen', 'CrusherScreen', 'ToolCraftingTableScreen'].each { String screen ->
+            if (!(clientSource =~ /event\.register\([\w.]+\.get\(\), ${screen}::new\)/)) {
+                throw new GradleException(
+                    "Menu-screen pairing broken: ${screen} is not registered in " +
+                        'Gt6Client.registerScreens.'
+                )
+            }
+        }
         logger.lifecycle('T113 UI extraction gate verified two reviewed real machine screens without a shared widget contract.')
     }
 }
