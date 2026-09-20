@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 6,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "gt6modern:material_id": "gt6modern:germanium"
+    },
+    "items": "gt6modern:form_rubble",
+    "strict": false
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:germanium"
+    },
+    "count": 2,
+    "id": "gt6modern:form_ingot"
+  }
+}

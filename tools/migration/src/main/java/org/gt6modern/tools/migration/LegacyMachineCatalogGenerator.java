@@ -528,30 +528,6 @@ public final class LegacyMachineCatalogGenerator {
         return Map.copyOf(result);
     }
 
-    /**
-     * P12-H05 S2 forensics: the legacy GT6 tier-material arrays (pinned
-     * {@code gregapi/data/MT.java} L3689-L3692). Each {@code MT.DATA.<Tier>_T[<n>]}
-     * expression denotes one concrete registered material, so the catalog can
-     * resolve its modern material id instead of leaving the row unnamed.
-     */
-    private static final Map<String, String[]> DATA_TIER_MATERIALS = Map.of(
-        "Heat_T", new String[] {
-            "Stone", "Steel", "Invar", "Ti", "TungstenCarbide",
-            "W", "W", "W", "W", "W", "W", "W", "W", "W", "W", "W"},
-        "Kinetic_T", new String[] {
-            "Wood", "Bronze", "Steel", "Ti", "TungstenSteel",
-            "Ir", "Os", "Os", "Os", "Os", "Os", "Os", "Os", "Os", "Os", "Os"},
-        "Electric_T", new String[] {
-            "TinAlloy", "SteelGalvanized", "Al", "StainlessSteel", "Cr", "Ti",
-            "Ir", "Os", "Trinitanium", "Trinaquadalloy", "Neutronium",
-            "Neutronium", "Neutronium", "Neutronium", "Neutronium", "Neutronium"},
-        "Flux_T", new String[] {
-            "Sn", "Pb", "Invar", "Electrum", "EnderiumBase", "Enderium",
-            "TungstenCarbide", "TungstenCarbide", "TungstenCarbide",
-            "TungstenCarbide", "TungstenCarbide", "TungstenCarbide",
-            "TungstenCarbide", "TungstenCarbide", "TungstenCarbide", "TungstenCarbide"}
-    );
-
     private static String resolveMaterial(Map<String, String> materialIds, String expression) {
         if (expression == null || expression.isEmpty()) return "";
         // Handle MT.DATA.X[i] and MT.X and ANY.X; resolve only the concrete base symbol.
@@ -559,28 +535,11 @@ public final class LegacyMachineCatalogGenerator {
         if (token.startsWith("MT.")) token = token.substring(3);
         else if (token.startsWith("ANY.")) token = token.substring(4);
         else if (token.startsWith("CS.")) token = token.substring(3);
-        int dot = token.indexOf('.');
-        if (dot >= 0) token = token.substring(dot + 1);
-        // MT.DATA.<Tier>_T[<n>]: one concrete tier member material.
-        Matcher tier = Pattern.compile(
-            "(Heat_T|Kinetic_T|Electric_T|Flux_T|Steam_T)\\s*\\[\\s*([0-9]+)\\s*\\]"
-        ).matcher(token);
-        if (tier.matches()) {
-            String[] members = DATA_TIER_MATERIALS.get(tier.group(1));
-            if (members == null) return "";
-            int index = Integer.parseInt(tier.group(2));
-            if (index < 0 || index >= members.length) {
-                throw new IllegalArgumentException(
-                    "Tier material index out of range: " + expression
-                );
-            }
-            String id = materialIds.get(members[index]);
-            return id == null ? "" : id;
-        }
-        // Collapsed tier loops (MT.DATA.X[i] with a loop variable) cannot name
-        // one variant and stay unresolved on purpose (P12-H05 S2 report).
         int bracket = token.indexOf('[');
         if (bracket >= 0) token = token.substring(0, bracket);
+        int dot = token.indexOf('.');
+        if (dot >= 0) token = token.substring(dot + 1);
+        // DATA tiers (Heat_T, Kinetic_T, Electric_T, Steam_T) are families, not concrete materials.
         if (token.equals("DATA") || token.startsWith("Heat_T") || token.startsWith("Kinetic_T")
                 || token.startsWith("Electric_T") || token.startsWith("Steam_T")) {
             return "";

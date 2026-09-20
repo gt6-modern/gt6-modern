@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-014-handler-rules",
-  "batchCount": 13,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-universal",
+  "batchCount": 12,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -10,24 +10,23 @@
     "batch-005-coke-oven",
     "batch-006-potions-fluids",
     "batch-007-food-fluids",
-    "batch-008-electrolyzer-water",
-    "batch-009-sluice-juice-processing",
-    "batch-010-mixer-hydration",
-    "batch-011-distillery-distilled-water",
-    "batch-012-alkali-hydration",
-    "batch-014-handler-rules"
+    "batch-014-handler-rules",
+    "batch-017-forming-thermal-wood-vanilla",
+    "batch-018-food-crops-potions-materials",
+    "batch-018-food-fluids",
+    "batch-018-potions-universal"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
   "formVariantCount": 100,
   "recipeCount": 4,
   "oreProfileCount": 8,
-  "fluidRecipeCount": 135,
-  "generalizedRecipeCount": 55,
-  "universalRecipeCount": 0,
+  "fluidRecipeCount": 246,
+  "generalizedRecipeCount": 39,
+  "universalRecipeCount": 375,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "b56acc80377ecda1c3eeb9f2f2f6497bf061b51090ae486d93fb2ca26094ec32",
+  "payloadDigest": "34e90a91d9b1a66bdeb19ba6c417c7bf3aea9d29918318ef2e8b8d11e308a85d",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
@@ -38,15 +37,12 @@
     "batch-003-chem-fluids",
     "batch-006-potions-fluids",
     "batch-007-food-fluids",
-    "batch-008-electrolyzer-water",
-    "batch-009-sluice-juice-processing",
-    "batch-011-distillery-distilled-water"
+    "batch-018-food-fluids"
   ],
   "generalizedRecipeBatchIds": [
     "batch-004-autoclave-bauxite",
     "batch-005-coke-oven",
-    "batch-010-mixer-hydration",
-    "batch-012-alkali-hydration"
+    "batch-018-food-crops-potions-materials"
   ],
   "handlerRuleBatchIds": [
     "batch-014-handler-rules"

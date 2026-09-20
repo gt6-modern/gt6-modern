@@ -17,6 +17,11 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
         List<Integer> chances, List<FluidVolume> fluidInputsPerUnit, List<FluidVolume> fluidOutputsPerUnit,
         long durationTicks, long multiplier, EnergyRequirement energy, boolean flatFluidCosts,
         boolean pulverizedRemains, Transform transform, Predicate<RuleMaterialProfile> condition) {
+    @FunctionalInterface
+    public interface InputSelectorResolver {
+        Optional<RecipeItemSelector> resolve(MaterialId material, String formPath, long count);
+    }
+
     public record FormAmount(String formPath, long sourceUnits, long count) {
         public FormAmount(String formPath, MaterialAmount amountPerItem, long count) {
             this(formPath, amountPerItem.units(), count);
@@ -47,6 +52,14 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
 
     public Optional<UniversalProcessingRecipe> expand(RuleMaterialProfile material,
             RecipeMaterialOutputs.FormResolver resolver, Function<MaterialId, RuleMaterialProfile> profiles) {
+        return expand(material, (inputMaterial, formPath, count) ->
+            resolver.resolve(inputMaterial, formPath, count).map(stack ->
+                new RecipeItemSelector.Item(stack.itemId(), stack.components())), resolver, profiles);
+    }
+
+    public Optional<UniversalProcessingRecipe> expand(RuleMaterialProfile material,
+            InputSelectorResolver inputResolver, RecipeMaterialOutputs.FormResolver resolver,
+            Function<MaterialId, RuleMaterialProfile> profiles) {
         if (material.hasProperty("INVALID_MATERIAL") || !condition.test(material)) return Optional.empty();
         var target = switch (transform) {
             case IDENTITY -> material;
@@ -55,10 +68,11 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
         };
         var recipeInputs = new java.util.ArrayList<RecipeIngredient>();
         for (var input : inputs) {
-            var actual = resolver.resolve(material.materialId(), input.formPath(), Math.max(1, input.count()));
-            if (actual.isEmpty()) return Optional.empty();
-            var stack = actual.orElseThrow();
-            recipeInputs.add(new RecipeIngredient(new RecipeItemSelector.Item(stack.itemId(), stack.components()), input.count()));
+            var selector = inputResolver.resolve(
+                material.materialId(), input.formPath(), Math.max(1, input.count())
+            );
+            if (selector.isEmpty()) return Optional.empty();
+            recipeInputs.add(new RecipeIngredient(selector.orElseThrow(), input.count()));
         }
         recipeInputs.addAll(additionalInputs);
         var recipeOutputs = new java.util.ArrayList<RecipeItemStack>();

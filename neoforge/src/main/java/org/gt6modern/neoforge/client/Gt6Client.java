@@ -17,8 +17,41 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerScreens);
         modEventBus.addListener(Gt6Client::registerBlockEntityRenderers);
         modEventBus.addListener(Gt6Client::bindCellModels);
+        modEventBus.addListener(Gt6Client::bindMoldModels);
         modEventBus.addListener(Gt6Client::registerPipelineBlockColors);
         modEventBus.addListener(Gt6Client::registerPipelineItemColors);
+        modEventBus.addListener(Gt6Client::registerF04BlockColors);
+        modEventBus.addListener(Gt6Client::registerF04ItemColors);
+    }
+
+    private static void registerF04BlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.data.StandaloneBlockColors.contains(id.getPath())) {
+                event.register(org.gt6modern.neoforge.data.StandaloneBlockColors::block, block.get());
+            }
+        });
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.data.StandaloneBlockColors.containsMachine(id.getPath())) {
+                event.register(org.gt6modern.neoforge.data.StandaloneBlockColors::block, block.get());
+            }
+        });
+    }
+
+    private static void registerF04ItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.data.StandaloneBlockColors.contains(id.getPath())) {
+                event.register(org.gt6modern.neoforge.data.StandaloneBlockColors::item, block.get().asItem());
+            }
+        });
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (org.gt6modern.neoforge.data.StandaloneBlockColors.containsMachine(id.getPath())) {
+                event.register(org.gt6modern.neoforge.data.StandaloneBlockColors::item, block.get().asItem());
+            }
+        });
     }
 
     private static void registerPipelineBlockColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
@@ -44,11 +77,16 @@ public final class Gt6Client {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(Gt6Menus.KINETIC_CRUSHER.get(), CrusherScreen::new);
-        event.register(Gt6Menus.BUMBLIARY.get(), org.gt6modern.neoforge.block.BumbliaryScreen::new);
+        event.register(Gt6Menus.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableScreen::new);
+        event.register(Gt6Menus.TOOL_CRAFTING_STORAGE.get(), ToolCraftingTableScreen::new);
     }
 
     private static void bindCellModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
         CellModels.install(event.getModels(), event.getTextureGetter());
+    }
+
+    private static void bindMoldModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
+        ToolMoldModels.install(event.getModels(), event.getTextureGetter());
     }
 
     private static void registerBlockEntityRenderers(

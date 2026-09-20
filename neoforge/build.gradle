@@ -312,8 +312,8 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
             moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/')
         }.sort()
         List<String> expected = [
-            'src/main/java/org/gt6modern/neoforge/block/BumbliaryScreen.java',
-            'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java'
+            'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java',
+            'src/main/java/org/gt6modern/neoforge/client/ToolCraftingTableScreen.java'
         ]
         if (screens != expected) {
             throw new GradleException(
@@ -321,7 +321,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
                     'adding or extracting shared UI components.'
             )
         }
-        logger.lifecycle('T113 UI extraction gate verified two real machine screens: BumbliaryScreen, CrusherScreen.')
+        logger.lifecycle('T113 UI extraction gate verified two reviewed real machine screens without a shared widget contract.')
     }
 }
 

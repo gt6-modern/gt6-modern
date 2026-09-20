@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 2,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "gt6modern:material_id": "gt6modern:mercury"
+    },
+    "items": "gt6modern:form_crushed",
+    "strict": false
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:mercury"
+    },
+    "count": 10,
+    "id": "gt6modern:form_nugget"
+  }
+}

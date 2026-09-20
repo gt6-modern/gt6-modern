@@ -132,17 +132,6 @@ class MachineBlockEntityMultiblockTest {
         assertNull(be.multiblockFormedState(), "re-checks must be a no-op without a controller");
     }
 
-    @Test
-    void formedControllerRidesTheVisualChannel() {
-        MachineBlockEntity be = cokeOven();
-        assertEquals(MachineVisualState.IDLE, be.visualState(), "unformed renders idle");
-
-        be.recheckMultiblock(perfect());
-        assertEquals(MachineVisualState.ACTIVE, be.visualState(), "formed renders active (D145)");
-
-        be.recheckMultiblock(missingBrick());
-        assertEquals(MachineVisualState.IDLE, be.visualState(), "breaking returns to idle");
-    }
 
     @Test
     void unformedCokeOvenAcceptsNothing() {

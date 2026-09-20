@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -21,20 +22,28 @@ import org.gt6modern.core.transport.TransportMediumProperties;
 import org.gt6modern.core.transport.TransportReservation;
 import org.gt6modern.core.transport.TransportType;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Persistent server-authoritative node for every data-driven transport definition. */
-public final class CatalogTransportBlockEntity extends SideAttachmentBlockEntity
-        implements TypedTransportNodeHost, Gt6TransportHandler {
+public final class CatalogTransportBlockEntity extends BlockEntity
+        implements TypedTransportNodeHost, SideAttachmentHost, Gt6TransportHandler {
     private static final int PERSISTENCE_SCHEMA_VERSION = 1;
     private static final String TRANSPORT_DATA = "gt6modern_transport";
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String LEGACY_ID = "legacy_id";
     private static final String REDSTONE_SIGNAL = "redstone_signal";
+    private static final String ATTACHMENTS = "gt6modern_attachments";
+    private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
 
     private final TransportCatalogEntry definition;
     private final NativeTransportRuntime runtime;
     private final TransportType transportType;
+    private final SideAttachmentComponent attachments = new SideAttachmentComponent(
+        Gt6Attachments.REGISTRY, this::attachmentChanged
+    );
 
     public CatalogTransportBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.CATALOG_TRANSPORT.get(), pos, state);
@@ -50,11 +59,12 @@ public final class CatalogTransportBlockEntity extends SideAttachmentBlockEntity
 
     @Override public TransportCatalogEntry definition() { return definition; }
     @Override public TransportType transportType() { return transportType; }
+    @Override public SideAttachmentComponent attachments() { return attachments; }
     public Gt6TransportHandler transportHandler(Direction side) { return this; }
 
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
-        if (defaultSupportsAttachment(requirement)) return true;
+        if (SideAttachmentHost.super.supportsAttachment(requirement)) return true;
         return switch (requirement) {
             case FLUID -> definition.kind() == TransportKind.FLUID_PIPE;
             case ITEM -> definition.kind() == TransportKind.ITEM_PIPE;
@@ -107,7 +117,7 @@ public final class CatalogTransportBlockEntity extends SideAttachmentBlockEntity
         data.putInt(LEGACY_ID, definition.legacyId());
         data.putInt(REDSTONE_SIGNAL, runtime.redstoneSignal());
         tag.put(TRANSPORT_DATA, data);
-        putAttachments(tag);
+        tag.put(ATTACHMENTS, attachments.savePersistent());
     }
 
     @Override
@@ -128,11 +138,36 @@ public final class CatalogTransportBlockEntity extends SideAttachmentBlockEntity
                 throw new IllegalArgumentException("Non-redstone transport saved a signal");
             }
         }
-        loadAttachments(tag);
+        if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
+            attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
+        }
         applyAttachmentVisuals(tag);
     }
 
-    protected void attachmentChanged() {
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        applyAttachmentVisuals(tag);
+    }
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    private void applyAttachmentVisuals(CompoundTag tag) {
+        if (!tag.contains(ATTACHMENT_VISUALS, Tag.TAG_COMPOUND)) return;
+        if (attachments.applyVisualUpdateTag(tag.getCompound(ATTACHMENT_VISUALS))
+                && level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private void attachmentChanged() {
         setChanged();
         if (level == null || level.isClientSide) return;
         CatalogTransportBlock.refreshConnections(level, getBlockPos(), getBlockState());

@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.network;
 
-import org.gt6modern.core.network.SteamEngineControlValidation;
-import org.gt6modern.core.network.SteamEngineControlDecision;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;

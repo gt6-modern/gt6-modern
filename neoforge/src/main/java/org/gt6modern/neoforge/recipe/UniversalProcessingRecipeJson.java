@@ -18,49 +18,50 @@ import org.gt6modern.core.recipe.*;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.CompleteFluidCatalog;
 
 public final class UniversalProcessingRecipeJson {
+    private static final CompleteFluidCatalog DEFAULT_FLUIDS = CompleteFluidCatalog.loadDefault();
+
     private UniversalProcessingRecipeJson() {}
+
+    static CompleteFluidCatalog defaultFluidCatalog() {
+        return DEFAULT_FLUIDS;
+    }
     public static UniversalProcessingRecipe decode(ResourceLocation id, JsonElement json,
             HolderLookup.Provider registries) {
+        return decode(id, json, context(registries));
+    }
+    static UniversalProcessingRecipe decode(ResourceLocation id, JsonElement json, Context context) {
+        return decode(id, json, context, null);
+    }
+    static UniversalProcessingRecipe decode(ResourceLocation id, JsonElement json, Context context,
+            UniversalProcessingRecipe source) {
+        var registries = context.registries();
+        var ops = context.ops();
         try {
             JsonObject root = json.getAsJsonObject();
             if (number(root, "schema_version") != 2) throw new IllegalArgumentException("Unknown recipe schema");
             List<RecipeIngredient> inputs = new ArrayList<>();
-            for (JsonElement value : array(root, "item_inputs")) {
+            var inputValues = array(root, "item_inputs");
+            for (int index = 0; index < inputValues.size(); index++) {
+                JsonElement value = inputValues.get(index);
                 var input = value.getAsJsonObject();
-                var selector = input.getAsJsonObject("selector");
-                var components = componentMap(selector, "components", registries);
-                Optional<String> legacyNbt = selector.has("legacy_nbt")
-                    ? Optional.of(normalized(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
-                        selector.get("legacy_nbt"), registries)) : Optional.empty();
-                RecipeItemSelector coreSelector = switch (selector.get("kind").getAsString()) {
-                    case "empty_slot" -> new RecipeItemSelector.EmptySlot();
-                    case "catalog_material" -> new RecipeItemSelector.CatalogMaterial(
-                        org.gt6modern.core.material.MaterialId.parse(selector.get("material").getAsString()),
-                        selector.get("form").getAsString());
-                    case "item" -> new RecipeItemSelector.Item(requireItem(selector.get("id").getAsString(), registries), components, legacyNbt);
-                    case "tag" -> new RecipeItemSelector.Tag(NamespacedId.parse(selector.get("id").getAsString()), components, legacyNbt);
-                    case "material" -> new RecipeItemSelector.Material(new org.gt6modern.core.form.MaterialFormVariant(
-                        org.gt6modern.core.material.StarterMaterials.createRegistry().require(
-                            org.gt6modern.core.material.MaterialId.parse(selector.get("material").getAsString())),
-                        org.gt6modern.core.form.StarterMaterialForms.createRegistry().require(
-                            org.gt6modern.core.form.MaterialFormId.parse(selector.get("form").getAsString()))));
-                    default -> throw new IllegalArgumentException("Unknown item selector");
-                };
-                inputs.add(new RecipeIngredient(coreSelector, number(input, "count"),
-                    input.has("return_container") && input.get("return_container").getAsBoolean()));
+                RecipeIngredient original = source != null && index < source.itemInputs().size()
+                    ? source.itemInputs().get(index) : null;
+                inputs.add(context.normalizeInput(original,
+                    () -> decodeInput(input, registries, ops)));
             }
             var adapter = new ItemStackRecipeAdapter();
             List<RecipeItemStack> outputs = new ArrayList<>();
-            for (JsonElement value : array(root, "outputs")) {
+            var outputValues = array(root, "outputs");
+            for (int index = 0; index < outputValues.size(); index++) {
+                JsonElement value = outputValues.get(index);
                 var output = value.getAsJsonObject();
-                var removed = new TreeSet<NamespacedId>();
-                for (var name : array(output, "removed_components")) removed.add(NamespacedId.parse(name.getAsString()));
-                var patch = new RecipeComponentPatch(componentMap(output, "components", registries), removed);
-                var descriptor = new RecipeItemStack(NamespacedId.parse(output.get("item").getAsString()),
-                    number(output, "count"), java.util.Set.of(), Map.of(), patch, Optional.empty());
-                var actual = adapter.toRecipeInput(adapter.toMinecraftOutput(descriptor, registries), registries).orElseThrow();
+                RecipeItemStack original = source != null && index < source.itemOutputs().size()
+                    ? source.itemOutputs().get(index) : null;
+                var actual = context.normalizeOutput(original,
+                    () -> decodeOutput(output, adapter, ops));
                 if (output.has("material_form")) {
                     var hint = output.getAsJsonObject("material_form");
                     var binding = actual.materialForm().orElseThrow(() -> new IllegalArgumentException("Unbound output material hint"));
@@ -77,14 +78,61 @@ public final class UniversalProcessingRecipeJson {
             return new UniversalProcessingRecipe(new RecipeId(id.getNamespace(), id.getPath()),
                 RecipeMapId.parse(root.get("recipe_map").getAsString()), inputs, outputs,
                 root.has("output_chances") ? chances : null,
-                fluids(root, "fluid_inputs"), fluids(root, "fluid_outputs"), number(root, "duration_ticks"),
+                fluids(root, "fluid_inputs", registries), fluids(root, "fluid_outputs", registries), number(root, "duration_ticks"),
                 new EnergyRequirement(org.gt6modern.core.energy.EnergyTypeId.parse(root.get("energy_type").getAsString()),
                     number(root, "energy_units_per_tick")), root.has("special_value") ? number(root, "special_value") : 0,
                 new RecipeFlags(flag(flags, "needs_empty_output", false), flag(flags, "no_nbt_checks", false),
-                    flag(flags, "can_be_buffered", true)), root.has("selector") ? Math.toIntExact(number(root, "selector")) : 0);
+                    flag(flags, "can_be_buffered", true)), root.has("selector") ? Math.toIntExact(number(root, "selector")) : 0,
+                energyProfile(root));
         } catch (RuntimeException failure) {
             throw new IllegalArgumentException("Invalid universal recipe " + id + ": " + failure.getMessage(), failure);
         }
+    }
+    private static RecipeIngredient decodeInput(JsonObject input,
+            HolderLookup.Provider registries,
+            com.mojang.serialization.DynamicOps<JsonElement> ops) {
+        var selector = input.getAsJsonObject("selector");
+        var components = componentMap(selector, "components", ops);
+        Optional<String> legacyNbt = selector.has("legacy_nbt")
+            ? Optional.of(normalized(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                selector.get("legacy_nbt"), ops)) : Optional.empty();
+        RecipeItemSelector coreSelector = switch (selector.get("kind").getAsString()) {
+            case "empty_slot" -> new RecipeItemSelector.EmptySlot();
+            case "catalog_material" -> new RecipeItemSelector.CatalogMaterial(
+                org.gt6modern.core.material.MaterialId.parse(selector.get("material").getAsString()),
+                selector.get("form").getAsString());
+            case "item" -> new RecipeItemSelector.Item(
+                requireItem(selector.get("id").getAsString(), registries), components, legacyNbt);
+            case "tag" -> new RecipeItemSelector.Tag(
+                NamespacedId.parse(selector.get("id").getAsString()), components, legacyNbt);
+            case "material" -> new RecipeItemSelector.Material(
+                new org.gt6modern.core.form.MaterialFormVariant(
+                    org.gt6modern.core.material.StarterMaterials.createRegistry().require(
+                        org.gt6modern.core.material.MaterialId.parse(
+                            selector.get("material").getAsString())),
+                    org.gt6modern.core.form.StarterMaterialForms.createRegistry().require(
+                        org.gt6modern.core.form.MaterialFormId.parse(
+                            selector.get("form").getAsString()))));
+            default -> throw new IllegalArgumentException("Unknown item selector");
+        };
+        return new RecipeIngredient(coreSelector, number(input, "count"),
+            input.has("return_container") && input.get("return_container").getAsBoolean());
+    }
+    private static RecipeItemStack decodeOutput(JsonObject output, ItemStackRecipeAdapter adapter,
+            com.mojang.serialization.DynamicOps<JsonElement> ops) {
+        var removed = new TreeSet<NamespacedId>();
+        for (var name : array(output, "removed_components")) {
+            removed.add(NamespacedId.parse(name.getAsString()));
+        }
+        var patch = new RecipeComponentPatch(componentMap(output, "components", ops), removed);
+        long count = number(output, "count");
+        var prototype = new RecipeItemStack(
+            NamespacedId.parse(output.get("item").getAsString()), 1,
+            java.util.Set.of(), Map.of(), patch, Optional.empty());
+        var actual = adapter.toRecipeInput(adapter.toMinecraftOutput(prototype, ops), ops)
+            .orElseThrow();
+        return new RecipeItemStack(actual.itemId(), count, actual.tags(), actual.components(),
+            actual.componentPatch(), actual.materialForm());
     }
     private static NamespacedId requireItem(String id, HolderLookup.Provider registries) {
         var location=ResourceLocation.parse(id);
@@ -94,6 +142,9 @@ public final class UniversalProcessingRecipeJson {
         return NamespacedId.parse(id);
     }
     public static JsonElement encode(UniversalProcessingRecipe recipe, HolderLookup.Provider registries) {
+        return encode(recipe, context(registries));
+    }
+    static JsonElement encode(UniversalProcessingRecipe recipe, Context context) {
         var json = new JsonObject();
         json.addProperty("schema_version", 2);
         json.addProperty("recipe_map", recipe.recipeMapId().toString());
@@ -160,6 +211,18 @@ public final class UniversalProcessingRecipeJson {
         json.addProperty("energy_units_per_tick", recipe.energy().unitsPerTick());
         json.addProperty("special_value", recipe.specialValue());
         json.addProperty("selector", recipe.selector());
+        if (!recipe.energyProfile().isStandard()) {
+            var profile = new JsonObject();
+            profile.addProperty("special_value_is_startup_energy",
+                recipe.energyProfile().specialValueIsStartupEnergy());
+            recipe.energyProfile().production().ifPresent(production -> {
+                var value = new JsonObject();
+                value.addProperty("energy_type", production.energyType().toString());
+                value.addProperty("units_per_tick", production.unitsPerTick());
+                profile.add("production", value);
+            });
+            json.add("energy_profile", profile);
+        }
         var flags = new JsonObject();
         flags.addProperty("needs_empty_output", recipe.flags().needsEmptyOutput());
         flags.addProperty("no_nbt_checks", recipe.flags().noNBTChecks());
@@ -177,20 +240,34 @@ public final class UniversalProcessingRecipeJson {
     private static boolean flag(JsonObject root, String key, boolean fallback) {
         return root.has(key) ? root.get(key).getAsBoolean() : fallback;
     }
-    private static Map<NamespacedId, String> componentMap(JsonObject root, String key, HolderLookup.Provider registries) {
+    private static RecipeEnergyProfile energyProfile(JsonObject root) {
+        if (!root.has("energy_profile")) return RecipeEnergyProfile.STANDARD;
+        var json = root.getAsJsonObject("energy_profile");
+        Optional<RecipeEnergyProfile.Production> production = Optional.empty();
+        if (json.has("production")) {
+            var value = json.getAsJsonObject("production");
+            production = Optional.of(new RecipeEnergyProfile.Production(
+                org.gt6modern.core.energy.EnergyTypeId.parse(
+                    value.get("energy_type").getAsString()),
+                number(value, "units_per_tick")));
+        }
+        return new RecipeEnergyProfile(production,
+            flag(json, "special_value_is_startup_energy", false));
+    }
+    private static Map<NamespacedId, String> componentMap(JsonObject root, String key,
+            com.mojang.serialization.DynamicOps<JsonElement> ops) {
         var result = new TreeMap<NamespacedId, String>();
         if (root.has(key)) root.getAsJsonObject(key).entrySet().forEach(entry -> {
             var id = ResourceLocation.parse(entry.getKey());
             var type = net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getOptional(id)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown component " + id));
-            result.put(NamespacedId.parse(entry.getKey()), normalized(type, entry.getValue(), registries));
+            result.put(NamespacedId.parse(entry.getKey()), normalized(type, entry.getValue(), ops));
         });
         return result;
     }
     private static <T> String normalized(net.minecraft.core.component.DataComponentType<T> type,
-            JsonElement value, HolderLookup.Provider registries) {
+            JsonElement value, com.mojang.serialization.DynamicOps<JsonElement> ops) {
         var codec = java.util.Objects.requireNonNull(type.codec(), "Nonpersistent component");
-        var ops = registries.createSerializationContext(com.mojang.serialization.JsonOps.INSTANCE);
         T parsed = codec.parse(ops, value).getOrThrow();
         return ItemStackRecipeAdapter.canonicalComponent(codec.encodeStart(ops, parsed).getOrThrow()).toString();
     }
@@ -199,13 +276,20 @@ public final class UniversalProcessingRecipeJson {
         new TreeMap<>(components).forEach((id, value) -> result.add(id.toString(), JsonParser.parseString(value)));
         return result;
     }
-    private static List<FluidVolume> fluids(JsonObject root, String key) {
+    private static List<FluidVolume> fluids(JsonObject root, String key, HolderLookup.Provider registries) {
         var result = new ArrayList<FluidVolume>();
-        var registry = org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault().registry();
         for (var value : array(root, key)) {
             var row = value.getAsJsonObject();
             var id = FluidId.parse(row.get("fluid").getAsString());
-            registry.require(id);
+            if(id.equals(org.gt6modern.core.fluid.StarterFluids.WATER)
+                    || id.equals(FluidId.parse("minecraft:lava"))) {
+                var nativeKey=net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.FLUID,
+                    ResourceLocation.parse(id.toString()));
+                if(registries.lookupOrThrow(net.minecraft.core.registries.Registries.FLUID).get(nativeKey).isEmpty())
+                    throw new IllegalArgumentException("Missing native recipe fluid: "+id);
+            } else defaultFluidCatalog().get(id).orElseThrow(
+                () -> new java.util.NoSuchElementException("Unknown domain identifier: " + id)
+            );
             result.add(new FluidVolume(id, number(row, "amount_mb")));
         }
         return List.copyOf(result);
@@ -219,5 +303,45 @@ public final class UniversalProcessingRecipeJson {
             result.add(row);
         }
         return result;
+    }
+    static Context context(HolderLookup.Provider registries) {
+        java.util.Objects.requireNonNull(registries, "registries");
+        return new Context(registries, registries.createSerializationContext(
+            com.mojang.serialization.JsonOps.INSTANCE));
+    }
+    static final class Context {
+        private final HolderLookup.Provider registries;
+        private final com.mojang.serialization.DynamicOps<JsonElement> ops;
+        private final Map<RecipeIngredient, RecipeIngredient> inputs = new java.util.HashMap<>();
+        private final Map<RecipeItemStack, RecipeItemStack> outputs = new java.util.HashMap<>();
+
+        Context(HolderLookup.Provider registries,
+                com.mojang.serialization.DynamicOps<JsonElement> ops) {
+            this.registries = registries;
+            this.ops = ops;
+        }
+
+        HolderLookup.Provider registries() { return registries; }
+        com.mojang.serialization.DynamicOps<JsonElement> ops() { return ops; }
+
+        RecipeIngredient normalizeInput(RecipeIngredient original,
+                java.util.function.Supplier<RecipeIngredient> decode) {
+            if (original == null) return decode.get();
+            RecipeIngredient cached = inputs.get(original);
+            if (cached != null) return cached;
+            RecipeIngredient normalized = decode.get();
+            inputs.put(original, normalized);
+            return normalized;
+        }
+
+        RecipeItemStack normalizeOutput(RecipeItemStack original,
+                java.util.function.Supplier<RecipeItemStack> decode) {
+            if (original == null) return decode.get();
+            RecipeItemStack cached = outputs.get(original);
+            if (cached != null) return cached;
+            RecipeItemStack normalized = decode.get();
+            outputs.put(original, normalized);
+            return normalized;
+        }
     }
 }

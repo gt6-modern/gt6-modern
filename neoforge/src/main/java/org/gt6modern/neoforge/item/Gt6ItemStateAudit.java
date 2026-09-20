@@ -31,6 +31,8 @@ public final class Gt6ItemStateAudit {
         "Standalone BlockItems are stateless; placed behavior belongs to the block or its future subsystem owner.";
     private static final String BUMBLE_RATIONALE =
         "Species, scan state and genes are namespaced Data Components on the ItemStack.";
+    private static final String SELECTOR_RATIONALE =
+        "The registry owns Selector Tag identity; selector_configuration owns its legacy 0..24 setting.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
 
     private Gt6ItemStateAudit() {
@@ -161,6 +163,11 @@ public final class Gt6ItemStateAudit {
             new ItemStateDeclaration(id, ItemStateOwnership.STATELESS_BLOCK, CATALOG_BLOCK_RATIONALE)
         ));
         declarations.add(new ItemStateDeclaration(
+            org.gt6modern.neoforge.registration.BasaltBrickContent.ID,
+            ItemStateOwnership.STATELESS_BLOCK,
+            "Source basalt BRICK3 is carried by its independent registry ID; it has no per-item state."
+        ));
+        declarations.add(new ItemStateDeclaration(
             Gt6Blocks.KINETIC_CRUSHER_ID,
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,
             MACHINE_RATIONALE
@@ -186,6 +193,11 @@ public final class Gt6ItemStateAudit {
             ATTACHMENT_RATIONALE
         ));
         declarations.add(new ItemStateDeclaration(
+            Gt6Items.SELECTOR_TAG_ID,
+            ItemStateOwnership.ITEM_OWNED,
+            SELECTOR_RATIONALE
+        ));
+        declarations.add(new ItemStateDeclaration(
             Gt6Items.ITEM_FILTER_COVER_ID,
             ItemStateOwnership.STATELESS_ATTACHMENT,
             ATTACHMENT_RATIONALE
@@ -204,6 +216,13 @@ public final class Gt6ItemStateAudit {
             Gt6Items.SHUTTER_COVER_ID,
             ItemStateOwnership.STATELESS_ATTACHMENT,
             ATTACHMENT_RATIONALE
+        ));
+        // G03: the Prospector carries only vanilla durability state; probing
+        // is a stateless server-side action.
+        declarations.add(new ItemStateDeclaration(
+            Gt6Items.PROSPECTOR_ID,
+            ItemStateOwnership.VANILLA_DURABILITY,
+            "The Prospector's durability bar is vanilla item durability; probing is stateless."
         ));
         // G03: the Prospector carries only vanilla durability state; probing
         // is a stateless server-side action.

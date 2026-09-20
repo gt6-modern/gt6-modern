@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "formDefinitionCount": 452,
-  "materialFormVariantCount": 78669,
+  "materialFormVariantCount": 78682,
   "standaloneItemCount": 1397,
-  "standaloneBlockCount": 101,
+  "standaloneBlockCount": 111,
   "semantics": "Material/form availability is evaluated from pinned MT factory/property capabilities, exact OP conditions, force lists and blacklists, plus narrowly reviewed call-site additions; it is not a Cartesian product.",
   "variantRepresentation": {
     "runtimeIdentity": "One form container plus a stable namespaced material Data Component; no numeric ordinals and no registry Cartesian product.",
@@ -4475,13 +4475,17 @@
       "category": "Andesite Ores",
       "preMaterial": "Andesite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 61,
@@ -4496,13 +4500,17 @@
       "category": "Basalt Ores",
       "preMaterial": "Basalt ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 97,
@@ -4517,12 +4525,16 @@
       "category": "Bedrock Ores",
       "preMaterial": "Bedrock ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
-        "BLOCK_BASED"
+        "BLOCK_BASED",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 121,
@@ -4537,13 +4549,17 @@
       "category": "Betweenstone Ores",
       "preMaterial": "Betweenstone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 93,
@@ -4558,13 +4574,17 @@
       "category": "Black Granite Ores",
       "preMaterial": "Granite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 57,
@@ -4579,13 +4599,17 @@
       "category": "Blackstone Ores",
       "preMaterial": "Blackstone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 64,
@@ -4600,13 +4624,17 @@
       "category": "Blue Schist Ores",
       "preMaterial": "Schist ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 104,
@@ -4621,13 +4649,17 @@
       "category": "Callisto Ores",
       "preMaterial": "Callisto ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 77,
@@ -4642,13 +4674,17 @@
       "category": "Ceres Ores",
       "preMaterial": "Ceres ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 72,
@@ -4663,13 +4699,17 @@
       "category": "Dark Prismarine Ores",
       "preMaterial": "Prismarine ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 109,
@@ -4684,13 +4724,17 @@
       "category": "Deadrock Ores",
       "preMaterial": "Deadrock ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 92,
@@ -4705,13 +4749,17 @@
       "category": "Deepslate Ores",
       "preMaterial": "Deepslate ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 63,
@@ -4726,13 +4774,17 @@
       "category": "Deimos Ores",
       "preMaterial": "Deimos ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 69,
@@ -4747,13 +4799,17 @@
       "category": "Dense Ores",
       "preMaterial": "Dense ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DENSE_ORE"
+        "DENSE_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 124,
@@ -4768,13 +4824,17 @@
       "category": "Diorite Ores",
       "preMaterial": "Diorite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 62,
@@ -4789,13 +4849,17 @@
       "category": "End Ores",
       "preMaterial": "End ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DENSE_ORE"
+        "DENSE_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 125,
@@ -4810,13 +4874,17 @@
       "category": "Endstone Ores",
       "preMaterial": "End ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 113,
@@ -4831,13 +4899,17 @@
       "category": "Eris Ores",
       "preMaterial": "Eris ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 88,
@@ -4852,13 +4924,17 @@
       "category": "Europa Ores",
       "preMaterial": "Europa ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 75,
@@ -4873,13 +4949,17 @@
       "category": "Ganymede Ores",
       "preMaterial": "Ganymede ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 76,
@@ -4894,13 +4974,17 @@
       "category": "Gneiss Ores",
       "preMaterial": "Gneiss ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 107,
@@ -4915,13 +4999,17 @@
       "category": "Gravel Ores",
       "preMaterial": "Gravel ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DUST_ORE"
+        "DUST_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 115,
@@ -4936,13 +5024,17 @@
       "category": "Gray Schist Ores",
       "preMaterial": "Schist ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 106,
@@ -4957,13 +5049,17 @@
       "category": "Green Schist Ores",
       "preMaterial": "Schist ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 103,
@@ -4978,13 +5074,17 @@
       "category": "Holystone Ores",
       "preMaterial": "Holystone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 90,
@@ -4999,13 +5099,17 @@
       "category": "Iapetus Ores",
       "preMaterial": "Iapetus ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 82,
@@ -5020,13 +5124,17 @@
       "category": "Io Ores",
       "preMaterial": "Io ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 74,
@@ -5041,13 +5149,17 @@
       "category": "Jupiter Ores",
       "preMaterial": "Jupiter ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 73,
@@ -5062,13 +5174,17 @@
       "category": "Kepler22b Ores",
       "preMaterial": "Kepler22b ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 89,
@@ -5083,13 +5199,17 @@
       "category": "Kimberlite Ores",
       "preMaterial": "Kimberlite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 110,
@@ -5104,13 +5224,17 @@
       "category": "Komatiite Ores",
       "preMaterial": "Komatiite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 96,
@@ -5125,13 +5249,17 @@
       "category": "Light Prismarine Ores",
       "preMaterial": "Prismarine ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 108,
@@ -5146,13 +5274,17 @@
       "category": "Limestone Ores",
       "preMaterial": "Limestone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 99,
@@ -5167,13 +5299,17 @@
       "category": "Livingrock Ores",
       "preMaterial": "Livingrock ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 91,
@@ -5188,13 +5324,17 @@
       "category": "Marble Ores",
       "preMaterial": "Marble ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 98,
@@ -5209,13 +5349,17 @@
       "category": "Mars Ores",
       "preMaterial": "Mars ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 66,
@@ -5230,13 +5374,17 @@
       "category": "Mercury Ores",
       "preMaterial": "Mercury ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 71,
@@ -5251,13 +5399,17 @@
       "category": "Moon Ores",
       "preMaterial": "Moon ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 65,
@@ -5272,13 +5424,17 @@
       "category": "Mud Ores",
       "preMaterial": "Mud ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DUST_ORE"
+        "DUST_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 119,
@@ -5293,13 +5449,17 @@
       "category": "Neptune Ores",
       "preMaterial": "Neptune ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 85,
@@ -5314,13 +5474,17 @@
       "category": "Nether Ores",
       "preMaterial": "Nether ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DENSE_ORE"
+        "DENSE_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 123,
@@ -5335,13 +5499,17 @@
       "category": "Netherrack Ores",
       "preMaterial": "Nether ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 112,
@@ -5356,11 +5524,16 @@
       "category": "Normal Ores",
       "preMaterial": "Normal ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
-      "tags": [],
+      "tags": [
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
+      ],
       "source": {
         "line": 129,
         "evidence": "oreNormal                   = create(\"oreNormal\"                    , \"Normal Ores\"                     , \"Normal \"                         , \" Ore\").setOreStats(   U2).add(                         ).aspects(TC.TERRA      , 1), // Prefix of TFC"
@@ -5374,13 +5547,17 @@
       "category": "Oberon Ores",
       "preMaterial": "Oberon ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 81,
@@ -5395,13 +5572,17 @@
       "category": "Phobos Ores",
       "preMaterial": "Phobos ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 68,
@@ -5416,13 +5597,17 @@
       "category": "Pink Schist Ores",
       "preMaterial": "Schist ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 105,
@@ -5437,13 +5622,17 @@
       "category": "Pitstone Ores",
       "preMaterial": "Pitstone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 94,
@@ -5458,13 +5647,17 @@
       "category": "Pluto Ores",
       "preMaterial": "Pluto ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 87,
@@ -5479,12 +5672,16 @@
       "category": "Poor Ores",
       "preMaterial": "Poor ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
-        "BLOCK_BASED"
+        "BLOCK_BASED",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 131,
@@ -5499,13 +5696,17 @@
       "category": "Quartzite Ores",
       "preMaterial": "Quartzite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 111,
@@ -5520,12 +5721,16 @@
       "category": "Raw Ores",
       "preMaterial": "Raw ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 133,
@@ -5540,13 +5745,17 @@
       "category": "Red Sand Ores",
       "preMaterial": "Sand ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DUST_ORE"
+        "DUST_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 117,
@@ -5561,13 +5770,17 @@
       "category": "Red Granite Ores",
       "preMaterial": "Granite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 58,
@@ -5582,13 +5795,17 @@
       "category": "Rhea Ores",
       "preMaterial": "Rhea ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 79,
@@ -5603,11 +5820,16 @@
       "category": "Rich Ores",
       "preMaterial": "Rich ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
-      "tags": [],
+      "tags": [
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
+      ],
       "source": {
         "line": 128,
         "evidence": "oreRich                     = create(\"oreRich\"                      , \"Rich Ores\"                       , \"Rich \"                           , \" Ore\").setOreStats(   U ).add(                         ).aspects(TC.TERRA      , 1), // Prefix of TFC"
@@ -5621,13 +5843,17 @@
       "category": "Sand Ores",
       "preMaterial": "Sand ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DUST_ORE"
+        "DUST_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 118,
@@ -5642,13 +5868,17 @@
       "category": "Sandstone Ores",
       "preMaterial": "Sandstone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 114,
@@ -5663,13 +5893,17 @@
       "category": "Saturn Ores",
       "preMaterial": "Saturn ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 78,
@@ -5684,13 +5918,17 @@
       "category": "Shale Ores",
       "preMaterial": "Shale ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 101,
@@ -5705,13 +5943,17 @@
       "category": "Siltstone Ores",
       "preMaterial": "Siltstone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 100,
@@ -5726,13 +5968,17 @@
       "category": "Slate Ores",
       "preMaterial": "Slate ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 102,
@@ -5747,11 +5993,16 @@
       "category": "Small Ores",
       "preMaterial": "Small ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
-      "tags": [],
+      "tags": [
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
+      ],
       "source": {
         "line": 130,
         "evidence": "oreSmall                    = create(\"oreSmall\"                     , \"Small Ores\"                      , \"Small \"                          , \" Ore\").setOreStats(   U3).add(                         ).aspects(TC.TERRA      , 1), // Prefix of TFC."
@@ -5765,13 +6016,17 @@
       "category": "Space Ores",
       "preMaterial": "Space ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 67,
@@ -5786,13 +6041,17 @@
       "category": "Strange Sand Ores",
       "preMaterial": "Strange Sand ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "DUST_ORE"
+        "DUST_ORE",
+        "MATERIAL_BASED",
+        "ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 116,
@@ -5807,13 +6066,17 @@
       "category": "Titan Ores",
       "preMaterial": "Titan ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 80,
@@ -5828,13 +6091,17 @@
       "category": "Titania Ores",
       "preMaterial": "Titania ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 84,
@@ -5849,13 +6116,17 @@
       "category": "Triton Ores",
       "preMaterial": "Triton ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 86,
@@ -5870,13 +6141,17 @@
       "category": "Umberstone Ores",
       "preMaterial": "Umberstone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 95,
@@ -5891,13 +6166,17 @@
       "category": "Uranus Ores",
       "preMaterial": "Uranus ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 83,
@@ -5912,13 +6191,17 @@
       "category": "Granite Ores",
       "preMaterial": "Granite ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 60,
@@ -5933,13 +6216,17 @@
       "category": "Stone Ores",
       "preMaterial": "Stone ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 59,
@@ -5954,13 +6241,17 @@
       "category": "Venus Ores",
       "preMaterial": "Venus ",
       "postMaterial": " Ore",
-      "condition": "",
-      "amountExpression": "",
+      "condition": "ORES",
+      "amountExpression": "-1",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
         "BLOCK_BASED",
-        "STANDARD_ORE"
+        "MATERIAL_BASED",
+        "ORE",
+        "STANDARD_ORE",
+        "TOOLTIP_ENCHANTS",
+        "UNIFICATABLE"
       ],
       "source": {
         "line": 70,
@@ -20866,7 +21157,7 @@
     },
     {
       "materialId": "gt6modern:blue_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -20880,6 +21171,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -26603,7 +26895,7 @@
     },
     {
       "materialId": "gt6modern:coal",
-      "variantCount": 75,
+      "variantCount": 77,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -26616,6 +26908,7 @@
         "block_ingot",
         "block_plate",
         "block_plate_gem",
+        "block_raw",
         "block_solid",
         "bolt",
         "bullet_gt_large",
@@ -26656,6 +26949,7 @@
         "ingot",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -43756,7 +44050,7 @@
     },
     {
       "materialId": "gt6modern:green_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -43770,6 +44064,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -50453,7 +50748,7 @@
     },
     {
       "materialId": "gt6modern:iron",
-      "variantCount": 135,
+      "variantCount": 136,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -50515,6 +50810,7 @@
         "minecart_wheels",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -53344,7 +53640,7 @@
     },
     {
       "materialId": "gt6modern:lignite",
-      "variantCount": 76,
+      "variantCount": 78,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -53357,6 +53653,7 @@
         "block_ingot",
         "block_plate",
         "block_plate_gem",
+        "block_raw",
         "block_solid",
         "bolt",
         "bullet_gt_large",
@@ -53398,6 +53695,7 @@
         "ingot",
         "nugget",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -64628,7 +64926,7 @@
     },
     {
       "materialId": "gt6modern:oil_shale",
-      "variantCount": 34,
+      "variantCount": 35,
       "formPaths": [
         "block_dust",
         "chemtube",
@@ -64651,6 +64949,7 @@
         "dust_small",
         "dust_tiny",
         "ore",
+        "ore_raw",
         "oreberry",
         "orebush",
         "pebbles",
@@ -65249,7 +65548,7 @@
     },
     {
       "materialId": "gt6modern:orange_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -65263,6 +65562,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -71679,7 +71979,7 @@
     },
     {
       "materialId": "gt6modern:purple_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -71693,6 +71993,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -75689,7 +75990,7 @@
     },
     {
       "materialId": "gt6modern:ruby",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -75703,6 +76004,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -76590,7 +76892,7 @@
     },
     {
       "materialId": "gt6modern:sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -76604,6 +76906,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -95851,7 +96154,7 @@
     },
     {
       "materialId": "gt6modern:yellow_sapphire",
-      "variantCount": 126,
+      "variantCount": 127,
       "formPaths": [
         "armor",
         "armor_boots",
@@ -95865,6 +96168,7 @@
         "block_gem",
         "block_plate_gem",
         "bolt",
+        "boule_gt",
         "bullet_gt_large",
         "bullet_gt_medium",
         "bullet_gt_small",
@@ -96948,6 +97252,13 @@
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     },
     {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:blue_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L698 and L704 emit Blue Sapphire boules."
+    },
+    {
       "batchId": "t127g-w-i3c-nether-crystals",
       "materialId": "gt6modern:chalcopyrite",
       "formPath": "ore_raw",
@@ -96960,6 +97271,20 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:coal",
+      "formPath": "block_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "OP.blockRaw delegates availability to OP.oreRaw, and Loader_PrefixBlocks registers the corresponding PrefixBlock carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:coal",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.coal() includes G_GEM_ORES; OP.oreRaw uses the ORES condition, and Loader_Items registers its PrefixItem carrier for this source Coke Oven input."
     },
     {
       "batchId": "t127g-w-i3c-nether-crystals",
@@ -96976,11 +97301,39 @@
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     },
     {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:green_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L695 and L701 emit Green Sapphire boules."
+    },
+    {
+      "batchId": "e04-smeltery-source-carrier",
+      "materialId": "gt6modern:iron",
+      "formPath": "ore_raw",
+      "obtainability": "E04_SMELTERY_SOURCE",
+      "reason": "MT.java L414 gives MT.Fe G_INGOT_MACHINE_ORES; OP.java L133 gates oreRaw on ORES, Loader_Items.java L100 registers its PrefixItem, and LoaderUnificationTargets.java L1181 records the optional EtFu raw_ore target. This finite carrier does not claim a minecraft:raw_iron alias."
+    },
+    {
       "batchId": "t127g-w-i3c-nether-crystals",
       "materialId": "gt6modern:kesterite",
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:lignite",
+      "formPath": "block_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "OP.blockRaw delegates availability to OP.oreRaw, and Loader_PrefixBlocks registers the corresponding PrefixBlock carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:lignite",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.lignite() includes G_GEM_ORES; OP.oreRaw uses the ORES condition, and Loader_Items registers its PrefixItem carrier for this source Coke Oven input."
     },
     {
       "batchId": "t127g-w-f1-surface-rocks",
@@ -96997,11 +97350,46 @@
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
     },
     {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:oil_shale",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.Oilshale routes through oredustcent to oredust and its G_DUST_ORES properties; OP.oreRaw uses the ORES condition and Loader_Items registers the PrefixItem carrier."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:orange_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L697 and L703 emit Orange Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:purple_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L699 and L705 emit Purple Sapphire boules."
+    },
+    {
       "batchId": "t127g-w-i3c-nether-crystals",
       "materialId": "gt6modern:pyrite",
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:ruby",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L700 and L706 emit Ruby boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L692-L693 emits Sapphire boules."
     },
     {
       "batchId": "t127g-w-i3c-nether-crystals",
@@ -97030,6 +97418,13 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:yellow_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L696 and L702 emit Yellow Sapphire boules."
     }
   ],
   "standaloneItems": [
@@ -106577,8 +106972,8 @@
       "zhCn": "GT6工具：Bronze Compound",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 64,
@@ -106593,8 +106988,8 @@
       "zhCn": "GT6工具：Brass Compound",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 65,
@@ -108593,8 +108988,8 @@
       "zhCn": "GT6工具：Bismuth Bronze Compound",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 66,
@@ -111345,8 +111740,8 @@
       "zhCn": "GT6工具：Arsenic Copper Compound",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 67,
@@ -111521,8 +111916,8 @@
       "zhCn": "GT6工具：Arsenic Bronze Compound",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 68,
@@ -111793,8 +112188,8 @@
       "zhCn": "GT6工具：Stone Generator Module",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 421,
@@ -111809,8 +112204,8 @@
       "zhCn": "GT6工具：Basalt Generator Module",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 422,
@@ -111825,8 +112220,8 @@
       "zhCn": "GT6工具：Blackstone Generator Module",
       "family": "RANDOM_TOOL",
       "obtainability": "DEFERRED_RECIPE",
-      "stateOwnership": "VANILLA_DURABILITY",
-      "stackSize": 1,
+      "stateOwnership": "STATELESS_STANDALONE",
+      "stackSize": 64,
       "commonTag": "gt6modern:standalone/random_tool",
       "source": {
         "line": 423,
@@ -119403,6 +119798,21 @@
       }
     },
     {
+      "sourceEntryKey": "blocks/gt.block.asphalt-48986bd293ba3d93/slab.0",
+      "registryId": "gt6modern:asphalt_slab",
+      "legacyIdentity": "gt.block.asphalt.slab.0",
+      "enUs": "Asphalt Slab",
+      "zhCn": "沥青台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockAsphalt; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
       "sourceEntryKey": "blocks/gt.block.bale.crop-d80d6f2a5cc5b64d",
       "registryId": "gt6modern:bale_crop",
       "legacyIdentity": "gt.block.bale.crop",
@@ -119733,6 +120143,21 @@
       }
     },
     {
+      "sourceEntryKey": "blocks/gt.block.cfoam-c1377282678a7535/slab.0",
+      "registryId": "gt6modern:cfoam_slab",
+      "legacyIdentity": "gt.block.cfoam.slab.0",
+      "enUs": "Cfoam Slab",
+      "zhCn": "建筑泡沫台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockCFoam; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
       "sourceEntryKey": "blocks/gt.block.concrete-623e5683afd39844",
       "registryId": "gt6modern:concrete",
       "legacyIdentity": "gt.block.concrete",
@@ -119760,6 +120185,36 @@
       "source": {
         "line": 67,
         "evidence": "VISUALLY_OPAQUE_BLOCKS.add(BlocksGT.ConcreteReinforced = new BlockConcreteReinforced (\"gt.block.concrete.reinforced\"));"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.concrete.reinforced-68a232915093b2c8/slab.0",
+      "registryId": "gt6modern:concrete_reinforced_slab",
+      "legacyIdentity": "gt.block.concrete.reinforced.slab.0",
+      "enUs": "Concrete Reinforced Slab",
+      "zhCn": "钢筋混凝土台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockConcreteReinforced; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.concrete-623e5683afd39844/slab.0",
+      "registryId": "gt6modern:concrete_slab",
+      "legacyIdentity": "gt.block.concrete.slab.0",
+      "enUs": "Concrete Slab",
+      "zhCn": "混凝土台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockConcrete; source canonical .slab.0 item; color and six world-side variants share that identity"
       }
     },
     {
@@ -119940,6 +120395,36 @@
       "source": {
         "line": 73,
         "evidence": "BlocksGT.GlowGlass = new BlockGlassGlow (\"gt.block.glass.glow\");"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.glass.glow-75642d649fe1d92a/slab.0",
+      "registryId": "gt6modern:glass_glow_slab",
+      "legacyIdentity": "gt.block.glass.glow.slab.0",
+      "enUs": "Glass Glow Slab",
+      "zhCn": "发光玻璃台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockGlassGlow; source canonical .slab.0 item; color and six world-side variants share that identity"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.glass-e43e49a3b34ddbf7/slab.0",
+      "registryId": "gt6modern:glass_slab",
+      "legacyIdentity": "gt.block.glass.slab.0",
+      "enUs": "Glass Slab",
+      "zhCn": "玻璃台阶",
+      "family": "BUILDING",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/building",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockGlassClear; source canonical .slab.0 item; color and six world-side variants share that identity"
       }
     },
     {
@@ -120228,6 +120713,36 @@
       }
     },
     {
+      "sourceEntryKey": "blocks/gt.block.planks2.fireproof-e29da3fc34dbd81b/slab.0",
+      "registryId": "gt6modern:planks2_fireproof_slab",
+      "legacyIdentity": "gt.block.planks2.fireproof.slab.0",
+      "enUs": "Fireproof Blue Spruce Slab",
+      "zhCn": "防火蓝云杉台阶",
+      "family": "WORLD_CONTENT",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/world_content",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockTreePlanks2FireProof; source canonical .slab.0 item; six world-side variants share that drop identity"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.planks2-9dd3537fe56bc7cf/slab.0",
+      "registryId": "gt6modern:planks2_slab",
+      "legacyIdentity": "gt.block.planks2.slab.0",
+      "enUs": "Blue Spruce Slab",
+      "zhCn": "蓝云杉台阶",
+      "family": "WORLD_CONTENT",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/world_content",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockTreePlanks2; source canonical .slab.0 item; six world-side variants share that drop identity"
+      }
+    },
+    {
       "sourceEntryKey": "blocks/gt.block.planks.fireproof-5ecc610ad6dbd3f9",
       "registryId": "gt6modern:planks_fireproof",
       "legacyIdentity": "gt.block.planks.fireproof",
@@ -120240,6 +120755,36 @@
       "source": {
         "line": 63,
         "evidence": "VISUALLY_OPAQUE_BLOCKS.add(BlocksGT.PlanksFireProof = new BlockTreePlanksFireProof (\"gt.block.planks.fireproof\"));"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.planks.fireproof-5ecc610ad6dbd3f9/slab.0",
+      "registryId": "gt6modern:planks_fireproof_slab",
+      "legacyIdentity": "gt.block.planks.fireproof.slab.0",
+      "enUs": "Fireproof Wood Slab",
+      "zhCn": "防火木台阶",
+      "family": "WORLD_CONTENT",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/world_content",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockTreePlanksFireProof; source canonical .slab.0 item; six world-side variants share that drop identity"
+      }
+    },
+    {
+      "sourceEntryKey": "blocks/gt.block.planks-373f489cb58a33d1/slab.0",
+      "registryId": "gt6modern:planks_slab",
+      "legacyIdentity": "gt.block.planks.slab.0",
+      "enUs": "Wood Slab",
+      "zhCn": "木台阶",
+      "family": "WORLD_CONTENT",
+      "obtainability": "DEFERRED_RECIPE",
+      "stateOwnership": "BLOCK_STATE_OWNED",
+      "commonTag": "gt6modern:blocks/world_content",
+      "source": {
+        "line": 75,
+        "evidence": "src/main/java/gregapi/block/metatype/BlockMetaType.java L75 makeSlab(SIDE_DOWN,this), inherited by BlockTreePlanks; source canonical .slab.0 item; six world-side variants share that drop identity"
       }
     },
     {

@@ -100,6 +100,97 @@
       "formPath": "ore_raw",
       "obtainability": "T127G_W_I3C_WORLDGEN",
       "reason": "BlockCrystalOres.java L68-L76 emits exactly two component-backed OP.oreRaw stacks for each crystal material."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:coal",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.coal() includes G_GEM_ORES; OP.oreRaw uses the ORES condition, and Loader_Items registers its PrefixItem carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:coal",
+      "formPath": "block_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "OP.blockRaw delegates availability to OP.oreRaw, and Loader_PrefixBlocks registers the corresponding PrefixBlock carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:lignite",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.lignite() includes G_GEM_ORES; OP.oreRaw uses the ORES condition, and Loader_Items registers its PrefixItem carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:lignite",
+      "formPath": "block_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "OP.blockRaw delegates availability to OP.oreRaw, and Loader_PrefixBlocks registers the corresponding PrefixBlock carrier for this source Coke Oven input."
+    },
+    {
+      "batchId": "f04-coke-oven-source-carriers",
+      "materialId": "gt6modern:oil_shale",
+      "formPath": "ore_raw",
+      "obtainability": "F04_COKE_OVEN_SOURCE",
+      "reason": "MT.Oilshale routes through oredustcent to oredust and its G_DUST_ORES properties; OP.oreRaw uses the ORES condition and Loader_Items registers the PrefixItem carrier."
+    },
+    {
+      "batchId": "e04-smeltery-source-carrier",
+      "materialId": "gt6modern:iron",
+      "formPath": "ore_raw",
+      "obtainability": "E04_SMELTERY_SOURCE",
+      "reason": "MT.java L414 gives MT.Fe G_INGOT_MACHINE_ORES; OP.java L133 gates oreRaw on ORES, Loader_Items.java L100 registers its PrefixItem, and LoaderUnificationTargets.java L1181 records the optional EtFu raw_ore target. This finite carrier does not claim a minecraft:raw_iron alias."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L692-L693 emits Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:green_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L695 and L701 emit Green Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:yellow_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L696 and L702 emit Yellow Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:orange_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L697 and L703 emit Orange Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:blue_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L698 and L704 emit Blue Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:purple_sapphire",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L699 and L705 emit Purple Sapphire boules."
+    },
+    {
+      "batchId": "f04-late-crystallisation-boules",
+      "materialId": "gt6modern:ruby",
+      "formPath": "boule_gt",
+      "obtainability": "F04_OTHER_CRYSTALLISATION_SOURCE",
+      "reason": "OP.java L624 force-generates OP.bouleGt for every ANY.Sapphire member; Loader_Recipes_Other.java L700 and L706 emit Ruby boules."
     }
   ]
 }

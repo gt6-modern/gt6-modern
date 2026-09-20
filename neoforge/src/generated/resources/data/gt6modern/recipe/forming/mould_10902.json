@@ -1,0 +1,41 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_plate_tiny"
+      }
+    },
+    "O": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_10900"
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "s": {
+      "tool": "craftingToolSaw"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " Bf",
+    "BOB",
+    " Bs"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_10902"
+  },
+  "source": {
+    "legacyLines": "375",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L375#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

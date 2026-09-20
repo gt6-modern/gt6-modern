@@ -43,8 +43,10 @@ public final class RecipeEnergyBinding {
     public static Set<String> acceptedLegacyUnitCodes(MachineCatalog catalog, RecipeMapId recipeMapId) {
         Objects.requireNonNull(catalog, "catalog");
         Objects.requireNonNull(recipeMapId, "recipeMapId");
+        String catalogPath = recipeMapId.equals(StarterRecipeMaps.COKE_OVEN)
+            ? "cokeoven" : recipeMapId.value().path();
         String catalogMapId = recipeMapId.value().namespace() + ":" + CATALOG_RECIPE_MAP_PREFIX
-            + recipeMapId.value().path();
+            + catalogPath;
         Set<String> codes = new TreeSet<>();
         catalog.entries().forEach(entry -> {
             if (catalogMapId.equals(entry.recipeMapId()) && !entry.energyAccepted().isBlank()) {
@@ -99,6 +101,7 @@ public final class RecipeEnergyBinding {
         codes.put(StarterEnergyTypes.KINETIC_PUSH, "KU");
         codes.put(StarterEnergyTypes.ELECTRICITY, "EU");
         codes.put(StarterEnergyTypes.HEAT, "HU");
+        codes.put(StarterEnergyTypes.CRYO, "CU");
         return Map.copyOf(codes);
     }
 }

@@ -23,6 +23,11 @@ public final class Gt6RecipeSerializers {
     private Gt6RecipeSerializers() {
     }
 
+    public static final Supplier<RecipeSerializer<SourceCraftingRecipe>> SOURCE_CRAFTING =
+        SERIALIZERS.register("source_crafting", SourceCraftingRecipe.Serializer::new);
+    public static final Supplier<RecipeSerializer<SourceShapelessRecipe>> SOURCE_SHAPELESS =
+        SERIALIZERS.register("source_shapeless", SourceShapelessRecipe.Serializer::new);
+
     public static void register(IEventBus modEventBus) {
         SERIALIZERS.register(modEventBus);
     }

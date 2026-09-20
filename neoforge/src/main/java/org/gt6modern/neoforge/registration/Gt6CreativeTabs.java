@@ -59,7 +59,11 @@ public final class Gt6CreativeTabs {
                 accept(Gt6Items.BRONZE_FLUID_PIPE, added, output);
                 accept(Gt6Items.BRASS_ITEM_PIPE, added, output);
                 accept(Gt6Items.REDSTONE_EMITTER_COVER, added, output);
+
                 accept(Gt6Items.PROSPECTOR, added, output);
+
+                accept(Gt6Items.SELECTOR_TAG, added, output);
+
                 accept(Gt6Items.ITEM_FILTER_COVER, added, output);
                 accept(Gt6Items.FLUID_FILTER_COVER, added, output);
                 accept(Gt6Items.COVER_CONTROLLER, added, output);

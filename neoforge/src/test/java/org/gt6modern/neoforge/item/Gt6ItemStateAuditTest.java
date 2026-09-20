@@ -47,7 +47,6 @@ class Gt6ItemStateAuditTest {
         assertEquals(registered, declared);
         assertEquals(declared.size(), Gt6ItemStateAudit.declarations().size(), "No duplicate state ownership");
 
-
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(
             declaration -> declaration.ownership().customDataComponentRequired()
         ));
@@ -66,21 +65,46 @@ class Gt6ItemStateAuditTest {
             .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
-        // P12-G08 S4: +2 Bumbliary machine BlockItems.
-        assertEquals(1_358, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
-        assertEquals(6, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
+        assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
-        // G03: +1 Prospector item (vanilla durability).
-        assertEquals(504, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        // G03: +1 Prospector item (vanilla durability). Main additionally reclassified
+        // eight random-tool carriers as stateless (503 - 8 + 1).
+        assertEquals(503 - 8 + 1, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
-        // P12-G08 S4: +20 comb product items.
-        assertEquals(608, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
-        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size(), counts.get(ItemStateOwnership.STATELESS_BLOCK));
+        assertEquals(588 + 8, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        // Four wood slabs plus the six reviewed world-material slabs are
+        // catalog BlockItems. Basalt bricks use their independent BlockItem.
+        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1,
+            counts.get(ItemStateOwnership.STATELESS_BLOCK));
         assertEquals(2, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
+        for (int suffix : new int[] {0, 1, 2, 3, 4, 6000, 6001, 6002}) {
+            var id = net.minecraft.resources.ResourceLocation.parse(
+                "gt6modern:standalone_multi_item_random_tools_" + suffix
+            );
+            var declaration = Gt6ItemStateAudit.declarations().stream()
+                .filter(candidate -> candidate.itemId().equals(id))
+                .findFirst()
+                .orElseThrow();
+            assertEquals(ItemStateOwnership.STATELESS_STANDALONE,
+                declaration.ownership(), id.toString());
+        }
+        for (String path : new String[] {
+            "planks_slab", "planks_fireproof_slab",
+            "planks2_slab", "planks2_fireproof_slab"
+        }) {
+            var id = net.minecraft.resources.ResourceLocation.parse("gt6modern:" + path);
+            var declaration = Gt6ItemStateAudit.declarations().stream()
+                .filter(candidate -> candidate.itemId().equals(id))
+                .findFirst()
+                .orElseThrow();
+            assertEquals(ItemStateOwnership.STATELESS_BLOCK,
+                declaration.ownership(), id.toString());
+        }
     }
 
     @Test

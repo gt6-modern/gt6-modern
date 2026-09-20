@@ -5,10 +5,6 @@ set -Eeuo pipefail
 script_directory="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repository_root="$(cd -- "$script_directory/.." && pwd)"
 visual_root="$repository_root/neoforge/build/visual-qa"
-# ISSUE-188: shared lane boilerplate (log/fail/rcon).
-GT6_LANE_SCRIPT_DIRECTORY="$script_directory"
-GT6_LANE_LABEL='visual QA'
-source "$script_directory/lane-common.sh"
 client_directory="$visual_root/client"
 screenshot_directory="$visual_root/screenshots"
 report_directory="$visual_root/report"
@@ -22,12 +18,13 @@ xvfb_pid=''
 openbox_pid=''
 
 rcon() {
-    gt6_lane_rcon "$rcon_host" "$rcon_port" "$rcon_password" "$1"
+    perl "$script_directory/rcon.pl" \
+        "$rcon_host" "$rcon_port" "$rcon_password" "$1"
 }
 
 fail() {
-    # The visual lane treats every failure as fatal.
-    gt6_lane_fail "$*" || exit 1
+    printf '[GT6 visual QA] ERROR: %s\n' "$*" >&2
+    exit 1
 }
 
 cleanup() {
@@ -39,8 +36,10 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# ISSUE-188: the former "Unsafe visual QA directory" case was always true —
-# visual_root is composed from repository_root, never user input.
+case "$visual_root" in
+    "$repository_root"/neoforge/build/visual-qa) ;;
+    *) fail "Unsafe visual QA directory: $visual_root" ;;
+esac
 rm -rf -- "$visual_root"
 mkdir -p "$client_directory" "$screenshot_directory" "$report_directory"
 if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then

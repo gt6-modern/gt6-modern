@@ -1,0 +1,23 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 125,
+      "fluid": "gt6modern:potion_lemonade"
+    },
+    {
+      "amount_mb": 125,
+      "fluid": "gt6modern:binnie_vodka"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:potion_leninade"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer",
+  "selector": 0
+}

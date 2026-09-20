@@ -143,7 +143,8 @@ public final class ProgressionReachabilityChecker {
             String kind = batch.has("kind") ? batch.get("kind").getAsString() : null;
             boolean hasAny = !readArray(batch, "recipes").isEmpty()
                 || !readArray(batch, "fluidRecipes").isEmpty()
-                || !readArray(batch, "generalizedRecipes").isEmpty();
+                || !readArray(batch, "generalizedRecipes").isEmpty()
+                || !readArray(batch, "universalRecipes").isEmpty();
             if ("handler-rules".equals(kind)) {
                 if (hasAny) {
                     throw new IllegalStateException(
@@ -184,6 +185,8 @@ public final class ProgressionReachabilityChecker {
                     recipes.add(fluidRecipe(e.getAsJsonObject(), batchId)));
                 case "generalized-recipes" -> readArray(batch, "generalizedRecipes").forEach(e ->
                     recipes.add(generalizedRecipe(e.getAsJsonObject(), batchId)));
+                case "universal-recipes" -> readArray(batch, "universalRecipes").forEach(e ->
+                    recipes.add(universalRecipe(e.getAsJsonObject(), batchId)));
                 default -> throw new IllegalStateException(
                     "Batch " + batchId + " has recipe arrays under unknown kind " + kind);
             }
@@ -261,6 +264,43 @@ public final class ProgressionReachabilityChecker {
             fluidList(recipe, "fluidOutputs"),
             provenance(recipe)
         );
+    }
+
+    private static GraphRecipe universalRecipe(JsonObject recipe, String batchId) {
+        List<ItemInput> itemInputs = new ArrayList<>();
+        for (var element : recipe.getAsJsonArray("itemInputs")) {
+            JsonObject input = element.getAsJsonObject();
+            itemInputs.add(new ItemInput(
+                universalItemNode(input.getAsJsonObject("selector")),
+                input.get("count").getAsLong()
+            ));
+        }
+        return new GraphRecipe(
+            recipe.get("modernId").getAsString(),
+            batchId,
+            List.copyOf(itemInputs),
+            fluidList(recipe, "fluidInputs"),
+            List.of(),
+            fluidList(recipe, "fluidOutputs"),
+            provenance(recipe)
+        );
+    }
+
+    private static String universalItemNode(JsonObject selector) {
+        return switch (selector.get("kind").getAsString()) {
+            case "item" -> "item:" + selector.get("id").getAsString();
+            case "catalog_material" -> {
+                String material = selector.get("material").getAsString();
+                int separator = material.indexOf(':');
+                if (separator >= 0) {
+                    material = material.substring(separator + 1);
+                }
+                yield "item:" + material + "/" + selector.get("formPath").getAsString();
+            }
+            default -> throw new IllegalStateException(
+                "Unsupported universal item selector kind " + selector.get("kind").getAsString()
+            );
+        };
     }
 
     /**

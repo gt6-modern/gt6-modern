@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 5,
+  "ingredient": {
+    "type": "neoforge:components",
+    "components": {
+      "gt6modern:material_id": "gt6modern:plutonium_241"
+    },
+    "items": "gt6modern:form_crushed_purified",
+    "strict": false
+  },
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:plutonium_241"
+    },
+    "count": 5,
+    "id": "gt6modern:form_chunk_gt"
+  }
+}
