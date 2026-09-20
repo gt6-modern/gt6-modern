@@ -97,7 +97,7 @@
 | ID | 能力与整包验收边界 | 当前状态 | 当前证据/剩余边界 |
 |---|---|---|---|
 | P12-H01 | 当前完整注册表的 blockstate/model/item model/lang 结构覆盖锁 | `COMPLETE_ON_MAIN` | PR #48 已合入；新增内容必须持续满足同一门禁 |
-| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `DELIVERED_PR` | PR #205开放；D152记录完整source family/form/fluid/bucket呈现，正式生成与实际客户端门已闭合，尚未进入main。用户审美验收保持独立。并行#203（agents-steam，6087a14fa）B0-C4独立批次证据保留于CLAIMS；其分支报告的剩余项不是本包的合并或验收结论 |
+| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `DELIVERED_PR` | PR #205开放；D152记录完整source family/form/fluid/bucket呈现，正式生成与实际客户端门已闭合；provenance 口径：SHA-256 已锁定 25/25 分层抽样验证一致（blob 级）；全量 logo/衍生品筛查与逐文件 hash 待 H02 载体整包验收补做；尚未进入main。用户审美验收保持独立。并行#203（agents-steam，6087a14fa）B0-C4独立批次证据保留于CLAIMS；其分支报告的剩余项不是本包的合并或验收结论 |
 | P12-H03 | 机器、多方块、运输、覆板的模型、状态、GUI、动画和声音 | `PARTIAL` | Crusher/Steam/Cover 有部分锁定；1,354 机器不能按单机器切任务 |
 | P12-H04 | 世界内容、植物、树、矿物、实体和环境视觉/声音 | `PARTIAL` | Glowtus、粘土等已有资产；需随 G02–G08 完整覆盖 |
 | P12-H05 | 全部玩家文本的 `en_us`/`zh_cn`、术语一致性、参数兼容和字体白名单 | `PARTIAL` | PR #49/#50/#54 已合入并清理材料术语；未来 E/F/G 内容及非材料文本仍需最终闭合；2026-09-09 补充：S3 form 术语批 PR #269（head d63a7e3f7 已 merge main）——308 个 form.* zh 模板值重写 + fail-closed chineseFormPattern + 回归测试；1,329 键（S1/S2）已随 #247 在 main；内部预审通过（键集相等 13,052、BMP 扫描通过），待双人外部审查 |
