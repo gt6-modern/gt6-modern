@@ -15,3 +15,6 @@ tmp_out_energy/
 .gradle-ci-home/
 .agent-teams/
 .tmp/
+# .superpowers/ 临时会话产物不入库；仅已跟踪的历史报告保留（docs/topics/REPO-HOUSEKEEPING.md）
+.superpowers/*
+!.superpowers/*.md
