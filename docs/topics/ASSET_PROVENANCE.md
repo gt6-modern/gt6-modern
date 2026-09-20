@@ -219,3 +219,36 @@ Open gaps that must be closed before this row set is fully verified:
 
 This appendix adds directory-level provenance for the H02 import; it does not
 supersede or restate the "Required record format" table above.
+
+## P12-H02 B1 provenance and license screen (2026-09-21)
+
+This closes review finding B1 on path/license and logo-scope grounds using blob
+evidence, not visual inspection.
+
+- PR205's initial H02 commit `7db43e2f4` modifies **14,089** texture files
+  (13,786 PNG, 303 `.mcmeta`).
+- Using the pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1` git tree
+  and path mapping, **13,785** of the imported PNGs are byte-identical to their
+  corresponding legacy source blobs.
+- The only imported file with no direct legacy mapping is the modern-generated
+  `block/fluid/source/molten_hsla.png`.
+- Every imported source path lies under
+  `src/main/resources/assets/gregtech/textures/**`.
+- The pinned source tree's explicitly CC BY-NC logo files are only
+  `src/main/resources/logos/logo_gt.png`, `logo_gt_gold.png`,
+  `logo_gt_platinum.png`, `logo_gt_pumpkin.png`, `logo_gt_silver.png` and
+  `logo_gt_white.png`. None of them was imported: the intersection of the
+  13,786 imported PNGs with these six logo blobs is **0**, and no H02 source
+  path contains a logo.
+
+Conclusion: per the pinned source's path/license boundary and this blob
+evidence, B1's license and logo scope is verified. `molten_hsla.png` is a
+modern-generated output and is not presented as CC0 source art.
+
+This is a provenance and license/logo-scope verification only. It is **not** a
+per-pixel visual acceptance and **not** a user aesthetic acceptance.
+
+The pending-license wording in the earlier 2026-09-11 directory-aggregation
+appendix is a historical checkpoint. This 2026-09-21 B1 section supersedes that
+status for the current PR head; the earlier evidence and its narrower claims are
+retained for audit history.

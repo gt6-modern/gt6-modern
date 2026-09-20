@@ -79,3 +79,29 @@ item/block families, `item/legacy/standalone`, `block/legacy/standalone`
 iconsets/fluids, `block/fluid/source`, the hazard armor equipment/item textures
 and stone_hosts, with explicit **待核实** rows for every file-level gap. This
 correction changes no decision record, no rendering code and no merge state.
+
+### Current-main integration follow-up (2026-09-21)
+
+Reconciliation only. Locally, `origin/main` `d591ca4a2` was merged into PR #205
+head `da1ce2d`; the automatic merge produced no code conflicts. In the merged
+tree the current-main/#203 presentation code is the sole owner of presentation,
+and H02 now retains only the pure resource carriers — it keeps no legacy H02
+presentation code layer that would duplicate the current-main path. This is a
+local merge/integration record, not a GitHub merge, and it is not user
+acceptance; the historical review snapshot and the PARTIAL / external-review /
+user-acceptance boundaries above remain unchanged.
+
+### B1 provenance follow-up (2026-09-21)
+
+Follow-up on review finding B1, scoped to pinned legacy paths and license
+boundaries. The initial H02 commit `7db43e2f4` carried 14,089 texture files —
+13,786 PNG plus 303 mcmeta. Of those PNGs, 13,785 are byte-for-byte identical to
+their corresponding source blobs in pinned legacy
+`3703e40308c8c030763fd6297dea8b210d2a77b1`; the only imported PNG not directly
+mapped to a legacy file is the modern-generated
+`block/fluid/source/molten_hsla.png`. The six explicitly CC BY-NC logo files all
+live under the legacy `src/main/resources/logos/`, were not imported, and the
+intersection between the imported PNGs and the logo blobs is 0. On the pinned
+source-path and license boundaries, the B1 scope is verified. This is a
+provenance verification result only — not a per-pixel visual acceptance and not
+a claim of user aesthetic acceptance.
