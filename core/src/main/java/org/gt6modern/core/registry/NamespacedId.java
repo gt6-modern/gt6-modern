@@ -2,6 +2,8 @@
 package org.gt6modern.core.registry;
 
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 /** A platform-neutral, persistable identifier with ResourceLocation-compatible syntax. */
@@ -9,6 +11,15 @@ public record NamespacedId(String namespace, String path)
         implements Comparable<NamespacedId> {
     private static final Pattern NAMESPACE = Pattern.compile("[a-z0-9_.-]+");
     private static final Pattern PATH = Pattern.compile("[a-z0-9/._-]+");
+
+    /**
+     * Canonical-instance pool for parsed identifiers. Rule-catalog expansion parses the
+     * same identifier strings millions of times; sharing one immutable instance per
+     * distinct value keeps {@code equals}/{@code hashCode} semantics unchanged while
+     * removing redundant copies. Bounded by the number of distinct valid identifiers
+     * (a few thousand), so the pool is safe as a static lifetime structure.
+     */
+    private static final Map<NamespacedId, NamespacedId> CANONICAL = new ConcurrentHashMap<>();
 
     public NamespacedId {
         Objects.requireNonNull(namespace, "namespace");
@@ -30,7 +41,10 @@ public record NamespacedId(String namespace, String path)
                 "Identifier must contain exactly one namespace separator: " + value
             );
         }
-        return new NamespacedId(value.substring(0, separator), value.substring(separator + 1));
+        var candidate =
+            new NamespacedId(value.substring(0, separator), value.substring(separator + 1));
+        NamespacedId existing = CANONICAL.putIfAbsent(candidate, candidate);
+        return existing == null ? candidate : existing;
     }
 
     @Override

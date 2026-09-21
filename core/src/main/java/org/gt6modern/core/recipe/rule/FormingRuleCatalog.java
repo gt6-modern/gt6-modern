@@ -169,10 +169,8 @@ public final class FormingRuleCatalog {
         }
 
         private static final class Pools {
-            private final java.util.Map<NamespacedId, NamespacedId> ids = new java.util.HashMap<>();
             private final java.util.Map<Map<NamespacedId, String>, Map<NamespacedId, String>> componentMaps
                 = new java.util.HashMap<>();
-            private final java.util.Map<RecipeId, RecipeId> recipeIds = new java.util.HashMap<>();
             private final java.util.Map<RecipeMapId, RecipeMapId> recipeMapIds = new java.util.HashMap<>();
             private final java.util.Map<RecipeItemSelector, RecipeItemSelector> selectors = new java.util.HashMap<>();
             private final java.util.Map<RecipeIngredient, RecipeIngredient> ingredients = new java.util.HashMap<>();
@@ -184,27 +182,27 @@ public final class FormingRuleCatalog {
             private final java.util.Map<EnergyRequirement, EnergyRequirement> energies = new java.util.HashMap<>();
             private final java.util.Map<RecipeFlags, RecipeFlags> flags = new java.util.HashMap<>();
 
-            private NamespacedId id(NamespacedId value) {
-                return canonical(ids, value);
-            }
-
+            // Identifiers need no pool here: NamespacedId.parse interns canonical instances
+            // (NamespacedId.CANONICAL), so every parse-derived identifier in an expanded
+            // recipe is already shared. Recipe ids are unique per snapshot row, so pooling
+            // RecipeId would only add map overhead.
             private Map<NamespacedId, String> components(Map<NamespacedId, String> value) {
                 return canonical(componentMaps, value);
             }
 
             private RecipeItemSelector selector(RecipeItemSelector value) {
                 if (value instanceof RecipeItemSelector.Item item) {
-                    value = new RecipeItemSelector.Item(id(item.itemId()), components(item.components()),
+                    value = new RecipeItemSelector.Item(item.itemId(), components(item.components()),
                         item.legacyNbt());
                 } else if (value instanceof RecipeItemSelector.Tag tag) {
-                    value = new RecipeItemSelector.Tag(id(tag.tagId()), components(tag.components()),
+                    value = new RecipeItemSelector.Tag(tag.tagId(), components(tag.components()),
                         tag.legacyNbt());
                 }
                 return canonical(selectors, value);
             }
 
             private RecipeItemStack stack(RecipeItemStack value) {
-                value = new RecipeItemStack(id(value.itemId()), value.itemCount(), value.tags(),
+                value = new RecipeItemStack(value.itemId(), value.itemCount(), value.tags(),
                     components(value.components()), patch(value.componentPatch()), value.materialForm());
                 return canonical(stacks, value);
             }
@@ -247,7 +245,7 @@ public final class FormingRuleCatalog {
                 List<FluidVolume> fluidOutputs = value.fluidOutputs().isEmpty()
                     ? value.fluidOutputs() : list(value.fluidOutputs().stream().map(this::fluid).toList());
                 return new UniversalProcessingRecipe(
-                    canonical(recipeIds, new RecipeId(id(value.id().value()))),
+                    value.id(),
                     canonical(recipeMapIds, value.recipeMapId()), itemInputs, itemOutputs, outputChances,
                     fluidInputs, fluidOutputs, value.durationTicks(), canonical(energies, value.energy()),
                     value.specialValue(), canonical(flags, value.flags()), value.selector(),
@@ -319,7 +317,7 @@ public final class FormingRuleCatalog {
     }
 
     private static NamespacedId formItem(String form) {
-        return new NamespacedId("gt6modern", "form_" + form);
+        return NamespacedId.parse("gt6modern:form_" + form);
     }
 
     private static Map<NamespacedId, String> materialComponent(MaterialId material) {

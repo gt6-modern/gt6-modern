@@ -21,6 +21,25 @@ import org.gt6modern.core.transport.TransportKind;
 public final class CatalogRecipeFormResolver {
     private CatalogRecipeFormResolver() {}
 
+    /**
+     * Canonical-instance pool for the mandatory modern material-identity component maps.
+     * Rule-catalog expansion resolves the same material millions of times; sharing one
+     * immutable map per distinct material keeps {@code equals}/{@code hashCode} semantics
+     * unchanged while removing redundant copies. The pool is keyed by value equality and
+     * bounded by the number of distinct materials (a few hundred), so it retains almost
+     * nothing beyond the snapshot itself; whole stacks are deliberately NOT pooled here
+     * because expansion resolves many more combinations than survive into any snapshot,
+     * and pooling those would retain more than it saves.
+     */
+    private static final java.util.concurrent.ConcurrentHashMap<Map<NamespacedId, String>, Map<NamespacedId, String>>
+        CANONICAL_COMPONENTS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static Map<NamespacedId, String> materialComponents(MaterialId material) {
+        var candidate = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
+        Map<NamespacedId, String> existing = CANONICAL_COMPONENTS.putIfAbsent(candidate, candidate);
+        return existing == null ? candidate : existing;
+    }
+
     /** Input-only bridge for starter material forms that are not content-catalog outputs. */
     public static Optional<RecipeItemSelector> resolveInputSelector(
             MaterialId material, String modernFormPath, long count) {
@@ -54,7 +73,7 @@ public final class CatalogRecipeFormResolver {
         if(wire.isPresent()) return Optional.of(new RecipeItemStack(wire.orElseThrow().id(),count,
             Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
         if(!Catalogs.CONTENT.supports(material,modernFormPath)) return Optional.empty();
-        var components=Map.of(NamespacedId.parse("gt6modern:material_id"),"\""+material+"\"");
+        var components=materialComponents(material);
         return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_"+modernFormPath),count,
             Set.of(),components,new RecipeComponentPatch(components,Set.of()),Optional.empty()));
     }
