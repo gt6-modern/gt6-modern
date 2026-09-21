@@ -550,7 +550,8 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 
 ### D152 — P12-H02 uses complete source presentation families with bounded modern semantic templates
 
-- **Status:** Published as PR #205; pending merge and external review
+- **Status:** Deferred / plan-of-record（owner 裁决：PR #205 为纯 H02 资产载体）。Source sprite/model 接线（681 流体 per-fluid source 模型、item/material_family、item/legacy/standalone、tool/armor 贴图）属 H02 呈现批次后续落地；本批（PR #205）仅导入并哈希锁定纹理资产（见 Tests or evidence 的 B1 清单）。下文 Decision 描述的是后续呈现批次的实施计划，不是本批已发布的行为声称——当前全部流体仍使用共享 placeholder sprite。
+- **Original status record (2026-09-09):** Published as PR #205; pending merge and external review
 - **Date:** 2026-09-09
 - **Task:** P12-H02
 - **Context:** The complete material/form catalog had stable identities and physical properties, but many generated consumers still used three placeholder families or generic item/block models. The 681-fluid catalog likewise had complete semantics but a single shared sprite and catalog-color tint, which did not reproduce the actual `FL.create*` source presentation paths.
@@ -558,4 +559,3 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 - **Intentional differences:** Thin connectors use volumetric modern models; the undeclared cableGt16 uses the full-diameter template. Generic form slab/stair/pane models do not claim missing collision or placement behavior. Unknown but syntactically valid tool material IDs display a visible magenta NONE fallback without changing their saved state. These are presentation adaptations, not new material, fluid or machine semantics.
 
 - **Tests or evidence:** Generated catalogs and resources are deterministic across two runs; source PNG/provenance 锁定现状（2026-09-11 B1 全量闭环）：分支新增 13,853 个资产（13,591 png + 262 mcmeta）已逐文件 SHA-256 锁定并与 legacy `3703e403` 逐路径比对——IDENTICAL 13,853 / project-original 0 / MODIFIED 0（15 个 mcmeta 仅空白差异，语义逐字节等价）；logo/衍生品筛查 0 命中。逐文件清单 `docs/reports/data/P12-H02-ASSET-SHA256.tsv`（聚合 SHA-256 `10A4624743F461A68D828648F33698A0FBAED95E0C1238D6ECA4186EE2D9A8F7`），许可结论全量 CC0 1.0。 Exhaustive tests cover all material/form consumers, all 681 fluid sprite/tint rows and bucket models. A fresh actual client exercised 40 item families, 39 block families, seven tool states, two coin states, nine placeable fluids, five filled buckets plus an empty bucket, and two resource reloads. User aesthetic acceptance remains separate.
- 461999ca1 (docs(H02): upgrade D152/PARITY_MATRIX/report provenance wording to B1-closed)
