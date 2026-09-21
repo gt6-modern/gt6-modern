@@ -142,6 +142,52 @@ class BumbliaryBlockEntityTest {
     }
 
     @Test
+    void pendingOffspringSurviveSaveAndReload() {
+        BumbliaryBlockEntity be = basic();
+        be.machineState().setLife(1200);
+        be.machineState().setBreedingCountDown(600);
+        be.machineState().offSpring().add(
+            new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.PRINCESS, false, GENES));
+        be.machineState().offSpring().add(
+            new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.DRONE, false, GENES));
+
+        CompoundTag saved = new CompoundTag();
+        be.saveAdditional(saved, registries());
+        assertTrue(saved.getCompound("gt6modern_bumbliary").getCompound("state")
+            .contains("offspring"), "schema v2 persists the offspring buffer");
+
+        BumbliaryBlockEntity restored = basic();
+        restored.loadAdditional(saved, registries());
+        assertEquals(1200, restored.machineState().life());
+        assertEquals(2, restored.machineState().offSpring().size());
+        assertEquals(BumbleMeta.PRINCESS,
+            restored.machineState().offSpring().get(0).caste());
+        assertEquals(10, restored.machineState().offSpring().get(1).speciesId());
+    }
+
+    @Test
+    void royalSlotHoldsAtMostOneBee() {
+        BumbliaryBlockEntity be = basic();
+        assertEquals(1, be.inventory().getSlotLimit(BumbliaryInventory.SLOT_ROYAL),
+            "legacy getInventoryStackLimitGUI: the royal slot caps at 1");
+        assertTrue(be.inventory().getSlotLimit(BumbliaryInventory.SLOT_DRONE) > 1,
+            "only the royal slot is capped");
+        // Fill the royal slot first: an empty slot accepts exactly one bee,
+        // the SECOND bee must be handed back instead of silently merged.
+        ItemStack first = be.inventory().insertItem(
+            BumbliaryInventory.SLOT_ROYAL, beeStack(
+                new org.gt6modern.core.bee.BumbleBee(10, BumbleMeta.QUEEN, false, GENES)),
+            false);
+        assertTrue(first.isEmpty(), "an empty royal slot accepts exactly one bee");
+        ItemStack second = be.inventory().insertItem(
+            BumbliaryInventory.SLOT_ROYAL, beeStack(
+                new org.gt6modern.core.bee.BumbleBee(20, BumbleMeta.QUEEN, false, GENES)),
+            false);
+        assertTrue(!second.isEmpty(),
+            "an excess queen stays in the handed-back stack instead of vanishing");
+    }
+
+    @Test
     void angerUsesLegacyCooldownsPerVariant() {
         BumbliaryBlockEntity basic = basic();
         basic.angerByPlayer();
