@@ -47,8 +47,35 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             Gt6Items.REDSTONE_EMITTER_COVER_ID.getPath(),
             mcLoc("item/generated")
         ).texture("layer0", modLoc("item/legacy/cover/redstone_emitter"));
+
+        // G03: Prospector tool placeholder icon (vanilla texture; the legacy
+        // Prospector's Hammer art needs a provenance pass).
+        withExistingParent(
+            Gt6Items.PROSPECTOR_ID.getPath(),
+            mcLoc("item/handheld")
+        ).texture("layer0", mcLoc("item/iron_pickaxe"));
+        // P12-G08 S2: bumblebee caste placeholder icons (legacy per-variant art is
+        // an asset provenance follow-up; vanilla honeycomb placeholder for now).
+        // G08 review: the dead-bee caste and the 20 comb products need item
+        // models too (vanilla placeholder art, same provenance policy).
+        for (String caste : new String[] {"bumble_drone", "bumble_princess",
+                "bumble_queen", "bumble_dead"}) {
+            withExistingParent(caste, mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/honeycomb"));
+        }
+
+        for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
+            withExistingParent("comb_" + comb.id(), mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/honeycomb"));
+        }
+        withExistingParent(
+            Gt6Items.PROSPECTOR_ID.getPath(),
+            mcLoc("item/handheld")
+        ).texture("layer0", mcLoc("item/iron_pickaxe"));
+
         withExistingParent(Gt6Items.SELECTOR_TAG_ID.getPath(), mcLoc("item/generated"))
             .texture("layer0", mcLoc("item/comparator"));
+
         withExistingParent(
             Gt6Items.ITEM_FILTER_COVER_ID.getPath(),
             mcLoc("item/generated")

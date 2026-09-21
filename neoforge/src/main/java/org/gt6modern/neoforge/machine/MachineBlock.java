@@ -128,6 +128,17 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        // P12-E08 S3: legacy onBlockActivated2 — any diamond activates the portal.
+        if (isPortal() && !stack.isEmpty() && stack.is(net.minecraft.world.item.Items.DIAMOND)) {
+            if (!level.isClientSide && player.mayBuild()
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.activatePortalByPlayer(true)) {
+                if (!player.isCreative()) stack.shrink(1);
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    "message.gt6modern.portal.activated"), true);
+            }
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
+        }
         if (!isSurvivalSteam()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
@@ -203,6 +214,10 @@ public class MachineBlock extends BaseEntityBlock {
 
     private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
 
+    private boolean isPortal() {
+        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.PORTAL;
+    }
+
     /**
      * Shared client interaction path for the two electric solar panels.  Keeping the packet
      * dispatch decision here makes the side boundary explicit: the client requests a toggle,
@@ -228,6 +243,10 @@ public class MachineBlock extends BaseEntityBlock {
         super.neighborChanged(state, level, pos, changedBlock, changedPos, moving);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
             machine.invalidateSolarSkyCache();
+            // G08/E09 review: a casing change invalidates a formed multiblock
+            // immediately (legacy re-checks structure integrity on neighbor
+            // changes, not only on the 600-tick timer).
+            machine.invalidateMultiblockFormation(level);
         }
     }
 

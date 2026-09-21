@@ -113,6 +113,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/amethyst_block"))
         ));
+
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));
