@@ -345,10 +345,11 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
-    // Same material-rule expansion as :core (FormingRuleCatalog static
-    // snapshot, ~455k recipes / ~1 GiB retained) is loaded inside the
-    // NeoForge test JVM; the default 512 MiB heap OOM-kills the executor
-    // mid-suite, which previously surfaced as unrelated test failures.
+    // Unit tests run inside the NeoForge dev launch (mod scan + registries), so the
+    // worker baseline is far above an empty JVM; the rule-catalog snapshots
+    // (FormingRuleCatalog static snapshot, ~455k recipes / hundreds of MiB retained)
+    // are loaded inside the NeoForge test JVM; the default 512 MiB heap OOM-kills
+    // the executor mid-suite, which previously surfaced as unrelated test failures.
     jvmArgs '-Xmx3g'
 }
 
