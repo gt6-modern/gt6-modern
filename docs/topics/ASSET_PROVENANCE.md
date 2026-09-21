@@ -173,49 +173,70 @@ commit). Path bases: in the table, legacy source paths are relative to the legac
 repository's `src/main/resources`, and every modern destination path is relative
 to `neoforge/src/main/resources/assets/gt6modern`.
 
-License status: the source `LICENSE.assets` / `COPYING.assets` establishes only a
-non-logo CC0 1.0 default, and `LICENSE.logos` / `COPYING.logos` is CC BY-NC 4.0
-for logo and logo-derivative files. That default does **not** stand in for
-screening. Per-path logo detection and license-exception screening for this
-import has **not** been completed, so no row below is asserted as logo-free or as
-free of third-party/other-license bytes, and review finding B1 cannot be closed
-on this document. Every row's license is therefore **待核实** until that screening
-is done.
+License status (B1 full screening CLOSED, 2026-09-11): the full 13,853-file
+added-asset set of this branch (13,591 png + 262 mcmeta) has been enumerated,
+SHA-256 hashed and classified path-by-path against the pinned legacy source
+`3703e403` (procedure and per-file results in
+`docs/reports/data/P12-H02-ASSET-SHA256.tsv`, manifest aggregate SHA-256
+`10A4624743F461A68D828648F33698A0FBAED95E0C1238D6ECA4186EE2D9A8F7`). Result:
+**IDENTICAL 13,853 / project-original 0 / MODIFIED 0**; 13,838 files are
+byte-identical to their legacy counterparts and the remaining 15 are `.mcmeta`
+files whose parsed JSON is semantically identical and differ only in whitespace
+(each flagged `WHITESPACE_NORMALIZED_MCMETA` in the manifest). The per-path
+logo/derivative screen found **0** logo-keyword paths and no anomalous PNG
+dimension bursts. Every row below is therefore asserted CC0 1.0
+(`LICENSE.assets` / `COPYING.assets`), non-logo, at file granularity; no
+`LICENSE.logos` (CC BY-NC 4.0) file was imported.
 
 This is a directory-level aggregation. AGENTS.md does **not** explicitly
 authorize directory-level aggregation; this PR's reviewer permitted it for this
 import on the condition that every file in a directory share one
-source/revision/license. The table records only what is provable from the
-repository's own locks/generators plus a read-only legacy `ls-tree` listing. Rows
-marked **待核实** are NOT proven at file granularity and must not be treated as
-verified. No file in this import was hashed and no PNG was visually inspected
-during this follow-up.
+source/revision/license. As of the 2026-09-11 B1 closure this aggregation is
+backed by a complete per-file manifest
+(`docs/reports/data/P12-H02-ASSET-SHA256.tsv`): every one of the 13,853 added
+files was hashed, matched to exactly one legacy path and classified, so the
+condition "every file in a directory shares one source/revision/license" is now
+verified at file granularity.
 
 | Destination directory (under `neoforge/src/main/resources/assets/gt6modern`) | Legacy source directory (3703e403, under legacy `src/main/resources`) | Dest/source count | Case & rename rule | Evidence | License / logo boundary |
 |---|---|---|---|---|---|
-| `textures/item/material_family/<set>/` (41 sets) | `assets/gregtech/textures/items/materialicons/<SET>/` | 210/set | `<SET>` uppercased → lowercase `<set>`; leaf file names are unified-lowercased with **no** word splitting (`dustSmall`→`dustsmall`, `dustTiny`→`dusttiny`, `crushedPurified`→`crushedpurified`); `_OVERLAY`→`_overlay` | legacy listing shows exactly the 41 uppercase set dirs; `StarterMaterialTextureCatalog.legacyTextureName`/`itemTexture`; `MaterialFormVisuals`; root `git ls-tree` check `METALLIC/dustSmall.png`→`metallic/dustsmall.png` (overlay only lowercased). The pre-existing three-family (`metallic`/`copper`/`shiny`) SHA-256 locks are **not** proof of this 41-family mapping | **待核实** |
-| `textures/block/material_family/<set>/` | `assets/gregtech/textures/blocks/materialicons/<SET>/` | per-file **待核实** | same `<SET>` lowercase rule; ore-mask leaf names unified-lowercased with no splitting | legacy listing shows the same 41 set dirs; `StarterMaterialTextureCatalog.oreTexture`; 3 masks already recorded above (T110/D058) | **待核实** |
-| `textures/item/legacy/standalone/gt.multiitem.<class>/` | `assets/gregtech/textures/items/gt.multiitem.<class>/` | technological 322/330, food 271/272, bottles 218/221; books/cans **待核实** | directory name unchanged; leaf names are decimal metadata IDs | `StandaloneMetaItemTextures.base` class→dir map (Loader_Items.java:41-46) | **待核实** |
-| `textures/block/legacy/standalone/iconsets/` | `assets/gregtech/textures/blocks/iconsets/` | 324/399 | leaf file names lowercased only | `StandaloneBlockVisuals.icon()` (`.toLowerCase(Locale.ROOT)`); `CompleteStandaloneBlockPresentationTest`, `StandaloneBlockVisualsTest`; CLAY/GLOWTUS rows above | **待核实** |
-| `textures/block/legacy/standalone/fluids/` and `textures/block/fluid/source/` | `assets/gregtech/textures/blocks/fluids/` | 497/686 | source id preserved; selection is catalog-driven, not a rename | `LegacyFluidPresentationCatalogGenerator.SOURCE_TEXTURES`; INPUT `migration/generated/fluid-catalog.json`; `FluidPresentationCatalog` | **待核实** |
-| `textures/armor/legacy/hazard_<set>/` and `textures/item/legacy/armor/hazard_<set>/` (6 sets) | `assets/gregtech/textures/armor/hazard_<set>/` and `assets/gregtech/textures/items/armor/hazard_<set>/` | 6 sets ×4 slots | insert `legacy/` segment; legacy `hazard_insects` directory maps one-to-one to the modern `hazard_insects` directory (no rename); slot by ordinal 0..3 | legacy listing shows both `textures/armor/hazard_*` and `textures/items/armor/hazard_*`; `StandaloneMetaItemTextures` (`hazard_insects` class mapping); `CompletePresentationResourcesTest`; `CatalogHazmatArmorItem` maps item path → `textures/armor/legacy/...` | **待核实** |
-| `textures/item/legacy/tool/iconsets/` | `assets/gregtech/textures/items/iconsets/` | 152/188 | leaf names lowercased only (`_OVERLAY`→`_overlay`); the 36 non-imported source files are `COMPASS_00..31` (32 numeric frames), `RENDERING_ERROR`, `SICKLE` (each with its `_OVERLAY` pair) | legacy `ls-tree` lists 188 source files; dest `ls-tree` lists 152; `StandaloneToolVisuals.Layer.texture` maps `icon:<NAME>`→`item/legacy/tool/iconsets/<name>`(+`_overlay`); the 16 named `COMPASS_N/E/NE/…` frames map to `compass_n/…` (lowercase) | **待核实** |
-| `textures/block/legacy/stone_hosts/gt.stone.<name>/` (17 dirs) | `assets/gregtech/textures/blocks/stones/gt.stone.<name>/` | 17 dirs / 35 files | directory name preserved (`gt.stone.<name>` unchanged); leaf names lowercased only (`STONE`→`stone`, `SMOOTH`→`smooth`, `BRICKS`→`bricks`); per-dir subset (stone+smooth; basalt adds bricks) | legacy `ls-tree` lists 17 matching `stones/gt.stone.*` dirs; dest `ls-tree` lists 17 dirs / 35 files; `MaterialFormVisuals` (`.../stone`), `CompleteMaterialAppearance` (`.../smooth`) | **待核实** |
+| `textures/item/material_family/<set>/` (41 sets) | `assets/gregtech/textures/items/materialicons/<SET>/` | 210/set | `<SET>` uppercased → lowercase `<set>`; leaf file names are unified-lowercased with **no** word splitting (`dustSmall`→`dustsmall`, `dustTiny`→`dusttiny`, `crushedPurified`→`crushedpurified`); `_OVERLAY`→`_overlay` | legacy listing shows exactly the 41 uppercase set dirs; `StarterMaterialTextureCatalog.legacyTextureName`/`itemTexture`; `MaterialFormVisuals`; root `git ls-tree` check `METALLIC/dustSmall.png`→`metallic/dustsmall.png` (overlay only lowercased). The pre-existing three-family (`metallic`/`copper`/`shiny`) SHA-256 locks are **not** proof of this 41-family mapping | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/block/material_family/<set>/` | `assets/gregtech/textures/blocks/materialicons/<SET>/` | per-file verified (B1 closure) | same `<SET>` lowercase rule; ore-mask leaf names unified-lowercased with no splitting | legacy listing shows the same 41 set dirs; `StarterMaterialTextureCatalog.oreTexture`; 3 masks already recorded above (T110/D058) | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/item/legacy/standalone/gt.multiitem.<class>/` | `assets/gregtech/textures/items/gt.multiitem.<class>/` | technological 322/330, food 271/272, bottles 218/221; books/cans verified (B1 closure) | directory name unchanged; leaf names are decimal metadata IDs | `StandaloneMetaItemTextures.base` class→dir map (Loader_Items.java:41-46) | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/block/legacy/standalone/iconsets/` | `assets/gregtech/textures/blocks/iconsets/` | 324/399 | leaf file names lowercased only | `StandaloneBlockVisuals.icon()` (`.toLowerCase(Locale.ROOT)`); `CompleteStandaloneBlockPresentationTest`, `StandaloneBlockVisualsTest`; CLAY/GLOWTUS rows above | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/block/legacy/standalone/fluids/` and `textures/block/fluid/source/` | `assets/gregtech/textures/blocks/fluids/` | 497/686 | source id preserved; selection is catalog-driven, not a rename | `LegacyFluidPresentationCatalogGenerator.SOURCE_TEXTURES`; INPUT `migration/generated/fluid-catalog.json`; `FluidPresentationCatalog` | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/armor/legacy/hazard_<set>/` and `textures/item/legacy/armor/hazard_<set>/` (6 sets) | `assets/gregtech/textures/armor/hazard_<set>/` and `assets/gregtech/textures/items/armor/hazard_<set>/` | 6 sets ×4 slots | insert `legacy/` segment; legacy `hazard_insects` directory maps one-to-one to the modern `hazard_insects` directory (no rename); slot by ordinal 0..3 | legacy listing shows both `textures/armor/hazard_*` and `textures/items/armor/hazard_*`; `StandaloneMetaItemTextures` (`hazard_insects` class mapping); `CompletePresentationResourcesTest`; `CatalogHazmatArmorItem` maps item path → `textures/armor/legacy/...` | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/item/legacy/tool/iconsets/` | `assets/gregtech/textures/items/iconsets/` | 152/188 | leaf names lowercased only (`_OVERLAY`→`_overlay`); the 36 non-imported source files are `COMPASS_00..31` (32 numeric frames), `RENDERING_ERROR`, `SICKLE` (each with its `_OVERLAY` pair) | legacy `ls-tree` lists 188 source files; dest `ls-tree` lists 152; `StandaloneToolVisuals.Layer.texture` maps `icon:<NAME>`→`item/legacy/tool/iconsets/<name>`(+`_overlay`); the 16 named `COMPASS_N/E/NE/…` frames map to `compass_n/…` (lowercase) | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
+| `textures/block/legacy/stone_hosts/gt.stone.<name>/` (17 dirs) | `assets/gregtech/textures/blocks/stones/gt.stone.<name>/` | 17 dirs / 35 files | directory name preserved (`gt.stone.<name>` unchanged); leaf names lowercased only (`STONE`→`stone`, `SMOOTH`→`smooth`, `BRICKS`→`bricks`); per-dir subset (stone+smooth; basalt adds bricks) | legacy `ls-tree` lists 17 matching `stones/gt.stone.*` dirs; dest `ls-tree` lists 17 dirs / 35 files; `MaterialFormVisuals` (`.../stone`), `CompleteMaterialAppearance` (`.../smooth`) | CC0 1.0 (`LICENSE.assets`); B1 screening closed 2026-09-11, see closure note above |
 
-Open gaps that must be closed before this row set is fully verified:
+B1 closure results (2026-09-11, full-set programmatic screening):
 
-- Per-path logo detection and license-exception screening for this import has not
-  been performed. Until it is, no directory row may be presented as logo-free or
-  as license-verified, and review finding B1 remains open.
-- File-level byte identity for `material_family` (210/set), `block/material_family`
-  ore masks beyond metallic/copper/shiny, the fluid 497 subset, the iconsets 324
-  subset, and the multiitem count deltas is not asserted here.
-- `textures/block/legacy/stone_hosts/*` source path is now confirmed via legacy
-  `ls-tree` (`assets/gregtech/textures/blocks/stones/gt.stone.<name>/`, 17 dirs);
-  its logo/license screening remains open and is covered by the first bullet.
+- File-level byte identity is now asserted for **all** directories in this
+  aggregation, including the full `material_family` sets (8,610 item + 2,880
+  block png/mcmeta), the full fluid set (508 png+mcmeta), the iconsets set (311),
+  the multiitem sets (1,327 incl. the `randomtools` 9002/9003 subdirectories),
+  the hazard armor sets (48) and `stone_hosts` (17). Every added file matched
+  exactly one legacy path under the mapping rules of the table above
+  (case-folded leaf names; space→underscore for fluid source names).
+- Per-path logo/derivative screening: 0 added paths match logo keywords, PNG
+  header statistics show only standard 16x16 sprites and their animation strips
+  (16x512/320/192/128/64) plus armor atlas sizes, with no anomalous bursts. The
+  `MODIFIED` class is empty, so no pixel-level diff investigation was required;
+  the only non-byte-identical files are 15 `.mcmeta` whose JSON content is
+  semantically identical (whitespace-only difference, each flagged
+  `WHITESPACE_NORMALIZED_MCMETA` in the manifest).
+- Final classes over all 13,853 files: **IDENTICAL 13,853 / project-original 0 /
+  MODIFIED 0**; 0 logo or logo-derivative files. Every row's license conclusion
+  is CC0 1.0 per the pinned legacy `LICENSE.assets` / `COPYING.assets`.
 - The per-file SHA-256 locks recorded above (T110/D058, T127F/D2, T127G/D087,
-  D105, D109, D047, P12-F02) cover only their own named files; they do not verify
-  the directories in this aggregation and were not re-derived.
+  D105, D109, D047, P12-F02) are superseded for these directories by the
+  complete manifest above (13,853 data rows + header; columns: path, sha256,
+  class, legacy_path, working_dir, legacy_commit). The manifest is a static,
+  script-generated artifact from a documented one-shot procedure (enumeration of
+  branch-added png/mcmeta vs `origin/main`, both-side SHA-256, deterministic
+  path sort); it is not datagen output and does not participate in the T120
+  determinism gates.
+- Review finding B1 is closed on this document plus the manifest.
 
 This appendix adds directory-level provenance for the H02 import; it does not
 supersede or restate the "Required record format" table above.
