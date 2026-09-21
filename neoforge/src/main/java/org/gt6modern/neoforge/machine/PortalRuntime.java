@@ -107,6 +107,16 @@ public final class PortalRuntime {
         registered = false;
     }
 
+    /** Whether this runtime currently holds a registry slot (lifecycle wiring). */
+    boolean isRegistered() {
+        return registered;
+    }
+
+    /** Test hook: mark the runtime as holding the given registry slot without a live level. */
+    void registerForTest(long forcedNodeId) {
+        this.nodeId = forcedNodeId;
+        this.registered = true;
+    }
     /**
      * Resolves the sided relay target: the paired portal's neighbour on the
      * opposite side, accessed from side {@code side} (legacy
