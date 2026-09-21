@@ -43,6 +43,26 @@ class MultiblockStructureDefinitionTest {
     }
 
     @Test
+    void everyCokeOvenCasingCellRequiresTheFireBricksMachine() {
+        // Legacy checkStructure2 (MultiTileEntityCokeOven L54) matches part
+        // MTE 18000 (Fire Bricks); any other multiblock_part machine must not
+        // satisfy a casing cell.
+        for (MultiblockPartSpec spec : StarterMultiblockStructures.cokeOven().parts()) {
+            if (spec.kind() == MultiblockPartSpec.Kind.MACHINE_PART) {
+                assertEquals(StarterMultiblockStructures.FIRE_BRICK_LEGACY_ID,
+                    spec.requiredLegacyId(), () -> "cell missing casing id: " + spec);
+            }
+        }
+    }
+
+    @Test
+    void casingIdentityIsForbiddenOnNonPartCells() {
+        assertThrows(IllegalArgumentException.class,
+            () -> new MultiblockPartSpec(0, 0, 0, MultiblockPartSpec.Kind.AIR, null, 0, 18000));
+        assertNull(MultiblockPartSpec.part(1, 0, 0, "multiblock_part").requiredLegacyId());
+    }
+
+    @Test
     void containsCoversTheWholeBoxAndNothingOutside() {
         MultiblockStructureDefinition def = StarterMultiblockStructures.cokeOven();
         assertTrue(def.contains(0, 0, 1));
