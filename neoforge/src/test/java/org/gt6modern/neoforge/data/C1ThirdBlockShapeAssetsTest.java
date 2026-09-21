@@ -10,7 +10,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -36,14 +35,6 @@ class C1ThirdBlockShapeAssetsTest {
         "form_block", "form_block_bamboo", "form_block_glass",
         "form_block_secondary", "form_block_wool"
     };
-
-    private static Path legacyReferenceRoot;
-
-    @BeforeAll
-    static void assumePinnedLegacyCheckout() {
-        legacyReferenceRoot = findLegacyReferenceRoot();
-        org.junit.jupiter.api.Assumptions.assumeTrue(legacyReferenceRoot != null);
-    }
 
     private static Path findLegacyReferenceRoot() {
         Path current = Path.of("").toAbsolutePath();
@@ -76,6 +67,9 @@ class C1ThirdBlockShapeAssetsTest {
 
     @Test
     void stoneShapeTexturesAreByteIdenticalToPinnedAndesiteFamily() throws IOException {
+        Path legacyReferenceRoot = findLegacyReferenceRoot();
+        org.junit.jupiter.api.Assumptions.assumeTrue(legacyReferenceRoot != null,
+            "pinned legacy-reference checkout not present; skipped");
         Path andesite = legacyReferenceRoot.resolve(
             "src/main/resources/assets/gregtech/textures/blocks/stones/gt.stone.andesite"
         );
