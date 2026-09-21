@@ -328,6 +328,10 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
 tasks.named('test', Test) {
     useJUnitPlatform()
     systemProperty 'gt6modern.repoRoot', rootProject.layout.projectDirectory.asFile.absolutePath
+    // Unit tests run inside the NeoForge dev launch (mod scan + registries), so the
+    // worker baseline is far above an empty JVM; the published forming domain alone
+    // materializes ~455k recipes, so the Gradle default 512 MiB worker heap OOMs.
+    maxHeapSize = '2g'
 }
 
 tasks.named('check') {
