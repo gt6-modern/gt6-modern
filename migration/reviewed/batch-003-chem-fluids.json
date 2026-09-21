@@ -544,7 +544,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "311-312",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
@@ -564,7 +564,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim FL.Water_Geothermal.make(3000) amount (3000 mB geothermal water -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.Water_Geothermal.make(3000) amount (3000 mB geothermal water -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "313",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
@@ -584,7 +584,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim MT.D2O.liquid(U*3) amount (3000 mB heavy water -> 2000 mB deuterium + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines",
+        "reviewBasis": "D080 + D129 runtime join: verbatim MT.D2O.liquid(U*3) amount (3000 mB heavy water -> 2000 mB deuterium + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "318",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
@@ -604,7 +604,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim MT.T2O.liquid(U*3) amount (3000 mB tritiated water -> 2000 mB tritium + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines",
+        "reviewBasis": "D080 + D129 runtime join: verbatim MT.T2O.liquid(U*3) amount (3000 mB tritiated water -> 2000 mB tritium + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "319",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
@@ -624,7 +624,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "311-312",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
@@ -644,7 +644,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "311-312",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
@@ -664,7 +664,7 @@
       "energyType": "electricity",
       "energyUnitsPerTick": 16,
       "legacyProvenance": {
-        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as RU by the only catalog Electrolyzer machines Plain minecraft:water is the loop's first member (D143 sanctions it as the single non-GT6 fluid identity)",
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines Plain minecraft:water is the loop's first member (D143 sanctions it as the single non-GT6 fluid identity)",
         "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
         "legacyLines": "311-312",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
