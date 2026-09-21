@@ -53,6 +53,20 @@ class MachineBlockEntityMultiblockTest {
                 : MultiblockFormationResult.Material.MATCHING_PART;
     }
 
+    private static MultiblockFormationCheck.Probe wrongCasingMachine() {
+        // A multiblock_part machine that is NOT fire bricks (legacy id != 18000)
+        // must not satisfy a coke-oven casing cell.
+        return (dx, dy, dz, spec) -> {
+            if (spec.kind() == MultiblockPartSpec.Kind.MACHINE_PART
+                && spec.requiredLegacyId() != null) {
+                return dx == 1 && dy == -1 && dz == 0
+                    ? MultiblockFormationResult.Material.OTHER_BLOCK
+                    : MultiblockFormationResult.Material.MATCHING_PART;
+            }
+            return perfect().at(dx, dy, dz, spec);
+        };
+    }
+
     private static MultiblockFormationCheck.Probe missingBrick() {
         return (dx, dy, dz, spec) -> (dx == 1 && dy == -1 && dz == 0
                 && spec.kind() == MultiblockPartSpec.Kind.MACHINE_PART)
@@ -73,6 +87,27 @@ class MachineBlockEntityMultiblockTest {
         be.recheckMultiblock(perfect());
         assertTrue(be.multiblockFormedState().formed(),
                 "legacy Coke Oven: 25 bricks + interior air + controller must form");
+    }
+
+    @Test
+    void wrongCasingMachineDoesNotFormTheStructure() {
+        // G08/E09 review: the coke oven needs MTE 18000 fire bricks; a probe
+        // reporting a different multiblock_part machine in one casing cell
+        // (OTHER_BLOCK there) leaves the oven unformed.
+        MachineBlockEntity be = cokeOven();
+        be.recheckMultiblock(wrongCasingMachine());
+        assertEquals(MultiblockFormedState.UNFORMED, be.multiblockFormedState());
+    }
+
+    @Test
+    void everyCokeOvenCasingCellCarriesTheFireBricksIdentity() {
+        var definition = MultiblockMachineStructures
+            .forEntry(cokeOvenEntry()).orElseThrow();
+        for (MultiblockPartSpec spec : definition.parts()) {
+            if (spec.kind() == MultiblockPartSpec.Kind.MACHINE_PART) {
+                assertEquals(18000, spec.requiredLegacyId());
+            }
+        }
     }
 
     @Test

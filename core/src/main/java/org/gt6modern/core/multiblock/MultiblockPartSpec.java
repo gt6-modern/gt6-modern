@@ -17,7 +17,8 @@ import java.util.Objects;
  * The modern port keeps the (family, mode) pair semantically; the numeric
  * legacy ids are catalog data, not core constants.</p>
  */
-public record MultiblockPartSpec(int dx, int dy, int dz, Kind kind, String machineFamilyId, int mode) {
+public record MultiblockPartSpec(int dx, int dy, int dz, Kind kind, String machineFamilyId, int mode,
+        Integer requiredLegacyId) {
 
     /** What a cell must contain for the structure to form. */
     public enum Kind {
@@ -41,22 +42,37 @@ public record MultiblockPartSpec(int dx, int dy, int dz, Kind kind, String machi
         if (kind == Kind.MACHINE_PART) {
             Objects.requireNonNull(machineFamilyId, "machineFamilyId");
         }
+        if (requiredLegacyId != null && kind != Kind.MACHINE_PART) {
+            throw new IllegalArgumentException("only MACHINE_PART cells carry a casing identity");
+        }
     }
 
     public static MultiblockPartSpec controller(int dx, int dy, int dz) {
-        return new MultiblockPartSpec(dx, dy, dz, Kind.CONTROLLER, null, MODE_DEFAULT);
+        return new MultiblockPartSpec(dx, dy, dz, Kind.CONTROLLER, null, MODE_DEFAULT, null);
     }
 
     public static MultiblockPartSpec air(int dx, int dy, int dz) {
-        return new MultiblockPartSpec(dx, dy, dz, Kind.AIR, null, MODE_DEFAULT);
+        return new MultiblockPartSpec(dx, dy, dz, Kind.AIR, null, MODE_DEFAULT, null);
     }
 
     public static MultiblockPartSpec part(int dx, int dy, int dz, String machineFamilyId) {
-        return new MultiblockPartSpec(dx, dy, dz, Kind.MACHINE_PART, machineFamilyId, MODE_DEFAULT);
+        return new MultiblockPartSpec(dx, dy, dz, Kind.MACHINE_PART, machineFamilyId, MODE_DEFAULT, null);
     }
 
     public static MultiblockPartSpec part(int dx, int dy, int dz, String machineFamilyId, int mode) {
-        return new MultiblockPartSpec(dx, dy, dz, Kind.MACHINE_PART, machineFamilyId, mode);
+        return new MultiblockPartSpec(dx, dy, dz, Kind.MACHINE_PART, machineFamilyId, mode, null);
+    }
+
+    /**
+     * A MACHINE_PART cell that must be one specific casing machine (legacy
+     * {@code checkAndSetTarget} passes the part multitile id, e.g. 18000 fire
+     * bricks for the Coke Oven — any other multiblock_part machine must NOT
+     * satisfy the cell).
+     */
+    public static MultiblockPartSpec casing(int dx, int dy, int dz, String machineFamilyId,
+        int requiredLegacyId, int mode) {
+        return new MultiblockPartSpec(dx, dy, dz, Kind.MACHINE_PART, machineFamilyId, mode,
+            requiredLegacyId);
     }
 
     public boolean requiresAir() {

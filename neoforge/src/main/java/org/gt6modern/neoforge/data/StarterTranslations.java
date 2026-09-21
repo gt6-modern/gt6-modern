@@ -28,6 +28,7 @@ public final class StarterTranslations {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
         addProspectorTranslations(translations, locale);
+        addBumbleTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
@@ -98,6 +99,51 @@ public final class StarterTranslations {
             chinese ? "这块岩石后面的材质正在变化" : "Material is changing behind this Rock");
     }
 
+
+    private static void addBumbleTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        String[][] items = {
+            {"bumble_drone", "Bumblebee Drone", "雄蜂"},
+            {"bumble_princess", "Bumblebee Princess", "处女王"},
+            {"bumble_queen", "Bumblebee Queen", "蜂后"},
+            {"bumble_dead", "Dead Bumblebee", "死蜂"},
+            {"bumble_hive", "Wild Bumblehive", "野生大黄蜂巢"},
+            {"bumbliary", "Bumbliary", "蜂房机"},
+            {"bumbliary_advanced", "Advanced Bumbliary", "高级蜂房机"}
+        };
+        for (String[] entry : items) {
+            String key = entry[0].startsWith("bumble_hive") || entry[0].startsWith("bumbliary")
+                ? "block.gt6modern." + entry[0]
+                : "item.gt6modern." + entry[0];
+            translations.put(key, chinese ? entry[2] : entry[1]);
+        }
+        String[][] combs = {
+            {"honey", "Honey Comb", "蜜巢脾"},
+            {"water", "Water Comb", "水巢脾"},
+            {"magic", "Magic Comb", "魔法巢脾"},
+            {"nether", "Nether Comb", "下界巢脾"},
+            {"end", "End Comb", "末地巢脾"},
+            {"rock", "Rock Comb", "岩石巢脾"},
+            {"jungle", "Jungle Comb", "丛林巢脾"},
+            {"frozen", "Frozen Comb", "冰霜巢脾"},
+            {"shroom", "Shroom Comb", "蘑菇巢脾"},
+            {"sandy", "Sandy Comb", "沙漠巢脾"},
+            {"clay", "Clay Comb", "粘土巢脾"},
+            {"sticky", "Sticky Comb", "粘性巢脾"},
+            {"royal", "Royal Comb", "皇室巢脾"},
+            {"soul", "Soul Comb", "灵魂巢脾"},
+            {"amnesic", "Amnesic Comb", "遗忘巢脾"},
+            {"military", "Military Comb", "军事巢脾"},
+            {"pyro", "Pyro Comb", "炽焱巢脾"},
+            {"cryo", "Cryo Comb", "冰晶巢脾"},
+            {"aero", "Aero Comb", "风驰巢脾"},
+            {"tera", "Tera Comb", "大地巢脾"}
+        };
+        for (String[] comb : combs) {
+            translations.put("item.gt6modern.comb_" + comb[0],
+                chinese ? comb[2] : comb[1]);
+        }
+    }
 
     private static void addMoldTranslations(Map<String, String> translations, String locale) {
         boolean chinese = locale.equals(ZH_CN);

@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.SmallOreDrops;
 import org.gt6modern.neoforge.registration.SmallOreCarriers;
@@ -63,11 +64,8 @@ public final class SmallOreDropModifier extends LootModifier {
         }
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
         int fortune = fortuneLevel(context);
-        Optional<MaterialId> secondary = carrier.secondaryHostPath().isPresent()
-            ? Optional.of(MaterialId.gt6Modern(carrier.secondaryHostPath().get()))
-            : Optional.empty();
         List<SmallOreDrops.Drop> drops = SmallOreDrops.compute(
-            new SmallOreDrops.Spec(1, 1, secondary),
+            spec(carrier),
             MaterialId.gt6Modern(carrier.materialPath()),
             origin == null ? 0 : (int) Math.floor(origin.x),
             origin == null ? 0 : (int) Math.floor(origin.y),
@@ -82,7 +80,30 @@ public final class SmallOreDropModifier extends LootModifier {
                 result.add(stack);
             }
         }
-        return result.isEmpty() ? loot : result;
+        // Legacy getDrops is never reached when the block was destroyed by an
+        // explosion (survives_explosion rejects the loot): an empty incoming
+        // loot list stays empty instead of yielding crushed ore.
+        return replaceLoot(loot, result);
+    }
+
+    /**
+     * Legacy multipliers come from the material, not the carrier family
+     * ({@code mMaterial.mOreMultiplier * mOreProcessingMultiplier}, e.g.
+     * Malachite 5 / Redstone 4 / Iron 3); the modern equivalent reads the
+     * rule-material profile. Unprofiled materials keep the legacy default 1.
+     */
+    public static SmallOreDrops.Spec spec(SmallOreCarriers.Carrier carrier) {
+        MaterialId material = MaterialId.gt6Modern(carrier.materialPath());
+        Optional<MaterialId> secondary = carrier.secondaryHostPath().isPresent()
+            ? Optional.of(MaterialId.gt6Modern(carrier.secondaryHostPath().get()))
+            : Optional.empty();
+        int oreMultiplier;
+        try {
+            oreMultiplier = Math.toIntExact(RuleMaterialProfiles.oreMultiplier(material));
+        } catch (RuntimeException missingProfile) {
+            oreMultiplier = 1;
+        }
+        return new SmallOreDrops.Spec(oreMultiplier, 1, secondary);
     }
 
     private int fortuneLevel(LootContext context) {
@@ -96,6 +117,12 @@ public final class SmallOreDropModifier extends LootModifier {
                 .get(Enchantments.FORTUNE);
         return fortune.map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, tool))
             .orElse(0);
+    }
+
+    /** Package-private replacement gate: explosion-rejected (empty) loot stays empty. */
+    public static ObjectArrayList<ItemStack> replaceLoot(
+        ObjectArrayList<ItemStack> loot, ObjectArrayList<ItemStack> replacement) {
+        return replacement.isEmpty() || loot.isEmpty() ? loot : replacement;
     }
 
     /** Resolves {@code <material>_crushed} / {@code <material>_dust}; null if absent. */

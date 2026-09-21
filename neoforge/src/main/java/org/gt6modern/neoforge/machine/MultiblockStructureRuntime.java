@@ -59,7 +59,11 @@ public final class MultiblockStructureRuntime {
         if (state.getBlock() instanceof MachineBlock machineBlock && machineBlock.entry() != null) {
             boolean familyMatch = spec.machineFamilyId() == null
                     || spec.machineFamilyId().equalsIgnoreCase(machineBlock.entry().family().name());
-            if (familyMatch) {
+            // A spec with a casing identity only accepts that exact machine
+            // (legacy checkAndSetTarget matches the part multitile id).
+            boolean casingMatch = spec.requiredLegacyId() == null
+                    || spec.requiredLegacyId() == machineBlock.entry().legacyId();
+            if (familyMatch && casingMatch) {
                 return MultiblockFormationResult.Material.MATCHING_PART;
             }
         }

@@ -5,12 +5,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import net.minecraft.resources.ResourceLocation;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.util.List;
+import net.minecraft.world.item.ItemStack;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
+import org.gt6modern.core.worldgen.SmallOreDrops;
+import org.gt6modern.neoforge.loot.SmallOreDropModifier;
 import org.gt6modern.neoforge.registration.SmallOreCarriers;
 import org.gt6modern.neoforge.registration.StarterOreBlockFamilies;
 import org.junit.jupiter.api.Test;
@@ -35,6 +43,55 @@ class SmallOreDropLootResourcesTest {
         JsonObject modifier = readResource(
             "/data/gt6modern/loot_modifiers/small_ore_drop.json");
         assertEquals("gt6modern:small_ore_drop", modifier.get("type").getAsString());
+    }
+
+    @Test
+    void globalLootModifierIsListedInTheNeoforgeRegistryJson() throws Exception {
+        try (InputStream input = SmallOreDropLootResourcesTest.class
+                .getResourceAsStream("/data/neoforge/loot_modifiers/global_loot_modifiers.json")) {
+            assertNotNull(input, "missing /data/neoforge/loot_modifiers/global_loot_modifiers.json");
+            // NeoForge canonical registry format: {"replace": bool, "entries": [id, ...]}
+            JsonObject registry = JsonParser.parseReader(
+                new InputStreamReader(input, StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonArray listed = registry.getAsJsonArray("entries");
+            assertTrue(listed.asList().stream().anyMatch(e ->
+                "gt6modern:small_ore_drop".equals(e.getAsString())),
+                "small_ore_drop modifier not listed for loading");
+        }
+    }
+
+    @Test
+    void specUsesTheReviewedMaterialMultipliers() {
+        assertEquals(5, reviewedMultiplier("malachite"));
+        assertEquals(4, reviewedMultiplier("redstone"));
+        assertEquals(3, reviewedMultiplier("iron"));
+        for (SmallOreCarriers.Carrier carrier : SmallOreCarriers.carriers().values()) {
+            if (reviewedMultiplier(carrier.materialPath()) == 1) continue; // no reviewed profile: legacy 1x1 default
+            SmallOreDrops.Spec spec = SmallOreDropModifier.spec(carrier);
+            int expected = reviewedMultiplier(carrier.materialPath());
+            assertEquals(expected,
+                spec.oreMultiplier() * spec.oreProcessingMultiplier(),
+                () -> "carrier multiplier drift: " + carrier.materialPath());
+        }
+    }
+
+    private static int reviewedMultiplier(String materialPath) {
+        try {
+            return Math.toIntExact(
+                RuleMaterialProfiles.oreMultiplier(MaterialId.gt6Modern(materialPath)));
+        } catch (RuntimeException missingProfile) {
+            return 1;
+        }
+    }
+
+    @Test
+    void explosionRejectedLootStaysEmpty() {
+        ObjectArrayList<ItemStack> emptyLoot = new ObjectArrayList<>();
+        ObjectArrayList<ItemStack> crushed = new ObjectArrayList<>(
+            List.of(new ItemStack(net.minecraft.world.item.Items.STONE, 3)));
+        assertTrue(SmallOreDropModifier.replaceLoot(emptyLoot, crushed).isEmpty(),
+            "an explosion-survival-rejected drop must not yield crushed ore");
+        assertEquals(crushed, SmallOreDropModifier.replaceLoot(crushed, crushed));
     }
 
     @Test

@@ -42,10 +42,11 @@ public final class BumbliaryBlock extends BaseEntityBlock {
 
     /** Placeholder machine material; the painted-steel look is a provenance follow-up. */
     public static Properties buildProperties() {
+        // No noLootTable: the generated identity drop (loot_table/blocks/<id>)
+        // preserves the machine body in survival breaking (G08 review).
         return Properties.of()
             .strength(2.0F, 6.0F)
-            .sound(net.minecraft.world.level.block.SoundType.METAL)
-            .noLootTable();
+            .sound(net.minecraft.world.level.block.SoundType.METAL);
     }
 
     @Override

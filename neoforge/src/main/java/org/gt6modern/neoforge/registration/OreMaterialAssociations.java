@@ -48,6 +48,18 @@ public final class OreMaterialAssociations {
                 }
             }
         }
+        // G08/G03 review: the stone-layer ore carriers (thousands of
+        // stone_layer_<host>__<material>[_small]_ore blocks) carry their own
+        // ore material and must answer the same OM.anyassociation-style
+        // lookup as the vein carriers.
+        for (var entry : org.gt6modern.core.worldgen.StoneLayerOreHosts.entries()) {
+            var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                entry.id().namespace(), entry.id().path());
+            var block = Gt6Blocks.stoneLayerOreBlocks().get(id);
+            if (block != null) {
+                map.putIfAbsent(block.get(), entry.material());
+            }
+        }
         return Map.copyOf(map);
     }
 }

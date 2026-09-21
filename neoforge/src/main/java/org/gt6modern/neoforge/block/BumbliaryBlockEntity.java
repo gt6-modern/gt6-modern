@@ -46,7 +46,7 @@ import org.gt6modern.neoforge.registration.Gt6Menus;
  * <p>The legacy machine consumes no energy and neither does this port.</p>
  */
 public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvider {
-    static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    static final int PERSISTENCE_SCHEMA_VERSION = 2;
     static final int SLOT_COUNT = BumbliaryInventory.SLOT_COUNT;
     static final int SLOT_ROYAL = BumbliaryInventory.SLOT_ROYAL;
     static final int SLOT_DRONE = BumbliaryInventory.SLOT_DRONE;
@@ -59,6 +59,13 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
     private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
         @Override protected void onContentsChanged(int slot) {
             setChanged();
+        }
+
+        // Legacy getInventoryStackLimitGUI (MultiTileEntityBumbliary L342):
+        // the royal slot holds exactly one bee so excess princesses are
+        // rejected instead of silently destroyed.
+        @Override public int getSlotLimit(int slot) {
+            return slot == SLOT_ROYAL ? 1 : super.getSlotLimit(slot);
         }
     };
     private final BumbliaryState state = new BumbliaryState();
@@ -229,14 +236,16 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
     public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory,
         Player player) {
         return new org.gt6modern.neoforge.block.BumbliaryMenu(
-            containerId, playerInventory, inventory, false);
+            containerId, playerInventory, inventory, false,
+            net.minecraft.world.inventory.ContainerLevelAccess.create(getLevel(), getBlockPos()));
     }
 
     /** Scoop access (creative top click): the queen may leave the royal slot. */
     public org.gt6modern.neoforge.block.BumbliaryMenu openScoopMenu(
         int containerId, Inventory playerInventory) {
         return new org.gt6modern.neoforge.block.BumbliaryMenu(
-            containerId, playerInventory, inventory, true);
+            containerId, playerInventory, inventory, true,
+            net.minecraft.world.inventory.ContainerLevelAccess.create(getLevel(), getBlockPos()));
     }
 
     @Override
@@ -252,6 +261,13 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         stateTag.putLong("temperature", temperature);
         stateTag.putFloat("humidity", humidity);
         stateTag.putBoolean("sky", sky);
+        // Schema v2: the pending offspring buffer survives save/reload like the
+        // legacy mOffSpring array (MultiTileEntityBumbliary L81-L83).
+        net.minecraft.nbt.ListTag offspring = new net.minecraft.nbt.ListTag();
+        for (BumbleBee bee : state.offSpring()) {
+            offspring.add(adapter().stack(bee, 1).save(registries));
+        }
+        stateTag.put("offspring", offspring);
         data.put(STATE, stateTag);
         tag.put(MACHINE_DATA, data);
     }
@@ -261,7 +277,8 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
         super.loadAdditional(tag, registries);
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag data = tag.getCompound(MACHINE_DATA);
-        if (data.getInt(SCHEMA_VERSION) != PERSISTENCE_SCHEMA_VERSION
+        int schema = data.getInt(SCHEMA_VERSION);
+        if (schema < 1 || schema > PERSISTENCE_SCHEMA_VERSION
             || !data.contains(INVENTORY, Tag.TAG_COMPOUND)) {
             return; // Unknown schema: keep the default empty machine atomically.
         }
@@ -274,6 +291,17 @@ public final class BumbliaryBlockEntity extends BlockEntity implements MenuProvi
             temperature = stateTag.getLong("temperature");
             humidity = stateTag.getFloat("humidity");
             sky = stateTag.getBoolean("sky");
+            state.offSpring().clear();
+            if (schema >= 2 && stateTag.contains("offspring", Tag.TAG_LIST)) {
+                BumbliaryInventoryAdapter reader = adapter();
+                net.minecraft.nbt.ListTag offspring = stateTag.getList("offspring", Tag.TAG_COMPOUND);
+                for (int i = 0; i < offspring.size(); i++) {
+                    ItemStack stack = ItemStack.parse(registries, offspring.getCompound(i)).orElse(null);
+                    if (stack != null && !stack.isEmpty()) {
+                        state.offSpring().add(reader.bee(stack));
+                    }
+                }
+            }
         }
         // Re-attach the persisted royal bee into the pure state.
         state.inventory().setRoyal(adapter().read().royal());

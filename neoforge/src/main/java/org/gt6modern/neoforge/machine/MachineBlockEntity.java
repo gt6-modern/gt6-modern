@@ -65,6 +65,9 @@ public final class MachineBlockEntity extends BlockEntity {
     private final SurvivalSteamRuntime survivalSteam;
     /** P12-E09 S3: multiblock controller runtime for machines with a mapped structure. */
     private MultiblockControllerRuntime multiblockController;
+
+    /** G08/E09 review: part-side binding runtime; every machine shell can serve as a part. */
+    private final MultiblockPartRuntime multiblockPart = new MultiblockPartRuntime();
     /** P12-E09 S5: formed-only energy interface for controllers without a processing runtime. */
     private MultiblockEnergyRuntime multiblockEnergy;
     /** P12-E09 S5: formed-only shared hatch inventory for controllers without a processing runtime. */
@@ -323,7 +326,47 @@ public final class MachineBlockEntity extends BlockEntity {
         return multiblockController != null;
     }
 
-    /** P12-E09 S3 test hook: run a formation re-check from an explicit world-free probe. */
+    /**
+     * G08/E09 review: push the reconciled controller bindings onto the part
+     * block entities (legacy checkAndSetTarget re-targets every part on each
+     * structure check), so formed parts actually gain the controller proxy
+     * capability instead of only the controller-side link bookkeeping.
+     */
+    private void applyMultiblockPartBindings(Level level) {
+        var diff = multiblockController.lastDiff();
+        String structureId = multiblockController.definition().id();
+        for (long partPos : diff.added()) {
+            BlockPos pos = BlockPos.of(partPos);
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity part) {
+                part.multiblockPart.bind(
+                    org.gt6modern.core.multiblock.MultiblockPartBinding.of(
+                        structureId, getBlockPos().asLong(), 0, 0));
+                part.setChanged();
+            }
+        }
+        for (long partPos : diff.removed()) {
+            BlockPos pos = BlockPos.of(partPos);
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity part
+                && part.multiblockPart.isBound()) {
+                part.multiblockPart.detach();
+                part.setChanged();
+            }
+        }
+    }
+
+    /** G08/E09 review: a neighbor casing change invalidates a formed structure at once. */
+    public void invalidateMultiblockFormation(Level level) {
+        if (multiblockController != null && multiblockController.formedState().formed()) {
+            multiblockController.recheck(level, getBlockPos(), facing());
+            applyMultiblockPartBindings(level);
+        }
+    }
+
+    /** G08/E09 review: part-side binding (test + capability access). */
+    public MultiblockPartRuntime multiblockPartRuntime() {
+        return multiblockPart;
+    }
+
     void recheckMultiblock(org.gt6modern.core.multiblock.MultiblockFormationCheck.Probe probe) {
         if (multiblockController != null) {
             multiblockController.recheck(probe, getBlockPos(), facing());
@@ -457,6 +500,7 @@ public final class MachineBlockEntity extends BlockEntity {
             // Legacy TileEntityBase10MultiBlockBase: check on the first tick, then every 600.
             if (observedServerTicks == 1 || observedServerTicks % 600 == 5) {
                 multiblockController.recheck(level, getBlockPos(), facing());
+                applyMultiblockPartBindings(level);
             }
             // P12-E09 S4: legacy multiblock machines only process while formed.
             if (basicProcessing != null && multiblockController.formedState().formed()) {

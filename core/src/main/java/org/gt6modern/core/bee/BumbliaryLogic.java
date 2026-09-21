@@ -139,11 +139,19 @@ public final class BumbliaryLogic {
             }
         }
         for (BumbleBee offspring : state.offSpring()) {
-            if (checkEnvironment(offspring.genes(), env)) {
-                if (!insertInto(inv.dedicatedDrone(), offspring, 1)) {
-                    insertInto(inv.droneSlots(), offspring, 1);
-                }
-            } else {
+            if (!checkEnvironment(offspring.genes(), env)) {
+                inv.insertDead(offspring.kill(), 1);
+                continue;
+            }
+            // The dedicated drone slot is drone-only (legacy isItemValidForSlotGUI);
+            // a princess must land in the general drone slots or the promotion
+            // scan below can never crown her and the colony stalls.
+            boolean placed = offspring.isPrincess()
+                ? insertInto(inv.droneSlots(), offspring, 1)
+                : insertInto(inv.dedicatedDrone(), offspring, 1)
+                    || insertInto(inv.droneSlots(), offspring, 1);
+            // Legacy L137-L141: an offspring that fits nowhere dies into a dead slot.
+            if (!placed) {
                 inv.insertDead(offspring.kill(), 1);
             }
         }
@@ -234,7 +242,8 @@ public final class BumbliaryLogic {
                 : royal.withCaste(BumbleMeta.DRONE);
             if (rng.nextInt(10000) < BumbleBreeding.mutateChance(offspring.meta())) {
                 offspring = offspring.withSpecies(
-                    BumbleMeta.species(BumbleBreeding.mutate(offspring.meta(), rng)));
+                    BumbleMeta.species(BumbleBreeding.mutate(offspring.meta(), rng))
+                        * BumbleMeta.SPECIES_ID_SCALE);
             }
         } else {
             int casteTarget = princess ? BumbleMeta.PRINCESS : BumbleMeta.DRONE;
@@ -250,8 +259,10 @@ public final class BumbliaryLogic {
     }
 
     private static BumbleBee withCaste(int meta, BumbleGenes genes, boolean princess) {
+        // combine() answers in legacy meta space (species * 10 + caste); the
+        // catalog species id is the legacy base meta, i.e. species * 10.
         return new BumbleBee(
-            BumbleMeta.species(meta),
+            BumbleMeta.species(meta) * BumbleMeta.SPECIES_ID_SCALE,
             princess ? BumbleMeta.PRINCESS : BumbleMeta.DRONE,
             false,
             genes);

@@ -7,8 +7,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 
 /**
  * Platform port of {@code MultiItemBumbles.bumbleCanProduce} (pinned legacy
@@ -64,8 +64,9 @@ public final class BumbliaryProduceScan {
     }
 
     private static boolean water(BlockState state) {
-        FluidState fluid = state.getFluidState();
-        return !fluid.isEmpty() && fluid.getType() != Fluids.EMPTY;
+        // Legacy BlockWaterlike accepts only water itself, not any fluid
+        // (lava/mud must not satisfy the water-family queen).
+        return state.getFluidState().is(FluidTags.WATER);
     }
 
     private static boolean netherWart(BlockState state) {

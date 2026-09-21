@@ -109,8 +109,11 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
 
     /** Legacy surface branch: first solid contact hosts the site-classified hive. */
     static boolean placeSurfacePass(WorldGenLevel level, RandomGenerator random, int x, int z) {
+        // Scan from the surface column top (the legacy branch walks down from
+        // the top of the world column); starting 50 blocks below WORLD_SURFACE
+        // made the surface classification unreachable.
         int top = Math.min(level.getMaxBuildHeight() - 1,
-            level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 50);
+            level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z));
         int bottom = Math.max(level.getMinBuildHeight() + 1, 3);
         for (int y = top; y >= bottom; y--) {
             BlockPos contact = new BlockPos(x, y, z);
@@ -158,9 +161,15 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
      * (y 16..111). The upper bound is clamped to the dimension's build height.
      */
     static int netherMaxY(WorldGenLevel level, int x, int z) {
-        BlockPos top = new BlockPos(x, level.getMaxBuildHeight() - 1, z);
+        // The legacy 1.7.10 height probe reads the logical dimension ceiling
+        // (y 127 in the Nether), not the build ceiling; probing maxBuildHeight
+        // sampled air above the bedrock roof and always saw "no ceiling".
+        int logicalCeiling = level.getMinBuildHeight()
+            + level.getLevel().dimensionType().logicalHeight() - 1;
+        BlockPos top = new BlockPos(x, logicalCeiling, z);
         boolean bedrockCeiling = level.getBlockState(top).is(Blocks.BEDROCK);
-        return Math.min(bedrockCeiling ? 16 + 224 : 16 + 96, level.getMaxBuildHeight());
+        return Math.min(Math.min(bedrockCeiling ? 16 + 224 : 16 + 96,
+            logicalCeiling), level.getMaxBuildHeight());
     }
 
     static boolean placePocket(WorldGenLevel level, RandomGenerator random, int x, int z,

@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.block;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
@@ -21,16 +22,25 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
     static final int DATA_COUNT = 0;
 
     private final boolean scoop;
+    private final ContainerLevelAccess access;
 
     public BumbliaryMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory,
-            new net.neoforged.neoforge.items.ItemStackHandler(MACHINE_SLOT_COUNT), false);
+            new net.neoforged.neoforge.items.ItemStackHandler(MACHINE_SLOT_COUNT), false,
+            ContainerLevelAccess.NULL);
     }
 
     BumbliaryMenu(int containerId, Inventory playerInventory,
         net.neoforged.neoforge.items.IItemHandler handler, boolean scoop) {
+        this(containerId, playerInventory, handler, scoop, ContainerLevelAccess.NULL);
+    }
+
+    BumbliaryMenu(int containerId, Inventory playerInventory,
+        net.neoforged.neoforge.items.IItemHandler handler, boolean scoop,
+        ContainerLevelAccess access) {
         super(Gt6Menus.BUMBLIARY.get(), containerId);
         this.scoop = scoop;
+        this.access = access;
 
         for (int slot = 0; slot < MACHINE_SLOT_COUNT; slot++) {
             final int machineSlot = slot;
@@ -129,7 +139,13 @@ public final class BumbliaryMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        // Legacy stillInUse: the menu closes when the player leaves an 8-block
+        // radius or the Bumbliary block is replaced.
+        var valid = access.evaluate((level, pos) ->
+            level.getBlockState(pos).getBlock() instanceof BumbliaryBlock
+                && player.distanceToSqr(
+                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0);
+        return valid.isPresent() && valid.get();
     }
 
     public boolean scoop() {

@@ -2768,6 +2768,6 @@ transport/rotational_axle/24892	iron_block	A-legacy-candidate	legacy dynamic blo
 transport/rotational_axle/24893	iron_block	A-legacy-candidate	legacy dynamic block icon (AXLES/FIBER_WIRE/LOGISTICS_WIRE), no importable materialicons shape	C1-fourth: deferred to dedicated-geometry batch; iron placeholder stays
 vanillaores_a	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
 willow_leaves	stone	B-review		stone-host family; confirm by-design host lanes (D093 etc.) vs placeholder at batch
-willow_log_top	oak_log_top	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
+willow_log_top	oak_log_top	A-legacy-imported	iconsets/LOG_TOP_WILLOW.png	no standalone modern blockstate/model exists - legacy log is a single axis block whose ends use LOG_TOP_WILLOW; modern willow_log blockstate/models consume the byte-identical imported gt6modern:block/tree/log_top_willow (G06, provenance P12-G06 directory entry; SHA D8785767EF04801F98B22C8C22F0FD70D67D86FBBF622FA5A3D5F57AD9AF7DD4)
 willow_log	oak_log	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04
 willow_sapling	oak_sapling	by-design		G06-accepted - G06 merged presentation (D140); final tree art owned by P12-H04

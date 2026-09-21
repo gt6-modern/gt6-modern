@@ -93,4 +93,31 @@ public record MultiblockStructureDefinition(
         }
         return new MultiblockStructureDefinition(id, translationKey, centerX, centerY, centerZ, parts);
     }
+
+    /**
+     * Hollow box whose part cells must be one specific casing machine legacy
+     * id (G08/E09 review: e.g. the Coke Oven requires fire bricks, MTE 18000,
+     * not any multiblock_part family machine).
+     */
+    public static MultiblockStructureDefinition hollowBox(
+            String id, String translationKey, String machineFamilyId, int requiredLegacyId,
+            int centerX, int centerY, int centerZ,
+            int halfX, int halfY, int halfZFrom, int halfZTo) {
+        var parts = new java.util.ArrayList<MultiblockPartSpec>();
+        for (int dx = -halfX; dx <= halfX; dx++) {
+            for (int dy = -halfY; dy <= halfY; dy++) {
+                for (int dz = halfZFrom; dz <= halfZTo; dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        parts.add(MultiblockPartSpec.controller(0, 0, 0));
+                    } else if (dx == centerX && dy == centerY && dz == centerZ) {
+                        parts.add(MultiblockPartSpec.air(dx, dy, dz));
+                    } else {
+                        parts.add(MultiblockPartSpec.casing(dx, dy, dz, machineFamilyId,
+                            requiredLegacyId, MultiblockPartSpec.MODE_DEFAULT));
+                    }
+                }
+            }
+        }
+        return new MultiblockStructureDefinition(id, translationKey, centerX, centerY, centerZ, parts);
+    }
 }

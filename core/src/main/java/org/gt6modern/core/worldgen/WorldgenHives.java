@@ -132,6 +132,8 @@ public final class WorldgenHives {
      * scaled linearly from the workforce gene.
      */
     public static int combCount(int workforce) {
-        return Math.max(1, workforce * 10 / 10000);
+        // UT.Code.units(workforce, 10000, 10, T) rounds UP; the floor variant
+        // starved low-workforce queens of their legacy comb stack.
+        return Math.max(1, (workforce * 10 + 9999) / 10000);
     }
 }
