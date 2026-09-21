@@ -77,6 +77,7 @@ import — directory aggregation (2026-09-11 follow-up)", pinned to legacy
 `3703e40308c8c030763fd6297dea8b210d2a77b1`, covering the material_family
 item/block families, `item/legacy/standalone`, `block/legacy/standalone`
 iconsets/fluids, `block/fluid/source`, the hazard armor equipment/item textures
+HEAD
 and stone_hosts, with explicit **待核实** rows for every file-level gap. This
 correction changes no decision record, no rendering code and no merge state.
 
@@ -105,3 +106,24 @@ intersection between the imported PNGs and the logo blobs is 0. On the pinned
 source-path and license boundaries, the B1 scope is verified. This is a
 provenance verification result only — not a per-pixel visual acceptance and not
 a claim of user aesthetic acceptance.
+### B1 closure addendum (2026-09-11)
+
+The 待核实 rows above are now closed at file granularity: the complete
+13,853-file added-asset set of this branch was enumerated, SHA-256 hashed and
+compared path-by-path against legacy `3703e403` — IDENTICAL 13,853 /
+project-original 0 / MODIFIED 0 (15 whitespace-only mcmeta flagged in the
+manifest), 0 logo/derivative files, per-file manifest at
+`docs/reports/data/P12-H02-ASSET-SHA256.tsv` (aggregate SHA-256
+`10A4624743F461A68D828648F33698A0FBAED95E0C1238D6ECA4186EE2D9A8F7`). See
+`docs/topics/ASSET_PROVENANCE.md` → "B1 closure results".
+
+Reconciliation with the 2026-09-21 blob-level screen above: that screen treated
+`block/fluid/source/molten_hsla.png` as the only imported PNG without a direct
+legacy mapping. The file-level comparison in the manifest shows it is in fact
+byte-identical to the legacy file `assets/gregtech/textures/blocks/fluids/molten hsla.png` (underscore vs space is a destination-name normalization, the same rule the
+directory table already records for fluid source ids), so the stronger
+IDENTICAL conclusion covers all 13,853 files. The two screens used different
+censuses (the 14,089 figure counts the initial H02 commit `7db43e2f4`'s texture
+modifications; the manifest counts the full branch-vs-origin/main added set),
+and the manifest is the auditable per-file record.
+ 461999ca1 (docs(H02): upgrade D152/PARITY_MATRIX/report provenance wording to B1-closed)
