@@ -13,6 +13,8 @@ import org.gt6modern.core.content.FormCatalogEntry;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 
@@ -44,6 +46,8 @@ public final class StarterTranslations {
         addBedrockIndicatorFlowerTranslations(translations, locale);
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
+        addMachineVariantTranslations(translations, locale);
+        addBumbleTranslations(translations, locale);
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         return Collections.unmodifiableMap(translations);
@@ -532,43 +536,376 @@ public final class StarterTranslations {
     };
 
     /**
-     * P12-H05 S2: replay a legacy {@code aMat.getLocal()}-style concatenation into a
-     * concrete per-variant name. English replays the legacy expression verbatim
-     * (material local names per the pinned {@code setLocal}/factory evidence in
-     * {@code migration/generated/material-catalog.json}); Simplified Chinese rebuilds
-     * the name from reviewed literal pieces plus the reviewed material terminology.
-     * Both directions are fail-closed: an unresolved material, an unknown voltage
-     * index, or a missing zh piece aborts datagen instead of falling back silently.
-     */
-    /**
      * Legacy any-alias materials (pinned {@code gregapi/data/ANY.java}): symbol
      * groups without a T120 identity that still carry their own display name
      * ({@code Quartz = any("Quartz") ... setLocal("Quartz")}, L72/L131).
      */
     private static final Map<String, String[]> LEGACY_ANY_ALIAS_NAMES = Map.of(
-        "ANY.Quartz", new String[] {"Quartz", "石英"}
+        "ANY.Quartz", new String[] {"Quartz", "石英"},
+        "ANY.W", new String[] {"Tungsten", "钨"},
+        "ANY.Steel", new String[] {"Steel", "钢"},
+        "ANY.Wood", new String[] {"Wood", "木"},
+        "ANY.Stone", new String[] {"Stone", "石"},
+        "ANY.Iron", new String[] {"Iron", "铁"}
     );
 
-    static String replayParameterizedMachineName(
-        org.gt6modern.core.machine.MachineCatalogEntry entry, boolean chinese
+    /**
+     * P12-H05 S2: legacy {@code MT.}/{@code ANY.} material symbol -> modern material
+     * path, resolved from the T120 identity catalog ({@code migration/generated/
+     * material-catalog.json} {@code legacySymbol}/{@code modernId} pairs). Used to
+     * replay machine names whose parameter material arrives as a legacy symbol.
+     */
+    static final Map<String, String> LEGACY_MACHINE_MATERIAL_SYMBOLS = Map.ofEntries(
+        Map.entry("Ad", "adamantium"),
+        Map.entry("Al", "aluminium"),
+        Map.entry("Am", "americium"),
+        Map.entry("Am_241", "americium_241"),
+        Map.entry("AnnealedCopper", "annealed_copper"),
+        Map.entry("ArsenicBronze", "arsenic_bronze"),
+        Map.entry("ArsenicCopper", "arsenic_copper"),
+        Map.entry("Au", "gold"),
+        Map.entry("Be", "beryllium"),
+        Map.entry("Bedrock_HSLA_Alloy", "bedrock_hsla_alloy"),
+        Map.entry("Bi", "bismuth"),
+        Map.entry("Black", "black"),
+        Map.entry("BlackSteel", "black_steel"),
+        Map.entry("BlueSteel", "blue_steel"),
+        Map.entry("Blutonium", "blutonium"),
+        Map.entry("Brass", "brass"),
+        Map.entry("Brick", "clay_brick"),
+        Map.entry("Bronze", "bronze"),
+        Map.entry("Brown", "brown"),
+        Map.entry("C", "carbon"),
+        Map.entry("Cd_In_Ag_Alloy", "cd_in_ag_alloy"),
+        Map.entry("Ceramic", "ceramic"),
+        Map.entry("Co_60", "cobalt_60"),
+        Map.entry("Cr", "chromium"),
+        Map.entry("Cyanite", "cyanite"),
+        Map.entry("DarkIron", "dark_iron"),
+        Map.entry("Desh", "desh"),
+        Map.entry("DeshAlloy", "workers_alloy"),
+        Map.entry("Draconium", "draconium"),
+        Map.entry("DraconiumAwakened", "draconium_awakened"),
+        Map.entry("Dreamwood", "dreamwood"),
+        Map.entry("DuraniumAlloy", "duranium"),
+        Map.entry("Efrine", "efrine"),
+        Map.entry("Electrum", "electrum"),
+        Map.entry("Enderium", "enderium"),
+        Map.entry("EnderiumBase", "enderium_base"),
+        Map.entry("ElvenElementium", "elven_elementium"),
+        Map.entry("EnergiumCyan", "energium_cyan"),
+        Map.entry("EnergiumRed", "energium_red"),
+        Map.entry("FierySteel", "fiery_steel"),
+        Map.entry("GaiaSpirit", "gaia_spirit"),
+        Map.entry("Graphene", "graphene"),
+        Map.entry("Graphite", "graphite"),
+        Map.entry("Greatwood", "greatwood"),
+        Map.entry("Green", "green"),
+        Map.entry("HSLA", "hsla_steel"),
+        Map.entry("Infinity", "infinity"),
+        Map.entry("Invar", "invar"),
+        Map.entry("Ir", "iridium"),
+        Map.entry("Iritanium", "titanium_iridium"),
+        Map.entry("Iron", "iron"),
+        Map.entry("IronWood", "ironwood"),
+        Map.entry("Ke", "trinium"),
+        Map.entry("Knightmetal", "knightmetal"),
+        Map.entry("Leather", "leather"),
+        Map.entry("Li", "lithium"),
+        Map.entry("Livingwood", "livingwood"),
+        Map.entry("Ludicrite", "ludicrite"),
+        Map.entry("Lumium", "lumium"),
+        Map.entry("Magnalium", "magnalium"),
+        Map.entry("Manasteel", "manasteel"),
+        Map.entry("MeteoricIron", "meteoric_iron"),
+        Map.entry("MeteoricSteel", "meteoric_steel"),
+        Map.entry("Mo", "molybdenum"),
+        Map.entry("Nb", "niobium"),
+        Map.entry("NetherBrick", "nether_brick"),
+        Map.entry("Netherite", "netherite"),
+        Map.entry("Nichrome", "nichrome"),
+        Map.entry("NiobiumTitanium", "niobium_titanium"),
+        Map.entry("Nq", "naquadah"),
+        Map.entry("Nq_522", "naquadria"),
+        Map.entry("Nq_528", "naquadah_enriched"),
+        Map.entry("Octine", "octine"),
+        Map.entry("Orange", "orange"),
+        Map.entry("Os", "osmium_elemental"),
+        Map.entry("Osmiridium", "osmiridium"),
+        Map.entry("Pb", "lead"),
+        Map.entry("Pd", "palladium"),
+        Map.entry("Plastic", "plastic"),
+        Map.entry("Porcelain", "porcelain"),
+        Map.entry("Pt", "platinum"),
+        Map.entry("Pu", "plutonium"),
+        Map.entry("Pu_239", "plutonium_239"),
+        Map.entry("Pu_241", "plutonium_241"),
+        Map.entry("Pu_243", "plutonium_243"),
+        Map.entry("Purple", "purple"),
+        Map.entry("Quartz", "undefined"),
+        Map.entry("Red", "red"),
+        Map.entry("RedAlloy", "red_alloy"),
+        Map.entry("RedSteel", "red_steel"),
+        Map.entry("STONES.Basalt", "basalt"),
+        Map.entry("STONES.Betweenstone", "betweenstone"),
+        Map.entry("STONES.Blackstone", "blackstone"),
+        Map.entry("STONES.GraniteBlack", "granite_black"),
+        Map.entry("STONES.GraniteRed", "granite_red"),
+        Map.entry("STONES.Holystone", "holystone"),
+        Map.entry("STONES.Livingrock", "livingrock"),
+        Map.entry("STONES.Umber", "umber"),
+        Map.entry("Shimmerwood", "shimmerwood"),
+        Map.entry("SiC", "carborundum"),
+        Map.entry("Signalum", "signalum"),
+        Map.entry("Silverwood", "silverwood"),
+        Map.entry("Skyroot", "skyroot"),
+        Map.entry("Sn", "tin"),
+        Map.entry("StainlessSteel", "stainless_steel"),
+        Map.entry("Steel", "steel"),
+        Map.entry("SteelGalvanized", "steel_galvanized"),
+        Map.entry("Steeleaf", "steeleaf"),
+        Map.entry("Stone", "stone"),
+        Map.entry("Syrmorite", "syrmorite"),
+        Map.entry("T", "tritium"),
+        Map.entry("Ta", "tantalum"),
+        Map.entry("Ta4HfC5", "tantalum_hafnium_carbide"),
+        Map.entry("Terrasteel", "terrasteel"),
+        Map.entry("Th", "thorium"),
+        Map.entry("Thaumium", "thaumium"),
+        Map.entry("Ti", "titanium"),
+        Map.entry("TinAlloy", "tin_alloy"),
+        Map.entry("TitaniumGold", "titanium_gold"),
+        Map.entry("Trinaquadalloy", "trinaquadalloy"),
+        Map.entry("Trinitanium", "trinitanium"),
+        Map.entry("TungstenAlloy", "hsla_tungsten_alloy"),
+        Map.entry("TungstenCarbide", "tungsten_carbide"),
+        Map.entry("TungstenSteel", "tungstensteel"),
+        Map.entry("U_233", "uranium_233"),
+        Map.entry("U_235", "uranium_235"),
+        Map.entry("U_238", "uranium"),
+        Map.entry("Ultimet", "ultimet"),
+        Map.entry("V", "vanadium"),
+        Map.entry("VanadiumSteel", "vanadium_steel"),
+        Map.entry("VoidMetal", "void_metal"),
+        Map.entry("W", "tungsten"),
+        Map.entry("WOODS.Rainbowood", "rainbowood"),
+        Map.entry("Wax", "wax"),
+        Map.entry("WaxAmnesic", "wax_amnesic"),
+        Map.entry("WaxBee", "wax_bee"),
+        Map.entry("WaxMagic", "wax_magic"),
+        Map.entry("WaxParaffin", "wax_paraffin"),
+        Map.entry("WaxPlant", "wax_plant"),
+        Map.entry("WaxRefractory", "wax_refractory"),
+        Map.entry("WaxSoulful", "wax_soulful"),
+        Map.entry("Weedwood", "weedwood"),
+        Map.entry("White", "white"),
+        Map.entry("Wood", "wood"),
+        Map.entry("WoodTreated", "wood_treated"),
+        Map.entry("Yellorium", "yellorium"),
+        Map.entry("Yellow", "yellow"),
+        Map.entry("Zr", "zirconium")
+    );
+
+    /**
+     * Pinned {@code MT.java} tier arrays ({@code DATA.Heat_T}, L-theory order,
+     * 0-based). Resolves parameterized machines whose expression indexes one of
+     * the legacy tier groups while the display name splices {@code aMat}.
+     */
+    private static final Map<String, String[]> MT_DATA_TIER_MATERIALS = Map.of(
+        "Heat_T", new String[] {
+            "ANY.Stone", "ANY.Steel", "Invar", "Ti", "TungstenCarbide",
+            "ANY.W", "ANY.W", "ANY.W", "ANY.W", "ANY.W", "ANY.W",
+            "ANY.W", "ANY.W", "ANY.W", "ANY.W", "ANY.W"},
+        "Kinetic_T", new String[] {
+            "ANY.Wood", "Bronze", "ANY.Steel", "Ti", "TungstenSteel", "Ir",
+            "Os", "Os", "Os", "Os", "Os", "Os", "Os", "Os", "Os", "Os"},
+        "Electric_T", new String[] {
+            "TinAlloy", "SteelGalvanized", "Al", "StainlessSteel", "Cr", "Ti",
+            "Ir", "Os", "Trinitanium", "Trinaquadalloy", "Neutronium",
+            "Neutronium", "Neutronium", "Neutronium", "Neutronium", "Neutronium"},
+        "Flux_T", new String[] {
+            "Sn", "Pb", "Invar", "Electrum", "EnderiumBase", "Enderium",
+            "TungstenCarbide", "TungstenCarbide", "TungstenCarbide",
+            "TungstenCarbide", "TungstenCarbide", "TungstenCarbide",
+            "TungstenCarbide", "TungstenCarbide", "TungstenCarbide",
+            "TungstenCarbide"}
+    );
+
+    /**
+     * Catalog rows whose expression was flattened by T127E datagen but whose
+     * pinned {@code Loader_MultiTileEntities} definition assigns {@code aMat =
+     * ANY.Quartz} right before the {@code aRegistry.add} call (smelting-crucible
+     * stone-family special cases; keyed by catalog id path).
+     */
+    private static final Map<String, String> LEGACY_MACHINE_MATERIAL_OVERRIDES = Map.of(
+        "machine/tool_machine/1018", "ANY.Quartz",
+        "machine/tool_machine/1718", "ANY.Quartz",
+        "machine/tool_machine/1068", "ANY.Quartz",
+        "machine/tool_machine/1768", "ANY.Quartz",
+        "machine/placeable/1868", "ANY.Quartz"
+    );
+
+    /**
+     * Machine ids whose pinned definition parametrizes {@code aMat} through an
+     * unrolled caller loop ({@code metalset(...)} materials, the chest/locker
+     * family loops and the hopper/scaffold loops). The generated catalog row
+     * carries no material identity, so a per-variant name is unreplayable and
+     * the entry keeps the family + legacy-id placeholder from getName().
+     */
+    private static final java.util.Set<String> UNTRACKED_MATERIAL_MACHINE_IDS = java.util.Set.of(
+        "machine/storage_item/0177",
+        "machine/storage_item/500178",
+        "machine/storage_item/2000179",
+        "machine/storage_item/3000180",
+        "machine/storage_item/4000185",
+        "machine/storage_item/6000186",
+        "machine/storage_item/7100188",
+        "machine/storage_item/7300183",
+        "machine/storage_item/7500184",
+        "machine/storage_item/8000190",
+        "machine/storage_item/8200191",
+        "machine/placeable/8400192",
+        "machine/storage_item/8600189",
+        "machine/tool_machine/5000181",
+        "machine/tool_machine/5500182"
+    );
+
+    /** Translation key of one catalog machine variant, resolved by MachineBlockItem. */
+    public static String machineVariantTranslationKey(MachineCatalogEntry entry) {
+        return "machine.gt6modern.variant." + entry.id().path();
+    }
+
+    /** Emits one reviewed name per replayable catalog machine variant. */
+    private static void addMachineVariantTranslations(
+        Map<String, String> translations, String locale
     ) {
-        String materialEnglish = null;
-        String materialChinese = null;
-        if (!entry.materialId().isEmpty()) {
-            String path = entry.materialId().substring(entry.materialId().indexOf(':') + 1);
-            materialEnglish = machineMaterialEnglishName(path);
-            materialChinese = reviewedChineseMaterialName(path);
-        } else if (!entry.materialExpression().isEmpty()) {
-            String[] alias = LEGACY_ANY_ALIAS_NAMES.get(entry.materialExpression());
-            if (alias == null) {
-                throw new IllegalStateException(
-                    "Unresolved machine material expression: " + entry.materialExpression()
-                        + " (" + entry.id() + ")"
+        boolean chinese = locale.equals(ZH_CN);
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (isSpecialCasedMachineName(entry)) {
+                continue;
+            }
+            translations.put(
+                machineVariantTranslationKey(entry),
+                replayParameterizedMachineName(entry, chinese)
+            );
+        }
+    }
+
+    /** Material symbol carried inside one legacy name token, or null for {@code aMat}. */
+    private static String materialSymbolFromToken(String token) {
+        java.util.regex.Matcher matcher = java.util.regex.Pattern
+            .compile("((?:MT|ANY)\\.[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)*)\\s*\\.getLocal")
+            .matcher(token);
+        return matcher.find() ? matcher.group(1) : null;
+    }
+
+    private static String legacySymbolToPath(String symbol) {
+        String path = LEGACY_MACHINE_MATERIAL_SYMBOLS.get(symbol);
+        if (path == null && symbol.indexOf('.') >= 0) {
+            path = LEGACY_MACHINE_MATERIAL_SYMBOLS.get(
+                symbol.substring(symbol.lastIndexOf('.') + 1)
+            );
+        }
+        if (path == null) {
+            throw new IllegalStateException(
+                "Unresolved legacy machine material symbol: " + symbol
+            );
+        }
+        return path;
+    }
+
+    /**
+     * Resolves the material a machine name splices at {@code getLocal()}/
+     * {@code mNameLocal}. Resolution order: the symbol embedded in the name token
+     * itself (Steam Turbine rows), the per-entry T127E override, the row's modern
+     * material id, the pinned {@code MT.DATA} tier array indexed by the row
+     * expression, and finally the row expression symbol. Fail-closed.
+     */
+    private static String[] resolveMachineMaterialNames(
+        String tokenSymbol, MachineCatalogEntry entry
+    ) {
+        if (tokenSymbol != null && LEGACY_ANY_ALIAS_NAMES.containsKey(tokenSymbol)) {
+            return LEGACY_ANY_ALIAS_NAMES.get(tokenSymbol);
+        }
+        String path = null;
+        if (tokenSymbol != null) {
+            path = legacySymbolToPath(tokenSymbol);
+        } else {
+            String override = LEGACY_MACHINE_MATERIAL_OVERRIDES.get(entry.id().path());
+            if (override != null) {
+                path = LEGACY_ANY_ALIAS_NAMES.containsKey(override)
+                    ? null : legacySymbolToPath(override);
+                if (path == null) {
+                    return LEGACY_ANY_ALIAS_NAMES.get(override);
+                }
+            }
+            if (path == null && !entry.materialId().isEmpty()) {
+                path = entry.materialId().substring(entry.materialId().indexOf(':') + 1);
+            }
+            if (path == null && entry.materialExpression().startsWith("MT.DATA.")) {
+                java.util.regex.Matcher tier = java.util.regex.Pattern
+                    .compile("MT\\.DATA\\.(\\w+)\\[(\\d+)\\]")
+                    .matcher(entry.materialExpression());
+                if (!tier.matches()) {
+                    throw new IllegalStateException(
+                        "Parameterized machine template cannot be replayed: "
+                            + entry.materialExpression() + " (" + entry.id() + ")"
+                    );
+                }
+                String[] tiers = MT_DATA_TIER_MATERIALS.get(tier.group(1));
+                if (tiers == null) {
+                    throw new IllegalStateException(
+                        "Unknown legacy MT.DATA tier array: " + tier.group(1)
+                            + " (" + entry.id() + ")"
+                    );
+                }
+                int index = Integer.parseInt(tier.group(2));
+                if (index < 0 || index >= tiers.length) {
+                    throw new IllegalStateException(
+                        "Legacy MT.DATA index out of range: " + entry.materialExpression()
+                            + " (" + entry.id() + ")"
+                    );
+                }
+                String symbol = tiers[index];
+                if (LEGACY_ANY_ALIAS_NAMES.containsKey(symbol)) {
+                    return LEGACY_ANY_ALIAS_NAMES.get(symbol);
+                }
+                path = legacySymbolToPath(symbol);
+            }
+            if (path == null && entry.materialExpression().startsWith("ANY.")) {
+                String[] alias = LEGACY_ANY_ALIAS_NAMES.get(entry.materialExpression());
+                if (alias != null) {
+                    return alias;
+                }
+                path = legacySymbolToPath(
+                    entry.materialExpression().substring("ANY.".length())
                 );
             }
-            materialEnglish = alias[0];
-            materialChinese = alias[1];
+            if (path == null && entry.materialExpression().startsWith("MT.")) {
+                path = legacySymbolToPath(
+                    entry.materialExpression().substring("MT.".length())
+                );
+            }
         }
+        if (path == null) {
+            throw new IllegalStateException(
+                "Machine name references a material without a resolved material id: "
+                    + entry.id() + " -> " + entry.localisedName()
+            );
+        }
+        return new String[] {
+            machineMaterialDisplayName(path),
+            reviewedChineseMaterialName(path)
+        };
+    }
+
+    /** Legacy {@code getLocal()} display name; reviewed aliases win over T120 identity. */
+    private static String machineMaterialDisplayName(String materialPath) {
+        String local = MACHINE_MATERIAL_LOCAL_NAMES.get(materialPath);
+        return local != null ? local : englishMaterialName(materialPath);
+    }
+
+    static String replayParameterizedMachineName(MachineCatalogEntry entry, boolean chinese) {
         StringBuilder english = new StringBuilder();
         StringBuilder simplified = new StringBuilder();
         java.util.regex.Matcher voltage = java.util.regex.Pattern.compile("VN\\[(\\d+)\\]").matcher("");
@@ -586,14 +923,11 @@ public final class StarterTranslations {
                 english.append(code);
                 simplified.append(code);
             } else if (token.contains("getLocal()") || token.contains("mNameLocal")) {
-                if (materialEnglish == null) {
-                    throw new IllegalStateException(
-                        "Machine name references a material without a resolved material id: "
-                            + entry.id() + " -> " + entry.localisedName()
-                    );
-                }
-                english.append(materialEnglish);
-                simplified.append(materialChinese);
+                String[] names = resolveMachineMaterialNames(
+                    materialSymbolFromToken(token), entry
+                );
+                english.append(names[0]);
+                simplified.append(names[1]);
             } else {
                 String literal = token.replace("\"", "");
                 english.append(literal);
@@ -603,11 +937,18 @@ public final class StarterTranslations {
         return chinese ? simplified.toString() : english.toString();
     }
 
-    /** Strict zh piece lookup; every replayed literal must have a reviewed piece. */
+    /**
+     * Strict zh lookup for one replayed literal: first the expression-fragment
+     * pieces, then the reviewed full-name catalog (literal-only machine rows).
+     * Every replayed literal must have a reviewed entry; datagen fails closed.
+     */
     private static String chineseMachineNamePiece(
-        String literal, org.gt6modern.core.machine.MachineCatalogEntry entry
+        String literal, MachineCatalogEntry entry
     ) {
         String piece = ZH_CN_MACHINE_NAME_PIECES.get(literal);
+        if (piece == null) {
+            piece = ZH_CN_MACHINE_VARIANT_NAMES.get(literal);
+        }
         if (piece == null) {
             throw new IllegalStateException(
                 "Missing zh_cn machine name piece review entry: \"" + literal
@@ -742,11 +1083,33 @@ public final class StarterTranslations {
         return local;
     }
 
-    /** Entries whose legacyId already resolves a dedicated bootstrap key in getName(). */
-    static boolean isSpecialCasedMachineName(org.gt6modern.core.machine.MachineCatalogEntry entry) {        int legacyId = entry.legacyId();
-        if (legacyId == 1102 || legacyId == 1202) return true;
-        return entry.family() == org.gt6modern.core.machine.MachineFamily.PLACEABLE
-            && (legacyId == 32736 || legacyId >= 32760 && legacyId <= 32762);
+    /**
+     * Entries that resolve a dedicated bootstrap key in getName() instead of a
+     * variant key (the dedicated solid-bronze burning box and bronze boiler and
+     * the four legacy tree-product machines), the four legacy loop templates
+     * whose name parameter is an unresolved tier index ({@code MT.DATA.Electric_T[i]}
+     * with a literal {@code i} or {@code VN[i]}), and the unrolled chest and
+     * crafting-table loops whose row carries no material identity at all
+     * (see UNTRACKED_MATERIAL_MACHINE_IDS). Keyed by catalog id path; the legacyId
+     * column of the catalog records the legacy render id, not the registry id.
+     */
+    static boolean isSpecialCasedMachineName(MachineCatalogEntry entry) {
+        String path = entry.id().path();
+        if (path.equals("machine/burning_box_generator/1102")
+                || path.equals("machine/boiler_tank/1202")
+                || path.equals("machine/placeable/32736")
+                || path.equals("machine/placeable/32760")
+                || path.equals("machine/placeable/32761")
+                || path.equals("machine/placeable/32762")) {
+            return true;
+        }
+        if (path.equals("machine/battery_box/10080939")
+                || path.equals("machine/battery_box/10090940")
+                || path.equals("machine/crystal_charger/101301015")
+                || path.equals("machine/crystal_charger/101401016")) {
+            return true;
+        }
+        return UNTRACKED_MATERIAL_MACHINE_IDS.contains(path);
     }
 
     private static String chineseMachineVariantName(String english) {

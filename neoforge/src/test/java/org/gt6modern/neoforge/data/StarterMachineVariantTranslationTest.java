@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.data;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.IOException;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.junit.jupiter.api.Test;
+
+/**
+ * P12-H05 S2 (Codex P1-1/P1-2 wiring): every replayable catalog machine variant must
+ * resolve a generated {@code machine.gt6modern.variant.*} key in both locales from the
+ * replayed legacy display-name expression; special-cased entries (bootstrap keys,
+ * legacy loop templates, untracked-material loops) must keep their placeholder.
+ */
+class StarterMachineVariantTranslationTest {
+
+    private static String path(MachineCatalogEntry entry) {
+        return entry.id().path();
+    }
+
+    @Test
+    void everyReplayableVariantHasKeyInBothLocales() {
+        var english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        int generated = 0;
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            String key = StarterTranslations.machineVariantTranslationKey(entry);
+            if (StarterTranslations.isSpecialCasedMachineName(entry)) {
+                assertFalse(english.containsKey(key), "special-cased entry generated: " + key);
+                continue;
+            }
+            generated++;
+            assertTrue(english.containsKey(key), "missing en_us variant key: " + key);
+            assertTrue(chinese.containsKey(key), "missing zh_cn variant key: " + key);
+        }
+        assertEquals(1329, generated, "replayable machine variant count");
+    }
+
+    @Test
+    void replayedNamesMatchReviewedLegacyExpressions() {
+        var english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        assertEquals(
+            "Steam Turbine (Bronze)",
+            english.get("machine.gt6modern.variant.machine/energy_converter/1512"));
+        assertEquals(
+            "汽轮机（青铜）",
+            chinese.get("machine.gt6modern.variant.machine/energy_converter/1512"));
+        assertEquals(
+            "Oven (Steel)",
+            english.get("machine.gt6modern.variant.machine/basic_processing/20001"));
+        assertEquals(
+            "烤炉（钢）",
+            chinese.get("machine.gt6modern.variant.machine/basic_processing/20001"));
+        assertEquals(
+            "Black Granite Anvil",
+            english.get("machine.gt6modern.variant.machine/tool_machine/32026"));
+        assertEquals(
+            "Flux Heater (Lead)",
+            english.get("machine.gt6modern.variant.machine/flux_compat/11001"));
+        assertEquals(
+            "Smelting Crucible (Quartz)",
+            english.get("machine.gt6modern.variant.machine/tool_machine/1018"));
+        assertEquals(
+            "Electric Heater (LV)",
+            english.get("machine.gt6modern.variant.machine/energy_converter/10001"));
+    }
+
+    @Test
+    void generatedLangFilesCarryTheVariantKeysIdentically() throws IOException {
+        JsonObjectHolder en = new JsonObjectHolder("en_us");
+        JsonObjectHolder zh = new JsonObjectHolder("zh_cn");
+        assertEquals(en.keySet(), zh.keySet(), "en_us/zh_cn variant key sets must match");
+        int variantKeys = 0;
+        for (String key : en.keySet()) {
+            if (key.startsWith("machine.gt6modern.variant.")) variantKeys++;
+            assertFalse(en.value(key).isBlank(), "blank en_us: " + key);
+            assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
+        }
+        assertEquals(1329, variantKeys, "published variant keys");
+        assertTrue(en.value("machine.gt6modern.variant.machine/energy_converter/1512")
+            .contains("Steam Turbine"));
+        assertTrue(zh.value("machine.gt6modern.variant.machine/basic_processing/20001")
+            .contains("烤炉"));
+        assertTrue(en.has("block.gt6modern.bumble_hive"));
+        assertEquals("Bumblebee Hive", en.value("block.gt6modern.bumble_hive"));
+        assertEquals("大黄蜂巢", zh.value("block.gt6modern.bumble_hive"));
+    }
+
+    /** Minimal accessor over the generated lang JSON of one locale. */
+    private static final class JsonObjectHolder {
+        private final Map<String, Object> values;
+
+        JsonObjectHolder(String locale) throws IOException {
+            try (var reader = new java.io.InputStreamReader(
+                getClass().getResourceAsStream("/assets/gt6modern/lang/" + locale + ".json"),
+                java.nio.charset.StandardCharsets.UTF_8
+            )) {
+                var json = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+                Map<String, Object> map = new java.util.TreeMap<>();
+                for (String key : json.keySet()) {
+                    map.put(key, json.get(key));
+                }
+                this.values = map;
+            }
+        }
+
+        Set<String> keySet() {
+            return new TreeSet<>(values.keySet());
+        }
+
+        boolean has(String key) {
+            return values.containsKey(key);
+        }
+
+        String value(String key) {
+            return ((com.google.gson.JsonElement) values.get(key)).getAsString();
+        }
+    }
+}
