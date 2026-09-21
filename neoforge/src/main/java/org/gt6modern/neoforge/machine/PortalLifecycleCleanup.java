@@ -31,5 +31,6 @@ public final class PortalLifecycleCleanup {
     /** Shared reset body; package-private so the unit tests exercise the real path. */
     static void resetPortalState() {
         PortalChannels.resetAll();
+        PortalRedstoneChannels.resetAll();
     }
 }

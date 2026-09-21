@@ -13,6 +13,7 @@ import net.minecraft.world.level.Level;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.portal.PortalEndpoint;
 import org.gt6modern.core.machine.portal.PortalPairing;
+import org.gt6modern.core.machine.portal.PortalRedstoneRelay;
 import org.gt6modern.core.machine.portal.PortalSide;
 
 /**
@@ -88,6 +89,7 @@ public final class PortalRuntime {
     private void register(Level level, BlockPos pos) {
         if (nodeId < 0) nodeId = NODE_IDS.incrementAndGet();
         registered = true;
+        PortalRedstoneChannels.register(nodeId);
         PortalPairing pairing = PortalChannels.pairingFor(channel);
         pairing.register(endpoint(level, pos));
         if (active) changeListener.run();
@@ -102,6 +104,16 @@ public final class PortalRuntime {
     /** Legacy {@code disableThisPortal}: unload/teardown drops the pairing. */
     public void unregister() {
         if (nodeId >= 0 && registered) {
+            // Legacy disableThisPortal zeroes the paired portal's staged
+            // arrays so its outputs drop on the partner's next commit instead
+            // of decaying through the 20-tick debounce.
+            long target = targetNodeId();
+            if (target >= 0) {
+                for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+                    PortalRedstoneChannels.stage(target, face, 0, 0);
+                }
+            }
+            PortalRedstoneChannels.unregister(nodeId);
             PortalChannels.pairingFor(channel).unregister(nodeId);
         }
         registered = false;
@@ -116,6 +128,7 @@ public final class PortalRuntime {
     void registerForTest(long forcedNodeId) {
         this.nodeId = forcedNodeId;
         this.registered = true;
+        PortalRedstoneChannels.register(forcedNodeId);
     }
 
     /** Stable id of the paired portal, or {@code -1} while unpaired (legacy {@code mTarget}). */
@@ -124,6 +137,32 @@ public final class PortalRuntime {
         PortalEndpoint target = PortalChannels.pairingFor(channel).targetOf(nodeId);
         return target == null ? -1 : target.nodeId();
     }
+
+    /** This portal's redstone relay state, or {@code null} before the first registration. */
+    public PortalRedstoneRelay redstoneRelay() {
+        return nodeId < 0 ? null : PortalRedstoneChannels.relay(nodeId);
+    }
+
+    /**
+     * Relay-out weak redstone for the given emitting face (legacy
+     * {@code mRedstone[OPOS[aOppositeSide]]} with the caller-side flip applied):
+     * zero unless this portal is active and registered.
+     */
+    public int redstoneOutput(int face) {
+        PortalRedstoneRelay relay = redstoneRelay();
+        return active && relay != null ? relay.redstoneOut(face) : 0;
+    }
+
+    /**
+     * Relay-out comparator strength. The legacy channel is per-face, but the
+     * modern analog-output API is unsided, so the strongest committed face is
+     * emitted (recorded intentional difference in the slice report).
+     */
+    public int comparatorOutput() {
+        PortalRedstoneRelay relay = redstoneRelay();
+        return active && relay != null ? relay.comparatorOutMax() : 0;
+    }
+
     /**
      * Resolves the sided relay target: the paired portal's neighbour on the
      * opposite side, accessed from side {@code side} (legacy
