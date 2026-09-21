@@ -117,6 +117,13 @@ public final class PortalRuntime {
         this.nodeId = forcedNodeId;
         this.registered = true;
     }
+
+    /** Stable id of the paired portal, or {@code -1} while unpaired (legacy {@code mTarget}). */
+    public long targetNodeId() {
+        if (!active || nodeId < 0 || !registered) return -1;
+        PortalEndpoint target = PortalChannels.pairingFor(channel).targetOf(nodeId);
+        return target == null ? -1 : target.nodeId();
+    }
     /**
      * Resolves the sided relay target: the paired portal's neighbour on the
      * opposite side, accessed from side {@code side} (legacy
