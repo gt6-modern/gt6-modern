@@ -176,9 +176,10 @@ public final class Gt6Items {
     public static final ResourceLocation PROSPECTOR_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "prospector");
     public static final Supplier<? extends Item> PROSPECTOR =
-        Gt6Registries.ITEMS.registerSimpleItem(
+        Gt6Registries.ITEMS.register(
             PROSPECTOR_ID.getPath(),
-            new Item.Properties().durability(256)
+            () -> new org.gt6modern.neoforge.item.ProspectorItem(
+                new Item.Properties().durability(256))
         );
     public static final Supplier<? extends Item> STEAM_BUCKET = fluidBucket(STEAM_BUCKET_ID);
     public static final ResourceLocation DISTILLED_WATER_BUCKET_ID = bucketId("distilled_water");

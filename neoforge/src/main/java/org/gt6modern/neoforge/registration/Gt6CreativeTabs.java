@@ -54,6 +54,14 @@ public final class Gt6CreativeTabs {
                         output.accept(stack);
                     }
                 }
+                // P12-G08 S4: bumble content blocks and comb products.
+                accept(Gt6BumbleItems.HIVE, added, output);
+                accept(Gt6BumbleItems.BUMBLIARY, added, output);
+                accept(Gt6BumbleItems.BUMBLIARY_ADVANCED, added, output);
+                for (java.util.function.Supplier<? extends Item> comb
+                    : Gt6BumbleCombs.ITEMS) {
+                    accept(comb, added, output);
+                }
                 accept(Gt6Items.KINETIC_CRUSHER, added, output);
                 accept(Gt6Items.BRONZE_STEAM_ENGINE, added, output);
                 accept(Gt6Items.BRONZE_FLUID_PIPE, added, output);

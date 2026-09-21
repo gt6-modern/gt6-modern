@@ -419,6 +419,10 @@ public final class Gt6Blocks {
 
     public static java.util.List<ResourceLocation> selfDroppingBlockIds() {
         java.util.List<ResourceLocation> ids = new java.util.ArrayList<>(ORE_BLOCKS.keySet());
+        // G08 review: the two Bumbliary variants drop their machine body
+        // (identity-preserving self-drop like the other machines).
+        ids.add(BUMBLIARY_ID);
+        ids.add(BUMBLIARY_ADVANCED_ID);
         ids.add(KINETIC_CRUSHER_ID);
         ids.add(BRONZE_STEAM_ENGINE_ID);
         ids.add(BRONZE_FLUID_PIPE_ID);

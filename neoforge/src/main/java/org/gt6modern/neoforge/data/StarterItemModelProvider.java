@@ -56,8 +56,16 @@ public final class StarterItemModelProvider extends ItemModelProvider {
         ).texture("layer0", mcLoc("item/iron_pickaxe"));
         // P12-G08 S2: bumblebee caste placeholder icons (legacy per-variant art is
         // an asset provenance follow-up; vanilla honeycomb placeholder for now).
-        for (String caste : new String[] {"bumble_drone", "bumble_princess", "bumble_queen"}) {
+        // G08 review: the dead-bee caste and the 20 comb products need item
+        // models too (vanilla placeholder art, same provenance policy).
+        for (String caste : new String[] {"bumble_drone", "bumble_princess",
+                "bumble_queen", "bumble_dead"}) {
             withExistingParent(caste, mcLoc("item/generated"))
+                .texture("layer0", mcLoc("item/honeycomb"));
+        }
+
+        for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
+            withExistingParent("comb_" + comb.id(), mcLoc("item/generated"))
                 .texture("layer0", mcLoc("item/honeycomb"));
         }
         withExistingParent(

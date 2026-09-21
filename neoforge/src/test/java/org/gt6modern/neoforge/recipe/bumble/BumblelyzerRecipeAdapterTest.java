@@ -73,4 +73,20 @@ class BumblelyzerRecipeAdapterTest {
         assertFalse(adapter.analyze(ItemStack.EMPTY).isPresent());
         assertFalse(adapter.analyze(null).isPresent());
     }
+
+    @Test
+    void theUniversalManagerLookupPathReachesTheBumblelyzerAdapter() {
+        // G08 review: the adapter has a production call site on the manager's
+        // lookup path, mirroring the legacy RecipeMapBumblelyzer.findRecipe.
+        ItemStack unscanned = beeStack(false);
+        var viaManager = org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager
+            .instance().findBumblelyzer(unscanned).orElseThrow();
+        assertFalse(viaManager.passThrough());
+        assertEquals(Boolean.TRUE, viaManager.output().get(Gt6DataComponents.BUMBLE_SCANNED.get()),
+            "unscanned input must scan");
+        ItemStack scanned = beeStack(true);
+        var pass = org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager
+            .instance().findBumblelyzer(scanned).orElseThrow();
+        assertTrue(pass.passThrough());
+    }
 }

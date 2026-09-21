@@ -153,6 +153,17 @@ public final class UniversalProcessingRecipeManager {
             cached=new Cache(registries,replacement,materials.recipes(),fluids.recipes(),domains,index);
         }
     }
+    /**
+     * G08 review: production lookup path for the dynamic Bumblelyzer map
+     * (legacy RecipeMapBumblelyzer.findRecipe). Data-driven index lookups
+     * cannot express per-component bee analysis, so the ItemStack-level
+     * adapter is reachable through the manager like every other map.
+     */
+    public java.util.Optional<org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter.StackAnalysis>
+            findBumblelyzer(net.minecraft.world.item.ItemStack stack) {
+        return new org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter().analyze(stack);
+    }
+
     public static synchronized void registerDomain(String domainId,
             Supplier<? extends Collection<UniversalProcessingRecipe>> recipes) {
         java.util.Objects.requireNonNull(recipes);
