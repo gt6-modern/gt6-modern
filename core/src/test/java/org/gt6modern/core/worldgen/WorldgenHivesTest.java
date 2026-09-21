@@ -93,5 +93,8 @@ class WorldgenHivesTest {
         assertEquals(1, WorldgenHives.combCount(1000));
         assertEquals(5, WorldgenHives.combCount(5000));
         assertEquals(10, WorldgenHives.combCount(10000));
+        // UT.Code.units rounds UP: mid-range workforces round to the next comb.
+        assertEquals(2, WorldgenHives.combCount(1500));
+        assertEquals(1, WorldgenHives.combCount(1));
     }
 }
