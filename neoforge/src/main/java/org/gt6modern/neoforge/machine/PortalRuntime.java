@@ -119,6 +119,18 @@ public final class PortalRuntime {
         registered = false;
     }
 
+    /** Whether this runtime currently holds a registry slot (lifecycle wiring). */
+    boolean isRegistered() {
+        return registered;
+    }
+
+    /** Test hook: mark the runtime as holding the given registry slot without a live level. */
+    void registerForTest(long forcedNodeId) {
+        this.nodeId = forcedNodeId;
+        this.registered = true;
+        PortalRedstoneChannels.register(forcedNodeId);
+    }
+
     /** Stable id of the paired portal, or {@code -1} while unpaired (legacy {@code mTarget}). */
     public long targetNodeId() {
         if (!active || nodeId < 0 || !registered) return -1;

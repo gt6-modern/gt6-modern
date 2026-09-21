@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -57,6 +58,8 @@ public final class MachineBlockEntity extends BlockEntity {
     private final Gt6EnergyHandler nativeHandler;
     private final BasicProcessingMachineRuntime basicProcessing;
     private long observedServerTicks;
+    /** NeoForge calls onChunkUnloaded() before setRemoved() on chunk unload; a pure unload must not schedule block updates. */
+    private boolean chunkUnloaded;
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
@@ -367,6 +370,40 @@ public final class MachineBlockEntity extends BlockEntity {
             testChangedListener.run();
         }
     }
+    /**
+     * P12-E08 lifecycle: teardown drops the portal's pairing/relay registry slot
+     * (legacy disableThisPortal). While the block entity is still placed, its
+     * redstone neighbours are rescheduled so comparators/wires drop immediately;
+     * a pure chunk-unload path only unregisters (the output is zero anyway).
+     */
+    @Override
+    public void onChunkUnloaded() {
+        this.chunkUnloaded = true;
+        if (portal != null) {
+            portal.unregister();
+        }
+    }
+
+    @Override
+    public void clearRemoved() {
+        this.chunkUnloaded = false;
+        super.clearRemoved();
+    }
+
+    @Override
+    public void setRemoved() {
+        boolean unloadOnly = this.chunkUnloaded;
+        this.chunkUnloaded = false;
+        super.setRemoved();
+        if (portal != null && portal.isRegistered()) {
+            portal.unregister();
+            if (!unloadOnly && getLevel() instanceof ServerLevel serverLevel) {
+                serverLevel.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+                serverLevel.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            }
+        }
+    }
+
     public static void serverTick(
         Level level,
         BlockPos pos,
