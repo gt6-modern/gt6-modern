@@ -114,7 +114,10 @@ public final class PortalRuntime {
                 }
             }
             PortalRedstoneChannels.unregister(nodeId);
-            PortalChannels.pairingFor(channel).unregister(nodeId);
+            // Non-creating lookup: after a server-stop reset there is no pairing
+            // left to unregister, and rebuilding an empty shell would be noise.
+            PortalPairing pairing = PortalChannels.getExisting(channel);
+            if (pairing != null) pairing.unregister(nodeId);
         }
         registered = false;
     }

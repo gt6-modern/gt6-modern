@@ -24,6 +24,15 @@ public final class PortalChannels {
         return CHANNELS.computeIfAbsent(channel, c -> new PortalPairing(c));
     }
 
+    /**
+     * Non-creating lookup: the existing pairing for the channel, or {@code null}.
+     * Teardown/unload paths must use this so unregistering after a server-stop
+     * reset cannot resurrect an empty {@link PortalPairing} shell.
+     */
+    public static PortalPairing getExisting(String channel) {
+        return CHANNELS.get(channel);
+    }
+
     /** Legacy {@code onServerStart/onServerStop}: pairing state is rebuildable, never persisted. */
     public static void resetAll() {
         CHANNELS.clear();
