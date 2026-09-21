@@ -58,58 +58,60 @@ public final class BumbleBreeding {
      * @param metaA princess-side meta
      * @param metaB drone-side meta
      * @param caste legacy {@code aBumbleType}: 0 for drones, 1 for princesses
-     * @return the offspring meta base (species*10 + caste), or the princess species
-     *         fallback when no special combination applies
+     * @return the offspring meta base (catalog base meta + caste), or the
+     *         princess species fallback when no special combination applies;
+     *         all special-case results are catalog base metas
+     *         (BumbleMeta.SPECIES_ID_SCALE x the legacy switch values)
      */
     public static int combine(int metaA, int metaB, int caste) {
         int a = BumbleMeta.species(metaA);
         int b = BumbleMeta.species(metaB);
         return switch (a) {
             case 3 -> switch (b) {
-                case 13 -> offspring(1010, caste);
-                case 53 -> offspring(1000, caste);
-                case 93 -> offspring(1020, caste);
+                case 13 -> offspring(10100, caste);
+                case 53 -> offspring(10000, caste);
+                case 93 -> offspring(10200, caste);
                 default -> fallback(metaA, caste);
             };
             case 13 -> switch (b) {
-                case 3 -> offspring(1010, caste);
-                case 53 -> offspring(1040, caste);
+                case 3 -> offspring(10100, caste);
+                case 53 -> offspring(10400, caste);
                 default -> fallback(metaA, caste);
             };
             case 33 -> switch (b) {
-                case 43 -> offspring(1030, caste);
-                case 1053 -> offspring(2000, caste);
+                case 43 -> offspring(10300, caste);
+                case 1053 -> offspring(20000, caste);
                 default -> fallback(metaA, caste);
             };
             case 43 -> switch (b) {
-                case 33 -> offspring(1030, caste);
-                case 1053 -> offspring(2020, caste);
+                case 33 -> offspring(10300, caste);
+                case 1053 -> offspring(20200, caste);
                 default -> fallback(metaA, caste);
             };
             case 53 -> switch (b) {
-                case 3 -> offspring(1000, caste);
-                case 13 -> offspring(1040, caste);
-                case 1053 -> offspring(2030, caste);
+                case 3 -> offspring(10000, caste);
+                case 13 -> offspring(10400, caste);
+                case 1053 -> offspring(20300, caste);
                 default -> fallback(metaA, caste);
             };
             case 63 -> switch (b) {
-                case 93 -> offspring(1050, caste);
+                case 93 -> offspring(10500, caste);
                 default -> fallback(metaA, caste);
             };
             case 73 -> switch (b) {
-                case 1053 -> offspring(2010, caste);
+                case 1053 -> offspring(20100, caste);
                 default -> fallback(metaA, caste);
             };
             case 93 -> switch (b) {
-                case 3 -> offspring(1020, caste);
-                case 63 -> offspring(1050, caste);
+                case 3 -> offspring(10200, caste);
+                case 63 -> offspring(10500, caste);
                 default -> fallback(metaA, caste);
             };
             case 1053 -> switch (b) {
-                case 33 -> offspring(2000, caste);
-                case 43 -> offspring(2020, caste);
-                case 53 -> offspring(2030, caste);
-                case 73 -> offspring(2010, caste);
+                case 33 -> offspring(20000, caste);
+                case 43 -> offspring(20200, caste);
+                case 53 -> offspring(20300, caste);
+                case 73 -> offspring(20100, caste);
                 default -> fallback(metaA, caste);
             };
             default -> fallback(metaA, caste);
@@ -121,6 +123,6 @@ public final class BumbleBreeding {
     }
 
     private static int fallback(int metaA, int caste) {
-        return BumbleMeta.species(metaA) * 10 + caste;
+        return BumbleMeta.species(metaA) * BumbleMeta.SPECIES_ID_SCALE + caste;
     }
 }

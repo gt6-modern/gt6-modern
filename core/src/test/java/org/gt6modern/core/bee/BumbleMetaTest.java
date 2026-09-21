@@ -114,30 +114,32 @@ class BumbleMetaTest {
 
     @Test
     void combineMatrixMatchesLegacyBreedingPairs() {
-        // 3 + 13 -> 101 (Industrial), 3 + 53 -> 100 (Creative), 3 + 93 -> 102 (Royal)
-        assertEquals(1010, BumbleBreeding.combine(30, 130, 0));
-        assertEquals(1011, BumbleBreeding.combine(30, 130, 1));
-        assertEquals(1000, BumbleBreeding.combine(30, 530, 0));
-        assertEquals(1021, BumbleBreeding.combine(30, 930, 1));
+        // G08 review: combine answers in the unified catalog meta scale
+        // (legacy speciesId x SPECIES_ID_SCALE + caste).
+        // 3 + 13 -> 101 x100 = 10100 (Industrial), 3 + 53 -> 10000 (Creative), 3 + 93 -> 10200 (Royal)
+        assertEquals(10100, BumbleBreeding.combine(30, 130, 0));
+        assertEquals(10101, BumbleBreeding.combine(30, 130, 1));
+        assertEquals(10000, BumbleBreeding.combine(30, 530, 0));
+        assertEquals(10201, BumbleBreeding.combine(30, 930, 1));
         // 13 + 53 -> 104 (Amnesic)
-        assertEquals(1040, BumbleBreeding.combine(130, 530, 0));
+        assertEquals(10400, BumbleBreeding.combine(130, 530, 0));
         // 33 + 43 -> 103 (Soul), 33 + 1053 -> 200 (Pyro)
-        assertEquals(1030, BumbleBreeding.combine(330, 430, 0));
-        assertEquals(2001, BumbleBreeding.combine(330, 10530, 1));
+        assertEquals(10300, BumbleBreeding.combine(330, 430, 0));
+        assertEquals(20001, BumbleBreeding.combine(330, 10530, 1));
         // 43 + 1053 -> 202 (Aero)
-        assertEquals(2020, BumbleBreeding.combine(430, 10530, 0));
+        assertEquals(20200, BumbleBreeding.combine(430, 10530, 0));
         // 53 + 13 -> 104, 53 + 1053 -> 203 (Tera)
-        assertEquals(1041, BumbleBreeding.combine(530, 130, 1));
-        assertEquals(2030, BumbleBreeding.combine(530, 10530, 0));
+        assertEquals(10401, BumbleBreeding.combine(530, 130, 1));
+        assertEquals(20300, BumbleBreeding.combine(530, 10530, 0));
         // 63 + 93 -> 105 (Military), 73 + 1053 -> 201 (Cryo), 93 + 63 -> 105
-        assertEquals(1050, BumbleBreeding.combine(630, 930, 0));
-        assertEquals(2011, BumbleBreeding.combine(730, 10530, 1));
-        assertEquals(1050, BumbleBreeding.combine(930, 630, 0));
+        assertEquals(10500, BumbleBreeding.combine(630, 930, 0));
+        assertEquals(20101, BumbleBreeding.combine(730, 10530, 1));
+        assertEquals(10500, BumbleBreeding.combine(930, 630, 0));
         // 1053 quads
-        assertEquals(2000, BumbleBreeding.combine(10530, 330, 0));
-        assertEquals(2021, BumbleBreeding.combine(10530, 430, 1));
-        assertEquals(2030, BumbleBreeding.combine(10530, 530, 0));
-        assertEquals(2011, BumbleBreeding.combine(10530, 730, 1));
+        assertEquals(20000, BumbleBreeding.combine(10530, 330, 0));
+        assertEquals(20201, BumbleBreeding.combine(10530, 430, 1));
+        assertEquals(20300, BumbleBreeding.combine(10530, 530, 0));
+        assertEquals(20101, BumbleBreeding.combine(10530, 730, 1));
         // Unrelated pairs keep the princess species.
         assertEquals(20, BumbleBreeding.combine(20, 930, 0));
         assertEquals(21, BumbleBreeding.combine(20, 930, 1));

@@ -19,6 +19,15 @@ public final class BumbleMeta {
     public static final int DEAD = 4;
     public static final int SCANNED_BIT = 5;
 
+    /**
+     * Catalog species id scale: the catalog ids are the legacy base metas
+     * ({@code legacySpeciesNumber * 10}, e.g. species 101 = "Industrial" is
+     * catalog id 1010), while {@link #species(int)} answers the bare legacy
+     * species number. Multiply this way when converting breeding-table output
+     * back into a {@link BumbleSpeciesCatalog} id.
+     */
+    public static final int SPECIES_ID_SCALE = 10;
+
     private BumbleMeta() {
     }
 

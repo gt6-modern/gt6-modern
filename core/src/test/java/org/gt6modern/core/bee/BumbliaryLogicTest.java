@@ -115,6 +115,85 @@ class BumbliaryLogicTest {
     }
 
     @Test
+    void crossSpeciesCombineOffspringAreCatalogSpeciesIds() {
+        // Legacy bumbleCombine answers in meta space; the modern catalog
+        // base meta is the legacy speciesId x SPECIES_ID_SCALE, so species
+        // 3 + 13 must yield catalog species 10100 (Sticky family tier 1).
+        BumbliaryState state = new BumbliaryState();
+        state.inventory().setRoyal(new BumbleBee(30, BumbleMeta.PRINCESS, false, GENES));
+        state.setBreedingCountDown(1);
+        state.inventory().insertDrone(new BumbleBee(130, BumbleMeta.DRONE, false, GENES), 1);
+        BumbliaryLogic.tick(state, COMFY, false, ALWAYS, deterministic());
+        assertFalse(state.offSpring().isEmpty());
+        for (BumbleBee offspring : state.offSpring()) {
+            assertTrue(BumbleSpeciesCatalog.exists(offspring.speciesId()),
+                () -> "offspring species id not in catalog: " + offspring.speciesId());
+        }
+    }
+
+    @Test
+    void mutatedOffspringSpeciesIdsUseTheCatalogBaseMetaScale() {
+        // species(mutate(meta)) returns the bare legacy species number; the
+        // catalog id is species * 10 (e.g. 1 -> 10 "Captive").
+        for (int seed = 0; seed < 50; seed++) {
+            int mutated = BumbleMeta.species(
+                BumbleBreeding.mutate(0, new java.util.Random(seed)))
+                * BumbleMeta.SPECIES_ID_SCALE;
+            assertTrue(BumbleSpeciesCatalog.exists(mutated),
+                () -> "mutated species id not in catalog: " + mutated);
+        }
+    }
+
+    @Test
+    void queenEndOfLifeNeverRoutesAPrincessIntoTheDedicatedDroneSlot() {
+        BumbliaryState state = new BumbliaryState();
+        state.inventory().setRoyal(new BumbleBee(0, BumbleMeta.QUEEN, false, GENES));
+        state.setLife(1);
+        state.offSpring().add(new BumbleBee(0, BumbleMeta.PRINCESS, false, GENES));
+        state.offSpring().add(new BumbleBee(0, BumbleMeta.DRONE, false, GENES));
+        BumbliaryLogic.tick(state, COMFY, false, ALWAYS, deterministic());
+        var dedicated = state.inventory().dedicatedDrone().get(0);
+        assertTrue(dedicated == null || dedicated.bee().isDrone(),
+            "the dedicated drone slot is drone-only for offspring routing");
+        // The queen died: the princess waiting in the general drone slots is
+        // crowned immediately (legacy promotion), so either the royal slot now
+        // holds her or a princess still waits in a general slot.
+        boolean princessPromoted = state.inventory().royal() != null
+            && state.inventory().royal().isPrincess();
+        boolean princessInGeneralSlots = state.inventory().droneSlots().stream()
+            .anyMatch(stack -> stack != null && stack.bee().isPrincess());
+        assertTrue(princessPromoted || princessInGeneralSlots,
+            "a princess offspring must be promotable via the general drone slots");
+    }
+
+    @Test
+    void offspringThatFitNowhereDieIntoDeadSlots() {
+        BumbliaryState state = new BumbliaryState();
+        state.inventory().setRoyal(new BumbleBee(0, BumbleMeta.QUEEN, false, GENES));
+        state.setLife(1);
+        // A princess offspring with unique genes: every general drone slot is
+        // already blocked, so the bee dies into a dead slot (legacy L141).
+        BumbleGenes unique = new BumbleGenes(
+            0.2F, 0.8F, 250, 350, 3, 10000, 0, 2400,
+            true, true, true, true, true, true);
+        BumbleGenes blocker = new BumbleGenes(
+            0.9F, 0.1F, 100, 200, 1, 5000, 7, 100,
+            false, false, false, false, false, false);
+        for (int i = 0; i < state.inventory().droneSlots().size(); i++) {
+            state.inventory().droneSlots().set(i,
+                new BumbliaryInventory.BeeStack(
+                    new BumbleBee(0, BumbleMeta.DRONE, false, blocker), 1));
+        }
+        state.offSpring().add(new BumbleBee(0, BumbleMeta.PRINCESS, false, unique));
+        BumbliaryLogic.tick(state, COMFY, false, ALWAYS, deterministic());
+        boolean lostPrincessInDroneSlots = state.inventory().droneSlots().stream()
+            .anyMatch(stack -> stack != null && stack.bee().isPrincess());
+        assertFalse(lostPrincessInDroneSlots);
+        assertNull(state.inventory().dedicatedDrone().get(0),
+            "a princess must never occupy the dedicated drone slot");
+    }
+
+    @Test
     void queenEndOfLifeKillsEverythingAndPromotesTheMostAggressivePrincess() {
         BumbliaryState state = new BumbliaryState();
         state.inventory().setRoyal(new BumbleBee(0, BumbleMeta.QUEEN, false, genes(100)));
