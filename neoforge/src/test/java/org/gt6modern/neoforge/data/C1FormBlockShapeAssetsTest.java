@@ -69,7 +69,7 @@ class C1FormBlockShapeAssetsTest {
 
     @Test
     void catalogMapsNineteenFormBlocks() {
-        assertEquals(19, FormBlockShapeCatalog.coveredShapeCount());
+        assertEquals(29, FormBlockShapeCatalog.coveredShapeCount());
     }
 
     @Test

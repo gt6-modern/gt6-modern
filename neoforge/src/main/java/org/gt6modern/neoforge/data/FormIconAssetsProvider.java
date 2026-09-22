@@ -66,6 +66,8 @@ public final class FormIconAssetsProvider implements DataProvider {
                 shapes.add(FormIconRules.shapeFor(form.path()));
             }
         }
+        // C1-third (T-H02-27): material-less generic form blocks.
+        shapes.add("generic_block");
         return List.copyOf(shapes);
     }
 
@@ -89,7 +91,24 @@ public final class FormIconAssetsProvider implements DataProvider {
                 itemModelPath(form.registryPath())
             ));
         }
+        for (String generic : FormBlockShapeCatalog.GENERIC_BLOCK_FORMS.stream().sorted()
+                .toList()) {
+            writes.add(DataProvider.saveStable(
+                cache, genericBlockModel(), blockModelPath(generic)
+            ));
+        }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    private static JsonObject genericBlockModel() {
+        JsonObject textures = new JsonObject();
+        textures.addProperty(
+            "all", "gt6modern:item/form_shape/generic_block"
+        );
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/cube_all");
+        model.add("textures", textures);
+        return model;
     }
 
     @Override
@@ -150,6 +169,14 @@ public final class FormIconAssetsProvider implements DataProvider {
             .resolve(registryPath + ".json");
     }
 
+    private Path blockModelPath(String registryPath) {
+        return output.getOutputFolder(PackOutput.Target.RESOURCE_PACK)
+            .resolve(Gt6ModernCore.MOD_ID)
+            .resolve("models")
+            .resolve("block")
+            .resolve(registryPath + ".json");
+    }
+
     /** Deterministic project-original 16x16 shape silhouettes. */
     static final class FormIconShapeArt {
         private static final int FILL = 0xFF9E9E9E;
@@ -180,6 +207,7 @@ public final class FormIconAssetsProvider implements DataProvider {
                 case "plank" -> plank(image);
                 case "plant" -> plant(image);
                 case "chunk" -> chunk(image);
+                case "generic_block" -> genericBlock(image);
                 case "bottle", "bottle_fill" -> bottle(image, shape.endsWith("_fill"));
                 case "bucket", "bucket_fill" -> bucket(image, shape.endsWith("_fill"));
                 default -> throw new IllegalArgumentException("Unknown form shape: " + shape);
@@ -300,6 +328,15 @@ public final class FormIconAssetsProvider implements DataProvider {
                     }
                 }
             }
+        }
+
+        /**
+         * C1-third (T-H02-27): plain material-block silhouette for the
+         * material-less generic form blocks (D136 untinted route).
+         */
+        private static void genericBlock(BufferedImage image) {
+            fill(image, 3, 3, 10, 10);
+            fill(image, 4, 4, 8, 1);
         }
 
         /**
