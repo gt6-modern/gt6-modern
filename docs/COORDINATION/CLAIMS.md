@@ -29,6 +29,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 |---|---|---|---|---|---|---|---|
 | P12-E08 S3b portal 红石/比较器中继（关闭 D149 延后项） | dsh-captain | agent/captain/e08-portal-redstone | DONE ae6d08cf3（[PR #272](https://github.com/gt6-modern/gt6-modern/pull/272) OPEN Ready、栈叠于 #268、未合并） | 2026-09-18 | 2026-09-18 | 同日 | D151：staged/commit/20-tick 去抖逐条移植，跨维度经 node-id 注册表；analog 输出无方向为 intentional difference；顺带修复本分支 Gt6BlocksTest transport 哨兵 oracle（C1-fourth 漏更，HANDOFF 已知问题 #1 真身）；core/neoforge 测试与 ./gradlew build 全绿；等独立外部审核，不自主合并 |
 
+## 2026-09-21 census 账本守卫
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-H02 B3 census fail-closed 一致性守卫 | dsh-captain-census-guard | agent/captain/census-guard | DONE（push 待独立审核，不自主合并） | 2026-09-21 | 2026-09-21 | 同日 | 新增 VanillaCensusLedgerGuardTest（结构+分类驱动语义+provenance SHA+legacy 字节一致 assume 门禁）；负向注坏数据验红；guard 全绿/全模块 test+build 绿/datagen 双轮幂等；报告 docs/reports/P12-H02-B3-CENSUS-GUARD-REPORT.md |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
