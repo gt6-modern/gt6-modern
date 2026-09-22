@@ -5,16 +5,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import org.gt6modern.core.worldgen.ClayPitShape;
 import org.gt6modern.core.worldgen.DecorBiomeGroup;
 import org.gt6modern.core.worldgen.DecorColumnReplacement;
 import org.gt6modern.core.worldgen.OverworldTurf;
@@ -30,78 +25,45 @@ import org.gt6modern.core.worldgen.OverworldTurf;
  * seaLevel-11 (legacy {@code tY > tLowerBound}, exclusive lower bound)
  * become peat, with the wood/gourd guard and rock pass-through of
  * {@link DecorColumnReplacement}. Legacy targets every {@code Blocks.dirt}
- * meta (dirt/coarse/podzol).</p>
+ * meta (dirt/coarse/podzol). The shared column scan lives in
+ * {@link Gt6DecorColumnFeature} (ISSUE-183).</p>
  */
-public final class Gt6TurfFeature extends Feature<NoneFeatureConfiguration> {
-    public Gt6TurfFeature() {
-        super(NoneFeatureConfiguration.CODEC);
+public final class Gt6TurfFeature extends Gt6DecorColumnFeature {
+    @Override
+    protected int chunkProbability() {
+        return OverworldTurf.PROBABILITY;
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-        WorldGenLevel level = context.level();
-        if (level.getLevel().dimension() != Level.OVERWORLD) {
-            return false;
-        }
-        if (context.random().nextInt(OverworldTurf.PROBABILITY) != 0) {
-            return false;
-        }
-        ChunkPos chunk = new ChunkPos(context.origin());
-        int seaLevel = level.getSeaLevel();
-        int upperY = seaLevel + OverworldTurf.UPPER_OFFSET;
-        // Legacy L60: tY > tLowerBound (exclusive lower bound).
-        int lowerY = seaLevel - OverworldTurf.LOWER_OFFSET + 1;
-        Block peat = org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
-            OverworldTurf.PEAT_BLOCK
-        );
-        if (peat == null) {
-            return false;
-        }
-        BlockState peatState = peat.defaultBlockState();
-        int originX = chunk.getMinBlockX() - OverworldTurf.SHAPE_ORIGIN_OFFSET;
-        int originZ = chunk.getMinBlockZ() - OverworldTurf.SHAPE_ORIGIN_OFFSET;
-        boolean replaced = false;
-        BlockPos.MutableBlockPos target = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < ClayPitShape.SIZE; i++) {
-            for (int j = 0; j < ClayPitShape.SIZE; j++) {
-                if (!ClayPitShape.contains(i, j)) {
-                    continue;
-                }
-                int x = originX + i;
-                int z = originZ + j;
-                // Modern feature chunks may only touch their own cells
-                // (see the black-sand note, D097).
-                if (x < chunk.getMinBlockX() || x > chunk.getMaxBlockX()
-                    || z < chunk.getMinBlockZ() || z > chunk.getMaxBlockZ()) {
-                    continue;
-                }
-                Holder<Biome> biome = level.getBiome(new BlockPos(x, upperY, z));
-                if (!biome.is(DecorBiomeTags.of(DecorBiomeGroup.SWAMP))) {
-                    continue;
-                }
-                int cells = upperY - lowerY + 1;
-                DecorColumnReplacement.CellKind[] kinds =
-                    new DecorColumnReplacement.CellKind[cells];
-                BlockState above = level.getBlockState(target.set(x, upperY + 1, z));
-                boolean aboveWoodOrGourd = above.is(BlockTags.LOGS)
-                    || above.is(Blocks.PUMPKIN) || above.is(Blocks.MELON);
-                for (int k = 0; k < cells; k++) {
-                    target.set(x, upperY - k, z);
-                    kinds[k] = classify(level, target, peat);
-                }
-                for (int k : DecorColumnReplacement.plan(kinds, aboveWoodOrGourd)) {
-                    target.set(x, upperY - k, z);
-                    if (level.ensureCanWrite(target)
-                        && level.setBlock(target, peatState, Block.UPDATE_CLIENTS)) {
-                        replaced = true;
-                    }
-                }
-            }
-        }
-        return replaced;
+    protected int upperOffset() {
+        return OverworldTurf.UPPER_OFFSET;
     }
 
-    private static DecorColumnReplacement.CellKind classify(
+    @Override
+    protected int lowerBoundY(int seaLevel) {
+        // Legacy L60: tY > tLowerBound (exclusive lower bound).
+        return seaLevel - OverworldTurf.LOWER_OFFSET + 1;
+    }
+
+    @Override
+    protected int shapeOriginOffset() {
+        return OverworldTurf.SHAPE_ORIGIN_OFFSET;
+    }
+
+    @Override
+    protected boolean columnBiomeAllowed(Holder<Biome> biome) {
+        return biome.is(DecorBiomeTags.of(DecorBiomeGroup.SWAMP));
+    }
+
+    @Override
+    protected Block replacementBlock(WorldGenLevel level, ChunkPos chunk) {
+        return org.gt6modern.neoforge.registration.Gt6Blocks.decorBlock(
+            OverworldTurf.PEAT_BLOCK
+        );
+    }
+
+    @Override
+    protected DecorColumnReplacement.CellKind classify(
         WorldGenLevel level, BlockPos pos, Block peat
     ) {
         BlockState state = level.getBlockState(pos);
