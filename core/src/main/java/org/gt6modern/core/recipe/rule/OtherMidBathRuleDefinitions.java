@@ -12,6 +12,7 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.machine.LegacyMachineColorRecipeStacks;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.EnergyRequirement;
@@ -254,4 +255,3 @@ public final class OtherMidBathRuleDefinitions {
             RecipeComponentPatch.EMPTY, Optional.empty());
     }
 }
-

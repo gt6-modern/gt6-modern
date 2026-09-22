@@ -14,6 +14,7 @@ import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidPhase;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.material.MaterialAmount;
+import org.gt6modern.core.machine.LegacyRopeRecipeStacks;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.EnergyRequirement;
@@ -237,4 +238,3 @@ public final class OtherLateSpecialtyRuleDefinitions {
     private record Crystal(int line, String inputMaterial, long inputUnits, String moltenMaterial,
         long moltenUnits, String outputMaterial, long outputCount, long eut, long duration, long gasMultiplier) {}
 }
-
