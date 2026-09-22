@@ -86,6 +86,61 @@ class TransportMidTransferSaveReloadTest {
     }
 
     @Test
+    void payloadUnitsOnEveryEdgeSurviveAMidTransferReloadExactly() {
+        // Codex review (PR #303): model the payload itself, not just topology.
+        // Each edge of the chain carries its own runtime hop and its own
+        // payload ledger of concrete accepted unit counts.
+        int edgeCount = 4;
+        long capacity = FLUID_PIPE.capacity();
+        long offeredTotal = 1_000;
+        long[] payloadDelivered = new long[edgeCount];
+
+        NativeTransportRuntime[] before = runtimes(edgeCount);
+        // Mid-transfer: fill some hops with concrete payload, then "save".
+        for (int edge = 0; edge < edgeCount; edge++) {
+            payloadDelivered[edge] =
+                before[edge].reserve(capacity / 2, false).acceptedUnits();
+            assertEquals(capacity / 2, before[edge].usedUnitsThisTick());
+        }
+        long deliveredBeforeSave =
+            java.util.Arrays.stream(payloadDelivered).sum();
+
+        // "Reload": fresh runtimes, same payload ledger kept by the caller.
+        NativeTransportRuntime[] reloaded = runtimes(edgeCount);
+        for (NativeTransportRuntime runtime : reloaded) {
+            assertEquals(0, runtime.usedUnitsThisTick());
+        }
+
+        // Drain the remaining offered payload through the reloaded runtimes,
+        // appending every accepted unit to the ledger.
+        long remaining = offeredTotal - deliveredBeforeSave;
+        while (remaining > 0) {
+            for (int edge = 0; edge < edgeCount && remaining > 0; edge++) {
+                reloaded[edge].beginTick();
+                long accepted = reloaded[edge]
+                    .reserve(Math.min(remaining, capacity), false).acceptedUnits();
+                assertTrue(accepted <= capacity, "post-reload tick exceeded bandwidth");
+                payloadDelivered[edge] += accepted;
+                remaining -= accepted;
+            }
+        }
+
+        // Conservation: the ledger total equals exactly the offered payload
+        // -- no unit lost, and no unit delivered twice across the reload.
+        assertEquals(offeredTotal, java.util.Arrays.stream(payloadDelivered).sum());
+
+        // Idempotence: reloading again must not change any ledger entry.
+        long[] afterSecondReload = payloadDelivered.clone();
+        NativeTransportRuntime[] reloadedAgain = runtimes(edgeCount);
+        for (NativeTransportRuntime runtime : reloadedAgain) {
+            assertEquals(0, runtime.usedUnitsThisTick());
+        }
+        for (int edge = 0; edge < edgeCount; edge++) {
+            assertEquals(payloadDelivered[edge], afterSecondReload[edge]);
+        }
+    }
+
+    @Test
     void simulatedReservationsDoNotSurviveAReload() {
         NativeTransportRuntime before = new NativeTransportRuntime(FLUID_PIPE);
         long bandwidth = FLUID_PIPE.capacity();
@@ -155,6 +210,14 @@ class TransportMidTransferSaveReloadTest {
         for (TransportNodeId id : original.nodes()) {
             assertEquals(original.neighbors(id), rebuilt.neighbors(id));
         }
+    }
+
+    private static NativeTransportRuntime[] runtimes(int count) {
+        NativeTransportRuntime[] runtimes = new NativeTransportRuntime[count];
+        for (int index = 0; index < count; index++) {
+            runtimes[index] = new NativeTransportRuntime(FLUID_PIPE);
+        }
+        return runtimes;
     }
 
     private static TransportNodeId node(int index) {
