@@ -2,12 +2,12 @@
 
 状态：DONE（S3 修正随本报告实施，见 §5）
 基线：`agent/agents-steam/p12-h05-s2-material-names` @ `a8ed51b55`（含 H05 S1+S2 全部翻译键）
-范围：`en_us.json` / `zh_cn.json`（各 14,897 键）+ `StarterTranslations` 生成端映射表。
+范围：`en_us.json` / `zh_cn.json`（各 14,386 键）+ `StarterTranslations` 生成端映射表。
 门禁：`:neoforge:test` 全绿；`:neoforge:runData` 双跑第二次 `written: 0`（见 §6）。
 
 ## 1. 扫描方法
 
-对全部 14,897 对 en/zh 键值做四类扫描：
+对全部 14,386 对 en/zh 键值做四类扫描：
 
 1. **材料术语一致性**：以 `MACHINE_MATERIAL_LOCAL_NAMES`（94 个机器材料，en 本地名）
    × `ZH_CN_MATERIAL_NAMES`（1,360 条审校术语）为审校基准，检查含该英文材料的
@@ -69,12 +69,12 @@
 - 不同 en 模板不得塌缩为同一 zh 模板（en 本身同文的 arrow/arrow_gt_wood、
   chunk/chunk_gt、scrap/scrap_gt 按 en 原样保留重复）。
 
-**附带修正 — bumble_hive datagen 漂移**：扫描发现 coverage（14,896）与
-en_us.json（14,897）键数差 1，根因是 P12-G08 把 `block.gt6modern.bumble_hive`
+**附带修正 — bumble_hive datagen 漂移**：扫描发现 coverage（14,385）与
+en_us.json（14,386）键数差 1，根因是 P12-G08 把 `block.gt6modern.bumble_hive`
 直接写进生成 lang 文件而没有生成逻辑（zh 侧在本次 runData 中被清除）。
 按 H03 分支已审校的漂移修复（`1684eda90`）在 `addBumbleTranslations` 补上
 `block.gt6modern.bumble_hive`（大黄蜂巢 / Bumblebee Hive），两端键集恢复一致，
-coverage 计数恢复 14,897 = 文件实际键数。
+coverage 计数恢复 14,386 = 文件实际键数。
 
 ## 5. 结论 D — 字体白名单：通过（H06 客户端证据）
 
