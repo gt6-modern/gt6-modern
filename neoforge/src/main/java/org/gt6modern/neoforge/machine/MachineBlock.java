@@ -119,6 +119,13 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (isSensor()) {
+            if (!level.isClientSide && player.mayBuild()
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+                machine.cycleSensorModeByPlayer();
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
     }
@@ -132,6 +139,14 @@ public class MachineBlock extends BaseEntityBlock {
         if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.portal() != null) {
             return machine.portal().redstoneOutput(direction.ordinal());
+        }
+        /**
+         * P12-E08 S2: weak redstone output for SENSOR-family machines. Legacy
+         * {@code isProvidingWeakPower2} emits the sensor level on every side except
+         * the connection side (here: the block facing), and nothing otherwise.
+         */
+        if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            return machine.sensorRedstoneOn(direction);
         }
         return super.getSignal(state, level, pos, direction);
     }
@@ -258,6 +273,10 @@ public class MachineBlock extends BaseEntityBlock {
 
     private boolean isPortal() {
         return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.PORTAL;
+    }
+
+    private boolean isSensor() {
+        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.SENSOR;
     }
 
     /**
