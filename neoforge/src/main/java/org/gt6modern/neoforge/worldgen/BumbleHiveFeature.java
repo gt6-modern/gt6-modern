@@ -10,6 +10,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
@@ -148,9 +149,15 @@ public final class BumbleHiveFeature extends Feature<NoneFeatureConfiguration> {
         return false;
     }
 
-    /** Legacy L155 water test: still or flowing water ({@code BlockWaterlike}). */
+    /**
+     * Legacy L155 water test: still or flowing water ({@code BlockWaterlike}).
+     * Same {@code FluidTags.WATER} gate as {@link BumbliaryProduceScan#water}: it
+     * covers source and flowing water (and water-like modded fluids), while lava
+     * and other fluids fail. Modded water-like fluids are a superset of legacy,
+     * which matched only vanilla water.
+     */
     static boolean isWaterHost(BlockState state) {
-        return state.is(Blocks.WATER);
+        return state.getFluidState().is(FluidTags.WATER);
     }
 
     // --------------------------------------------------------------- Nether / End

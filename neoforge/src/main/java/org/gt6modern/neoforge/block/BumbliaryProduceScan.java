@@ -63,7 +63,7 @@ public final class BumbliaryProduceScan {
         return false;
     }
 
-    private static boolean water(BlockState state) {
+    static boolean water(BlockState state) {
         // Legacy BlockWaterlike accepts only water itself, not any fluid
         // (lava/mud must not satisfy the water-family queen).
         return state.getFluidState().is(FluidTags.WATER);

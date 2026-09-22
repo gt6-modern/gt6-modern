@@ -161,8 +161,12 @@ public final class UniversalProcessingRecipeManager {
      */
     public java.util.Optional<org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter.StackAnalysis>
             findBumblelyzer(net.minecraft.world.item.ItemStack stack) {
-        return new org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter().analyze(stack);
+        return BUMBLELYZER_ADAPTER.analyze(stack);
     }
+
+    /** Stateless adapter; one static instance keeps the hot lookup allocation-free. */
+    private static final org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter BUMBLELYZER_ADAPTER =
+            new org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter();
 
     public static synchronized void registerDomain(String domainId,
             Supplier<? extends Collection<UniversalProcessingRecipe>> recipes) {
