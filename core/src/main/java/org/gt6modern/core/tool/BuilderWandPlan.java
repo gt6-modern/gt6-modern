@@ -3,6 +3,7 @@ package org.gt6modern.core.tool;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -67,12 +68,18 @@ public final class BuilderWandPlan {
             return new BlockIdentity(blockId, variant, false, "", false, false, false, true);
         }
 
-        /** Legacy cell scan predicate: same block, same variant unless extendedMeta. */
+        /**
+         * Legacy cell scan predicate: same block; the variant is ignored when
+         * the cell carries the extended-meta identity, otherwise it must equal
+         * the anchor's variant (same block implies the same block class, so a
+         * cell-level extended-meta flag is equivalent to legacy checking the
+         * clicked block's class).
+         */
         public boolean matchesCellOf(BlockIdentity anchor) {
             if (!blockId.equals(anchor.blockId)) {
                 return false;
             }
-            return extendedMeta || anchor.extendedMeta || variant.equals(anchor.variant);
+            return extendedMeta || variant.equals(anchor.variant);
         }
 
         /**
@@ -112,8 +119,9 @@ public final class BuilderWandPlan {
     public record Placement(int x, int y, int z, int slot) {
     }
 
-    /** A structure cell that is AIR and could be filled from the inventory. */
-    public record RequiredAirCell(int x, int y, int z, BlockIdentity required, boolean editable) {
+    /** A structure cell that should be filled from the inventory (AIR/replaceable). */
+    public record RequiredAirCell(int x, int y, int z, BlockIdentity required,
+                                  boolean replaceable, boolean editable) {
         public RequiredAirCell {
             Objects.requireNonNull(required, "required");
         }
@@ -140,26 +148,38 @@ public final class BuilderWandPlan {
             throw new IllegalArgumentException("radius must be >= 0");
         }
         List<Placement> placements = new ArrayList<>();
+        // Simulated per-slot remaining counts: legacy ST.use consumes one item
+        // per placed cell, so a spent slot drops out before earlier slots.
+        Map<Integer, Integer> remaining = new java.util.HashMap<>();
+        for (InventorySlot stack : inventory) {
+            remaining.put(stack.slot(), stack.count());
+        }
         int[] xs = axis == Axis.X ? new int[] {0} : range(-radius, radius);
         int[] ys = axis == Axis.Y ? new int[] {0} : range(-radius, radius);
         int[] zs = axis == Axis.Z ? new int[] {0} : range(-radius, radius);
         for (int dx : xs) {
             for (int dy : ys) {
                 for (int dz : zs) {
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        // The clicked cell itself: legacy's tryPlaceItemIntoWorld
+                        // can never succeed into the clicked block, so no plan.
+                        continue;
+                    }
                     int x = cx + dx;
                     int y = cy + dy;
                     int z = cz + dz;
                     CellState cell = world.at(x, y, z);
-                    if (cell.replaceable() || !cell.identity().matchesCellOf(anchor)) {
+                    if (!cell.identity().matchesCellOf(anchor)) {
                         continue;
                     }
                     if (!cell.editableTarget() || !cell.editableSupport()) {
                         continue;
                     }
-                    int slot = pickSlot(anchor, inventory);
+                    int slot = pickSlot(anchor, inventory, remaining);
                     if (slot < 0) {
                         return placements;
                     }
+                    remaining.merge(slot, -1, Integer::sum);
                     placements.add(new Placement(x, y, z, slot));
                 }
             }
@@ -184,7 +204,7 @@ public final class BuilderWandPlan {
                 || Math.abs(cell.z() - clickZ) >= 2) {
                 continue;
             }
-            if (!cell.editable()) {
+            if (!cell.replaceable() || !cell.editable()) {
                 continue;
             }
             int slot = pickExactSlot(cell.required(), inventory);
@@ -205,10 +225,10 @@ public final class BuilderWandPlan {
     }
 
     /** Legacy order: scan from the hot end (last slot) backwards; -1 when nothing fits. */
-    private static int pickSlot(BlockIdentity anchor, List<InventorySlot> inventory) {
+    private static int pickSlot(BlockIdentity anchor, List<InventorySlot> inventory, Map<Integer, Integer> remaining) {
         for (int i = inventory.size() - 1; i >= 0; i--) {
             InventorySlot stack = inventory.get(i);
-            if (stack.count() > 0 && stack.identity().canFillCellsOf(anchor)) {
+            if (remaining.getOrDefault(stack.slot(), 0) > 0 && stack.identity().canFillCellsOf(anchor)) {
                 return stack.slot();
             }
         }

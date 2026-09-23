@@ -68,7 +68,8 @@ class BuilderWandPlanTest {
         world.put(11, 5, 10, new CellState(anchor, true, true, true));
         world.put(13, 5, 10, new CellState(anchor, true, true, true));
 
-        List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.X, 1, anchor,
+        // Axis Z flattens the Z loop, so the X offsets spread across the scan plane.
+        List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.Z, 1, anchor,
             world::at, List.of(new InventorySlot(0, anchor, 9)));
 
         assertEquals(1, plan.size());
@@ -86,7 +87,9 @@ class BuilderWandPlanTest {
         List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.Y, 1, anchor,
             world::at, List.of(new InventorySlot(0, anchor, 9)));
 
-        assertTrue(plan.isEmpty(), "variant-mismatched and different blocks are skipped");
+        assertEquals(1, plan.size(),
+            "only the exact block+variant match is planned; variant-mismatched and different blocks are skipped");
+        assertEquals(new Placement(9, 5, 10, 0), plan.get(0));
     }
 
     @Test
@@ -94,9 +97,10 @@ class BuilderWandPlanTest {
         World world = new World();
         BlockIdentity anchor = BlockIdentity.extendedMeta("gt6modern:gt_frame", "frame_box");
         world.put(11, 5, 10, new CellState(BlockIdentity.extendedMeta("gt6modern:gt_frame", "frame_pipe"), true, true, true));
-        world.put(9, 5, 10, new CellState(plain("gt6modern:gt_frame", "frame_box"), true, true, true));
+        world.put(9, 5, 10, new CellState(plain("gt6modern:gt_frame", "frame_lamp"), true, true, true));
 
-        List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.X, 1, anchor,
+        // Axis Z flattens the Z loop, so the X offsets spread across the scan plane.
+        List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.Z, 1, anchor,
             world::at, List.of(new InventorySlot(0, anchor, 9)));
 
         assertEquals(1, plan.size());
@@ -108,7 +112,7 @@ class BuilderWandPlanTest {
         World world = new World();
         BlockIdentity anchor = plain("gt6modern:stone_bricks", "");
         world.put(11, 5, 10, new CellState(anchor, true, true, true));
-        world.put(12, 5, 10, new CellState(anchor, true, true, true));
+        world.put(10, 5, 11, new CellState(anchor, true, true, true));
         List<InventorySlot> inventory = List.of(
             new InventorySlot(0, anchor, 5),
             new InventorySlot(7, plain("gt6modern:dirt", ""), 64),
@@ -127,7 +131,7 @@ class BuilderWandPlanTest {
         World world = new World();
         BlockIdentity anchor = plain("gt6modern:stone_bricks", "");
         world.put(11, 5, 10, new CellState(anchor, true, true, true));
-        world.put(12, 5, 10, new CellState(anchor, true, true, true));
+        world.put(10, 5, 11, new CellState(anchor, true, true, true));
         List<InventorySlot> inventory = List.of(
             new InventorySlot(2, anchor, 1),
             new InventorySlot(5, anchor, 1));
@@ -178,13 +182,13 @@ class BuilderWandPlanTest {
     void airFillOnlyTouchesCellsAdjacentToTheClickAndConsumesExactMatches() {
         BlockIdentity required = plain("gt6modern:casing_bronze", "");
         BuilderWandPlan.RequiredAirCell near =
-            new BuilderWandPlan.RequiredAirCell(10, 6, 10, required, true);
+            new BuilderWandPlan.RequiredAirCell(10, 6, 10, required, true, true);
         BuilderWandPlan.RequiredAirCell far =
-            new BuilderWandPlan.RequiredAirCell(13, 6, 10, required, true);
+            new BuilderWandPlan.RequiredAirCell(13, 6, 10, required, true, true);
         BuilderWandPlan.RequiredAirCell notReplaceable =
-            new BuilderWandPlan.RequiredAirCell(10, 4, 10, required, true);
+            new BuilderWandPlan.RequiredAirCell(10, 4, 10, required, false, true);
         BuilderWandPlan.RequiredAirCell notEditable =
-            new BuilderWandPlan.RequiredAirCell(10, 6, 12, required, false);
+            new BuilderWandPlan.RequiredAirCell(10, 6, 12, required, true, false);
 
         List<Placement> plan = BuilderWandPlan.planAirFill(10, 5, 10,
             List.of(near, far, notReplaceable, notEditable),
@@ -198,7 +202,7 @@ class BuilderWandPlanTest {
     void airFillSkipsCellsTheInventoryCannotCover() {
         BlockIdentity required = plain("gt6modern:casing_bronze", "");
         List<Placement> plan = BuilderWandPlan.planAirFill(10, 5, 10,
-            List.of(new BuilderWandPlan.RequiredAirCell(10, 6, 10, required, true)),
+            List.of(new BuilderWandPlan.RequiredAirCell(10, 6, 10, required, true, true)),
             List.of(new InventorySlot(4, plain("gt6modern:casing_steel", ""), 10)));
         assertTrue(plan.isEmpty());
     }
