@@ -13,6 +13,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -115,7 +116,7 @@ public class BuilderWandItem extends Item {
             if (!player.getAbilities().instabuild) {
                 // Survival: legacy doDamage(1) on the wand; the placed item was
                 // already consumed by BlockItem.place.
-                wand.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+                player.getItemInHand(hand).hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             }
         }
         return placed;

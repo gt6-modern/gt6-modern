@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-import net.minecraft.core.BlockGetter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -55,7 +55,7 @@ public final class BuilderWandRepair {
         Block block = state.getBlock();
         String blockId = BuiltInRegistries.BLOCK.getKey(block).toString();
         String variant = state.toString();
-        String family = formFamilyOf(blockId);
+        FormFamily family = formFamilyOf(blockId);
         if (family != null) {
             return BlockIdentity.metaType(blockId, variant, family.base(),
                 family.wall(), family.slab(), family.stair());
@@ -156,7 +156,7 @@ public final class BuilderWandRepair {
             }
             boolean editable = player.mayUseItemAt(pos, face, wand);
             cells.add(new RequiredAirCell(pos.getX(), pos.getY(), pos.getZ(),
-                requiredIdentity(spec), editable));
+                requiredIdentity(spec), true, editable));
         }
         return BuilderWandPlan.planAirFill(clicked.getX(), clicked.getY(), clicked.getZ(),
             cells, summarizeInventory(player));

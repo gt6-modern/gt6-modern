@@ -46,11 +46,21 @@ class BuilderWandRepairTest {
         public int getMinBuildHeight() {
             return -64;
         }
+
+        @Override
+        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
+            return net.minecraft.world.level.material.Fluids.EMPTY.defaultFluidState();
+        }
+
+        @Override
+        public net.minecraft.world.level.block.entity.BlockEntity getBlockEntity(BlockPos pos) {
+            return null;
+        }
     }
 
     @BeforeAll
     static void bootstrap() {
-        net.minecraft.Bootstrap.bootStrap();
+        net.minecraft.server.Bootstrap.bootStrap();
     }
 
     @Test
@@ -84,9 +94,9 @@ class BuilderWandRepairTest {
 
         // Pure core planning still honors proximity: far cells are ignored.
         var near = new org.gt6modern.core.tool.BuilderWandPlan.RequiredAirCell(
-            0, 65, 0, BuilderWandRepair.identityOfStack(new ItemStack(Blocks.STONE_BRICKS)), true);
+            0, 65, 0, BuilderWandRepair.identityOfStack(new ItemStack(Blocks.STONE_BRICKS)), true, true);
         var far = new org.gt6modern.core.tool.BuilderWandPlan.RequiredAirCell(
-            5, 65, 0, BuilderWandRepair.identityOfStack(new ItemStack(Blocks.STONE_BRICKS)), true);
+            5, 65, 0, BuilderWandRepair.identityOfStack(new ItemStack(Blocks.STONE_BRICKS)), true, true);
         List<Placement> plan = org.gt6modern.core.tool.BuilderWandPlan.planAirFill(
             0, 64, 0, List.of(near, far),
             List.of(new org.gt6modern.core.tool.BuilderWandPlan.InventorySlot(
