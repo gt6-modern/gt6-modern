@@ -29,6 +29,9 @@ public final class FormingRuleCatalog {
     public static final String LEGACY_COMMIT = "3703e40308c8c030763fd6297dea8b210d2a77b1";
     private static final NamespacedId MATERIAL_COMPONENT =
         NamespacedId.parse("gt6modern:material_id");
+    /** Every rolling row is a guaranteed output; one shared instance replaces one list per recipe. */
+    private static final List<Integer> CHANCES_FULL = List.of(10000);
+    private static final RecipeFlags ROLLING_FLAGS = new RecipeFlags(false, true, true);
 
     // L262–284: every rolling pair has both the quality-scaled and easy-workable branch.
     // Explicit amounts are from pinned OP.java, not inferred from an item name.
@@ -164,9 +167,9 @@ public final class FormingRuleCatalog {
                             formItem(pair.input()), component), 1)),
                         List.of(new RecipeItemStack(formItem(pair.output()), 1, Set.of(), component,
                             new RecipeComponentPatch(component, Set.of()), Optional.empty())),
-                        List.of(10000), List.of(), List.of(), ticks,
+                        CHANCES_FULL, List.of(), List.of(), ticks,
                         new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16),
-                        0, new RecipeFlags(false, true, true)
+                        0, ROLLING_FLAGS
                     ));
                 }
             }
