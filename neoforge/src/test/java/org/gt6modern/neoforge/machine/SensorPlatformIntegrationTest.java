@@ -320,4 +320,29 @@ class SensorPlatformIntegrationTest {
         assertFalse(block.hasAnalogOutputSignal(be.getBlockState()),
                 "sensors emit weak redstone only; the analog channel stays portal-only");
     }
+
+    // ------------------------------------------------------------------
+    // e) Signal-source parity: legacy GT blocks are always signal sources
+    //    (MultiTileEntitySensor included), so neighbour updates propagate.
+    // ------------------------------------------------------------------
+
+    @Test
+    void sensorBlockIsASignalSource() {
+        MachineBlock block = sensorBlock();
+        assertTrue(block.isSignalSource(block.defaultBlockState()),
+                "legacy: sensor blocks are signal sources so the weak redstone "
+                + "triggers neighbour updates");
+    }
+
+    @Test
+    void nonSensorMachineBlockIsNotASignalSource() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault()
+                .ofFamily(MachineFamily.STORAGE_ITEM).stream().findFirst().orElseThrow();
+        net.minecraft.world.level.block.Block stored = org.gt6modern.neoforge.registration.Gt6Blocks
+                .machineBlocks().get(net.minecraft.resources.ResourceLocation
+                        .fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get();
+        assertTrue(stored instanceof MachineBlock, "the storage block must be a MachineBlock");
+        assertFalse(((MachineBlock) stored).isSignalSource(stored.defaultBlockState()),
+                "a non-sensor machine block must not be a signal source");
+    }
 }
