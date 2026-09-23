@@ -273,3 +273,13 @@ The pending-license wording in the earlier 2026-09-11 directory-aggregation
 appendix is a historical checkpoint. This 2026-09-21 B1 section supersedes that
 status for the current PR head; the earlier evidence and its narrower claims are
 retained for audit history.
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/material/metallic/{stone,bricks,bricks_chiseled,cobble,bricks_cracked,cobble_mossy,bricks_mossy,smooth,square_bricks}.png` (9 files, C1-third) | `GregTech6/gregtech6`, `assets/gregtech/textures/blocks/stones/gt.stone.andesite/<LEGACY>.png` | `3703e40308c8c030763fd6297dea8b210d2a77b1` | CC0 1.0 (`LICENSE.assets`) | P12-H02 C1-third, nine exact unmodified non-logo copies renamed to lowercase resource paths. Per-file SHA-256:
+| stone.png | stones/gt.stone.andesite/STONE.png | | | SHA-256 8F297386F7F2992FDA88E2EE2236A3C36CBAAB475BBCF64397EF447A01426A2D | P12-H02 C1-third |
+| bricks.png | stones/gt.stone.andesite/BRICKS.png | | | SHA-256 4C0EB7836DB2423DB08A5F3CC7813E4DD0B5BA23C4D5ED90DCD2B318BB382BB4 | P12-H02 C1-third |
+| bricks_chiseled.png | stones/gt.stone.andesite/BRICKS_CHISELED.png | | | SHA-256 8619435F93B5C968F7A063304992E190B73E835FB21FA189F42BFA7ED9C42E0D | P12-H02 C1-third |
+| cobble.png | stones/gt.stone.andesite/COBBLE.png | | | SHA-256 B305AA1C2E8556EA2AC4AB5FC7D42D4ABF9E179910DD9F76CCA87035575F2321 | P12-H02 C1-third |
+| bricks_cracked.png | stones/gt.stone.andesite/BRICKS_CRACKED.png | | | SHA-256 B4D70ED0082EAA371B4FA844875FA468E509767E58E77E90C9C283FBBAF875C9 | P12-H02 C1-third |
+| cobble_mossy.png | stones/gt.stone.andesite/COBBLE_MOSSY.png | | | SHA-256 ABECF45C6D9D1C4BAC56E534F83BF77A5E13FFA639398A96268CEBA6E9FC492A | P12-H02 C1-third |
+| bricks_mossy.png | stones/gt.stone.andesite/BRICKS_MOSSY.png | | | SHA-256 F06B9D7E4BD453AEDB8CE235952C7C49EEABF2CAF25E1B950719561AB172A2A6 | P12-H02 C1-third |
+| smooth.png | stones/gt.stone.andesite/SMOOTH.png | | | SHA-256 8C7B2100EEDFF1208D9BE30C8382B9A2B69824B541BCCC0310D1DC096C5E4E54 | P12-H02 C1-third |
+| square_bricks.png | stones/gt.stone.andesite/SQUARE_BRICKS.png | | | SHA-256 81FD2DB0FE99EE098C05B644D44C4C5EA7F3EED21EC757DCD8D2EF95CDCF4F4F | P12-H02 C1-third |

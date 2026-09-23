@@ -548,6 +548,14 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 ---
 
 
+### D151 — E08 S3b: the portal redstone/comparator relay ports the staged/commit/debounce arrays exactly; the analog output is emitted unsided as the strongest face
+- **Status:** Accepted
+- **Date:** 2026-09-18
+- **Task:** P12-E08 S3b (redstone/comparator relay, closing the D149 deferral)
+- **Context:** D149 deferred the legacy redstone/comparator relay because the modern machine shell had no per-side redstone output channel. The relay needs one anyway: portals are the first PORTAL-family emitters.
+- **Decision:** core machine.portal PortalRedstoneRelay ports the legacy arrays exactly: staged writes max-latch 0..15 (UT.Code.bind_), commit on the receiver's next tick with block updates, faces without a fresh sample drop through the 20-tick debounce (wRedstone >= 20), disableThisPortal zeroes emitted values and stages a fresh zero on the partner. Cross-dimension staging goes through a node-id registry (neoforge PortalRedstoneChannels) instead of legacy direct mTarget array writes; unregistered targets drop writes like a stale legacy reference. Sampling reads the modern Level.getSignal plus the neighbour's analog output per face. MachineBlock declares portal states as signal sources and emits getSignal(face) = committed relay face. Intentional differences: (a) the modern analog-output channel (hasAnalogOutputSignal/getAnalogOutputSignal) is unsided, so portals emit the strongest committed comparator face rather than a per-face value; (b) relay state stays in-memory (nothing persisted), matching legacy; (c) comparator sampling reads the adjacent block's analog output directly, not legacy's conductor-chain probe, which legacy portals themselves never reached through a conductor.
+- **Legacy behavior:** gregtech/tileentity/portals/MultiTileEntityMiniPortal.java (onTickStart L111-165 receiver phase, onTick L176-179 sampling, relay L338-348, disableThisPortal L213-225), gregapi/util/UT.java bind_ L1547.
+- **Tests or evidence:** PortalRedstoneRelayTest (commit latency, max-latch, clamp band, exact 20-tick drop, debounce reset, disable, face rejection), PortalRedstoneChannelsTest (registry staging/drop, unregister, null-safe runtime outputs, paired staging through one channel); :core:test/:neoforge:test green; ./gradlew build green.
 ### D152 — P12-H02 uses complete source presentation families with bounded modern semantic templates
 
 - **Status:** Deferred / plan-of-record（owner 裁决：PR #205 为纯 H02 资产载体）。Source sprite/model 接线（681 流体 per-fluid source 模型、item/material_family、item/legacy/standalone、tool/armor 贴图）属 H02 呈现批次后续落地；本批（PR #205）仅导入并哈希锁定纹理资产（见 Tests or evidence 的 B1 清单）。下文 Decision 描述的是后续呈现批次的实施计划，不是本批已发布的行为声称——当前全部流体仍使用共享 placeholder sprite。

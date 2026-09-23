@@ -63,6 +63,12 @@ dependencies {
 
 tasks.named('test', Test) {
     useJUnitPlatform()
+    // The reviewed material-rule expansion (RecipeMapHandlerMaterial parity,
+    // every allowed prefix per material) materializes ~455k recipes that
+    // retain roughly 1 GiB during the FormingRuleCatalog static snapshot;
+    // the Gradle default 512 MiB worker heap dies with OutOfMemoryError
+    // before the suite can run.
+    jvmArgs '-Xmx3g'
 }
 
 def verifyCoreArchitecture = tasks.register(

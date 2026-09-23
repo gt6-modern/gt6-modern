@@ -255,6 +255,17 @@ public final class Gt6BlockEntities {
             )
         );
 
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbleHiveBlockEntity>> BUMBLE_HIVE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("bumble_hive", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.BumbleHiveBlockEntity::new, Set.of(Gt6Blocks.BUMBLE_HIVE.get()), null));
+
+    // P12-G08 S4: one BE type serves both Bumbliary variants; the advanced flag comes
+    // from the block instance.
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbliaryBlockEntity>>
+        BUMBLIARY = Gt6Registries.BLOCK_ENTITY_TYPES.register("bumbliary", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.BumbliaryBlockEntity::new,
+            Set.of(Gt6Blocks.BUMBLIARY.get(), Gt6Blocks.BUMBLIARY_ADVANCED.get()), null));
+
     private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
         FAMILY_TYPES = registerFamilyTypes();
 
