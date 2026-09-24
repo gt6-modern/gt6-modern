@@ -4,7 +4,7 @@ Use this file for architectural or gameplay decisions that should survive across
 
 ---
 
-### D152 — P12-E09 S6 Builder's Wand: Thaumcraft INode branch dropped, per-cell plan objects replace legacy boolean placement, BlockMetaType family matching maps to gt6modern form families
+### D153 — P12-E09 S6 Builder's Wand: Thaumcraft INode branch dropped, per-cell plan objects replace legacy boolean placement, BlockMetaType family matching maps to gt6modern form families
 
 - **Status:** Accepted (verification pending — the full wslc gate could not run; see CLAIMS row)
 - **Date:** 2026-09-23

@@ -47,7 +47,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
-| P12-E09 S6 builder wand 多方块修补工具 | impl-e09s6 (AgentTeams) | agent/captain/e09-s6-builder-wand | ACTIVE | 2026-09-23 | — | — | worktree .wt/e09s6；core BuilderWandPlan（TDD 10 例）+ neoforge BuilderWandItem/BuilderWandRepair + D152（Thaumcraft INode 不移植、逐格证据计划对象、BlockMetaType 同族→gt6modern form 家族映射）；全量 wslc 门禁因宿主 WSL 服务 E_ACCESSDENIED 阻塞，本地已提交；验证未跑，不宣称绿，不 push PR |
+| P12-E09 S6 builder wand 多方块修补工具 | impl-e09s6 (AgentTeams) | agent/captain/e09-s6-builder-wand | ACTIVE | 2026-09-23 | — | — | worktree .wt/e09s6；core BuilderWandPlan（TDD 10 例）+ neoforge BuilderWandItem/BuilderWandRepair + D153（Thaumcraft INode 不移植、逐格证据计划对象、BlockMetaType 同族→gt6modern form 家族映射）；全量 wslc 门禁因宿主 WSL 服务 E_ACCESSDENIED 阻塞，本地已提交；验证未跑，不宣称绿，不 push PR |
 
 1. **只认领固定能力包**：Phase 12 新认领必须使用 `docs/PLANS/PHASE12-capability-packages.md` 的 `P12-*` ID。在表中追加一行（能力包 + 分支 + agent 标识 + 日期），commit 并 push；若远端已有他人认领同包，后来者让位。
 2. **限制并行写入面**：全仓同时最多 3 个 Phase 12 能力包为 `ACTIVE`，每包只有一个写入 owner、一个最终任务分支和一个 Ready PR。包内子 agent 的旧版核对、测试设计、审查、修复、文件/key 分片不是新项目任务，不追加认领行，不单独建立最终 PR。
