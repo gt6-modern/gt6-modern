@@ -249,3 +249,9 @@ Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的�
 | #123 | RM modern-replacement（覆盖 #112/#114/#119 同构模板） | verifier-a2 | PASS 0C/0I/0M | 任务 t15/t20 output |
 
 总汇总裁定见 docs/reports/STOP_THAT_SHIT_REVIEW_SUMMARY_2026-09-03.zh_CN.md。
+
+## 2026-09-24 ISSUE-310 恢复被 revert 的共享 TSV loader
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| ISSUE-310 恢复 core.catalog.TsvCatalogLoader（dash 语义 + 记忆化 loadDefault） | dsh-captain | agent/captain/issue-310-tsv-loader | ACTIVE（实现+容器门禁中） | 2026-09-24 | — | — | 依据 #310（2026-09-23 R2 全审 P0）；恢复 `1eb6e1495` 的 core 侧代码并适配 HEAD（该 patch 在当前 HEAD 上 `git apply --check` 干净）；新增 TsvCatalogLoaderTest；wslc 容器验证 |
