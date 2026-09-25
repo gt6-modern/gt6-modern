@@ -9,7 +9,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
-import org.gt6modern.core.recipe.rule.OtherLateSpecialtyRuleDefinitions;
+import org.gt6modern.core.machine.OtherLateSpecialtyRuleDefinitions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
