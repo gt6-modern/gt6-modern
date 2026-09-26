@@ -72,9 +72,9 @@
     },
     {
       "family": "top-bottom-side",
-      "representative": "fluid_spring_indicator_grass",
-      "blockstate": "assets/gt6modern/blockstates/fluid_spring_indicator_grass.json",
-      "members": 2,
+      "representative": "bumble_hive",
+      "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
+      "members": 5,
       "screenshot": null,
       "status": "pending-real-client"
     }

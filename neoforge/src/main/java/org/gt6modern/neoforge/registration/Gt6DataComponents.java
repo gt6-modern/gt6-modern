@@ -72,6 +72,31 @@ public final class Gt6DataComponents {
                 .build()
         );
 
+
+    /** P12-G08 S2: legacy species base meta carried per ItemStack (D144). */
+    public static final Supplier<DataComponentType<Integer>> BUMBLE_SPECIES =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("bumble_species", () ->
+            DataComponentType.<Integer>builder()
+                .persistent(Codec.INT)
+                .networkSynchronized(ByteBufCodecs.VAR_INT)
+                .build());
+
+    /** P12-G08 S2: bumblelyzer scan flag (legacy meta +5 lane). */
+    public static final Supplier<DataComponentType<Boolean>> BUMBLE_SCANNED =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("bumble_scanned", () ->
+            DataComponentType.<Boolean>builder()
+                .persistent(Codec.BOOL)
+                .networkSynchronized(ByteBufCodecs.BOOL)
+                .build());
+
+    /** P12-G08 S2: versioned gene payload ({@link BumbleGeneData} v1, D144). */
+    public static final Supplier<DataComponentType<org.gt6modern.neoforge.item.bumble.BumbleGeneData>> BUMBLE_GENES =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("bumble_genes", () ->
+            DataComponentType.<org.gt6modern.neoforge.item.bumble.BumbleGeneData>builder()
+                .persistent(org.gt6modern.neoforge.item.bumble.BumbleGeneData.CODEC)
+                .networkSynchronized(org.gt6modern.neoforge.item.bumble.BumbleGeneData.STREAM_CODEC)
+                .build());
+
     private Gt6DataComponents() {
     }
 

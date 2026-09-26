@@ -114,8 +114,20 @@ final class RuleMaterialEvaluator {
         result.replaceAll((path, targets) -> List.copyOf(targets));
         return Collections.unmodifiableMap(result);
     }
+    /**
+     * The form structurally has no (positive) fixed material amount: legacy
+     * HandlerMaterial130 excludes such prefixes, including the ore_raw=-1
+     * sentinel. Distinct from other IllegalArgumentExceptions so data bugs in
+     * amount expressions are not silently swallowed (issue #298).
+     */
+    static final class FixedMaterialAmountUnavailableException extends IllegalArgumentException {
+        FixedMaterialAmountUnavailableException(String message) {
+            super(message);
+        }
+    }
+
     static MaterialAmount formAmount(String expression, String path) {
-        if (expression.isBlank()) throw new IllegalArgumentException("No fixed material amount for form: " + path);
+        if (expression.isBlank()) throw new FixedMaterialAmountUnavailableException("No fixed material amount for form: " + path);
         // OreDictPrefix158-170: the first argument is amount; a second is only weight.
         String amountExpression = RuleMaterialExpressions.split(expression, ',').getFirst();
         Number amount = RuleMaterialExpressions.number(amountExpression, token -> {
@@ -124,7 +136,7 @@ final class RuleMaterialEvaluator {
             return unit;
         });
         if (!(amount instanceof Long) || amount.longValue() <= 0)
-            throw new IllegalArgumentException("No positive fixed material amount for form: " + path);
+            throw new FixedMaterialAmountUnavailableException("No positive fixed material amount for form: " + path);
         return new MaterialAmount(amount.longValue());
     }
     RuleMaterialProfile virtualProfile(MaterialId id) {

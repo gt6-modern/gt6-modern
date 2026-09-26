@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.Map;
 import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.form.MaterialFormId;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.form.StarterMaterialForms;
@@ -54,8 +55,8 @@ public final class CatalogRecipeFormResolver {
         if(wire.isPresent()) return Optional.of(new RecipeItemStack(wire.orElseThrow().id(),count,
             Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
         if(!Catalogs.CONTENT.supports(material,modernFormPath)) return Optional.empty();
-        var components=Map.of(NamespacedId.parse("gt6modern:material_id"),"\""+material+"\"");
-        return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_"+modernFormPath),count,
+        var components=Map.of(MaterialFormKeys.materialIdComponent(),MaterialFormKeys.quotedMaterialId(material));
+        return Optional.of(new RecipeItemStack(MaterialFormKeys.formItemId(modernFormPath),count,
             Set.of(),components,new RecipeComponentPatch(components,Set.of()),Optional.empty()));
     }
     private static final class Catalogs {

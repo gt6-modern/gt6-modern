@@ -253,6 +253,37 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S3: bumble hive (legacy MTE 32755-32764 lane successor).
+    public static final ResourceLocation BUMBLE_HIVE_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumble_hive");
+    public static final Supplier<org.gt6modern.neoforge.block.BumbleHiveBlock> BUMBLE_HIVE =
+        Gt6Registries.BLOCKS.register(
+            BUMBLE_HIVE_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.BumbleHiveBlock(
+                org.gt6modern.neoforge.block.BumbleHiveBlock.buildProperties()
+            )
+        );
+
+    // P12-G08 S4: Bumbliary machines (legacy MTE 32741 = basic, 32007 = advanced).
+    // Placeholder machine material properties; legacy painted-steel look is an asset
+    // provenance follow-up.
+    public static final ResourceLocation BUMBLIARY_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumbliary");
+    public static final ResourceLocation BUMBLIARY_ADVANCED_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumbliary_advanced");
+    public static final Supplier<org.gt6modern.neoforge.block.BumbliaryBlock> BUMBLIARY =
+        Gt6Registries.BLOCKS.register(
+            BUMBLIARY_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
+                org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), false)
+        );
+    public static final Supplier<org.gt6modern.neoforge.block.BumbliaryBlock> BUMBLIARY_ADVANCED =
+        Gt6Registries.BLOCKS.register(
+            BUMBLIARY_ADVANCED_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
+                org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), true)
+        );
+
     private Gt6Blocks() {
     }
 
@@ -388,6 +419,10 @@ public final class Gt6Blocks {
 
     public static java.util.List<ResourceLocation> selfDroppingBlockIds() {
         java.util.List<ResourceLocation> ids = new java.util.ArrayList<>(ORE_BLOCKS.keySet());
+        // G08 review: the two Bumbliary variants drop their machine body
+        // (identity-preserving self-drop like the other machines).
+        ids.add(BUMBLIARY_ID);
+        ids.add(BUMBLIARY_ADVANCED_ID);
         ids.add(KINETIC_CRUSHER_ID);
         ids.add(BRONZE_STEAM_ENGINE_ID);
         ids.add(BRONZE_FLUID_PIPE_ID);

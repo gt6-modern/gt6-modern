@@ -117,8 +117,11 @@ class StarterMachineVariantTranslationTest {
         assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")
             .contains("烤炉"));
         assertTrue(en.has("block.gt6modern.bumble_hive"));
-        assertEquals("Bumblebee Hive", en.value("block.gt6modern.bumble_hive"));
-        assertEquals("大黄蜂巢", zh.value("block.gt6modern.bumble_hive"));
+        // The values are owned by the bumble-domain contributor on main, whose
+        // addBumbleTranslations is a superset of the drift-fix stub this branch
+        // carried; only the key's presence and the identical key sets are this branch's.
+        assertEquals("Wild Bumblehive", en.value("block.gt6modern.bumble_hive"));
+        assertEquals("野生大黄蜂巢", zh.value("block.gt6modern.bumble_hive"));
     }
 
     /** Minimal accessor over the generated lang JSON of one locale. */

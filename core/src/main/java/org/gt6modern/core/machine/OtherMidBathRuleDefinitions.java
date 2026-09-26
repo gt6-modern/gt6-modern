@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.core.recipe.rule;
+package org.gt6modern.core.machine;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -12,6 +12,7 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.fluid.FluidVolume;
+import org.gt6modern.core.machine.LegacyMachineColorRecipeStacks;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.EnergyRequirement;
@@ -23,6 +24,12 @@ import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
+import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
+import org.gt6modern.core.recipe.rule.LegacyColoredRecipeStacks;
+import org.gt6modern.core.recipe.rule.LegacyDyeFluidRecipes;
+import org.gt6modern.core.recipe.rule.LegacyGrassRecipeStacks;
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.registry.NamespacedId;
 
 /** Source-shaped Slicer and Bath definitions from Loader_Recipes_Other L396-476. */
@@ -254,4 +261,3 @@ public final class OtherMidBathRuleDefinitions {
             RecipeComponentPatch.EMPTY, Optional.empty());
     }
 }
-
