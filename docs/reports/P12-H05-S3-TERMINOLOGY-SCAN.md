@@ -3,6 +3,12 @@
 状态：DONE（S3 修正随本报告实施，见 §5）
 基线：`agent/agents-steam/p12-h05-s2-material-names` @ `a8ed51b55`（含 H05 S1+S2 全部翻译键）
 范围：`en_us.json` / `zh_cn.json`（各 14,386 键）+ `StarterTranslations` 生成端映射表。
+
+计数口径：本报告的所有键数（§1 / §4 的 14,386，§4 的 coverage 14,385）均为 **S3 切片
+时点**的制品口径，§1 的四类扫描覆盖的就是该 14,386 键集合。此后合并 `origin/main`
+（`64f2c01fd`）使目录增至 **14,417** 键（en_us / zh_cn 各 +31），**新增的 31 键不在本次
+扫描范围内**，另行审计。
+
 门禁：`:neoforge:test` 全绿；`:neoforge:runData` 双跑第二次 `written: 0`（见 §6）。
 
 ## 1. 扫描方法
@@ -149,3 +155,7 @@ zh 全部值码点扫描，落于 Minecraft 默认字体（unifont）覆盖范�
   该拼写是 HEAD 引入的未审校改名，与基线制品和本报告 §2 表格（点号键）都矛盾，
   属编码了回归的断言，故按基线拼写更正并补一条反回归守卫
   （`publishedVariantKeysKeepTheBaselineDotNormalizedSpelling`），未放宽任何守卫。
+- 合并 `origin/main`（`64f2c01fd`）后重新计数：en_us / zh_cn 各 **14,417** 键
+  （较 S3 切片时点 **+31**，全部来自 main 侧新增内容），变体键仍为 **1,329** 且含 `/`
+  者 **0**，与 S2 基线 `a8ed51b55` 的变体键集 `Compare-Object` diff = **0**。
+  §1 / §4 的 14,386 是切片时点口径，**未回改**，以免把合并后新增键算进本次扫描覆盖。
