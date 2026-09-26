@@ -6,7 +6,16 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Map;
 import java.util.random.RandomGenerator;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -72,10 +81,29 @@ class BumbleHiveFeatureTest {
         assertTrue(BumbleHiveFeature.biomeCategories(tag -> false).isEmpty());
     }
 
+    @BeforeAll
+    static void bindWaterFluidTag() {
+        // The unit-test registry has no datapack tag binding (same pattern as
+        // Gt6StoneLayerFeatureTest): bind the vanilla water fluid tag members.
+        Map<TagKey<Fluid>, List<Holder<Fluid>>> tags = new java.util.HashMap<>();
+        tags.put(FluidTags.WATER, List.of(
+            BuiltInRegistries.FLUID.wrapAsHolder(Fluids.WATER),
+            BuiltInRegistries.FLUID.wrapAsHolder(Fluids.FLOWING_WATER)));
+        BuiltInRegistries.FLUID.bindTags(tags);
+    }
+
+    @AfterAll
+    static void unbindWaterFluidTag() {
+        BuiltInRegistries.FLUID.bindTags(Map.of());
+    }
+
     @Test
     void waterHostDetectionMatchesLegacyWater() {
-        // Blocks.WATER covers still and flowing states ({@code BlockWaterlike} in legacy).
+        // FluidTags.WATER gate covers still and flowing water ({@code BlockWaterlike}).
         assertTrue(BumbleHiveFeature.isWaterHost(Blocks.WATER.defaultBlockState()));
+        assertTrue(BumbleHiveFeature.isWaterHost(Blocks.WATER.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.LiquidBlock.LEVEL, 2)),
+                "flowing water hosts the light-blue hive like legacy");
         assertFalse(BumbleHiveFeature.isWaterHost(Blocks.LAVA.defaultBlockState()));
         assertFalse(BumbleHiveFeature.isWaterHost(Blocks.SAND.defaultBlockState()));
         assertFalse(BumbleHiveFeature.isWaterHost(Blocks.STONE.defaultBlockState()));

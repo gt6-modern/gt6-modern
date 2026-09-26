@@ -74,6 +74,8 @@ public final class MachineBlockEntity extends BlockEntity {
     private MultiblockInventoryRuntime multiblockInventory;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
     private PortalRuntime portal;
+    /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
+    private SensorRuntime sensor;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -114,6 +116,7 @@ public final class MachineBlockEntity extends BlockEntity {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
+        this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
@@ -316,6 +319,29 @@ public final class MachineBlockEntity extends BlockEntity {
         return solar == null ? null : solar.snapshot();
     }
 
+    /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
+    public int sensorRedstoneOn(Direction side) {
+        if (sensor == null) return 0;
+        // Legacy isProvidingWeakPower2: no output toward the connected neighbour.
+        return side == facing() ? 0 : sensor.state().redstone();
+    }
+
+    /** P12-E08 S2: current sensor runtime state, or null for non-sensor machines. */
+    public org.gt6modern.core.machine.sensor.SensorState sensorState() {
+        return sensor == null ? null : sensor.state();
+    }
+
+    /** P12-E08 S2: server-authoritative empty-hand interaction: cycle the sensor mode. */
+    public boolean cycleSensorModeByPlayer() {
+        if (sensor == null) return false;
+        sensor.state().cycleMode();
+        setChanged();
+        if (getLevel() != null && !getLevel().isClientSide) {
+            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
+        return true;
+    }
+
     /** P12-E09 S3: current formed state of a mapped multiblock controller, or null. */
     public org.gt6modern.core.multiblock.MultiblockFormedState multiblockFormedState() {
         return multiblockController == null ? null : multiblockController.formedState();
@@ -494,6 +520,15 @@ public final class MachineBlockEntity extends BlockEntity {
             // P12-E08 S3b: legacy redstone/comparator relay (collect on tick,
             // commit on the next tick start with a 20-tick drop debounce).
             tickPortalRedstone(level);
+            return;
+        }
+        if (sensor != null) {
+            // P12-E08 S2: sample the neighbour on the connection side; block
+            // updates fire only when the derived redstone level changes.
+            if (sensor.tick(level, getBlockPos(), facing())) {
+                setChanged();
+                level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            }
             return;
         }
         if (multiblockController != null) {
@@ -746,6 +781,14 @@ public final class MachineBlockEntity extends BlockEntity {
         if (portal != null) {
             machine.put("portal", portal.save());
         }
+        // P12-E08 S2: persist sensor mode/set point; redstone is re-derived on load.
+        if (sensor != null) {
+            CompoundTag sensorTag = new CompoundTag();
+            sensorTag.putInt(SCHEMA, 1);
+            sensorTag.putInt("mode", sensor.state().mode().legacyByte());
+            sensorTag.putInt("set_point", sensor.state().setPoint());
+            machine.put("sensor", sensorTag);
+        }
         // P12-E09 S3: persist the multiblock controller's formed state.
         if (multiblockController != null) {
             machine.put("multiblock", multiblockController.save());
@@ -832,6 +875,19 @@ public final class MachineBlockEntity extends BlockEntity {
                 portal.load(machine.getCompound("portal"));
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Skipping corrupt portal state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E08 S2: restore sensor mode/set point (fail closed like the solar state).
+        if (sensor != null && machine.contains("sensor", Tag.TAG_COMPOUND)) {
+            try {
+                CompoundTag sensorTag = machine.getCompound("sensor");
+                if (sensorTag.getInt(SCHEMA) != 1) throw new IllegalArgumentException("unsupported sensor schema");
+                sensor.load(
+                    org.gt6modern.core.machine.sensor.SensorMode.ofLegacyByte(sensorTag.getInt("mode")),
+                    sensorTag.getInt("set_point")
+                );
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
             }
         }
         // P12-E09 S3: restore formed state; corrupt payloads fail closed to UNFORMED.

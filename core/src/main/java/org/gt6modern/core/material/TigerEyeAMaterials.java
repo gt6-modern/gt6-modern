@@ -2,7 +2,6 @@
 package org.gt6modern.core.material;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * T127G Tiger-Eye-A material slice for the legacy random-small-gem loop.
@@ -49,18 +48,6 @@ public final class TigerEyeAMaterials {
     }
 
     private static Material tigerEye(String path, int red, int green, int blue) {
-        return Material.alloy(
-            MaterialId.gt6Modern(path),
-            new ThermalProperties(1000, 3000),
-            new RgbaColor(red, green, blue, 200),
-            Set.of(
-                MaterialTags.ORE_FORMS,
-                MaterialTags.DUST_FORMS,
-                MaterialTags.DECOMPOSABLE
-            ),
-            List.of(
-                new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 1)
-            )
-        );
+        return TigerEyeMaterials.tigerEye(path, red, green, blue);
     }
 }

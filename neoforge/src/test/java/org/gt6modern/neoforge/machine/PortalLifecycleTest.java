@@ -121,4 +121,21 @@ class PortalLifecycleTest {
         be.setRemoved();
         assertNull(PortalRedstoneChannels.relay(77));
     }
+
+    @Test
+    void teardownAfterServerStopResetDoesNotRebuildEmptyPairingShell() {
+        MachineBlockEntity be = portalBlockEntity();
+        be.portal().registerForTest(99);
+
+        // Server stop already cleared the channel registry.
+        PortalLifecycleCleanup.resetPortalState();
+        assertNull(PortalChannels.getExisting(be.portal().channel()),
+                "stop cleanup empties the channel registry");
+
+        // The unload-path teardown must not resurrect an empty pairing shell.
+        be.portal().unregister();
+
+        assertNull(PortalChannels.getExisting(be.portal().channel()),
+                "unregister after stop cleanup must not recreate the pairing");
+    }
 }
