@@ -3,6 +3,7 @@ package org.gt6modern.core.recipe;
 
 import java.util.Map;
 import java.util.Optional;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.form.MaterialFormVariant;
 import org.gt6modern.core.registry.NamespacedId;
 
@@ -49,9 +50,9 @@ public sealed interface RecipeItemSelector {
         java.util.Objects.requireNonNull(stack, "stack");
         return switch (this) {
             case EmptySlot empty -> stack.itemCount() == 0;
-            case CatalogMaterial material -> stack.itemId().equals(NamespacedId.parse("gt6modern:form_" + material.formPath()))
-                && ("\"" + material.materialId() + "\"").equals(
-                    stack.components().get(NamespacedId.parse("gt6modern:material_id")));
+            case CatalogMaterial material -> stack.itemId().equals(MaterialFormKeys.formItemId(material.formPath()))
+                && MaterialFormKeys.quotedMaterialId(material.materialId()).equals(
+                    stack.components().get(MaterialFormKeys.materialIdComponent()));
             case Material material -> stack.materialForm().filter(material.variant()::equals).isPresent();
             case Item item -> item.itemId().equals(stack.itemId())
                 && stack.components().entrySet().containsAll(item.components().entrySet())
