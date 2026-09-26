@@ -9,7 +9,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
-import org.gt6modern.core.recipe.rule.OtherLateSpecialtyRuleDefinitions;
+import org.gt6modern.core.machine.OtherLateSpecialtyRuleDefinitions;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.junit.jupiter.api.Test;
 
