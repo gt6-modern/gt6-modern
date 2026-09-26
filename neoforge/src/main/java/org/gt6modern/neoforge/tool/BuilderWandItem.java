@@ -23,11 +23,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.tool.BuilderWandPlan;
 import org.gt6modern.core.tool.BuilderWandPlan.Axis;
 import org.gt6modern.core.tool.BuilderWandPlan.BlockIdentity;
 import org.gt6modern.core.tool.BuilderWandPlan.InventorySlot;
 import org.gt6modern.neoforge.machine.BuilderWandRepair;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 
 /**
  * The Builder's Wand (legacy {@code ToolsGT.BUILDERWAND} /
@@ -57,6 +59,19 @@ public class BuilderWandItem extends Item {
         return radius;
     }
 
+    /**
+     * Scan radius of the held wand: legacy
+     * {@code MultiItemTool.getPrimaryMaterial(stack).mToolQuality + 1}. Falls back
+     * to the constructor radius when the stack carries no tool state or its
+     * material has no reviewed profile.
+     */
+    public int radiusFor(ItemStack wand) {
+        return ToolItemStateAdapter.read(wand)
+            .map(state -> RuleMaterialProfiles.all().get(state.primaryMaterialId()))
+            .map(profile -> Math.max(1, profile.toolQuality() + 1))
+            .orElse(radius);
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
@@ -75,7 +90,7 @@ public class BuilderWandItem extends Item {
         List<InventorySlot> inventory = BuilderWandRepair.summarizeInventory(player);
 
         List<BuilderWandPlan.Placement> plan = BuilderWandPlan.planReplacementScan(
-            clicked.getX(), clicked.getY(), clicked.getZ(), axisOf(face), radius, anchor,
+            clicked.getX(), clicked.getY(), clicked.getZ(), axisOf(face), radiusFor(wand), anchor,
             (x, y, z) -> BuilderWandRepair.cellState(level, new BlockPos(x, y, z), face, player, wand),
             inventory);
 
@@ -99,6 +114,11 @@ public class BuilderWandItem extends Item {
         int placed = 0;
         for (BuilderWandPlan.Placement placement : plan) {
             if (placed > 64) {
+                break;
+            }
+            if (!player.getAbilities().instabuild && player.getItemInHand(hand).isEmpty()) {
+                // Legacy doDamage(1): once the wand breaks, placing must stop
+                // instead of finishing the plan on the player's inventory alone.
                 break;
             }
             ItemStack source = player.getInventory().getItem(placement.slot());

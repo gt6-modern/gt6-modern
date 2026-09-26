@@ -2,6 +2,7 @@
 package org.gt6modern.core.tool;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -198,6 +199,10 @@ public final class BuilderWandPlan {
         Objects.requireNonNull(cells, "cells");
         Objects.requireNonNull(inventory, "inventory");
         List<Placement> placements = new ArrayList<>();
+        Map<Integer, Integer> remaining = new HashMap<>();
+        for (InventorySlot stack : inventory) {
+            remaining.merge(stack.slot(), stack.count(), Integer::sum);
+        }
         for (RequiredAirCell cell : cells) {
             if (Math.abs(cell.x() - clickX) >= 2
                 || Math.abs(cell.y() - clickY) >= 2
@@ -207,10 +212,11 @@ public final class BuilderWandPlan {
             if (!cell.replaceable() || !cell.editable()) {
                 continue;
             }
-            int slot = pickExactSlot(cell.required(), inventory);
+            int slot = pickExactSlot(cell.required(), inventory, remaining);
             if (slot < 0) {
                 continue;
             }
+            remaining.merge(slot, -1, Integer::sum);
             placements.add(new Placement(cell.x(), cell.y(), cell.z(), slot));
         }
         return placements;
@@ -235,11 +241,16 @@ public final class BuilderWandPlan {
         return -1;
     }
 
-    /** checkAndSetTarget branch: exact identity equality only. */
-    private static int pickExactSlot(BlockIdentity required, List<InventorySlot> inventory) {
+    /**
+     * checkAndSetTarget branch: exact identity equality only. {@code remaining}
+     * carries the still-unclaimed count per slot, so several missing cells cannot
+     * all be funded from one stack beyond its size (the caller decrements it).
+     */
+    private static int pickExactSlot(BlockIdentity required, List<InventorySlot> inventory,
+                                     Map<Integer, Integer> remaining) {
         for (int i = inventory.size() - 1; i >= 0; i--) {
             InventorySlot stack = inventory.get(i);
-            if (stack.count() > 0
+            if (remaining.getOrDefault(stack.slot(), 0) > 0
                 && stack.identity().blockId().equals(required.blockId())
                 && stack.identity().variant().equals(required.variant())) {
                 return stack.slot();

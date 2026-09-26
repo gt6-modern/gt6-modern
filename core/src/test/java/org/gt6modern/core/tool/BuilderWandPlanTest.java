@@ -206,4 +206,24 @@ class BuilderWandPlanTest {
             List.of(new InventorySlot(4, plain("gt6modern:casing_steel", ""), 10)));
         assertTrue(plan.isEmpty());
     }
+
+    @Test
+    void airFillExhaustsAStackBeforeFallingThroughToEarlierSlots() {
+        BlockIdentity required = plain("gt6modern:casing_bronze", "");
+        List<BuilderWandPlan.RequiredAirCell> cells = List.of(
+            new BuilderWandPlan.RequiredAirCell(10, 6, 10, required, true, true),
+            new BuilderWandPlan.RequiredAirCell(10, 6, 11, required, true, true),
+            new BuilderWandPlan.RequiredAirCell(11, 6, 10, required, true, true));
+
+        // Hot-end slot 9 holds one casing, slot 2 holds two more: the plan must
+        // consume slot 9 once, then fall through instead of funding every cell
+        // from the same (already empty) slot.
+        List<Placement> plan = BuilderWandPlan.planAirFill(10, 5, 10, cells, List.of(
+            new InventorySlot(2, required, 2),
+            new InventorySlot(9, required, 1)));
+
+        assertEquals(3, plan.size(), "every missing cell is funded");
+        assertEquals(List.of(9, 2, 2), plan.stream().map(Placement::slot).toList(),
+            "hot-end first, then the earlier stack after exhaustion");
+    }
 }

@@ -7,11 +7,13 @@ import java.util.Objects;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
@@ -53,6 +55,11 @@ public final class BuilderWandRepair {
      */
     public static BlockIdentity identityOf(BlockState state) {
         Block block = state.getBlock();
+        if (block instanceof MachineBlock machineBlock && machineBlock.entry() != null) {
+            // Same synthetic identity the structure spec and the inventory stack
+            // use, so a held casing funds its own cells instead of never matching.
+            return requiredIdentity(machineBlock.entry());
+        }
         String blockId = BuiltInRegistries.BLOCK.getKey(block).toString();
         String variant = state.toString();
         FormFamily family = formFamilyOf(blockId);
@@ -74,9 +81,20 @@ public final class BuilderWandRepair {
             if (block instanceof MachineBlock machineBlock && machineBlock.entry() != null) {
                 return requiredIdentity(machineBlock.entry());
             }
-            return identityOf(block.defaultBlockState());
+            return identityOf(itemState(blockItem, stack));
         }
         return BlockIdentity.plain(BuiltInRegistries.ITEM.getKey(item).toString(), "");
+    }
+
+    /**
+     * Placement state of a block stack: the block default with the stack's
+     * {@code BLOCK_STATE} component applied, so colored/variant stacks keep the
+     * identity their placement actually produces (legacy stack metadata).
+     */
+    private static BlockState itemState(BlockItem item, ItemStack stack) {
+        BlockState state = item.getBlock().defaultBlockState();
+        BlockItemStateProperties properties = stack.get(DataComponents.BLOCK_STATE);
+        return properties == null ? state : properties.apply(state);
     }
 
     private record FormFamily(String base, boolean wall, boolean slab, boolean stair) {

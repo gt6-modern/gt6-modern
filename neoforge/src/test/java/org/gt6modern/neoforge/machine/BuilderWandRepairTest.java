@@ -11,8 +11,10 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.RedstoneLampBlock;
 
 import org.gt6modern.core.tool.BuilderWandPlan.Placement;
 import org.junit.jupiter.api.BeforeAll;
@@ -109,5 +111,23 @@ class BuilderWandRepairTest {
     void toolStateFormRejectsNonToolItems() {
         // Sanity: the wand identity mapping never claims air stacks are placeable.
         assertTrue(BuilderWandRepair.identityOfStack(ItemStack.EMPTY).blockId().contains("air"));
+    }
+
+    @Test
+    void identityOfStackAppliesTheBlockStateComponent() {
+        // Legacy stacks carry their variant as metadata; modern colored/variant
+        // stacks carry it in BLOCK_STATE, so the default state must not stand in.
+        BlockState lit = Blocks.REDSTONE_LAMP.defaultBlockState().setValue(RedstoneLampBlock.LIT, true);
+        ItemStack stack = new ItemStack(Blocks.REDSTONE_LAMP);
+        stack.set(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+            new BlockItemStateProperties(Map.of("lit", "true")));
+
+        var world = BuilderWandRepair.identityOf(lit);
+        var fromStack = BuilderWandRepair.identityOfStack(stack);
+        assertEquals(world.blockId(), fromStack.blockId());
+        assertEquals(world.variant(), fromStack.variant(), "the stack's stored state is used");
+        assertTrue(!world.variant().equals(
+            BuilderWandRepair.identityOfStack(new ItemStack(Blocks.REDSTONE_LAMP)).variant()),
+            "the default state would have hidden the difference");
     }
 }
