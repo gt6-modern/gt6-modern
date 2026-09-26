@@ -88,6 +88,10 @@ public final class Gt6Worldgen {
         NETHER_RACKS = FEATURES.register("nether_rocks", Gt6NetherRacksFeature::new);
     public static final DeferredHolder<Feature<?>, Gt6NetherCrystalsFeature>
         NETHER_CRYSTALS = FEATURES.register("nether_crystals", Gt6NetherCrystalsFeature::new);
+    // P12-G08 S5: legacy WorldgenHives — one wild bumblehive attempt per chunk
+    // (Overworld cave + surface passes, Nether netherrack pockets, 1/3 End chunks).
+    public static final DeferredHolder<Feature<?>, BumbleHiveFeature>
+        BUMBLE_HIVES = FEATURES.register("bumble_hives", BumbleHiveFeature::new);
 
     private Gt6Worldgen() {
     }

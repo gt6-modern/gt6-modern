@@ -2,7 +2,6 @@
 package org.gt6modern.core.material;
 
 import java.util.List;
-import java.util.Set;
 
 /**
  * T127G random-small-gem tiger-eye batch B (legacy ids 8433..8435).
@@ -34,19 +33,6 @@ public final class TigerEyeBMaterials {
     }
 
     private static Material tigerEye(String path, int red, int green, int blue) {
-        return Material.alloy(
-            MaterialId.gt6Modern(path),
-            // No heat() call: OreDictMaterial defaults are 1000/3000 K.
-            new ThermalProperties(1000, 3000),
-            new RgbaColor(red, green, blue, 200),
-            Set.of(
-                MaterialTags.ORE_FORMS,
-                MaterialTags.DUST_FORMS,
-                MaterialTags.DECOMPOSABLE
-            ),
-            List.of(
-                new MaterialComponent(MaterialId.gt6Modern("silicon_dioxide"), 1)
-            )
-        );
+        return TigerEyeMaterials.tigerEye(path, red, green, blue);
     }
 }

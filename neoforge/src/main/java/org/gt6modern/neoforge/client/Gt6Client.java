@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.client;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import org.gt6modern.neoforge.block.BumbliaryScreen;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.registration.Gt6Menus;
 
@@ -79,6 +80,7 @@ public final class Gt6Client {
         event.register(Gt6Menus.KINETIC_CRUSHER.get(), CrusherScreen::new);
         event.register(Gt6Menus.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableScreen::new);
         event.register(Gt6Menus.TOOL_CRAFTING_STORAGE.get(), ToolCraftingTableScreen::new);
+        event.register(Gt6Menus.BUMBLIARY.get(), BumbliaryScreen::new);
     }
 
     private static void bindCellModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
