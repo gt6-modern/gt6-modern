@@ -1,6 +1,15 @@
 # GT6 Modern Handoff
 
-更新时间：2026-09-12 agents-steam 会话交接
+更新时间：2026-09-23 captain 巡检会话补充
+
+## 2026-09-23 巡检补充（issues/PR 审查状态）
+
+- **治理**：PR 无其他人 review 不得合并（含追溯 READY 全部）；wslc 容器优先验证（手册 v1.3，a6b71f498）；大文件改动一律 edit 锚点 + git diff --stat 复核（read 对 ~200KB 文件静默截断曾致 CLAIMS 误删 102 行）。
+- **owner 决策 5 项**（#277 双配方/#283 双目录/#288 双 transport/#291 持久化键/#295 GameTest 源集）：captain 建议已挂 issue，danyi 均未回复。
+- **open PR 12 个**：#205 #258 #264 #269 #273 #275 #303 #305 #306 #307 #308。无任何人类外部 review；#205 挂两条 CHANGES_REQUESTED（B1 provenance 筛查 / B2 吸收 main 解决 #203 双体系冲突 / B3 决策编号对齐），修复线 2026-09-23 启动。
+- **#263 已合并**（2026-09-22 07:36，squash 03f413135）；ls-tree 现值抽查 4 文件与 head blob 一致，内容确认在 main。open 清单由此少一个。
+- **#307**（E08-S2 sensor 平台集成测试 + isSignalSource parity 修复）为 09-23 新开 PR，交接时不在清单。
+- **#276 合并后 main 预存破窗**：VanillaCensusLedgerGuardTest 3 例失败（守卫测试自身缺陷，非数据问题），#306 修复中；多个新 PR 验证报告引用同一基线失败。
 
 ## 2026-09-09 接班 captain 会话补充（PR 清理滚动队列）
 

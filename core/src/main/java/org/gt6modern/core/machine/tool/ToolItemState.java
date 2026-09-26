@@ -24,10 +24,15 @@ public record ToolItemState(int schemaVersion, MaterialId primaryMaterialId, Mat
         if (amount < 0) throw new IllegalArgumentException("Negative tool use");
         if (broken() || electric() && storedEnergy < amount) return Optional.empty();
         long nextDamage;
-        try {
-            nextDamage = !electric() || physicalWearRoll ? Math.addExact(damage, amount) : damage;
-        } catch (ArithmeticException unrepresentableWear) {
-            return Optional.empty();
+        if (!electric() || physicalWearRoll) {
+            if (amount > Long.MAX_VALUE - damage) {
+                // Wear does not fit in a long: refuse the action instead of
+                // hiding an unrepresentable state behind ArithmeticException.
+                return Optional.empty();
+            }
+            nextDamage = damage + amount;
+        } else {
+            nextDamage = damage;
         }
         return Optional.of(new ToolItemState(schemaVersion, primaryMaterialId, secondaryMaterialId,
             maximumDurability, nextDamage, electric() ? storedEnergy - amount : storedEnergy,

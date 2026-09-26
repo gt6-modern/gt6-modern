@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
-import org.gt6modern.core.recipe.rule.OtherMidBathRuleDefinitions;
+import org.gt6modern.core.machine.OtherMidBathRuleDefinitions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

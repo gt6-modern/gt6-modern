@@ -15,8 +15,6 @@ public final class FluidCapNozzleTransferPlan {
      */
     public static boolean isAllowed(FluidCapNozzleDefinition nozzle, FluidPhase phase, boolean acidic) {
         Objects.requireNonNull(nozzle, "nozzle");
-        Objects.requireNonNull(phase, "phase");
-        return (phase == FluidPhase.GAS || phase == FluidPhase.PLASMA)
-            && (nozzle.acidProof() || !acidic);
+        return FluidNozzleEligibility.isAllowed(nozzle.acidProof(), phase, acidic);
     }
 }

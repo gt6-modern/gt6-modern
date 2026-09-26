@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import org.gt6modern.core.registry.NamespacedId;
-import org.gt6modern.core.recipe.rule.OtherMidBathRuleDefinitions;
+import org.gt6modern.core.machine.OtherMidBathRuleDefinitions;
 import org.junit.jupiter.api.Test;
 
 class OtherMidBathConsumptionTest {
