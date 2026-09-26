@@ -19,6 +19,12 @@ import org.gt6modern.neoforge.data.StarterTranslations;
  * generated variant key (tree products, the dedicated bronze machines, and the legacy
  * loop templates without a resolvable material) keep the placeholder family key
  * suffixed with the legacy numeric id.
+ *
+ * <p>Which key is selected depends on catalog data
+ * ({@link StarterTranslations#hasMachineVariantKey}), never on the caller's loaded
+ * language table: the component sent to a client must be the same one a dedicated
+ * server or {@code SideAttachmentInteractions#useItemOn} resolves, and the receiving
+ * client owns translation and fallback.
  */
 public class MachineBlockItem extends BlockItem {
     private final MachineCatalogEntry entry;
@@ -41,9 +47,8 @@ public class MachineBlockItem extends BlockItem {
         if (entry.legacyId() == 1102) return Component.translatable("machine.gt6modern.solid_bronze");
         if (entry.legacyId() == 1202) return Component.translatable("machine.gt6modern.boiler_bronze");
 
-        String variantKey = StarterTranslations.machineVariantTranslationKey(entry);
-        if (net.minecraft.locale.Language.getInstance().has(variantKey)) {
-            return Component.translatable(variantKey);
+        if (StarterTranslations.hasMachineVariantKey(entry)) {
+            return Component.translatable(StarterTranslations.machineVariantTranslationKey(entry));
         }
         return Component.translatable(
             "machine.gt6modern." + familyKey(entry.family()),

@@ -76,7 +76,7 @@ en_us.json（14,386）键数差 1，根因是 P12-G08 把 `block.gt6modern.bumbl
 `block.gt6modern.bumble_hive`（大黄蜂巢 / Bumblebee Hive），两端键集恢复一致，
 coverage 计数恢复 14,386 = 文件实际键数。
 
-## 5. 结论 D — 字体白名单：通过（H06 客户端证据）
+## 5. 结论 D — 字体白名单：通过（码点扫描）
 
 zh 全部值码点扫描，落于 Minecraft 默认字体（unifont）覆盖范围内：
 
@@ -87,8 +87,10 @@ zh 全部值码点扫描，落于 Minecraft 默认字体（unifont）覆盖范�
 | 其他 BMP：`·`（U+00B7 间隔号，`%1$s·线材` 模式）、`×`（U+00D7，核堆 2x2 键）、`ñ`（pina colada 流体） | 均在 unifont 覆盖内 |
 
 本次修正新增字符全部为 URO 汉字与 CJK 标点，未引入新类别。
-H06 真实客户端截图（`docs/reports/screenshots/real-client/`，如
-`c1-form-ore-noon.png`）确认 zh 模板与材料名在客户端实际渲染正常，无豆腐块。
+本结论的证据是本节表格里可复现的码点分类扫描（逐值遍历 en/zh 键值 + 码点区间
+归类），不引用客户端截图：H06 真实客户端验收按
+`docs/PLANS/PHASE12-capability-packages.md`（P12-H06 = `PARTIAL`，"真实客户端验收
+未完成"）仍未开启。
 
 遗留观察（不在本切片修，属社区翻译待审区约定）：2,862 行 `GT6<类>：English`
 前缀待审区（GT6流体 1,350 / GT6工具 331 / GT6食物 261 / 瓶装 215 / 技术部件 40 /
@@ -115,3 +117,35 @@ H06 真实客户端截图（`docs/reports/screenshots/real-client/`，如
   （form.* 模板 326 值重写 + 2 处机器名修正 + bumble_hive 键恢复）与
   `lang/coverage/zh_cn.json`（计数修正）；`en_us.json` 仅 bumble_hive 值
   按审校修复更新为 "Bumblebee Hive"。
+
+## 8. 复审修正（PR #269 Codex 线程）
+
+- `StarterTranslations.machineVariantTranslationKey` 恢复
+  `entry.id().path().replace('/', '.')` 点号归一（线程 `r4096414997`）：HEAD 曾改为
+  斜杠路径，把 S2 基线 `a8ed51b55` 发布的全部 1,329 个变体键静默改成
+  `machine.gt6modern.variant.machine/energy_converter/1512`，破坏按基线写的
+  翻译资源包。值不变，仅键拼写回到基线。
+- `MachineBlockItem.getName` 改为按 catalog 数据
+  （`StarterTranslations.hasMachineVariantKey`）选键，删除
+  `Language.getInstance().has(...)` 的运行期语种判断（线程 `r4096414974`）：
+  专用服务端与 `SideAttachmentInteractions#useItemOn` 的
+  `stack.getHoverName()` 属于同一逻辑侧，之前会退回 family+ID 文案，
+  且同一 ItemStack 的文案随接收端资源表变化。翻译与回退交给接收客户端。
+- 本报告删除不存在的 H06 截图证据引用（线程 `r4096414988`），字体结论只保留
+  可复现的码点扫描。
+- 键名/值对照（基线 `a8ed51b55` vs HEAD 修正前 vs 修正后）：
+
+  | catalog 行 | 基线 `a8ed51b55` | HEAD 修正前 | 修正后（= 基线） | en 值 |
+  |---|---|---|---|---|
+  | `machine/energy_converter/1512` | `machine.gt6modern.variant.machine.energy_converter.1512` | `...variant.machine/energy_converter/1512` | `...variant.machine.energy_converter.1512` | `Steam Turbine (Bronze)` |
+  | `machine/autotool/15001` | `machine.gt6modern.variant.machine.autotool.15001` | `...variant.machine/autotool/15001` | `...variant.machine.autotool.15001` | `Automatic Hammer (Bronze)` |
+
+  基线键集合：1,329 键，含 `/` 者 0；HEAD 修正前：1,329 键，含 `/` 者 1,329。
+
+- 验证：`:neoforge:runData` 双跑（第二次 `written: 0`）+
+  `:migration-tools:generateReviewedContent` 重跑幂等；定向
+  `:neoforge:test --tests "*StarterMachineVariant*" --tests "*Translation*"` 通过。
+  `StarterMachineVariantTranslationTest` 的 10 处断言原先把斜杠拼写钉死；
+  该拼写是 HEAD 引入的未审校改名，与基线制品和本报告 §2 表格（点号键）都矛盾，
+  属编码了回归的断言，故按基线拼写更正并补一条反回归守卫
+  （`publishedVariantKeysKeepTheBaselineDotNormalizedSpelling`），未放宽任何守卫。

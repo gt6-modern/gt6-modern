@@ -18,6 +18,11 @@ import org.junit.jupiter.api.Test;
  * resolve a generated {@code machine.gt6modern.variant.*} key in both locales from the
  * replayed legacy display-name expression; special-cased entries (bootstrap keys,
  * legacy loop templates, untracked-material loops) must keep their placeholder.
+ *
+ * <p>The special-case predicate under test is
+ * {@link StarterTranslations#hasMachineVariantKey}, the same data-driven decision
+ * {@code MachineBlockItem.getName()} uses, so a catalog entry and its generated key can
+ * never disagree.
  */
 class StarterMachineVariantTranslationTest {
 
@@ -32,7 +37,7 @@ class StarterMachineVariantTranslationTest {
         int generated = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             String key = StarterTranslations.machineVariantTranslationKey(entry);
-            if (StarterTranslations.isSpecialCasedMachineName(entry)) {
+            if (!StarterTranslations.hasMachineVariantKey(entry)) {
                 assertFalse(english.containsKey(key), "special-cased entry generated: " + key);
                 continue;
             }
@@ -49,28 +54,50 @@ class StarterMachineVariantTranslationTest {
         var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
         assertEquals(
             "Steam Turbine (Bronze)",
-            english.get("machine.gt6modern.variant.machine/energy_converter/1512"));
+            english.get("machine.gt6modern.variant.machine.energy_converter.1512"));
         assertEquals(
             "汽轮机（青铜）",
-            chinese.get("machine.gt6modern.variant.machine/energy_converter/1512"));
+            chinese.get("machine.gt6modern.variant.machine.energy_converter.1512"));
         assertEquals(
             "Oven (Steel)",
-            english.get("machine.gt6modern.variant.machine/basic_processing/20001"));
+            english.get("machine.gt6modern.variant.machine.basic_processing.20001"));
         assertEquals(
             "烤炉（钢）",
-            chinese.get("machine.gt6modern.variant.machine/basic_processing/20001"));
+            chinese.get("machine.gt6modern.variant.machine.basic_processing.20001"));
         assertEquals(
             "Black Granite Anvil",
-            english.get("machine.gt6modern.variant.machine/tool_machine/32026"));
+            english.get("machine.gt6modern.variant.machine.tool_machine.32026"));
         assertEquals(
             "Flux Heater (Lead)",
-            english.get("machine.gt6modern.variant.machine/flux_compat/11001"));
+            english.get("machine.gt6modern.variant.machine.flux_compat.11001"));
         assertEquals(
             "Smelting Crucible (Quartz)",
-            english.get("machine.gt6modern.variant.machine/tool_machine/1018"));
+            english.get("machine.gt6modern.variant.machine.tool_machine.1018"));
         assertEquals(
             "Electric Heater (LV)",
-            english.get("machine.gt6modern.variant.machine/energy_converter/10001"));
+            english.get("machine.gt6modern.variant.machine.energy_converter.10001"));
+    }
+
+    /**
+     * Codex r4096414997: the S2 baseline {@code a8ed51b55} published all 1,329 variant
+     * keys dot-normalized ({@code machine.gt6modern.variant.machine.autotool.15001}).
+     * Emitting the catalog id path verbatim would silently rename every key and break
+     * translation resource packs written against that baseline, so the published
+     * spelling is pinned here against the baseline artifact rather than the helper.
+     */
+    @Test
+    void publishedVariantKeysKeepTheBaselineDotNormalizedSpelling() throws IOException {
+        JsonObjectHolder en = new JsonObjectHolder("en_us");
+        int variantKeys = 0;
+        for (String key : en.keySet()) {
+            if (!key.startsWith("machine.gt6modern.variant.")) continue;
+            variantKeys++;
+            assertFalse(key.contains("/"), "slash-normalized variant key: " + key);
+        }
+        assertEquals(1329, variantKeys, "published variant keys");
+        assertEquals(
+            "Automatic Hammer (Bronze)",
+            en.value("machine.gt6modern.variant.machine.autotool.15001"));
     }
 
     @Test
@@ -85,9 +112,9 @@ class StarterMachineVariantTranslationTest {
             assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
         }
         assertEquals(1329, variantKeys, "published variant keys");
-        assertTrue(en.value("machine.gt6modern.variant.machine/energy_converter/1512")
+        assertTrue(en.value("machine.gt6modern.variant.machine.energy_converter.1512")
             .contains("Steam Turbine"));
-        assertTrue(zh.value("machine.gt6modern.variant.machine/basic_processing/20001")
+        assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")
             .contains("烤炉"));
         assertTrue(en.has("block.gt6modern.bumble_hive"));
         assertEquals("Bumblebee Hive", en.value("block.gt6modern.bumble_hive"));

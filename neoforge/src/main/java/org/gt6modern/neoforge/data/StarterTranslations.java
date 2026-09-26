@@ -770,9 +770,28 @@ public final class StarterTranslations {
         "machine/tool_machine/5500182"
     );
 
-    /** Translation key of one catalog machine variant, resolved by MachineBlockItem. */
+    /**
+     * Translation key of one catalog machine variant, resolved by MachineBlockItem.
+     *
+     * <p>Path separators stay dot-normalized so the key spelling published by the
+     * P12-H05-S2 baseline {@code a8ed51b55}
+     * ({@code machine.gt6modern.variant.machine.energy_converter.1512}) keeps resolving;
+     * only the legacy id suffix changes between variants.
+     */
     public static String machineVariantTranslationKey(MachineCatalogEntry entry) {
-        return "machine.gt6modern.variant." + entry.id().path();
+        return "machine.gt6modern.variant." + entry.id().path().replace('/', '.');
+    }
+
+    /**
+     * Data-driven variant-key decision shared by datagen and item naming: false for the
+     * special-case entries that keep a bootstrap or family placeholder name.
+     *
+     * <p>Deliberately independent of the loaded language table. A dedicated server or a
+     * receiver without the mod's resources must select the same key, so translation and
+     * fallback stay with the receiving client.
+     */
+    public static boolean hasMachineVariantKey(MachineCatalogEntry entry) {
+        return !isSpecialCasedMachineName(entry);
     }
 
     /** Emits one reviewed name per replayable catalog machine variant. */
@@ -781,7 +800,7 @@ public final class StarterTranslations {
     ) {
         boolean chinese = locale.equals(ZH_CN);
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (isSpecialCasedMachineName(entry)) {
+            if (!hasMachineVariantKey(entry)) {
                 continue;
             }
             translations.put(
