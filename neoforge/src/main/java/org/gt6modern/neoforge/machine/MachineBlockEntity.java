@@ -8,6 +8,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -57,9 +58,24 @@ public final class MachineBlockEntity extends BlockEntity {
     private final Gt6EnergyHandler nativeHandler;
     private final BasicProcessingMachineRuntime basicProcessing;
     private long observedServerTicks;
+    /** NeoForge calls onChunkUnloaded() before setRemoved() on chunk unload; a pure unload must not schedule block updates. */
+    private boolean chunkUnloaded;
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    /** P12-E09 S3: multiblock controller runtime for machines with a mapped structure. */
+    private MultiblockControllerRuntime multiblockController;
+
+    /** G08/E09 review: part-side binding runtime; every machine shell can serve as a part. */
+    private final MultiblockPartRuntime multiblockPart = new MultiblockPartRuntime();
+    /** P12-E09 S5: formed-only energy interface for controllers without a processing runtime. */
+    private MultiblockEnergyRuntime multiblockEnergy;
+    /** P12-E09 S5: formed-only shared hatch inventory for controllers without a processing runtime. */
+    private MultiblockInventoryRuntime multiblockInventory;
+    /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
+    private PortalRuntime portal;
+    /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
+    private SensorRuntime sensor;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -99,18 +115,45 @@ public final class MachineBlockEntity extends BlockEntity {
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
+        this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
-        if (entry.family() == MachineFamily.BASIC_PROCESSING) {
-            basicProcessing = new BasicProcessingMachineRuntime(entry, this::setChanged);
-            buffer = basicProcessing.energyBuffer();
-            nativeHandler = basicProcessing.nativeEnergyHandler();
-            EnergyTypeId accepted = basicProcessing.config().acceptedEnergyType();
-            long capacity = buffer.capacity();
-            energy = new EnergyMachineState(new EnergyMachineSnapshot(
-                accepted, accepted, 0, capacity, 0,
-                entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
-            ));
+        if (entry.family() == MachineFamily.BASIC_PROCESSING
+                || MultiblockMachineStructures.forEntry(entry).isPresent()) {
+            // Final fields are assigned exactly once below; the try/catch works on locals.
+            BasicProcessingMachineRuntime processing;
+            PacketEnergyBuffer resolvedBuffer;
+            Gt6EnergyHandler resolvedHandler;
+            EnergyMachineState resolvedEnergy;
+            try {
+                processing = new BasicProcessingMachineRuntime(entry, this::setChanged);
+                resolvedBuffer = processing.energyBuffer();
+                resolvedHandler = processing.nativeEnergyHandler();
+                EnergyTypeId accepted = processing.config().acceptedEnergyType();
+                long capacity = resolvedBuffer.capacity();
+                resolvedEnergy = new EnergyMachineState(new EnergyMachineSnapshot(
+                    accepted, accepted, 0, capacity, 0,
+                    entry.efficiency() > 0 ? entry.efficiency() : 10000, 0, 0, 0, 1
+                ));
+            } catch (RuntimeException exception) {
+                // A multiblock machine whose catalog row lacks a usable processing config
+                // still becomes a valid (dormant) controller.
+                LOGGER.warn("Machine {} has no usable processing config: {}",
+                    entry.id(), exception.getMessage());
+                processing = null;
+                EnergyTypeId accepted = energyType(entry.energyAccepted());
+                EnergyTypeId emitted = energyType(entry.energyEmitted());
+                resolvedBuffer = new PacketEnergyBuffer(fallbackEmittedFamily(emitted), 1, 4096, 4096, 4096);
+                resolvedHandler = new PacketEnergyCapabilityAdapter(resolvedBuffer, this::setChanged);
+                resolvedEnergy = new EnergyMachineState(new EnergyMachineSnapshot(
+                    accepted, emitted, 0, 4096, 16, 10000, 0, 0, 0, 1
+                ));
+            }
+            basicProcessing = processing;
+            buffer = resolvedBuffer;
+            nativeHandler = resolvedHandler;
+            energy = resolvedEnergy;
             solar = null;
         } else {
             basicProcessing = null;
@@ -130,6 +173,31 @@ public final class MachineBlockEntity extends BlockEntity {
             solar = isElectricSolarPanel(entry)
                 ? new SolarPanelState(expectedSolarOutput(entry)) : null;
         }
+        // P12-E09 S3: machines with a mapped structure (coke oven first) run periodic rechecks.
+        this.multiblockController = MultiblockMachineStructures.forEntry(entry)
+            .map(definition -> new MultiblockControllerRuntime(definition, this::setChanged))
+            .orElse(null);
+        // P12-E09 S5: controllers without their own processing runtime (MULTIBLOCK_ENERGY
+        // / MULTIBLOCK_STORAGE shapes) still need the formed-only energy interface and the
+        // shared hatch inventory (legacy parts delegate storage to the controller).
+        if (this.multiblockController != null && basicProcessing == null) {
+            this.multiblockEnergy = new MultiblockEnergyRuntime(buffer, nativeHandler,
+                () -> multiblockController.formedState().formed());
+            this.multiblockInventory = new MultiblockInventoryRuntime(this::setChanged);
+        }
+    }
+
+    /** P12-E08 S3: exposed portal runtime, or null for non-portal machines. */
+    public PortalRuntime portal() {
+        return portal;
+    }
+
+    /**
+     * P12-E08 S3: server-authoritative diamond activation (legacy
+     * {@code onBlockActivated2}); callers consume the diamond.
+     */
+    public boolean activatePortalByPlayer(boolean holdingDiamond) {
+        return portal != null && portal.activateByPlayer(holdingDiamond);
     }
 
     public MachineCatalogEntry entry() {
@@ -153,8 +221,23 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IItemHandler itemHandler(Direction side) {
+        // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
+        if (portal != null) {
+            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
+            return target == null ? null
+                : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    target.pos(), target.side());
+        }
+        // P12-E09 S4: legacy unformed multiblocks accept nothing.
+        if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.items(side, facing());
         if (basicProcessing == null) {
+            // P12-E09 S5: formed controllers without a processing runtime expose the
+            // shared hatch inventory instead (legacy part → controller delegation).
+            if (multiblockController != null && multiblockInventory != null) {
+                return side == Direction.DOWN
+                    ? multiblockInventory.outputView() : multiblockInventory.inputView();
+            }
             return null;
         }
         return side == Direction.DOWN
@@ -163,6 +246,15 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        // P12-E08 S3: legacy portals relay sided fluid access to the paired portal's neighbour.
+        if (portal != null) {
+            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
+            return target == null ? null
+                : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
+                    target.pos(), target.side());
+        }
+        // P12-E09 S4: legacy unformed multiblocks accept nothing.
+        if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
             return null;
@@ -177,7 +269,22 @@ public final class MachineBlockEntity extends BlockEntity {
      * family-wide receive handler; solar panels are active emitters and expose none.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        // P12-E08 S3: legacy portals relay sided GT energy access to the paired portal's neighbour.
+        if (portal != null) {
+            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
+            return target == null ? null
+                : target.level().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                    target.pos(), target.side());
+        }
         if (survivalSteam != null) return survivalSteam.energy();
+        // P12-E09 S5: unformed multiblocks accept no energy (extends the S4 item/fluid
+        // invariant to the energy boundary).
+        if (multiblockController != null && !multiblockController.formedState().formed()) return null;
+        // P12-E09 S5: formed controllers without a processing runtime expose the
+        // shared multiblock energy interface on every side.
+        if (multiblockController != null && basicProcessing == null) {
+            return multiblockEnergy == null ? null : multiblockEnergy.handler();
+        }
         if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
         // GT energy handlers are receive-only. Solar generation actively queries its
@@ -212,6 +319,160 @@ public final class MachineBlockEntity extends BlockEntity {
         return solar == null ? null : solar.snapshot();
     }
 
+    /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
+    public int sensorRedstoneOn(Direction side) {
+        if (sensor == null) return 0;
+        // Legacy isProvidingWeakPower2: no output toward the connected neighbour.
+        return side == facing() ? 0 : sensor.state().redstone();
+    }
+
+    /** P12-E08 S2: current sensor runtime state, or null for non-sensor machines. */
+    public org.gt6modern.core.machine.sensor.SensorState sensorState() {
+        return sensor == null ? null : sensor.state();
+    }
+
+    /** P12-E08 S2: server-authoritative empty-hand interaction: cycle the sensor mode. */
+    public boolean cycleSensorModeByPlayer() {
+        if (sensor == null) return false;
+        sensor.state().cycleMode();
+        setChanged();
+        if (getLevel() != null && !getLevel().isClientSide) {
+            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
+        return true;
+    }
+
+    /** P12-E09 S3: current formed state of a mapped multiblock controller, or null. */
+    public org.gt6modern.core.multiblock.MultiblockFormedState multiblockFormedState() {
+        return multiblockController == null ? null : multiblockController.formedState();
+    }
+
+    /** P12-E09 S3: true when this machine acts as a multiblock controller. */
+    public boolean isMultiblockController() {
+        return multiblockController != null;
+    }
+
+    /**
+     * G08/E09 review: push the reconciled controller bindings onto the part
+     * block entities (legacy checkAndSetTarget re-targets every part on each
+     * structure check), so formed parts actually gain the controller proxy
+     * capability instead of only the controller-side link bookkeeping.
+     */
+    private void applyMultiblockPartBindings(Level level) {
+        var diff = multiblockController.lastDiff();
+        String structureId = multiblockController.definition().id();
+        for (long partPos : diff.added()) {
+            BlockPos pos = BlockPos.of(partPos);
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity part) {
+                part.multiblockPart.bind(
+                    org.gt6modern.core.multiblock.MultiblockPartBinding.of(
+                        structureId, getBlockPos().asLong(), 0, 0));
+                part.setChanged();
+            }
+        }
+        for (long partPos : diff.removed()) {
+            BlockPos pos = BlockPos.of(partPos);
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity part
+                && part.multiblockPart.isBound()) {
+                part.multiblockPart.detach();
+                part.setChanged();
+            }
+        }
+    }
+
+    /** G08/E09 review: a neighbor casing change invalidates a formed structure at once. */
+    public void invalidateMultiblockFormation(Level level) {
+        if (multiblockController != null && multiblockController.formedState().formed()) {
+            multiblockController.recheck(level, getBlockPos(), facing());
+            applyMultiblockPartBindings(level);
+        }
+    }
+
+    /** G08/E09 review: part-side binding (test + capability access). */
+    public MultiblockPartRuntime multiblockPartRuntime() {
+        return multiblockPart;
+    }
+
+    void recheckMultiblock(org.gt6modern.core.multiblock.MultiblockFormationCheck.Probe probe) {
+        if (multiblockController != null) {
+            multiblockController.recheck(probe, getBlockPos(), facing());
+        }
+    }
+
+    /**
+     * P12-E09 S5 test hook: install a controller runtime from an explicit definition
+     * (future structures map by catalog row; tests attach one directly).
+     */
+    void attachMultiblockControllerForTest(
+        org.gt6modern.core.multiblock.MultiblockStructureDefinition definition) {
+        if (multiblockController != null) return;
+        this.multiblockController = new MultiblockControllerRuntime(definition, this::setChanged);
+        if (basicProcessing == null) {
+            this.multiblockEnergy = new MultiblockEnergyRuntime(buffer, nativeHandler,
+                () -> multiblockController.formedState().formed());
+            this.multiblockInventory = new MultiblockInventoryRuntime(this::setChanged);
+        }
+    }
+
+    /** P12-E09 S4 test hook: run the formed-only processing loop from explicit indexes. */
+    void tickMultiblockProcessingForTest(
+            org.gt6modern.core.recipe.RecipeIndex index,
+            org.gt6modern.core.recipe.FluidRecipeIndex fluidIndex) {
+        if (multiblockController != null && basicProcessing != null
+                && multiblockController.formedState().formed()) {
+            basicProcessing.tick(index, fluidIndex);
+        }
+    }
+
+    /** P12-E09 S3 test hook: observes {@code setChanged} calls (formed-state flips). */
+    private Runnable testChangedListener;
+
+    /** P12-E09 S3 test hook: register an observer for {@code setChanged}. */
+    void observeChangedForTest(Runnable listener) {
+        this.testChangedListener = listener;
+    }
+
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (testChangedListener != null) {
+            testChangedListener.run();
+        }
+    }
+    /**
+     * P12-E08 lifecycle: teardown drops the portal's pairing/relay registry slot
+     * (legacy disableThisPortal). While the block entity is still placed, its
+     * redstone neighbours are rescheduled so comparators/wires drop immediately;
+     * a pure chunk-unload path only unregisters (the output is zero anyway).
+     */
+    @Override
+    public void onChunkUnloaded() {
+        this.chunkUnloaded = true;
+        if (portal != null) {
+            portal.unregister();
+        }
+    }
+
+    @Override
+    public void clearRemoved() {
+        this.chunkUnloaded = false;
+        super.clearRemoved();
+    }
+
+    @Override
+    public void setRemoved() {
+        boolean unloadOnly = this.chunkUnloaded;
+        this.chunkUnloaded = false;
+        super.setRemoved();
+        if (portal != null && portal.isRegistered()) {
+            portal.unregister();
+            if (!unloadOnly && getLevel() instanceof ServerLevel serverLevel) {
+                serverLevel.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+                serverLevel.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            }
+        }
+    }
+
     public static void serverTick(
         Level level,
         BlockPos pos,
@@ -221,8 +482,77 @@ public final class MachineBlockEntity extends BlockEntity {
         blockEntity.tickServer(level);
     }
 
+    /**
+     * P12-E08 S3b: legacy portal redstone/comparator relay
+     * ({@code MultiTileEntityMiniPortal.onTickStart/onTick} L111-181): commit
+     * the staged samples first (block updates on change), then sample the own
+     * six faces into the paired portal's staged arrays — the 1-tick commit
+     * latency and the face-preserving mapping are legacy-exact.
+     */
+    private void tickPortalRedstone(Level level) {
+        if (level.isClientSide || !portal.active()) return;
+        var relay = portal.redstoneRelay();
+        if (relay != null && relay.commitTick()) {
+            setChanged();
+            level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+            level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
+        long targetNodeId = portal.targetNodeId();
+        if (targetNodeId < 0) return;
+        for (Direction face : Direction.values()) {
+            BlockPos neighbour = getBlockPos().relative(face);
+            BlockState neighbourState = level.getBlockState(neighbour);
+            // Legacy getComparatorIncoming: the neighbour's analog output,
+            // which is what a comparator on that face would read.
+            int comparator = neighbourState.hasAnalogOutputSignal()
+                ? neighbourState.getAnalogOutputSignal(level, neighbour) : 0;
+            PortalRedstoneChannels.stage(targetNodeId, face.ordinal(),
+                level.getSignal(neighbour, face), comparator);
+        }
+    }
+
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (portal != null) {
+            // P12-E08 S3: legacy portals register on the first active tick and
+            // re-evaluate their target periodically (aTimer % 100 == 5).
+            portal.tickServer(level, getBlockPos(), observedServerTicks);
+            // P12-E08 S3b: legacy redstone/comparator relay (collect on tick,
+            // commit on the next tick start with a 20-tick drop debounce).
+            tickPortalRedstone(level);
+            return;
+        }
+        if (sensor != null) {
+            // P12-E08 S2: sample the neighbour on the connection side; block
+            // updates fire only when the derived redstone level changes.
+            if (sensor.tick(level, getBlockPos(), facing())) {
+                setChanged();
+                level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            }
+            return;
+        }
+        if (multiblockController != null) {
+            // Legacy TileEntityBase10MultiBlockBase: check on the first tick, then every 600.
+            if (observedServerTicks == 1 || observedServerTicks % 600 == 5) {
+                multiblockController.recheck(level, getBlockPos(), facing());
+                applyMultiblockPartBindings(level);
+            }
+            // P12-E09 S4: legacy multiblock machines only process while formed.
+            if (basicProcessing != null && multiblockController.formedState().formed()) {
+                basicProcessing.tick(
+                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                    .index(level.registryAccess()),
+                level.registryAccess()
+                );
+            }
+            // P12-E09 S5: formed energy/storage controllers emit their production through
+            // the same generic shell path (probe/commit, overflow returned).
+            if (basicProcessing == null && multiblockEnergy != null
+                    && multiblockController.formedState().formed()) {
+                tickEnergyEmission(level);
+            }
+            return;
+        }
         if (survivalSteam != null) {
             survivalSteam.tick(level, getBlockPos(), facing());
             return;
@@ -239,9 +569,15 @@ public final class MachineBlockEntity extends BlockEntity {
             tickSolar(level);
             return;
         }
+        tickEnergyEmission(level);
+    }
+
+    /**
+     * Generic catalog-shell emission: probes neighbour demand, produces one tick of
+     * production and commits it; any probe/commit race shortfall is returned.
+     */
+    private void tickEnergyEmission(Level level) {
         EnergyMachineSnapshot before = energy.snapshot();
-        // fuelAvailable is intentionally constant: catalog machines have no fuel inventory
-        // wired yet, so every tick is treated as fueled (placeholder semantics).
         java.util.List<Gt6EnergyHandler> neighbors = receivers(level);
         long demand = probeDemand(neighbors, energyType(entry.energyEmitted()));
         EnergyTickResult result = energy.tick(true, demand);
@@ -394,6 +730,19 @@ public final class MachineBlockEntity extends BlockEntity {
         return java.util.Map.copyOf(result);
     }
 
+    private static EnergyFamilyDefinition fallbackEmittedFamily(EnergyTypeId emitted) {
+        CompleteEnergyCatalog catalog = CompleteEnergyCatalog.loadDefault();
+        try {
+            return catalog.require(emitted);
+        } catch (RuntimeException missingEmitted) {
+            try {
+                return catalog.require(energyType(null));
+            } catch (RuntimeException noFallbackFamily) {
+                return catalog.entries().iterator().next();
+            }
+        }
+    }
+
     private static EnergyTypeId energyType(String raw) {
         if (raw == null || raw.isBlank()) return EnergyTypeId.gt6Modern("heat");
         EnergyTypeId mapped = ENERGY_SYMBOLS.get(raw.toUpperCase(Locale.ROOT));
@@ -427,6 +776,26 @@ public final class MachineBlockEntity extends BlockEntity {
             solarTag.putBoolean("sky_known", state.skyKnown());
             solarTag.putBoolean("sky_visible", state.skyVisible());
             machine.put(SOLAR, solarTag);
+        }
+        // P12-E08 S3: persist the portal activation flag; pairing is rebuilt at runtime.
+        if (portal != null) {
+            machine.put("portal", portal.save());
+        }
+        // P12-E08 S2: persist sensor mode/set point; redstone is re-derived on load.
+        if (sensor != null) {
+            CompoundTag sensorTag = new CompoundTag();
+            sensorTag.putInt(SCHEMA, 1);
+            sensorTag.putInt("mode", sensor.state().mode().legacyByte());
+            sensorTag.putInt("set_point", sensor.state().setPoint());
+            machine.put("sensor", sensorTag);
+        }
+        // P12-E09 S3: persist the multiblock controller's formed state.
+        if (multiblockController != null) {
+            machine.put("multiblock", multiblockController.save());
+        }
+        // P12-E09 S5: persist the shared hatch inventory (energy rides the generic payload).
+        if (multiblockInventory != null) {
+            machine.put("multiblock_inventory", multiblockInventory.save(registries));
         }
         tag.put(MACHINE_DATA, machine);
     }
@@ -498,6 +867,45 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar = new SolarPanelState(expectedSolarOutput(entry));
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E08 S3: restore the portal activation flag (fail closed to inactive).
+        if (portal != null && machine.contains("portal", Tag.TAG_COMPOUND)) {
+            try {
+                portal.load(machine.getCompound("portal"));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt portal state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E08 S2: restore sensor mode/set point (fail closed like the solar state).
+        if (sensor != null && machine.contains("sensor", Tag.TAG_COMPOUND)) {
+            try {
+                CompoundTag sensorTag = machine.getCompound("sensor");
+                if (sensorTag.getInt(SCHEMA) != 1) throw new IllegalArgumentException("unsupported sensor schema");
+                sensor.load(
+                    org.gt6modern.core.machine.sensor.SensorMode.ofLegacyByte(sensorTag.getInt("mode")),
+                    sensorTag.getInt("set_point")
+                );
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E09 S3: restore formed state; corrupt payloads fail closed to UNFORMED.
+        if (multiblockController != null && machine.contains("multiblock", Tag.TAG_COMPOUND)) {
+            try {
+                multiblockController.load(machine.getCompound("multiblock"));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt multiblock state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // P12-E09 S5: restore the shared hatch inventory; corrupt payloads fail closed to empty.
+        if (multiblockInventory != null && machine.contains("multiblock_inventory", Tag.TAG_COMPOUND)) {
+            try {
+                multiblockInventory.load(machine.getCompound("multiblock_inventory"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt multiblock inventory for {}: {}",
+                    entry.id(), exception.getMessage());
+                multiblockInventory.setSize(MultiblockInventoryRuntime.SLOT_COUNT);
             }
         }
     }

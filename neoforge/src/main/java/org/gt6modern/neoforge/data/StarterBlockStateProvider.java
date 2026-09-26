@@ -65,6 +65,20 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         // blockstate + item model here, while FormOreHostModelProvider owns
         // the host-aware ore block model (D136 untinted mask).
         Gt6Blocks.catalogFormBlocks().forEach((id, block) -> {
+            // P12-H02 C1-third (T-H02-27): material-less generic form blocks
+            // keep blockstate + item model here; FormIconAssetsProvider owns
+            // their block model and the project-original generic_block shape
+            // texture (D136 untinted route).
+            if (FormBlockShapeCatalog.isGenericBlockForm(id.getPath())) {
+                simpleBlockWithItem(
+                    block.get(),
+                    new ModelFile.UncheckedModelFile(modLoc("block/" + id.getPath()))
+                );
+                return;
+            }
+            // P12-H02 C1-second (T-H02-20): form_ore_<host> blocks keep their
+            // blockstate + item model here, while FormOreHostModelProvider owns
+            // the host-aware ore block model (D136 untinted mask).
             if (FormOreHostCatalog.isFormOreBlock(id.getPath())) {
                 simpleBlockWithItem(
                     block.get(),
@@ -113,6 +127,7 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         Gt6Blocks.netherCrystalBlocks().forEach((id, block) -> simpleBlockWithItem(
             block.get(), models().cubeAll(id.getPath(), mcLoc("block/amethyst_block"))
         ));
+
         Gt6Blocks.catalogTransportBlocks().forEach((id, block) -> simpleBlock(
             block.get(), models().cubeAll("block/" + id.getPath(), mcLoc("block/iron_block"))
         ));

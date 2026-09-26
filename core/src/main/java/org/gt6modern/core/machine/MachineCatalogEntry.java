@@ -2,6 +2,7 @@
 package org.gt6modern.core.machine;
 
 import java.util.Objects;
+import org.gt6modern.core.recipe.MachineEnergyCatalogView;
 import org.gt6modern.core.registry.NamespacedId;
 
 /** One deterministic machine definition row from the generated T127E machine catalog. */
@@ -46,7 +47,7 @@ public record MachineCatalogEntry(
     String resolution,
     String sourcePath,
     int sourceLine
-) implements Comparable<MachineCatalogEntry> {
+) implements Comparable<MachineCatalogEntry>, MachineEnergyCatalogView.EnergyRow {
     public MachineCatalogEntry {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(family, "family");

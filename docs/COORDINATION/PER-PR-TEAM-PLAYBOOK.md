@@ -1,0 +1,75 @@
+# PER-PR-TEAM-PLAYBOOK — 按 PR 建团队工作手册
+
+版本：v1.3（2026-09-09 首版；v1.1 自动开工/串行；v1.2 CLAIMS 准完成；v1.3 无 review 不合并 + wslc 优先 + 大文件纪律）
+适用：GT6 Modern 外部审查基线期（main = 外部审查基线，团队分支代码待外部审查）
+
+## 1. 生命周期：一个 PR = 一个短命团队
+
+```
+创建（staged，plan: members + tasks）
+  → 用户批准
+  → t-audit  核对该 PR 与 CLAIMS/历史的一致性（只读）
+  → t-review GLM-5.3 内部预审（代码 PR 必有；文档 PR 视情况）
+  → t-fix    按 findings 修复（≤5 轮熔断，沿用 docs/WORKFLOW.md）
+  → t-verify wslc 容器 test/build（代码 PR 必有）
+  → t-close  收口报告：内部预审通过，待外部审查；写回 CLAIMS.md
+  → agent_teams_delete 归档
+```
+
+规则：
+- PR 收口（外部合入或关闭）即归档团队；不跨 PR 复用成员上下文。
+- 例外：纯文档 PR（如 #264、#270）可合并为一个轻量团队，不必 1:1。
+- 不维护长期常驻团队；旧 agents-steam 式多 PR 共存团队不再使用。
+
+## 1.5 运行节奏（2026-09-09 用户指令）
+
+- **建完即刻开工**：新团队一律 approval=automatic，不再 staged 等批。
+- **严格串行**：captain 同时只能带一个团队；上一 PR 团队收口归档（agent_teams_delete）后才建下一队。
+- 队列顺序按 PR 号推进，用户可随时插队调整。
+- **大文件操作纪律（2026-09-09 事故教训）**：禁止用 read 全量读 + write 全量写的方式改大文件（read 可能截断导致静默丢行，CLAIMS.md 曾因此丢失 123 行审计记录）。大文件改动一律用 edit 工具做锚点替换；必须全量重写时，用 pwsh 读原始文件处理，写完后 git diff --stat 复核增删行数与预期一致才可提交。
+- **CLAIMS 准完成规则（2026-09-09 用户指令）**：PR 已提交、进入等待确认人审核状态时，CLAIMS.md 对应行即记为准完成——状态写 `DONE <commit>（PR #n OPEN Ready、待双人审查）`，不写 COMPLETE_ON_MAIN、不自行合并；团队随即接下一个任务，不等合入。合入 main 后才更新为最终收口。
+
+## 2. 治理红线（每个团队描述中重复声明）
+
+1. **不自主合并任何 PR**——同团队 reviewer 不构成独立审查；内部预审不满足合并门。
+2. **PR 无其他人 review 不得合并（2026-09-22 用户指令）**：Codex/内部预审全绿也不够——必须等 danyi/外部 review 出现后由 owner 指令合并。本规则追溯适用于全部 READY PR。
+2. `mcp__github-write__*` 写操作逐次向用户请示；只读一律 `mcp__github__*`。
+3. 每任务规划前加载 `stop-that-shit`（模式分类 + Stop Ladder）。
+4. PR 标注“内部预审通过，待外部审查”，由用户推动外部审查。
+5. **验证优先 wslc 容器（2026-09-22 用户指令）**：构建/测试门禁先在 wslc 容器跑（预案：legacy-reference junction→真实目录拷贝、test heap 4g init script、容器长 sleep keepalive、长命令后台+轮询）；宿主 JDK21 仅在 wslc 会话级失效（多次重试全超时）时回退，并注明失败证据。
+
+## 3. 角色提示词模板 v1
+
+### implementer（glm-5.3-flash）
+> 你在 GT6 Modern 的单 PR 团队中。按任务简报在指定 worktree/分支实现，独立分支 + PR。开工先读 AGENTS.md 与相关 docs。自评=结构化披露：做了什么、没做什么、证据（命令+输出）；未实际运行验证命令不得宣称“已验证”。禁止合并任何 PR、禁止 github-write。
+
+### reviewer（glm-5.3，内部预审唯一 5.3 成员）
+> 你是 GLM-5.3 内部预审 reviewer。只读审查指定 PR 的完整 diff，对照 pinned legacy 源码（3703e403）与 docs/DECISIONS.md。输出 findings：{id, severity: blocker/high/medium/low, problem, requiredFix, file, line}。分级：必须修复（blocker/high）/建议修改（medium）/仅供参考（low）。不修改代码、不合并、不使用 github-write。审查覆盖：行为等价性、core/neoforge 边界、测试充分性、文档一致性。
+
+### verifier（glm-5.3-flash）
+> 你在 GT6 Modern 的单 PR 团队中。用 wslc MCP 容器（gt6-builder:21-jdk-node，GRADLE_USER_HOME=/tmp/gradle-home）对指定分支跑 gradle test + build；涉生成物则 datagen 连跑两次比对。只贴真实命令与输出，不添加“通过”结论之外的说法。禁止修改代码。
+
+### clerk（glm-5.3-flash）
+> 你在 GT6 Modern 的单 PR 团队中。维护 docs/COORDINATION/CLAIMS.md、HANDOFF.md 与本 PR 的收口报告。文档改动可直接推 main。如实记录：不预写未发生的合并、不改写历史结论；发现文档与实况不符时列出差异，不擅自仲裁。
+
+## 4. 自评与提示词滚动演进
+
+- 成员每轮任务 output 末尾附自评段：
+```
+[自评] 做得好：… / 没做好：… / 下个团队提示词建议：…
+```
+- captain 汇总后更新本文件对应角色模板（版本号 +1，文档可直接推 main）。
+- 运行中不可热改成员提示词（edit_plan 限制），滚动更新发生在**团队换代**时：旧团队归档 → 新团队携带最新版模板创建。
+
+## 5. 开团队顺序与当前状态
+
+1. #270（DECISIONS.md 重建、恢复 D142-D149、D150 仲裁）——文档地基，首个轻量团队。
+2. 全量 open PR 外部审查状态盘点（只读，产出优先级报告）。
+3. 其余 PR 按风险/依赖逐个开团队；re-submit 重复对（#253/#255 等）先收敛。
+4. 已知 open：#250 #252 #253 #255 #258 #263 #264 #268 #269 #270 #271 #272 #205 #206（以 GitHub 实时为准）。
+
+## 6. 变更记录
+
+- v1（2026-09-09）：首版；reviewer 固定 glm-5.3；其余成员 glm-5.3-flash。
+- v1.2（2026-09-09）：新增 CLAIMS 准完成规则（PR 提交待审即记 DONE 待双人审查，可接下一任务）。
+- v1.1（2026-09-09）：新增 §1.5 运行节奏（自动开工、串行单队、按号推进）；处置记录：#250 已关闭（superseded by #251），#190 归入 P12-R02。
