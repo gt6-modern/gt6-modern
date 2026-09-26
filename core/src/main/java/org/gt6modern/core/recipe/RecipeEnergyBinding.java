@@ -9,7 +9,6 @@ import java.util.Set;
 import java.util.TreeSet;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.StarterEnergyTypes;
-import org.gt6modern.core.machine.MachineCatalog;
 
 /**
  * Binds a recipe's energy family to its recipe map, mirroring the legacy scheme where the single
@@ -40,7 +39,7 @@ public final class RecipeEnergyBinding {
      * All legacy unit codes accepted by machines serving {@code recipeMapId}; empty when the
      * catalog has no machine rows for the map (nothing to join against).
      */
-    public static Set<String> acceptedLegacyUnitCodes(MachineCatalog catalog, RecipeMapId recipeMapId) {
+    public static Set<String> acceptedLegacyUnitCodes(MachineEnergyCatalogView catalog, RecipeMapId recipeMapId) {
         Objects.requireNonNull(catalog, "catalog");
         Objects.requireNonNull(recipeMapId, "recipeMapId");
         String catalogPath = recipeMapId.equals(StarterRecipeMaps.COKE_OVEN)
@@ -64,21 +63,21 @@ public final class RecipeEnergyBinding {
      * no machine energy (the legacy {@code mEUt = 0} rows whose process energy arrives through
      * consumed fluids), so it is accepted regardless of family.
      */
-    public static boolean isEnergyTypeAccepted(MachineCatalog catalog, ProcessingRecipe recipe) {
+    public static boolean isEnergyTypeAccepted(MachineEnergyCatalogView catalog, ProcessingRecipe recipe) {
         Objects.requireNonNull(recipe, "recipe");
         return isEnergyTypeAccepted(catalog, recipe.recipeMapId(), recipe.energy());
     }
 
     /** Applies the same machine-catalog unit-code join to a fluid-only recipe. */
     public static boolean isEnergyTypeAccepted(
-        MachineCatalog catalog, FluidProcessingRecipe recipe
+        MachineEnergyCatalogView catalog, FluidProcessingRecipe recipe
     ) {
         Objects.requireNonNull(recipe, "recipe");
         return isEnergyTypeAccepted(catalog, recipe.recipeMapId(), recipe.requiredEnergy());
     }
 
     private static boolean isEnergyTypeAccepted(
-        MachineCatalog catalog, RecipeMapId recipeMapId, EnergyRequirement energy
+        MachineEnergyCatalogView catalog, RecipeMapId recipeMapId, EnergyRequirement energy
     ) {
         Objects.requireNonNull(catalog, "catalog");
         Objects.requireNonNull(recipeMapId, "recipeMapId");

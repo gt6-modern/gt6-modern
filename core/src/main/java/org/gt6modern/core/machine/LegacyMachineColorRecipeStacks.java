@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.core.recipe.rule;
+package org.gt6modern.core.machine;
 
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import org.gt6modern.core.machine.MachineCatalog;
-import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.registry.NamespacedId;
@@ -44,4 +42,3 @@ public final class LegacyMachineColorRecipeStacks {
         ));
     }
 }
-

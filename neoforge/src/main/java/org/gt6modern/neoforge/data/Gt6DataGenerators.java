@@ -66,6 +66,14 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(
             event.includeClient(),
+            new BumbleHiveAssetsProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
+            new BumbliaryAssetsProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeClient(),
             new StarterBlockStateProvider(
                 event.getGenerator().getPackOutput(),
                 event.getExistingFileHelper()
