@@ -79,9 +79,9 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
             recipeInputs.add(new RecipeIngredient(selector.orElseThrow(), input.count()));
         }
         recipeInputs.addAll(additionalInputs);
-        var recipeOutputs = new java.util.ArrayList<RecipeItemStack>(
-            outputs.size() + additionalOutputs.size() + 1);
-        var outputChances = new java.util.ArrayList<Integer>(recipeOutputs.size());
+        var outputCapacity = outputs.size() + additionalOutputs.size() + 1;
+        var recipeOutputs = new java.util.ArrayList<RecipeItemStack>(outputCapacity);
+        var outputChances = new java.util.ArrayList<Integer>(outputCapacity);
         int sourceOutput = 0;
         for (var output : outputs) {
             var actual = resolver.resolve(target.materialId(), output.formPath(), output.count());
