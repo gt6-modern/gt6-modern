@@ -254,4 +254,4 @@ Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 |---|---|---|---|---|---|---|---|
-| ISSUE-310 恢复 core.catalog.TsvCatalogLoader（dash 语义 + 记忆化 loadDefault） | dsh-captain | agent/captain/issue-310-tsv-loader | ACTIVE（实现+容器门禁中） | 2026-09-24 | — | — | 依据 #310（2026-09-23 R2 全审 P0）；恢复 `1eb6e1495` 的 core 侧代码并适配 HEAD（该 patch 在当前 HEAD 上 `git apply --check` 干净）；新增 TsvCatalogLoaderTest；wslc 容器验证 |
+| ISSUE-310 恢复 core.catalog.TsvCatalogLoader（dash 语义 + 记忆化 loadDefault） | dsh-captain | agent/captain/issue-310-tsv-loader | DONE 553b16e46（PR #318 OPEN Ready、待双人审查） | 2026-09-24 | 2026-09-25 | 跨日（容器全量门禁） | 依据 #310（2026-09-23 R2 全审 P0）；恢复 `1eb6e1495` 的 core 侧代码并适配 HEAD（该 patch 在当前 HEAD 上 `git apply --check` 干净）；新增 TsvCatalogLoaderTest；wslc 容器验证 |
