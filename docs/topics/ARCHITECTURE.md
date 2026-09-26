@@ -109,44 +109,29 @@ client libraries that must also remain outside `core`.
 
 `core` should expose stable domain types, not Minecraft objects.
 
-Suggested initial packages:
+The implemented package layout (issue #300: the earlier suggested listing still
+said `network` and omitted the later domains):
 
 ```text
-core/src/main/java/.../
-  material/
-    MaterialId
-    Material
-    MaterialTag
-    MaterialRegistry
-    MaterialStack
-
-  form/
-    MaterialFormId
-    MaterialForm
-    MaterialFormRegistry
-    FormStack
-
-  recipe/
-    GtRecipe
-    RecipeMap
-    RecipeInput
-    RecipeOutput
-    RecipeMatcher
-
-  machine/
-    ProcessingState
-    ProcessingMachine
-    ProcessingSnapshot
-
-  energy/
-    EnergyType
-    EnergyAmount
-    TransferLimit
-
-  network/
-    NodeId
-    Edge
-    TransportGraph
+core/src/main/java/org/gt6modern/core/
+  material/            MaterialId, Material, registries, generated T127A catalog
+  form/                MaterialFormId, MaterialFormVariant, form registries
+  content/             CompleteContentCatalog and reviewed item/block identities
+  recipe/              recipes, matching, energy binding
+    crafting/ rule/ ore/ generated/
+  machine/             processing state machines and tool states
+    tool/ portal/
+  energy/              energy families, packets, conductors
+  fluid/               fluid identity, tanks, catalogs
+  transport/           graph, catalogs, NativeTransportRuntime (was "network")
+  attachment/          side attachments
+    covers/
+  registry/            NamespacedId and domain registries
+  persistence/         schema migrations
+  multiblock/
+  bee/ food/ tool/     legacy subsystem domains ported as pure core
+  worldgen/            ore veins, placement, audit
+    audit/
 ```
 
 Exact names may change during implementation, but the Minecraft-free boundary may not.
