@@ -67,18 +67,20 @@ class Gt6ItemStateAuditTest {
             .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
-        assertEquals(1_356, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // G08 S4: +2 Bumbliary machine BlockItems (1_356 + 2).
+        assertEquals(1_356 + 2, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
-        assertEquals(5, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
+        // G08 S3: +1 bumble hive BlockItem.
+        assertEquals(5 + 1, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
-        // Five compound and three stone generator modules are random-tool
-        // carriers, not damageable tools. The regenerated catalog classifies
-        // those exact eight identities as stateless.
-        assertEquals(503 - 8, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        // G03: +1 Prospector item (vanilla durability). Main additionally reclassified
+        // eight random-tool carriers as stateless (503 - 8 + 1).
+        assertEquals(503 - 8 + 1, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
-        assertEquals(588 + 8, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        // G08 S4: +20 comb products.
+        assertEquals(588 + 8 + 20, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
         // Four wood slabs plus the six reviewed world-material slabs are
         // catalog BlockItems. Basalt bricks use their independent BlockItem.
         assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1,

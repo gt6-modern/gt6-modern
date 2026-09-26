@@ -32,8 +32,9 @@ public record MaterialRecipeRule(RecipeId idPrefix, RecipeMapId map,
         org.gt6modern.core.material.MaterialAmount amount;
         try {
             amount = RuleMaterialEvaluator.formAmount(form.materialAmountExpression(), form.path());
-        } catch (IllegalArgumentException noPositiveSourceAmount) {
+        } catch (RuleMaterialEvaluator.FixedMaterialAmountUnavailableException noPositiveSourceAmount) {
             // HandlerMaterial130 excludes non-material prefixes, including source ore_raw=-1.
+            // Only this structural exclusion is swallowed; evaluation data bugs propagate.
             return Optional.empty();
         }
         var input = resolver.resolve(inputMaterial, form.path(), 1);

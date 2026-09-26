@@ -84,7 +84,7 @@
 |---|---|---|---|
 | P12-G01 | 世界生成清单、现代 adapter、固定种子确定性/分布审计框架 | `COMPLETE_ON_MAIN` | T100–T103、T127G 勘察和审计工具已建立 |
 | P12-G02 | Overworld 大矿脉、小矿及 stone/deepslate/gravel/sand 宿主族 | `PARTIAL` | 主体和多个材料/宿主 PR 已交付；须以完整 catalog+自然生成验收收口 |
-| P12-G03 | 基岩矿、不可开采地板、指示花和抽取交互 | `PARTIAL` | 生成主体在 main，PR #77/#80 等含后续行为；需组合为一次能力验收 |
+| P12-G03 | 基岩矿、不可开采地板、指示花和抽取交互 | `PARTIAL` | 生成主体在 main，PR #77/#80 等含后续行为；需组合为一次能力验收；2026-09-09 补充：缺口评估文档 PR #264（head 1faacfcbc，纯文档 +47/−11）——内部预审通过（Overworld 33/Nether 39 条数勘误等 5 findings 已修），待双人外部审查 |
 | P12-G04 | 岩层、层内/转换矿、mNoDeep、指示石和随机小宝石 | `PARTIAL` | 多个批次/开放 PR 已提供证据；纯 audit-only 分片不算完成 |
 | P12-G05 | 流体泉、海洋/河流/沼泽、水浸保护、黑沙/泥炭/珊瑚 | `PARTIAL` | 泉与含水修复已在 main；完整自然调度及环境族仍需验收 |
 | P12-G06 | 树、原木、植物、灌木、Glowtus、地表岩石和粘土坑 | `PARTIAL` | 多项实现已在 main/开放 PR；按完整自然生成和玩家交互收口 |
@@ -97,10 +97,10 @@
 | ID | 能力与整包验收边界 | 当前状态 | 当前证据/剩余边界 |
 |---|---|---|---|
 | P12-H01 | 当前完整注册表的 blockstate/model/item model/lang 结构覆盖锁 | `COMPLETE_ON_MAIN` | PR #48 已合入；新增内容必须持续满足同一门禁 |
-| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `PARTIAL` | agents-steam B0-C4 批次链完成并逐批独立审查 pass：B0 族基线重锁 9 族/3,717；B1 已合并流体裁定吸收复核 640/337；B2 物品图标规则+152 容器 tint+681 流体桶双层 model（零导入，833 生成）；B3 方块宿主复核无缺口；C1 金属占位 19+72 替换（46 张 pinned CC0 逐文件 SHA 入 provenance，D136 记录 untinted 路线）；C2 石质 27 导入+11 defer 甄别；C3 尾部 84 项全部 by-design；C4 整包 Docker 收口核验全绿（runData 双跑 708/0）。剩余：machine/ 1,350 归 H03；12 nether_crystal D107 推迟；C1 余量约 1,128+defer 11；D136 材料 tint/overlay 批；H06 真实客户端门未开。分支 agent/agents-steam/p12-h02-visual-consolidation @6087a14fa 已开 PR #203 待合并；2026-09-09 补充：C1-third 批（PR #263）——catalog 19→29（+10 stone-family form blocks 用 pinned andesite 族 CC0 贴图，9/9 SHA 入 provenance）+ 5 generic form blocks 走 D136 untinted 原创图；C1 余量相应 −15；内部预审通过，待双人外部审查 |
+| P12-H02 | 材料、形态、物品和通用方块的 provenance 资产族及生成规则 | `PARTIAL` | agents-steam B0-C4 批次链完成并逐批独立审查 pass：B0 族基线重锁 9 族/3,717；B1 已合并流体裁定吸收复核 640/337；B2 物品图标规则+152 容器 tint+681 流体桶双层 model（零导入，833 生成）；B3 方块宿主复核无缺口；C1 金属占位 19+72 替换（46 张 pinned CC0 逐文件 SHA 入 provenance，D136 记录 untinted 路线）；C2 石质 27 导入+11 defer 甄别；C3 尾部 84 项全部 by-design；C4 整包 Docker 收口核验全绿（runData 双跑 708/0）。剩余：machine/ 1,350 归 H03；12 nether_crystal D107 推迟；C1 余量约 1,128+defer 11；D136 材料 tint/overlay 批；H06 真实客户端门未开。分支 agent/agents-steam/p12-h02-visual-consolidation @6087a14fa 曾开 PR #203（2026-09-09 勘误：#203 合并后随自审批次回滚，非待合并；其 B2/C 部分实现经其它存活线在 main，H02 载体重建与 15k 资产重放见 PR #205 重建线）；2026-09-09 补充：C1-third 批（PR #263）——catalog 19→29（+10 stone-family form blocks 用 pinned andesite 族 CC0 贴图，9/9 SHA 入 provenance）+ 5 generic form blocks 走 D136 untinted 原创图；C1 余量相应 −15；内部预审通过，待双人外部审查 |
 | P12-H03 | 机器、多方块、运输、覆板的模型、状态、GUI、动画和声音 | `PARTIAL` | Crusher/Steam/Cover 有部分锁定；1,354 机器不能按单机器切任务 |
 | P12-H04 | 世界内容、植物、树、矿物、实体和环境视觉/声音 | `PARTIAL` | Glowtus、粘土等已有资产；需随 G02–G08 完整覆盖 |
-| P12-H05 | 全部玩家文本的 `en_us`/`zh_cn`、术语一致性、参数兼容和字体白名单 | `PARTIAL` | PR #49/#50/#54 已合入并清理材料术语；未来 E/F/G 内容及非材料文本仍需最终闭合 |
+| P12-H05 | 全部玩家文本的 `en_us`/`zh_cn`、术语一致性、参数兼容和字体白名单 | `PARTIAL` | PR #49/#50/#54 已合入并清理材料术语；未来 E/F/G 内容及非材料文本仍需最终闭合；2026-09-09 补充：S3 form 术语批 PR #269（head d63a7e3f7 已 merge main）——308 个 form.* zh 模板值重写 + fail-closed chineseFormPattern + 回归测试；1,329 键（S1/S2）已随 #247 在 main；内部预审通过（键集相等 13,052、BMP 扫描通过），待双人外部审查 |
 | P12-H06 | 每个视觉族的真实客户端截图、资源重载、缺失纹理和审美验收证据 | `PARTIAL` | PR #56 有 manifest 管线但真实客户端验收未完成 |
 | P12-H07 | T127H 全内容呈现退出门：零资源/语言/provenance 缺口 | `GATED` | E/F/G 内容冻结且 H02–H06 完成后执行 |
 

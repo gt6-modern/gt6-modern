@@ -132,15 +132,83 @@ public class MachineBlock extends BaseEntityBlock {
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
+        if (isSensor()) {
+            if (!level.isClientSide && player.mayBuild()
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+                machine.cycleSensorModeByPlayer();
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
     }
+
+
+    @Override
+    public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+        net.minecraft.core.Direction direction) {
+        // P12-E08 S3b: legacy isProvidingWeakPower(OPOS[side]) → mRedstone[side];
+        // the emitted face carries the committed relay face of the same index.
+        if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.portal() != null) {
+            return machine.portal().redstoneOutput(direction.ordinal());
+        }
+        /**
+         * P12-E08 S2: weak redstone output for SENSOR-family machines. Legacy
+         * {@code isProvidingWeakPower2} emits the sensor level on every side except
+         * the connection side (here: the block facing), and nothing otherwise.
+         */
+        if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            return machine.sensorRedstoneOn(direction);
+        }
+        return super.getSignal(state, level, pos, direction);
+    }
+
+    /**
+     * P12-E08 S3b: legacy getComparatorInputOverride(side) → mComparator[side].
+     * The modern analog-output channel is unsided, so the strongest committed
+     * face is emitted (intentional difference recorded in the slice report).
+     */
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return isPortal() || super.hasAnalogOutputSignal(state);
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.portal() != null) {
+            return machine.portal().comparatorOutput();
+        }
+        return super.getAnalogOutputSignal(state, level, pos);
+    }
+
+    @Override
+    protected boolean isSignalSource(BlockState state) {
+        // Portals are signal sources only while paired-and-receiving; the
+        // committed relay values are zero otherwise, so a constant source
+        // declaration keeps the neighbour update graph stable.
+        return isPortal() || super.isSignalSource(state);
+    }
+
+
 
     @Override
     protected net.minecraft.world.ItemInteractionResult useItemOn(
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        // P12-E08 S3: legacy onBlockActivated2 — any diamond activates the portal.
+        if (isPortal() && !stack.isEmpty() && stack.is(net.minecraft.world.item.Items.DIAMOND)) {
+            if (!level.isClientSide && player.mayBuild()
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.activatePortalByPlayer(true)) {
+                if (!player.isCreative()) stack.shrink(1);
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
+                    "message.gt6modern.portal.activated"), true);
+            }
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
+        }
         if (!isSurvivalSteam()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (stack.isEmpty()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return net.minecraft.world.ItemInteractionResult.SUCCESS;
@@ -216,6 +284,14 @@ public class MachineBlock extends BaseEntityBlock {
 
     private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
 
+    private boolean isPortal() {
+        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.PORTAL;
+    }
+
+    private boolean isSensor() {
+        return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.SENSOR;
+    }
+
     /**
      * Shared client interaction path for the two electric solar panels.  Keeping the packet
      * dispatch decision here makes the side boundary explicit: the client requests a toggle,
@@ -241,6 +317,10 @@ public class MachineBlock extends BaseEntityBlock {
         super.neighborChanged(state, level, pos, changedBlock, changedPos, moving);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
             machine.invalidateSolarSkyCache();
+            // G08/E09 review: a casing change invalidates a formed multiblock
+            // immediately (legacy re-checks structure integrity on neighbor
+            // changes, not only on the 600-tick timer).
+            machine.invalidateMultiblockFormation(level);
         }
     }
 

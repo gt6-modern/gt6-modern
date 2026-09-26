@@ -19,6 +19,7 @@ import org.gt6modern.neoforge.worldgen.audit.Gt6WorldgenAudit;
 public final class Gt6Modern {
     public Gt6Modern(IEventBus modEventBus, ModContainer modContainer) {
         Gt6Registries.register(modEventBus);
+        org.gt6modern.neoforge.loot.Gt6Loot.register(modEventBus);
         Gt6Network.bootstrap(modEventBus);
         Gt6ProcessingRecipes.bootstrap();
         Gt6TransportNetworks.bootstrap();

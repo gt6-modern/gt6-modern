@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.data;
 
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.Gt6ModernCore;
 
@@ -32,7 +33,20 @@ public final class FormBlockShapeCatalog {
         Map.entry("form_crate_gt64_ingot", "crate_gt_ingot"),
         Map.entry("form_crate_gt64_plate", "crate_gt_plate"),
         Map.entry("form_crate_gt64_plate_gem", "crate_gt_plate_gem"),
-        Map.entry("form_crate_gt64_raw", "crate_gt_raw")
+        Map.entry("form_crate_gt64_raw", "crate_gt_raw"),
+        // C1-third (T-H02-27): generic stone-family shapes from the pinned
+        // legacy stones/gt.stone.andesite template family (files renamed to
+        // lowercase resource paths; provenance cites the CamelCase source).
+        Map.entry("form_stone", "stone"),
+        Map.entry("form_stone_bricks", "bricks"),
+        Map.entry("form_stone_chiseled", "bricks_chiseled"),
+        Map.entry("form_stone_cobble", "cobble"),
+        Map.entry("form_stone_cracked", "bricks_cracked"),
+        Map.entry("form_stone_mossy", "cobble_mossy"),
+        Map.entry("form_stone_mossy_bricks", "bricks_mossy"),
+        Map.entry("form_stone_polished", "smooth"),
+        Map.entry("form_stone_smooth", "square_bricks"),
+        Map.entry("form_cobblestone", "cobble")
     );
 
     private FormBlockShapeCatalog() {
@@ -52,5 +66,19 @@ public final class FormBlockShapeCatalog {
 
     public static int coveredShapeCount() {
         return LEGACY_SHAPES.size();
+    }
+
+    /**
+     * C1-third (T-H02-27): material-less generic form blocks rendered with
+     * the project-original {@code generic_block} FormIconShapeArt texture
+     * (D136 untinted route; no legacy direct match).
+     */
+    public static final Set<String> GENERIC_BLOCK_FORMS = Set.of(
+        "form_block", "form_block_bamboo", "form_block_glass",
+        "form_block_secondary", "form_block_wool"
+    );
+
+    public static boolean isGenericBlockForm(String formBlockPath) {
+        return GENERIC_BLOCK_FORMS.contains(formBlockPath.toLowerCase(Locale.ROOT));
     }
 }

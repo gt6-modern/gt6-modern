@@ -27,6 +27,8 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        addProspectorTranslations(translations, locale);
+        addBumbleTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
@@ -76,6 +78,71 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.fluid_container.contents", chinese
             ? "内容：%1$s，%2$s / %3$s mB" : "Contents: %1$s, %2$s / %3$s mB");
         translations.put("message.gt6modern.fluid_container.empty", chinese ? "空" : "Empty");
+    }
+
+
+    private static void addProspectorTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("item.gt6modern.prospector", chinese ? "探矿仪" : "Prospector");
+        translations.put("item.gt6modern.prospector.found_ore", chinese ? "%s！" : "%s!");
+        translations.put("item.gt6modern.prospector.found_traces",
+            chinese ? "发现了%s的痕迹" : "Found traces of %s");
+        translations.put("item.gt6modern.prospector.no_traces",
+            chinese ? "没有发现矿石痕迹" : "No traces of Ore found");
+        translations.put("item.gt6modern.prospector.lava",
+            chinese ? "这块岩石后面有熔岩" : "There is Lava behind this Rock");
+        translations.put("item.gt6modern.prospector.fluid",
+            chinese ? "这块岩石后面有流体" : "There is a Fluid behind this Rock");
+        translations.put("item.gt6modern.prospector.air_pocket",
+            chinese ? "这块岩石后面有空洞" : "There is an Air Pocket behind this Rock");
+        translations.put("item.gt6modern.prospector.material_changing",
+            chinese ? "这块岩石后面的材质正在变化" : "Material is changing behind this Rock");
+    }
+
+
+    private static void addBumbleTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        String[][] items = {
+            {"bumble_drone", "Bumblebee Drone", "雄蜂"},
+            {"bumble_princess", "Bumblebee Princess", "处女王"},
+            {"bumble_queen", "Bumblebee Queen", "蜂后"},
+            {"bumble_dead", "Dead Bumblebee", "死蜂"},
+            {"bumble_hive", "Wild Bumblehive", "野生大黄蜂巢"},
+            {"bumbliary", "Bumbliary", "蜂房机"},
+            {"bumbliary_advanced", "Advanced Bumbliary", "高级蜂房机"}
+        };
+        for (String[] entry : items) {
+            String key = entry[0].startsWith("bumble_hive") || entry[0].startsWith("bumbliary")
+                ? "block.gt6modern." + entry[0]
+                : "item.gt6modern." + entry[0];
+            translations.put(key, chinese ? entry[2] : entry[1]);
+        }
+        String[][] combs = {
+            {"honey", "Honey Comb", "蜜巢脾"},
+            {"water", "Water Comb", "水巢脾"},
+            {"magic", "Magic Comb", "魔法巢脾"},
+            {"nether", "Nether Comb", "下界巢脾"},
+            {"end", "End Comb", "末地巢脾"},
+            {"rock", "Rock Comb", "岩石巢脾"},
+            {"jungle", "Jungle Comb", "丛林巢脾"},
+            {"frozen", "Frozen Comb", "冰霜巢脾"},
+            {"shroom", "Shroom Comb", "蘑菇巢脾"},
+            {"sandy", "Sandy Comb", "沙漠巢脾"},
+            {"clay", "Clay Comb", "粘土巢脾"},
+            {"sticky", "Sticky Comb", "粘性巢脾"},
+            {"royal", "Royal Comb", "皇室巢脾"},
+            {"soul", "Soul Comb", "灵魂巢脾"},
+            {"amnesic", "Amnesic Comb", "遗忘巢脾"},
+            {"military", "Military Comb", "军事巢脾"},
+            {"pyro", "Pyro Comb", "炽焱巢脾"},
+            {"cryo", "Cryo Comb", "冰晶巢脾"},
+            {"aero", "Aero Comb", "风驰巢脾"},
+            {"tera", "Tera Comb", "大地巢脾"}
+        };
+        for (String[] comb : combs) {
+            translations.put("item.gt6modern.comb_" + comb[0],
+                chinese ? comb[2] : comb[1]);
+        }
     }
 
     private static void addMoldTranslations(Map<String, String> translations, String locale) {
@@ -2109,6 +2176,7 @@ public final class StarterTranslations {
                 translations.put("machine.gt6modern.boiler_bronze", "Steam Boiler Tank (Bronze)");
                 translations.put("message.gt6modern.solid_bronze.fuel_hint", "Fuel: Coal or Charcoal. Insert and ignite at the front; keep air access and empty the ashes.");
                 translations.put("message.gt6modern.boiler_bronze.status", "Water: %1$s / 4000 L; Steam: %2$s / 480000 L. For the Crusher, stop the engine to build pressure, then resume near 460000 L. Full pressure explodes!");
+                translations.put("message.gt6modern.portal.activated", "Portal activated! It relays items, fluids and GT energy to the closest paired portal within 512 m.");
                 translations.put("block.gt6modern.surface_rock", "Surface Rock");
                 translations.put(
                     "block.gt6modern.stone_layer_indicator_rock",
@@ -2350,6 +2418,7 @@ public final class StarterTranslations {
                 translations.put("machine.gt6modern.boiler_bronze", "青铜蒸汽锅炉");
                 translations.put("message.gt6modern.solid_bronze.fuel_hint", "燃料：煤炭、木炭。正面投入并点火，保持进气畅通并清理灰烬。");
                 translations.put("message.gt6modern.boiler_bronze.status", "水：%1$s / 4000 L；蒸汽：%2$s / 480000 L。驱动粉碎机时先停蒸汽机蓄压，接近 460000 L 后开机；满压会爆炸！");
+                translations.put("message.gt6modern.portal.activated", "传送门已激活！它会把物品、流体和 GT 能量中继到 512 米内最近的配对传送门。");
                 // Deepslate ore block names are derived per family (task 4 gap fix).
                 translations.put(
                     "item.gt6modern.redstone_emitter_cover",

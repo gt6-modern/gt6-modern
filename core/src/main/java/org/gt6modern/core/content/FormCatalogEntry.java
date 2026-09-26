@@ -40,7 +40,7 @@ public record FormCatalogEntry(
     }
 
     public String registryPath() {
-        return "form_" + path;
+        return MaterialFormKeys.FORM_PATH_PREFIX + path;
     }
 
     private static void requireText(String value, String field) {

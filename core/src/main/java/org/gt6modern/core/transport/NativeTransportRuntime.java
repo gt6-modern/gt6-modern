@@ -38,9 +38,7 @@ public final class NativeTransportRuntime {
         if (limit == 0) return new TransportReservation(0, usedUnitsThisTick);
         long accepted = Math.min(offeredUnits, Math.max(0, limit - usedUnitsThisTick));
         if (!simulate) usedUnitsThisTick = Math.addExact(usedUnitsThisTick, accepted);
-        return new TransportReservation(
-            accepted, simulate ? usedUnitsThisTick : usedUnitsThisTick
-        );
+        return new TransportReservation(accepted, usedUnitsThisTick);
     }
 
     public boolean accepts(TransportMediumProperties medium) {

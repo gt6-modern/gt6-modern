@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.core.recipe.rule;
+package org.gt6modern.core.machine;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -14,6 +14,7 @@ import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.core.fluid.FluidPhase;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.material.MaterialAmount;
+import org.gt6modern.core.machine.LegacyRopeRecipeStacks;
 import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.EnergyRequirement;
@@ -26,6 +27,12 @@ import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
 import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
+import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
+import org.gt6modern.core.recipe.rule.LegacyColoredRecipeStacks;
+import org.gt6modern.core.recipe.rule.LegacyDyeFluidRecipes;
+import org.gt6modern.core.recipe.rule.LegacyGrassRecipeStacks;
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.registry.NamespacedId;
 
 /** Other late specialty families: Lightning, Drying, Centrifuge, Coagulator, Crystallisation and Loom. */
@@ -237,4 +244,3 @@ public final class OtherLateSpecialtyRuleDefinitions {
     private record Crystal(int line, String inputMaterial, long inputUnits, String moltenMaterial,
         long moltenUnits, String outputMaterial, long outputCount, long eut, long duration, long gasMultiplier) {}
 }
-
