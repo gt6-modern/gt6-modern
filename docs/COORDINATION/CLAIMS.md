@@ -35,6 +35,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 |---|---|---|---|---|---|---|---|
 | P12-H02 B3 census fail-closed 一致性守卫 | dsh-captain-census-guard | agent/captain/census-guard | DONE（push 待独立审核，不自主合并） | 2026-09-21 | 2026-09-21 | 同日 | 新增 VanillaCensusLedgerGuardTest（结构+分类驱动语义+provenance SHA+legacy 字节一致 assume 门禁）；负向注坏数据验红；guard 全绿/全模块 test+build 绿/datagen 双轮幂等；报告 docs/reports/P12-H02-B3-CENSUS-GUARD-REPORT.md |
 
+## 2026-09-27 P12-G03 S4 基岩矿抽取机 + 基岩指示石 lane
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-G03 S4 基岩矿抽取机（Bedrock Mining Drill）+ 基岩矿床 1-in-4 指示石 lane + D139/探矿者验收加严 | dsh-captain | agent/captain/g03-s4-bedrock | ACTIVE | 2026-09-27 | — | — | 切片定义见 docs/reports/P12-G03-S4-BEDROCK-DRILL-2026-09-27.md；legacy 锚点：MultiTileEntityBedrockDrill:57/:123-127、Loader_MultiTileEntities:1178/:1283、RecipeMapHandlerCrushing:51、RecipeMapHammer:90、WorldgenOresBedrock:141-178（L162 花/石 1-in-4、L167-170 带 payload 指示石）。**与既有行不重叠**：#268 线（第 117 行，MERGED f7b007a3b）只交付蜂域/多方块基座/探矿者载体，未实现本片两个 lane；P12-E09 的通用结构形成仍归其自身包，本片只在钻机范围内使用。范围排除：G04 石层、H02/H04 最终美术、issue #323 的 dust 形态。 |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
