@@ -89,3 +89,35 @@
 
 - 多方块结构契约以 **tooltip 文案**为权威描述（`MultiTileEntityBedrockDrill:123-127`），实现前须再逐行核对 `MultiTileEntityBedrockDrill` 的结构校验代码，确认 tooltip 与实际一致（若不一致，以代码为准并在决策记录里注明）。
 - legacy 的 HBM 基岩矿兼容语义在现代无对应模组，需在决策记录里明确「不要求满 3×3 基岩矿」的现代口径。
+## 7. 代码级契约（Lead 实测补录，2026-09-27）
+
+以下均取自 pinned legacy 代码本体（非 tooltip 转述），作为 gap 5/6 的**权威验收依据**。
+
+### 7.1 Gap 5 结构（`MultiTileEntityBedrockDrill.checkStructure2` L82-118）
+- 前置：`yCoord >= 5`。
+- **矿层采样**：对 `i,j ∈ {-1,0,1}` 取 `getBlockOffset(i, -5, j)`（控制器下方 5 格）：
+  - `BlocksGT.oreBedrock` → 该材料**计入两次**（权重 2）；
+  - `BlocksGT.oreSmallBedrock` → 计入**一次**；
+  - `IL.HBM_Bedrock_Coltan` → `Coltan×2 + Columbite + Tantalite`；`IL.HBM_Bedrock_Oil` → `Oilshale`（**现代无 HBM，记为有意差异**）；
+  - 其它且非基岩（`!WD.bedrock`）→ **结构判定失败**。
+- **塔体**：`(i, -4, j)` = id **18103**（Bedrock Mining Drill Head 底圈）；`(i, -3, j)`、`(i, -2, j)`、`(i, 0, j)` = id **18026**；`(i, -1, j)` 在「i、j 恰有一个为 0」的四个边中点用 id 18026 **meta 3**，其余（四角与中心）meta 0。实现前须在 `Loader_MultiTileEntities` 侧核对 18026/18103 的方块身份。
+
+### 7.2 Gap 5 运行契约（`onTick2` L149-200，仅服务端）
+- **背压/自动输出**：若输出槽 0 有物品，先 `ST.move` 到**上方**相邻容器（`SIDE_TOP`）。
+- **单次运行条件**（全部满足）：`mEnergy >= 32768` **且** 输出槽为空 **且** 结构有效 **且** `mTank.drainAll(100)`（100 mB 润滑剂，**全有或全无**；tank 容量 16,000）。
+- **单次消耗**：`mEnergy -= 32768`（能量类型 `mEnergyTypeAccepted = TD.Energy.RU`，**即 RU 而非 EU**）；润滑剂 100 mB。
+- **产出选择**：
+  - `rng(1000) == 0` → 重掷石型 `mType`（决定产出破损矿的**宿主石**）；
+  - `tSelector = rng(128)`；仅当 `tSelector < mList.size()` 才**出矿** → 出矿概率 = `|mList| / 128`（满 3×3 基岩矿 = 18 → **14.06%**；`oreSmallBedrock` 只算 1 份，故混矿按权重降低）；
+  - 材料取 `mList[tSelector]`，其中 **1/32** 概率替换为该材料的**副产物**；
+  - Hexorium 走 20 路分色（白 10 / 黑 7 / 红 1 / 绿 1 / 蓝 1）；
+  - 产出为**破损矿石方块**（`oreBrokenNetherrack` / `ores_broken[mType]` / Deepslate 约 50% / 香草石兜底）→ 现代需映射到本仓的破损矿宿主集合；
+  - `tSelector >= mList.size()` 时**无产出**，但本次能量与润滑剂**已扣除**（不得"无产出即免单"）。
+- **能量侧**：输入包大小 1024–4096（tooltip L139）；已存量 `> 40000` 时拒收（L275 `return 0`）；**包超过上限会 `explode(6)`**（L278）——现代若改成不爆炸，必须在决策记录记为有意差异。
+
+### 7.3 Gap 6 采样契约（`WorldgenOresBedrock.generate` L141-178）
+- 进入条件：`!GENERATING_SPECIAL && CAN_GENERATE_BEDROCK_ORE && rng(mProbability) == 0`，且 `generateVein(...)` 成功（L142-143）。
+- 指示石 payload：`OP.oreRaw.mat(<矿脉材料>)`；Hexorium 特例按变体选色（L149）。
+- 三轮半径递增 `tD = 4, 8, 16`（L155），每轮每点落到 `tMinHeight..tMaxHeight`（`min(height()-2, waterLevel-1)` 与 `min(height()-1, tMinHeight*2+16)`，L152-153）自上而下找**首个不透明、非木/叶**接触面，且上方可替换（L157-161）。
+- 花/石判定：`tFlowers && tContact != dirt && (!tRocks || rng(4) > 0)` → 放花（L162-166）；`tRocks && tContact ∈ {grass, ground, …}` → 放**带 NBT payload 的指示石**（id `(short)32757`，`ST.save(NBT_VALUE, tRock)`，L167-170）。
+- 即：**石头与花互斥，石头占 1/4**（`rng(4) > 0` 为花），且石头只在 legacy 指定的地表材质上放置。
