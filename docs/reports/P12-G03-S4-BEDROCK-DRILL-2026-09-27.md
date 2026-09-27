@@ -121,3 +121,21 @@
 - 三轮半径递增 `tD = 4, 8, 16`（L155），每轮每点落到 `tMinHeight..tMaxHeight`（`min(height()-2, waterLevel-1)` 与 `min(height()-1, tMinHeight*2+16)`，L152-153）自上而下找**首个不透明、非木/叶**接触面，且上方可替换（L157-161）。
 - 花/石判定：`tFlowers && tContact != dirt && (!tRocks || rng(4) > 0)` → 放花（L162-166）；`tRocks && tContact ∈ {grass, ground, …}` → 放**带 NBT payload 的指示石**（id `(short)32757`，`ST.save(NBT_VALUE, tRock)`，L167-170）。
 - 即：**石头与花互斥，石头占 1/4**（`rng(4) > 0` 为花），且石头只在 legacy 指定的地表材质上放置。
+## 8. Gap 6 的现代映射与实现路径（Lead 侦察补录）
+
+### 8.1 现状（关键：**仲裁已存在，只差石头结果**）
+- `core/src/main/java/org/gt6modern/core/worldgen/BedrockIndicatorFlowerPlacementPlanner.java`
+  - `place(...)` L51 起为纯 replay；**L98 `if (indicatorRocks && random.nextInt(4) == 0)` 已经执行 legacy 的 1/4 石头仲裁**；
+  - javadoc L13-14 自述：`The reserved rock result remains empty until the separate rock surface is ported`（**实现后必须同步改掉这条过时声明**）。
+- 现代已有可复用的承载设施（G06/D093 表面岩石 lane）：`SurfaceRockBlock`、`SurfaceRockPayload`、`SurfaceRockPlacement`、`SurfaceRockPlacementPlanner`、`SurfaceRockVariant`、`SurfaceRockDrops`、`SurfaceRockGameTests`、`SurfaceRockFeatureConfiguration`。
+- legacy 对应物：`WorldgenOresBedrock` L167-170 `placeBlock(..., (short)32757, ST.save(NBT_VALUE, tRock), ...)`，其中 `tRock = OP.oreRaw.mat(<矿脉材料>)`（L149，Hexorium 按变体选色）。
+
+### 8.2 实现步骤（建议顺序）
+1. **core**：让 planner 在石头分支产出**石头放置结果**（坐标 + 载体材料 payload），与既有花结果并列返回；**不得改动**现有花分支语义与仲裁概率；花/石互斥由同一仲裁天然保证（`nextInt(4) == 0` 为石）。
+2. **core 测试**（`BedrockIndicatorFlowerPlacementPlannerTest` 扩展）：固定种子下 石:花 = 1:3；互斥（同点不同时产出花与石）；石头 payload == 该矿床矿脉材料；仅在三轮半径递增与 `tMinHeight..tMaxHeight` 采样点、且接触面满足 legacy 条件时产出。
+3. **neoforge**：在 `BedrockIndicatorFlowerPlacement` / `Gt6BedrockOreFeature` 中把石头结果落到世界（复用 `SurfaceRockBlock` + `SurfaceRockPayload` 的放置路径），并保证**只在 legacy 允许的地表材质**（grass/ground/…）上放置；资源/方块若为新增须同步 `ASSET_PROVENANCE.md` 与资源锁测试。
+4. **GameTest/资源锁**：至少覆盖「石头被放置且 payload 正确」与「地表材质不允许时不放置」。
+5. **文档**：`docs/PARITY_MATRIX.md`（L70/L76 的 deferred 行）与 `docs/LEGACY_MAPPING.md:375` 由 deferred 改为实际状态；`DECISIONS.md` 记录任何有意差异；同步改掉 §8.1 的过时 javadoc。
+
+### 8.3 不得混淆
+P12-G04 的 `StoneLayerIndicatorRocks`（石层指示石，主世界+下界 10 块）**不覆盖**本 lane；本 lane 属**基岩矿床**的指示石，两者在文档与测试命名上都须区分。
