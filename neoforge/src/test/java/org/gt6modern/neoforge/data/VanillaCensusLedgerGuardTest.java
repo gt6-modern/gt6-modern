@@ -5,6 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -15,8 +19,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -42,6 +48,14 @@ import org.junit.jupiter.api.Test;
  *       by-design rows assert the absence of a modern artifact is intentional
  *       and carry no existence requirement; A-legacy-candidate / B-original /
  *       B-review / deferred* rows get structural checks only.</li>
+ *   <li>Target-path integrity (#319): a byte-identical import is asserted
+ *       against the exact texture file the row's blockstate/model chain
+ *       targets (blockstate variants/multipart -> block models -> concrete
+ *       {@code gt6modern:block/...} texture references), so an unrelated
+ *       same-named copy can no longer satisfy the row. Only when that chain
+ *       cannot pin a path does the guard fall back to a name search, and an
+ *       ambiguous fallback (more than one same-named candidate) fails with
+ *       the candidate list instead of accepting "any copy matches".</li>
  * </ul>
  *
  * Missing modern assets for an asserted import fail the build (fail-closed);
@@ -180,7 +194,12 @@ class VanillaCensusLedgerGuardTest {
         return hex.toString();
     }
 
-    /** Finds regular files named name (case-insensitive) anywhere under dir. */
+    /**
+     * Finds regular files named name (case-insensitive) anywhere under dir.
+     * This is the #319 Stage 1 fallback only: the model-chain resolution below
+     * is authoritative, and callers must treat a multi-candidate result as
+     * ambiguous rather than as "some copy matches".
+     */
     private static List<Path> findByName(Path dir, String name) throws IOException {
         List<Path> found = new ArrayList<>();
         if (!Files.isDirectory(dir)) {
@@ -192,6 +211,223 @@ class VanillaCensusLedgerGuardTest {
                 .forEach(found::add);
         }
         return found;
+    }
+
+    /**
+     * Resolves the exact modern texture files a census row's model chain
+     * targets (#319 Stage 2-A): blockstate variants/multipart -> referenced
+     * block models (following {@code gt6modern} parents) -> concrete
+     * {@code gt6modern:block/...} texture references, including
+     * {@code #variable} indirection. Returns empty when the chain cannot pin a
+     * target (missing blockstate/model, unresolved variable, or no modern
+     * texture reference at all) and records why in problems.
+     */
+    private static Optional<List<String>> resolveModelTextures(
+        Path moduleDir, String modelPath, List<String> problems) throws IOException {
+        Path generated = moduleDir.resolve("src/generated/resources/assets/gt6modern");
+        Path main = moduleDir.resolve("src/main/resources/assets/gt6modern");
+        Path blockstate = firstRegularFile(
+            generated.resolve("blockstates/" + modelPath + ".json"),
+            main.resolve("blockstates/" + modelPath + ".json"));
+        if (blockstate == null) {
+            problems.add("no blockstate json");
+            return Optional.empty();
+        }
+        JsonObject state = readJson(blockstate);
+        Set<String> modelRefs = new LinkedHashSet<>();
+        JsonObject variants = state.getAsJsonObject("variants");
+        if (variants != null) {
+            for (Map.Entry<String, JsonElement> variant : variants.entrySet()) {
+                collectModelRefs(variant.getValue(), modelRefs);
+            }
+        }
+        JsonArray multipart = state.getAsJsonArray("multipart");
+        if (multipart != null) {
+            for (JsonElement part : multipart) {
+                if (part.isJsonObject()) {
+                    collectModelRefs(part.getAsJsonObject().get("apply"), modelRefs);
+                }
+            }
+        }
+        List<String> textures = new ArrayList<>();
+        for (String ref : modelRefs) {
+            if (!ref.startsWith("gt6modern:")) {
+                continue; // a vanilla model cannot reference a modern block texture
+            }
+            String name = ref.substring("gt6modern:".length());
+            Path model = firstRegularFile(
+                generated.resolve("models/" + name + ".json"),
+                main.resolve("models/" + name + ".json"));
+            if (model == null) {
+                problems.add("model " + ref + " not found");
+                return Optional.empty();
+            }
+            if (!collectModelTexturePaths(model, generated, main, textures, new HashSet<>(), problems)) {
+                return Optional.empty();
+            }
+        }
+        if (textures.isEmpty()) {
+            problems.add("model chain references no gt6modern texture");
+            return Optional.empty();
+        }
+        return Optional.of(textures.stream().distinct().sorted().toList());
+    }
+
+    /** Recursively collects {@code model} references from a variants/multipart entry. */
+    private static void collectModelRefs(JsonElement element, Set<String> into) {
+        if (element == null) {
+            return;
+        }
+        if (element.isJsonArray()) {
+            for (JsonElement child : element.getAsJsonArray()) {
+                collectModelRefs(child, into);
+            }
+        } else if (element.isJsonObject()) {
+            JsonElement model = element.getAsJsonObject().get("model");
+            if (model != null && model.isJsonPrimitive()) {
+                into.add(model.getAsString());
+            }
+        }
+    }
+
+    /**
+     * Appends every concrete modern texture path (relative to
+     * {@code textures/block}) referenced by one model file. Returns false when
+     * a {@code #variable} cannot be resolved, which makes the chain unpinnable.
+     */
+    private static boolean collectModelTexturePaths(
+        Path modelFile, Path generated, Path main, List<String> out, Set<Path> visited,
+        List<String> problems) throws IOException {
+        Map<String, String> variables =
+            effectiveTextureVariables(modelFile, generated, main, visited);
+        for (String raw : variables.values()) {
+            String value = raw;
+            for (int hop = 0; value.startsWith("#"); hop++) {
+                if (hop >= 8) {
+                    problems.add("texture variable cycle at " + value
+                        + " in " + modelFile.getFileName());
+                    return false;
+                }
+                String resolved = variables.get(value.substring(1));
+                if (resolved == null) {
+                    problems.add("unresolved texture variable " + value
+                        + " in " + modelFile.getFileName());
+                    return false;
+                }
+                value = resolved;
+            }
+            if (value.startsWith("gt6modern:")) {
+                String path = value.substring("gt6modern:".length());
+                if (path.startsWith("block/")) {
+                    path = path.substring("block/".length());
+                }
+                out.add(path + ".png");
+            }
+        }
+        return true;
+    }
+
+    /** Child-overrides-parent texture scope of one model file. */
+    private static Map<String, String> effectiveTextureVariables(
+        Path modelFile, Path generated, Path main, Set<Path> visited) throws IOException {
+        Map<String, String> variables = new HashMap<>();
+        JsonObject model = readJson(modelFile);
+        JsonElement parent = model.get("parent");
+        if (parent != null && parent.isJsonPrimitive()
+            && parent.getAsString().startsWith("gt6modern:")
+            && visited.add(modelFile)) {
+            String name = parent.getAsString().substring("gt6modern:".length());
+            Path parentFile = firstRegularFile(
+                generated.resolve("models/" + name + ".json"),
+                main.resolve("models/" + name + ".json"));
+            if (parentFile != null) {
+                variables.putAll(effectiveTextureVariables(parentFile, generated, main, visited));
+            }
+        }
+        JsonObject textures = model.getAsJsonObject("textures");
+        if (textures != null) {
+            for (Map.Entry<String, JsonElement> entry : textures.entrySet()) {
+                if (entry.getValue().isJsonPrimitive()) {
+                    variables.put(entry.getKey(), entry.getValue().getAsString());
+                }
+            }
+        }
+        return variables;
+    }
+
+    /**
+     * Resolves the modern texture files a census row's import assertion must
+     * target: the model chain is authoritative, and the name-search fallback is
+     * accepted only while it is unambiguous (#319 fail-closed). Returns empty
+     * after recording a failure when no unambiguous target exists.
+     */
+    private static Optional<List<Path>> resolveImportTargets(
+        Path moduleDir, Path texturesRoot, CensusRow row, ProvenanceEntry entry,
+        List<String> failures) throws IOException {
+        List<String> problems = new ArrayList<>();
+        Optional<List<String>> pinned =
+            resolveModelTextures(moduleDir, row.modelPath(), problems);
+        if (pinned.isEmpty()) {
+            List<Path> candidates = findByName(texturesRoot, entry.modernFile());
+            if (candidates.size() > 1) {
+                failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                    + "): the model chain does not pin a texture path ("
+                    + String.join("; ", problems) + ") and " + candidates.size()
+                    + " same-named copies of " + entry.modernFile()
+                    + " exist; the row must pin its exact path. candidates: "
+                    + relativePaths(texturesRoot, candidates));
+                return Optional.empty();
+            }
+            if (candidates.isEmpty()) {
+                failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                    + "): provenance-modern texture " + entry.modernFile() + " not found");
+                return Optional.empty();
+            }
+            return Optional.of(candidates);
+        }
+        List<String> targets = pinned.get().stream()
+            .filter(path -> path.substring(path.lastIndexOf('/') + 1)
+                .equalsIgnoreCase(entry.modernFile()))
+            .toList();
+        if (targets.isEmpty()) {
+            failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                + "): the model chain resolves to " + pinned.get()
+                + " and does not reference the recorded import " + entry.modernFile());
+            return Optional.empty();
+        }
+        List<Path> files = new ArrayList<>();
+        for (String target : targets) {
+            Path file = texturesRoot.resolve(target);
+            if (!Files.isRegularFile(file)) {
+                failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                    + "): model-referenced texture " + target + " is missing");
+                return Optional.empty();
+            }
+            files.add(file);
+        }
+        return Optional.of(files);
+    }
+
+    private static JsonObject readJson(Path file) throws IOException {
+        return JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
+            .getAsJsonObject();
+    }
+
+    private static Path firstRegularFile(Path... candidates) {
+        for (Path candidate : candidates) {
+            if (Files.isRegularFile(candidate)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    private static String relativePaths(Path root, List<Path> files) {
+        List<String> relative = new ArrayList<>();
+        for (Path file : files) {
+            relative.add(root.relativize(file).toString().replace('\\', '/'));
+        }
+        return String.join(", ", relative);
     }
 
     @Test
@@ -308,29 +544,19 @@ class VanillaCensusLedgerGuardTest {
                     + "): import of " + legacyPath + " is not recorded in ASSET_PROVENANCE.md");
                 continue;
             }
-            List<Path> textures = findByName(mainAssets.resolve("textures/block"), entry.modernFile());
-            if (textures.isEmpty()) {
-                failures.add("line " + row.lineNumber() + " (" + row.modelPath()
-                    + "): provenance-modern texture " + entry.modernFile() + " not found");
-            } else {
-                // Multiple same-named copies exist by design: unrelated stone
-                // families (e.g. gt.stone.basalt vs gt.stone.andesite) legitimately
-                // import distinct legacy assets under one modern file name such as
-                // bricks.png or smooth.png, and those batch imports are recorded in
-                // ASSET_PROVENANCE.md directory-style rows this table cannot
-                // parse. The fail-closed invariant each row can assert is that at
-                // least one copy still matches its own recorded import SHA.
-                boolean ownRecordPresent = false;
-                for (Path texture : textures) {
-                    if (sha256(texture).equalsIgnoreCase(entry.sha256Hex())) {
-                        ownRecordPresent = true;
-                        break;
-                    }
-                }
-                if (!ownRecordPresent) {
+            Path texturesRoot = mainAssets.resolve("textures/block");
+            Optional<List<Path>> targets =
+                resolveImportTargets(moduleDir, texturesRoot, row, entry, failures);
+            if (targets.isEmpty()) {
+                continue; // resolveImportTargets already recorded the failure
+            }
+            for (Path texture : targets.get()) {
+                String actual = sha256(texture);
+                if (!actual.equalsIgnoreCase(entry.sha256Hex())) {
                     failures.add("line " + row.lineNumber() + " (" + row.modelPath()
-                        + "): no copy of " + entry.modernFile()
-                        + " matches the recorded import SHA " + entry.sha256Hex());
+                        + "): model-chain target " + relativePaths(texturesRoot, List.of(texture))
+                        + " has SHA " + actual + " but the recorded import SHA is "
+                        + entry.sha256Hex());
                 }
             }
         }
@@ -369,23 +595,21 @@ class VanillaCensusLedgerGuardTest {
             if (entry == null) {
                 continue; // reported by importedCensusRowsResolveToModernAssets
             }
-            // Same-name copies may come from unrelated stone-family imports; the
-            // row asserts its own import, so at least one copy must be
-            // byte-identical to its pinned legacy file.
-            List<Path> textures = findByName(
-                moduleDir.resolve("src/main/resources/assets/gt6modern/textures/block"),
-                entry.modernFile());
-            boolean ownLegacyPresent = false;
-            for (Path texture : textures) {
-                if (Arrays.equals(Files.readAllBytes(legacyFile), Files.readAllBytes(texture))) {
-                    ownLegacyPresent = true;
-                    break;
-                }
+            Path texturesRoot =
+                moduleDir.resolve("src/main/resources/assets/gt6modern/textures/block");
+            Optional<List<Path>> targets =
+                resolveImportTargets(moduleDir, texturesRoot, row, entry, failures);
+            if (targets.isEmpty()) {
+                continue; // resolveImportTargets already recorded the failure
             }
-            if (!ownLegacyPresent) {
-                failures.add("line " + row.lineNumber() + " (" + row.modelPath()
-                    + "): no copy of " + entry.modernFile()
-                    + " is byte-identical to pinned " + legacyPath);
+            byte[] legacyBytes = Files.readAllBytes(legacyFile);
+            for (Path texture : targets.get()) {
+                if (!Arrays.equals(legacyBytes, Files.readAllBytes(texture))) {
+                    failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                        + "): model-chain target "
+                        + relativePaths(texturesRoot, List.of(texture))
+                        + " is not byte-identical to pinned " + legacyPath);
+                }
             }
         }
         assertTrue(failures.isEmpty(),
