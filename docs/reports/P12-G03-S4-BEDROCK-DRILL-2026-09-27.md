@@ -139,3 +139,27 @@
 
 ### 8.3 不得混淆
 P12-G04 的 `StoneLayerIndicatorRocks`（石层指示石，主世界+下界 10 块）**不覆盖**本 lane；本 lane 属**基岩矿床**的指示石，两者在文档与测试命名上都须区分。
+## 9. Lead 裁定与契约补正（2026-09-28）
+
+### 9.1 契约补正（对 `MultiTileEntityBedrockDrill` 313 行全读后，§7 的遗漏项）
+- **id/design 身份**：`Loader_MultiTileEntities:1160` = 18026 **Dense Titanium Wall**（MT.Ti，`NBT_DESIGNS 7`）；`:1178` = 18103 **Bedrock Mining Drill Head**（MT.TungstenSteel，`NBT_DESIGNS 0`）；`:1283` = 17999 **controller**（MT.Ti，接受 `TD.Energy.RU`）。
+- **部件 mode**：`(i,-1,j)` 在「i、j 恰有一个为 0」的四个边中点用 **design 3 + `ONLY_ENERGY_IN`**，其余 5 格用 **design 0 + `ONLY_FLUID_IN`**；`(i,0,j)` 的 9 格**包含控制器自身格**；成立条件 `tSuccess && (tBedrock || tOverride)`。
+- **普通基岩语义**：`Blocks.BEDROCK` 允许且**权重 0**；若 3×3 全为普通基岩 → **结构成立但 `|mList| = 0` ⇒ 只出石、永不出矿**（必须保留）。
+- **无矿分支也会产出**（§7.2 之前遗漏）：`tSelector >= |mList|` 时按石型表产出（Nether→netherrack，Overworld→`ores_broken[mType]` 对应的石型，兜底 vanilla cobblestone；`rng(1000)==0` → Bedrock 尘，现代若无对应形态则丢弃并记录）。**能量与润滑剂在该分支同样已扣除。**
+- **能量细节**：capacity **40,000**；`>40000` 拒收；**`aSize > 4096` → `explode(6)`**；demanded 4096 / min 1024 / recommended 2048 / max 4096。
+- **流体细节**：tank 只接受 `FluidsGT.LUBRICANT`；plunger 清空；无润滑提示 "NO LUBRICANT!!!"；`getStateRunningPossible = mStructureOkay && mTank.has(100)`。
+- **`isInsideStructure` 范围**：x,z ∈ ±1、**y ∈ [y-5, y]**（含矿床层）。
+
+### 9.2 扩展点裁定
+- **G1**：矿床采样条件落在 **`core/multiblock/BedrockDrillDeposit`**（与 `StarterMultiblockStructures` 同处；D156 须写明「钻机专用条件、非框架泛化」）；由本机 core 状态机把它与 `MultiblockFormationCheck` 的结果合成 `canRun`。
+- **G2**：`y >= 5` 前置放入 `BedrockDrillDeposit` 入参并单列失败原因；**不改** `MultiblockFormationCheck`。
+- **G3**：选 **(i)** —— 在 `MultiblockStructureRuntime.classify` 中比较 `spec.mode()`，**但仅在 spec 显式声明 mode 时强制**；未声明的既有定义行为必须逐字不变（需两条测试：未声明→不变、声明→强制）。若现有定义全部声明 mode 且语义不明，退回 (ii)（`MultiblockPartSpec.requiredMode` + probe 支持）并说明。
+- **G4**：**不改** `contains()`（边界仍由 parts 推导，dy ≥ -4）；矿床层归 `BedrockDrillDeposit` 所有；「legacy `isInsideStructure` 含 dy=-5、现代结构体不含矿床层」作为现代口径写入 D156。
+- **G5**：阶段 2 只注册所需 **3 个机器**（18026 / 18103 / 17999），材质照 legacy（MT.Ti / MT.TungstenSteel）；其它致密壁（18025/18027…）不在本片范围。**语言键必须由生成器产出**（D154：`StarterLanguageProvider` 是 lang 唯一写者），随后 `:neoforge:runData` 两轮（第二轮 `written: 0`）；lang 计数变化会带动 `migration/generated/*`，故必须重跑 `:migration-tools:generateReviewedContent` 并报告 digest。
+
+### 9.3 决策草案（细节写入 **D156**）
+- **(a) 能量**：沿用 **RU 1:1**、每次 **32,768**、capacity 40,000、包 1024/2048/4096、`>40000` 拒收（数字是 RU 原生量，不换算）。
+- **(b) 产出形态**：复用该材料的现代 **`ore_raw`** 形态（`form_ore_raw` + `MATERIAL_ID`），验收断言「产出材料 == 采样材料」；维度/石型选宿主 → 单一形态（记差异）。无矿分支按 9.1 的石型表；Bedrock 尘先查现代是否有该形态，有则用、无则丢弃并记录。
+- **(c) 超额输入**：**保留爆炸**，威力映射到现代 power 并在 D156 写明具体值；测试断言仅包超上限时触发。
+- **(d) HBM 列**：现代无对应 → 删除 override 分支，记为有意差异。
+- **(e) 基岩语义**：现代 `BEDROCK_ORE_FLOOR`(large) 权重 **2**、`BEDROCK_SMALL_ORE_FLOOR`(small) 权重 **1**、`Blocks.BEDROCK` 权重 **0** 且不失败、其它方块失败；全普通基岩 → 结构成立但不可出矿（保留 legacy 语义，写成用例）。
