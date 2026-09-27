@@ -32,6 +32,7 @@ import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
 import org.gt6modern.core.machine.SolarPanelState;
+import org.gt6modern.core.multiblock.BedrockDrillDeposit;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
@@ -72,6 +73,8 @@ public final class MachineBlockEntity extends BlockEntity {
     private MultiblockEnergyRuntime multiblockEnergy;
     /** P12-E09 S5: formed-only shared hatch inventory for controllers without a processing runtime. */
     private MultiblockInventoryRuntime multiblockInventory;
+    /** P12-G03 S4 gap 5: the bedrock mining drill's own runtime (legacy 17999). */
+    private BedrockDrillRuntime bedrockDrill;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
     private PortalRuntime portal;
     /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
@@ -185,6 +188,48 @@ public final class MachineBlockEntity extends BlockEntity {
                 () -> multiblockController.formedState().formed());
             this.multiblockInventory = new MultiblockInventoryRuntime(this::setChanged);
         }
+        // P12-G03 S4 gap 5: the bedrock drill owns the deposit sampler, the RU
+        // input guard, the lubricant-only tank, its single output slot and the
+        // upward auto-output, so it replaces the generic controller shell.
+        if (entry.legacyId() == MultiblockMachineStructures.BEDROCK_DRILL_LEGACY_ID) {
+            this.bedrockDrill = new BedrockDrillRuntime(
+                energyType(entry.energyAccepted()),
+                java.util.Set.of(BedrockDrillRuntime.LUBRICANT),
+                samplePos -> {
+                    Level level = getLevel();
+                    return level == null
+                        ? java.util.List.of(BedrockDrillDeposit.Sample.foreign())
+                        : BedrockDrillRuntime.worldSamples(level, samplePos);
+                },
+                (controllerPos, stack) -> {
+                    Level level = getLevel();
+                    if (level == null) {
+                        return stack;
+                    }
+                    var sink = level.getCapability(
+                        net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                        controllerPos.above(), Direction.DOWN);
+                    if (sink == null) {
+                        return stack;
+                    }
+                    net.minecraft.world.item.ItemStack remainder = stack;
+                    for (int slot = 0; slot < sink.getSlots() && !remainder.isEmpty(); slot++) {
+                        remainder = sink.insertItem(slot, remainder, false);
+                    }
+                    return remainder;
+                },
+                () -> {
+                    Level level = getLevel();
+                    if (level != null) {
+                        level.explode(null, getBlockPos().getX() + 0.5,
+                            getBlockPos().getY() + 0.5, getBlockPos().getZ() + 0.5,
+                            BedrockDrillRuntime.EXPLOSION_POWER,
+                            Level.ExplosionInteraction.BLOCK);
+                    }
+                },
+                this::setChanged
+            );
+        }
     }
 
     /** P12-E08 S3: exposed portal runtime, or null for non-portal machines. */
@@ -201,8 +246,7 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public MachineCatalogEntry entry() {
-        return entry;
-    }
+        return entry;    }
 
     public EnergyMachineSnapshot energyState() {
         return energy.snapshot();
@@ -220,6 +264,11 @@ public final class MachineBlockEntity extends BlockEntity {
         return basicProcessing;
     }
 
+    /** P12-G03 S4 gap 5: the drill runtime, or null for other machines. */
+    public BedrockDrillRuntime bedrockDrill() {
+        return bedrockDrill;
+    }
+
     public IItemHandler itemHandler(Direction side) {
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
@@ -227,6 +276,9 @@ public final class MachineBlockEntity extends BlockEntity {
             return target == null ? null
                 : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
                     target.pos(), target.side());
+        }
+        if (bedrockDrill != null) {
+            return bedrockDrill.itemHandler();
         }
         // P12-E09 S4: legacy unformed multiblocks accept nothing.
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
@@ -253,6 +305,9 @@ public final class MachineBlockEntity extends BlockEntity {
                 : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
                     target.pos(), target.side());
         }
+        if (bedrockDrill != null) {
+            return bedrockDrill.fluidHandler();
+        }
         // P12-E09 S4: legacy unformed multiblocks accept nothing.
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
         if (survivalSteam != null) return survivalSteam.fluids(side);
@@ -277,6 +332,12 @@ public final class MachineBlockEntity extends BlockEntity {
                     target.pos(), target.side());
         }
         if (survivalSteam != null) return survivalSteam.energy();
+        // P12-G03 S4 gap 5: the drill exposes its own RU input guard (capacity
+        // 40000, size window 4096, over-size explosion) instead of the shell.
+        if (bedrockDrill != null) {
+            return multiblockController == null || multiblockController.formedState().formed()
+                ? bedrockDrill.energyHandler() : null;
+        }
         // P12-E09 S5: unformed multiblocks accept no energy (extends the S4 item/fluid
         // invariant to the energy boundary).
         if (multiblockController != null && !multiblockController.formedState().formed()) return null;
@@ -361,12 +422,19 @@ public final class MachineBlockEntity extends BlockEntity {
     private void applyMultiblockPartBindings(Level level) {
         var diff = multiblockController.lastDiff();
         String structureId = multiblockController.definition().id();
+        java.util.Map<Long, Integer> designs = partDesigns();
         for (long partPos : diff.added()) {
             BlockPos pos = BlockPos.of(partPos);
             if (level.getBlockEntity(pos) instanceof MachineBlockEntity part) {
+                // Legacy checkAndSetTarget asserts *and sets* the cell design: the
+                // controller hands each part its required design (the drill's y-1 edge
+                // midpoints get design 3, every other cell 0). Comparing designs in the
+                // structure check instead would deadlock a freshly built machine, so the
+                // design travels with the binding (P12-G03 S4 gap 5, D156).
                 part.multiblockPart.bind(
                     org.gt6modern.core.multiblock.MultiblockPartBinding.of(
-                        structureId, getBlockPos().asLong(), 0, 0));
+                        structureId, getBlockPos().asLong(),
+                        designs.getOrDefault(partPos, 0), 0));
                 part.setChanged();
             }
         }
@@ -380,9 +448,27 @@ public final class MachineBlockEntity extends BlockEntity {
         }
     }
 
+    /**
+     * P12-G03 S4 gap 5: world part positions of the current structure mapped to
+     * the design their spec asks for (legacy {@code checkAndSetTarget}'s design
+     * argument, e.g. the drill's four y-1 edge midpoints).
+     */
+    private java.util.Map<Long, Integer> partDesigns() {
+        java.util.Map<Long, Integer> result = new java.util.HashMap<>();
+        for (org.gt6modern.core.multiblock.MultiblockPartSpec spec
+                : multiblockController.definition().parts()) {
+            if (spec.kind() != org.gt6modern.core.multiblock.MultiblockPartSpec.Kind.MACHINE_PART) {
+                continue;
+            }
+            BlockPos pos = MultiblockStructureRuntime.offset(
+                getBlockPos(), facing(), spec.dx(), spec.dy(), spec.dz());
+            result.put(pos.asLong(), spec.mode());
+        }
+        return result;
+    }
+
     /** G08/E09 review: a neighbor casing change invalidates a formed structure at once. */
-    public void invalidateMultiblockFormation(Level level) {
-        if (multiblockController != null && multiblockController.formedState().formed()) {
+    public void invalidateMultiblockFormation(Level level) {        if (multiblockController != null && multiblockController.formedState().formed()) {
             multiblockController.recheck(level, getBlockPos(), facing());
             applyMultiblockPartBindings(level);
         }
@@ -538,6 +624,12 @@ public final class MachineBlockEntity extends BlockEntity {
                 applyMultiblockPartBindings(level);
             }
             // P12-E09 S4: legacy multiblock machines only process while formed.
+            if (bedrockDrill != null) {
+                if (multiblockController.formedState().formed()) {
+                    bedrockDrill.tickServer(level, getBlockPos(), true);
+                }
+                return;
+            }
             if (basicProcessing != null && multiblockController.formedState().formed()) {
                 basicProcessing.tick(
                 org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
@@ -797,6 +889,10 @@ public final class MachineBlockEntity extends BlockEntity {
         if (multiblockInventory != null) {
             machine.put("multiblock_inventory", multiblockInventory.save(registries));
         }
+        // P12-G03 S4 gap 5: the drill persists its energy/lubricant/stone type/output.
+        if (bedrockDrill != null) {
+            machine.put("bedrock_drill", bedrockDrill.save(registries));
+        }
         tag.put(MACHINE_DATA, machine);
     }
 
@@ -868,6 +964,10 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
             }
+        }
+        // P12-G03 S4 gap 5: restore the drill's energy/lubricant/stone type/output.
+        if (bedrockDrill != null && machine.contains("bedrock_drill", Tag.TAG_COMPOUND)) {
+            bedrockDrill.load(machine.getCompound("bedrock_drill"), registries);
         }
         // P12-E08 S3: restore the portal activation flag (fail closed to inactive).
         if (portal != null && machine.contains("portal", Tag.TAG_COMPOUND)) {
