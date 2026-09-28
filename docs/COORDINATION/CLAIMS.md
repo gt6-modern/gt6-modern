@@ -39,7 +39,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P12-G03 S4 基岩矿抽取机（Bedrock Mining Drill）+ 基岩矿床 1-in-4 指示石 lane + D139/探矿者验收加严 | dsh-captain | agent/captain/g03-s4-bedrock | ACTIVE | 2026-09-27 | — | — | 切片定义见 docs/reports/P12-G03-S4-BEDROCK-DRILL-2026-09-27.md；legacy 锚点：MultiTileEntityBedrockDrill:57/:123-127、Loader_MultiTileEntities:1178/:1283、RecipeMapHandlerCrushing:51、RecipeMapHammer:90、WorldgenOresBedrock:141-178（L162 花/石 1-in-4、L167-170 带 payload 指示石）。**与既有行不重叠**：#268 线（第 117 行，MERGED f7b007a3b）只交付蜂域/多方块基座/探矿者载体，未实现本片两个 lane；P12-E09 的通用结构形成仍归其自身包，本片只在钻机范围内使用。范围排除：G04 石层、H02/H04 最终美术、issue #323 的 dust 形态。 |
+| P12-G03 S4 基岩矿抽取机（Bedrock Mining Drill）+ 基岩矿床 1-in-4 指示石 lane + D139/探矿者验收加严 | dsh-captain | agent/captain/g03-s4-bedrock | READY（head `84c4001ac`；PR #326；四项子项全绿，待外部独立审查、未合并） | 2026-09-27 | 2026-09-28 | 跨日（两阶段：core→平台；含一次 G3 口径撤回——legacy assert-and-set 而非 classify 比较 design） | 切片定义见 docs/reports/P12-G03-S4-BEDROCK-DRILL-2026-09-27.md；legacy 锚点：MultiTileEntityBedrockDrill:57/:123-127、Loader_MultiTileEntities:1178/:1283、RecipeMapHandlerCrushing:51、RecipeMapHammer:90、WorldgenOresBedrock:141-178（L162 花/石 1-in-4、L167-170 带 payload 指示石）。**与既有行不重叠**：#268 线（第 117 行，MERGED f7b007a3b）只交付蜂域/多方块基座/探矿者载体，未实现本片两个 lane；P12-E09 的通用结构形成仍归其自身包，本片只在钻机范围内使用。范围排除：G04 石层、H02/H04 最终美术、issue #323 的 dust 形态。 |
 
 ## 2026-09-08 Survival M1 功能批次
 
