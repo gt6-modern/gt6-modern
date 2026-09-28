@@ -9,7 +9,6 @@ import java.util.Objects;
 /**
  * Declarative description of one multiblock shape: the set of required cells
  * in controller-relative definition space, plus the interior cell that must
- * in controller-relative definition space, plus the interior cell that must
  * be air. Legacy fails the structure check while that cell is occupied and only
  * calls setBlockToAir on a cell that is already air (a no-op), so it never
  * clears an obstruction.
