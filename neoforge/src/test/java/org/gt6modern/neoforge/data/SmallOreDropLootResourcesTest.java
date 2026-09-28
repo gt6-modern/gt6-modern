@@ -50,6 +50,25 @@ class SmallOreDropLootResourcesTest {
         assertEquals("gt6modern:small_ore_drop", modifier.get("type").getAsString());
     }
 
+    /**
+     * NeoForge's {@code LootModifier.codecStart} declares {@code conditions}
+     * with {@code fieldOf}, so the key is mandatory: without it the modifier
+     * fails to decode at runtime ("No key conditions in MapLike"). An empty
+     * array is the intended "always apply" form, since
+     * {@code AllOfCondition.allOf(List.of())} matches vacuously.
+     */
+    @Test
+    void globalLootModifierDeclaresTheMandatoryConditionsKey() throws Exception {
+        JsonObject modifier = readResource(
+            "/data/gt6modern/loot_modifiers/small_ore_drop.json");
+        assertTrue(modifier.has("conditions"),
+            "NeoForge requires a 'conditions' key; omitting it breaks loading");
+        assertTrue(modifier.get("conditions").isJsonArray(),
+            "'conditions' must be an array");
+        assertTrue(modifier.getAsJsonArray("conditions").isEmpty(),
+            "the small-ore modifier is unconditional; extra conditions would gate the drop");
+    }
+
     @Test
     void globalLootModifierIsListedInTheNeoforgeRegistryJson() throws Exception {
         try (InputStream input = SmallOreDropLootResourcesTest.class

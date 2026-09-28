@@ -17,8 +17,11 @@ import org.gt6modern.core.multiblock.MultiblockStructureDefinition;
  *
  * <p>Legacy anchor: {@code checkAndSetTarget} resolved cell blocks directly in
  * the world and bound parts to their controller through tile-entity targets.
- * This slice ports structure detection/verification only; part binding,
- * builder-wand repair and post-formation behavior are later E09 slices.</p>
+ * This slice ports structure detection/verification; part binding and
+ * post-formation behavior are later E09 slices. Builder-wand repair (the
+ * {@code checkAndSetTarget} inventory branch) is delivered in S6 by
+ * {@link org.gt6modern.neoforge.machine.BuilderWandRepair} with the pure plan
+ * in core {@code BuilderWandPlan}.</p>
  */
 public final class MultiblockStructureRuntime {
 
