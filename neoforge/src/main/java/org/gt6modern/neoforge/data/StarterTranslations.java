@@ -31,6 +31,7 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        addBuilderWandTranslations(translations, locale);
         addProspectorTranslations(translations, locale);
         addBumbleTranslations(translations, locale);
         addBumbleSpeciesTranslations(translations, locale);
@@ -54,6 +55,13 @@ public final class StarterTranslations {
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addBuilderWandTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        translations.put("message.gt6modern.builder_wand.tooltip", chinese
+            ? "建造魔杖：对着方块点击即可用背包中的同种方块修补多方块结构"
+            : "Builder's Wand: right-click a block to repair multiblock structures from matching blocks in your inventory");
     }
 
     private static void addFluidContainerTranslations(Map<String, String> translations, String locale) {
