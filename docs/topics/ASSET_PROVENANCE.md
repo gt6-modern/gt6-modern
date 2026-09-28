@@ -173,16 +173,19 @@ commit). Path bases: in the table, legacy source paths are relative to the legac
 repository's `src/main/resources`, and every modern destination path is relative
 to `neoforge/src/main/resources/assets/gt6modern`.
 
-License status (B1 full screening CLOSED, 2026-09-11): the full 13,853-file
-added-asset set of this branch (13,591 png + 262 mcmeta) has been enumerated,
-SHA-256 hashed and classified path-by-path against the pinned legacy source
-`3703e403` (procedure and per-file results in
+License status (B1 full screening CLOSED, 2026-09-11; hash basis corrected
+2026-09-27): the full 13,853-file added-asset set of this branch (13,591 png +
+262 mcmeta) has been enumerated, SHA-256 hashed and classified path-by-path
+against the pinned legacy source `3703e403` (procedure and per-file results in
 `docs/reports/data/P12-H02-ASSET-SHA256.tsv`, manifest aggregate SHA-256
-`10A4624743F461A68D828648F33698A0FBAED95E0C1238D6ECA4186EE2D9A8F7`). Result:
-**IDENTICAL 13,853 / project-original 0 / MODIFIED 0**; 13,838 files are
-byte-identical to their legacy counterparts and the remaining 15 are `.mcmeta`
-files whose parsed JSON is semantically identical and differ only in whitespace
-(each flagged `WHITESPACE_NORMALIZED_MCMETA` in the manifest). The per-path
+`24B60D905BDCFB5F243806B7A6076DE2F15A8B08CEEE98F2606CB88105D8F48D`). The
+`sha256` column locks the **committed blob** (`git cat-file blob HEAD:<path>`),
+not the local working copy: `.mcmeta` matches `text=auto`, so a CRLF checkout
+differs from the bytes git stores, and the earlier manifest had recorded those
+working-copy bytes for all 262 mcmeta rows. Result: **IDENTICAL 13,838 /
+WHITESPACE_NORMALIZED_MCMETA 15 / project-original 0 / MODIFIED 0**; the 15 are
+`.mcmeta` files whose parsed JSON is semantically identical and differ only in
+whitespace (carried by the `class` column itself). The per-path
 logo/derivative screen found **0** logo-keyword paths and no anomalous PNG
 dimension bursts. Every row below is therefore asserted CC0 1.0
 (`LICENSE.assets` / `COPYING.assets`), non-logo, at file granularity; no
@@ -217,25 +220,33 @@ B1 closure results (2026-09-11, full-set programmatic screening):
   the multiitem sets (1,327 incl. the `randomtools` 9002/9003 subdirectories),
   the hazard armor sets (48) and `stone_hosts` (17). Every added file matched
   exactly one legacy path under the mapping rules of the table above
-  (case-folded leaf names; space→underscore for fluid source names).
+  (case-folded leaf names; space→underscore for fluid source names). The
+  manifest's `legacy_path` column records the **exact pinned-tree casing** of that
+  source file (`materialicons/BRICK/blockDust.png`), so a path-based verifier can
+  resolve every row on a case-sensitive checkout; only the destination path is
+  lowercased.
 - Per-path logo/derivative screening: 0 added paths match logo keywords, PNG
   header statistics show only standard 16x16 sprites and their animation strips
   (16x512/320/192/128/64) plus armor atlas sizes, with no anomalous bursts. The
   `MODIFIED` class is empty, so no pixel-level diff investigation was required;
   the only non-byte-identical files are 15 `.mcmeta` whose JSON content is
-  semantically identical (whitespace-only difference, each flagged
-  `WHITESPACE_NORMALIZED_MCMETA` in the manifest).
-- Final classes over all 13,853 files: **IDENTICAL 13,853 / project-original 0 /
-  MODIFIED 0**; 0 logo or logo-derivative files. Every row's license conclusion
-  is CC0 1.0 per the pinned legacy `LICENSE.assets` / `COPYING.assets`.
+  semantically identical (whitespace-only difference, now the `class` value
+  `WHITESPACE_NORMALIZED_MCMETA`).
+- Final classes over all 13,853 files: **IDENTICAL 13,838 /
+  WHITESPACE_NORMALIZED_MCMETA 15 / project-original 0 / MODIFIED 0**; 0 logo or
+  logo-derivative files. Every row's license conclusion is CC0 1.0 per the pinned
+  legacy `LICENSE.assets` / `COPYING.assets`.
 - The per-file SHA-256 locks recorded above (T110/D058, T127F/D2, T127G/D087,
   D105, D109, D047, P12-F02) are superseded for these directories by the
   complete manifest above (13,853 data rows + header; columns: path, sha256,
-  class, legacy_path, working_dir, legacy_commit). The manifest is a static,
-  script-generated artifact from a documented one-shot procedure (enumeration of
-  branch-added png/mcmeta vs `origin/main`, both-side SHA-256, deterministic
-  path sort); it is not datagen output and does not participate in the T120
-  determinism gates.
+  class, legacy_path, working_dir, legacy_commit — exactly six fields on every
+  row, with the normalization status folded into `class`). The manifest is a
+  static, script-generated artifact from a documented one-shot procedure
+  (enumeration of branch-added png/mcmeta vs `origin/main`; destination bytes
+  re-derived per row from the committed blob — raw for `-text` files, CRLF→LF for
+  index-lf files — and each derivation asserted by recomputing the git blob
+  SHA-1; both-side SHA-256; deterministic path sort); it is not datagen output
+  and does not participate in the T120 determinism gates.
 - Review finding B1 is closed on this document plus the manifest.
 
 This appendix adds directory-level provenance for the H02 import; it does not
