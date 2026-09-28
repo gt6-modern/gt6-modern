@@ -50,7 +50,9 @@ import org.gt6modern.neoforge.worldgen.BedrockOreFloorBlockEntity;
  * <p>Deliberate modern differences (D156): the deposit layer is sampled by
  * {@link DepositSampler} because it sits outside the structure volume; the
  * legacy {@code oreBroken*} host blocks are replaced by the sampled material's
- * {@code ore_raw} form; the per-dimension stone tables collapse onto the
+ * {@code ore} form (`gt6modern:form_ore` + the material component), since the
+ * catalog's {@code ore_raw} form exists only for a reviewed subset of materials;
+ * the per-dimension stone tables collapse onto the
  * modern vanilla palette; and the tank accepts the registered
  * {@code gt6modern:lubricant} fluid (the legacy family is catalog data).</p>
  */

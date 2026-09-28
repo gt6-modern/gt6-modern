@@ -38,7 +38,8 @@ import org.gt6modern.core.material.MaterialId;
  * table (Netherrack / Twilight Forest / Erebus / Atum / Betweenlands) has no
  * modern counterpart beyond the stone palette carried by {@link Spec}, and the
  * legacy {@code oreBroken*} blocks are replaced by the sampled material's
- * modern {@code ore_raw} form (D156).</p>
+ * modern {@code ore} form (`gt6modern:form_ore` + the material component),
+ * not the subset-only {@code ore_raw} form (D156).</p>
  */
 public final class BedrockDrillRunState {
     /** Legacy {@code mEnergy >= 32768}. */
