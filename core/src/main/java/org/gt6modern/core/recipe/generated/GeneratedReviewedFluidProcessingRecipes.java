@@ -198,6 +198,69 @@ public final class GeneratedReviewedFluidProcessingRecipes {
                 new EnergyRequirement(StarterEnergyTypes.HEAT, 16)
             ),
             new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/distilled_water"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:distilled_water"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/heavy_water"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:heavy_water"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:deuterium"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/potion_mineralwater"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:potion_mineralwater"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/spectral_dew"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:spectral_dew"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/tritiated_water"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:tritiated_water"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:tritium"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/water"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
+                RecipeId.gt6Modern("electrolyzer/watergeothermal"),
+                StarterRecipeMaps.ELECTROLYZER,
+                0,
+                List.of(new FluidVolume(FluidId.parse("gt6modern:watergeothermal"), 3000)),
+                List.of(new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2000), new FluidVolume(FluidId.parse("gt6modern:oxygen"), 1000)),
+                3840,
+                new EnergyRequirement(StarterEnergyTypes.ELECTRICITY, 16)
+            ),
+            new FluidProcessingRecipe(
                 RecipeId.gt6Modern("fermenter/f05_food_l605"),
                 StarterRecipeMaps.FERMENTER,
                 0,

@@ -9,14 +9,14 @@
     "catalog":  "migration/generated/recipe-catalog.json",
     "generatedBy":  "tools/migration/scripts/generate-chem-fluids-resolutions.ps1",
     "decisionSummary":  {
-                            "T127F-D/circuit-selector-pending":  38,
-                            "T127F-D/dynamic-handler":  194,
+                            "T127F-D/circuit-selector-pending":  35,
+                            "T127F-D/dynamic-handler":  193,
                             "T127F-D/fluid-not-in-catalog-pending":  15,
                             "T127F-D/form-pending":  5,
                             "T127F-D/item-input-pending":  10,
                             "T127F-D/item-symbol-pending":  1,
                             "T127F-D/material-pending":  117,
-                            "T127F-D/migrated-fluid-slice":  23,
+                            "T127F-D/migrated-fluid-slice":  27,
                             "T127F-D/migrated-generalized-slice":  12
                         },
     "entries":  [
@@ -1740,21 +1740,23 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-312-c19-addrecipe1-c6a683983386fb5e",
                         "resolution":  "PARTIALLY_MIGRATED",
-                        "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/dynamic-handler",
-                        "evidence":  "Call site loader_recipes_chem.java:312 is not statically resolvable (catalog unresolvedReason=loop-context); GT6 expands this family at runtime, deferred to the rule-DSL batch (R1).",
+                        "target":  "migration/reviewed/batch-003-chem-fluids.json",
+                        "decision":  "T127F-D/migrated-fluid-slice",
+                        "evidence":  "Fluid-only loop call at loader_recipes_chem.java:312 (the FL.waters(3000) water family) reviewed and locked into batch-003 as electrolyzer/distilled_water, electrolyzer/potion_mineralwater, electrolyzer/spectral_dew and electrolyzer/water under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt 16 is consumed as EU by every catalog Electrolyzer machine; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
-                                             "LegacyRecipeCatalogGeneratorTest"
+                                             "ChemFluidRecipeBatchTest",
+                                             "ReviewedContentGeneratorTest"
                                          ]
                     },
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-313-c19-addrecipe1-7097a79c9ef12a57",
                         "resolution":  "PARTIALLY_MIGRATED",
-                        "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/circuit-selector-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:313 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
+                        "target":  "migration/reviewed/batch-003-chem-fluids.json",
+                        "decision":  "T127F-D/migrated-fluid-slice",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:313 reviewed and locked into batch-003 as electrolyzer/watergeothermal under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt 16 is consumed as EU by every catalog Electrolyzer machine; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
-                                             "LegacyRecipeCatalogGeneratorTest"
+                                             "ChemFluidRecipeBatchTest",
+                                             "ReviewedContentGeneratorTest"
                                          ]
                     },
                     {
@@ -1800,21 +1802,23 @@
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-318-c19-addrecipe1-339b6ff1c5a8e89f",
                         "resolution":  "PARTIALLY_MIGRATED",
-                        "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/circuit-selector-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:318 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
+                        "target":  "migration/reviewed/batch-003-chem-fluids.json",
+                        "decision":  "T127F-D/migrated-fluid-slice",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:318 reviewed and locked into batch-003 as electrolyzer/heavy_water under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt 16 is consumed as EU by every catalog Electrolyzer machine; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
-                                             "LegacyRecipeCatalogGeneratorTest"
+                                             "ChemFluidRecipeBatchTest",
+                                             "ReviewedContentGeneratorTest"
                                          ]
                     },
                     {
                         "sourceEntryKey":  "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-319-c19-addrecipe1-44701f3b80ec870a",
                         "resolution":  "PARTIALLY_MIGRATED",
-                        "target":  "migration/generated/recipe-catalog.json",
-                        "decision":  "T127F-D/circuit-selector-pending",
-                        "evidence":  "Concrete static call at loader_recipes_chem.java:319 needs the ST.tag programmable-circuit selector item in a dedicated machine slot. Blockers: ST.tag programmable-circuit item input has no modern item identity yet.",
+                        "target":  "migration/reviewed/batch-003-chem-fluids.json",
+                        "decision":  "T127F-D/migrated-fluid-slice",
+                        "evidence":  "Fluid-only call at loader_recipes_chem.java:319 reviewed and locked into batch-003 as electrolyzer/tritiated_water under the D080 arbitration; D129 joins the map to its only catalog consumer family, so legacy EUt 16 is consumed as EU by every catalog Electrolyzer machine; regenerated through the fluid-processing-recipe pipeline and neoforge datagen.",
                         "testEvidence":  [
-                                             "LegacyRecipeCatalogGeneratorTest"
+                                             "ChemFluidRecipeBatchTest",
+                                             "ReviewedContentGeneratorTest"
                                          ]
                     },
                     {

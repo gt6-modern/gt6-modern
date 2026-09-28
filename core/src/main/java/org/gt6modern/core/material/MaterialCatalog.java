@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.material;
 
+import org.gt6modern.core.catalog.TsvCatalogLoader;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -64,49 +65,44 @@ public final class MaterialCatalog {
         this.factoryProfiles = Collections.unmodifiableMap(profiles);
     }
 
+    private static MaterialCatalog defaultCatalog;
+
+    /** ISSUE-173: memoized like the other generated catalogs (the TSV is parsed once). */
     public static MaterialCatalog loadDefault() {
-        InputStream input = MaterialCatalog.class.getResourceAsStream(RESOURCE);
-        if (input == null) {
-            throw new IllegalStateException("Missing generated material catalog: " + RESOURCE);
-        }
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-            input, StandardCharsets.UTF_8
-        ))) {
-            String header = reader.readLine();
-            if (!"schemaVersion\t1".equals(header)) {
-                throw new IllegalStateException("Unsupported generated material catalog header");
-            }
-            List<MaterialCatalogEntry> entries = new ArrayList<>();
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.isBlank()) {
-                    continue;
+        MaterialCatalog catalog = defaultCatalog;
+        if (catalog == null) {
+            synchronized (MaterialCatalog.class) {
+                catalog = defaultCatalog;
+                if (catalog == null) {
+                    catalog = loadFromResource();
+                    defaultCatalog = catalog;
                 }
-                String[] fields = line.split("\\t", -1);
-                if (fields.length != 14) {
-                    throw new IllegalStateException("Malformed material catalog row");
-                }
-                entries.add(new MaterialCatalogEntry(
-                    MaterialId.parse(decode(fields[0])),
-                    decode(fields[1]),
-                    decode(fields[2]),
-                    decode(fields[3]),
-                    decode(fields[4]),
-                    MaterialCatalogFamily.valueOf(decode(fields[5])),
-                    MaterialCatalogOwnership.valueOf(decode(fields[6])),
-                    decode(fields[7]),
-                    decode(fields[8]),
-                    decodeList(fields[9]),
-                    decodeList(fields[10]),
-                    decodeList(fields[11]),
-                    decode(fields[12]),
-                    Integer.parseInt(decode(fields[13]))
-                ));
             }
-            return new MaterialCatalog(entries, loadFactoryProfiles());
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot read generated material catalog", exception);
         }
+        return catalog;
+    }
+
+    private static MaterialCatalog loadFromResource() {
+        List<MaterialCatalogEntry> entries = TsvCatalogLoader.loadRows(
+            MaterialCatalog.class, RESOURCE, "schemaVersion\t1", 14,
+            fields -> new MaterialCatalogEntry(
+                MaterialId.parse(TsvCatalogLoader.decode(fields[0])),
+                TsvCatalogLoader.decode(fields[1]),
+                TsvCatalogLoader.decode(fields[2]),
+                TsvCatalogLoader.decode(fields[3]),
+                TsvCatalogLoader.decode(fields[4]),
+                MaterialCatalogFamily.valueOf(TsvCatalogLoader.decode(fields[5])),
+                MaterialCatalogOwnership.valueOf(TsvCatalogLoader.decode(fields[6])),
+                TsvCatalogLoader.decode(fields[7]),
+                TsvCatalogLoader.decode(fields[8]),
+                decodeList(fields[9]),
+                decodeList(fields[10]),
+                decodeList(fields[11]),
+                TsvCatalogLoader.decode(fields[12]),
+                Integer.parseInt(TsvCatalogLoader.decode(fields[13]))
+            )
+        );
+        return new MaterialCatalog(entries, loadFactoryProfiles());
     }
 
     public List<MaterialCatalogEntry> entries() {
@@ -141,7 +137,7 @@ public final class MaterialCatalog {
     }
 
     private static String decode(String encoded) {
-        return new String(Base64.getUrlDecoder().decode(encoded), StandardCharsets.UTF_8);
+        return TsvCatalogLoader.decode(encoded);
     }
 
     private static List<String> decodeList(String encoded) {
