@@ -251,7 +251,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * Six-direction facing variants mirroring the reviewed pipeline-endpoint scheme:
      * the pump model's north face is its legacy front, so horizontal facings rotate
      * with Y and vertical facings rotate with X. Source: MultiTileEntityPump
-     * (TileEntityBase09FacingSingle) with machines/pump/rotation textures.
+     * (TileEntityBase09FacingSingle) with machines/pump/rotation textures. The endpoint
+     * blocks carry a six-direction facing property, so the vertical selectors are real;
+     * only the plain MachineBlock rows (HorizontalDirectionalBlock.FACING) must not use
+     * this helper (Codex review on PR #258, 2026-09-27, #11 — restricted to this class).
      */
     static JsonObject facingBlockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
@@ -769,7 +772,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
         if (bottomTop != null) return new S9Model(s9CubeBottomTopJson(bottomTop.dir()), false);
         String extender = S9_STORAGE_EXTENDERS.get(tail);
-        if (extender != null) return new S9Model(s9ExtenderJson(extender), true);
+        if (extender != null) {
+            // The item pipeline ships front/back/side, not the extender in/out pair
+            // (Codex review on PR #258, 2026-09-27, #9).
+            return new S9Model("pipelines/item".equals(extender)
+                ? s9ExtenderJson(extender, "front", "back") : s9ExtenderJson(extender), true);
+        }
         S7Texture cube = S9_STORAGE_CUBES.get(tail);
         if (cube != null) return new S9Model(s7CubeOverlayJson(cube), false);
         String plainStorage = S9_STORAGE_PLAIN.get(tail);
@@ -808,7 +816,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static final Map<Integer, S7Texture> S9_STORAGE_CUBES = Map.ofEntries(
         Map.entry(8000190, new S7Texture("automation/hopper", "top", "bottom", "side", false)),
         Map.entry(8200191, new S7Texture("automation/queuehopper", "top", "bottom", "side", false)),
-        Map.entry(32709, new S7Texture("endergarbage/bin", "top", "bottom", "side", false)),
+        // Codex review on PR #258 (2026-09-27, #10): endergarbage/bin was never imported
+        // (only endergarbage/dump exists), so row 32709 keeps its placeholder model.
         Map.entry(32710, new S7Texture("endergarbage/dump", "top", "bottom", "side", false)),
         Map.entry(32751, new S7Texture("massstorage/inserter", "sides", "sides", "sides", false))
     );
@@ -875,10 +884,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false))
     );
 
-    private static final Map<Integer, String> S9_PLACEABLE_EXTENDERS = Map.ofEntries(
-        Map.entry(30000, "extenders/inv"), Map.entry(30001, "extenders/tank"),
-        Map.entry(30002, "extenders/inv_tank"), Map.entry(30255, "extenders/universal")
-    );
+    // Codex review on PR #258 (2026-09-27, #6): extenders/inv, /tank, /inv_tank and
+    // /universal were never imported (only filter_slots and filter_prefix exist), so rows
+    // 30000/30001/30002/30255 deliberately stay unmapped and keep the placeholder model
+    // instead of referencing face textures that cannot resolve.
+    private static final Map<Integer, String> S9_PLACEABLE_EXTENDERS = Map.ofEntries();
 
     private static final Map<Integer, String> S9_PLACEABLE_TOPSIDES = Map.ofEntries(
         Map.entry(32084, "placeables/ingot"), Map.entry(32085, "placeables/plate"),
@@ -1071,8 +1081,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         textures.addProperty("back", base + "colored/face2");
         textures.addProperty("left", base + "colored/side1");
         textures.addProperty("right", base + "colored/side2");
-        for (String side : List.of("bottom", "top", "front", "back", "left", "right")) {
-            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        // The imported reactor-core overlay set mirrors the colored layer names
+        // (face1/face2/side1/side2; Codex review on PR #258, 2026-09-27, #7).
+        for (var entry : List.of(Map.entry("bottom", "bottom"), Map.entry("top", "top"),
+                Map.entry("front", "face1"), Map.entry("back", "face2"),
+                Map.entry("left", "side1"), Map.entry("right", "side2"))) {
+            textures.addProperty("overlay_" + entry.getKey(), base + "overlay/" + entry.getValue());
         }
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -1138,6 +1152,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     /** Legacy extender look (MultiTileEntityExtender): in/out on the two ends, side elsewhere. */
     private static JsonObject s9ExtenderJson(String dir) {
+        return s9ExtenderJson(dir, "in", "out");
+    }
+
+    /** The item pipeline ships front/back/side instead of the extender in/out pair. */
+    private static JsonObject s9ExtenderJson(String dir, String frontTexture, String backTexture) {
         String base = "gt6modern:block/machine/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1145,13 +1164,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         textures.addProperty("particle", base + "colored/side");
         textures.addProperty("bottom", base + "colored/side");
         textures.addProperty("top", base + "colored/side");
-        textures.addProperty("front", base + "colored/in");
-        textures.addProperty("back", base + "colored/out");
+        textures.addProperty("front", base + "colored/" + frontTexture);
+        textures.addProperty("back", base + "colored/" + backTexture);
         textures.addProperty("side", base + "colored/side");
         textures.addProperty("overlay_bottom", base + "overlay/side");
         textures.addProperty("overlay_top", base + "overlay/side");
-        textures.addProperty("overlay_front", base + "overlay/in");
-        textures.addProperty("overlay_back", base + "overlay/out");
+        textures.addProperty("overlay_front", base + "overlay/" + frontTexture);
+        textures.addProperty("overlay_back", base + "overlay/" + backTexture);
         textures.addProperty("overlay_side", base + "overlay/side");
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -1374,8 +1393,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         textures.addProperty("side", base + "colored/side");
         textures.addProperty("bottom", base + "colored/bottom");
         textures.addProperty("top", base + "colored/top");
-        for (String side : List.of("front", "back", "side", "bottom", "top")) {
-            textures.addProperty("overlay_" + side, base + over + "/" + side);
+        // The imported solar overlay set names the facing/rear faces side_facing/side
+        // (Codex review on PR #258, 2026-09-27, #5); no front/back overlay file exists.
+        for (var entry : List.of(Map.entry("front", "side_facing"), Map.entry("back", "side"),
+                Map.entry("side", "side"), Map.entry("bottom", "bottom"), Map.entry("top", "top"))) {
+            textures.addProperty("overlay_" + entry.getKey(), base + over + "/" + entry.getValue());
         }
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -1418,8 +1440,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         textures.addProperty("side", base + "colored/side");
         textures.addProperty("bottom", base + "colored/pipe");
         textures.addProperty("top", base + "colored/pipe_side");
-        for (String side : List.of("front", "back", "side", "bottom", "top")) {
-            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        // The kinetic-steam set names its along-axis caps pipe/pipe_side, matching the
+        // colored layer above (Codex review on PR #258, 2026-09-27, #8).
+        for (var entry : List.of(Map.entry("front", "front"), Map.entry("back", "back"),
+                Map.entry("side", "side"), Map.entry("bottom", "pipe"), Map.entry("top", "pipe_side"))) {
+            textures.addProperty("overlay_" + entry.getKey(), base + "overlay/" + entry.getValue());
         }
         root.add("textures", textures);
         JsonArray elements = new JsonArray();

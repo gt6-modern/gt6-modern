@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 617,
+      "members": 613,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -50,7 +50,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1726,
+      "members": 1731,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -66,7 +66,7 @@
       "family": "single-variant",
       "representative": "machine/boiler_tank/1200",
       "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
-      "members": 255,
+      "members": 254,
       "screenshot": null,
       "status": "pending-real-client"
     },
