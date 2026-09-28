@@ -73,3 +73,23 @@
 - v1（2026-09-09）：首版；reviewer 固定 glm-5.3；其余成员 glm-5.3-flash。
 - v1.2（2026-09-09）：新增 CLAIMS 准完成规则（PR 提交待审即记 DONE 待双人审查，可接下一任务）。
 - v1.1（2026-09-09）：新增 §1.5 运行节奏（自动开工、串行单队、按号推进）；处置记录：#250 已关闭（superseded by #251），#190 归入 P12-R02。
+
+## 7. 生成物写入顺序（强制，2026-09-28 起）
+
+`neoforge/src/generated/**/universal_recipes/**`（约 1073 个 JSON）被**两个生成器同时拥有**：
+- `:neoforge:runData`（neoforge datagen，pretty 格式）
+- `:migration-tools:generateReviewedContent`（紧凑格式；由 `UniversalReviewedRecipes.resource()` 写出）
+
+两者输出**字节不同但语义等价**（`resource()` 只在 row 存在该键时才输出，缺失的可选键由 codec 取默认值；已实测非默认键如 `no_nbt_checks: true` 在紧凑版中被保留）。而 `:migration-tools:verifyReviewedContent` **只接受迁移写出器产生的字节**。
+
+因此任何同时涉及这两条链的收尾（合并 main、改生成器、补 reviewed 行等）**必须按此顺序**：
+1. `:neoforge:runData`（可跑两轮证明幂等：第二轮 `written: 0`）
+2. `:migration-tools:generateReviewedContent` **最后收尾**
+
+若把 `runData` 放在最后，`build -x test` 会以 `Stale reviewed generated file` 变红（2026-09-28 在 #258 合并中实测）。
+
+### 7.1 两条同日确认的合并纪律
+- **跨线重复交付**：两条线各自新增同一批配方/reviewed 行时，git **不会报冲突**（两边都是纯新增），但生成器会 fail-closed 拒绝重复 ID（实测 `IllegalArgumentException: Invalid/duplicate fluid recipe ID`、`IllegalStateException: Duplicate recipe id across inputs`）。合并后若生成器报重复，须**逐条比对内容**确认等价，再保留交付载体所在的那一份、删除重复副本，并让计数满足「base + 本分支增量 + main 独有增量」的可证伪等式。
+- **合并列车的再冲突**：每合入一个 PR，其余待合 PR 的「已解冲突」都可能作废（通常只余生成物/文档表）。收口节奏应为**串行**：解一支 → 验证 → 推 → 合 → 再对最新 main 解下一支。
+
+- v1.4（2026-09-28）：新增 §7 生成物写入顺序（runData → generateReviewedContent）与 §7.1 两条合并纪律（跨线重复交付、合并列车再冲突）。
