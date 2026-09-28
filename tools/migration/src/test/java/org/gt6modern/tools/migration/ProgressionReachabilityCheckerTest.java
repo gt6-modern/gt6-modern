@@ -246,6 +246,33 @@ class ProgressionReachabilityCheckerTest {
     }
 
     @Test
+    void fluidRecipesContributeTheirItemOutputs() throws IOException {
+        // Codex review on PR #258 (2026-09-27, #2): the fluid-processing path must parse
+        // item_outputs/item_output_chances, otherwise the two batch-009 sluice-juice
+        // byproducts stay invisible to the progression graph.
+        Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
+        ProgressionReachabilityChecker.RecipeSet set =
+            ProgressionReachabilityChecker.load(repoRoot);
+        ProgressionReachabilityChecker.GraphRecipe drying = set.recipes().stream()
+            .filter(recipe -> recipe.modernId().equals("drying/sluice_juice"))
+            .findFirst().orElseThrow();
+        assertEquals(List.of("item:sluice_sand/tiny_dust"), drying.itemOutputs().stream()
+            .map(ProgressionReachabilityChecker.ItemOutput::node).toList());
+        assertEquals(List.of(10000L), drying.itemOutputs().stream()
+            .map(ProgressionReachabilityChecker.ItemOutput::chanceBp).toList());
+        ProgressionReachabilityChecker.GraphRecipe centrifuge = set.recipes().stream()
+            .filter(recipe -> recipe.modernId().equals("centrifuge/sluice_juice"))
+            .findFirst().orElseThrow();
+        assertEquals(List.of(
+            "item:stone/tiny_dust", "item:copper/tiny_dust", "item:tin/tiny_dust",
+            "item:zinc/tiny_dust", "item:antimony/tiny_dust", "item:chromium/tiny_dust"
+        ), centrifuge.itemOutputs().stream()
+            .map(ProgressionReachabilityChecker.ItemOutput::node).toList());
+        assertEquals(List.of(100L, 100L, 100L, 100L, 100L, 100L), centrifuge.itemOutputs().stream()
+            .map(ProgressionReachabilityChecker.ItemOutput::chanceBp).toList());
+    }
+
+    @Test
     void reportGenerationIsDeterministicAndTrackedFileMatches() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         String first = ProgressionReachabilityChecker.render(

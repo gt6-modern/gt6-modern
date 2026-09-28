@@ -230,12 +230,25 @@ public final class ProgressionReachabilityChecker {
     }
 
     private static GraphRecipe fluidRecipe(JsonObject recipe, String batchId) {
+        // Codex review on PR #258 (2026-09-27, #2): a fluid batch may declare item
+        // byproducts (batch-009 sluice juice). Mirror generalizedRecipe so those
+        // outputs become producer nodes instead of silently vanishing.
+        List<ItemOutput> itemOutputs = new ArrayList<>();
+        if (recipe.has("item_outputs")) {
+            JsonArray outputs = recipe.getAsJsonArray("item_outputs");
+            JsonArray chances = recipe.has("item_output_chances")
+                ? recipe.getAsJsonArray("item_output_chances") : null;
+            for (int index = 0; index < outputs.size(); index++) {
+                long chance = chances != null ? chances.get(index).getAsLong() : 10000;
+                itemOutputs.add(itemOutput(outputs.get(index).getAsJsonObject(), chance));
+            }
+        }
         return new GraphRecipe(
             recipe.get("modernId").getAsString(),
             batchId,
             List.of(),
             fluidList(recipe, "fluidInputs"),
-            List.of(),
+            List.copyOf(itemOutputs),
             fluidList(recipe, "fluidOutputs"),
             provenance(recipe)
         );
