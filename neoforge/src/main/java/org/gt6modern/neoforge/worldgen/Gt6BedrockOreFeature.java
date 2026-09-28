@@ -24,6 +24,7 @@ import org.gt6modern.core.worldgen.BedrockOreDefinition;
 import org.gt6modern.core.worldgen.BedrockOrePlacementPlanner;
 import org.gt6modern.core.worldgen.NetherWorldgenSemantics;
 import org.gt6modern.core.worldgen.WorldgenLocation;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockDrops;
 
 /**
  * NeoForge placement adapter for the pure GT6 bedrock-ore model (D091).
@@ -33,8 +34,9 @@ import org.gt6modern.core.worldgen.WorldgenLocation;
  * the floor layer, and the muffin-blob block positions planned roll-for-roll
  * by the core planner. The two unminable floor-block kinds preserve their
  * winning material in a generated-only BlockEntity; extraction machines remain
- * outside this adapter. The indicator rocks (no modern multi-tile surface
- * decoration yet) remain deferred. The bedrock-indicator flower batch resolves
+ * outside this adapter. The indicator rocks place the deposit's vein material
+ * through the shared material-payload marker (the modern successor of the
+ * legacy {@code 32757} rock), and the bedrock-indicator flower batch resolves
  * each legacy FlowersA/B metadata pair to a stable generated-only plant and
  * continues the winner's placement RNG into the three legacy surface rings.
  * Since D092 the small-ore positions (muffin scatter + upward trails) place
@@ -158,10 +160,10 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
                     }
                 });
             });
-            if (placeIndicatorFlowers(winner, (flower, indicatorRocks) ->
+            if (placeIndicatorMarkers(winner, (flower, rockPayload) ->
                 BedrockIndicatorFlowerPlacement.place(
                     level, chunk, serverLevel.dimension(), flower,
-                    indicatorRocks, random
+                    rockPayload, random
                 )
             )) {
                 placed[0] = true;
@@ -180,20 +182,33 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
             : seaLevel;
     }
 
-    static boolean placeIndicatorFlowers(
+    static boolean placeIndicatorMarkers(
         BedrockOreDefinition winner,
-        IndicatorFlowerPlacer placer
+        IndicatorMarkerPlacer placer
     ) {
         return placer.place(
-            winner.indicatorFlower(), winner.indicatorRocks()
+            winner.indicatorFlower(), rockPayload(winner)
         ) > 0;
     }
 
+    /**
+     * Legacy {@code tRocks}: the rock half only exists when indicator rocks are
+     * enabled and the deposit's vein material has a modern carrier form, so an
+     * unsupported payload reproduces legacy {@code tRocks == false} exactly
+     * (no arbitration roll, flowers only).
+     */
+    static Optional<MaterialId> rockPayload(BedrockOreDefinition winner) {
+        return winner.indicatorRocks()
+            && StoneLayerIndicatorRockDrops.supports(winner.primaryMaterial())
+            ? Optional.of(winner.primaryMaterial())
+            : Optional.empty();
+    }
+
     @FunctionalInterface
-    interface IndicatorFlowerPlacer {
+    interface IndicatorMarkerPlacer {
         int place(
             BedrockOreDefinition.IndicatorFlower flower,
-            boolean indicatorRocks
+            Optional<MaterialId> rockPayload
         );
     }
 

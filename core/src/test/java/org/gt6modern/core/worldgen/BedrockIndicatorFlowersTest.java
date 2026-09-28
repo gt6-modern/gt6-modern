@@ -81,7 +81,7 @@ class BedrockIndicatorFlowersTest {
 
         RecordingAccess access = new RecordingAccess(true, true);
         winners.forEach(definition -> BedrockIndicatorFlowerPlacementPlanner.place(
-            definition.indicatorFlower(), false, access, 0, 0, 320, 62,
+            definition.indicatorFlower(), java.util.Optional.empty(), access, 0, 0, 320, 62,
             bound -> 0
         ));
 
@@ -145,6 +145,16 @@ class BedrockIndicatorFlowersTest {
         @Override
         public void place(BedrockIndicatorFlower flower, int x, int y, int z) {
             placed.add(flower.blockId() + "@" + x + "," + y + "," + z);
+        }
+
+        @Override
+        public boolean rockSurfaceSupported(int x, int y, int z) {
+            return false;
+        }
+
+        @Override
+        public boolean placeRock(MaterialId payload, int x, int y, int z) {
+            throw new AssertionError("rock branch must stay disabled without a payload");
         }
     }
 }
