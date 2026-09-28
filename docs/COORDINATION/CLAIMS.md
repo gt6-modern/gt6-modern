@@ -49,6 +49,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-F07 无歧义材料拆包检查点 | codex-root-survival-recipes | agent/codex/p12-f07-material-unpacking | ACTIVE | 2026-09-08 | — | — | a626b4c8 / [PR #195](https://github.com/gt6-modern/gt6-modern/pull/195) OPEN 待外部审核；7 条无歧义 1→Y、保留 38 条 X→Y；远端 test/build 通过；raw 变体与完整工具获取链未闭合，不宣告 F07/F09 完成 |
 | Issue #189 / Survival M1 重启验证契约 | codex-root-survival-quality | agent/codex/issue-189-restart-contract | ACTIVE | 2026-09-08 | — | — | a8cc5d56 / [PR #197](https://github.com/gt6-modern/gt6-modern/pull/197) OPEN 待外部审核；Shell/test/build 与真实 restart07 通过，铜 21/128 保存后自然完成且精确产物；无重启后注能，未改生产引擎/配方 |
 
+## 2026-09-23 E09 builder wand 切片
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-E09 S6 builder wand 多方块修补工具 | impl-e09s6 (AgentTeams) | agent/captain/e09-s6-builder-wand | ACTIVE | 2026-09-23 | — | — | worktree .wt/e09s6；core BuilderWandPlan（TDD 10 例）+ neoforge BuilderWandItem/BuilderWandRepair + D153（Thaumcraft INode 不移植、逐格证据计划对象、BlockMetaType 同族→gt6modern form 家族映射）；全量 wslc 门禁因宿主 WSL 服务 E_ACCESSDENIED 阻塞，本地已提交；验证未跑，不宣称绿，不 push PR |
+
 1. **只认领固定能力包**：Phase 12 新认领必须使用 `docs/PLANS/PHASE12-capability-packages.md` 的 `P12-*` ID。在表中追加一行（能力包 + 分支 + agent 标识 + 日期），commit 并 push；若远端已有他人认领同包，后来者让位。
 2. **限制并行写入面**：全仓同时最多 3 个 Phase 12 能力包为 `ACTIVE`，每包只有一个写入 owner、一个最终任务分支和一个 Ready PR。包内子 agent 的旧版核对、测试设计、审查、修复、文件/key 分片不是新项目任务，不追加认领行，不单独建立最终 PR。
 3. **完成后更新**：同一行更新状态（`ACTIVE` → `DONE`/`ABANDONED`）+ 提交号和 PR；只有整包验收进入 `main` 后，能力包计划中的状态才能改为 `COMPLETE_ON_MAIN`。开放 PR、纯审计和目录骨架只能记为证据。
