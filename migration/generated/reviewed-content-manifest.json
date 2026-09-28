@@ -21,12 +21,12 @@
   "formVariantCount": 100,
   "recipeCount": 4,
   "oreProfileCount": 8,
-  "fluidRecipeCount": 246,
+  "fluidRecipeCount": 253,
   "generalizedRecipeCount": 39,
   "universalRecipeCount": 375,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "df34fd3563212d9d08c01c1a1332471c43694e0e0c56deb23c43462594557312",
+  "payloadDigest": "c2b7336c77f27d983bf8ec8aead44ccf69e5268ca88638e42bb667279133490a",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],

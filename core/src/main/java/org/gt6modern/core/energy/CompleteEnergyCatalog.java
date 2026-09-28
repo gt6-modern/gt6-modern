@@ -1,13 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.energy;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Base64;
+import org.gt6modern.core.catalog.TsvCatalogLoader;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -19,6 +13,8 @@ import java.util.Optional;
 public final class CompleteEnergyCatalog {
     public static final String RESOURCE =
         "/org/gt6modern/core/energy/generated/energy-family-catalog.tsv";
+    private static final String HEADER = "schemaVersion\t1";
+    private static final int FIELD_COUNT = 10;
 
     private final List<EnergyFamilyDefinition> entries;
     private final Map<EnergyTypeId, EnergyFamilyDefinition> byId;
@@ -34,39 +30,35 @@ public final class CompleteEnergyCatalog {
         byId = Collections.unmodifiableMap(values);
     }
 
+    /** ISSUE-173: memoized like the other generated catalogs (the TSV is parsed once). */
     public static CompleteEnergyCatalog loadDefault() {
-        InputStream input = CompleteEnergyCatalog.class.getResourceAsStream(RESOURCE);
-        if (input == null) throw new IllegalStateException("Missing energy catalog: " + RESOURCE);
-        List<EnergyFamilyDefinition> values = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-            input, StandardCharsets.UTF_8
-        ))) {
-            if (!"schemaVersion\t1".equals(reader.readLine())) {
-                throw new IllegalStateException("Unsupported energy catalog header");
-            }
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.isBlank()) continue;
-                String[] fields = line.split("\\t", -1);
-                if (fields.length != 10) {
-                    throw new IllegalStateException("Malformed energy catalog row: " + fields.length);
-                }
-                values.add(new EnergyFamilyDefinition(
-                    EnergyTypeId.parse(decode(fields[0])), decode(fields[1]),
-                    EnergySizeMeaning.valueOf(decode(fields[2])),
-                    EnergyAmountMeaning.valueOf(decode(fields[3])),
-                    Boolean.parseBoolean(decode(fields[4])),
-                    Boolean.parseBoolean(decode(fields[5])),
-                    Boolean.parseBoolean(decode(fields[6])),
-                    Boolean.parseBoolean(decode(fields[7])),
-                    Boolean.parseBoolean(decode(fields[8])),
-                    Integer.parseInt(decode(fields[9]))
-                ));
-            }
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot read energy catalog", exception);
-        }
+        return DefaultHolder.INSTANCE;
+    }
+
+    private static final class DefaultHolder {
+        private static final CompleteEnergyCatalog INSTANCE = loadFromResource();
+    }
+
+    private static CompleteEnergyCatalog loadFromResource() {
+        List<EnergyFamilyDefinition> values = TsvCatalogLoader.loadRows(
+            CompleteEnergyCatalog.class, RESOURCE, HEADER, FIELD_COUNT, CompleteEnergyCatalog::parse
+        );
         return new CompleteEnergyCatalog(values);
+    }
+
+    private static EnergyFamilyDefinition parse(String[] f) {
+        return new EnergyFamilyDefinition(
+            EnergyTypeId.parse(TsvCatalogLoader.decode(f[0])),
+            TsvCatalogLoader.decode(f[1]),
+            EnergySizeMeaning.valueOf(TsvCatalogLoader.decode(f[2])),
+            EnergyAmountMeaning.valueOf(TsvCatalogLoader.decode(f[3])),
+            Boolean.parseBoolean(TsvCatalogLoader.decode(f[4])),
+            Boolean.parseBoolean(TsvCatalogLoader.decode(f[5])),
+            Boolean.parseBoolean(TsvCatalogLoader.decode(f[6])),
+            Boolean.parseBoolean(TsvCatalogLoader.decode(f[7])),
+            Boolean.parseBoolean(TsvCatalogLoader.decode(f[8])),
+            Integer.parseInt(TsvCatalogLoader.decode(f[9]))
+        );
     }
 
     public List<EnergyFamilyDefinition> entries() {
@@ -79,9 +71,5 @@ public final class CompleteEnergyCatalog {
 
     public EnergyFamilyDefinition require(EnergyTypeId id) {
         return get(id).orElseThrow(() -> new IllegalArgumentException("Unknown energy family: " + id));
-    }
-
-    private static String decode(String value) {
-        return new String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8);
     }
 }

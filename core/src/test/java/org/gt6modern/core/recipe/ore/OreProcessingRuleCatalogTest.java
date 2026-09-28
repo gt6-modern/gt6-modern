@@ -291,26 +291,7 @@ class OreProcessingRuleCatalogTest {
     @Test
     void sluiceKeepsEightOrderedByproductSlotsAndMainMaterialFallbacks() {
         List<ProcessingRecipe> recipes = expand(PROFILES);
-        // Legacy FL.waters (FL.java L689): every Sluice row exists once per water family.
-        for (String water : List.of(
-            "minecraft_water", "gt6modern_potion_mineralwater",
-            "gt6modern_distilled_water", "gt6modern_spectral_dew"
-        )) {
-            assertTrue(
-                recipes.stream().anyMatch(recipe -> recipe.id().equals(
-                    RecipeId.gt6Modern("sluice/copper_crushed_" + water)
-                )),
-                water
-            );
-            assertTrue(
-                recipes.stream().anyMatch(recipe -> recipe.id().equals(
-                    RecipeId.gt6Modern("sluice/copper_crushed_tiny_" + water)
-                )),
-                water
-            );
-        }
-        ProcessingRecipe normal =
-            require(recipes, "sluice/copper_crushed_minecraft_water");
+        ProcessingRecipe normal = require(recipes, "sluice/copper_crushed_minecraft_water");
         assertEquals(StarterRecipeMaps.SLUICE, normal.recipeMapId());
         assertEquals(144, normal.durationTicks());
         assertEquals(
@@ -339,8 +320,7 @@ class OreProcessingRuleCatalogTest {
             normal.fluidOutputs()
         );
 
-        ProcessingRecipe tiny =
-            require(recipes, "sluice/copper_crushed_tiny_minecraft_water");
+        ProcessingRecipe tiny = require(recipes, "sluice/copper_crushed_tiny_minecraft_water");
         assertEquals(16, tiny.durationTicks());
         assertTrue(outputCounts(tiny).stream().allMatch(count -> count == 1));
         assertEquals(List.of(new FluidVolume(StarterFluids.WATER, 100)), tiny.fluidInputs());
@@ -348,6 +328,22 @@ class OreProcessingRuleCatalogTest {
             List.of(new FluidVolume(FluidId.gt6Modern("sluicejuice"), 100)),
             tiny.fluidOutputs()
         );
+
+        // The Sluice accepts every member of the legacy water family with
+        // identical products (legacy Loader_Recipes_Ores FL.waters() loop).
+        for (FluidId water : List.of(
+            StarterFluids.WATER,
+            FluidId.gt6Modern("potion_mineralwater"),
+            StarterFluids.DISTILLED_WATER,
+            FluidId.gt6Modern("spectral_dew")
+        )) {
+            String suffix = "_" + water.value().namespace() + '_' + water.value().path();
+            ProcessingRecipe family = require(recipes, "sluice/copper_crushed" + suffix);
+            assertEquals(List.of(new FluidVolume(water, 900)), family.fluidInputs());
+            assertEquals(outputMaterials(normal), outputMaterials(family));
+            assertEquals(outputForms(normal), outputForms(family));
+            assertEquals(outputCounts(normal), outputCounts(family));
+        }
 
         OreProcessingProfile copper = profile("copper");
         List<MaterialId> swapped = new ArrayList<>(copper.byproducts());

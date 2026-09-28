@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.worldgen;
 
+import java.util.Optional;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
@@ -11,14 +12,17 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.BedrockIndicatorFlower;
 import org.gt6modern.core.worldgen.BedrockIndicatorFlowerPlacementPlanner;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
 import org.gt6modern.core.worldgen.NetherWorldgenSemantics;
 import org.gt6modern.neoforge.block.BedrockIndicatorFlowerBlock;
+import org.gt6modern.neoforge.block.StoneLayerIndicatorRockBlockEntity;
 import org.gt6modern.neoforge.registration.BedrockIndicatorFlowerBlocks;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
 
-/** Minecraft host/safety adapter for the pure indicator-flower planner. */
+/** Minecraft host/safety adapter for the pure bedrock indicator-marker planner. */
 final class BedrockIndicatorFlowerPlacement {
     private BedrockIndicatorFlowerPlacement() {
     }
@@ -28,13 +32,13 @@ final class BedrockIndicatorFlowerPlacement {
         ChunkPos chunk,
         ResourceKey<Level> dimension,
         BedrockOreDefinition.IndicatorFlower flower,
-        boolean indicatorRocks,
+        Optional<MaterialId> rockPayload,
         Random random
     ) {
         BlockPos.MutableBlockPos position = new BlockPos.MutableBlockPos();
         return BedrockIndicatorFlowerPlacementPlanner.place(
             flower,
-            indicatorRocks,
+            rockPayload,
             new BedrockIndicatorFlowerPlacementPlanner.Access() {
                 @Override
                 public boolean writableColumn(int x, int z) {
@@ -115,6 +119,42 @@ final class BedrockIndicatorFlowerPlacement {
                             Block.UPDATE_CLIENTS
                         );
                     }
+                }
+
+                @Override
+                public boolean rockSurfaceSupported(int x, int y, int z) {
+                    position.set(x, y, z);
+                    // Same modern successor vocabulary the large-vein indicator
+                    // lane uses for the legacy grass/ground/sand/rock contact.
+                    return LargeOreVeinIndicators.eligibleGround(level.getBlockState(position));
+                }
+
+                @Override
+                public boolean placeRock(MaterialId payload, int x, int y, int z) {
+                    position.set(x, y, z);
+                    return StoneLayerIndicatorRockPlacement.placeInitialized(
+                        new StoneLayerIndicatorRockPlacement.WorldAccess() {
+                            @Override
+                            public BlockState blockState() {
+                                return level.getBlockState(position);
+                            }
+
+                            @Override
+                            public boolean setBlock(BlockState state) {
+                                return level.ensureCanWrite(position)
+                                    && level.setBlock(position, state, Block.UPDATE_CLIENTS);
+                            }
+
+                            @Override
+                            public StoneLayerIndicatorRockBlockEntity blockEntity() {
+                                return level.getBlockEntity(position)
+                                    instanceof StoneLayerIndicatorRockBlockEntity rock
+                                    ? rock : null;
+                            }
+                        },
+                        Gt6Blocks.STONE_LAYER_INDICATOR_ROCK.get().defaultBlockState(),
+                        payload
+                    );
                 }
             },
             chunk.getMinBlockX(),

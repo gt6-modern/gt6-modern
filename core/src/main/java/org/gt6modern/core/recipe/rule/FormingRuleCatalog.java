@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.EnergyRequirement;
@@ -16,6 +17,7 @@ import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeFlags;
 import org.gt6modern.core.recipe.RecipeId;
 import org.gt6modern.core.recipe.RecipeIngredient;
+import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
@@ -29,6 +31,9 @@ public final class FormingRuleCatalog {
     public static final String LEGACY_COMMIT = "3703e40308c8c030763fd6297dea8b210d2a77b1";
     private static final NamespacedId MATERIAL_COMPONENT =
         NamespacedId.parse("gt6modern:material_id");
+    /** Every rolling row is a guaranteed output; one shared instance replaces one list per recipe. */
+    private static final List<Integer> CHANCES_FULL = List.of(10000);
+    private static final RecipeFlags ROLLING_FLAGS = new RecipeFlags(false, true, true);
 
     // L262–284: every rolling pair has both the quality-scaled and easy-workable branch.
     // Explicit amounts are from pinned OP.java, not inferred from an item name.
@@ -54,7 +59,8 @@ public final class FormingRuleCatalog {
         private static List<UniversalProcessingRecipe> expand() {
             var catalog = CompleteContentCatalog.loadDefault();
             var profiles = RuleMaterialProfiles.all();
-            List<UniversalProcessingRecipe> result = new ArrayList<>(rollingMill(catalog, profiles.values()));
+            var result = new Canonicalizer.Sink();
+            rollingMill(catalog, profiles.values()).forEach(result::add);
             for (var source : AnvilRuleDefinitions.all()) {
                 for (var profile : profiles.values()) {
                     source.template().expand(profile, CatalogRecipeFormResolver::resolveInputSelector,
@@ -125,7 +131,140 @@ public final class FormingRuleCatalog {
                         .ifPresent(result::add);
                 }
             }
-            return List.copyOf(result);
+            return result.snapshot();
+        }
+    }
+
+    /**
+     * Structural slimming of the material-expanded snapshot. Expansion produces millions of
+     * equal immutable value objects (identifiers, component maps, item stacks, chance lists);
+     * replacing each with one shared canonical instance retains identical {@code equals}
+     * semantics while cutting retained memory by roughly an order of magnitude. No observable
+     * behavior changes: every type involved is an immutable record or unmodifiable collection
+     * with value-based {@code equals}/{@code hashCode}.
+     */
+    private static final class Canonicalizer {
+        private Canonicalizer() {
+        }
+
+        /**
+         * Collecting sink that canonicalizes each expanded recipe immediately, so the
+         * redundant per-recipe value objects become garbage right away instead of the
+         * whole unreduced graph staying live until a post-expansion pass.
+         */
+        private static final class Sink {
+            private final Pools pools = new Pools();
+            private final List<UniversalProcessingRecipe> recipes = new ArrayList<>();
+
+            void add(UniversalProcessingRecipe recipe) {
+                recipes.add(pools.recipe(recipe));
+            }
+
+            void addAll(Collection<? extends UniversalProcessingRecipe> additional) {
+                for (var recipe : additional) {
+                    add(recipe);
+                }
+            }
+
+            List<UniversalProcessingRecipe> snapshot() {
+                return List.copyOf(recipes);
+            }
+        }
+
+        private static final class Pools {
+            private final java.util.Map<NamespacedId, NamespacedId> ids = new java.util.HashMap<>();
+            private final java.util.Map<Map<NamespacedId, String>, Map<NamespacedId, String>> componentMaps
+                = new java.util.HashMap<>();
+            private final java.util.Map<RecipeId, RecipeId> recipeIds = new java.util.HashMap<>();
+            private final java.util.Map<RecipeMapId, RecipeMapId> recipeMapIds = new java.util.HashMap<>();
+            private final java.util.Map<RecipeItemSelector, RecipeItemSelector> selectors = new java.util.HashMap<>();
+            private final java.util.Map<RecipeIngredient, RecipeIngredient> ingredients = new java.util.HashMap<>();
+            private final java.util.Map<RecipeItemStack, RecipeItemStack> stacks = new java.util.HashMap<>();
+            private final java.util.Map<RecipeComponentPatch, RecipeComponentPatch> patches = new java.util.HashMap<>();
+            private final java.util.Map<List<Integer>, List<Integer>> chanceLists = new java.util.HashMap<>();
+            private final java.util.Map<List<?>, List<?>> lists = new java.util.HashMap<>();
+            private final java.util.Map<FluidVolume, FluidVolume> fluidVolumes = new java.util.HashMap<>();
+            private final java.util.Map<EnergyRequirement, EnergyRequirement> energies = new java.util.HashMap<>();
+            private final java.util.Map<RecipeFlags, RecipeFlags> flags = new java.util.HashMap<>();
+
+            private NamespacedId id(NamespacedId value) {
+                return canonical(ids, value);
+            }
+
+            private Map<NamespacedId, String> components(Map<NamespacedId, String> value) {
+                return canonical(componentMaps, value);
+            }
+
+            private RecipeItemSelector selector(RecipeItemSelector value) {
+                if (value instanceof RecipeItemSelector.Item item) {
+                    value = new RecipeItemSelector.Item(id(item.itemId()), components(item.components()),
+                        item.legacyNbt());
+                } else if (value instanceof RecipeItemSelector.Tag tag) {
+                    value = new RecipeItemSelector.Tag(id(tag.tagId()), components(tag.components()),
+                        tag.legacyNbt());
+                }
+                return canonical(selectors, value);
+            }
+
+            private RecipeItemStack stack(RecipeItemStack value) {
+                value = new RecipeItemStack(id(value.itemId()), value.itemCount(), value.tags(),
+                    components(value.components()), patch(value.componentPatch()), value.materialForm());
+                return canonical(stacks, value);
+            }
+
+            private RecipeComponentPatch patch(RecipeComponentPatch value) {
+                if (value.added().isEmpty() && value.removed().isEmpty()) {
+                    return canonical(patches, value);
+                }
+                if (value.removed().isEmpty()) {
+                    value = new RecipeComponentPatch(components(value.added()), value.removed());
+                } else {
+                    value = new RecipeComponentPatch(components(value.added()),
+                        canonical(removed, value.removed()));
+                }
+                return canonical(patches, value);
+            }
+
+            private final java.util.Map<java.util.Set<NamespacedId>, java.util.Set<NamespacedId>> removed
+                = new java.util.HashMap<>();
+
+            private static <T> T canonical(java.util.Map<T, T> pool, T value) {
+                T existing = pool.putIfAbsent(value, value);
+                return existing == null ? value : existing;
+            }
+
+            @SuppressWarnings("unchecked")
+            private <E> List<E> list(List<E> value) {
+                return (List<E>) canonical(lists, List.copyOf(value));
+            }
+
+            UniversalProcessingRecipe recipe(UniversalProcessingRecipe value) {
+                List<RecipeIngredient> itemInputs = value.itemInputs().isEmpty()
+                    ? value.itemInputs() : list(value.itemInputs().stream().map(this::ingredient).toList());
+                List<RecipeItemStack> itemOutputs = value.itemOutputs().isEmpty()
+                    ? value.itemOutputs() : list(value.itemOutputs().stream().map(this::stack).toList());
+                List<Integer> outputChances = value.outputChances().isEmpty()
+                    ? value.outputChances() : canonical(chanceLists, List.copyOf(value.outputChances()));
+                List<FluidVolume> fluidInputs = value.fluidInputs().isEmpty()
+                    ? value.fluidInputs() : list(value.fluidInputs().stream().map(this::fluid).toList());
+                List<FluidVolume> fluidOutputs = value.fluidOutputs().isEmpty()
+                    ? value.fluidOutputs() : list(value.fluidOutputs().stream().map(this::fluid).toList());
+                return new UniversalProcessingRecipe(
+                    canonical(recipeIds, new RecipeId(id(value.id().value()))),
+                    canonical(recipeMapIds, value.recipeMapId()), itemInputs, itemOutputs, outputChances,
+                    fluidInputs, fluidOutputs, value.durationTicks(), canonical(energies, value.energy()),
+                    value.specialValue(), canonical(flags, value.flags()), value.selector(),
+                    value.energyProfile());
+            }
+
+            private FluidVolume fluid(FluidVolume value) {
+                return canonical(fluidVolumes, value);
+            }
+
+            private RecipeIngredient ingredient(RecipeIngredient value) {
+                return canonical(ingredients, new RecipeIngredient(selector(value.selector()),
+                    value.itemCount(), value.returnContainer()));
+            }
         }
     }
 
@@ -164,9 +303,9 @@ public final class FormingRuleCatalog {
                             formItem(pair.input()), component), 1)),
                         List.of(new RecipeItemStack(formItem(pair.output()), 1, Set.of(), component,
                             new RecipeComponentPatch(component, Set.of()), Optional.empty())),
-                        List.of(10000), List.of(), List.of(), ticks,
+                        CHANCES_FULL, List.of(), List.of(), ticks,
                         new EnergyRequirement(StarterEnergyTypes.KINETIC_ROTATION, 16),
-                        0, new RecipeFlags(false, true, true)
+                        0, ROLLING_FLAGS
                     ));
                 }
             }
