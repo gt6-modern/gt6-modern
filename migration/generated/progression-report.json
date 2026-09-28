@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 710,
-  "progressionModeledRecipeTotal": 665,
+  "migratedRecipeTotal": 717,
+  "progressionModeledRecipeTotal": 672,
   "runtimeCarrierCount": 1,
   "runtimeRuleCount": 45,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 661,
+  "unreachableRecipeCount": 668,
   "progressionUnmodeledRuntimeRuleCount": 45,
   "assumptions": {
     "initialItems": {
@@ -30,8 +30,8 @@
     }
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 658,
-    "unreachable-producers": 512
+    "no-producer": 660,
+    "unreachable-producers": 517
   },
   "deadEndCount": 5,
   "cycleCount": 2,
@@ -134,6 +134,11 @@
           "input": "fluid:gt6modern:hydrogen",
           "status": "unreachable-producers",
           "producerRecipes": [
+            "electrolyzer/distilled_water",
+            "electrolyzer/potion_mineralwater",
+            "electrolyzer/spectral_dew",
+            "electrolyzer/water",
+            "electrolyzer/watergeothermal",
             "steam_cracking/butane",
             "steam_cracking/propane"
           ]
@@ -155,6 +160,11 @@
           "input": "fluid:gt6modern:hydrogen",
           "status": "unreachable-producers",
           "producerRecipes": [
+            "electrolyzer/distilled_water",
+            "electrolyzer/potion_mineralwater",
+            "electrolyzer/spectral_dew",
+            "electrolyzer/water",
+            "electrolyzer/watergeothermal",
             "steam_cracking/butane",
             "steam_cracking/propane"
           ]
@@ -394,8 +404,16 @@
         },
         {
           "input": "fluid:gt6modern:oxygen",
-          "status": "no-producer",
-          "producerRecipes": []
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "electrolyzer/distilled_water",
+            "electrolyzer/heavy_water",
+            "electrolyzer/potion_mineralwater",
+            "electrolyzer/spectral_dew",
+            "electrolyzer/tritiated_water",
+            "electrolyzer/water",
+            "electrolyzer/watergeothermal"
+          ]
         }
       ]
     },
@@ -463,6 +481,125 @@
           "input": "fluid:gt6modern:uranium_hexafluoride",
           "status": "no-producer",
           "producerRecipes": []
+        }
+      ]
+    },
+    "electrolyzer/distilled_water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:distilled_water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "autoclave/bauxite_koh_dust",
+            "autoclave/bauxite_koh_dust_double",
+            "autoclave/bauxite_koh_small_dust",
+            "autoclave/bauxite_koh_small_dust_double",
+            "autoclave/bauxite_koh_tiny_dust",
+            "autoclave/bauxite_koh_tiny_dust_double",
+            "autoclave/bauxite_sodium_hydroxide_dust",
+            "autoclave/bauxite_sodium_hydroxide_dust_double",
+            "autoclave/bauxite_sodium_hydroxide_small_dust",
+            "autoclave/bauxite_sodium_hydroxide_small_dust_double",
+            "autoclave/bauxite_sodium_hydroxide_tiny_dust",
+            "autoclave/bauxite_sodium_hydroxide_tiny_dust_double",
+            "distillery/f05_food_l566",
+            "drying/f05_food_l658",
+            "drying/potion_mineralwater",
+            "drying/spectral_dew",
+            "drying/watergeothermal"
+          ]
+        }
+      ]
+    },
+    "electrolyzer/watergeothermal": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L313",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:watergeothermal",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "electrolyzer/heavy_water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L318",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:heavy_water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "centrifuge/semiheavy_water",
+            "centrifuge/watergeothermal"
+          ]
+        }
+      ]
+    },
+    "electrolyzer/tritiated_water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L319",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:tritiated_water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "centrifuge/heavy_water",
+            "centrifuge/semiheavy_water",
+            "centrifuge/watergeothermal"
+          ]
+        }
+      ]
+    },
+    "electrolyzer/potion_mineralwater": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:potion_mineralwater",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "electrolyzer/spectral_dew": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
+      "blockingInputs": [
+        {
+          "input": "fluid:gt6modern:spectral_dew",
+          "status": "no-producer",
+          "producerRecipes": []
+        }
+      ]
+    },
+    "electrolyzer/water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
+      "blockingInputs": [
+        {
+          "input": "fluid:minecraft:water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "melter/f05_food_l707",
+            "smelter/f05_food_l717"
+          ]
         }
       ]
     },

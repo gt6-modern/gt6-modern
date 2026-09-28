@@ -175,6 +175,11 @@ public class MachineBlock extends BaseEntityBlock {
         // Portals are signal sources only while paired-and-receiving; the
         // committed relay values are zero otherwise, so a constant source
         // declaration keeps the neighbour update graph stable.
+        // P12-E08 S2 parity fix: legacy sensor blocks are always signal sources
+        // (the GT block base class reports isSignalSource for every
+        // MultiTileEntity, including MultiTileEntitySensor), so the neighbour
+        // update graph receives correct notifications from the weak redstone.
+        if (isSensor()) return true;
         return isPortal() || super.isSignalSource(state);
     }
 

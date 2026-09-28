@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.machine;
 
+import org.gt6modern.core.catalog.TsvCatalogLoader;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -70,31 +70,9 @@ public final class MachineCatalog implements MachineEnergyCatalogView {
     }
 
     private static MachineCatalog parseResource() {
-        InputStream input = MachineCatalog.class.getResourceAsStream(RESOURCE);
-        if (input == null) {
-            throw new IllegalStateException("Missing machine catalog: " + RESOURCE);
-        }
-        List<MachineCatalogEntry> values = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-            input, StandardCharsets.UTF_8
-        ))) {
-            if (!"schemaVersion	1".equals(reader.readLine())) {
-                throw new IllegalStateException("Unsupported machine catalog header");
-            }
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.isBlank()) continue;
-                String[] fields = line.split("\t", -1);
-                if (fields.length != 40) {
-                    throw new IllegalStateException(
-                        "Malformed machine catalog row (" + fields.length + " fields)"
-                    );
-                }
-                values.add(parse(fields));
-            }
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot read machine catalog", exception);
-        }
+        List<MachineCatalogEntry> values = TsvCatalogLoader.loadRows(
+            MachineCatalog.class, RESOURCE, "schemaVersion\t1", 40, MachineCatalog::parse
+        );
         return new MachineCatalog(values);
     }
 
@@ -165,8 +143,6 @@ public final class MachineCatalog implements MachineEnergyCatalogView {
     }
 
     private static String decode(String field) {
-        return field.equals("-") ? "" : new String(
-            Base64.getUrlDecoder().decode(field), StandardCharsets.UTF_8
-        );
+        return TsvCatalogLoader.decode(field);
     }
 }

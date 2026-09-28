@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -11,6 +12,7 @@ import com.google.gson.JsonParser;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import net.minecraft.resources.ResourceLocation;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.List;
@@ -29,6 +31,9 @@ import org.junit.jupiter.api.Test;
  * D008 self-drop loot tables stay intact underneath.
  */
 class SmallOreDropLootResourcesTest {
+    /** D139 carrier namespace: {@code stone_layer_<host>__<material>[_small]_ore}. */
+    private static final String STONE_LAYER_PREFIX = "stone_layer_";
+
     private static JsonObject readResource(String path) throws Exception {
         try (InputStream input = SmallOreDropLootResourcesTest.class
             .getResourceAsStream(path)) {
@@ -129,5 +134,49 @@ class SmallOreDropLootResourcesTest {
                     () -> "host dust missing from registration: " + hostDust);
             }
         }
+    }
+
+    /**
+     * D147 exclusion (DECISIONS.md D147 / L508: "Stone-layer small carriers
+     * keep the D139 self-drop policy"): D139's {@code stone_layer_*} carriers
+     * must never enter this drop lane, otherwise the completed 5,160-carrier
+     * G04 package would silently lose its identity-preserving self-drop and
+     * start dropping crushed material. The family surface that feeds the
+     * carrier map, the resulting carrier map, and the one-to-one mapping
+     * between them are asserted separately so each guard can fail on its own.
+     */
+    @Test
+    void stoneLayerCarriersNeverEnterTheCarrierMap() {
+        List<ResourceLocation> leaked = new ArrayList<>();
+        for (ResourceLocation id : SmallOreCarriers.carriers().keySet()) {
+            if (id.getPath().startsWith(STONE_LAYER_PREFIX)) {
+                leaked.add(id);
+            }
+        }
+        assertTrue(leaked.isEmpty(),
+            () -> "D147 violation: D139 stone-layer carriers entered gt6modern:small_ore_drop "
+                + "and would lose their D139 self-drop: " + leaked);
+    }
+
+    @Test
+    void stoneLayerCarriersNeverEnterTheFamilySurface() {
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            for (ResourceLocation id : family.smallOreIds()) {
+                assertFalse(id.getPath().startsWith(STONE_LAYER_PREFIX),
+                    () -> "D147 violation: StarterOreBlockFamilies feeds the D139 stone-layer "
+                        + "carrier " + id + " into the small-ore drop lane");
+            }
+        }
+    }
+
+    @Test
+    void smallOreCarrierMapMirrorsTheFamilySurface() {
+        int familyIds = 0;
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            familyIds += family.smallOreIds().size();
+        }
+        assertEquals(familyIds, SmallOreCarriers.carriers().size(),
+            "the small-ore carrier map must mirror the family surface one-to-one; a mismatch "
+                + "means a candidate id was silently skipped instead of excluded by D147");
     }
 }
