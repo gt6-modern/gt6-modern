@@ -126,4 +126,22 @@ IDENTICAL conclusion covers all 13,853 files. The two screens used different
 censuses (the 14,089 figure counts the initial H02 commit `7db43e2f4`'s texture
 modifications; the manifest counts the full branch-vs-origin/main added set),
 and the manifest is the auditable per-file record.
+
+### Hash-basis correction (2026-09-27, PR #205 review round)
+
+The 2026-09-11 addendum above hashed the local working copies, which differ from
+the committed blobs for every `.mcmeta` file (`text=auto`: a CRLF checkout against
+LF in git), so all 262 mcmeta rows recorded working-copy bytes rather than the
+bytes that ship; the manifest's `legacy_path` column also carried the lowercased
+destination family instead of the pinned tree's exact casing, which affected
+11,490 rows. The manifest has been regenerated from the committed blobs and now
+self-verifies row by row (destination bytes re-derived per row — raw for `-text`
+files, CRLF→LF for index-lf files — and asserted against the `git ls-tree` blob
+SHA-1). The accurate tally is **IDENTICAL 13,838 /
+WHITESPACE_NORMALIZED_MCMETA 15 / project-original 0 / MODIFIED 0**, the new
+manifest aggregate SHA-256 is
+`24B60D905BDCFB5F243806B7A6076DE2F15A8B08CEEE98F2606CB88105D8F48D`, and
+`legacy_path` records the exact pinned-tree case. The per-file identity conclusion
+for the 13,838 binary/unchanged files is unaffected; only the mcmeta hash form and
+the recorded source casing changed.
  461999ca1 (docs(H02): upgrade D152/PARITY_MATRIX/report provenance wording to B1-closed)
