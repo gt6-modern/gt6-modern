@@ -1,3 +1,4 @@
 {
-  "type": "gt6modern:small_ore_drop"
+  "type": "gt6modern:small_ore_drop",
+  "conditions": []
 }

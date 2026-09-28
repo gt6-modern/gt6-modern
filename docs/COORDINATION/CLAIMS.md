@@ -20,7 +20,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-G02 完整Overworld矿脉勘探开采 | codex-ten-g02 | agent/codex/ten-g02 | DONE 4a6999d6（PR #199 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（源码与最终证据两阶段） | 完整 test build 1446 项零失败/错误/跳过（缓存归属见永久报告）；实际开采、配置消费、自然标记真实卸载重载/采收通过；两次169区块同种子审计一致；双datagen第二次written0；独立审查0C/0I。正式custom裁定已闭合为独立81/1，tree仍待其独立PR。PR等待外部审核，不是COMPLETE_ON_MAIN，禁止自行合并 |
 | P12-G04 完整岩层与转换矿 | codex-ten-g04 | agent/codex/ten-g04 | DONE c4cf94a8（PR #200 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（完整源码、世界与整合验证） | 123层、123inline、40接口83sites及5160矿石身份；11实际GameTests含全部5160生存开采通过，双driver66契约通过；两次169区块普通世界摘要一致、禁止目标0，自然样本真实卸载重载与单份掉落通过。精确整合代码版本test build1464项零失败/错误/跳过；后续仅4文档。独立审查0C/0I，含PR198依赖。等待外部审核，非COMPLETE_ON_MAIN，禁止自行合并 |
 | P12-G06 完整树木植物地表获取 | codex-ten-g06 | agent/codex/ten-g06 | DONE cd547b8e（PR #201 OPEN Ready、未合并） | 2026-09-08 | 2026-09-09 | 跨日（完整获取、重启与整合验证） | 九树种、树产品、九莓果身份含String、附株、树枝与16色Glowtus；普通地形获取、实际新进程重启、工具预算与schema边界通过。精确整合代码版本test build1477项零失败/错误/跳过，含15旧模型移除；后续仅报告。正式生成重复零写入、独立审查0C/0I，含已验证材料/工具状态依赖。等待外部审核，非COMPLETE_ON_MAIN，禁止自行合并 |
-| P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02 | ACTIVE | 2026-09-08 | — | — | Owner批准整包范围，见TEN-TASKS-2026-09-08；设计/接口→TDD→整包验证→外部PR审核；不得以阶段切片收口 |
+| P12-H02 完整材料形态资源呈现 | codex-ten-h02 | agent/codex/ten-h02-complete | READY | 2026-09-08 | 2026-09-09 | — | current-main R5：1564/1564 tests、正式生成、实际客户端与root终审完成；待外部PR审核，不包含另一 owner 的 #203；2026-09 rebuild：已同步 origin/main，代码层 main 赢、本 PR 收敛为纯 H02 资产+provenance 载体，泄漏脚本已清除 |
 | Issue #187 世界生成审计双实现契约 | codex-ten-issue187 | agent/codex/ten-issue187 | DONE 934f1c12（PR #198 OPEN Ready、未合并） | 2026-09-08 | 2026-09-08 | 同日（2 轮修后复审） | 42 项实际双 driver 契约通过，8 类变异有效捕获；focused 10 fresh、完整 test build 1432 项零失败（缓存归属见 PR 报告）；独立复审 0C/0I。无真实大世界采样；PR 等待外部审核，禁止自行合并 |
 
 ## 2026-09-18 E08 portal 中继切片
@@ -48,6 +48,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-E05 真实燃烧箱与锅炉供汽检查点 | codex-root-survival-machine | agent/codex/p12-e05-survival-steam | ACTIVE | 2026-09-08 | — | — | cbdf2544 / [PR #196](https://github.com/gt6-modern/gt6-modern/pull/196) OPEN 待外部审核；远端 test/build 与新增 3 项 GameTest 通过，旧屋顶失败基线已复现；煤水蓄压加工批次，非持续供能/完整获取链；整包 PARTIAL |
 | P12-F07 无歧义材料拆包检查点 | codex-root-survival-recipes | agent/codex/p12-f07-material-unpacking | ACTIVE | 2026-09-08 | — | — | a626b4c8 / [PR #195](https://github.com/gt6-modern/gt6-modern/pull/195) OPEN 待外部审核；7 条无歧义 1→Y、保留 38 条 X→Y；远端 test/build 通过；raw 变体与完整工具获取链未闭合，不宣告 F07/F09 完成 |
 | Issue #189 / Survival M1 重启验证契约 | codex-root-survival-quality | agent/codex/issue-189-restart-contract | ACTIVE | 2026-09-08 | — | — | a8cc5d56 / [PR #197](https://github.com/gt6-modern/gt6-modern/pull/197) OPEN 待外部审核；Shell/test/build 与真实 restart07 通过，铜 21/128 保存后自然完成且精确产物；无重启后注能，未改生产引擎/配方 |
+
+## 2026-09-23 E09 builder wand 切片
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-E09 S6 builder wand 多方块修补工具 | impl-e09s6 (AgentTeams) | agent/captain/e09-s6-builder-wand | ACTIVE | 2026-09-23 | — | — | worktree .wt/e09s6；core BuilderWandPlan（TDD 10 例）+ neoforge BuilderWandItem/BuilderWandRepair + D153（Thaumcraft INode 不移植、逐格证据计划对象、BlockMetaType 同族→gt6modern form 家族映射）；全量 wslc 门禁因宿主 WSL 服务 E_ACCESSDENIED 阻塞，本地已提交；验证未跑，不宣称绿，不 push PR |
 
 1. **只认领固定能力包**：Phase 12 新认领必须使用 `docs/PLANS/PHASE12-capability-packages.md` 的 `P12-*` ID。在表中追加一行（能力包 + 分支 + agent 标识 + 日期），commit 并 push；若远端已有他人认领同包，后来者让位。
 2. **限制并行写入面**：全仓同时最多 3 个 Phase 12 能力包为 `ACTIVE`，每包只有一个写入 owner、一个最终任务分支和一个 Ready PR。包内子 agent 的旧版核对、测试设计、审查、修复、文件/key 分片不是新项目任务，不追加认领行，不单独建立最终 PR。
