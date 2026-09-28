@@ -81,6 +81,7 @@ class OreProcessingRecipeChainTest {
             assertPresent("crusher/" + material + "_ore");
             assertPresent("shredder/" + material + "_crushed");
             assertPresent("sluice/" + material + "_crushed_minecraft_water");
+            assertPresent("sluice/" + material + "_crushed_tiny_minecraft_water");
             assertPresent("centrifuge/" + material + "_crushed_purified");
         }
 
