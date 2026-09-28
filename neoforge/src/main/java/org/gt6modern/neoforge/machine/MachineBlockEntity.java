@@ -334,9 +334,15 @@ public final class MachineBlockEntity extends BlockEntity {
     /** P12-E08 S2: server-authoritative empty-hand interaction: cycle the sensor mode. */
     public boolean cycleSensorModeByPlayer() {
         if (sensor == null) return false;
+        int previousRedstone = sensor.state().redstone();
         sensor.state().cycleMode();
         setChanged();
-        if (getLevel() != null && !getLevel().isClientSide) {
+        // Legacy screwdriver cycling only calls causeBlockUpdate() when the
+        // emitted level actually dropped (MultiTileEntitySensorTE L238); that
+        // call is the full neighbour notification, not just the comparator one.
+        if (getLevel() != null && !getLevel().isClientSide
+            && sensor.state().redstone() != previousRedstone) {
+            getLevel().updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
             getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
         }
         return true;
@@ -524,9 +530,14 @@ public final class MachineBlockEntity extends BlockEntity {
         }
         if (sensor != null) {
             // P12-E08 S2: sample the neighbour on the connection side; block
-            // updates fire only when the derived redstone level changes.
+            // updates fire only when the derived redstone level changes
+            // (legacy MultiTileEntitySensorTE L154-157 calls causeBlockUpdate,
+            // i.e. notifyBlocksOfNeighborChange plus the comparator update, so
+            // consumers re-read the weak redstone instead of keeping the old
+            // level until an unrelated block update happens).
             if (sensor.tick(level, getBlockPos(), facing())) {
                 setChanged();
+                level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
                 level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
             }
             return;
