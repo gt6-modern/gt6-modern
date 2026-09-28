@@ -159,7 +159,7 @@ P12-G04 的 `StoneLayerIndicatorRocks`（石层指示石，主世界+下界 10 �
 
 ### 9.3 决策草案（细节写入 **D156**）
 - **(a) 能量**：沿用 **RU 1:1**、每次 **32,768**、capacity 40,000、包 1024/2048/4096、`>40000` 拒收（数字是 RU 原生量，不换算）。
-- **(b) 产出形态**：复用该材料的现代 **`ore_raw`** 形态（`form_ore_raw` + `MATERIAL_ID`），验收断言「产出材料 == 采样材料」；维度/石型选宿主 → 单一形态（记差异）。无矿分支按 9.1 的石型表；Bedrock 尘先查现代是否有该形态，有则用、无则丢弃并记录。
+- **(b) 产出形态**：复用该材料的现代 **`ore`** 形态（`gt6modern:form_ore` + `MATERIAL_ID`；注意 `ore_raw` 只对已评审子集（D094/D102/D107 overrides，如 Meteoric Iron / Ancient Debris / CrystalOres）可用，钻机的矿床材料不在其中——`MaterialFormStacks.create(gt6modern:malachite,"ore_raw")` 会抛 Unsupported），验收断言「产出材料 == 采样材料」；维度/石型选宿主 → 单一形态（记差异）。无矿分支按 9.1 的石型表；Bedrock 尘先查现代是否有该形态，有则用、无则丢弃并记录。
 - **(c) 超额输入**：**保留爆炸**，威力映射到现代 power 并在 D156 写明具体值；测试断言仅包超上限时触发。
 - **(d) HBM 列**：现代无对应 → 删除 override 分支，记为有意差异。
 - **(e) 基岩语义**：现代 `BEDROCK_ORE_FLOOR`(large) 权重 **2**、`BEDROCK_SMALL_ORE_FLOOR`(small) 权重 **1**、`Blocks.BEDROCK` 权重 **0** 且不失败、其它方块失败；全普通基岩 → 结构成立但不可出矿（保留 legacy 语义，写成用例）。
