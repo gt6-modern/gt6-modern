@@ -2,16 +2,28 @@
 package org.gt6modern.core.worldgen;
 
 import java.util.Objects;
+import java.util.Optional;
+import org.gt6modern.core.material.MaterialId;
 
 /**
- * Pure replay of the flower half of {@code WorldgenOresBedrock} L147-L177.
+ * Pure replay of both halves of the legacy {@code WorldgenOresBedrock}
+ * L147-L177 indicator pass.
  *
  * <p>A successful deposit samples 4 positions in an 8x8 ring, 8 in a 16x16
  * ring, then 16 in a 32x32 ring. Each sampled column scans down from the
  * legacy surface ceiling and places the definition's exact flower on the
  * first safe supporting surface. Definitions that also enable indicator rocks
- * preserve the legacy 1-in-4 rock / 3-in-4 flower arbitration. The reserved
- * rock result remains empty until the separate rock surface is ported.</p>
+ * preserve the legacy 1-in-4 rock / 3-in-4 flower arbitration: when the rock
+ * wins, the deposit's vein material is placed as the legacy
+ * {@code 32757} marker payload on a legacy-allowed ground surface instead of
+ * a flower.</p>
+ *
+ * <p>The two halves stay mutually exclusive because one arbitration decides
+ * between them per sampled column, exactly like the legacy
+ * {@code tFlowers && tContact != dirt && (!tRocks || nextInt(4) > 0)}
+ * short-circuit: the rock roll is consumed only while flowers are enabled
+ * above non-dirt ground, and a deposit whose payload cannot be carried
+ * behaves like the legacy {@code tRocks == false} (no roll, flowers only).</p>
  */
 public final class BedrockIndicatorFlowerPlacementPlanner {
     public enum CellKind {
@@ -43,14 +55,32 @@ public final class BedrockIndicatorFlowerPlacementPlanner {
         boolean supports(BedrockIndicatorFlower flower, int x, int y, int z);
 
         void place(BedrockIndicatorFlower flower, int x, int y, int z);
+
+        /**
+         * Legacy rock-branch contact gate: the support block's material is
+         * grass, ground, sand or rock.
+         */
+        boolean rockSurfaceSupported(int x, int y, int z);
+
+        /**
+         * Writes one payload-carrying indicator rock. Returns false without
+         * mutating the world when the material has no modern carrier form.
+         */
+        boolean placeRock(MaterialId payload, int x, int y, int z);
     }
 
     private BedrockIndicatorFlowerPlacementPlanner() {
     }
 
+    /**
+     * @param legacyIdentity the definition's legacy flower identity
+     * @param rockPayload    the deposit's vein material when this deposit's
+     *                       indicator rocks are enabled and the material is
+     *                       carried; empty reproduces legacy {@code tRocks == false}
+     */
     public static int place(
         BedrockOreDefinition.IndicatorFlower legacyIdentity,
-        boolean indicatorRocks,
+        Optional<MaterialId> rockPayload,
         Access access,
         int chunkMinX,
         int chunkMinZ,
@@ -59,11 +89,13 @@ public final class BedrockIndicatorFlowerPlacementPlanner {
         RollSource random
     ) {
         Objects.requireNonNull(legacyIdentity, "legacyIdentity");
+        Objects.requireNonNull(rockPayload, "rockPayload");
         Objects.requireNonNull(access, "access");
         Objects.requireNonNull(random, "random");
         BedrockIndicatorFlower flower = BedrockIndicatorFlowers.find(legacyIdentity)
             .orElse(null);
-        if (flower == null) {
+        boolean rocksEnabled = rockPayload.isPresent();
+        if (flower == null && !rocksEnabled) {
             return 0;
         }
 
@@ -92,16 +124,22 @@ public final class BedrockIndicatorFlowerPlacementPlanner {
                     if (!access.replaceable(x, y + 1, z)) {
                         break;
                     }
-                    if (!access.flowerAttemptAllowed(x, y, z)) {
+                    // Legacy L162: the arbitration roll exists only when the
+                    // flower branch is reachable and rocks are actually carried.
+                    boolean flowerBranch = flower != null
+                        && access.flowerAttemptAllowed(x, y, z);
+                    if (flowerBranch && (!rocksEnabled || random.nextInt(4) > 0)) {
+                        if (access.supports(flower, x, y, z)) {
+                            access.place(flower, x, y + 1, z);
+                            placed++;
+                        }
                         break;
                     }
-                    if (indicatorRocks && random.nextInt(4) == 0) {
-                        // Preserve the legacy rock slot even though the rock
-                        // block itself remains a deferred surface.
-                        break;
-                    }
-                    if (access.supports(flower, x, y, z)) {
-                        access.place(flower, x, y + 1, z);
+                    // Legacy L167: dirt is flower-excluded but still counts as
+                    // the legacy Material.ground for the rock branch.
+                    if (rocksEnabled
+                        && access.rockSurfaceSupported(x, y, z)
+                        && access.placeRock(rockPayload.orElseThrow(), x, y + 1, z)) {
                         placed++;
                     }
                     break;

@@ -265,22 +265,32 @@ public final class OreProcessingRuleCatalog {
             throw new IllegalArgumentException("Missing required fluid: " + SLUICE_JUICE);
         }
         List<Material> selected = selectWithFallback(byproducts, material, 8);
-        // Legacy Loader_Recipes_Ores.java L417-420 iterates FL.waters(...) for the Sluice
-        // exactly like the Bath special washes below: {Water, Mineral Water, Distilled
-        // Water, Spectral Dew} (FL.java L689). Each water family member yields both the
-        // crushed (900 mB / 144 t) and crushed_tiny (100 mB / 16 t) rows.
         for (FluidId water : WATER_FAMILY) {
             requireFluid(fluids, water);
-            putCandidate(recipes, sluiceRecipe(material, selected, false, water, forms, content));
-            putCandidate(recipes, sluiceRecipe(material, selected, true, water, forms, content));
+            putCandidate(recipes, sluiceRecipe(
+                material,
+                selected,
+                water,
+                false,
+                forms,
+                content
+            ));
+            putCandidate(recipes, sluiceRecipe(
+                material,
+                selected,
+                water,
+                true,
+                forms,
+                content
+            ));
         }
     }
 
     private static ProcessingRecipe sluiceRecipe(
         Material material,
         List<Material> byproducts,
-        boolean tiny,
         FluidId water,
+        boolean tiny,
         MaterialFormRegistry forms,
         CompleteContentCatalog content
     ) {

@@ -35,6 +35,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 |---|---|---|---|---|---|---|---|
 | P12-H02 B3 census fail-closed 一致性守卫 | dsh-captain-census-guard | agent/captain/census-guard | DONE（push 待独立审核，不自主合并） | 2026-09-21 | 2026-09-21 | 同日 | 新增 VanillaCensusLedgerGuardTest（结构+分类驱动语义+provenance SHA+legacy 字节一致 assume 门禁）；负向注坏数据验红；guard 全绿/全模块 test+build 绿/datagen 双轮幂等；报告 docs/reports/P12-H02-B3-CENSUS-GUARD-REPORT.md |
 
+## 2026-09-27 P12-G03 S4 基岩矿抽取机 + 基岩指示石 lane
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-G03 S4 基岩矿抽取机（Bedrock Mining Drill）+ 基岩矿床 1-in-4 指示石 lane + D139/探矿者验收加严 | dsh-captain | agent/captain/g03-s4-bedrock | READY（head `84c4001ac`；PR #326；四项子项全绿，待外部独立审查、未合并） | 2026-09-27 | 2026-09-28 | 跨日（两阶段：core→平台；含一次 G3 口径撤回——legacy assert-and-set 而非 classify 比较 design） | 切片定义见 docs/reports/P12-G03-S4-BEDROCK-DRILL-2026-09-27.md；legacy 锚点：MultiTileEntityBedrockDrill:57/:123-127、Loader_MultiTileEntities:1178/:1283、RecipeMapHandlerCrushing:51、RecipeMapHammer:90、WorldgenOresBedrock:141-178（L162 花/石 1-in-4、L167-170 带 payload 指示石）。**与既有行不重叠**：#268 线（第 117 行，MERGED f7b007a3b）只交付蜂域/多方块基座/探矿者载体，未实现本片两个 lane；P12-E09 的通用结构形成仍归其自身包，本片只在钻机范围内使用。范围排除：G04 石层、H02/H04 最终美术、issue #323 的 dust 形态。 |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
@@ -42,6 +48,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | P12-E05 真实燃烧箱与锅炉供汽检查点 | codex-root-survival-machine | agent/codex/p12-e05-survival-steam | ACTIVE | 2026-09-08 | — | — | cbdf2544 / [PR #196](https://github.com/gt6-modern/gt6-modern/pull/196) OPEN 待外部审核；远端 test/build 与新增 3 项 GameTest 通过，旧屋顶失败基线已复现；煤水蓄压加工批次，非持续供能/完整获取链；整包 PARTIAL |
 | P12-F07 无歧义材料拆包检查点 | codex-root-survival-recipes | agent/codex/p12-f07-material-unpacking | ACTIVE | 2026-09-08 | — | — | a626b4c8 / [PR #195](https://github.com/gt6-modern/gt6-modern/pull/195) OPEN 待外部审核；7 条无歧义 1→Y、保留 38 条 X→Y；远端 test/build 通过；raw 变体与完整工具获取链未闭合，不宣告 F07/F09 完成 |
 | Issue #189 / Survival M1 重启验证契约 | codex-root-survival-quality | agent/codex/issue-189-restart-contract | ACTIVE | 2026-09-08 | — | — | a8cc5d56 / [PR #197](https://github.com/gt6-modern/gt6-modern/pull/197) OPEN 待外部审核；Shell/test/build 与真实 restart07 通过，铜 21/128 保存后自然完成且精确产物；无重启后注能，未改生产引擎/配方 |
+
+## 2026-09-23 E09 builder wand 切片
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| P12-E09 S6 builder wand 多方块修补工具 | impl-e09s6 (AgentTeams) | agent/captain/e09-s6-builder-wand | ACTIVE | 2026-09-23 | — | — | worktree .wt/e09s6；core BuilderWandPlan（TDD 10 例）+ neoforge BuilderWandItem/BuilderWandRepair + D153（Thaumcraft INode 不移植、逐格证据计划对象、BlockMetaType 同族→gt6modern form 家族映射）；全量 wslc 门禁因宿主 WSL 服务 E_ACCESSDENIED 阻塞，本地已提交；验证未跑，不宣称绿，不 push PR |
 
 1. **只认领固定能力包**：Phase 12 新认领必须使用 `docs/PLANS/PHASE12-capability-packages.md` 的 `P12-*` ID。在表中追加一行（能力包 + 分支 + agent 标识 + 日期），commit 并 push；若远端已有他人认领同包，后来者让位。
 2. **限制并行写入面**：全仓同时最多 3 个 Phase 12 能力包为 `ACTIVE`，每包只有一个写入 owner、一个最终任务分支和一个 Ready PR。包内子 agent 的旧版核对、测试设计、审查、修复、文件/key 分片不是新项目任务，不追加认领行，不单独建立最终 PR。
@@ -249,3 +261,9 @@ Owner 明确选择并行修复三个已确认 Issue；本批是已有行为的�
 | #123 | RM modern-replacement（覆盖 #112/#114/#119 同构模板） | verifier-a2 | PASS 0C/0I/0M | 任务 t15/t20 output |
 
 总汇总裁定见 docs/reports/STOP_THAT_SHIT_REVIEW_SUMMARY_2026-09-03.zh_CN.md。
+
+## 2026-09-24 ISSUE-310 恢复被 revert 的共享 TSV loader
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+|---|---|---|---|---|---|---|---|
+| ISSUE-310 恢复 core.catalog.TsvCatalogLoader（dash 语义 + 记忆化 loadDefault） | dsh-captain | agent/captain/issue-310-tsv-loader | DONE 553b16e46（PR #318 OPEN Ready、待双人审查） | 2026-09-24 | 2026-09-25 | 跨日（容器全量门禁） | 依据 #310（2026-09-23 R2 全审 P0）；恢复 `1eb6e1495` 的 core 侧代码并适配 HEAD（该 patch 在当前 HEAD 上 `git apply --check` 干净）；新增 TsvCatalogLoaderTest；wslc 容器验证 |

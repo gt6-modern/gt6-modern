@@ -315,6 +315,11 @@ public final class Gt6Items {
         } else {
             properties.stacksTo(entry.stackSize());
         }
+        // P12-E09 S6: the Builder's Wand gets its repair behavior (legacy
+        // ToolsGT.BUILDERWAND / Behavior_Builderwand).
+        if (entry.registryPath().equals("standalone_tool_builderwand")) {
+            return new org.gt6modern.neoforge.tool.BuilderWandItem(properties);
+        }
         var food = org.gt6modern.core.food.FoodItemDefinitions.find(
             org.gt6modern.core.registry.NamespacedId.parse(Gt6ModernCore.MOD_ID + ":" + entry.registryPath()));
         return food.<Item>map(definition -> new org.gt6modern.neoforge.item.CatalogFoodItem(properties, definition))

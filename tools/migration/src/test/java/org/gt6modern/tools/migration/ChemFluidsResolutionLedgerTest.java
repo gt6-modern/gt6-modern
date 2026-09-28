@@ -39,7 +39,10 @@ class ChemFluidsResolutionLedgerTest {
             assertEquals(entry.getValue().getAsInt(), actual.get(entry.getKey()), entry.getKey())
         );
         assertEquals(415, actual.values().stream().mapToInt(Integer::intValue).sum());
-        assertEquals(23, actual.get("T127F-D/migrated-fluid-slice").intValue());
+        // P12-F02: the seven electrolyzer water rows (L312 FL.waters loop, L313/L318/L319)
+        // join batch-003, reclassifying dynamic-handler 194 -> 193 and
+        // circuit-selector-pending 38 -> 35 into migrated-fluid-slice 23 -> 27.
+        assertEquals(27, actual.get("T127F-D/migrated-fluid-slice").intValue());
         // T127F batch D2 (D082): the twelve chance-bearing Autoclave bauxite rows
         // (Loader_Recipes_Chem.java L274-L285) migrate through batch-004; the D081
         // catalog extension reclassifies the remaining rows (material-pending 128 -> 121,
@@ -48,11 +51,11 @@ class ChemFluidsResolutionLedgerTest {
         // OM.dust-consuming rows (L252/L253/L400/L401) advance material-pending 121 -> 117
         // into item-input-pending 6 -> 10 (consumed OM.dust inputs need item batches).
         assertEquals(12, actual.get("T127F-D/migrated-generalized-slice").intValue());
-        assertEquals(194, actual.get("T127F-D/dynamic-handler").intValue());
+        assertEquals(193, actual.get("T127F-D/dynamic-handler").intValue());
         assertEquals(5, actual.get("T127F-D/form-pending").intValue());
         assertEquals(117, actual.get("T127F-D/material-pending").intValue());
         assertEquals(1, actual.get("T127F-D/item-symbol-pending").intValue());
-        assertEquals(38, actual.get("T127F-D/circuit-selector-pending").intValue());
+        assertEquals(35, actual.get("T127F-D/circuit-selector-pending").intValue());
         assertEquals(10, actual.get("T127F-D/item-input-pending").intValue());
         assertEquals(15, actual.get("T127F-D/fluid-not-in-catalog-pending").intValue());
         // Review Important-2: the guard must inspect the decision field; with the
@@ -79,7 +82,7 @@ class ChemFluidsResolutionLedgerTest {
             assertTrue(entry.getAsJsonArray("testEvidence").toString()
                 .contains("ChemFluidRecipeBatchTest"));
         }
-        assertEquals(23, migrated);
+        assertEquals(27, migrated);
     }
 
     @Test
@@ -150,7 +153,7 @@ class ChemFluidsResolutionLedgerTest {
         }
         assertEquals(0, migratable,
             "every expressible fluid-only row must be either migrated or carry a real blocker");
-        assertEquals(23, migrated);
+        assertEquals(27, migrated);
         // Review Minor-1: L350/L351 are pure fluid rows whose only blocker is the
         // unbound FL.Reikanol fluid; Glycerol (a bound catalog fluid) must not be
         // listed as a material blocker.
