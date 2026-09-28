@@ -37,7 +37,7 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
         fluidInputs = List.copyOf(fluidInputs);
         fluidOutputs = List.copyOf(fluidOutputs);
         outputChances = outputChances == null
-            ? java.util.Collections.nCopies(itemOutputs.size(), 10_000) : List.copyOf(outputChances);
+            ? java.util.Collections.nCopies(itemOutputs.size(), 10_000) : compactChances(outputChances);
         if (itemInputs.isEmpty() && fluidInputs.isEmpty()) {
             throw new IllegalArgumentException("Recipe needs at least one input or template");
         }
@@ -54,5 +54,36 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
         if (energyProfile.specialValueIsStartupEnergy() && specialValue == 0) {
             throw new IllegalArgumentException("Startup-energy profile needs a positive special value");
         }
+    }
+
+    /**
+     * Shares one backing instance for equal-value chance rows: catalog expansion repeats the
+     * same all-guaranteed (and other uniform) chance lists across thousands of recipes.
+     * Content equality, ordering and immutability are unchanged.
+     */
+    private static List<Integer> compactChances(List<Integer> chances) {
+        int size = chances.size();
+        if (size == 0) return List.of();
+        if (size == 1) return uniformChances(1, chances.get(0));
+        int first = chances.get(0);
+        for (int index = 1; index < size; index++) {
+            if (chances.get(index).intValue() != first) return List.copyOf(chances);
+        }
+        return uniformChances(size, first);
+    }
+
+    /** Shared backing instances for the uniform chance lists catalog expansion repeats. */
+    private static final List<List<Integer>> SHARED_UNIFORM = List.of(
+        List.of(),
+        List.of(10000),
+        List.of(10000, 10000),
+        List.of(10000, 10000, 10000),
+        List.of(10000, 10000, 10000, 10000),
+        List.of(10000, 10000, 10000, 10000, 10000),
+        List.of(10000, 10000, 10000, 10000, 10000, 10000));
+
+    private static List<Integer> uniformChances(int size, int value) {
+        if (value == 10_000 && size < SHARED_UNIFORM.size()) return SHARED_UNIFORM.get(size);
+        return java.util.Collections.nCopies(size, value);
     }
 }

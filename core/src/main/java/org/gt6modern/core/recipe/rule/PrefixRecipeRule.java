@@ -34,6 +34,10 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
     }
     public enum Transform { IDENTITY, FORGING, PULVERIZING }
 
+    /** The only two flag shapes this template family emits; shared instead of one record per expanded recipe. */
+    private static final RecipeFlags FLAGS_CHECKS_LEGACY_NBT = new RecipeFlags(false, false, true);
+    private static final RecipeFlags FLAGS_NO_LEGACY_NBT_CHECK = new RecipeFlags(false, true, true);
+
     public PrefixRecipeRule {
         java.util.Objects.requireNonNull(idPrefix);
         java.util.Objects.requireNonNull(map);
@@ -66,7 +70,7 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
             case FORGING -> profiles.apply(material.forging().materialId());
             case PULVERIZING -> profiles.apply(material.pulverizing().materialId());
         };
-        var recipeInputs = new java.util.ArrayList<RecipeIngredient>();
+        var recipeInputs = new java.util.ArrayList<RecipeIngredient>(inputs.size() + additionalInputs.size());
         for (var input : inputs) {
             var selector = inputResolver.resolve(
                 material.materialId(), input.formPath(), Math.max(1, input.count())
@@ -75,8 +79,9 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
             recipeInputs.add(new RecipeIngredient(selector.orElseThrow(), input.count()));
         }
         recipeInputs.addAll(additionalInputs);
-        var recipeOutputs = new java.util.ArrayList<RecipeItemStack>();
-        var outputChances = new java.util.ArrayList<Integer>();
+        var outputCapacity = outputs.size() + additionalOutputs.size() + 1;
+        var recipeOutputs = new java.util.ArrayList<RecipeItemStack>(outputCapacity);
+        var outputChances = new java.util.ArrayList<Integer>(outputCapacity);
         int sourceOutput = 0;
         for (var output : outputs) {
             var actual = resolver.resolve(target.materialId(), output.formPath(), output.count());
@@ -118,7 +123,7 @@ public record PrefixRecipeRule(RecipeId idPrefix, RecipeMapId map,
         return Optional.of(new UniversalProcessingRecipe(new RecipeId(idPrefix.value().namespace(),
             idPrefix.value().path() + "/" + material.materialId().value().path()), map, recipeInputs, recipeOutputs,
             outputChances, scale(fluidInputsPerUnit, fluidFactor), scale(fluidOutputsPerUnit, fluidFactor), ticks,
-            energy, 0, new RecipeFlags(false, !checksLegacyNbt, true)));
+            energy, 0, checksLegacyNbt ? FLAGS_CHECKS_LEGACY_NBT : FLAGS_NO_LEGACY_NBT_CHECK));
     }
     private int chance(int index) {
         if (index >= chances.size() || chances.get(index) <= 0) return 10000;
