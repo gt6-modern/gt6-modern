@@ -16,6 +16,21 @@ public final class Gt6MachineCapabilities {
         modEventBus.addListener(Gt6MachineCapabilities::registerCapabilities);
     }
 
+    /**
+     * P12-G03 S4 gap 5: only the bedrock mining drill (legacy 17999) exposes the
+     * item/fluid/RU handlers registered for {@code MULTIBLOCK_PROCESSOR}. NeoForge
+     * registers per BlockEntity type, so the family-wide registration filters on
+     * this predicate and every other machine of the family — the Coke Oven first —
+     * keeps its previous null handlers (D156). The predicate is entry-based so it
+     * can be asserted directly.
+     */
+    public static boolean exposesBedrockDrillCapabilities(
+        org.gt6modern.core.machine.MachineCatalogEntry entry
+    ) {
+        return entry != null
+            && entry.legacyId() == MultiblockMachineStructures.BEDROCK_DRILL_LEGACY_ID;
+    }
+
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.LONG_DISTANCE_FLUID_PIPELINE.get(), LongDistanceFluidPipelineBlockEntity::fluidHandler);
@@ -222,5 +237,34 @@ public final class Gt6MachineCapabilities {
         );
         event.setNonProxyable(Gt6EnergyCapabilities.KINETIC);
         event.setNonProxyable(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY);
+        // P12-G03 S4 gap 5: the bedrock mining drill (legacy 17999) owns the RU
+        // input guard, the lubricant-only tank and its single output slot. NeoForge
+        // registers per BlockEntity type, so the family-wide registration filters on
+        // the machine's legacy id: every other MULTIBLOCK_PROCESSOR machine (the coke
+        // oven first) keeps its previous null handlers (D156).
+        event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_PROCESSOR
+            ),
+            (entity, side) -> exposesBedrockDrillCapabilities(entity.entry())
+                ? entity.itemHandler(side) : null
+        );
+        event.registerBlockEntity(
+            Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_PROCESSOR
+            ),
+            (entity, side) -> exposesBedrockDrillCapabilities(entity.entry())
+                ? entity.fluidHandler(side) : null
+        );
+        event.registerBlockEntity(
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.familyType(
+                org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_PROCESSOR
+            ),
+            (entity, side) -> exposesBedrockDrillCapabilities(entity.entry())
+                ? entity.nativeEnergyHandler(side) : null
+        );
     }
 }

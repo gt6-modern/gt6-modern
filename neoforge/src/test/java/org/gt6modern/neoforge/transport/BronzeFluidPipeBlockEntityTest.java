@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.nbt.CompoundTag;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import java.util.List;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.transport.StarterTransportTypes;
@@ -81,6 +83,99 @@ class BronzeFluidPipeBlockEntityTest {
             north.getFluidInTank(0),
             restored.fluidHandler(null).getFluidInTank(0)
         ));
+    }
+
+    @Test
+    void midRouteSaveReloadOfRealPipesConservesThePayloadExactly() {
+        int offeredMb = BronzeFluidPipeBlockEntity.CAPACITY_MB;
+        FluidStack payload = new FluidStack(Gt6Fluids.STEAM.get(), offeredMb);
+        BronzeFluidPipeBlockEntity source = pipe(BlockPos.ZERO);
+        BronzeFluidPipeBlockEntity middle = pipe(BlockPos.ZERO.east());
+        BronzeFluidPipeBlockEntity last = pipe(BlockPos.ZERO.east(2));
+        FluidTank destination = new FluidTank(offeredMb);
+
+        assertEquals(
+            offeredMb,
+            source.fluidHandler(Direction.NORTH).fill(payload, IFluidHandler.FluidAction.EXECUTE)
+        );
+
+        // Two real distribution rounds, downstream first: the payload is spread
+        // over the route and none of it has reached the destination yet.
+        int deliveredByController = 0;
+        for (int round = 0; round < 2; round++) {
+            deliveredByController += transfer(last, destination, false);
+            transfer(middle, last.fluidHandler(Direction.NORTH), true);
+            transfer(source, middle.fluidHandler(Direction.NORTH), true);
+            assertEquals(
+                offeredMb,
+                routeMb(source, middle, last) + destination.getFluidAmount()
+            );
+        }
+        assertEquals(0, destination.getFluidAmount(), "the save must happen mid-route");
+        assertTrue(
+            amountMb(source) > 0 && amountMb(middle) > 0 && amountMb(last) > 0,
+            "the payload must be genuinely spread over the route"
+        );
+
+        // "Save" the whole route through the real codec, then reload it into
+        // fresh entities, exactly as a chunk reload would.
+        CompoundTag savedSource = source.savePipeData();
+        CompoundTag savedMiddle = middle.savePipeData();
+        CompoundTag savedLast = last.savePipeData();
+        BronzeFluidPipeBlockEntity reloadedSource = pipe(BlockPos.ZERO);
+        BronzeFluidPipeBlockEntity reloadedMiddle = pipe(BlockPos.ZERO.east());
+        BronzeFluidPipeBlockEntity reloadedLast = pipe(BlockPos.ZERO.east(2));
+        reloadedSource.loadPipeData(savedSource);
+        reloadedMiddle.loadPipeData(savedMiddle);
+        reloadedLast.loadPipeData(savedLast);
+
+        // Boundary conservation, read from the reloaded entities only.
+        assertEquals(
+            offeredMb,
+            routeMb(reloadedSource, reloadedMiddle, reloadedLast),
+            "the reload copied or lost payload units"
+        );
+        assertEquals(amountMb(source), amountMb(reloadedSource));
+        assertEquals(amountMb(middle), amountMb(reloadedMiddle));
+        assertEquals(amountMb(last), amountMb(reloadedLast));
+        assertTrue(FluidStack.isSameFluidSameComponents(
+            source.fluidHandler(Direction.NORTH).getFluidInTank(0),
+            reloadedSource.fluidHandler(Direction.NORTH).getFluidInTank(0)
+        ));
+        // pre-delivered plus post-reload in-route is exactly the offered payload.
+        assertEquals(
+            offeredMb,
+            destination.getFluidAmount() + routeMb(reloadedSource, reloadedMiddle, reloadedLast)
+        );
+
+        // Resume the same payload along the same route on the far side.
+        source = reloadedSource;
+        middle = reloadedMiddle;
+        last = reloadedLast;
+        int rounds = 0;
+        int moved = 1;
+        while (moved > 0) {
+            assertTrue(rounds < 1_000, "the payload never reached a quiescent state");
+            int toDestination = transfer(last, destination, false);
+            int intoLast = transfer(middle, last.fluidHandler(Direction.NORTH), true);
+            int intoMiddle = transfer(source, middle.fluidHandler(Direction.NORTH), true);
+            deliveredByController += toDestination;
+            moved = toDestination + intoLast + intoMiddle;
+            assertEquals(
+                offeredMb,
+                routeMb(source, middle, last) + destination.getFluidAmount(),
+                "conservation broke after the reload"
+            );
+            assertTrue(destination.getFluidAmount() <= offeredMb, "destination exceeded the payload");
+            rounds++;
+        }
+
+        // Nothing lost, nothing duplicated: the destination's own reading holds
+        // the whole payload, the route is empty, and that reading agrees with the
+        // amount the controller reported delivering.
+        assertEquals(offeredMb, destination.getFluidAmount());
+        assertEquals(0, routeMb(source, middle, last));
+        assertEquals(destination.getFluidAmount(), deliveredByController);
     }
 
     @Test
@@ -203,5 +298,31 @@ class BronzeFluidPipeBlockEntityTest {
             pos,
             Blocks.FURNACE.defaultBlockState()
         );
+    }
+
+    /** One real per-pipe distribution step, the same call the pipe tick makes. */
+    private static int transfer(
+        BronzeFluidPipeBlockEntity from,
+        IFluidHandler to,
+        boolean toIsPipe
+    ) {
+        return FluidPipeTransferController.distribute(
+            from.fluidHandler(Direction.NORTH),
+            BronzeFluidPipeBlockEntity.CAPACITY_MB,
+            BronzeFluidPipeBlockEntity.PER_CONNECTION_LIMIT_MB,
+            List.of(new FluidPipeTransferEndpoint(toIsPipe, to))
+        );
+    }
+
+    private static int amountMb(BronzeFluidPipeBlockEntity pipe) {
+        return pipe.fluidHandler(Direction.NORTH).getFluidInTank(0).getAmount();
+    }
+
+    private static int routeMb(BronzeFluidPipeBlockEntity... pipes) {
+        int total = 0;
+        for (BronzeFluidPipeBlockEntity pipe : pipes) {
+            total = Math.addExact(total, amountMb(pipe));
+        }
+        return total;
     }
 }

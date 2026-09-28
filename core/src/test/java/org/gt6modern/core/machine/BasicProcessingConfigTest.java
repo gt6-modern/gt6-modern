@@ -84,8 +84,8 @@ class BasicProcessingConfigTest {
 
         // This is the complete generated fluid-only aggregate, not the older
         // T127F chemistry slice whose size is locked by ChemFluidRecipeBatchTest.
-        assertEquals(342, recipes.size());
-        assertEquals(136, originalRecipes.size());
+        assertEquals(343, recipes.size());
+        assertEquals(137, originalRecipes.size());
         for (FluidProcessingRecipe recipe : recipes) {
             assertTrue(machines.stream().map(BasicProcessingConfig::fromCatalog).anyMatch(config ->
                 config.recipeMapId().equals(recipe.recipeMapId())

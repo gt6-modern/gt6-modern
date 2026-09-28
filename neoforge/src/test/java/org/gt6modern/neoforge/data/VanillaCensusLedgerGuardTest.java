@@ -40,8 +40,8 @@ import org.junit.jupiter.api.Test;
  *       matching SHA-256, and - when the pinned legacy-reference checkout is
  *       available - the bytes must match the pinned legacy file.
  *       by-design rows assert the absence of a modern artifact is intentional
- *       and carry no existence requirement; A-legacy-candidate / B-review /
- *       deferred* rows get structural checks only.</li>
+ *       and carry no existence requirement; A-legacy-candidate / B-original /
+ *       B-review / deferred* rows get structural checks only.</li>
  * </ul>
  *
  * Missing modern assets for an asserted import fail the build (fail-closed);
@@ -63,6 +63,7 @@ class VanillaCensusLedgerGuardTest {
         "A-legacy-imported",
         "A-legacy-candidate",
         "A-design",
+        "B-original",
         "B-review",
         "by-design",
         "deferred",
@@ -312,15 +313,24 @@ class VanillaCensusLedgerGuardTest {
                 failures.add("line " + row.lineNumber() + " (" + row.modelPath()
                     + "): provenance-modern texture " + entry.modernFile() + " not found");
             } else {
-                // Multiple copies (e.g. legacy/standalone and world) are allowed,
-                // but every copy must match the recorded import SHA.
+                // Multiple same-named copies exist by design: unrelated stone
+                // families (e.g. gt.stone.basalt vs gt.stone.andesite) legitimately
+                // import distinct legacy assets under one modern file name such as
+                // bricks.png or smooth.png, and those batch imports are recorded in
+                // ASSET_PROVENANCE.md directory-style rows this table cannot
+                // parse. The fail-closed invariant each row can assert is that at
+                // least one copy still matches its own recorded import SHA.
+                boolean ownRecordPresent = false;
                 for (Path texture : textures) {
-                    String actual = sha256(texture);
-                    if (!actual.equalsIgnoreCase(entry.sha256Hex())) {
-                        failures.add("line " + row.lineNumber() + " (" + row.modelPath()
-                            + "): texture " + entry.modernFile() + " SHA-256 " + actual
-                            + " does not match ASSET_PROVENANCE.md record " + entry.sha256Hex());
+                    if (sha256(texture).equalsIgnoreCase(entry.sha256Hex())) {
+                        ownRecordPresent = true;
+                        break;
                     }
+                }
+                if (!ownRecordPresent) {
+                    failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                        + "): no copy of " + entry.modernFile()
+                        + " matches the recorded import SHA " + entry.sha256Hex());
                 }
             }
         }
@@ -359,14 +369,23 @@ class VanillaCensusLedgerGuardTest {
             if (entry == null) {
                 continue; // reported by importedCensusRowsResolveToModernAssets
             }
+            // Same-name copies may come from unrelated stone-family imports; the
+            // row asserts its own import, so at least one copy must be
+            // byte-identical to its pinned legacy file.
             List<Path> textures = findByName(
                 moduleDir.resolve("src/main/resources/assets/gt6modern/textures/block"),
                 entry.modernFile());
+            boolean ownLegacyPresent = false;
             for (Path texture : textures) {
-                if (!Arrays.equals(Files.readAllBytes(legacyFile), Files.readAllBytes(texture))) {
-                    failures.add("line " + row.lineNumber() + " (" + row.modelPath()
-                        + "): " + entry.modernFile() + " is NOT byte-identical to pinned " + legacyPath);
+                if (Arrays.equals(Files.readAllBytes(legacyFile), Files.readAllBytes(texture))) {
+                    ownLegacyPresent = true;
+                    break;
                 }
+            }
+            if (!ownLegacyPresent) {
+                failures.add("line " + row.lineNumber() + " (" + row.modelPath()
+                    + "): no copy of " + entry.modernFile()
+                    + " is byte-identical to pinned " + legacyPath);
             }
         }
         assertTrue(failures.isEmpty(),

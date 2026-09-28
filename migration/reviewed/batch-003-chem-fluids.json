@@ -529,6 +529,26 @@
         "legacyLines": "182",
         "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Centrifuge)"
       }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_chem.java-312-c19-addrecipe1-c6a683983386fb5e",
+      "modernId": "electrolyzer/water",
+      "recipeMap": "electrolyzer",
+      "selector": 0,
+      "fluidInputs": [{"fluid": "minecraft:water", "amountMb": 3000}],
+      "fluidOutputs": [
+        {"fluid": "gt6modern:hydrogen", "amountMb": 2000},
+        {"fluid": "gt6modern:oxygen", "amountMb": 1000}
+      ],
+      "durationTicks": 3840,
+      "energyType": "electricity",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "reviewBasis": "D080 + D129 runtime join: verbatim FL.waters(3000) amounts (3000 mB water-family fluid -> 2000 mB hydrogen + 1000 mB oxygen), 3840 ticks, legacy EUt 16 consumed as EU by the only catalog Electrolyzer machines Plain minecraft:water is the loop's first member (D143 sanctions it as the single non-GT6 fluid identity)",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java",
+        "legacyLines": "311-312",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/RM.java (RM.Electrolyzer)"
+      }
     }
   ]
 }

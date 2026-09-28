@@ -7,7 +7,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.LinkedHashMap;
@@ -17,6 +16,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import org.gt6modern.core.catalog.TsvCatalogLoader;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.registry.NamespacedId;
 
@@ -59,28 +59,28 @@ public final class CompleteTransportCatalog {
         byVariant = Collections.unmodifiableMap(variants);
     }
 
+    private static CompleteTransportCatalog defaultCatalog;
+
+    /** ISSUE-173: memoized like the other generated catalogs (the TSV is parsed once). */
     public static CompleteTransportCatalog loadDefault() {
-        InputStream input = CompleteTransportCatalog.class.getResourceAsStream(RESOURCE);
-        if (input == null) throw new IllegalStateException("Missing transport catalog: " + RESOURCE);
-        List<TransportCatalogEntry> values = new ArrayList<>();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-            input, StandardCharsets.UTF_8
-        ))) {
-            if (!"schemaVersion\t1".equals(reader.readLine())) {
-                throw new IllegalStateException("Unsupported transport catalog header");
-            }
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.isBlank()) continue;
-                String[] fields = line.split("\\t", -1);
-                if (fields.length != 16) {
-                    throw new IllegalStateException("Malformed transport catalog row: " + fields.length);
+        CompleteTransportCatalog catalog = defaultCatalog;
+        if (catalog == null) {
+            synchronized (CompleteTransportCatalog.class) {
+                catalog = defaultCatalog;
+                if (catalog == null) {
+                    catalog = parseResource();
+                    defaultCatalog = catalog;
                 }
-                values.add(parse(fields));
             }
-        } catch (IOException exception) {
-            throw new IllegalStateException("Cannot read transport catalog", exception);
         }
+        return catalog;
+    }
+
+    private static CompleteTransportCatalog parseResource() {
+        List<TransportCatalogEntry> values = TsvCatalogLoader.loadRows(
+            CompleteTransportCatalog.class, RESOURCE, "schemaVersion\t1", 16,
+            CompleteTransportCatalog::parse
+        );
         return new CompleteTransportCatalog(values);
     }
 
@@ -121,8 +121,7 @@ public final class CompleteTransportCatalog {
     }
 
     private static String decode(String value) {
-        if (value.equals("-")) return "";
-        return new String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8);
+        return TsvCatalogLoader.decode(value);
     }
 
     private static Set<String> split(String value) {

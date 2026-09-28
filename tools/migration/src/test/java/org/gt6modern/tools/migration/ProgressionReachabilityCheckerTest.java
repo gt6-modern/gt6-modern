@@ -154,10 +154,10 @@ class ProgressionReachabilityCheckerTest {
         Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(repoRoot);
-        assertEquals(1419, set.recipes().size());
+        assertEquals(1420, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
-        assertEquals(23, set.recipes().stream()
+        assertEquals(24, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-003-chem-fluids")).count());
         assertEquals(12, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-004-autoclave-bauxite")).count());
@@ -266,13 +266,13 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(1464, report.get("migratedRecipeTotal").getAsInt());
-        assertEquals(1419, report.get("progressionModeledRecipeTotal").getAsInt());
+        assertEquals(1465, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(1420, report.get("progressionModeledRecipeTotal").getAsInt());
         assertEquals(1, report.get("runtimeCarrierCount").getAsInt());
         assertEquals(45, report.get("runtimeRuleCount").getAsInt());
         assertEquals(45, report.get("progressionUnmodeledRuntimeRuleCount").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(1415, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(1416, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("progressionModeledRecipeTotal").getAsInt(),
             report.getAsJsonObject("recipes").size());
         JsonObject carrierReport = report.getAsJsonObject("runtimeCarriers")

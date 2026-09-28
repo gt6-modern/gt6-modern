@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 1464,
-  "progressionModeledRecipeTotal": 1419,
+  "migratedRecipeTotal": 1465,
+  "progressionModeledRecipeTotal": 1420,
   "runtimeCarrierCount": 1,
   "runtimeRuleCount": 45,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 1415,
+  "unreachableRecipeCount": 1416,
   "progressionUnmodeledRuntimeRuleCount": 45,
   "assumptions": {
     "initialItems": {
@@ -31,7 +31,7 @@
   },
   "unreachableBlockingInputCounts": {
     "no-producer": 1431,
-    "unreachable-producers": 1243
+    "unreachable-producers": 1244
   },
   "deadEndCount": 5,
   "cycleCount": 42,
@@ -137,6 +137,7 @@
             "electrolyzer/distilled_water",
             "electrolyzer/potion_mineralwater",
             "electrolyzer/spectral_dew",
+            "electrolyzer/water",
             "electrolyzer/watergeothermal",
             "mixer/calcium_to_calcium_carbonate_gt6modern_distilled_water",
             "mixer/calcium_to_calcium_carbonate_gt6modern_potion_mineralwater",
@@ -190,6 +191,7 @@
             "electrolyzer/distilled_water",
             "electrolyzer/potion_mineralwater",
             "electrolyzer/spectral_dew",
+            "electrolyzer/water",
             "electrolyzer/watergeothermal",
             "mixer/calcium_to_calcium_carbonate_gt6modern_distilled_water",
             "mixer/calcium_to_calcium_carbonate_gt6modern_potion_mineralwater",
@@ -465,6 +467,7 @@
             "electrolyzer/potion_mineralwater",
             "electrolyzer/spectral_dew",
             "electrolyzer/tritiated_water",
+            "electrolyzer/water",
             "electrolyzer/watergeothermal"
           ]
         }
@@ -534,6 +537,23 @@
           "input": "fluid:gt6modern:uranium_hexafluoride",
           "status": "no-producer",
           "producerRecipes": []
+        }
+      ]
+    },
+    "electrolyzer/water": {
+      "batch": "batch-003-chem-fluids",
+      "recipeMap": "electrolyzer",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Chem.java L311-312",
+      "blockingInputs": [
+        {
+          "input": "fluid:minecraft:water",
+          "status": "unreachable-producers",
+          "producerRecipes": [
+            "centrifuge/sluice_juice",
+            "melter/f05_food_l707",
+            "smelter/f05_food_l717"
+          ]
         }
       ]
     },

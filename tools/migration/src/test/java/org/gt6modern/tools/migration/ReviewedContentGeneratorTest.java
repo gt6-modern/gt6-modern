@@ -65,7 +65,7 @@ class ReviewedContentGeneratorTest {
         );
         assertEquals(100, manifest.get("formVariantCount").getAsInt());
         assertEquals(4, manifest.get("recipeCount").getAsInt());
-        assertEquals(258, manifest.get("fluidRecipeCount").getAsInt());
+        assertEquals(259, manifest.get("fluidRecipeCount").getAsInt());
         // T127F batch D2 (D082): the twelve generalized Autoclave recipes of batch-004;
         // T127G (D087): the fifteen generalized CokeOven recipes of batch-005;
         // P12-F03: the sixteen generalized Mixer hydration recipes of batch-010;
