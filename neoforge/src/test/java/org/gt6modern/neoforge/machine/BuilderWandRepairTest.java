@@ -114,6 +114,29 @@ class BuilderWandRepairTest {
     }
 
     @Test
+    void placementTargetReplaceabilityFollowsTheVanillaRedirect() {
+        StubLevel level = new StubLevel();
+        // Solid cell, solid cell in front of the clicked face: BlockPlaceContext
+        // aims at the solid outward cell, so no placement can consume an item.
+        level.put(0, 64, 0, Blocks.STONE_BRICKS.defaultBlockState());
+        level.put(0, 65, 0, Blocks.STONE_BRICKS.defaultBlockState());
+        assertTrue(!BuilderWandRepair.placementTargetReplaceable(level, new BlockPos(0, 64, 0), Direction.UP),
+            "occupied cell plus occupied outward cell cannot take a placement");
+
+        // Same solid cell, but the outward cell is air: the redirected placement in
+        // front of the clicked face succeeds - the case the wand relies on, and the
+        // one that also makes the clicked anchor cell itself placeable.
+        assertTrue(BuilderWandRepair.placementTargetReplaceable(level, new BlockPos(0, 64, 0), Direction.NORTH),
+            "the air cell in front of the clicked face takes the placement");
+
+        // Replaceable cell: the placement lands in the cell itself even when the
+        // outward cell is solid.
+        level.put(3, 65, 0, Blocks.STONE_BRICKS.defaultBlockState());
+        assertTrue(BuilderWandRepair.placementTargetReplaceable(level, new BlockPos(3, 64, 0), Direction.UP),
+            "a replaceable cell takes the placement itself");
+    }
+
+    @Test
     void identityOfStackAppliesTheBlockStateComponent() {
         // Legacy stacks carry their variant as metadata; modern colored/variant
         // stacks carry it in BLOCK_STATE, so the default state must not stand in.

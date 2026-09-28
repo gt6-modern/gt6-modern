@@ -113,9 +113,6 @@ public class BuilderWandItem extends Item {
         }
         int placed = 0;
         for (BuilderWandPlan.Placement placement : plan) {
-            if (placed > 64) {
-                break;
-            }
             if (!player.getAbilities().instabuild && player.getItemInHand(hand).isEmpty()) {
                 // Legacy doDamage(1): once the wand breaks, placing must stop
                 // instead of finishing the plan on the player's inventory alone.

@@ -55,9 +55,14 @@ class BuilderWandPlanTest {
         List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.Y, 2, anchor,
             world::at, List.of(new InventorySlot(3, anchor, 99)));
 
-        assertEquals(24, plan.size(), "the 5x5 ring minus the anchor itself");
-        assertTrue(plan.stream().noneMatch(p -> p.x() == 10 && p.y() == 5 && p.z() == 10),
-            "the clicked cell itself is not re-placed");
+        // Legacy scans the cube inclusively (Behavior_Builderwand L89-92), and a
+        // placement aimed at the non-replaceable clicked cell is redirected to the
+        // cell in front of the clicked face (BlockPlaceContext L27-L28, L51-L52),
+        // so the anchor cell is the placement that fills the hole in front of the
+        // click and must be planned too.
+        assertEquals(25, plan.size(), "the full 5x5 face plane including the clicked anchor cell");
+        assertEquals(1, plan.stream().filter(p -> p.x() == 10 && p.y() == 5 && p.z() == 10).count(),
+            "the clicked anchor cell is planned exactly once");
         assertTrue(plan.stream().noneMatch(p -> p.y() != 5), "face axis stays pinned");
     }
 
@@ -176,6 +181,57 @@ class BuilderWandPlanTest {
 
         assertEquals(1, plan.size(), "target edit check and support edit check both gate placement");
         assertEquals(new Placement(10, 5, 11, 0), plan.get(0));
+    }
+
+    @Test
+    void anchorCellIsPlannedBecauseThePlacementLandsInFrontOfTheClick() {
+        World world = new World();
+        BlockIdentity anchor = plain("gt6modern:stone_bricks", "");
+        // Only the clicked anchor cell carries the anchor identity; the cell in
+        // front of the clicked face (its outward cell) is air.
+        world.put(10, 5, 10, new CellState(anchor, true, true, true));
+
+        List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.Y, 0, anchor,
+            world::at, List.of(new InventorySlot(0, anchor, 1)));
+
+        assertEquals(List.of(new Placement(10, 5, 10, 0)), plan,
+            "radius 0 still plans the anchor cell: BlockItem.place fills the cell in front of the click");
+    }
+
+    @Test
+    void occupiedOutwardCellIsNotReservedSoLaterCellsStayFunded() {
+        World world = new World();
+        BlockIdentity anchor = plain("gt6modern:stone_bricks", "");
+        // (9,5,10): the cell in front of it (its outward cell) is occupied, so a
+        // placement there fails without consuming the item.
+        world.put(9, 5, 10, new CellState(anchor, false, true, true));
+        // The anchor cell's outward cell is occupied too (a wall two blocks deep).
+        world.put(10, 5, 10, new CellState(anchor, false, true, true));
+        world.put(11, 5, 10, new CellState(anchor, true, true, true));
+
+        List<Placement> plan = BuilderWandPlan.planReplacementScan(10, 5, 10, Axis.Y, 1, anchor,
+            world::at, List.of(new InventorySlot(4, anchor, 1)));
+
+        assertEquals(List.of(new Placement(11, 5, 10, 4)), plan,
+            "the single blocking item funds the only cell whose outward cell is empty");
+    }
+
+    @Test
+    void radiusFourScansEightyOneCellsSoNoFixedExecutionCapMayTruncateThePlan() {
+        World world = new World();
+        BlockIdentity anchor = plain("gt6modern:stone_bricks", "");
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                world.put(20 + dx, 5, 20 + dz, new CellState(anchor, true, true, true));
+            }
+        }
+
+        // Legacy bounds a use only by the quality-derived plane (L86, L89-91) and
+        // by inventory/durability: quality 3 gives q = 4 and a 9x9 face plane.
+        List<Placement> plan = BuilderWandPlan.planReplacementScan(20, 5, 20, Axis.Y, 4, anchor,
+            world::at, List.of(new InventorySlot(0, anchor, 999)));
+
+        assertEquals(81, plan.size(), "q = 4 plans the whole 9x9 face plane");
     }
 
     @Test

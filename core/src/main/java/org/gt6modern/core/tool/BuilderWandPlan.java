@@ -101,8 +101,16 @@ public final class BuilderWandPlan {
         }
     }
 
-    /** Per-cell world summary the planner consumes. */
-    public record CellState(BlockIdentity identity, boolean replaceable,
+    /**
+     * Per-cell world summary the planner consumes.
+     *
+     * <p>{@code placementTargetReplaceable} describes the cell's real placement
+     * target: vanilla aims a placement at the cell itself when that cell is
+     * replaceable and at the cell in front of the clicked face otherwise. A cell
+     * where neither of the two accepts a block cannot consume an item, so the
+     * planner must not reserve one for it.</p>
+     */
+    public record CellState(BlockIdentity identity, boolean placementTargetReplaceable,
                             boolean editableTarget, boolean editableSupport) {
         public CellState {
             Objects.requireNonNull(identity, "identity");
@@ -135,8 +143,9 @@ public final class BuilderWandPlan {
 
     /**
      * Plans the Behavior_Builderwand replacement scan around the clicked cell.
-     * The clicked cell itself is never re-placed (a non-replaceable cell cannot
-     * take a placement).
+     * The scan is inclusive of the clicked cell (legacy runs the whole
+     * {@code -q..q} range): that placement is the one that fills the cell in
+     * front of the clicked face.
      */
     public static List<Placement> planReplacementScan(int cx, int cy, int cz, Axis axis, int radius,
                                                       BlockIdentity anchor, CellLookup world,
@@ -161,11 +170,6 @@ public final class BuilderWandPlan {
         for (int dx : xs) {
             for (int dy : ys) {
                 for (int dz : zs) {
-                    if (dx == 0 && dy == 0 && dz == 0) {
-                        // The clicked cell itself: legacy's tryPlaceItemIntoWorld
-                        // can never succeed into the clicked block, so no plan.
-                        continue;
-                    }
                     int x = cx + dx;
                     int y = cy + dy;
                     int z = cz + dz;
@@ -174,6 +178,13 @@ public final class BuilderWandPlan {
                         continue;
                     }
                     if (!cell.editableTarget() || !cell.editableSupport()) {
+                        continue;
+                    }
+                    if (!cell.placementTargetReplaceable()) {
+                        // Both the cell and the cell in front of the clicked face
+                        // are occupied, so the placement fails without consuming an
+                        // item; it must not claim a reservation ahead of cells that
+                        // can still be filled.
                         continue;
                     }
                     int slot = pickSlot(anchor, inventory, remaining);

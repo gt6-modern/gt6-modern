@@ -134,13 +134,29 @@ public final class BuilderWandRepair {
         return slots;
     }
 
-    /** Per-cell world summary with both legacy canPlayerEdit checks. */
+    /**
+     * Vanilla placement target rule of {@code BlockPlaceContext}: a placement
+     * aimed at this cell lands in the cell itself when it is replaceable, and in
+     * the cell in front of the clicked face otherwise. When neither accepts a
+     * block the placement fails without consuming an item.
+     */
+    public static boolean placementTargetReplaceable(BlockGetter level, BlockPos pos, Direction face) {
+        return level.getBlockState(pos).canBeReplaced()
+            || level.getBlockState(pos.relative(face)).canBeReplaced();
+    }
+
+    /**
+     * Per-cell world summary with both legacy canPlayerEdit checks. The placement
+     * target replaceability mirrors vanilla {@code BlockPlaceContext}, so the
+     * planner never reserves an item for a placement that must fail.
+     */
     public static CellState cellState(BlockGetter level, BlockPos pos, Direction face,
                                       Player player, ItemStack wand) {
         BlockState state = level.getBlockState(pos);
         boolean editableTarget = player.mayUseItemAt(pos, face, wand);
         boolean editableSupport = player.mayUseItemAt(pos.relative(face), face, wand);
-        return new CellState(identityOf(state), state.canBeReplaced(), editableTarget, editableSupport);
+        return new CellState(identityOf(state), placementTargetReplaceable(level, pos, face),
+            editableTarget, editableSupport);
     }
 
     /**
