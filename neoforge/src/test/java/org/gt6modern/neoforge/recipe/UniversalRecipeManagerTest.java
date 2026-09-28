@@ -43,6 +43,30 @@ class UniversalRecipeManagerTest {
     }
 
     @Test
+    void fluidRecipesKeepTheirItemOutputsInTheUniversalProjection() {
+        // Codex review on PR #258 (2026-09-27, #1): BasicProcessingMachineRuntime consults the
+        // universal index BEFORE the fluid index, so the projection of a FluidProcessingRecipe
+        // must not drop its item byproducts (batch-009 drying/sluice_juice carries exactly one).
+        var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        var reviewed = org.gt6modern.core.recipe.generated.GeneratedReviewedFluidProcessingRecipes.all()
+            .stream()
+            .filter(recipe -> recipe.id().toString().equals("gt6modern:drying/sluice_juice"))
+            .findFirst().orElseThrow();
+        assertEquals(1, reviewed.itemOutputs().size(), "reviewed fluid row must carry its byproduct");
+        var fluidManager = new FluidProcessingRecipeManager();
+        fluidManager.replace(List.of(reviewed));
+        var manager = new UniversalProcessingRecipeManager(new ProcessingRecipeManager(), fluidManager);
+        var match = manager.index(registries).find(
+            reviewed.recipeMapId(), reviewed.selector(), List.of(), reviewed.fluidInputs(),
+            reviewed.requiredEnergy().energyType(), reviewed.requiredEnergy().unitsPerTick()
+        ).orElseThrow();
+        assertEquals(reviewed.id(), match.recipe().id());
+        assertEquals(1, match.recipe().itemOutputs().size(),
+            "universal projection must keep the fluid recipe's item byproduct");
+        assertEquals(reviewed.fluidInputs(), match.recipe().fluidInputs());
+    }
+
+    @Test
     void publicationRetainsCanonicalSelectorsAndActualDefaultOutputComponents() {
         var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK);

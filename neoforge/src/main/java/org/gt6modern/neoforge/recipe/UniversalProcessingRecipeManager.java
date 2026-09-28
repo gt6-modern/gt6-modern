@@ -221,8 +221,14 @@ public final class UniversalProcessingRecipeManager {
                 legacy.durationTicks(), legacy.energy(), legacy.specialValue(), legacy.flags()));
         }
         for (var legacy : fluids) {
+            // Codex review on PR #258 (2026-09-27, #1): BasicProcessingMachineRuntime consults
+            // this universal index before the fluid index, so the projection must not drop a
+            // fluid row's reviewed item byproducts (batch-009 drying/centrifuge sluice juice).
+            // Convert them exactly like the material branch above; fluid rows carry no item inputs.
+            var itemOutputs = legacy.itemOutputs().stream().map(output -> adapter.toRecipeInput(
+                adapter.toMinecraftOutput(output), registries).orElseThrow()).toList();
             combined.add(new UniversalProcessingRecipe(legacy.id(), legacy.recipeMapId(), List.of(),
-                List.of(), List.of(), legacy.fluidInputs(), legacy.fluidOutputs(),
+                itemOutputs, legacy.itemOutputChances(), legacy.fluidInputs(), legacy.fluidOutputs(),
                 legacy.durationTicks(), legacy.requiredEnergy(), 0,
                 org.gt6modern.core.recipe.RecipeFlags.LEGACY_DEFAULTS, legacy.selector()));
         }
