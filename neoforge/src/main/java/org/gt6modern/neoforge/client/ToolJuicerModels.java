@@ -16,7 +16,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 
-/** E04 owner's model event calls this Juicer-specific binding. */
+/** Juicer-specific baked-model binding, wired via {@link Gt6Client#BAKED_MODEL_INSTALLERS}. */
 public final class ToolJuicerModels {
     private ToolJuicerModels() { }
     public static void install(Map<ModelResourceLocation, BakedModel> models,

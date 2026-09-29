@@ -1,6 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.client;
 
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.Material;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -13,12 +20,28 @@ public final class Gt6Client {
     private Gt6Client() {
     }
 
+    /**
+     * Every baked-model replacement the client wires into ModifyBakingResult,
+     * in one inspectable place. Issue #313: a tool-machine model class that is
+     * implemented and unit-tested but missing from this list ships without its
+     * baked model on real clients — the JUnit gap it must not be able to hide.
+     */
+    @FunctionalInterface
+    interface BakedModelInstaller {
+        void install(Map<ModelResourceLocation, BakedModel> models,
+            Function<Material, TextureAtlasSprite> textureGetter);
+    }
+
+    static final List<BakedModelInstaller> BAKED_MODEL_INSTALLERS = List.of(
+        CellModels::install,
+        ToolMoldModels::install,
+        ToolJuicerModels::install);
+
     public static void bootstrap(IEventBus modEventBus) {
         TreePlantColors.bootstrap(modEventBus);
         modEventBus.addListener(Gt6Client::registerScreens);
         modEventBus.addListener(Gt6Client::registerBlockEntityRenderers);
-        modEventBus.addListener(Gt6Client::bindCellModels);
-        modEventBus.addListener(Gt6Client::bindMoldModels);
+        modEventBus.addListener(Gt6Client::bindBakedModels);
         modEventBus.addListener(Gt6Client::registerPipelineBlockColors);
         modEventBus.addListener(Gt6Client::registerPipelineItemColors);
         modEventBus.addListener(Gt6Client::registerF04BlockColors);
@@ -83,12 +106,10 @@ public final class Gt6Client {
         event.register(Gt6Menus.BUMBLIARY.get(), BumbliaryScreen::new);
     }
 
-    private static void bindCellModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
-        CellModels.install(event.getModels(), event.getTextureGetter());
-    }
-
-    private static void bindMoldModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
-        ToolMoldModels.install(event.getModels(), event.getTextureGetter());
+    private static void bindBakedModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
+        for (BakedModelInstaller installer : BAKED_MODEL_INSTALLERS) {
+            installer.install(event.getModels(), event.getTextureGetter());
+        }
     }
 
     private static void registerBlockEntityRenderers(

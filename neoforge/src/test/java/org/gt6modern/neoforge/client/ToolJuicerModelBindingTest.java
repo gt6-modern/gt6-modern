@@ -33,6 +33,39 @@ class ToolJuicerModelBindingTest {
         assertSame(original, models.get(other));
     }
 
+    /**
+     * Issue #313: the installer existed and its JUnit passed while
+     * {@code Gt6Client} never wired it, so real clients shipped without the
+     * mesh. This guard exercises the client's actual installer registry
+     * instead of calling install directly: if the juicer binder ever
+     * disappears from {@code Gt6Client.BAKED_MODEL_INSTALLERS}, this goes red
+     * even though ToolJuicerModels itself is unchanged.
+     */
+    @Test void clientRegistryWiresAnInstallerCoveringTheJuicerMesh() {
+        var id = ResourceLocation.parse("gt6modern:machine/tool_machine/32722");
+        var world = new ModelResourceLocation(id, "");
+        var item = ModelResourceLocation.inventory(id);
+        BakedModel original = new EmptyModel();
+
+        var wired = Gt6Client.BAKED_MODEL_INSTALLERS.stream()
+            .filter(installer -> {
+                var probe = new HashMap<ModelResourceLocation, BakedModel>();
+                probe.put(world, original);
+                probe.put(item, original);
+                installer.install(probe, ignored -> UnitTextureAtlasSprite.INSTANCE);
+                return probe.get(world) != original && probe.get(item) != original;
+            })
+            .findFirst()
+            .orElseThrow(() -> new AssertionError(
+                "Gt6Client.BAKED_MODEL_INSTALLERS must wire an installer covering "
+                    + "machine/tool_machine/32722; the juicer mesh is dead without it (#313)"));
+
+        var models = new HashMap<ModelResourceLocation, BakedModel>();
+        models.put(item, original);
+        wired.install(models, ignored -> UnitTextureAtlasSprite.INSTANCE);
+        assertEquals(38, models.get(item).getQuads(null, null, RandomSource.create(1)).size());
+    }
+
     private static final class EmptyModel implements BakedModel {
         public List<BakedQuad> getQuads(BlockState state, Direction side, RandomSource random) { return List.of(); }
         public boolean useAmbientOcclusion() { return true; }
