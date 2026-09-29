@@ -47,6 +47,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P12-E02 S2 机器成为 cover 宿主 + handler 资源级谓词 + 能量策略顺序 + 附件持久化 + 视觉态接线 | dsh-captain（实现）→ wb-captain（接班复核） | agent/captain/e02-machine-attachments | DONE de7f79ea7（[PR #331](https://github.com/gt6-modern/gt6-modern/pull/331) OPEN Ready、未合并） | 2026-09-29 | 2026-09-29 | 同日 | 前任 dsh-captain 实现五条修复并自证红→绿变异（body 含逐条变异证据）；接班 wb-captain 独立复核全部 diff 与 7 项测试，并在独立服务器 Docker（gt6-modern-builder:java21）复跑门禁：`:core:test` 零失败；`:neoforge:test` 仅 `VisualFamiliesManifestTest` 1 处失败且 pristine main 同容器同样复现（环境继承红）；migration-tools（test + 2 个 verify 任务）失败集与补齐 legacy-reference 子模块后的 pristine main **逐项一致** → 全部继承、非本分支引入。core/attachment 零改动、未动既有断言。等外部独立审查，不自主合并 |
 
+## 2026-09-30 P12-E06 能量存储与转换批次
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E06 能量存储与转换族（battery/converter/charger/gear/laser/nuclear） | wb-captain | agent/captain/p12-e06-energy-storage-conversion | ACTIVE | 2026-09-30 | — | — | 按 PHASE12-capability-packages.md 认领（Owner 拍板选 E06，写入配额第 5 席）。整包验收边界：目录与通用状态机已在 main；剩余 receive-to-convert、真实世界端点、全族测试。先缺口审计（现存族 vs legacy battery 族），再按依赖实现，RED 先行 |
+
 ## 2026-09-29 接班 captain issue 维护批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
