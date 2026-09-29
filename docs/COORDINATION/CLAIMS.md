@@ -51,7 +51,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P12-E06 能量存储与转换族（battery/converter/charger/gear/laser/nuclear） | wb-captain | agent/captain/p12-e06-energy-storage-conversion | ACTIVE | 2026-09-30 | — | — | 按 PHASE12-capability-packages.md 认领（Owner 拍板选 E06，写入配额第 5 席）。整包验收边界：目录与通用状态机已在 main；剩余 receive-to-convert、真实世界端点、全族测试。先缺口审计（现存族 vs legacy battery 族），再按依赖实现，RED 先行 |
+| P12-E06 能量存储与转换族（battery/converter/charger/gear/laser/nuclear） | wb-captain | agent/captain/p12-e06-energy-storage-conversion | ACTIVE | 2026-09-30 | — | — | 按 PHASE12-capability-packages.md 认领（Owner 拍板选 E06，写入配额第 5 席）。整包验收边界：目录与通用状态机已在 main；剩余 receive-to-convert、真实世界端点、全族测试。先缺口审计（现存族 vs legacy battery 族），再按依赖实现，RED 先行。审计结论（2026-09-30）：E06 族 catalog 身份 battery_box 42 + energy_converter 93 + nuclear_reactor 49 = 184；core 已有 S1 BatteryBoxEnergyLogic（legacy TileEntityBase10EnergyBatBox per-second band 扫描+mode 排放，含测试）与 S2 EnergyConverterLogic（family 转换语义，含测试），但两者在 neoforge **零接线**（同 #313 模式）；EnergyMachineState 通用状态机 javadoc 已把 battery box/converter/crystal charger 列为目标；排放走推送模式（BronzeSteamEngineBlockEntity 先例：capability 查相邻 receiver.receive），D130 临时面语义可复用（DOWN 输出/其余输入）；battery/battery_singleuse form 物品已在 form-item catalog。第一刀定为 S3：BatteryBox 真实世界端点（专属 Block 分派 + BE + 电池槽 BatteryCell 适配 + 收/排包 + GameTest RED 先行） |
 
 ## 2026-09-29 接班 captain issue 维护批次
 
