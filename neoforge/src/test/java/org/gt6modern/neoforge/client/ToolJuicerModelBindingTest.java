@@ -14,6 +14,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.BusBuilder;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite;
 import org.junit.jupiter.api.Test;
 
@@ -36,33 +38,28 @@ class ToolJuicerModelBindingTest {
     /**
      * Issue #313: the installer existed and its JUnit passed while
      * {@code Gt6Client} never wired it, so real clients shipped without the
-     * mesh. This guard exercises the client's actual installer registry
-     * instead of calling install directly: if the juicer binder ever
-     * disappears from {@code Gt6Client.BAKED_MODEL_INSTALLERS}, this goes red
-     * even though ToolJuicerModels itself is unchanged.
+     * mesh. Same real-bus pattern as ToolMoldClientEventTest: bootstrap the
+     * actual client, post the actual baking event, and require the juicer
+     * meshes to be replaced. Goes red if the juicer binder is ever dropped
+     * from the client bootstrap again.
      */
-    @Test void clientRegistryWiresAnInstallerCoveringTheJuicerMesh() {
+    @Test void actualClientBootstrapReceivesBakingEventAndInstallsJuicerModel() {
+        var bus = BusBuilder.builder().build();
+        Gt6Client.bootstrap(bus);
         var id = ResourceLocation.parse("gt6modern:machine/tool_machine/32722");
         var world = new ModelResourceLocation(id, "");
         var item = ModelResourceLocation.inventory(id);
         BakedModel original = new EmptyModel();
-
-        var wired = Gt6Client.BAKED_MODEL_INSTALLERS.stream()
-            .filter(installer -> {
-                var probe = new HashMap<ModelResourceLocation, BakedModel>();
-                probe.put(world, original);
-                probe.put(item, original);
-                installer.install(probe, ignored -> UnitTextureAtlasSprite.INSTANCE);
-                return probe.get(world) != original && probe.get(item) != original;
-            })
-            .findFirst()
-            .orElseThrow(() -> new AssertionError(
-                "Gt6Client.BAKED_MODEL_INSTALLERS must wire an installer covering "
-                    + "machine/tool_machine/32722; the juicer mesh is dead without it (#313)"));
-
         var models = new HashMap<ModelResourceLocation, BakedModel>();
+        models.put(world, original);
         models.put(item, original);
-        wired.install(models, ignored -> UnitTextureAtlasSprite.INSTANCE);
+        models.put(ModelResourceLocation.inventory(
+            ResourceLocation.parse("gt6modern:machine/tool_machine/32703")), original);
+        bus.post(new ModelEvent.ModifyBakingResult(models, ignored -> UnitTextureAtlasSprite.INSTANCE, null));
+        assertNotSame(original, models.get(world),
+            "Actual client event subscription did not install the juicer world mesh");
+        assertNotSame(original, models.get(item),
+            "Actual client event subscription did not install the juicer item mesh");
         assertEquals(38, models.get(item).getQuads(null, null, RandomSource.create(1)).size());
     }
 
