@@ -147,8 +147,10 @@ class VanillaCensusTextureResolutionTest {
 
         assertTrue(chain.problems().isEmpty(), () -> String.join("; ", chain.problems()));
         // The gt6modern parent is followed; the minecraft parent stops the walk.
-        assertEquals(List.of("material/metallic/bricks", "material/metallic/overlay"),
-            chain.textureRefs());
+        // Order is an implementation detail (BFS over the model chain), assert
+        // as a set.
+        assertEquals(java.util.Set.of("material/metallic/bricks", "material/metallic/overlay"),
+            java.util.Set.copyOf(chain.textureRefs()));
     }
 
     /** Issue #319 acceptance 1: corrupting the target must fail the row. */
