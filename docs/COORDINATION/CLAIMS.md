@@ -61,6 +61,8 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Issue #317 PorcelainCupFluidPolicy 两处名单判定恒 false（双基准分叉）；禁止单点统一 registryName | wb-captain | agent/captain/issue-317-cup-policy-dual-basis | DONE cf78a7a15（[PR #337](https://github.com/gt6-modern/gt6-modern/pull/337) OPEN Ready、未合并） | 2026-09-29 | 2026-09-29 | 同日 | 按双基准修法执行：allows 内 power/acid 名单恢复按裸 path 比对、VANILLA_LIQUIDS 保持 full id（873f5c402），删除无引用的 registryName()。目录兜底覆盖实测：解码 fluid-catalog.tsv，10 个 catalog 内 power 流体 legacyNames 全部含自身名——裸 path 分支今日无 live 行为差异（与 issue P2 定级一致），修复是移除未来漂移陷阱。新增 PorcelainCupFluidPolicyBasisTest 4 条反射断言钉死基准契约（power 裸 path 含 full-id 即方言回归的负断言、acid 全裸名、vanilla full id 基准下水可装入、hotheavywater LIQUID 拒收）；首轮误断言 lava 被拒（实际陶瓷杯耐温 ≥1300K 按设计可装岩浆，属既有语义），已删除断言修正（cf78a7a15）。本机 submodule 不可检出，legacy 原文无法回读，以 issue 所述意图为基准（已在 PR/issue 披露）。服务器 Docker 验证（cf78a7a15）：neoforge machine 包 330 tests/0 失败，基准测试 4/4 绿。不自主合并 |
 
+| Issue #319 census 守卫按裸文件名匹配可被同名副本蒙混——改按模型解析的目标路径校验 + 同名歧义 fail-closed | wb-captain | agent/captain/issue-319-census-path-resolution | ACTIVE | 2026-09-29 | — | — | 方案：Stage 2 A（模型驱动解析）为主——resolveModelTextureRefs 沿 blockstate→gt6modern 模型（含 _variant_ 集与 gt6modern parent 链）解析精确 gt6modern:block/ 纹理路径；解析失败 fail-closed 报错并按 Stage 1 列同名候选（ambiguous destination）；verifyExactTextureSha/verifyExactByteIdentity 替换「任一同名副本匹配即过」；新增 VanillaCensusTextureResolutionTest（验收 1/2/3 fixture 反证 + 全部 37 standalone 行真实锚定） |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
