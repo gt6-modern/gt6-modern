@@ -10,7 +10,11 @@ SHA256 instead of Gradle's automatic wrapper validation.
 - GitHub-hosted Ubuntu 24.04 runner.
 - Eclipse Temurin Java 21.
 - Checked-in Gradle wrapper.
-- Read-only recursive initialization of `legacy-reference`.
+- The read-only `legacy-reference` submodule is intentionally **not** checked
+  out (`submodules: false`): CI proves the tracked generated artifacts are
+  self-consistent without re-deriving them from legacy sources. Tests that
+  directly re-read legacy sources carry a `LegacyReferenceAvailability`
+  guard and report as skipped in this environment (D129, issue #309).
 - Read-only repository token permissions.
 - Gradle's basic GitHub Actions cache provider; the checked-in wrapper JAR is
   verified by a SHA256 pin step instead of automatic wrapper validation.
@@ -25,12 +29,17 @@ Do not silently change these versions during unrelated tasks.
 
 ## Required commands
 
-The workflow runs the same acceptance commands required locally:
+The workflow runs a single Gradle invocation — `build` depends on `check`,
+which runs `test` for every module, so one pass covers both:
 
 ```bash
-./gradlew test --no-daemon --stacktrace
 ./gradlew build --no-daemon --stacktrace
 ```
+
+Because the submodule is not checked out, tests that re-read legacy sources
+are skipped here; the same command with the submodule present (developer
+checkouts, the pinned builder container) runs them. Both states must be green
+(D129, issue #309).
 
 A GitHub-hosted green result can only be recorded after this repository is
 published to a GitHub remote and the workflow is allowed to run. Until then,
