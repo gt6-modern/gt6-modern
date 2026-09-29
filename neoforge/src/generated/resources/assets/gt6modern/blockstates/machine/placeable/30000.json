@@ -1,7 +1,27 @@
 {
   "variants": {
-    "": {
+    "facing=down": {
+      "model": "gt6modern:block/machine/placeable/30000",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "gt6modern:block/machine/placeable/30000",
+      "y": 90
+    },
+    "facing=north": {
       "model": "gt6modern:block/machine/placeable/30000"
+    },
+    "facing=south": {
+      "model": "gt6modern:block/machine/placeable/30000",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "gt6modern:block/machine/placeable/30000",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "gt6modern:block/machine/placeable/30000",
+      "y": 270
     }
   }
 }

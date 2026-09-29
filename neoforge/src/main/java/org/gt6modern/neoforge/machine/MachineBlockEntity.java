@@ -8,12 +8,16 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.attachment.AttachmentRegistry;
+import org.gt6modern.core.attachment.SideAttachmentSet;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
@@ -64,6 +68,34 @@ public final class MachineBlockEntity extends BlockEntity {
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
+    private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
+    /**
+     * H03 S2: last visual state this server shell computed. Client shells mirror the
+     * synced value in {@link #clientVisualState} instead.
+     */
+    private MachineVisualState visualState = MachineVisualState.IDLE;
+    private MachineVisualState clientVisualState = MachineVisualState.IDLE;
+    /** H03 S2: per-machine declaration hook; set by the runtime that owns "running". */
+    private java.util.function.Supplier<MachineVisualState> visualStateSource;
+
+    private static volatile AttachmentRegistry sharedAttachmentRegistry;
+
+    private static AttachmentRegistry attachmentRegistry() {
+        if (sharedAttachmentRegistry == null) {
+            synchronized (MachineBlockEntity.class) {
+                if (sharedAttachmentRegistry == null) {
+                    sharedAttachmentRegistry = org.gt6modern.core.attachment.CompleteAttachmentCatalog
+                        .loadDefault().createBehaviorRegistry();
+                }
+            }
+        }
+        return sharedAttachmentRegistry;
+    }
+
+    private static AttachmentSide toAttachmentSide(Direction direction) {
+        return AttachmentSide.parse(direction.getName());
+    }
     /** P12-E09 S3: multiblock controller runtime for machines with a mapped structure. */
     private MultiblockControllerRuntime multiblockController;
 
@@ -292,6 +324,12 @@ public final class MachineBlockEntity extends BlockEntity {
             }
             return null;
         }
+        // ISSUE-184: null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
+        }
         return side == Direction.DOWN
             ? basicProcessing.inventory().outputView()
             : basicProcessing.inventory().inputView();
@@ -313,6 +351,12 @@ public final class MachineBlockEntity extends BlockEntity {
         if (survivalSteam != null) return survivalSteam.fluids(side);
         if (basicProcessing == null) {
             return null;
+        }
+        // ISSUE-184: null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
         }
         return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
@@ -348,6 +392,14 @@ public final class MachineBlockEntity extends BlockEntity {
         }
         if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
+        // ISSUE-178 S1c: cover access policy gates the native energy handler
+        // (allowsConnection flag); solar panels still never expose a receiver.
+        // Null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = sideAttachments.accessPolicy(
+                toAttachmentSide(side), attachmentRegistry());
+            if (!policy.allowsConnection()) return null;
+        }
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.
         if (solar != null) return null;
@@ -360,6 +412,18 @@ public final class MachineBlockEntity extends BlockEntity {
         solar.setStopped(stopped);
         setChanged();
         return true;
+    }
+
+    /** ISSUE-178 S1b: installs a cover attachment on the given face. */
+    public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
+        sideAttachments.install(toAttachmentSide(side), attachment, attachmentRegistry());
+        setChanged();
+    }
+
+    /** ISSUE-178 S1b: removes the cover attachment on the given face. */
+    public void removeCover(Direction side) {
+        sideAttachments.remove(toAttachmentSide(side));
+        setChanged();
     }
 
     /** Invalidates the legacy top-sky cache after a neighbouring block changes. */
@@ -378,6 +442,53 @@ public final class MachineBlockEntity extends BlockEntity {
 
     public SolarPanelSnapshot solarState() {
         return solar == null ? null : solar.snapshot();
+    }
+
+    /**
+     * H03 S2: declares where this machine's visual state comes from. The supplier runs
+     * once per server tick; family runtimes that mean "running" register themselves,
+     * otherwise the built-in basic-processing projection (or IDLE) applies.
+     */
+    public void setVisualStateSource(java.util.function.Supplier<MachineVisualState> source) {
+        this.visualStateSource = java.util.Objects.requireNonNull(source, "source");
+    }
+
+    /** Server: freshly computed state. Client: last value synced through the update tag. */
+    public MachineVisualState visualState() {
+        return getLevel() != null && getLevel().isClientSide
+            ? clientVisualState : computeVisualState();
+    }
+
+    /** Package-visible client mirror (mirrors the BronzeSteamEngine test accessor). */
+    MachineVisualState synchronizedVisualState() {
+        return clientVisualState;
+    }
+
+    private MachineVisualState computeVisualState() {
+        if (visualStateSource != null) return visualStateSource.get();
+        if (basicProcessing != null) {
+            return MachineVisualState.fromProcessing(basicProcessing.state().phase());
+        }
+        return MachineVisualState.IDLE;
+    }
+
+    /**
+     * H03 S2: pushes the computed visual state to clients. Two channels, mirroring the
+     * reviewed Crusher/SteamEngine pattern: the {@code machine_state} blockstate property
+     * (drives model variants) and the BE update tag (for consumers reading data instead
+     * of blockstates). Only a real change writes the world.
+     */
+    void syncVisualState(Level level) {
+        visualState = computeVisualState();
+        BlockState state = getBlockState();
+        if (state.hasProperty(MachineBlock.VISUAL_STATE)
+            && state.getValue(MachineBlock.VISUAL_STATE) != visualState) {
+            level.setBlock(
+                getBlockPos(),
+                state.setValue(MachineBlock.VISUAL_STATE, visualState),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS
+            );
+        }
     }
 
     /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
@@ -572,6 +683,7 @@ public final class MachineBlockEntity extends BlockEntity {
         MachineBlockEntity blockEntity
     ) {
         blockEntity.tickServer(level);
+        blockEntity.syncVisualState(level);
     }
 
     /**
@@ -852,6 +964,27 @@ public final class MachineBlockEntity extends BlockEntity {
         return mapped != null ? mapped : EnergyTypeId.gt6Modern(raw.toLowerCase(Locale.ROOT));
     }
 
+    private static final String VISUAL_STATE_NBT = "gt6modern_visual_state";
+
+    /** H03 S2: chunk-sync/initial payload carries the generic visual state. */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        // Server shells compute fresh so a never-ticked BE still reports its current state.
+        tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+    }
+
+    @Override
+    public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -879,6 +1012,17 @@ public final class MachineBlockEntity extends BlockEntity {
             solarTag.putBoolean("sky_known", state.skyKnown());
             solarTag.putBoolean("sky_visible", state.skyVisible());
             machine.put(SOLAR, solarTag);
+        }
+        // ISSUE-178 S1c: persist cover attachment side assignments.
+        if (!sideAttachments.attachments().isEmpty()) {
+            net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
+            sideAttachments.attachments().forEach((attachmentSide, sideAttachment) -> {
+                CompoundTag entry = new CompoundTag();
+                entry.putString("side", attachmentSide.serializedName());
+                entry.putString("id", sideAttachment.id().toString());
+                coverList.add(entry);
+            });
+            machine.put("covers", coverList);
         }
         // P12-E08 S3: persist the portal activation flag; pairing is rebuilt at runtime.
         if (portal != null) {
@@ -974,6 +1118,29 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar = new SolarPanelState(expectedSolarOutput(entry));
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
+            }
+        }
+        // ISSUE-178 S1c: restore cover attachment side assignments.
+        if (machine.contains("covers", Tag.TAG_LIST)) {
+            try {
+                net.minecraft.nbt.ListTag coverList = machine.getList("covers", Tag.TAG_COMPOUND);
+                var registry = attachmentRegistry();
+                for (int i = 0; i < coverList.size(); i++) {
+                    CompoundTag coverEntry = coverList.getCompound(i);
+                    var attachmentSide = AttachmentSide.parse(coverEntry.getString("side"));
+                    var attachmentId = org.gt6modern.core.attachment.AttachmentId.parse(
+                        coverEntry.getString("id")
+                    );
+                    var behavior = registry.require(attachmentId);
+                    sideAttachments.install(
+                        attachmentSide,
+                        org.gt6modern.core.attachment.SideAttachment.emptyState(attachmentId),
+                        registry
+                    );
+                }
+            } catch (Exception exception) {
+                LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
+                    entry.id(), exception.getMessage());
             }
         }
         // P12-G03 S4 gap 5: restore the drill's energy/lubricant/stone type/output.

@@ -44,7 +44,9 @@ class Gt6ItemStateAuditTest {
             .filter(id -> id.getNamespace().equals("gt6modern")).collect(Collectors.toSet());
         var declared = Gt6ItemStateAudit.declarations().stream().map(ItemStateDeclaration::itemId)
             .collect(Collectors.toSet());
-        assertEquals(registered, declared);
+        var onlyRuntime = new java.util.TreeSet<>(registered); onlyRuntime.removeAll(declared);
+        var onlyDeclared = new java.util.TreeSet<>(declared); onlyDeclared.removeAll(registered);
+        assertEquals(registered, declared, "onlyRuntime=" + onlyRuntime + " onlyDeclared=" + onlyDeclared);
         assertEquals(declared.size(), Gt6ItemStateAudit.declarations().size(), "No duplicate state ownership");
 
         assertTrue(Gt6ItemStateAudit.declarations().stream().anyMatch(

@@ -59,7 +59,9 @@ class UniversalReviewedGenerationTest {
         assertEquals(0, javax.tools.ToolProvider.getSystemJavaCompiler().run(null, null, null,
             "-classpath", coreClasses, "-d", classes.toString(), emitted.toString()));
         String valid = Files.readString(reviewed);
-        for (String invalidLines : List.of("35,,36", "35,999999", "34,36")) {
+        // Merged provenance semantics (main-side F05): comma groups are independent
+        // selected ranges; only malformed and out-of-range lists are rejected.
+        for (String invalidLines : List.of("35,,36", "35,999999")) {
             Files.writeString(reviewed, valid.replace(
                 "\"legacyLines\":\"35,36\"", "\"legacyLines\":\"" + invalidLines + "\""));
             assertThrows(IllegalArgumentException.class, () -> ReviewedContentGenerator.generate(root, reviewed),

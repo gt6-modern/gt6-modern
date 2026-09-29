@@ -1,293 +1,90 @@
 {
-  "ambientocclusion": true,
   "elements": [
     {
       "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
         "east": {
-          "texture": "#insides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "east",
+          "texture": "#side"
         },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "west": {
-          "texture": "#sides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      },
-      "from": [
-        2.0,
-        0.0,
-        2.0
-      ],
-      "to": [
-        4.0,
-        6.0,
-        14.0
-      ]
-    },
-    {
-      "faces": {
         "north": {
-          "texture": "#sides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "north",
+          "texture": "#side"
         },
         "south": {
-          "texture": "#insides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "south",
+          "texture": "#side"
         },
         "up": {
-          "texture": "#top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      },
-      "from": [
-        2.0,
-        0.0,
-        2.0
-      ],
-      "to": [
-        14.0,
-        6.0,
-        4.0
-      ]
-    },
-    {
-      "faces": {
-        "east": {
-          "texture": "#sides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "up",
+          "texture": "#top"
         },
         "west": {
-          "texture": "#insides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "west",
+          "texture": "#side"
         }
       },
       "from": [
-        12.0,
-        0.0,
-        2.0
+        0,
+        0,
+        0
       ],
       "to": [
-        14.0,
-        6.0,
-        14.0
-      ]
-    },
-    {
-      "faces": {
-        "north": {
-          "texture": "#insides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "south": {
-          "texture": "#sides",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      },
-      "from": [
-        2.0,
-        0.0,
-        12.0
-      ],
-      "to": [
-        14.0,
-        6.0,
-        14.0
+        16,
+        16,
+        16
       ]
     },
     {
       "faces": {
         "down": {
-          "texture": "#bottom",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "down",
+          "texture": "#overlay_bottom"
         },
-        "up": {
-          "texture": "#top",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      },
-      "from": [
-        2.0,
-        0.0,
-        2.0
-      ],
-      "to": [
-        14.0,
-        1.0,
-        14.0
-      ]
-    },
-    {
-      "faces": {
         "east": {
-          "texture": "#pestle",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "east",
+          "texture": "#overlay_side"
         },
         "north": {
-          "texture": "#pestle",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "north",
+          "texture": "#overlay_side"
         },
         "south": {
-          "texture": "#pestle",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "south",
+          "texture": "#overlay_side"
         },
         "up": {
-          "texture": "#pestle",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "up",
+          "texture": "#overlay_top"
         },
         "west": {
-          "texture": "#pestle",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
+          "cullface": "west",
+          "texture": "#overlay_side"
         }
       },
       "from": [
-        6.0,
-        0.0,
-        6.0
+        0,
+        0,
+        0
       ],
       "to": [
-        10.0,
-        9.0,
-        10.0
-      ]
-    },
-    {
-      "faces": {
-        "up": {
-          "texture": "#recipe_corner",
-          "uv": [
-            0.0,
-            0.0,
-            16.0,
-            16.0
-          ]
-        }
-      },
-      "from": [
-        2.0,
-        0.0,
-        2.0
-      ],
-      "shade": false,
-      "to": [
-        4.0,
-        6.016,
-        4.0
+        16,
+        16,
+        16
       ]
     }
   ],
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "bottom": "gt6modern:block/legacy/machines/tools/mortar/colored/body_bottom",
-    "insides": "gt6modern:block/legacy/machines/tools/mortar/colored/body_insides",
-    "particle": "gt6modern:block/legacy/machines/tools/mortar/colored/body_sides",
-    "pestle": "gt6modern:block/legacy/machines/tools/mortar/colored/pestle_diamond",
-    "recipe_corner": "gt6modern:block/legacy/machines/tools/mortar/colored/recipe_corner_nei",
-    "sides": "gt6modern:block/legacy/machines/tools/mortar/colored/body_sides",
-    "top": "gt6modern:block/legacy/machines/tools/mortar/colored/body_top"
+    "bottom": "gt6modern:block/machine/tools/mortar/colored/bottom",
+    "overlay_bottom": "gt6modern:block/machine/tools/mortar/overlay/bottom",
+    "overlay_side": "gt6modern:block/machine/tools/mortar/overlay/sides",
+    "overlay_top": "gt6modern:block/machine/tools/mortar/overlay/top",
+    "particle": "gt6modern:block/machine/tools/mortar/colored/sides",
+    "side": "gt6modern:block/machine/tools/mortar/colored/sides",
+    "top": "gt6modern:block/machine/tools/mortar/colored/top"
   }
 }

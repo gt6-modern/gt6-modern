@@ -1,0 +1,45 @@
+{
+  "duration_ticks": 112,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 3000,
+      "fluid": "gt6modern:carbon_dioxide"
+    },
+    {
+      "amount_mb": 3000,
+      "fluid": "gt6modern:distilled_water"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 2000,
+      "fluid": "gt6modern:hydrogen"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "form": "gt6modern:dust",
+    "material": "gt6modern:magnesium"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:magnesium"
+    }
+  ],
+  "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 5,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:magnesium_carbonate"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer"
+}

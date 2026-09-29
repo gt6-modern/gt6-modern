@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /**
@@ -40,17 +41,127 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            S4Family s4 = s4Family(id);
+            Integer tail = machineTail(id);
+            String s4Battery = tail == null ? null : S4_BATTERY_TEXTURES.get(tail);
+            S7Texture s7 = s7Texture(id);
+            boolean s7Facing = s7 != null && s7.facing();
+            boolean s7Material = s7 == null && isToolMaterialMachine(entry);
+            S5Texture s5 = isS5Fluid(entry) ? s5Texture(id) : null;
+            String s6Gen = isS6Power(entry) ? s6GeneratorDir(id) : null;
+            S6Solar s6Solar = isS6Power(entry) ? s6Solar(id) : null;
+            S9Model s9 = s9Model(entry, id);
+            boolean s6Steam = isS6Power(entry) && entry.legacyClass().equals("MultiTileEntityEngineSteam");
             writes.add(DataProvider.saveStable(
                 cache,
-                blockstateJson(id),
+                basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
+                    ? facingMachineStateBlockstateJson(id)
+                    : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP || (s9 != null && s9.facing())
+                        ? facingBlockstateJson(id) : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
             ));
+            if (basicProcessingTexture(id) != null) {
+                String tex = basicProcessingTexture(id);
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    basicMachineJson(tex, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    basicMachineJson(tex, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s4 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s4MachineJson(s4, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s4MachineJson(s4, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s7 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s7Facing ? s7FacingJson(s7) : s7CubeOverlayJson(s7),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s7Material) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    materialMachineJson(),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s6Gen != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6GeneratorJson(s6Gen, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6GeneratorJson(s6Gen, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s6Solar != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6SolarJson(s6Solar, false),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6SolarJson(s6Solar, true),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + "_active.json")
+                ));
+            } else if (s6Steam) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s6EngineJson(),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s5 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s5TankJson(s5),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s4Battery != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s4BatteryJson(s4Battery),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else if (s9 != null) {
+                writes.add(DataProvider.saveStable(
+                    cache,
+                    s9.json(),
+                    output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
+                        .resolve("models/block").resolve(path + ".json")
+                ));
+            } else
             writes.add(DataProvider.saveStable(
                 cache,
-                entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
+                entry.family() == MachineFamily.FLUID_PUMP ? fluidPumpJson()
+                    : entry.legacyClass().equals("MultiTileEntityCell") ? cellJson()
                     : entry.legacyId() == 10061 ? pipelineEndpointJson()
-                    : MortarBlockAssets.supports(entry) ? MortarBlockAssets.blockModel(entry)
                     : Gt6Blocks.isMeasuringPot(entry) ? measuringPotJson() : cubeAllJson(),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("models/block").resolve(path + ".json")
@@ -136,6 +247,1378 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * Six-direction facing variants mirroring the reviewed pipeline-endpoint scheme:
+     * the pump model's north face is its legacy front, so horizontal facings rotate
+     * with Y and vertical facings rotate with X. Source: MultiTileEntityPump
+     * (TileEntityBase09FacingSingle) with machines/pump/rotation textures.
+     */
+    static JsonObject facingBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+        for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+            JsonObject facing = new JsonObject();
+            facing.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+            switch (side) {
+                case "south" -> facing.addProperty("y", 180);
+                case "west" -> facing.addProperty("y", 270);
+                case "east" -> facing.addProperty("y", 90);
+                case "up" -> facing.addProperty("x", 270);
+                case "down" -> facing.addProperty("x", 90);
+                default -> { }
+            }
+            variants.add("facing=" + side, facing);
+        }
+        root.add("variants", variants);
+        return root;
+    }
+
+    /**
+     * Legacy rotational-pump look: colored base plus static overlay on every face,
+     * from the CC0 machines/pump/rotation set. The animated overlay_active layer is
+     * deferred until the running state has a client-visible blockstate channel.
+     */
+    private static JsonObject fluidPumpJson() {
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", "#side");
+        for (String side : List.of("front", "back", "side")) {
+            textures.addProperty(side, "gt6modern:block/machine/fluid_pump/colored/" + side);
+            textures.addProperty("overlay_" + side, "gt6modern:block/machine/fluid_pump/overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String texture = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + texture);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * H03 S8 batch 1: catalog id -> legacy basicmachines texture family, anchored at the
+     * pinned legacy source. Loader_MultiTileEntities.java registers each tier with
+     * {@code NBT_TEXTURE, "<family>"}; MultiTileEntityBasicMachine.java:177-197 maps that
+     * family to machines/basicmachines/<family>/{colored,overlay,overlay_active}/...
+     * Batches: oven 20001-20004, shredder 20011-20014, lathe 20041-20044,
+     * squeezer 20071-20074, centrifuge 20081-20084 (batch 1);
+     * sifter 20051-20054, buzzsaw 20061-20064, compressor 20101-20104,
+     * rollingmill 20111-20114, rollbender 20121-20124 (batch 2);
+     * electrolyzer 20091-20095, canner 20161-20165, roaster 20171-20174,
+     * mixer 20181-20184, distillery 20191-20194, extruder 20201-20204 (batch 3);
+     * loom 20211-20214, polarizer 20221-20225, press 20231-20234,
+     * smelter 20241-20244, crystallisationcrucible 20251-20254 (batch 4);
+     * injector 20261-20265, printer 20271-20275, scannervisuals 20281-20285,
+     * sluice 20291-20294, magneticseparator 20301-20305 (batch 5);
+     * dryer 20311-20314, laserengraver 20321-20325, laserwelder 20331-20335,
+     * autocrafter 20341-20345, electricmixer 20351-20355 (batch 6);
+     * electricloom 20361-20365, electricsifter 20371-20375, slicer 20381-20385,
+     * laminator 20391-20394, massfab 20411-20415 (batch 7);
+     * scannermolecular 20423, replicator 20431-20435, nanofab 20441-20445,
+     * catalyticcracker 20481-20484, steamcracker 20491-20494,
+     * lightning 20501-20505 (batch 8);
+     * sander 20511-20514, burnmixer 20521-20524, plantalyzer 20531-20535,
+     * debarker 20551-20554, freezer 20561-20565 (batch 9);
+     * cryomixer 20571-20575, boxinator 20581-20585, unboxinator 20591-20595
+     * and the single-machine rows coagulator 22000, generifier 22001, bath 22002,
+     * fermenter 22003, autoclave 22004, melter 22010 (batch 10, final).
+     * crusher 20021-20024 is intentionally absent: those rows keep the T111
+     * dedicated crusher visual family.
+     */
+    private static final Map<Integer, String> BASIC_PROCESSING_TEXTURES = Map.ofEntries(
+        Map.entry(20001, "oven"), Map.entry(20002, "oven"), Map.entry(20003, "oven"), Map.entry(20004, "oven"),
+        Map.entry(20011, "shredder"), Map.entry(20012, "shredder"), Map.entry(20013, "shredder"), Map.entry(20014, "shredder"),
+        Map.entry(20041, "lathe"), Map.entry(20042, "lathe"), Map.entry(20043, "lathe"), Map.entry(20044, "lathe"),
+        Map.entry(20071, "squeezer"), Map.entry(20072, "squeezer"), Map.entry(20073, "squeezer"), Map.entry(20074, "squeezer"),
+        Map.entry(20081, "centrifuge"), Map.entry(20082, "centrifuge"), Map.entry(20083, "centrifuge"), Map.entry(20084, "centrifuge"),
+        Map.entry(20051, "sifter"), Map.entry(20052, "sifter"), Map.entry(20053, "sifter"), Map.entry(20054, "sifter"),
+        Map.entry(20061, "buzzsaw"), Map.entry(20062, "buzzsaw"), Map.entry(20063, "buzzsaw"), Map.entry(20064, "buzzsaw"),
+        Map.entry(20101, "compressor"), Map.entry(20102, "compressor"), Map.entry(20103, "compressor"), Map.entry(20104, "compressor"),
+        Map.entry(20111, "rollingmill"), Map.entry(20112, "rollingmill"), Map.entry(20113, "rollingmill"), Map.entry(20114, "rollingmill"),
+        Map.entry(20121, "rollbender"), Map.entry(20122, "rollbender"), Map.entry(20123, "rollbender"), Map.entry(20124, "rollbender"),
+        Map.entry(20091, "electrolyzer"), Map.entry(20092, "electrolyzer"), Map.entry(20093, "electrolyzer"), Map.entry(20094, "electrolyzer"), Map.entry(20095, "electrolyzer"),
+        Map.entry(20161, "canner"), Map.entry(20162, "canner"), Map.entry(20163, "canner"), Map.entry(20164, "canner"), Map.entry(20165, "canner"),
+        Map.entry(20171, "roaster"), Map.entry(20172, "roaster"), Map.entry(20173, "roaster"), Map.entry(20174, "roaster"),
+        Map.entry(20181, "mixer"), Map.entry(20182, "mixer"), Map.entry(20183, "mixer"), Map.entry(20184, "mixer"),
+        Map.entry(20191, "distillery"), Map.entry(20192, "distillery"), Map.entry(20193, "distillery"), Map.entry(20194, "distillery"),
+        Map.entry(20201, "extruder"), Map.entry(20202, "extruder"), Map.entry(20203, "extruder"), Map.entry(20204, "extruder"),
+        Map.entry(20211, "loom"), Map.entry(20212, "loom"), Map.entry(20213, "loom"), Map.entry(20214, "loom"),
+        Map.entry(20221, "polarizer"), Map.entry(20222, "polarizer"), Map.entry(20223, "polarizer"), Map.entry(20224, "polarizer"), Map.entry(20225, "polarizer"),
+        Map.entry(20231, "press"), Map.entry(20232, "press"), Map.entry(20233, "press"), Map.entry(20234, "press"),
+        Map.entry(20241, "smelter"), Map.entry(20242, "smelter"), Map.entry(20243, "smelter"), Map.entry(20244, "smelter"),
+        Map.entry(20251, "crystallisationcrucible"), Map.entry(20252, "crystallisationcrucible"), Map.entry(20253, "crystallisationcrucible"), Map.entry(20254, "crystallisationcrucible"),
+        Map.entry(20261, "injector"), Map.entry(20262, "injector"), Map.entry(20263, "injector"), Map.entry(20264, "injector"), Map.entry(20265, "injector"),
+        Map.entry(20271, "printer"), Map.entry(20272, "printer"), Map.entry(20273, "printer"), Map.entry(20274, "printer"), Map.entry(20275, "printer"),
+        Map.entry(20281, "scannervisuals"), Map.entry(20282, "scannervisuals"), Map.entry(20283, "scannervisuals"), Map.entry(20284, "scannervisuals"), Map.entry(20285, "scannervisuals"),
+        Map.entry(20291, "sluice"), Map.entry(20292, "sluice"), Map.entry(20293, "sluice"), Map.entry(20294, "sluice"),
+        Map.entry(20301, "magneticseparator"), Map.entry(20302, "magneticseparator"), Map.entry(20303, "magneticseparator"), Map.entry(20304, "magneticseparator"), Map.entry(20305, "magneticseparator"),
+        Map.entry(20311, "dryer"), Map.entry(20312, "dryer"), Map.entry(20313, "dryer"), Map.entry(20314, "dryer"),
+        Map.entry(20321, "laserengraver"), Map.entry(20322, "laserengraver"), Map.entry(20323, "laserengraver"), Map.entry(20324, "laserengraver"), Map.entry(20325, "laserengraver"),
+        Map.entry(20331, "laserwelder"), Map.entry(20332, "laserwelder"), Map.entry(20333, "laserwelder"), Map.entry(20334, "laserwelder"), Map.entry(20335, "laserwelder"),
+        Map.entry(20341, "autocrafter"), Map.entry(20342, "autocrafter"), Map.entry(20343, "autocrafter"), Map.entry(20344, "autocrafter"), Map.entry(20345, "autocrafter"),
+        Map.entry(20351, "electricmixer"), Map.entry(20352, "electricmixer"), Map.entry(20353, "electricmixer"), Map.entry(20354, "electricmixer"), Map.entry(20355, "electricmixer"),
+        Map.entry(20361, "electricloom"), Map.entry(20362, "electricloom"), Map.entry(20363, "electricloom"), Map.entry(20364, "electricloom"), Map.entry(20365, "electricloom"),
+        Map.entry(20371, "electricsifter"), Map.entry(20372, "electricsifter"), Map.entry(20373, "electricsifter"), Map.entry(20374, "electricsifter"), Map.entry(20375, "electricsifter"),
+        Map.entry(20381, "slicer"), Map.entry(20382, "slicer"), Map.entry(20383, "slicer"), Map.entry(20384, "slicer"), Map.entry(20385, "slicer"),
+        Map.entry(20391, "laminator"), Map.entry(20392, "laminator"), Map.entry(20393, "laminator"), Map.entry(20394, "laminator"),
+        Map.entry(20411, "massfab"), Map.entry(20412, "massfab"), Map.entry(20413, "massfab"), Map.entry(20414, "massfab"), Map.entry(20415, "massfab"),
+        Map.entry(20423, "scannermolecular"),
+        Map.entry(20431, "replicator"), Map.entry(20432, "replicator"), Map.entry(20433, "replicator"), Map.entry(20434, "replicator"), Map.entry(20435, "replicator"),
+        Map.entry(20441, "nanofab"), Map.entry(20442, "nanofab"), Map.entry(20443, "nanofab"), Map.entry(20444, "nanofab"), Map.entry(20445, "nanofab"),
+        Map.entry(20481, "catalyticcracker"), Map.entry(20482, "catalyticcracker"), Map.entry(20483, "catalyticcracker"), Map.entry(20484, "catalyticcracker"),
+        Map.entry(20491, "steamcracker"), Map.entry(20492, "steamcracker"), Map.entry(20493, "steamcracker"), Map.entry(20494, "steamcracker"),
+        Map.entry(20501, "lightning"), Map.entry(20502, "lightning"), Map.entry(20503, "lightning"), Map.entry(20504, "lightning"), Map.entry(20505, "lightning"),
+        Map.entry(20511, "sander"), Map.entry(20512, "sander"), Map.entry(20513, "sander"), Map.entry(20514, "sander"),
+        Map.entry(20521, "burnmixer"), Map.entry(20522, "burnmixer"), Map.entry(20523, "burnmixer"), Map.entry(20524, "burnmixer"),
+        Map.entry(20531, "plantalyzer"), Map.entry(20532, "plantalyzer"), Map.entry(20533, "plantalyzer"), Map.entry(20534, "plantalyzer"), Map.entry(20535, "plantalyzer"),
+        Map.entry(20551, "debarker"), Map.entry(20552, "debarker"), Map.entry(20553, "debarker"), Map.entry(20554, "debarker"),
+        Map.entry(20561, "freezer"), Map.entry(20562, "freezer"), Map.entry(20563, "freezer"), Map.entry(20564, "freezer"), Map.entry(20565, "freezer"),
+        Map.entry(20571, "cryomixer"), Map.entry(20572, "cryomixer"), Map.entry(20573, "cryomixer"), Map.entry(20574, "cryomixer"), Map.entry(20575, "cryomixer"),
+        Map.entry(20581, "boxinator"), Map.entry(20582, "boxinator"), Map.entry(20583, "boxinator"), Map.entry(20584, "boxinator"), Map.entry(20585, "boxinator"),
+        Map.entry(20591, "unboxinator"), Map.entry(20592, "unboxinator"), Map.entry(20593, "unboxinator"), Map.entry(20594, "unboxinator"), Map.entry(20595, "unboxinator"),
+        Map.entry(22000, "coagulator"),
+        Map.entry(22001, "generifier"),
+        Map.entry(22002, "bath"),
+        Map.entry(22003, "fermenter"),
+        Map.entry(22004, "autoclave"),
+        Map.entry(22010, "melter"),
+        Map.entry(20131, "rollformer"), Map.entry(20132, "rollformer"), Map.entry(20133, "rollformer"), Map.entry(20134, "rollformer"),
+        Map.entry(20141, "clustermill"), Map.entry(20142, "clustermill"), Map.entry(20143, "clustermill"), Map.entry(20144, "clustermill"),
+        Map.entry(20151, "wiremill"), Map.entry(20152, "wiremill"), Map.entry(20153, "wiremill"), Map.entry(20154, "wiremill"),
+        // H03 S9 batch 2: the multiblock_processor controller rows. TileEntityBase10MultiBlockMachine
+        // extends MultiTileEntityBasicMachine, so its NBT_TEXTURE names resolve through the same
+        // machines/basicmachines/<family>/{colored,overlay,overlay_active} mapping:
+        // coke oven 17000, large centrifuge 17100, distillation tower 17101, large mixer 17102,
+        // large electrolyzer 17103, large bath 17104, large coagulator 17105, large electric oven 17106,
+        // large sluice 17107, large crusher 17108, large shredder 17109, implosion compressor 17110,
+        // cryo distillation tower 17111, large autoclave 17112, large fermenter 17113,
+        // large squeezer 17114, fusion reactor 17198, matter fabricator 17199.
+        Map.entry(17000, "cokeoven"), Map.entry(17100, "largecentrifuge"), Map.entry(17101, "distillationtower"),
+        Map.entry(17102, "largemixer"), Map.entry(17103, "largeelectrolyzer"), Map.entry(17104, "largebath"),
+        Map.entry(17105, "largecoagulator"), Map.entry(17106, "largeoven"), Map.entry(17107, "largesluice"),
+        Map.entry(17108, "largecrusher"), Map.entry(17109, "largeshredder"), Map.entry(17110, "implosioncompressor"),
+        Map.entry(17111, "cryodistillationtower"), Map.entry(17112, "largeautoclave"), Map.entry(17113, "largefermenter"),
+        Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab"),
+        // H03 S9 batch 4: flux_compat converters, CustomIcon authority in each class:
+        // heaters 11001-11005 (MultiTileEntityHeaterFlux, heaters/heat_flux),
+        // engines 11011-11015 (MultiTileEntityEngineFlux, engines/kinetic_flux - no
+        // overlay_active set, matching the S4 kinetic_electric precedent),
+        // motors 11021-11025 (MultiTileEntityMotorFlux, motors/rotation_flux, default rs set),
+        // magnets 11031-11035 (MultiTileEntityMagnetFlux, magnets/magnet_flux),
+        // lasers 11101-11105 (MultiTileEntityLaserFlux, lasers/laser_flux),
+        // dynamos 11111-11115 (MultiTileEntityDynamoFlux, dynamos/flux_rotation),
+        // coolers 11161-11165 (MultiTileEntityCoolerFlux, cooler/cryo_flux).
+        Map.entry(11001, "heat_flux"), Map.entry(11002, "heat_flux"), Map.entry(11003, "heat_flux"),
+        Map.entry(11004, "heat_flux"), Map.entry(11005, "heat_flux"),
+        Map.entry(11011, "kinetic_flux"), Map.entry(11012, "kinetic_flux"), Map.entry(11013, "kinetic_flux"),
+        Map.entry(11014, "kinetic_flux"), Map.entry(11015, "kinetic_flux"),
+        Map.entry(11021, "rotation_flux"), Map.entry(11022, "rotation_flux"), Map.entry(11023, "rotation_flux"),
+        Map.entry(11024, "rotation_flux"), Map.entry(11025, "rotation_flux"),
+        Map.entry(11031, "magnet_flux"), Map.entry(11032, "magnet_flux"), Map.entry(11033, "magnet_flux"),
+        Map.entry(11034, "magnet_flux"), Map.entry(11035, "magnet_flux"),
+        Map.entry(11101, "laser_flux"), Map.entry(11102, "laser_flux"), Map.entry(11103, "laser_flux"),
+        Map.entry(11104, "laser_flux"), Map.entry(11105, "laser_flux"),
+        Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
+        Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
+        Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
+        Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux"),
+        // H03 S9 batch 5: dynamite 32104/32712/32713.
+        Map.entry(32104, "dynamite"), Map.entry(32712, "dynamite"), Map.entry(32713, "dynamite")
+    );
+
+    /**
+     * H03 S4: catalog id -> legacy energy-domain texture family, anchored at the pinned
+     * legacy source. Unlike basic_processing (Loader_MultiTileEntities NBT_TEXTURE),
+     * these classes register their textures via their own
+     * {@code Textures.BlockIcons.CustomIcon("machines/<dir>/...")} calls, so the
+     * per-class CustomIcon path is the authority:
+     * transformer_electric 10040-10048 (MultiTileEntityTransformerElectric),
+     * longdistancetransformer_electric 10064-10068 (MultiTileEntityLongDistanceTransformer),
+     * magnet_electric 10031-10035 (MultiTileEntityMagnetElectric) in batch 1;
+     * heat_electric 10001-10005 (MultiTileEntityHeaterElectric),
+     * cryo_electric 10161-10165 (MultiTileEntityCoolerElectric),
+     * electric_rotation 10111-10115 (MultiTileEntityDynamoElectric),
+     * kinetic_electric 10011-10015 (MultiTileEntityEngineElectric),
+     * rotation_electric 10021-10025 (MultiTileEntityMotorElectric) in batch 2;
+     * rotation_steam 1512-1548 (MultiTileEntityTurbineSteam, 15 rows),
+     * motor_liquid 9145-9149+9197-9199 (MultiTileEntityMotorLiquid, diesel) in batch 3;
+     * kinetic_rotation 24777-24897 (MultiTileEntityEngineRotation, 13 rows) and
+     * transformer_rotation 24778-24898 (MultiTileEntityTransformerRotation, 13 rows)
+     * in batch 4 - both swap their whole colored base to an animated colored_active
+     * layer while running, carried by the S4Family.baseActive field.
+     * The electric motor and steam turbine legacy running overlays pick one of
+     * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
+     * rotation channel, so the default slow-clockwise rs set is used.
+     * The electric engine has no overlay_active at all (legacy shows running via a
+     * render-pass engine-color tint); its active model reuses the static overlay.
+     * Legacy {@code overlay_blinking} / {@code overlay_unloaded} middle states are not
+     * ported: D145 exposes exactly two presentation states (idle/active).
+     */
+    record S4Family(String dir, String baseActive, String overlayActive, boolean hasBack) {}
+
+    private static final Map<String, S4Family> S4_FAMILIES = Map.ofEntries(
+        Map.entry("transformer_electric", new S4Family("transformers/transformer_electric", "colored", "overlay_active", true)),
+        Map.entry("longdistancetransformer_electric", new S4Family("transformers/longdistancetransformer_electric", "colored", "overlay_active", true)),
+        Map.entry("magnet_electric", new S4Family("magnets/magnet_electric", "colored", "overlay_active", true)),
+        Map.entry("heat_electric", new S4Family("heaters/heat_electric", "colored", "overlay_active", true)),
+        Map.entry("cryo_electric", new S4Family("cooler/cryo_electric", "colored", "overlay_active", true)),
+        Map.entry("electric_rotation", new S4Family("dynamos/electric_rotation", "colored", "overlay_active", true)),
+        Map.entry("kinetic_electric", new S4Family("engines/kinetic_electric", "colored", "overlay", true)),
+        Map.entry("rotation_electric", new S4Family("motors/rotation_electric", "colored", "overlay_active_rs", true)),
+        Map.entry("rotation_steam", new S4Family("turbines/rotation_steam", "colored", "overlay_active_rs", true)),
+        Map.entry("motor_liquid", new S4Family("generators/motor_liquid", "colored", "overlay_active", true)),
+        Map.entry("kinetic_rotation", new S4Family("engines/kinetic_rotation", "colored_active", "overlay_active", true)),
+        Map.entry("transformer_rotation", new S4Family("transformers/transformer_rotation", "colored_active", "overlay_active", true)),
+        Map.entry("battery_electric", new S4Family("energystorages/battery_electric", "colored", "overlay_active", false)),
+        Map.entry("battery_electric_large", new S4Family("energystorages/battery_electric_large", "colored", "overlay_active", false)),
+        // H03 S9 batch 4: flux_compat converter families.
+        Map.entry("heat_flux", new S4Family("heaters/heat_flux", "colored", "overlay_active", true)),
+        Map.entry("cryo_flux", new S4Family("cooler/cryo_flux", "colored", "overlay_active", true)),
+        Map.entry("flux_rotation", new S4Family("dynamos/flux_rotation", "colored", "overlay_active", true)),
+        Map.entry("magnet_flux", new S4Family("magnets/magnet_flux", "colored", "overlay_active", true)),
+        Map.entry("laser_flux", new S4Family("lasers/laser_flux", "colored", "overlay_active", true)),
+        Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
+        Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
+        // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
+        // lit state swaps the whole base to colored_active (facing + machine_state channel).
+        Map.entry("dynamite", new S4Family("tools/dynamite", "colored_active", "overlay_active", true))
+    );
+
+    /**
+     * H03 S4 batch 5: catalog id -> legacy battery cell texture set
+     * (machines/batteries/{eu,lu}/...). Classes register per-capacity sets via
+     * CustomIcon: standard 14000-14024 (MultiTileEntityBatteryEU8..2048),
+     * advanced 14030-14044 (MultiTileEntityBatteryAdvEU8..2048),
+     * lu 14500-14515 (MultiTileEntityBatteryLU8..8192) in batch 6, plus the
+     * PowerCell 14700/14701 and ZPM 14999 iconset cubes (POWERCELL / ZPM
+     * BlockIcons constants, registered from iconsets/NAME.png; PowerCell uses
+     * POWERCELL_TOP for both vertical faces - there is no POWERCELL_BOTTOM file).
+     * The legacy charge-level `bar` overlay is not ported: it is a live charge
+     * indicator (tinted per stored energy) and D145 has no charge channel.
+     */
+    private static final Map<Integer, String> S4_BATTERY_TEXTURES = Map.ofEntries(
+        Map.entry(14000, "batteries/eu/standard/8"), Map.entry(14001, "batteries/eu/standard/32"),
+        Map.entry(14002, "batteries/eu/standard/128"), Map.entry(14003, "batteries/eu/standard/512"),
+        Map.entry(14004, "batteries/eu/standard/2048"),
+        Map.entry(14010, "batteries/eu/standard/8"), Map.entry(14011, "batteries/eu/standard/32"),
+        Map.entry(14012, "batteries/eu/standard/128"), Map.entry(14013, "batteries/eu/standard/512"),
+        Map.entry(14014, "batteries/eu/standard/2048"),
+        Map.entry(14020, "batteries/eu/standard/8"), Map.entry(14021, "batteries/eu/standard/32"),
+        Map.entry(14022, "batteries/eu/standard/128"), Map.entry(14023, "batteries/eu/standard/512"),
+        Map.entry(14024, "batteries/eu/standard/2048"),
+        Map.entry(14030, "batteries/eu/advanced/8"), Map.entry(14031, "batteries/eu/advanced/32"),
+        Map.entry(14032, "batteries/eu/advanced/128"), Map.entry(14033, "batteries/eu/advanced/512"),
+        Map.entry(14034, "batteries/eu/advanced/2048"),
+        Map.entry(14040, "batteries/eu/advanced/8"), Map.entry(14041, "batteries/eu/advanced/32"),
+        Map.entry(14042, "batteries/eu/advanced/128"), Map.entry(14043, "batteries/eu/advanced/512"),
+        Map.entry(14044, "batteries/eu/advanced/2048"),
+        Map.entry(14500, "batteries/lu/8"), Map.entry(14501, "batteries/lu/32"),
+        Map.entry(14502, "batteries/lu/128"), Map.entry(14503, "batteries/lu/512"),
+        Map.entry(14504, "batteries/lu/2048"), Map.entry(14505, "batteries/lu/8192"),
+        Map.entry(14510, "batteries/lu/8"), Map.entry(14511, "batteries/lu/32"),
+        Map.entry(14512, "batteries/lu/128"), Map.entry(14513, "batteries/lu/512"),
+        Map.entry(14514, "batteries/lu/2048"), Map.entry(14515, "batteries/lu/8192"),
+        Map.entry(14700, "batteries/powercell"), Map.entry(14701, "batteries/powercell"),
+        Map.entry(14999, "batteries/zpm")
+    );
+
+    /**
+     * Legacy battery cell look (MultiTileEntityBatteryEU8 getTexture2): bottom/top on
+     * the vertical faces, sides texture on all four horizontal faces. Non-facing.
+     */
+    private static JsonObject s4BatteryJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "sides");
+        textures.addProperty("bottom", base + "bottom");
+        textures.addProperty("top", base + "top");
+        textures.addProperty("side", base + "sides");
+        root.add("textures", textures);
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_bottom_top"));
+        return root;
+    }
+
+
+    /**
+     * H03 S7: catalog id -> legacy tool_machine fixed texture set, anchored at the pinned
+     * legacy source. Authority is each class's Textures.BlockIcons.CustomIcon call (the
+     * catalog texture field is empty for every tool_machine row):
+     * mortar 32075/32076/32089/32094/32735 (MultiTileEntityMortar),
+     * juicer 32722 (MultiTileEntityJuicer), grindstone 32703
+     * (MultiTileEntityGrindStone), sifting_table 32702 (MultiTileEntitySiftingTable),
+     * mold_coinage 32701 (MultiTileEntityMoldCoinage), mixing_bowl 32706 and the
+     * table-top variant 32705 (MultiTileEntityMixingBowl(Table)) in machines/tools/;
+     * crafting tables 5000181 (Advanced) and 5500182 (Charging) in
+     * machines/craftingtables/. Facing rows use the legacy front/back/side set with the
+     * static overlay layer (there is no overlay_active set for either crafting table).
+     * The bowl/coinage/stone inner-detail textures (insides, middle*, hole, axle, legs
+     * faces of the small legacy geometry) are not referenced by the full-cube D145 shell.
+     */
+    record S7Texture(String dir, String top, String bottom, String side, boolean facing) {}
+
+    private static S7Texture s7Texture(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        return tail == null ? null : S7_TEXTURES.get(tail);
+    }
+
+    private static final Map<Integer, S7Texture> S7_TEXTURES = Map.ofEntries(
+        Map.entry(32075, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32076, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32089, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32094, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32735, new S7Texture("tools/mortar", "top", "bottom", "sides", false)),
+        Map.entry(32722, new S7Texture("tools/juicer", "top", "bottom", "sides", false)),
+        Map.entry(32706, new S7Texture("tools/mixing_bowl", "top", "bottom", "sides", false)),
+        Map.entry(32705, new S7Texture("tools/mixing_bowl", "top", "tablebottom", "tableside", false)),
+        Map.entry(32703, new S7Texture("tools/grindstone", "stone", "bottom", "stone", false)),
+        Map.entry(32702, new S7Texture("tools/sifting_table", "grid", "legs", "plate", false)),
+        Map.entry(32701, new S7Texture("tools/mold_coinage", "top", "bottom", "side", false)),
+        Map.entry(5000181, new S7Texture("craftingtables/advanced", "top", "bottom", "side", true)),
+        Map.entry(5500182, new S7Texture("craftingtables/charging", "top", "bottom", "side", true))
+    );
+
+    /** Legacy tool-machine look: colored base + static overlay on every full-cube face. */
+    private static JsonObject s7CubeOverlayJson(S7Texture t) {
+        String base = "gt6modern:block/machine/" + t.dir() + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/" + t.side());
+        textures.addProperty("bottom", base + "colored/" + t.bottom());
+        textures.addProperty("top", base + "colored/" + t.top());
+        textures.addProperty("side", base + "colored/" + t.side());
+        textures.addProperty("overlay_bottom", base + "overlay/" + t.bottom());
+        textures.addProperty("overlay_top", base + "overlay/" + t.top());
+        textures.addProperty("overlay_side", base + "overlay/" + t.side());
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * Legacy crafting-table look (MultiTileEntityAdvancedCraftingTable getTexture2
+     * sColoreds/sOverlays: bottom, top, front, back, side): facing-dependent base plus
+     * the static overlay on every face. No overlay_active set exists in legacy, so the
+     * model has no active variant.
+     */
+    private static JsonObject s7FacingJson(S7Texture t) {
+        String base = "gt6modern:block/machine/" + t.dir() + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        for (String side : List.of("bottom", "top", "front", "back", "side")) {
+            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * H03 S7: the 192 material-derived tool_machine rows (MultiTileEntityMold/Basin/
+     * Faucet/Smeltery render their material's blockSolid shape tinted with the material
+     * color via OreDictMaterial.getTextureSmooth / BlockTextureDefault.get(OP.blockSolid);
+     * MultiTileEntityAnvil uses getTextureSmooth the same way). D081/D136 placeholder
+     * policy: the untinted METALLIC blockSolid shape texture stands in until a
+     * per-material color batch owns these rows.
+     */
+    private static boolean isToolMaterialMachine(MachineCatalogEntry entry) {
+        return switch (entry.legacyClass()) {
+            case "MultiTileEntityMold", "MultiTileEntityBasin", "MultiTileEntityFaucet",
+                 "MultiTileEntitySmeltery", "MultiTileEntityAnvil",
+                 // H03 S9: book shelves and bottle crates tint their material's plank/casing
+                 // texture (PlankData.PLANK_ICONS / OP.casingMachine block texture set).
+                 "MultiTileEntityBookShelf", "MultiTileEntityBottleCrate",
+                 // H03 S9 batch 5: material-tinted placeables - scaffold rod/plate/hatch
+                 // (MultiTileEntityScaffold, BlockIcons.PLATE/HATCH), panels (wood plank
+                 // index / colored material panels), sticks, rocks and the sandwich
+                 // display block.
+                 "MultiTileEntityScaffold", "MultiTileEntityPanelWood", "MultiTileEntityPanelConcrete",
+                 "MultiTileEntityPanelCFoam", "MultiTileEntityPanelAsphalt", "MultiTileEntityStick",
+                 "MultiTileEntityStickPlaced", "gregtech.tileentity.misc.MultiTileEntityRock",
+                 "MultiTileEntityRockPlaced", "MultiTileEntitySandwich" -> true;
+            default -> false;
+        };
+    }
+
+    private static JsonObject materialMachineJson() {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", "gt6modern:block/material/metallic/block_solid");
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
+        root.add("textures", textures);
+        return root;
+    }
+
+    /**
+     * H03 S9: container/placeable storage texture families, anchored at the pinned legacy
+     * source. Authority is each class's Textures.BlockIcons.CustomIcon call (the catalog
+     * texture field is empty for most rows): lockers 7300183/7500184
+     * (MultiTileEntityLocker(Locking)) in machines/lockers/, drawer quad 4000185
+     * (MultiTileEntityDrawerQuad) in machines/drawers/, safes 2000179/3000180
+     * (MultiTileEntitySafeMechanical / SafeKeyLocked) in machines/safes/, mass storage
+     * 6000186/6200187 and barrels 6983-6999/boxes 6993-6996 (MultiTileEntityMassStorage*)
+     * in machines/massstorage/, hoppers 8000190/8200191 (MultiTileEntityHopper /
+     * QueueHopper) in machines/automation/, ender garbage 32709/32710
+     * (MultiTileEntityEnderGarbageBin/Dump) in machines/endergarbage/, storage inserter
+     * 32751 (MultiTileEntityStorageInserter) in machines/massstorage/inserter, loot crate
+     * 32110 (MultiTileEntityLootCrate, iconsets/CRATE.png), filters 30256-30259
+     * (MultiTileEntityFilter(Prefix), NBT_TEXTURE filter_slots/filter_prefix rendered by
+     * MultiTileEntityExtender with machines/extenders/&lt;name&gt;/colored/{in,out,side}) and
+     * the long item pipeline endpoint 10060 (MultiTileEntityLongDistancePipelineItem,
+     * machines/pipelines/item).
+     * Intentional differences: the three chest rows (0177 metalchest, 500178 woodchest,
+     * 32745 lootchest) keep the placeholder - legacy renders them through the
+     * MultiTileEntityModelChest TESR with 64x64 entity-model sheets, not block textures,
+     * and no D145 chest geometry exists yet; the safes' colored_open/overlay_open sets
+     * are not ported (the lid state is player-driven, D145 has no open channel);
+     * bookshelf plank variants and bottle-crate bottle fills render as the D136 material
+     * placeholder. MultiTileEntityMassStorageBarrel/Box texture sets are shared by every
+     * capacity tier.
+     */
+    record S9Model(JsonObject json, boolean facing) {}
+
+    private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
+        boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
+            || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
+            || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
+            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE;
+        if (!s9Family) return null;
+        String reactorSet = S9_REACTOR_CORES.get(entry.legacyClass());
+        if (reactorSet != null) return new S9Model(s9ReactorCoreJson(reactorSet), true);
+        String rodSet = S9_REACTOR_RODS.get(entry.legacyClass());
+        if (rodSet != null) return new S9Model(s7CubeOverlayJson(new S7Texture(rodSet, "top", "top", "sides", false)), false);
+        // Gear boxes: legacy renders the rotating gear/axle configuration dynamically from
+        // the iconsets GEARBOX/GEAR textures (MultiTileEntityGearBox getTexture2); the D145
+        // full-cube shell uses the static untinted GEARBOX box texture, gear rotation and
+        // axle connection faces are not ported (no rotation channel).
+        if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
+        S7Texture overlay = S9_PLACEABLE_CUBEOVERLAY.get(tail);
+        if (overlay != null) return new S9Model(s7CubeOverlayJson(overlay), false);
+        String extenderSet = S9_PLACEABLE_EXTENDERS.get(tail);
+        if (extenderSet != null) return new S9Model(s9ExtenderJson(extenderSet), true);
+        String placeable = S9_PLACEABLE_TOPSIDES.get(tail);
+        if (placeable != null) return new S9Model(s9PlaceableJson(placeable), false);
+        String plain = S9_PLACEABLE_PLAIN.get(tail);
+        if (plain != null) return new S9Model(s9PlainCubeJson(plain), false);
+        if (tail == 32700) return new S9Model(s9CubeBottomTopJson("placeablesets/coin"), false);
+        S9Facing facing = S9_STORAGE_FACING.get(tail);
+        S9Facing facingSet = S9_STORAGE_FACING.get(tail);
+        if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop()), true);
+        String main = S9_MULTIBLOCK_MAINS.get(tail);
+        if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
+        String part = S9_PART_CUBES.get(tail);
+        if (part != null) return new S9Model(s7CubeOverlayJson(new S7Texture(part, "top", "bottom", "side", false)), false);
+        S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
+        if (bottomTop != null) return new S9Model(s9CubeBottomTopJson(bottomTop.dir()), false);
+        String extender = S9_STORAGE_EXTENDERS.get(tail);
+        if (extender != null) return new S9Model(s9ExtenderJson(extender), true);
+        S7Texture cube = S9_STORAGE_CUBES.get(tail);
+        if (cube != null) return new S9Model(s7CubeOverlayJson(cube), false);
+        String plainStorage = S9_STORAGE_PLAIN.get(tail);
+        if (plainStorage != null) return new S9Model(s9PlainCubeJson(plainStorage), false);
+        return null;
+    }
+
+    /** dir + whether the legacy set carries its own bottom/top names (safes do not). */
+    record S9Facing(String dir, boolean bottomTop) {}
+
+    private static final Map<Integer, S9Facing> S9_STORAGE_FACING = Map.ofEntries(
+        Map.entry(7300183, new S9Facing("lockers/normal", true)),
+        Map.entry(7500184, new S9Facing("lockers/charging", true)),
+        Map.entry(4000185, new S9Facing("drawers/quad", true)),
+        Map.entry(2000179, new S9Facing("safes/mechanical", false)),
+        Map.entry(3000180, new S9Facing("safes/keylocked", false)),
+        Map.entry(6000186, new S9Facing("massstorage/standard", true)),
+        Map.entry(6200187, new S9Facing("massstorage/logistics", true)),
+        Map.entry(6983, new S9Facing("massstorage/barrel", true)), Map.entry(6984, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6985, new S9Facing("massstorage/barrel", true)), Map.entry(6986, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6987, new S9Facing("massstorage/barrel", true)), Map.entry(6988, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6989, new S9Facing("massstorage/barrel", true)), Map.entry(6990, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6991, new S9Facing("massstorage/barrel", true)), Map.entry(6992, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6997, new S9Facing("massstorage/barrel", true)), Map.entry(6998, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6999, new S9Facing("massstorage/barrel", true)),
+        Map.entry(6993, new S9Facing("massstorage/box", true)), Map.entry(6994, new S9Facing("massstorage/box", true)),
+        Map.entry(6995, new S9Facing("massstorage/box", true)), Map.entry(6996, new S9Facing("massstorage/box", true))
+    );
+
+    private static final Map<Integer, String> S9_STORAGE_EXTENDERS = Map.ofEntries(
+        Map.entry(30256, "extenders/filter_slots"), Map.entry(30257, "extenders/filter_slots"),
+        Map.entry(30258, "extenders/filter_slots"), Map.entry(30259, "extenders/filter_prefix"),
+        Map.entry(10060, "pipelines/item")
+    );
+
+    private static final Map<Integer, S7Texture> S9_STORAGE_CUBES = Map.ofEntries(
+        Map.entry(8000190, new S7Texture("automation/hopper", "top", "bottom", "side", false)),
+        Map.entry(8200191, new S7Texture("automation/queuehopper", "top", "bottom", "side", false)),
+        Map.entry(32709, new S7Texture("endergarbage/bin", "top", "bottom", "side", false)),
+        Map.entry(32710, new S7Texture("endergarbage/dump", "top", "bottom", "side", false)),
+        Map.entry(32751, new S7Texture("massstorage/inserter", "sides", "sides", "sides", false))
+    );
+
+    private static final Map<Integer, String> S9_STORAGE_PLAIN = Map.ofEntries(
+        Map.entry(32110, "crates/crate")
+    );
+
+    /**
+     * H03 S9 batch 5: placeable rows, CustomIcon authority per legacy class:
+     * fluid taps (MultiTileEntityFluidTap - dedicated HandCrank/tap block shapes exist,
+     * the full-cube shell carries the attachment textures) machines/tools/{tap,funnel,
+     * nozzle,capnozzle}, rope machines/tools/rope (single colored texture), crank
+     * machines/tools/crank (frontspin animation not ported), bathing pots
+     * machines/tools/bathing_pot(_wood) with the table variants using the tableside/
+     * tablebottom names (inner insides render pass not ported), plant pot machines/plantpot,
+     * dust funnel machines/tools/dust_funnel (hole face not referenced by the cube
+     * shell), ingot/plate/plate-gem/scrap displays machines/placeables/* (top/sides),
+     * CFoam iconsets CFOAM_HARDENED (fresh/owned variants not ported), coin iconsets
+     * COIN_TOP/COIN_SIDE/COIN_BOTTOM (per-material tint not ported), fluid spring
+     * iconsets FLUID_SPRING (fluid overlay pass not ported), Greg-O-Lantern iconsets
+     * GREG_O_LANTERN (legacy copies vanilla lit_pumpkin onto the non-front faces),
+     * certificate certificate/BACK (silver/gold front variants not ported), and the
+     * bridges/extenders machines/extenders/{bridge_*,inv,tank,inv_tank,universal}.
+     * Deferred on purpose: pipe crossings 1850-1899 (legacy renders the crossing pipes
+     * themselves, no own block texture - transport visuals batch) and the advanced
+     * button 32711 (dynamic button type/index texture selection).
+     */
+    private static final Map<Integer, S7Texture> S9_PLACEABLE_CUBEOVERLAY = Map.ofEntries(
+        Map.entry(32080, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32728, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32729, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32730, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32731, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32732, new S7Texture("tools/tap", "top", "bottom", "side", false)),
+        Map.entry(32081, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32723, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32724, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32725, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32726, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32727, new S7Texture("tools/funnel", "top", "bottom", "side", false)),
+        Map.entry(32079, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32746, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32747, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32748, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32749, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32750, new S7Texture("tools/nozzle", "top", "bottom", "side", false)),
+        Map.entry(32058, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32059, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32060, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32061, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32062, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32082, new S7Texture("tools/capnozzle", "top", "bottom", "side", false)),
+        Map.entry(32111, new S7Texture("tools/crank", "front", "front", "front", false)),
+        Map.entry(32065, new S7Texture("plantpot", "top", "bottom", "side", false)),
+        Map.entry(32704, new S7Texture("tools/dust_funnel", "top", "bottom", "sides", false)),
+        Map.entry(32708, new S7Texture("tools/bathing_pot", "top", "bottom", "sides", false)),
+        Map.entry(32707, new S7Texture("tools/bathing_pot", "top", "tablebottom", "tableside", false)),
+        Map.entry(32721, new S7Texture("tools/bathing_pot_wood", "top", "bottom", "sides", false)),
+        Map.entry(32720, new S7Texture("tools/bathing_pot_wood", "top", "tablebottom", "tableside", false)),
+        Map.entry(30500, new S7Texture("extenders/bridge_inv", "side", "side", "side", false)),
+        Map.entry(30501, new S7Texture("extenders/bridge_tank", "side", "side", "side", false)),
+        Map.entry(30502, new S7Texture("extenders/bridge_inv_tank", "side", "side", "side", false)),
+        Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false))
+    );
+
+    private static final Map<Integer, String> S9_PLACEABLE_EXTENDERS = Map.ofEntries(
+        Map.entry(30000, "extenders/inv"), Map.entry(30001, "extenders/tank"),
+        Map.entry(30002, "extenders/inv_tank"), Map.entry(30255, "extenders/universal")
+    );
+
+    private static final Map<Integer, String> S9_PLACEABLE_TOPSIDES = Map.ofEntries(
+        Map.entry(32084, "placeables/ingot"), Map.entry(32085, "placeables/plate"),
+        Map.entry(32086, "placeables/plateGem"), Map.entry(32103, "placeables/scrap")
+    );
+
+    private static final Map<Integer, String> S9_PLACEABLE_PLAIN = Map.ofEntries(
+        Map.entry(32011, "tools/rope/colored"), Map.entry(32012, "tools/rope/colored"),
+        Map.entry(32013, "tools/rope/colored"), Map.entry(32014, "tools/rope/colored"),
+        Map.entry(32108, "tools/rope/colored"), Map.entry(32112, "tools/rope/colored"),
+        Map.entry(32765, "placeablesets/cfoam_hardened"),
+        Map.entry(32763, "placeablesets/fluid_spring"),
+        Map.entry(32758, "placeablesets/greg_o_lantern"),
+        Map.entry(32764, "certificate/back"),
+        Map.entry(32759, "plants/bush/colored/bush")
+    );
+
+    /**
+     * H03 S9 batch 2: multiblock main/controller rows (TileEntityBase10MultiBlockBase,
+     * NBT_TEXTURE -> machines/multiblockmains/&lt;name&gt;): tank wood 17001, tank metal
+     * 17002-17007/17022-17027/17042-17047/17062-17067 (every 3x3x3 and 5x5x5 tier shares
+     * the tankmetal set), crucibles 17302-17312, von Neumann-style Graagg aggregator 17996,
+     * logistics core 17997, lightning rod 17998, bedrock drill controller 17999.
+     * The aneutronic fusion power cells 14600/14601 use the iconset cubes instead.
+     */
+    private static final Map<Integer, String> S9_MULTIBLOCK_MAINS = buildS9MultiBlockMains();
+
+    private static Map<Integer, String> buildS9MultiBlockMains() {
+        Map<Integer, String> map = new java.util.HashMap<>();
+        map.put(17001, "tankwood");
+        for (int i = 17002; i <= 17007; i++) map.put(i, "tankmetal");
+        for (int i = 17022; i <= 17027; i++) map.put(i, "tankmetal");
+        for (int i = 17042; i <= 17047; i++) map.put(i, "tankmetal");
+        for (int i = 17062; i <= 17067; i++) map.put(i, "tankmetal");
+        for (int i : new int[]{17302, 17303, 17304, 17305, 17306, 17307, 17309, 17312}) map.put(i, "crucible");
+        map.put(17996, "vondagraagg");
+        map.put(17997, "logisticscore");
+        map.put(17998, "lightningrod");
+        map.put(17999, "bedrockdrill");
+        return Map.copyOf(map);
+    }
+
+    /** dir for the iconset cube-bottom-top rows (aneutronic fusion power cells 14600/14601). */
+    record S9CubeBottomTop(String dir) {}
+
+    private static final Map<Integer, S9CubeBottomTop> S9_CUBE_BOTTOM_TOP = Map.ofEntries(
+        Map.entry(14600, new S9CubeBottomTop("aneutronicfusion")),
+        Map.entry(14601, new S9CubeBottomTop("aneutronicfusion"))
+    );
+
+    /**
+     * H03 S9 batch 3: multiblock parts (MultiTileEntityMultiBlockPart, NBT_TEXTURE ->
+     * machines/multiblockparts/&lt;name&gt;/&lt;design&gt;; every GT6 registration defaults
+     * mDesign to 0, so all rows use design 0 of their set) and nuclear reactor textures
+     * keyed by legacy class because the reactor core rows carry combined id tails
+     * (9300-734/9300-736) that are not numeric: MultiTileEntityReactorCore1x1 /
+     * ReactorCore2x2 use machines/generators/reactor_core_{1x1,2x2} and every
+     * MultiTileEntityReactorRod* subclass shares machines/generators/reactor_rods
+     * (per-material tint is not ported - D145 has no tint channel).
+     */
+    private static final Map<Integer, String> S9_PART_CUBES = buildS9Parts();
+
+    private static Map<Integer, String> buildS9Parts() {
+        Map<Integer, String> map = new java.util.HashMap<>();
+        map.put(18000, "multiblockparts/firebricks/0");
+        map.put(18001, "multiblockparts/woodwall/0");
+        for (int i = 18002; i <= 18012; i++) map.put(i, "multiblockparts/metalwall/0");
+        for (int i = 18022; i <= 18032; i++) map.put(i, "multiblockparts/metalwalldense/0");
+        for (int i = 18040; i <= 18045; i++) map.put(i, "multiblockparts/coil/0");
+        map.put(18100, "multiblockparts/centrifugeparts/0");
+        map.put(18101, "multiblockparts/heatacceptor/0");
+        map.put(18102, "multiblockparts/distillationtowerparts/0");
+        map.put(18103, "multiblockparts/bedrockdrill/0");
+        map.put(18104, "multiblockparts/lightningrod/0");
+        map.put(18105, "multiblockparts/electrolyzerparts/0");
+        map.put(18106, "multiblockparts/sluiceparts/0");
+        map.put(18107, "multiblockparts/crusherwheels/0");
+        map.put(18108, "multiblockparts/shredderblades/0");
+        map.put(18200, "multiblockparts/processorversatile/0");
+        map.put(18201, "multiblockparts/processorlogic/0");
+        map.put(18202, "multiblockparts/processorcontrol/0");
+        map.put(18203, "multiblockparts/processorstorage/0");
+        map.put(18204, "multiblockparts/processorconversion/0");
+        map.put(18299, "multiblockparts/ventilationunit/0");
+        return Map.copyOf(map);
+    }
+
+    private static final Map<String, String> S9_REACTOR_CORES = Map.ofEntries(
+        Map.entry("MultiTileEntityReactorCore1x1", "generators/reactor_core_1x1"),
+        Map.entry("MultiTileEntityReactorCore2x2", "generators/reactor_core_2x2")
+    );
+
+    private static final Map<String, String> S9_REACTOR_RODS = Map.ofEntries(
+        Map.entry("MultiTileEntityReactorRodBase", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodNuclear", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodDepleted", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodBreeder", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodProduct", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodAbsorber", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodReflector", "generators/reactor_rods"),
+        Map.entry("MultiTileEntityReactorRodModerator", "generators/reactor_rods")
+    );
+
+    /**
+     * Legacy multiblock-main look (TileEntityBase10MultiBlockBase getTexture2 FACES_TBS):
+     * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
+     * set on the facing side. No active variants (structure state has no D145 channel).
+     */
+    private static JsonObject s9MultiBlockMainJson(String dir) {
+        String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored_front/side");
+        textures.addProperty("back", base + "colored/side");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        textures.addProperty("overlay_front", base + "overlay_front/side");
+        textures.addProperty("overlay_back", base + "overlay/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */
+    private static JsonObject s9CubeBottomTopJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_bottom_top"));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "sides");
+        textures.addProperty("bottom", base + "bottom");
+        textures.addProperty("top", base + "top");
+        textures.addProperty("side", base + "sides");
+        root.add("textures", textures);
+        return root;
+    }
+
+    /** Legacy placeable-item display look (MultiTileEntityPlaceable): top texture + sides on the rest. */
+    private static JsonObject s9PlaceableJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_bottom_top"));
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "sides");
+        textures.addProperty("bottom", base + "sides");
+        textures.addProperty("top", base + "top");
+        textures.addProperty("side", base + "sides");
+        root.add("textures", textures);
+        return root;
+    }
+
+    /**
+     * Legacy reactor-core look (MultiTileEntityReactorCore1x1/2x2 getTexture2 mTextures[4]/[5]
+     * on the two along-axis ends, side1/side2 on the remaining faces): face1/face2 on the
+     * axis ends and side1/side2 on the sides, plus the matching overlay layers. The legacy
+     * covered-side/along-axis multi-render passes collapse into the full-cube shell.
+     */
+    private static JsonObject s9ReactorCoreJson(String set) {
+        String base = "gt6modern:block/machine/" + set + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side1");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored/face1");
+        textures.addProperty("back", base + "colored/face2");
+        textures.addProperty("left", base + "colored/side1");
+        textures.addProperty("right", base + "colored/side2");
+        for (String side : List.of("bottom", "top", "front", "back", "left", "right")) {
+            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom"
+                    : side.equals("east") ? "left" : "right";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy facing container look: colored front/back/side (+ own bottom/top when present) plus overlay. */
+    private static JsonObject s9FacingJson(String dir, boolean bottomTop) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + (bottomTop ? "colored/bottom" : "colored/side"));
+        textures.addProperty("top", base + (bottomTop ? "colored/top" : "colored/side"));
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + (bottomTop ? "overlay/bottom" : "overlay/side"));
+        textures.addProperty("overlay_top", base + (bottomTop ? "overlay/top" : "overlay/side"));
+        textures.addProperty("overlay_front", base + "overlay/front");
+        textures.addProperty("overlay_back", base + "overlay/back");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy extender look (MultiTileEntityExtender): in/out on the two ends, side elsewhere. */
+    private static JsonObject s9ExtenderJson(String dir) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/side");
+        textures.addProperty("top", base + "colored/side");
+        textures.addProperty("front", base + "colored/in");
+        textures.addProperty("back", base + "colored/out");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + "overlay/side");
+        textures.addProperty("overlay_top", base + "overlay/side");
+        textures.addProperty("overlay_front", base + "overlay/in");
+        textures.addProperty("overlay_back", base + "overlay/out");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** Legacy plain single-texture look (iconset cubes such as the loot crate). */
+    private static JsonObject s9PlainCubeJson(String dir) {
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", "gt6modern:block/machine/" + dir);
+        JsonObject root = new JsonObject();
+        root.add("parent", new com.google.gson.JsonPrimitive("minecraft:block/cube_all"));
+        root.add("textures", textures);
+        return root;
+    }
+
+    /**
+     * H03 S5: fluid/steam tank texture families, anchored at the pinned legacy source.
+     * Authority is each class's Textures.BlockIcons.CustomIcon call (the catalog texture
+     * field is empty for every tank row): MultiTileEntityBoilerTank 1200-1212 and
+     * 1250-1262 (machines/tanks/boiler_steam), MultiTileEntityBarrelWood 14 rows
+     * (machines/tanks/barrel), MultiTileEntityBarrelMetal 20 rows (machines/tanks/drum),
+     * MultiTileEntityBarrelPlastic 32715 (machines/tanks/plasticcan),
+     * MultiTileEntityBarrelLogistics 32072 (machines/tanks/logistics),
+     * MultiTileEntityThermos 32737 (machines/tanks/thermos), MultiTileEntityCup 32739
+     * (machines/tanks/cup), MultiTileEntityJug 32740 (machines/tanks/jug) and
+     * MultiTileEntityBarometerGasCylinder 32055-32057/32078
+     * (machines/tanks/barometer_gas_cylinder). MultiTileEntityCell rows 32600-32639 keep
+     * the existing cell model; the MeasuringPot rows 32738/32077/32743/32744 get their
+     * dedicated pot geometry with real tank textures (measuringPotJson below).
+     */
+    record S5Texture(String dir, String side) {}
+
+    private static boolean isS5Fluid(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.BOILER_TANK || entry.family() == MachineFamily.FLUID_TANK;
+    }
+
+    private static S5Texture s5Texture(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        return tail == null ? null : S5_TEXTURES.get(tail);
+    }
+
+    private static final S5Texture TANK_BOILER = new S5Texture("tanks/boiler_steam", "side");
+    private static final S5Texture TANK_BARREL = new S5Texture("tanks/barrel", "side");
+    private static final S5Texture TANK_DRUM = new S5Texture("tanks/drum", "side");
+    private static final S5Texture TANK_BAROMETER = new S5Texture("tanks/barometer_gas_cylinder", "sides");
+
+    private static final Map<Integer, S5Texture> S5_TEXTURES = Map.ofEntries(
+        Map.entry(1200, TANK_BOILER), Map.entry(1201, TANK_BOILER), Map.entry(1202, TANK_BOILER),
+        Map.entry(1203, TANK_BOILER), Map.entry(1204, TANK_BOILER), Map.entry(1205, TANK_BOILER),
+        Map.entry(1206, TANK_BOILER), Map.entry(1207, TANK_BOILER), Map.entry(1208, TANK_BOILER),
+        Map.entry(1209, TANK_BOILER), Map.entry(1210, TANK_BOILER), Map.entry(1211, TANK_BOILER),
+        Map.entry(1212, TANK_BOILER), Map.entry(1250, TANK_BOILER), Map.entry(1251, TANK_BOILER),
+        Map.entry(1252, TANK_BOILER), Map.entry(1253, TANK_BOILER), Map.entry(1254, TANK_BOILER),
+        Map.entry(1255, TANK_BOILER), Map.entry(1256, TANK_BOILER), Map.entry(1257, TANK_BOILER),
+        Map.entry(1258, TANK_BOILER), Map.entry(1259, TANK_BOILER), Map.entry(1260, TANK_BOILER),
+        Map.entry(1261, TANK_BOILER), Map.entry(1262, TANK_BOILER),
+        Map.entry(32733, TANK_BARREL), Map.entry(32752, TANK_BARREL), Map.entry(32753, TANK_BARREL),
+        Map.entry(32754, TANK_BARREL), Map.entry(32714, TANK_BARREL), Map.entry(32109, TANK_BARREL),
+        Map.entry(32019, TANK_BARREL), Map.entry(32008, TANK_BARREL), Map.entry(32010, TANK_BARREL),
+        Map.entry(32009, TANK_BARREL), Map.entry(32016, TANK_BARREL), Map.entry(32734, TANK_BARREL),
+        Map.entry(32017, TANK_BARREL), Map.entry(32018, TANK_BARREL),
+        Map.entry(32715, new S5Texture("tanks/plasticcan", "side")),
+        Map.entry(32072, new S5Texture("tanks/logistics", "side")),
+        Map.entry(32102, TANK_DRUM), Map.entry(32064, TANK_DRUM), Map.entry(32716, TANK_DRUM),
+        Map.entry(32070, TANK_DRUM), Map.entry(32020, TANK_DRUM), Map.entry(32093, TANK_DRUM),
+        Map.entry(32022, TANK_DRUM), Map.entry(32023, TANK_DRUM), Map.entry(32090, TANK_DRUM),
+        Map.entry(32742, TANK_DRUM), Map.entry(32087, TANK_DRUM), Map.entry(32717, TANK_DRUM),
+        Map.entry(32718, TANK_DRUM), Map.entry(32083, TANK_DRUM), Map.entry(32063, TANK_DRUM),
+        Map.entry(32024, TANK_DRUM), Map.entry(32719, TANK_DRUM), Map.entry(32021, TANK_DRUM),
+        Map.entry(32066, TANK_DRUM), Map.entry(32067, TANK_DRUM),
+        Map.entry(32737, new S5Texture("tanks/thermos", "side")),
+        Map.entry(32739, new S5Texture("tanks/cup", "sides")),
+        Map.entry(32740, new S5Texture("tanks/jug", "sides")),
+        Map.entry(32055, TANK_BAROMETER), Map.entry(32056, TANK_BAROMETER),
+        Map.entry(32057, TANK_BAROMETER), Map.entry(32078, TANK_BAROMETER)
+    );
+
+    /**
+     * Legacy tank look (MultiTileEntityBoilerTank / Barrel* / Thermos getTexture2
+     * FACES_TBS): bottom/top/side colored base plus the static overlay on every
+     * full-cube face. Non-facing; the live fluid fill inside legacy tanks is not ported.
+     */
+    private static JsonObject s5TankJson(S5Texture t) {
+        String base = "gt6modern:block/machine/" + t.dir() + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/" + t.side());
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("side", base + "colored/" + t.side());
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/" + t.side());
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * H03 S6: power/generation texture families, anchored at the pinned legacy source.
+     * Authority is each class's Textures.BlockIcons.CustomIcon call:
+     * MultiTileEntityGeneratorBrick 1199 (machines/generators/burning_brick),
+     * MultiTileEntityGeneratorMetal 1100-1112/1150-1162 (burning_solid),
+     * MultiTileEntityGeneratorLiquid 1402-1412/1452-1462 (burning_liquid),
+     * MultiTileEntityGeneratorGas 1602-1612/1652-1662 (burning_gas),
+     * MultiTileEntityGeneratorFluidBed 9000-9012/9050-9062 (burning_fluidbed),
+     * MultiTileEntityGeneratorHotFluid 9103/9107-9109/9153/9157-9159 (hot_fluid) - all
+     * facing six-face sets with overlay and animated overlay_active layers;
+     * MultiTileEntityEngineSteam 1300-1313/1350-1363 (machines/engines/kinetic_steam);
+     * MultiTileEntitySolarPanelElectric 10050/10051 (both registered with the
+     * solarpanel_electric_8eu texture id, machines/solarpanels/) and
+     * MultiTileEntityMagicFieldAbsorber 10180 (machines/magicenergyabsorber) - five-name
+     * sets side_facing/side/bottom_facing/bottom/top with overlay/overlay_active.
+     */
+    private static boolean isS6Power(MachineCatalogEntry entry) {
+        return entry.family() == MachineFamily.STEAM_ENGINE || entry.family() == MachineFamily.BURNING_BOX_GENERATOR;
+    }
+
+    /** Generator burning_* / hot_fluid families reuse the S4 facing machine JSON shape. */
+    private static final Map<String, S4Family> S6_GENERATOR_FAMILIES = Map.ofEntries(
+        Map.entry("burning_brick", new S4Family("generators/burning_brick", "colored", "overlay_active", true)),
+        Map.entry("burning_solid", new S4Family("generators/burning_solid", "colored", "overlay_active", true)),
+        Map.entry("burning_liquid", new S4Family("generators/burning_liquid", "colored", "overlay_active", true)),
+        Map.entry("burning_gas", new S4Family("generators/burning_gas", "colored", "overlay_active", true)),
+        Map.entry("burning_fluidbed", new S4Family("generators/burning_fluidbed", "colored", "overlay_active", true)),
+        Map.entry("hot_fluid", new S4Family("generators/hot_fluid", "colored", "overlay_active", true))
+    );
+
+    private static final Map<Integer, String> S6_GENERATOR_TEXTURES = buildS6Generators();
+
+    private static Map<Integer, String> buildS6Generators() {
+        Map<Integer, String> map = new java.util.HashMap<>();
+        map.put(1199, "burning_brick");
+        for (int i = 1100; i <= 1112; i++) map.put(i, "burning_solid");
+        for (int i = 1150; i <= 1162; i++) map.put(i, "burning_solid");
+        for (int i = 1402; i <= 1412; i++) map.put(i, "burning_liquid");
+        for (int i = 1452; i <= 1462; i++) map.put(i, "burning_liquid");
+        for (int i = 1602; i <= 1612; i++) map.put(i, "burning_gas");
+        for (int i = 1652; i <= 1662; i++) map.put(i, "burning_gas");
+        for (int i = 9000; i <= 9012; i++) map.put(i, "burning_fluidbed");
+        for (int i = 9050; i <= 9062; i++) map.put(i, "burning_fluidbed");
+        for (int i : new int[]{9103, 9107, 9108, 9109, 9153, 9157, 9158, 9159}) map.put(i, "hot_fluid");
+        return Map.copyOf(map);
+    }
+
+    private static String s6GeneratorDir(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        String family = S6_GENERATOR_TEXTURES.get(tail);
+        return family == null ? null : S6_GENERATOR_FAMILIES.get(family).dir();
+    }
+
+    private static JsonObject s6GeneratorJson(String dir, boolean active) {
+        return s4MachineJson(new S4Family(dir, "colored", "overlay_active", true), active);
+    }
+
+    record S6Solar(String dir) {}
+
+    private static S6Solar s6Solar(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        return switch (tail) {
+            case 10050, 10051 -> new S6Solar("solarpanels/solarpanel_electric_8eu");
+            case 10180 -> new S6Solar("magicenergyabsorber");
+            default -> null;
+        };
+    }
+
+    /**
+     * Legacy solar-panel / magic-absorber look (getTexture2 aIndex set): front is the
+     * side_facing texture, every other horizontal face the side texture, top/bottom their
+     * own names; active swaps overlay for the animated overlay_active. Legacy uses
+     * bottom_facing instead of bottom when the panel faces downward; D145's facing channel
+     * is horizontal-only, so bottom_facing is not referenced.
+     */
+    private static JsonObject s6SolarJson(S6Solar s, boolean active) {
+        String base = "gt6modern:block/machine/" + s.dir() + "/";
+        String over = active ? "overlay_active" : "overlay";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side_facing");
+        textures.addProperty("front", base + "colored/side_facing");
+        textures.addProperty("back", base + "colored/side");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        for (String side : List.of("front", "back", "side", "bottom", "top")) {
+            textures.addProperty("overlay_" + side, base + over + "/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * Legacy steam-engine look (MultiTileEntityEngineSteam getTexture2 passes 1-4): front/
+     * back/side colored base plus overlay on the horizontal faces, pipe_side on top and
+     * pipe on the bottom. Facing-only (no machine_state channel): legacy shows the running
+     * state by tinting the front engine texture with sEngineColors[mState], which D145 has
+     * no channel for - intentional difference. The cage/engine_hull textures belong to the
+     * legacy along-axis caps and are not referenced by the full-cube shell.
+     */
+    private static JsonObject s6EngineJson() {
+        String base = "gt6modern:block/machine/engines/kinetic_steam/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/front");
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/pipe");
+        textures.addProperty("top", base + "colored/pipe_side");
+        for (String side : List.of("front", "back", "side", "bottom", "top")) {
+            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    private static final Map<Integer, String> S4_TEXTURES = Map.ofEntries(
+        Map.entry(24777, "kinetic_rotation"), Map.entry(24787, "kinetic_rotation"), Map.entry(24797, "kinetic_rotation"),
+        Map.entry(24807, "kinetic_rotation"), Map.entry(24817, "kinetic_rotation"), Map.entry(24827, "kinetic_rotation"),
+        Map.entry(24837, "kinetic_rotation"), Map.entry(24847, "kinetic_rotation"), Map.entry(24857, "kinetic_rotation"),
+        Map.entry(24867, "kinetic_rotation"), Map.entry(24877, "kinetic_rotation"), Map.entry(24887, "kinetic_rotation"),
+        Map.entry(24897, "kinetic_rotation"),
+        Map.entry(24778, "transformer_rotation"), Map.entry(24788, "transformer_rotation"), Map.entry(24798, "transformer_rotation"),
+        Map.entry(24808, "transformer_rotation"), Map.entry(24818, "transformer_rotation"), Map.entry(24828, "transformer_rotation"),
+        Map.entry(24838, "transformer_rotation"), Map.entry(24848, "transformer_rotation"), Map.entry(24858, "transformer_rotation"),
+        Map.entry(24868, "transformer_rotation"), Map.entry(24878, "transformer_rotation"), Map.entry(24888, "transformer_rotation"),
+        Map.entry(24898, "transformer_rotation"),
+        Map.entry(10080, "battery_electric"), Map.entry(10090, "battery_electric_large"),
+        // Catalog id-path tails for these two rows are the combined legacy ids
+        // 10080/939 and 10090/940 (MultiTileEntityBatteryBox(Large) mid-tier slots).
+        Map.entry(10080939, "battery_electric"), Map.entry(10090940, "battery_electric_large"),
+        Map.entry(1512, "rotation_steam"), Map.entry(1515, "rotation_steam"), Map.entry(1518, "rotation_steam"),
+        Map.entry(1522, "rotation_steam"), Map.entry(1525, "rotation_steam"), Map.entry(1527, "rotation_steam"),
+        Map.entry(1528, "rotation_steam"), Map.entry(1529, "rotation_steam"), Map.entry(1530, "rotation_steam"),
+        Map.entry(1531, "rotation_steam"), Map.entry(1535, "rotation_steam"), Map.entry(1538, "rotation_steam"),
+        Map.entry(1540, "rotation_steam"), Map.entry(1545, "rotation_steam"), Map.entry(1548, "rotation_steam"),
+        Map.entry(9145, "motor_liquid"), Map.entry(9146, "motor_liquid"), Map.entry(9147, "motor_liquid"),
+        Map.entry(9148, "motor_liquid"), Map.entry(9149, "motor_liquid"), Map.entry(9197, "motor_liquid"),
+        Map.entry(9198, "motor_liquid"), Map.entry(9199, "motor_liquid"),
+        Map.entry(10001, "heat_electric"), Map.entry(10002, "heat_electric"), Map.entry(10003, "heat_electric"),
+        Map.entry(10004, "heat_electric"), Map.entry(10005, "heat_electric"),
+        Map.entry(10011, "kinetic_electric"), Map.entry(10012, "kinetic_electric"), Map.entry(10013, "kinetic_electric"),
+        Map.entry(10014, "kinetic_electric"), Map.entry(10015, "kinetic_electric"),
+        Map.entry(10021, "rotation_electric"), Map.entry(10022, "rotation_electric"), Map.entry(10023, "rotation_electric"),
+        Map.entry(10024, "rotation_electric"), Map.entry(10025, "rotation_electric"),
+        Map.entry(10040, "transformer_electric"), Map.entry(10041, "transformer_electric"), Map.entry(10042, "transformer_electric"),
+        Map.entry(10043, "transformer_electric"), Map.entry(10044, "transformer_electric"), Map.entry(10045, "transformer_electric"),
+        Map.entry(10046, "transformer_electric"), Map.entry(10047, "transformer_electric"), Map.entry(10048, "transformer_electric"),
+        Map.entry(10064, "longdistancetransformer_electric"), Map.entry(10065, "longdistancetransformer_electric"),
+        Map.entry(10066, "longdistancetransformer_electric"), Map.entry(10067, "longdistancetransformer_electric"),
+        Map.entry(10068, "longdistancetransformer_electric"),
+        Map.entry(10031, "magnet_electric"), Map.entry(10032, "magnet_electric"), Map.entry(10033, "magnet_electric"),
+        Map.entry(10034, "magnet_electric"), Map.entry(10035, "magnet_electric"),
+        Map.entry(10111, "electric_rotation"), Map.entry(10112, "electric_rotation"), Map.entry(10113, "electric_rotation"),
+        Map.entry(10114, "electric_rotation"), Map.entry(10115, "electric_rotation"),
+        Map.entry(10161, "cryo_electric"), Map.entry(10162, "cryo_electric"), Map.entry(10163, "cryo_electric"),
+        Map.entry(10164, "cryo_electric"), Map.entry(10165, "cryo_electric")
+    );
+
+    /** Legacy catalog id tail of a machine id path, or null when not numeric. */
+    private static Integer machineTail(ResourceLocation id) {
+        String path = id.getPath();
+        String tail = path.substring(path.lastIndexOf('/') + 1);
+        try {
+            return Integer.valueOf(tail);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private static String basicProcessingTexture(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        return tail == null ? null : BASIC_PROCESSING_TEXTURES.get(tail);
+    }
+
+    static S4Family s4Family(ResourceLocation id) {
+        Integer tail = machineTail(id);
+        if (tail == null) return null;
+        String key = S4_TEXTURES.get(tail);
+        return key == null ? null : S4_FAMILIES.get(key);
+    }
+
+    /**
+     * H03 S4 facing machine look (legacy TileEntityBase10EnergyConverter family):
+     * front is the facing (north), back opposite, every other face the side texture,
+     * colored base plus an overlay layer; active swaps to the active layers.
+     */
+    static JsonObject s4MachineJson(S4Family family, boolean active) {
+        String base = "gt6modern:block/machine/" + family.dir() + "/";
+        String baseSet = active && family.baseActive() != null ? family.baseActive() : "colored";
+        String overSet = active ? family.overlayActive() : "overlay";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + baseSet + "/front");
+        textures.addProperty("front", base + baseSet + "/front");
+        textures.addProperty("back", base + (family.hasBack() ? baseSet + "/back" : baseSet + "/side"));
+        textures.addProperty("side", base + baseSet + "/side");
+        textures.addProperty("overlay_front", base + overSet + "/front");
+        textures.addProperty("overlay_back", base + (family.hasBack() ? overSet + "/back" : overSet + "/side"));
+        textures.addProperty("overlay_side", base + overSet + "/side");
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /**
+     * Horizontal facing x machine_state variants (D145 channel). The model's north face is
+     * the legacy front texture, so horizontal facings rotate with Y. idle -> overlay,
+     * active -> overlay_active (animated).
+     */
+    static JsonObject facingMachineStateBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+        for (String facing : List.of("north", "south", "west", "east")) {
+            for (String state : List.of("idle", "active")) {
+                JsonObject variant = new JsonObject();
+                variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath()
+                    + ("idle".equals(state) ? "" : "_active"));
+                switch (facing) {
+                    case "south" -> variant.addProperty("y", 180);
+                    case "west" -> variant.addProperty("y", 270);
+                    case "east" -> variant.addProperty("y", 90);
+                    default -> { }
+                }
+                variants.add("facing=" + facing + ",machine_state=" + state, variant);
+            }
+        }
+        root.add("variants", variants);
+        return root;
+    }
+
+    /**
+     * Legacy basic-machine look (MultiTileEntityBasicMachine): colored base layer plus an
+     * overlay layer on every face. {@code active} swaps the static overlay for the animated
+     * overlay_active front/side strip. The legacy third layer overlay_running is not
+     * ported: D145 exposes exactly two presentation states.
+     */
+    private static JsonObject basicMachineJson(String texture, boolean active) {
+        String base = "gt6modern:block/machine/basicmachines/" + texture + "/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/front");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("left", base + "colored/left");
+        textures.addProperty("right", base + "colored/right");
+        for (String side : List.of("bottom", "top", "front", "back", "left", "right")) {
+            textures.addProperty("overlay_" + side, base + (active ? "overlay_active" : "overlay") + "/" + side);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back"
+                    : side.equals("up") ? "top" : side.equals("down") ? "bottom"
+                    : side.equals("east") ? "left" : "right";
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                face.addProperty("cullface", side);
+                faces.add(side, face);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
     private static JsonObject cubeAllJson() {
         JsonObject textures = new JsonObject();
         textures.addProperty("all", PLACEHOLDER_TEXTURE);
@@ -145,21 +1628,39 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * H03 S5: legacy measuring-pot look (MultiTileEntityMeasuringPot): colored bottom/top/
+     * sides base plus the static overlay on every face of the small pot geometry. The
+     * inner insides render pass is not ported (single-pass JSON geometry).
+     */
     private static JsonObject measuringPotJson() {
+        String base = "gt6modern:block/machine/tanks/measuring_pot/";
         JsonObject textures = new JsonObject();
-        textures.addProperty("all", PLACEHOLDER_TEXTURE);
-        JsonObject element = new JsonObject();
-        JsonArray from = new JsonArray(); from.add(4); from.add(0); from.add(4);
-        JsonArray to = new JsonArray(); to.add(12); to.add(8); to.add(12);
-        element.add("from", from); element.add("to", to);
-        JsonObject faces = new JsonObject();
-        for (String face : List.of("down", "up", "north", "south", "west", "east")) {
-            JsonObject faceValue = new JsonObject(); faceValue.addProperty("texture", "#all");
-            faces.add(face, faceValue);
+        textures.addProperty("particle", base + "colored/sides");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("side", base + "colored/sides");
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/sides");
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(); from.add(4); from.add(0); from.add(4);
+            JsonArray to = new JsonArray(); to.add(12); to.add(8); to.add(12);
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String face : List.of("down", "up", "north", "south", "west", "east")) {
+                JsonObject faceValue = new JsonObject();
+                faceValue.addProperty("texture", "#" + (overlay ? "overlay_" : "")
+                    + (face.equals("down") ? "bottom" : face.equals("up") ? "top" : "side"));
+                faces.add(face, faceValue);
+            }
+            element.add("faces", faces); elements.add(element);
         }
-        element.add("faces", faces);
-        JsonArray elements = new JsonArray(); elements.add(element);
-        JsonObject root = new JsonObject(); root.add("textures", textures); root.add("elements", elements);
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        root.add("textures", textures); root.add("elements", elements);
         return root;
     }
 

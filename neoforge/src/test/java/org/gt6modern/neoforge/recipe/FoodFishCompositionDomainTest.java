@@ -20,6 +20,10 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 class FoodFishCompositionDomainTest {
+    static {
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void vanillaFishOilAmountsAndPufferHalfDustFollowBothMachineBranches() {
         FoodProcessingDomain.register();

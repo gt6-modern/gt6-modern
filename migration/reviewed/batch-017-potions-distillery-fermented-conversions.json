@@ -1,0 +1,2670 @@
+{
+  "schemaVersion": 2,
+  "batchId": "batch-017-potions-distillery-fermented-conversions",
+  "kind": "universal-recipes",
+  "domain": "Potions D128 completion C: fermented_spider_eye effect-conversion Distillery rows L109-181 (70 rows; L159 FL.Poison-guarded row deferred with fluid poison PHASE_13_COMPAT, same treatment as batch-006).",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "universalRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-110-c16-addrecipe1-86b1d94ab8a3ead0",
+      "modernId": "gt6modern:distillery/potion_mundane_from_fermented_spider_eye_via_distw",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_mundane",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "110",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L110 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + DistW 750 mB -> Potion_Mundane 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-111-c16-addrecipe1-a07081a21fb4c2a7",
+      "modernId": "gt6modern:distillery/potion_weakness_1_from_fermented_spider_eye_via_potion_thick",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_thick",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "111",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L111 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Thick 750 mB -> Potion_Weakness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-112-c16-addrecipe1-9b85aaaad38285f0",
+      "modernId": "gt6modern:distillery/potion_weakness_1_from_fermented_spider_eye_via_potion_awkward",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_awkward",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "112",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L112 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Awkward 750 mB -> Potion_Weakness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-113-c16-addrecipe1-59f091ff9a666fae",
+      "modernId": "gt6modern:distillery/potion_weakness_1_from_fermented_spider_eye_via_potion_mundane",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_mundane",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "113",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L113 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Mundane 750 mB -> Potion_Weakness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-114-c16-addrecipe1-167e2af0c0b774a0",
+      "modernId": "gt6modern:distillery/potion_harm_1_from_fermented_spider_eye_via_potion_heal_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "114",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L114 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_1 750 mB -> Potion_Harm_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-115-c16-addrecipe1-d5e5c87731a63c34",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_fermented_spider_eye_via_potion_heal_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "115",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L115 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_1S 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-116-c16-addrecipe1-512d8a03e327eb33",
+      "modernId": "gt6modern:distillery/potion_harm_1d_from_fermented_spider_eye_via_potion_heal_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "116",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L116 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_1D 750 mB -> Potion_Harm_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-117-c16-addrecipe1-0d81b2b89edd8412",
+      "modernId": "gt6modern:distillery/potion_harm_2_from_fermented_spider_eye_via_potion_heal_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "117",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L117 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_2 750 mB -> Potion_Harm_2 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-118-c16-addrecipe1-947c067333836302",
+      "modernId": "gt6modern:distillery/potion_harm_2s_from_fermented_spider_eye_via_potion_heal_2s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "118",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L118 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_2S 750 mB -> Potion_Harm_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-119-c16-addrecipe1-ca7268314a670b96",
+      "modernId": "gt6modern:distillery/potion_harm_2d_from_fermented_spider_eye_via_potion_heal_2d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_health_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "119",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L119 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Heal_2D 750 mB -> Potion_Harm_2D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-120-c16-addrecipe1-4e9a0e6b7b64dd48",
+      "modernId": "gt6modern:distillery/potion_slowness_1_from_fermented_spider_eye_via_potion_jump_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "120",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L120 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_1 750 mB -> Potion_Slowness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-121-c16-addrecipe1-72f465c0d603d83f",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_fermented_spider_eye_via_potion_jump_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "121",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L121 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_1S 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-122-c16-addrecipe1-aae91733aa34275f",
+      "modernId": "gt6modern:distillery/potion_slowness_1d_from_fermented_spider_eye_via_potion_jump_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "122",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L122 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_1D 750 mB -> Potion_Slowness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-123-c16-addrecipe1-e2ef5412fa302036",
+      "modernId": "gt6modern:distillery/potion_slowness_1_from_fermented_spider_eye_via_potion_jump_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "123",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L123 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_2 750 mB -> Potion_Slowness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-124-c16-addrecipe1-1c45cb309386f04c",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_fermented_spider_eye_via_potion_jump_2s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "124",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L124 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_2S 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-125-c16-addrecipe1-f55d930095ad90c5",
+      "modernId": "gt6modern:distillery/potion_slowness_1d_from_fermented_spider_eye_via_potion_jump_2d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_jump_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "125",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L125 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Jump_2D 750 mB -> Potion_Slowness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-126-c16-addrecipe1-1027c2eaed57a63e",
+      "modernId": "gt6modern:distillery/potion_slowness_1_from_fermented_spider_eye_via_potion_speed_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "126",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L126 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1 750 mB -> Potion_Slowness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-127-c16-addrecipe1-3d5d6292161d68ac",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_fermented_spider_eye_via_potion_speed_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "127",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L127 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1S 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-128-c16-addrecipe1-1e533c5cf5c632ac",
+      "modernId": "gt6modern:distillery/potion_slowness_1d_from_fermented_spider_eye_via_potion_speed_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "128",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L128 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1D 750 mB -> Potion_Slowness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-129-c16-addrecipe1-819b33a7b7ab179d",
+      "modernId": "gt6modern:distillery/potion_slowness_1_from_fermented_spider_eye_via_potion_speed_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "129",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L129 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_2 750 mB -> Potion_Slowness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-130-c16-addrecipe1-0f5a041d68b74bfd",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_fermented_spider_eye_via_potion_speed_2s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "130",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L130 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_2S 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-131-c16-addrecipe1-932ce20c5fe930d7",
+      "modernId": "gt6modern:distillery/potion_slowness_1d_from_fermented_spider_eye_via_potion_speed_2d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "131",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L131 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_2D 750 mB -> Potion_Slowness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-132-c16-addrecipe1-c4192fb3cafe3ff6",
+      "modernId": "gt6modern:distillery/potion_slowness_1l_from_fermented_spider_eye_via_potion_speed_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "132",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L132 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1L 750 mB -> Potion_Slowness_1L 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-133-c16-addrecipe1-ca9592c7c53f396a",
+      "modernId": "gt6modern:distillery/potion_slowness_1ls_from_fermented_spider_eye_via_potion_speed_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "133",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L133 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1LS 750 mB -> Potion_Slowness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-134-c16-addrecipe1-b5544ae2af0d221b",
+      "modernId": "gt6modern:distillery/potion_slowness_1ld_from_fermented_spider_eye_via_potion_speed_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_speed_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "134",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L134 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Speed_1LD 750 mB -> Potion_Slowness_1LD 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-135-c16-addrecipe1-c30197ceb5d2917c",
+      "modernId": "gt6modern:distillery/potion_weakness_1_from_fermented_spider_eye_via_potion_strength_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "135",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L135 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1 750 mB -> Potion_Weakness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-136-c16-addrecipe1-3f71a3ffd3b7e510",
+      "modernId": "gt6modern:distillery/potion_weakness_1s_from_fermented_spider_eye_via_potion_strength_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "136",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L136 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1S 750 mB -> Potion_Weakness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-137-c16-addrecipe1-f31306f9e6ab888d",
+      "modernId": "gt6modern:distillery/potion_weakness_1d_from_fermented_spider_eye_via_potion_strength_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "137",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L137 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1D 750 mB -> Potion_Weakness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-138-c16-addrecipe1-64ade3c0c79817b1",
+      "modernId": "gt6modern:distillery/potion_weakness_1_from_fermented_spider_eye_via_potion_strength_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "138",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L138 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_2 750 mB -> Potion_Weakness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-139-c16-addrecipe1-3885f72a8d64d052",
+      "modernId": "gt6modern:distillery/potion_weakness_1s_from_fermented_spider_eye_via_potion_strength_2s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "139",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L139 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_2S 750 mB -> Potion_Weakness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-140-c16-addrecipe1-7fdf616938060c75",
+      "modernId": "gt6modern:distillery/potion_weakness_1d_from_fermented_spider_eye_via_potion_strength_2d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "140",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L140 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_2D 750 mB -> Potion_Weakness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-141-c16-addrecipe1-c57b9eece8475322",
+      "modernId": "gt6modern:distillery/potion_weakness_1l_from_fermented_spider_eye_via_potion_strength_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "141",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L141 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1L 750 mB -> Potion_Weakness_1L 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-142-c16-addrecipe1-0226c8753c6a6750",
+      "modernId": "gt6modern:distillery/potion_weakness_1ls_from_fermented_spider_eye_via_potion_strength_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "142",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L142 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1LS 750 mB -> Potion_Weakness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-143-c16-addrecipe1-d6a1a00ea34d8598",
+      "modernId": "gt6modern:distillery/potion_weakness_1ld_from_fermented_spider_eye_via_potion_strength_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_strength_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_weakness_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "143",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L143 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Strength_1LD 750 mB -> Potion_Weakness_1LD 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-144-c16-addrecipe1-e6d209f7a1277451",
+      "modernId": "gt6modern:distillery/potion_poison_1_from_fermented_spider_eye_via_potion_regen_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "144",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L144 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1 750 mB -> Potion_Poison_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-145-c16-addrecipe1-e5c310e32259e1c1",
+      "modernId": "gt6modern:distillery/potion_poison_1s_from_fermented_spider_eye_via_potion_regen_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "145",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L145 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1S 750 mB -> Potion_Poison_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-146-c16-addrecipe1-daca34f14ce24346",
+      "modernId": "gt6modern:distillery/potion_poison_1d_from_fermented_spider_eye_via_potion_regen_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "146",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L146 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1D 750 mB -> Potion_Poison_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-147-c16-addrecipe1-4be46544d4de00c4",
+      "modernId": "gt6modern:distillery/potion_poison_2_from_fermented_spider_eye_via_potion_regen_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "147",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L147 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_2 750 mB -> Potion_Poison_2 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-148-c16-addrecipe1-ada2210c88b26bf9",
+      "modernId": "gt6modern:distillery/potion_poison_2s_from_fermented_spider_eye_via_potion_regen_2s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "148",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L148 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_2S 750 mB -> Potion_Poison_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-149-c16-addrecipe1-4da3eea5c418b83c",
+      "modernId": "gt6modern:distillery/potion_poison_2d_from_fermented_spider_eye_via_potion_regen_2d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "149",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L149 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_2D 750 mB -> Potion_Poison_2D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-150-c16-addrecipe1-c71c07f4dfe26953",
+      "modernId": "gt6modern:distillery/potion_poison_1l_from_fermented_spider_eye_via_potion_regen_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "150",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L150 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1L 750 mB -> Potion_Poison_1L 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-151-c16-addrecipe1-3ffc9334c52e38ce",
+      "modernId": "gt6modern:distillery/potion_poison_1ls_from_fermented_spider_eye_via_potion_regen_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "151",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L151 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1LS 750 mB -> Potion_Poison_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-152-c16-addrecipe1-faf863ef8cc855c5",
+      "modernId": "gt6modern:distillery/potion_poison_1ld_from_fermented_spider_eye_via_potion_regen_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_regen_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "152",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L152 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Regen_1LD 750 mB -> Potion_Poison_1LD 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-153-c16-addrecipe1-e2487fc1dd7db6ae",
+      "modernId": "gt6modern:distillery/potion_harm_1_from_fermented_spider_eye_via_potion_poison_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "153",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L153 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1 750 mB -> Potion_Harm_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-154-c16-addrecipe1-fb177887d06e529d",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_fermented_spider_eye_via_potion_poison_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "154",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L154 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1S 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-155-c16-addrecipe1-ee4d53aa5a0d526f",
+      "modernId": "gt6modern:distillery/potion_harm_1d_from_fermented_spider_eye_via_potion_poison_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "155",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L155 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1D 750 mB -> Potion_Harm_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-156-c16-addrecipe1-270fa105a7ff5964",
+      "modernId": "gt6modern:distillery/potion_harm_1_from_fermented_spider_eye_via_potion_poison_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "156",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L156 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1L 750 mB -> Potion_Harm_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-157-c16-addrecipe1-5f0ff275dfbba9d6",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_fermented_spider_eye_via_potion_poison_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "157",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L157 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1LS 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-158-c16-addrecipe1-14e1813e3615debc",
+      "modernId": "gt6modern:distillery/potion_harm_1d_from_fermented_spider_eye_via_potion_poison_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "158",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L158 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_1LD 750 mB -> Potion_Harm_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-160-c16-addrecipe1-08463a217165f30d",
+      "modernId": "gt6modern:distillery/potion_harm_2_from_fermented_spider_eye_via_potion_poison_2",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "160",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L160 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_2 750 mB -> Potion_Harm_2 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-161-c16-addrecipe1-9a0a59b3f54581e5",
+      "modernId": "gt6modern:distillery/potion_harm_2s_from_fermented_spider_eye_via_potion_poison_2s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "161",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L161 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_2S 750 mB -> Potion_Harm_2S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-162-c16-addrecipe1-0eb508cf5135c66e",
+      "modernId": "gt6modern:distillery/potion_harm_2d_from_fermented_spider_eye_via_potion_poison_2d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_poison_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_strong_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "162",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L162 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_Poison_2D 750 mB -> Potion_Harm_2D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-163-c16-addrecipe1-787fa336b81dda3a",
+      "modernId": "gt6modern:distillery/potion_slowness_1_from_fermented_spider_eye_via_potion_fireresistance_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "163",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L163 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1 750 mB -> Potion_Slowness_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-164-c16-addrecipe1-8b2fc3c8f3e75337",
+      "modernId": "gt6modern:distillery/potion_slowness_1s_from_fermented_spider_eye_via_potion_fireresistance_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "164",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L164 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1S 750 mB -> Potion_Slowness_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-165-c16-addrecipe1-5a9a4e48725612f8",
+      "modernId": "gt6modern:distillery/potion_slowness_1d_from_fermented_spider_eye_via_potion_fireresistance_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "165",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L165 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1D 750 mB -> Potion_Slowness_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-166-c16-addrecipe1-1cdb9212cd3dda39",
+      "modernId": "gt6modern:distillery/potion_slowness_1l_from_fermented_spider_eye_via_potion_fireresistance_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "166",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L166 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1L 750 mB -> Potion_Slowness_1L 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-167-c16-addrecipe1-33276444279d6409",
+      "modernId": "gt6modern:distillery/potion_slowness_1ls_from_fermented_spider_eye_via_potion_fireresistance_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "167",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L167 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1LS 750 mB -> Potion_Slowness_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-168-c16-addrecipe1-3ed00344690bb267",
+      "modernId": "gt6modern:distillery/potion_slowness_1ld_from_fermented_spider_eye_via_potion_fireresistance_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_fireresistance_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_slowness_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "168",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L168 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_FireResistance_1LD 750 mB -> Potion_Slowness_1LD 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-169-c16-addrecipe1-a3cfcaa3db60f30d",
+      "modernId": "gt6modern:distillery/potion_invisibility_1_from_fermented_spider_eye_via_potion_nightvision_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "169",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L169 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1 750 mB -> Potion_Invisibility_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-170-c16-addrecipe1-771f23d44989f501",
+      "modernId": "gt6modern:distillery/potion_invisibility_1s_from_fermented_spider_eye_via_potion_nightvision_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "170",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L170 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1S 750 mB -> Potion_Invisibility_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-171-c16-addrecipe1-e53ccc0376c2daa8",
+      "modernId": "gt6modern:distillery/potion_invisibility_1d_from_fermented_spider_eye_via_potion_nightvision_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "171",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L171 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1D 750 mB -> Potion_Invisibility_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-172-c16-addrecipe1-a486e91ec04bb25d",
+      "modernId": "gt6modern:distillery/potion_invisibility_1l_from_fermented_spider_eye_via_potion_nightvision_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "172",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L172 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1L 750 mB -> Potion_Invisibility_1L 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-173-c16-addrecipe1-c70a20f046a4cc63",
+      "modernId": "gt6modern:distillery/potion_invisibility_1ls_from_fermented_spider_eye_via_potion_nightvision_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "173",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L173 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1LS 750 mB -> Potion_Invisibility_1LS 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-174-c16-addrecipe1-43f758c8cb667385",
+      "modernId": "gt6modern:distillery/potion_invisibility_1ld_from_fermented_spider_eye_via_potion_nightvision_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_nightvision_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_invisibility_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "174",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L174 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_NightVision_1LD 750 mB -> Potion_Invisibility_1LD 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-175-c16-addrecipe1-526e159ab73da9f4",
+      "modernId": "gt6modern:distillery/potion_harm_1_from_fermented_spider_eye_via_potion_waterbreathing_1",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "175",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L175 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1 750 mB -> Potion_Harm_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-176-c16-addrecipe1-d260370b4fb6af3e",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_fermented_spider_eye_via_potion_waterbreathing_1s",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "176",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L176 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1S 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-177-c16-addrecipe1-4b845ac57e1563e4",
+      "modernId": "gt6modern:distillery/potion_harm_1d_from_fermented_spider_eye_via_potion_waterbreathing_1d",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "177",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L177 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1D 750 mB -> Potion_Harm_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-178-c16-addrecipe1-bd2180137f22c86d",
+      "modernId": "gt6modern:distillery/potion_harm_1_from_fermented_spider_eye_via_potion_waterbreathing_1l",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "178",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L178 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1L 750 mB -> Potion_Harm_1 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-179-c16-addrecipe1-eecd03b5992c993a",
+      "modernId": "gt6modern:distillery/potion_harm_1s_from_fermented_spider_eye_via_potion_waterbreathing_1ls",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_splash",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_splash",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "179",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L179 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1LS 750 mB -> Potion_Harm_1S 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-c-loader_recipes_potions.java-180-c16-addrecipe1-ec92cf56ca38d7c9",
+      "modernId": "gt6modern:distillery/potion_harm_1d_from_fermented_spider_eye_via_potion_waterbreathing_1ld",
+      "recipeMap": "gt6modern:distillery",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "item",
+            "id": "minecraft:fermented_spider_eye",
+            "components": {}
+          },
+          "count": 1
+        }
+      ],
+      "outputs": [],
+      "fluidInputs": [
+        {
+          "fluid": "gt6modern:potion_waterbreathing_long_lingering",
+          "amountMb": 750
+        }
+      ],
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_damage_lingering",
+          "amountMb": 750
+        }
+      ],
+      "durationTicks": 48,
+      "energyType": "gt6modern:heat",
+      "energyUnitsPerTick": 16,
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
+        "legacyLines": "180",
+        "legacySymbol": "RM.Distillery.addRecipe1",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "reviewBasis": "Verbatim Loader_Recipes_Potions.java L180 (RM.Distillery.addRecipe1, legacyCommit 3703e40308c8c030763fd6297dea8b210d2a77b1): input + Potion_WaterBreathing_1LD 750 mB -> Potion_Harm_1D 750 mB; 48 ticks, EUt 16 bound to HEAT (Distillery accepts only heat per machine catalog, cf. batch-011)."
+      }
+    }
+  ]
+}

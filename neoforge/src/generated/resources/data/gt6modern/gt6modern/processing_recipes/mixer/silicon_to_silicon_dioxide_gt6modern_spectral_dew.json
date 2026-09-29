@@ -1,0 +1,41 @@
+{
+  "duration_ticks": 112,
+  "energy_type": "gt6modern:electricity",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 6000,
+      "fluid": "gt6modern:spectral_dew"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 4000,
+      "fluid": "gt6modern:hydrogen"
+    }
+  ],
+  "input": {
+    "count": 1,
+    "form": "gt6modern:dust",
+    "material": "gt6modern:silicon"
+  },
+  "item_inputs": [
+    {
+      "count": 1,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:silicon"
+    }
+  ],
+  "kinetic_power_per_tick": 16,
+  "output_chances": [
+    10000
+  ],
+  "outputs": [
+    {
+      "count": 3,
+      "form": "gt6modern:dust",
+      "material": "gt6modern:silicon_dioxide"
+    }
+  ],
+  "recipe_map": "gt6modern:mixer"
+}

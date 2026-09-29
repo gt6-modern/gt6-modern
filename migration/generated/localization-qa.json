@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-014-handler-rules+batch-017-forming-thermal-wood-vanilla+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-universal",
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-017-potions-distillery-fermented-conversions+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost",
   "missingZhCn": [],
   "staleZhCn": [],
   "placeholderIssues": [],
@@ -8,20 +8,20 @@
   "missingBulkZhCn": [],
   "locales": {
     "en_us": {
-      "keyCount": 15059,
-      "canonicalKeyCount": 15059,
+      "keyCount": 15119,
+      "canonicalKeyCount": 15119,
       "complete": true,
       "utf8": true
     },
     "zh_cn": {
-      "keyCount": 15059,
-      "canonicalKeyCount": 15059,
+      "keyCount": 15119,
+      "canonicalKeyCount": 15119,
       "complete": true,
       "utf8": true
     },
     "en_ud": {
       "keyCount": 3,
-      "canonicalKeyCount": 15059,
+      "canonicalKeyCount": 15119,
       "complete": false,
       "utf8": true
     }

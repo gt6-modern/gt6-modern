@@ -203,6 +203,23 @@ public final class StarterMaterials {
         for (Material material : PotassiumNitrateMaterial.values()) {
             registry.register(material);
         }
+        // P12-F03: the legacy Sluice Sand byproduct (MT.SluiceSand, id 8102),
+        // resolving the Drying/Centrifuge sluice-juice dust outputs.
+        for (Material material : SluiceSandMaterial.values()) {
+            registry.register(material);
+        }
+        // P12-F03: the salt-family dust materials (MT.java Na 110, K 190,
+        // Si 140, MnO2 9126, LiOH 8032, MgCl2 8018, Bischofite 9221,
+        // CaSO4 8274, Na2SO4 8270, Na2CO3 8013), unlocking the reviewed
+        // Mixer hydration / Electrolyzer water-electrolysis recipe slices.
+        for (Material material : SaltFamilyMaterials.values()) {
+            registry.register(material);
+        }
+        // P12-F03: the prerequisite calcium/silica chemistry materials
+        // (MT.java Ca 200, SiO2 8000, CaCO3 9107).
+        for (Material material : CalciumSilicaMaterials.values()) {
+            registry.register(material);
+        }
         // T127G-W-END End-dimension extension (D122; renumbers the void
         // predeclared D103): the End small-ore / large-vein primaries
         // (naquadah, trinium, endium, sugilite).

@@ -34,11 +34,11 @@ class ChemFluidRecipeBatchTest {
     @Test
     void generatedCatalogContainsTheReviewedChemFoodAndPotionsFluidSlices() {
         // Preserve the reviewed chem/Potions/Food slice (legacy rows plus the
-        // legacy electrolyzer water-family slice, including plain water) separately
-        // from F05's 123 newly reviewed fluid-only rows.
-        assertEquals(130, originalReviewedSlice().size());
-        assertEquals(253, GeneratedReviewedFluidProcessingRecipes.all().size());
-        assertEquals(337, StarterFluidProcessingRecipes.all().size());
+        // legacy electrolyzer water-family slice, including plain water)
+        // separately from the F05 newly reviewed fluid-only rows.
+        assertEquals(136, originalReviewedSlice().size());
+        assertEquals(259, GeneratedReviewedFluidProcessingRecipes.all().size());
+        assertEquals(343, StarterFluidProcessingRecipes.all().size());
     }
 
     @Test
@@ -327,7 +327,7 @@ class ChemFluidRecipeBatchTest {
     @Test
     void reviewedSliceIndexesDeterministicallyWithTheStarterBronzeRecipe() {
         FluidRecipeIndex index = new FluidRecipeIndex(StarterFluidProcessingRecipes.all());
-        assertEquals(337, index.size());
+        assertEquals(343, index.size());
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/molten_bronze")));
         assertNotNull(index.findById(RecipeId.gt6Modern("mixer/aqua_regia")));
         assertNotNull(index.findById(RecipeId.gt6Modern("centrifuge/uf6_enrichment")));

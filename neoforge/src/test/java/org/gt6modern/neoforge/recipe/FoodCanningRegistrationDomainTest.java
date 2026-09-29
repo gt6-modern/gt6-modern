@@ -18,6 +18,10 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 class FoodCanningRegistrationDomainTest {
+    static {
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void rottenFleshUsesNutritionHalfTierAndPreservesNamedCanAndContainerContract() {
         FoodProcessingDomain.register();

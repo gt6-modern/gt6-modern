@@ -40,10 +40,11 @@ class AutoclaveGeneralizedRecipeBatchTest {
         List<ProcessingRecipe> autoclave = GeneratedReviewedGeneralizedRecipes.all().stream()
             .filter(recipe -> recipe.recipeMapId().equals(StarterRecipeMaps.AUTOCLAVE))
             .toList();
-        // T127G added the batch-005 CokeOven slice (15 rows, own test), and F05
-        // adds twelve Distillery material recipes. Only the 12 Autoclave rows
-        // belong to this test's source slice.
-        assertEquals(39, GeneratedReviewedGeneralizedRecipes.all().size());
+        // T127G added the batch-005 CokeOven slice (15 rows, own test); the generated
+        // aggregate now carries 27 recipes — only the autoclave map belongs here.
+        // P12-F03 batch-013 adds the sixteen Mixer Si/Mn hydration + Ca/Mg
+        // carbonation rows (own test).
+        assertEquals(83, GeneratedReviewedGeneralizedRecipes.all().size());
         assertEquals(12, autoclave.size());
         Set<String> ids = autoclave.stream()
             .map(recipe -> recipe.id().toString())

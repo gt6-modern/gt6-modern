@@ -1,0 +1,19 @@
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:heat",
+  "energy_units_per_tick": 16,
+  "fluid_inputs": [
+    {
+      "amount_mb": 25,
+      "fluid": "gt6modern:watergeothermal"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 20,
+      "fluid": "gt6modern:distilled_water"
+    }
+  ],
+  "recipe_map": "gt6modern:distillery",
+  "selector": 0
+}

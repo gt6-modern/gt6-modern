@@ -15,6 +15,10 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 class FoodCanningListenerDomainTest {
+    static {
+        net.minecraft.server.Bootstrap.bootStrap();
+    }
+
     @Test
     void chumListenerRetainsItsOwnCanFamilyAndExcludesMeatSubstitutes() {
         // Food244 is a separate listener, not a crop fruit helper. Generalizing rotten

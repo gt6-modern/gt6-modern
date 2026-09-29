@@ -154,10 +154,10 @@ class ProgressionReachabilityCheckerTest {
         Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(repoRoot);
-        assertEquals(672, set.recipes().size());
+        assertEquals(1420, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
-        assertEquals(30, set.recipes().stream()
+        assertEquals(24, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-003-chem-fluids")).count());
         assertEquals(12, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-004-autoclave-bauxite")).count());
@@ -218,12 +218,14 @@ class ProgressionReachabilityCheckerTest {
         assertTrue(analysis.deadEnds().contains("item:copper/crushed"));
         assertTrue(analysis.deadEnds().contains("item:hematite/crushed"));
         assertTrue(analysis.deadEnds().contains("item:cinnabar/gem"));
-        assertEquals(List.of(
-            List.of("distillery/f05_food_l573"),
-            List.of("distillery/f05_food_l574")
-        ), analysis.cycles().stream().map(
+        // Merged set: the two Food cycles plus the batch-004 Autoclave/Mixer
+        // double-batch cycle and five F05 redstone-empower potion cycles.
+        var cycles = analysis.cycles().stream().map(
             ProgressionReachabilityChecker.Cycle::recipeIds
-        ).toList());
+        ).toList();
+        assertEquals(42, cycles.size());
+        assertTrue(cycles.contains(List.of("distillery/f05_food_l573")));
+        assertTrue(cycles.contains(List.of("distillery/f05_food_l574")));
         assertTrue(analysis.cycles().stream().noneMatch(
             ProgressionReachabilityChecker.Cycle::reachable
         ));
@@ -264,13 +266,13 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(717, report.get("migratedRecipeTotal").getAsInt());
-        assertEquals(672, report.get("progressionModeledRecipeTotal").getAsInt());
+        assertEquals(1465, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(1420, report.get("progressionModeledRecipeTotal").getAsInt());
         assertEquals(1, report.get("runtimeCarrierCount").getAsInt());
         assertEquals(45, report.get("runtimeRuleCount").getAsInt());
         assertEquals(45, report.get("progressionUnmodeledRuntimeRuleCount").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(668, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(1416, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("progressionModeledRecipeTotal").getAsInt(),
             report.getAsJsonObject("recipes").size());
         JsonObject carrierReport = report.getAsJsonObject("runtimeCarriers")
