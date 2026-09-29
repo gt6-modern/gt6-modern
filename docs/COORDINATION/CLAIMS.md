@@ -45,7 +45,7 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P12-E02 S2 机器成为 cover 宿主 + handler 资源级谓词 + 能量策略顺序 + 附件持久化 + 视觉态接线 | dsh-captain | agent/captain/e02-machine-attachments | ACTIVE | 2026-09-29 | — | — | 切片定义见 docs/reports/P12-E02-S2-MACHINE-ATTACHMENTS-2026-09-29.md；来源 = #258 复审中判为「真且属该 PR 新增代码」的 5 条（含 2×P1：机器装不上 cover、过滤器形同虚设）+ 能量早退绕过 + 持久化不完整 + 视觉态无调用者。**交付形式：独立 PR，等外部复审，不自行合并。** 与 r258-review 分支不重叠（后者是 #258 的 B/C/#1 与 H03 资产线）。 |
+| P12-E02 S2 机器成为 cover 宿主 + handler 资源级谓词 + 能量策略顺序 + 附件持久化 + 视觉态接线 | dsh-captain（实现）→ wb-captain（接班复核） | agent/captain/e02-machine-attachments | DONE de7f79ea7（[PR #331](https://github.com/gt6-modern/gt6-modern/pull/331) OPEN Ready、未合并） | 2026-09-29 | 2026-09-29 | 同日 | 前任 dsh-captain 实现五条修复并自证红→绿变异（body 含逐条变异证据）；接班 wb-captain 独立复核全部 diff 与 7 项测试，并在独立服务器 Docker（gt6-modern-builder:java21）复跑门禁：`:core:test` 零失败；`:neoforge:test` 仅 `VisualFamiliesManifestTest` 1 处失败且 pristine main 同容器同样复现（环境继承红）；migration-tools（test + 2 个 verify 任务）失败集与补齐 legacy-reference 子模块后的 pristine main **逐项一致** → 全部继承、非本分支引入。core/attachment 零改动、未动既有断言。等外部独立审查，不自主合并 |
 
 ## 2026-09-08 Survival M1 功能批次
 
