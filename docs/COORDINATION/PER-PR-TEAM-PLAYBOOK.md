@@ -93,3 +93,22 @@
 - **合并列车的再冲突**：每合入一个 PR，其余待合 PR 的「已解冲突」都可能作废（通常只余生成物/文档表）。收口节奏应为**串行**：解一支 → 验证 → 推 → 合 → 再对最新 main 解下一支。
 
 - v1.4（2026-09-28）：新增 §7 生成物写入顺序（runData → generateReviewedContent）与 §7.1 两条合并纪律（跨线重复交付、合并列车再冲突）。
+## 8. 归档条目上限（结构性天花板，2026-09-29 实测）
+
+资产批量合并会撞上 ZIP 的经典 **65,535 条目**上限，而它**在合并前不可见**：两边单独都不过限，**并集才超**。
+
+实测（`:neoforge:jar` / `:neoforge:sourcesJar`）：
+| 树 | `resources + generated` 条目 | 加类/目录后约 | 结果 |
+|---|---|---|---|
+| main（#205 之后、#258 之前） | 60,310 | ≈61.7k | EXIT=0（余量 ~3.8k） |
+| 合并 #205 资产 + 化学/H03 + H05 资源 | 64,185 | ≈66.4k | `Archive contains more than 65535 entries` |
+
+修法（已合入 main，#329）：`neoforge/build.gradle` 追加
+```groovy
+tasks.withType(Jar).configureEach { zip64 = true }
+```
+验证方式（可证伪 + 正面证据）：同一棵超限树 修前失败 → 修后 `BUILD SUCCESSFUL`；产物条目数 `dev.jar=66,421`、`dev-sources.jar=66,170`（**均 >65535**，普通 zip 不可能装下，故 zip64 确实生效）。
+
+教训：**涉及大规模资产/生成物的合并，不能只看两边各自绿**；估一下**并集**的归档条目数（`git ls-tree -r --name-only <rev> -- neoforge/src/main/resources neoforge/src/generated/resources | wc -l` 加类/目录量），接近 65k 就要先处理上限，否则「谁后合谁撞墙」、且一旦合入会让 **main 自身**的 `build` 变红。
+
+- v1.5（2026-09-29）：新增 §8 归档条目上限（zip64）与其并集估算方法。
