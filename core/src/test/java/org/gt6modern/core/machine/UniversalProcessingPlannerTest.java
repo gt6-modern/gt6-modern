@@ -56,7 +56,9 @@ class UniversalProcessingPlannerTest {
         var recipe=recipe(List.of(new RecipeIngredient(new RecipeItemSelector.Item(APPLE,Map.of()),1)),0);
         assertEquals(List.of(10000),recipe.outputChances());
         var mixed=new UniversalProcessingRecipe(recipe.id(),MAP,recipe.itemInputs(),
-            recipe.itemOutputs(),List.of(0,5000),recipe.fluidInputs(),recipe.fluidOutputs(),
+            List.of(recipe.itemOutputs().getFirst(),
+                stack(NamespacedId.parse("minecraft:clay_ball"),1,Set.of())),
+            List.of(0,5000),recipe.fluidInputs(),recipe.fluidOutputs(),
             recipe.durationTicks(),recipe.energy(),recipe.specialValue(),recipe.flags());
         assertEquals(List.of(10000,5000),mixed.outputChances(),
             "only the unset 0 normalizes; explicit chances stay untouched");
