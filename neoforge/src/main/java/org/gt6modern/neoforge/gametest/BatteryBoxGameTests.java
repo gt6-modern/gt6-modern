@@ -33,40 +33,48 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
 public final class BatteryBoxGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation BOX = ResourceLocation.parse("gt6modern:machine/battery_box/10080939");
-    private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/energy_converter/10040");
 
+    /**
+     * Discharge chain against real neighbours: the source box (two charged
+     * batteries) must drain per second into its buffer and push the front
+     * neighbour per tick, while the rear neighbour — an identical box behind
+     * the input face — must never receive anything. Dedicated battery box BEs
+     * are the only self-contained EU receivers (the generic catalog shell
+     * manufactures its own production), so the sinks' buffers double as the
+     * received-amount probe.
+     */
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public void batteriesDischargeToFrontReceiverAndNowhereElse(GameTestHelper helper) {
         BlockPos boxPos = new BlockPos(3, 1, 3);
         BlockPos front = boxPos.north();
         BlockPos rear = boxPos.south();
         helper.setBlock(boxPos, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
-        helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
-        helper.setBlock(rear, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
-        BatteryBoxBlockEntity box = (BatteryBoxBlockEntity) helper.getBlockEntity(boxPos);
-        box.itemHandler(null).insertItem(0, battery(32_000, 32_000), false);
-        box.itemHandler(null).insertItem(1, battery(32_000, 32_000), false);
-        long batteriesBefore = batteryEnergyIn(box);
-        long frontRoomBefore = remainingRoom(helper, front);
-        long rearRoomBefore = remainingRoom(helper, rear);
+        helper.setBlock(front, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
+        helper.setBlock(rear, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
+        BatteryBoxBlockEntity source = (BatteryBoxBlockEntity) helper.getBlockEntity(boxPos);
+        BatteryBoxBlockEntity frontSink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
+        BatteryBoxBlockEntity rearSink = (BatteryBoxBlockEntity) helper.getBlockEntity(rear);
+        source.itemHandler(null).insertItem(0, battery(32_000, 32_000), false);
+        source.itemHandler(null).insertItem(1, battery(32_000, 32_000), false);
+        frontSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        rearSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        long batteriesBefore = batteryEnergyIn(source);
         helper.startSequence().thenIdle(42).thenExecute(() -> {
-            long frontRoomAfter = remainingRoom(helper, front);
-            long rearRoomAfter = remainingRoom(helper, rear);
-            long received = rearRoomAfter - frontRoomAfter;
+            long received = frontSink.energyStored();
             if (received <= 0) {
-                throw new GameTestAssertException("front receiver did not outrun the rear one: " + received);
+                throw new GameTestAssertException("front sink did not charge: " + received);
             }
-            if (rearRoomBefore - rearRoomAfter != frontRoomBefore - frontRoomAfter - received) {
-                throw new GameTestAssertException("rear receiver absorbed battery energy");
+            if (rearSink.energyStored() != 0) {
+                throw new GameTestAssertException("rear sink absorbed " + rearSink.energyStored());
             }
-            long drained = batteriesBefore - batteryEnergyIn(box);
-            if (drained != box.energyStored() + box.totalEmittedUnits()) {
+            long drained = batteriesBefore - batteryEnergyIn(source);
+            if (drained != source.energyStored() + source.totalEmittedUnits()) {
                 throw new GameTestAssertException("conservation broken: drained " + drained
-                    + " != buffered " + box.energyStored() + " + emitted " + box.totalEmittedUnits());
+                    + " != buffered " + source.energyStored() + " + emitted " + source.totalEmittedUnits());
             }
-            if (box.totalEmittedUnits() != received) {
-                throw new GameTestAssertException("front receiver got " + received + " but the box emitted "
-                    + box.totalEmittedUnits());
+            if (source.totalEmittedUnits() != received) {
+                throw new GameTestAssertException("front sink got " + received + " but the source emitted "
+                    + source.totalEmittedUnits());
             }
         }).thenSucceed();
     }
@@ -150,13 +158,5 @@ public final class BatteryBoxGameTests {
             if (component != null) total += component.stored();
         }
         return total;
-    }
-
-    private static long remainingRoom(GameTestHelper helper, BlockPos pos) {
-        Gt6EnergyHandler receiver = helper.getLevel().getCapability(
-            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, helper.absolutePos(pos), Direction.UP
-        );
-        if (receiver == null) throw new GameTestAssertException("expected registered energy receiver");
-        return receiver.receive(new EnergyPacket(receiver.energyType(), 1, Long.MAX_VALUE / 2), true).acceptedPackets();
     }
 }
