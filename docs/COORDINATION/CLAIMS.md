@@ -57,6 +57,8 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Issue #312 注册表 form 词汇（small_dust/tiny_dust）与目录 TSV 词汇（dust_small/dust_tiny）分叉，别名表覆盖不全致配方静默丢弃 | wb-captain | agent/captain/issue-312-form-vocabulary-alias | DONE 9d8ebec44（[PR #335](https://github.com/gt6-modern/gt6-modern/pull/335) OPEN Ready、未合并） | 2026-09-29 | 2026-09-29 | 同日 | 方案：别名归一提升为单一权威 CatalogFormVocabulary（core/content），四处直查 supports 的调用点统一接入归一（CatalogRecipeFormResolver、FoodMaterialItems、OreProcessingRuleCatalog.requireContentForm 删本地 switch、RecipeItemSelector.CatalogMaterial）；另加启动校验 requireCatalogCoversRegistryForms（注册表每个 form 经归一必须存在于目录词汇，fail-fast）+ 全量绿测试。长期统一两侧词汇（issue 标注长期项）不动。服务器 Docker 验证（9d8ebec44）：core 全量 1401 tests/0 失败/0 skip、neoforge 聚焦 reload/adapter 0 失败；CatalogFormVocabularyTest 5 条含启动校验红路径与 resolver 修复证据（TSV 解码实测 971 材料支持 dust_small）。不自主合并 |
 
+| Issue #313 ToolJuicerModels 从未接线，32722 方块无自定义烘焙模型（JUnit 直调 install 掩盖缺口） | wb-captain | agent/captain/issue-313-juicer-model-wiring | DONE d78b6a39d+测试修正（[PR 待开](https://github.com/gt6-modern/gt6-modern/pull/new/agent/captain/issue-313-juicer-model-wiring)） | 2026-09-29 | 2026-09-29 | 同日 | Gt6Client 把 bindCellModels/bindMoldModels 合并为单一 BAKED_MODEL_INSTALLERS 注册表（Cell/Mold/Juicer）+ 一个 bindBakedModels 监听器——juicer 真正接线；ToolJuicerModelBindingTest 按 ToolMoldClientEventTest 的真实总线模式补 bootstrap+post 事件守卫（修复前必红、直调 install 的旧行为测试保留）；ToolJuicerModels javadoc 不实声明已修正。注：本条认领动作滞后于开工（流程失误，已在此如实记录）。|
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
