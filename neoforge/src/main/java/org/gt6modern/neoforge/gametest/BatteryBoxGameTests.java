@@ -159,7 +159,4 @@ public final class BatteryBoxGameTests {
         if (receiver == null) throw new GameTestAssertException("expected registered energy receiver");
         return receiver.receive(new EnergyPacket(receiver.energyType(), 1, Long.MAX_VALUE / 2), true).acceptedPackets();
     }
-
-    private BatteryBoxGameTests() {
-    }
 }
