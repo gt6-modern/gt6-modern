@@ -47,6 +47,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P12-E02 S2 机器成为 cover 宿主 + handler 资源级谓词 + 能量策略顺序 + 附件持久化 + 视觉态接线 | dsh-captain（实现）→ wb-captain（接班复核） | agent/captain/e02-machine-attachments | DONE de7f79ea7（[PR #331](https://github.com/gt6-modern/gt6-modern/pull/331) OPEN Ready、未合并） | 2026-09-29 | 2026-09-29 | 同日 | 前任 dsh-captain 实现五条修复并自证红→绿变异（body 含逐条变异证据）；接班 wb-captain 独立复核全部 diff 与 7 项测试，并在独立服务器 Docker（gt6-modern-builder:java21）复跑门禁：`:core:test` 零失败；`:neoforge:test` 仅 `VisualFamiliesManifestTest` 1 处失败且 pristine main 同容器同样复现（环境继承红）；migration-tools（test + 2 个 verify 任务）失败集与补齐 legacy-reference 子模块后的 pristine main **逐项一致** → 全部继承、非本分支引入。core/attachment 零改动、未动既有断言。等外部独立审查，不自主合并 |
 
+## 2026-09-29 接班 captain issue 维护批次
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Issue #309 无 legacy-reference 子模块时 :migration-tools:test 真实失败 11 个（P0） | wb-captain | agent/captain/issue-309-legacy-guard | DONE 5095bb81e（PR 待开、未合并） | 2026-09-29 | 2026-09-29 | 同日 | 按 owner 复核意见按实际依赖拆分：11 个真读 legacy 源文件的测试加方法级 `LegacyReferenceAvailability.assumePresent()`（VanillaNativeSourceParity 7/9、ReviewedContentGeneratorTest 2/7——仅 generator-over-real-batches 两条、UniversalReviewedGenerationTest、VanillaFixedMachineSourceParityTest）；Food/Foreign/Fuel/MultiTileInline 四个仅比对 tracked JSON 字符串的类不动；D129 加更正块、CI.md 修正 submodules:false 与单条 build 命令两处失真。服务器 Docker 双状态验证（同容器同分支双 clone）：无子模块 296 tests / 0 legacy 失败 / 160 skipped（=149+11，11 个守卫测试全部转 skip，仅剩 pristine main 自带的 MultiTileInlineRecipeAuditTest ledger 漂移已知红）；有子模块同一守卫 18 测试全部真实执行（XML skipped=0）、失败集与 pristine main 逐项一致（10 个）。不自主合并 |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
