@@ -129,6 +129,12 @@ public final class Gt6BlockEntities {
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof AutoToolBlock).toList()), null
         ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.BatteryBoxBlockEntity>> BATTERY_BOX =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("battery_box", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.BatteryBoxBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.BatteryBoxBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolCoinBlockEntity>> TOOL_COIN =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_coin", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.ToolCoinBlockEntity::new,

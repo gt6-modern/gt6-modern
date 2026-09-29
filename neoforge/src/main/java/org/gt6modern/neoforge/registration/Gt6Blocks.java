@@ -29,6 +29,7 @@ import org.gt6modern.neoforge.machine.ToolAnvilBlock;
 import org.gt6modern.neoforge.machine.ToolCraftingTableBlock;
 import org.gt6modern.neoforge.machine.ToolSmelteryBlock;
 import org.gt6modern.neoforge.machine.AutoToolBlock;
+import org.gt6modern.neoforge.machine.BatteryBoxBlock;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.CeramicJugBlock;
@@ -585,6 +586,11 @@ public final class Gt6Blocks {
                             .sound(SoundType.METAL),
                         entry
                     ) : entry.family() == MachineFamily.AUTOTOOL ? new AutoToolBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
+                ) : (entry.legacyClass().equals("MultiTileEntityBatteryBox")
+                    || entry.legacyClass().equals("MultiTileEntityBatteryBoxLarge")) ? new BatteryBoxBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry

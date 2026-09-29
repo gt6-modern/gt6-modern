@@ -75,6 +75,13 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.TOOL_SMELTERY.get(), ToolSmelteryBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.AUTO_TOOL.get(), AutoToolBlockEntity::nativeEnergyHandler);
+        // P12-E06 S3: the dedicated battery box BE owns its front-only emission and
+        // battery-slot handlers; the family-wide registration above keeps serving the
+        // remaining battery_box catalog identities (BatteryEU8 etc.).
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::itemHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
