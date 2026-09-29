@@ -216,6 +216,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             solar = isElectricSolarPanel(entry)
                 ? new SolarPanelState(expectedSolarOutput(entry)) : null;
         }
+        // P12-E02 S2: wire the shared visual state to the non-processing families, so their
+        // `active` (overlay_active) variants are reachable; processing machines keep the phase
+        // projection in computeVisualState(). A solar panel is active while its runtime reports
+        // generation, an energy machine while it holds produced energy.
+        if (solar != null) {
+            setVisualStateSource(() -> solar.snapshot().active()
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
+        } else if (basicProcessing == null) {
+            setVisualStateSource(() -> buffer.storedUnits() > 0
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
+        }
         // P12-E09 S3: machines with a mapped structure (coke oven first) run periodic rechecks.
         this.multiblockController = MultiblockMachineStructures.forEntry(entry)
             .map(definition -> new MultiblockControllerRuntime(definition, this::setChanged))
