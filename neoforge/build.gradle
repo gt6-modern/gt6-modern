@@ -360,3 +360,9 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 21
 }
+
+// Bulk asset/resource carriers push the neoforge jar past the classic 65535-entry zip limit;
+// zip64 lifts that ceiling without changing archive contents.
+tasks.withType(Jar).configureEach {
+    zip64 = true
+}
