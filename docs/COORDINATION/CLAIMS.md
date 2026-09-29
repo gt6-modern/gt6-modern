@@ -63,6 +63,8 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Issue #319 census 守卫按裸文件名匹配可被同名副本蒙混——改按模型解析的目标路径校验 + 同名歧义 fail-closed | wb-captain | agent/captain/issue-319-census-path-resolution | DONE d2677d669（[PR #338](https://github.com/gt6-modern/gt6-modern/pull/338) OPEN Ready、未合并） | 2026-09-29 | 2026-09-29 | 同日 | Stage 2 A 模型驱动解析落地：resolveModelTextureRefs 沿 blockstate→gt6modern 模型（含 _variant_ 集——asphalt 经 16 个 variant 解析、gt6modern parent 链；minecraft parent 终止）解析精确 gt6modern:block/ 纹理路径，解析失败 fail-closed 无名字搜索回退；verifyExactTextureSha/verifyExactByteIdentity 验证精确文件（替换「任一同名副本匹配即过」）；describeUnresolvableDestination 按 Stage 1 列同名候选（ambiguous destination）。census/provenance 数据零改动、守卫只收紧。真数据反证（Docker builder）：改坏 material/metallic/smooth.png → 守卫红且消息精确命中 line 190 form_stone_polished + SHA 8C7B2100（issue 点名行，旧守卫该场景假绿）；改坏无关副本 legacy/stone_hosts/gt.stone.andesite/smooth.png → 守卫绿；实验后资产已恢复。验收 2/3（歧义列候选、缺失不掩盖）由 VanillaCensusTextureResolutionTest 7 条钉死（含 37 行真实锚定）。Stage 2 B（账本列携带路径）不需要——全部行模型链可解析。服务器 data 包全量：除 VisualFamiliesManifestTest（pristine main 同容器继承红）外 32 类全绿；守卫 3/0/1skip（无 submodule）+ 7/0/0。一轮仅测试修正（parent 链 fixture 断言改集合语义 d2677d669）。不自主合并 |
 
+| Issue #325 GameTest 全服存量红 + ToolAutomaticLifecycleGameTests:89 NPE 崩运行 + 无基线无门禁 | wb-captain | agent/captain/issue-325-gametest-baseline-npe | ACTIVE | 2026-09-29 | — | — | 本单只做 issue 可自主的 2/3 两项：修 saved() NPE 使全服确定性产出汇总行 + 机读已知红基线入库；逐条定性在回帖给证据清单，CI 门禁决策留 owner。先在 main 上服务器复现拿完整堆栈与红名单 |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
