@@ -30,8 +30,9 @@ import org.junit.jupiter.api.Test;
  * key shipped while every real dedicated server logged
  * {@code No key conditions in MapLike[...]} and silently dropped the behavior.
  *
- * <p>This guard decodes <em>every</em> {@code data/*/loot_modifiers/*.json}
- * resource through the production {@link Gt6Loot#serializers()} registry
+ * <p>This guard decodes every modifier JSON under the data resource roots
+ * ({@code data/<ns>/loot_modifiers/<name>.json})
+ * through the production {@link Gt6Loot#serializers()} registry
  * snapshot (same codecs the DeferredRegister installs), and cross-checks the
  * NeoForge registry file so an unregistered or misspelled modifier fails the
  * unit gate instead of a live server.</p>
