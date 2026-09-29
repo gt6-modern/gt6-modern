@@ -37,7 +37,8 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
         fluidInputs = List.copyOf(fluidInputs);
         fluidOutputs = List.copyOf(fluidOutputs);
         outputChances = outputChances == null
-            ? java.util.Collections.nCopies(itemOutputs.size(), 10_000) : compactChances(outputChances);
+            ? java.util.Collections.nCopies(itemOutputs.size(), 10_000)
+            : compactChances(normalizeChances(outputChances));
         if (itemInputs.isEmpty() && fluidInputs.isEmpty()) {
             throw new IllegalArgumentException("Recipe needs at least one input or template");
         }
@@ -70,6 +71,24 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
             if (chances.get(index).intValue() != first) return List.copyOf(chances);
         }
         return uniformChances(size, first);
+    }
+
+    /**
+     * Legacy contract ({@link ProcessingRecipe#outputChanceBasisPoints}): a stored
+     * {@link ProcessingRecipe#UNSET_CHANCE} is an unset chance and means a guaranteed
+     * output. This model normalizes it at construction so the planner's roll path
+     * can never observe it — a raw 0 there would mean the opposite semantic
+     * (never produce), and a legacy recipe converted via
+     * {@code UniversalProcessingRecipeManager} would silently lose its outputs.
+     */
+    private static List<Integer> normalizeChances(List<Integer> chances) {
+        if (chances.stream().noneMatch(chance -> chance == ProcessingRecipe.UNSET_CHANCE)) {
+            return chances;
+        }
+        return chances.stream()
+            .map(chance -> chance == ProcessingRecipe.UNSET_CHANCE
+                ? ProcessingRecipe.FULL_CHANCE : chance)
+            .toList();
     }
 
     /** Shared backing instances for the uniform chance lists catalog expansion repeats. */

@@ -47,6 +47,36 @@ class UniversalProcessingPlannerTest {
         assertEquals(recipe.itemOutputs().getFirst().componentPatch(),plan.pendingItems().getFirst().componentPatch());
     }
 
+    @Test void universalZeroChanceNormalizesToLegacyGuaranteedSemantics() {
+        // Legacy ProcessingRecipe#outputChanceBasisPoints treats a stored 0 as an
+        // unset chance (guaranteed output, see ProcessingRecipeTest
+        // #unsetChanceBehavesAsGuaranteedLikeLegacy). The universal model must
+        // share that semantic at construction, otherwise a converted recipe
+        // silently produces nothing (issue #311).
+        var recipe=recipe(List.of(new RecipeIngredient(new RecipeItemSelector.Item(APPLE,Map.of()),1)),0);
+        assertEquals(List.of(10000),recipe.outputChances());
+        var mixed=new UniversalProcessingRecipe(recipe.id(),MAP,recipe.itemInputs(),
+            recipe.itemOutputs(),List.of(0,5000),recipe.fluidInputs(),recipe.fluidOutputs(),
+            recipe.durationTicks(),recipe.energy(),recipe.specialValue(),recipe.flags());
+        assertEquals(List.of(10000,5000),mixed.outputChances(),
+            "only the unset 0 normalizes; explicit chances stay untouched");
+    }
+
+    @Test void normalizedZeroChanceOutputSurvivesAnAllMissRoll() {
+        // Roll provider always returns 9999 (a guaranteed miss for any real roll):
+        // a normalized unset 0-chance output must bypass the roll path entirely,
+        // be produced in full and consume no roll, exactly like the legacy
+        // unset-chance semantic. Before the #311 normalization this plan
+        // produced nothing because roll < 0 was always false.
+        var recipe=recipe(List.of(new RecipeIngredient(new RecipeItemSelector.Item(APPLE,Map.of()),1)),0);
+        var rolls=new AtomicInteger();
+        var plan=UniversalProcessingPlanner.plan(config(false,10000),recipe,
+            List.of(stack(APPLE,2,Set.of())),List.of(new FluidVolume(WATER,100)),2,
+            bound->{rolls.getAndIncrement();return 9999;}).orElseThrow();
+        assertEquals(0,rolls.get(),"a guaranteed output must not consume any roll");
+        assertEquals(4,plan.pendingItems().getFirst().itemCount());
+    }
+
     @Test void parallelDurationEfficiencyAndInsufficientFluidAreNotBypassed() {
         var recipe=recipe(List.of(new RecipeIngredient(new RecipeItemSelector.Item(APPLE,Map.of()),1)),10000);
         var items=List.of(stack(APPLE,8,Set.of()));
