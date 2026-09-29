@@ -142,9 +142,10 @@ class GlobalLootModifierDecodeTest {
         // resource's "type" selects the serializer that must decode it.
         Map<ResourceLocation, ResourceLocation> idToType = new LinkedHashMap<>();
         for (Path path : resources) {
+            String fileName = path.getFileName().toString();
             ResourceLocation id = ResourceLocation.parse(
                 path.getParent().getParent().getFileName().toString()
-                    + ":" + Files.getNameWithoutExtension(path.toString()));
+                    + ":" + fileName.substring(0, fileName.length() - ".json".length()));
             ResourceLocation type = ResourceLocation.parse(readModifier(path).get("type").getAsString());
             idToType.put(id, type);
         }
