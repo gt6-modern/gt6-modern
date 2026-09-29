@@ -23,12 +23,14 @@ public final class FoodMaterialItems {
     private FoodMaterialItems() {}
 
     public static Optional<RecipeItemStack> resolve(MaterialId material, String form, long count) {
+        // Overrides are keyed by the caller's dialect; check before translating (#312).
         String vanilla = OVERRIDES.get(material.toString().replace("gt6modern:", "") + "/" + form);
         if (vanilla != null) return Optional.of(new RecipeItemStack(NamespacedId.parse("minecraft:" + vanilla),
             count, Set.of(), Map.of(), RecipeComponentPatch.EMPTY, Optional.empty()));
-        if (!CONTENT.supports(material, form)) return Optional.empty();
+        String contentForm = org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(form);
+        if (!CONTENT.supports(material, contentForm)) return Optional.empty();
         var identity = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
-        return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + form), count,
+        return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + contentForm), count,
             Set.of(), identity, new RecipeComponentPatch(identity, Set.of()), Optional.empty()));
     }
 
