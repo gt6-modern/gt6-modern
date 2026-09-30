@@ -84,6 +84,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-10-01 P12-E02 S9 形成态位布局契约与两条 codec 一致性
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S9 处理 `[review][M9] #291`：钉住 `MultiblockFormedState` 的位布局（现无任何断言锁定位移）+ 锁定 `formed_v1`/`v1` 两条 codec 语义一致 + 测量并记录 `mode` 31 位溢出行为 | dsh-captain | agent/captain/e02-formed-state-codec | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S9-FORMED-STATE-CODEC-2026-10-01.md。复核口径：两者**都带版本**（`formed_v1`/`v1`），「无版本」表述过强 → 本片**不引入版本框架**，只**钉住现状 + 记录**。**不改序列化行为**；发现真兼容性问题则停下报告。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-10-01 P12-E02 S8 transport 两条 lane 的合一评估
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
