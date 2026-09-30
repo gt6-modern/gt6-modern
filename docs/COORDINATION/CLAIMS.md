@@ -83,6 +83,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-09-30 P12-E02 S5 每 tick 预算重置的责任与回归锁定
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S5 处理 `[review][M7] #289`：把「宿主每 tick 调用 beginTick」从口头约定变成可证伪回归 + 补调用方契约 javadoc | dsh-captain | agent/captain/e02-tick-budget-reset | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S5-TICK-BUDGET-RESET-2026-09-30.md。**复核已纠正原题**：`beginTick` 存在，唯一生产调用点是 CatalogTransportBlockEntity:105；本片**不是**补功能，而是锁「漏调会让每 tick 上限被静默绕过」这一风险。默认只加测试+注释，发现真缺口则停下报告。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-30 P12-E02 S4 form 键单一权威补全
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
