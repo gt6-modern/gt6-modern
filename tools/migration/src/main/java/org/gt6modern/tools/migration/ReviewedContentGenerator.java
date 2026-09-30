@@ -656,8 +656,8 @@ public final class ReviewedContentGenerator {
                 );
             }
         }
-        validateFluidVolumes(recipe.fluidInputs(), recipe.modernId());
-        validateFluidVolumes(recipe.fluidOutputs(), recipe.modernId());
+        validateFluidVolumes(recipe.fluidInputs(), recipe.modernId(), false);
+        validateFluidVolumes(recipe.fluidOutputs(), recipe.modernId(), false);
         if (recipe.fluidInputs().isEmpty() && recipe.fluidOutputs().isEmpty()) {
             throw new IllegalArgumentException(
                 "Generalized recipe must declare at least one fluid side: " + recipe.modernId()
@@ -712,8 +712,8 @@ public final class ReviewedContentGenerator {
                 "Fluid recipe must declare input and output fluids: " + recipe.modernId()
             );
         }
-        validateFluidVolumes(recipe.fluidInputs(), recipe.modernId());
-        validateFluidVolumes(recipe.fluidOutputs(), recipe.modernId());
+        validateFluidVolumes(recipe.fluidInputs(), recipe.modernId(), false);
+        validateFluidVolumes(recipe.fluidOutputs(), recipe.modernId(), false);
     }
 
     /**
@@ -762,24 +762,26 @@ public final class ReviewedContentGenerator {
             );
         }
         if (hasFluidInput) {
-            validateFluidVolumes(List.of(entry.safeInputFluid()), entry.modernId());
+            validateFluidVolumes(List.of(entry.safeInputFluid()), entry.modernId(), true);
         }
         if (entry.safeFluidOutputs().size() > 2 || entry.safeItemOutputs().size() > 2) {
             throw new IllegalArgumentException(
                 "Fuel entry exceeds the two-output fluidized-bed shape: " + entry.modernId()
             );
         }
-        validateFluidVolumes(entry.safeFluidOutputs(), entry.modernId());
+        validateFluidVolumes(entry.safeFluidOutputs(), entry.modernId(), true);
     }
 
-    private static void validateFluidVolumes(List<FluidVolumeDef> volumes, String modernId) {
+    private static void validateFluidVolumes(List<FluidVolumeDef> volumes, String modernId,
+            boolean fuelLane) {
         Set<String> seen = new HashSet<>();
         for (FluidVolumeDef volume : volumes) {
-            // P12-F06: minecraft:lava joins minecraft:water as an allowed native
-            // identity (FM.Hot lava row, Loader_Fuels L192).
-            if (!FLUID_ID.matcher(volume.fluid()).matches()
-                && !(volume.fluid().startsWith("minecraft:")
-                    && Set.of("water", "lava").contains(volume.fluid().substring("minecraft:".length())))) {
+            // P12-F06: the fuel lane allows minecraft:water and minecraft:lava
+            // as native identities (FM.Hot lava row, Loader_Fuels L192); the
+            // recipe lanes stay strictly gt6modern.
+            boolean allowedNative = fuelLane && volume.fluid().startsWith("minecraft:")
+                && Set.of("water", "lava").contains(volume.fluid().substring("minecraft:".length()));
+            if (!FLUID_ID.matcher(volume.fluid()).matches() && !allowedNative) {
                 throw new IllegalArgumentException(
                     "Fluid id must be a gt6modern identity or an allowed native identity: "
                         + volume.fluid()
