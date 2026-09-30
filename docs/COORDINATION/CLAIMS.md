@@ -83,6 +83,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-10-01 P12-E02 S8 transport 两条 lane 的合一评估
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S8 处理 `[review][M6] #288` + `#315`（复核建议两者一起规划）：先量化 `CatalogTransportBlock` 与 `BrassItemPipeBlock`/`BronzeFluidPipeBlock` 的真实 delta，安全才做最小收敛，不安全则记录有意并存 | dsh-captain | agent/captain/e02-transport-lanes | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S8-TRANSPORT-LANES-2026-10-01.md。**复核预先警告「直接落到 CatalogTransportBlock 不是已证明安全的替换方案」**，故顺序为「先度量 → 判据 → 才动手」，且『不合一』是合法结论。硬约束：注册 id/blockstate/lang 逐项不变、不得动 S5 刚锁的每 tick 预算契约。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-30 P12-E02 S7 双目录体系的方向性交叉校验
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
