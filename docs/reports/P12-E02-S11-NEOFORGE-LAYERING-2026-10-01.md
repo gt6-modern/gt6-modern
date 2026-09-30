@@ -8,7 +8,7 @@
 
 ## 0. 现状（已在 main 实测）
 
-`neoforge/src/main/java` 共 **645** 个 java 文件，其中**不 import `net.minecraft` / `net.neoforged`** 的有 **44** 个（与 issue 的 43 相差 1，属正常漂移）。
+`neoforge/src/main/java` 共 **645** 个 java 文件，其中**不 import `net.minecraft` / `net.neoforged`** 的有 **43** 个。
 
 **抽查已证明复核的警告成立**（这 44 个里既有真候选、也有按角色属平台层的）：
 | 类 | 直接 import | 角色判定 |
@@ -19,6 +19,8 @@
 | `energy/Gt6EnergyHandler` | 仅 `core.energy.*` | **平台边界**：capability seam（接口本身是平台契约） |
 
 ⇒ **不能按「无 MC import」批量搬迁**。
+
+> **口径注（实施时更正）**：切片初稿写 44，**实为 43**。lead 初测之所以多算 1，是因为用了**行首锚定**的正则 `^\s*import\s+net\.minecraft`，而 `machine/ThermosBlock.java` 把 **19 条 `net.minecraft` import 挤在同一行**，于是被误判为「无 MC 依赖」。改用「整文件任意位置出现 `net.minecraft`/`net.neoforged`」复算 = 40（不含字样），与 43 的分母自洽。**教训同 S4：核验口径本身也会带盲区，必须用独立口径复算。**
 
 ## 1. 交付顺序（**先分类、后决策、最后才动手**）
 
