@@ -7,7 +7,7 @@
 
 ## 0. 现状（已在 main 实测）
 
-`core/.../multiblock/MultiblockFormedState.java`（**34 行**）是一个 `record(boolean formed, int design, int mode)`，用**位打包**成一个 `long`：
+`core/.../multiblock/MultiblockFormedState.java`（实现实测 **41 行**）是一个 `record(boolean formed, int design, int mode)`，用**位打包**成一个 `long`：
 
 - `:28` `packed()`；`:32-35` `unpack(long)`：
   ```java
@@ -28,7 +28,7 @@
 **真实缺口（本片要处理的）**：
 1. **位布局未被任何东西钉住**：现有 `MultiblockFormedStateTest` 只做**往返**（`unpack(packed()) == 原值`）与几个构造校验；**没有任何断言锁定「bit0=formed / bit1..32=design / bit33..63=mode」这一布局**。⇒ 将来有人调整 `packed()`/`unpack()` 的位移，**旧存档会被静默重新解释**（往返测试仍然全绿）。
 2. **两条 codec 的键名不同、且无人校验它们一致**：两条路径各自往返都能过，但**若其中一条改了键名或语义，另一条不会失败**——今天没有任何测试断言「同一状态经两条路径序列化后语义一致」。
-3. **范围不对称未记录**：`design` 32 位、`mode` **31 位**（`>>> 33` + `0x7FFFFFFF`），而 `record` 的紧凑构造器只拒绝负数（`:17`）。⇒ `mode` 的理论上限是 `Integer.MAX_VALUE` 但打包只有 31 位，超出部分会被**静默截断**（`& 0x7FFFFFFF` 会丢最高位）。
+3. ~~范围不对称未记录~~ **实施时实测推翻**：紧凑构造器只拒负数 ⇒ 可接受域 = `0..2³¹−1`，**恰好 31 位**，而字段正是 31 位（bit33..63）⇒ **不存在可被截断的合法值**，即本条假设**不成立**（已由实现者实测确认，并改为把「为何不可能截断」钉进 javadoc 与断言）。真实缺口只有上面第 1、2 条。
 
 ## 1. 交付（最小、可证伪）
 
