@@ -125,9 +125,12 @@ class FuelResolutionLedgerTest {
         assertEquals(SOURCE, resolution.get("sourcePath").getAsString());
         assertEquals(27, resolution.getAsJsonObject("decisionSummary")
             .get("PHASE_13_COMPAT").getAsInt());
-        // P12-F06 S2: the 81 owned keys resolve to 75 partially-migrated keys
-        // (batch-021 runtime rows) and 6 runtime-honest drops.
+        // P12-F06 S4: the 81 owned keys resolve to 75 migrated keys
+        // (data domain closed by the S2 rows and the S3 consumption
+        // boundary, D162) and 6 runtime-honest drops.
         assertEquals(75, resolution.getAsJsonObject("decisionSummary")
+            .get("MIGRATED").getAsInt());
+        assertEquals(0, resolution.getAsJsonObject("decisionSummary")
             .get("PARTIALLY_MIGRATED").getAsInt());
         assertEquals(6, resolution.getAsJsonObject("decisionSummary")
             .get("INTENTIONAL_DROP").getAsInt());
@@ -151,10 +154,10 @@ class FuelResolutionLedgerTest {
             int line = entry.get("legacyLine").getAsInt();
             ExpectedFuel expected = expectedByLine.get(line);
             if (expected == null) {
-                // P12-F06 S2 rows carry their own ledger tests; the pin here is
+                // P12-F06 rows carry their own ledger tests; the pin here is
                 // that every non-compat entry belongs to the owned keys and
                 // names its follow-up decision.
-                assertEquals("F06-S2", entry.get("decision").getAsString(), "line " + line);
+                assertEquals("F06-S3", entry.get("decision").getAsString(), "line " + line);
                 continue;
             }
             assertTrue(actualLines.add(line), "duplicate resolution line " + line);
@@ -252,11 +255,11 @@ class FuelResolutionLedgerTest {
                 assertEquals("t128-recipes-fuels", entry.get("reviewSource").getAsString());
             }
         }
-        // P12-F06 S2: every owned key carries a runtime resolution; the partial
-        // keys move to MIGRATED when S3 closes the machine-consumption boundary.
+        // P12-F06 S4: every owned key is MIGRATED at the fuel data domain
+        // (D162); the machine lane is recorded in the decision, not here.
         assertEquals(Map.of(
             "PHASE_13_COMPAT", 27,
-            "PARTIALLY_MIGRATED", 75,
+            "MIGRATED", 75,
             "INTENTIONAL_DROP", 6), counts);
         assertEquals(PHASE_13.stream().map(ExpectedFuel::line).collect(java.util.stream.Collectors.toSet()),
             terminalLines);

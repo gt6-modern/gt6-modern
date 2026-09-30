@@ -7,18 +7,19 @@
   "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
   "decisionSummary": {
     "PHASE_13_COMPAT": 27,
-    "PARTIALLY_MIGRATED": 75,
+    "MIGRATED": 75,
     "INTENTIONAL_DROP": 6,
     "UNREVIEWED_BLOCKED": 0
   },
   "blockerSummary": {
-    "resolvedBy": "P12-F06 S2 (batch-021-fuels)",
-    "reviewedSourceEntryCount": 81,
-    "partiallyMigratedSourceEntryCount": 75,
+    "resolvedBy": "P12-F06 S4 (data domain closed by S2 rows + S3 consumption boundary)",
+    "reviewedSourceEntryCount": 75,
+    "migratedSourceEntryCount": 75,
     "intentionalDropSourceEntryCount": 6,
+    "phase13CompatSourceEntryCount": 27,
     "staticFuelRowCount": 120,
     "runtimeHonestDropRowCount": 18,
-    "reason": "P12-F06 S1 landed the fuel runtime (signed-rate FuelEntry/FuelMap, StarterFuelMaps registry); P12-F06 S2 lands the 120 reviewed static rows of batch-021-fuels as GeneratedReviewedFuelEntries. Rows whose legacy addRecipe returns null (FL-alias collisions and output-less rows under aNeedsOutputs) are recorded as runtime-honest drops; both sides have no row. The remaining partial boundary is machine tank/inventory consumption wiring with its GameTest (P12-F06 S3), after which the partial keys move to MIGRATED."
+    "reason": "P12-F06 S2 landed the 120 reviewed static rows of batch-021-fuels as GeneratedReviewedFuelEntries (signed rates, positive durations, mB-conserving flows, runtime-honest drops recorded). P12-F06 S3 landed the solid consumption boundary (SolidFuels eleven burning materials, SolidBurningBox material-first drive, schema 2 persistence with schema 1 migration). P12-F06 S4 promotes the 75 owned keys to MIGRATED at the data domain; RecipeMap-level fuel consumption is a machine-domain lane (D162), not a data gap."
   },
   "excludedCommentedLegacyLines": [
     214,
@@ -682,976 +683,1126 @@
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-109-c19-addrecipe0-3eeda0e9f35556c2",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 4 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 4 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 4 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 109
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-57-c19-addrecipe0-1bd31db239cc67ae",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 57
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-101-c19-addrecipe0-ae34bccdbce8e6e9",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 2 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 2 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 2 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 101
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-114-c19-addrecipe0-beccb8a6d86369a0",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 114
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-105-c19-addrecipe0-fe5bdc99b78398c7",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 105
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-122-c19-addrecipe0-ca63c05169556624",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 122
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-53-c19-addrecipe0-d69957c0793fd543",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 53
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-179-c19-addrecipe0-ec03a07e5af3f87f",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 179
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-55-c19-addrecipe0-3e4664a07697cc7d",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 55
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-52-c19-addrecipe0-c4e0df07c6725ca3",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 52
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-154-c19-addrecipe0-282acc8fe5f09075",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 154
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-90-c19-addrecipe0-f75f5186ccb6ade7",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 90
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-185-c19-addrecipe0-461841b1d9618929",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 185
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-62-c19-addrecipe0-4d908d4383e5f5cb",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 62
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-94-c19-addrecipe0-db40b06b002580c0",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 94
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-160-c19-addrecipe0-abcbe734c3c27c5e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 160
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-45-c19-addrecipe0-f2be4eb68a8bf3bf",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 45
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-59-c19-addrecipe0-7af3f537d54a2149",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 59
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-152-c19-addrecipe0-4dafa9e49d6ff516",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 152
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-54-c19-addrecipe0-28e79eab62c4a9fd",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 54
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-82-c19-addrecipe0-f1fdbe0a89c17fde",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 82
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-58-c19-addrecipe0-6bbf57e39ca71294",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 58
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-46-c19-addrecipe0-c9592adf89316e59",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 46
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-47-c19-addrecipe0-05c8de5d7b297aea",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 47
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-49-c19-addrecipe0-d37b12485286f7fd",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 49
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-48-c19-addrecipe0-841095140f9ef51e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 48
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-159-c19-addrecipe0-a1f7fe81b4c91024",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 159
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-97-c19-addrecipe0-1cccc875b01ce4b2",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 97
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-56-c19-addrecipe0-338919018f4852ba",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 56
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-50-c19-addrecipe0-476710020b94bd39",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 50
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-86-c19-addrecipe0-069b8cc2a00c0644",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 86
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-118-c19-addrecipe0-e325413f8c562ed0",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 3 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 3 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 3 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 118
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-182-c19-addrecipe0-92664b416a58d6fa",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 182
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-188-c19-addrecipe0-c0b28a693f5eb195",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 188
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-61-c19-addrecipe0-f6cb3bd72cedc89a",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 61
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-51-c19-addrecipe0-b1cbada7aeaada16",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 51
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-60-c19-addrecipe0-b9b76f7d254b5d72",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 60
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-156-c19-addrecipe0-84fa893e48fc9c33",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 156
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-63-c19-addrecipe0-0f3bd16353456030",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 63
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-110-c19-addrecipe0-0d8e5af86aad7101",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 4 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 4 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 4 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 110
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-102-c19-addrecipe0-8ecc0f2e8bf430b4",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 2 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 2 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 2 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 102
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-115-c19-addrecipe0-0531055363255373",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 115
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-106-c19-addrecipe0-c8dbd426419b923d",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 106
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-123-c19-addrecipe0-82f6d072a635d9db",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 123
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-91-c19-addrecipe0-cbd898c0182f5f17",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 91
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-95-c19-addrecipe0-2387039a4343c836",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 95
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-83-c19-addrecipe0-f423878ce6d94bfe",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 83
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-98-c19-addrecipe0-268fd01ba3893ffa",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 98
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-87-c19-addrecipe0-c7d8cd25a72ec6d5",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 87
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-119-c19-addrecipe0-09a880b9375efa5a",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 3 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 3 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 3 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 119
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 10 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 38
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 10 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 39
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 10 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 40
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 7 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 7 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. Runtime-honest inner drops within this call site: [L41 coal_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L41 lignite_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L41 pet_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 7 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. Runtime-honest inner drops within this call site: [L41 coal_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L41 lignite_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L41 pet_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 41
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-180-c19-addrecipe0-730e514d2a3b6065",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 180
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-155-c19-addrecipe0-e4a6ff1dca78dd1c",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 155
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-186-c19-addrecipe0-ad4dc14e2b764c4b",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 186
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-162-c19-addrecipe0-0206c483028feb81",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 162
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-153-c19-addrecipe0-31b1302fcbc1386e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 153
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-161-c19-addrecipe0-86b818e67822e79d",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 161
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-183-c19-addrecipe0-bf512eafd4f376ca",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 183
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-189-c19-addrecipe0-64b54daabcb04f2e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 189
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-157-c19-addrecipe0-19793a3f35bb92bf",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 157
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-209-c19-addrecipe0-2788df336e2039c8",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 209
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-206-c19-addrecipe0-2b7fc90b0197db0a",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 206
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-210-c19-addrecipe0-e5444b188602325f",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 210
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-211-c19-addrecipe0-e646bb275f71cef5",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 211
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-204-c19-addrecipe0-9a3fb79c5b06d21e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 204
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-205-c19-addrecipe0-167fb25753feb420",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 205
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-207-c19-addrecipe0-c4e2b34e28e5c29e",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 207
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-208-c19-addrecipe0-a789658befdea736",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 208
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-203-c19-addrecipe0-d3cb56a5555d5056",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 203
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-192-c19-addrecipe0-20d99f454da8e727",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 192
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-201-c19-addrecipe0-72c725c3e8d0b1e3",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 201
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-213-c19-addrecipe0-b43eed0819dacec3",
-      "resolution": "PARTIALLY_MIGRATED",
+      "resolution": "MIGRATED",
       "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (turbine: 1 row(s))",
-      "decision": "F06-S2",
-      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (turbine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "decision": "F06-S3",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (turbine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. P12-F06 S3 closed the consumption boundary: SolidFuels pins the eleven legacy burning materials (MT.java L1521-1531, mFurnaceBurnTime = TICKS_PER_SMELT * N) with per-item heat anchored to the accepted M1 coal row (30,000 heat for 1,600 ticks, linear scaling), and SolidBurningBox consumes them material-first (snapshot schema 2, opaque fuelForm tag, row-derived ash shapes, schema 1 NBT migration). SurvivalSteamRuntime recognizes vanilla coal/charcoal and any reviewed material-form stack. RecipeMap-level consumption of the fuel-value rows belongs to the future machine-domain slices (D162); the fuel data domain itself is closed.",
       "testEvidence": [
         "FuelMapTest",
         "FuelReviewedBatchLedgerTest",
-        "FuelResolutionLedgerTest"
+        "FuelResolutionLedgerTest",
+        "SurvivalSteamTest",
+        "SurvivalSteamRuntimeTest"
       ],
       "legacyLine": 213
     },
