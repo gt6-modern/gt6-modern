@@ -157,7 +157,7 @@ class ReviewedContentGeneratorTest {
         assertEquals(100, translationDiff.get("preservedExistingZhCount").getAsInt());
         assertEquals(0, translationDiff.get("collisionCount").getAsInt());
         assertTrue(first.files().get(
-            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+            "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"tungsten\")"));
         // T127G tasks 4 and 6 (D089/D092): reviewed extraTags grant ORE_FORMS to
         // the nine vein/small-ore bulk metals (silver/lead/neodymium/palladium/
@@ -165,7 +165,7 @@ class ReviewedContentGeneratorTest {
         // required metal triple; W-END (D122) adds platinum for the End
         // small-ore primary family.
         String bulkJava = first.files().get(
-            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+            "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         );
         assertTrue(bulkJava.contains("MaterialTags.ORE_FORMS"));
         assertTrue(bulkJava.contains("MaterialId.gt6Modern(\"silver\"),"));
@@ -297,7 +297,7 @@ class ReviewedContentGeneratorTest {
         assertEquals(40, manifest.get("materialCount").getAsInt());
         assertEquals(200, manifest.get("formVariantCount").getAsInt());
         assertTrue(generated.files().get(
-            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+            "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"test_tungsten\")"));
     }
 
