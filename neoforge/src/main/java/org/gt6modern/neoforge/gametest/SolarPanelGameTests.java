@@ -42,6 +42,9 @@ public final class SolarPanelGameTests {
         BlockPos front = solarPos.north();
         BlockPos rear = solarPos.south();
         helper.getLevel().setDayTime(1_000);
+        // The generated amount divides by eight in rain, and the shared test world's
+        // weather is nondeterministic; pin clear sky or the fixture flakes per run.
+        helper.getLevel().setRainLevel(0.0F);
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         helper.setBlock(rear, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
@@ -81,6 +84,9 @@ public final class SolarPanelGameTests {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos wrongSide = solarPos.south();
         helper.getLevel().setDayTime(1_000);
+        // The generated amount divides by eight in rain, and the shared test world's
+        // weather is nondeterministic; pin clear sky or the fixture flakes per run.
+        helper.getLevel().setRainLevel(0.0F);
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         helper.setBlock(wrongSide, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
