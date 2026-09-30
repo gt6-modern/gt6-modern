@@ -84,6 +84,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-10-01 P12-E02 S10 SHA-256 站点的输入契约分类与有条件收敛
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S10 处理 `[review][H3] #279`：先按**输入契约**（原始字节 / Git blob / 字符串 / 规范化文本）分类全部 42 处 SHA-256 站点，仅对**被证明同契约**的组成组提取具名 helper，且**摘要值必须逐字节不变**；契约不同不得合并 | dsh-captain | agent/captain/e02-digest-contracts | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S10-DIGEST-CONTRACTS-2026-10-01.md。复核已警告「**相同算法不代表相同输入契约**」（CRLF/LF、编码、十六进制格式、异常上下文都会影响审计证据），且本会话已有 #205-F1 实证（清单记录工作区 CRLF 副本而非已提交 blob）。**「不收敛」是合法结论**；发现契约与用途不符则停下报告。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-10-01 P12-E02 S9 形成态位布局契约与两条 codec 一致性
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
