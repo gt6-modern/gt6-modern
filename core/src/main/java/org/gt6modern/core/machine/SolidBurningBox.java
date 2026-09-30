@@ -65,9 +65,12 @@ public final class SolidBurningBox {
     }
     public int extractAsh(int amount, boolean simulate) {
         int result = Math.min(Math.max(0, amount), state.ashCount);
-        if (!simulate) state = new Snapshot(2, state.fuelMaterial, state.fuelForm, state.fuelCount,
-            state.ashMaterial, state.ashCount - result, state.pendingMaterial, state.pendingAsh,
-            state.heat, state.burning);
+        if (!simulate) {
+            String ashMaterial = result == state.ashCount ? null : state.ashMaterial;
+            state = new Snapshot(2, state.fuelMaterial, state.fuelForm, state.fuelCount,
+                ashMaterial, state.ashCount - result, state.pendingMaterial, state.pendingAsh,
+                state.heat, state.burning);
+        }
         return result;
     }
     public int extractFuel(int amount, boolean simulate) {

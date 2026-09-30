@@ -99,6 +99,9 @@ class FuelReviewedBatchLedgerTest {
         Set<String> dropKeys = new HashSet<>();
         batch.getAsJsonArray("runtimeHonestDrops").forEach(element ->
             dropKeys.add(element.getAsJsonObject().get("sourceEntryKey").getAsString()));
+        // A key that also contributed surviving rows stays PARTIALLY_MIGRATED;
+        // its inner drops are provenance details inside that key's entry.
+        dropKeys.removeAll(rowKeys);
         assertEquals(6, dropKeys.size());
         dropKeys.forEach(key -> assertTrue(inventory.contains(key), key));
 
