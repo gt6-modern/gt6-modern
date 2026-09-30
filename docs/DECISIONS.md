@@ -629,3 +629,23 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 **Known divergences, recorded not fixed.** `registry ⊆ MaterialCatalog` does **not** hold, by design: three registry materials use modern chemical or element names while the catalog keeps the legacy identity — `calcium_carbonate` (catalog: `calcite`, see `CalciumSilicaMaterials:48-50`), `manganese_dioxide` (catalog: `manganese`), and `osmium` (catalog: `osmium_elemental`). Nothing currently records that mapping. Separately, `forms/dust` (3 of 229), `forms/ingot` (2 of 35) and the `forms/ore_processing` tag (28 of 28 — the tag does not denote a single same-named form path, this slice's own reading was wrong) were measured as unsupported; they are **not** asserted, not allow-listed, and not fixed here, because changing catalog content is a content decision outside a cross-check slice. They are tracked in a follow-up issue.
 
 **Links.** Issue #283; slice spec `docs/reports/P12-E02-S7-CATALOG-CROSSCHECK-2026-09-30.md`; branch `agent/captain/e02-catalog-crosscheck`.
+
+### D159 — The transport catalog lane and the two named pipe lanes stay separate; unification requires proving five behaviours first
+
+**Context.** `[review][M6] #288` and the largest clone pair `[review] #315`, planned together as the re-review advised. Three sibling `BaseEntityBlock` subclasses share a thirteen-method surface with **no common base**: the table-driven `CatalogTransportBlock` (157 lines, behaviour parameterised by `TransportCatalogEntry`) beside two hard-coded lanes, `BrassItemPipeBlock` (274) and `BronzeFluidPipeBlock` (232). The re-review warned that "just move it onto `CatalogTransportBlock`" is **not a proven-safe replacement**.
+
+**Measurement (S8, method-body SHA-1 after whitespace normalisation plus line-by-line reading; equivalence claimed only with hash or verbatim evidence).** Six methods are genuinely equivalent (`createBlockStateDefinition` — all three hash-identical `16929E3CCF84`; `getRenderShape`; `getOcclusionShape`; `isSignalSource`; `useItemOn`; `allowsConnection`, differing only in a parameter name). `codec` differs only in mechanism (`MapCodec.unit(this)` versus `simpleCodec`, forced by the definition-driven constructor). The rest differ semantically, and **five named-lane behaviours have no owner in the catalog lane**:
+
+1. **Capability fallback for connections** — `BrassItemPipeBlock:239-245` falls back to `Capabilities.ItemHandler.BLOCK` and `BronzeFluidPipeBlock:197-203` to `Capabilities.FluidHandler.BLOCK`, so pipes connect to ordinary containers. The catalog lane requires both sides to be `TransportNodeHost` with mutual `canConnectTransport` (`CatalogTransportBlock:130-137`) and has no capability path.
+2. **The bronze steam-engine front exception** (`BronzeFluidPipeBlock:195`).
+3. **Strong signal** — `getDirectSignal` exists in both named lanes and is absent from the catalog lane entirely.
+4. **Brass side-configuration interaction loop** (`BrassItemPipeBlock:98-153`).
+5. **Named-lane geometry** — they call `shape(state)` with hard-coded geometry and today have no `TransportCatalogEntry` at all.
+
+The thirteenth shared point, `refreshConnections`, differs semantically in all three (which is why the textually similar `onPlace`/`neighborChanged` are equivalent only by delegation). The block entities are likewise three different things (191/592/338 lines: generic runtime / item inventory / fluid tank), so unifying blocks would not unify them.
+
+**Decision.** The lanes **deliberately coexist**. Unification is not attempted, and no placeholder abstraction is introduced for it. A future unification must first implement and **prove equivalent** those five behaviours in the catalog lane — above all the connection rules, strong signal and side-configuration interaction — because changing them silently alters accepted transport behaviour (`PARITY_MATRIX` marks fluid transport `TESTED`).
+
+**Locked accepted surface.** Registered ids (`brass_item_pipe`, `bronze_fluid_pipe`), blockstate variant structure (shared `TransportConnectionGeometry`), models/blockstates (id-driven via `TransportConnectionModelProvider`), and lang keys.
+
+**Links.** Issues #288 and #315; slice spec `docs/reports/P12-E02-S8-TRANSPORT-LANES-2026-10-01.md`; no code change was made (branch `agent/captain/e02-transport-lanes` carries only the slice definition).
