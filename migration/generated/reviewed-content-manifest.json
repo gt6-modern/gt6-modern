@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-017-potions-distillery-fermented-conversions+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost",
-  "batchCount": 24,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-017-potions-distillery-fermented-conversions+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost+batch-021-fuels",
+  "batchCount": 25,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -26,7 +26,8 @@
     "batch-018-potions-distillery-glowstone-empower",
     "batch-018-potions-universal",
     "batch-019-potions-distillery-redstone-extend",
-    "batch-020-potions-distillery-gunpowder-boost"
+    "batch-020-potions-distillery-gunpowder-boost",
+    "batch-021-fuels"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
@@ -35,10 +36,11 @@
   "oreProfileCount": 8,
   "fluidRecipeCount": 259,
   "generalizedRecipeCount": 83,
+  "fuelEntryCount": 120,
   "universalRecipeCount": 1073,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "5c6576d38a9d8b2f1284f24665e4784be08bef82e68fd59b75116efa87a11dbd",
+  "payloadDigest": "f9ed0f4052977f169d5d2710b687a412368d8790aabc3835351a517dca0fd701",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],
@@ -61,6 +63,9 @@
     "batch-012-alkali-hydration",
     "batch-013-si-mn-hydration-ca-mg-carbonation",
     "batch-018-food-crops-potions-materials"
+  ],
+  "fuelEntryBatchIds": [
+    "batch-021-fuels"
   ],
   "handlerRuleBatchIds": [
     "batch-014-handler-rules"

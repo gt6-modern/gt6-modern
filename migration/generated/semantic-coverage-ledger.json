@@ -33940,7 +33940,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 101,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 2 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 2 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-102-c19-addrecipe0-8ecc0f2e8bf430b4",
@@ -33949,7 +33958,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 102,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 2 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 2 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-105-c19-addrecipe0-fe5bdc99b78398c7",
@@ -33958,7 +33976,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 105,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-106-c19-addrecipe0-c8dbd426419b923d",
@@ -33967,7 +33994,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 106,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-109-c19-addrecipe0-3eeda0e9f35556c2",
@@ -33976,7 +34012,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 109,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 4 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 4 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-110-c19-addrecipe0-0d8e5af86aad7101",
@@ -33985,7 +34030,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 110,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 4 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 4 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-114-c19-addrecipe0-beccb8a6d86369a0",
@@ -33994,7 +34048,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 114,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-115-c19-addrecipe0-0531055363255373",
@@ -34003,7 +34066,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 115,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-118-c19-addrecipe0-e325413f8c562ed0",
@@ -34012,7 +34084,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 118,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 3 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 3 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-119-c19-addrecipe0-09a880b9375efa5a",
@@ -34021,7 +34102,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 119,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 3 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 3 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-122-c19-addrecipe0-ca63c05169556624",
@@ -34030,7 +34120,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 122,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-123-c19-addrecipe0-82f6d072a635d9db",
@@ -34039,7 +34138,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 123,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-126-c19-addrecipe0-5562bdd77d4f8afe",
@@ -34240,7 +34348,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 152,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-153-c19-addrecipe0-31b1302fcbc1386e",
@@ -34249,7 +34366,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 153,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-154-c19-addrecipe0-282acc8fe5f09075",
@@ -34258,7 +34384,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 154,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-155-c19-addrecipe0-e4a6ff1dca78dd1c",
@@ -34267,7 +34402,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 155,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-156-c19-addrecipe0-84fa893e48fc9c33",
@@ -34276,7 +34420,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 156,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-157-c19-addrecipe0-19793a3f35bb92bf",
@@ -34285,7 +34438,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 157,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-159-c19-addrecipe0-a1f7fe81b4c91024",
@@ -34294,7 +34456,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 159,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-160-c19-addrecipe0-abcbe734c3c27c5e",
@@ -34303,7 +34474,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 160,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-161-c19-addrecipe0-86b818e67822e79d",
@@ -34312,7 +34492,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 161,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-162-c19-addrecipe0-0206c483028feb81",
@@ -34321,7 +34510,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 162,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-164-c19-addrecipe0-04b3f6009a09cbb1",
@@ -34330,7 +34528,15 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 164,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "F06-S2",
+      "evidence": "Legacy addRecipe returns null and the modern fuel map faithfully has no row either (semantic parity is \"both sides absent\"): [L164] naturalgas is a FL alias of gas_natural_gas (FL.java L410); the row duplicates L160 and is rejected by the collision check (Recipe.java L285). Modern side has the single canonical row.",
+      "testEvidence": [
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-165-c19-addrecipe0-c162734fe849087a",
@@ -34339,7 +34545,15 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 165,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "F06-S2",
+      "evidence": "Legacy addRecipe returns null and the modern fuel map faithfully has no row either (semantic parity is \"both sides absent\"): [L165] Same alias duplicate as L164, Gas map.",
+      "testEvidence": [
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-168-c19-addrecipe0-7984f27d0431dec1",
@@ -34348,7 +34562,15 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 168,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "F06-S2",
+      "evidence": "Legacy addRecipe returns null and the modern fuel map faithfully has no row either (semantic parity is \"both sides absent\"): [L168] gas.natural is a FL alias of gas_natural_gas (FL.java L410); the row duplicates L160 and is rejected by the collision check.",
+      "testEvidence": [
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-169-c19-addrecipe0-c95401c00e535e71",
@@ -34357,7 +34579,15 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 169,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "F06-S2",
+      "evidence": "Legacy addRecipe returns null and the modern fuel map faithfully has no row either (semantic parity is \"both sides absent\"): [L169] Same alias duplicate as L168, Gas map.",
+      "testEvidence": [
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-172-c19-addrecipe0-0e5766f372cf24d0",
@@ -34414,7 +34644,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 179,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-180-c19-addrecipe0-730e514d2a3b6065",
@@ -34423,7 +34662,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 180,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-182-c19-addrecipe0-92664b416a58d6fa",
@@ -34432,7 +34680,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 182,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-183-c19-addrecipe0-bf512eafd4f376ca",
@@ -34441,7 +34698,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 183,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-185-c19-addrecipe0-461841b1d9618929",
@@ -34450,7 +34716,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 185,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-186-c19-addrecipe0-ad4dc14e2b764c4b",
@@ -34459,7 +34734,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 186,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-188-c19-addrecipe0-c0b28a693f5eb195",
@@ -34468,7 +34752,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 188,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-189-c19-addrecipe0-64b54daabcb04f2e",
@@ -34477,7 +34770,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 189,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (gas: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (gas; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-191-c19-addrecipe0-e0b8a2da67a9f21f",
@@ -34486,7 +34788,15 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 191,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "F06-S2",
+      "evidence": "Legacy addRecipe returns null and the modern fuel map faithfully has no row either (semantic parity is \"both sides absent\"): [L191] FM.Hot Blaze row has NF output and the map needs outputs (RecipeMap aNeedsOutputs=T, Recipe.java L323): legacy addRecipe returns null, so the modern side faithfully has no row.",
+      "testEvidence": [
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-192-c19-addrecipe0-20d99f454da8e727",
@@ -34495,7 +34805,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 192,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-194-c19-addrecipe0-4cb27588d37a6ecd",
@@ -34568,7 +34887,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 201,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-203-c19-addrecipe0-d3cb56a5555d5056",
@@ -34577,7 +34905,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 203,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-204-c19-addrecipe0-9a3fb79c5b06d21e",
@@ -34586,7 +34923,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 204,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-205-c19-addrecipe0-167fb25753feb420",
@@ -34595,7 +34941,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 205,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-206-c19-addrecipe0-2b7fc90b0197db0a",
@@ -34604,7 +34959,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 206,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-207-c19-addrecipe0-c4e2b34e28e5c29e",
@@ -34613,7 +34977,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 207,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-208-c19-addrecipe0-a789658befdea736",
@@ -34622,7 +34995,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 208,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-209-c19-addrecipe0-2788df336e2039c8",
@@ -34631,7 +35013,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 209,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-210-c19-addrecipe0-e5444b188602325f",
@@ -34640,7 +35031,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 210,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-211-c19-addrecipe0-e646bb275f71cef5",
@@ -34649,7 +35049,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 211,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (hot: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (hot; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-213-c19-addrecipe0-b43eed0819dacec3",
@@ -34658,7 +35067,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 213,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (turbine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (turbine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
@@ -34667,7 +35085,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 38,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 10 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
@@ -34676,7 +35103,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 39,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 10 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
@@ -34685,7 +35121,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 40,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 10 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 10 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
@@ -34694,7 +35139,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 41,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (fluid_bed: 7 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (fluid_bed; 7 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes. Runtime-honest inner drops within this call site: [L41 coal_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L41 lignite_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L41 pet_coke tiny_dust] OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
@@ -34703,7 +35157,15 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 42,
-      "resolution": "UNREVIEWED"
+      "resolution": "INTENTIONAL_DROP",
+      "target": "",
+      "decision": "F06-S2",
+      "evidence": "Legacy addRecipe returns null and the modern fuel map faithfully has no row either (semantic parity is \"both sides absent\"): [L42 charcoal dust_div72] OM.dust(ash amount 1126125) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 coal dust_div72] OM.dust(ash amount 1126125) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 coal_coke dust_div72] OM.dust(ash amount 500500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 anthracite dust_div72] OM.dust(ash amount 2252250) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 prismane dust_div72] OM.dust(ash amount 4504500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 lonsdaleite dust_div72] OM.dust(ash amount 2252250) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 lignite dust_div72] OM.dust(ash amount 1126125) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 lignite_coke dust_div72] OM.dust(ash amount 500500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 pet_coke dust_div72] OM.dust(ash amount 500500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row. [L42 peat dust_div72] OM.dust(ash amount 2252250) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row.",
+      "testEvidence": [
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-45-c19-addrecipe0-f2be4eb68a8bf3bf",
@@ -34712,7 +35174,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 45,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-46-c19-addrecipe0-c9592adf89316e59",
@@ -34721,7 +35192,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 46,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-47-c19-addrecipe0-05c8de5d7b297aea",
@@ -34730,7 +35210,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 47,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-48-c19-addrecipe0-841095140f9ef51e",
@@ -34739,7 +35228,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 48,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-49-c19-addrecipe0-d37b12485286f7fd",
@@ -34748,7 +35246,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 49,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-50-c19-addrecipe0-476710020b94bd39",
@@ -34757,7 +35264,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 50,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-51-c19-addrecipe0-b1cbada7aeaada16",
@@ -34766,7 +35282,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 51,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-52-c19-addrecipe0-c4e0df07c6725ca3",
@@ -34775,7 +35300,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 52,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-53-c19-addrecipe0-d69957c0793fd543",
@@ -34784,7 +35318,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 53,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-54-c19-addrecipe0-28e79eab62c4a9fd",
@@ -34793,7 +35336,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 54,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-55-c19-addrecipe0-3e4664a07697cc7d",
@@ -34802,7 +35354,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 55,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-56-c19-addrecipe0-338919018f4852ba",
@@ -34811,7 +35372,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 56,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-57-c19-addrecipe0-1bd31db239cc67ae",
@@ -34820,7 +35390,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 57,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-58-c19-addrecipe0-6bbf57e39ca71294",
@@ -34829,7 +35408,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 58,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-59-c19-addrecipe0-7af3f537d54a2149",
@@ -34838,7 +35426,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 59,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-60-c19-addrecipe0-b9b76f7d254b5d72",
@@ -34847,7 +35444,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 60,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-61-c19-addrecipe0-f6cb3bd72cedc89a",
@@ -34856,7 +35462,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 61,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-62-c19-addrecipe0-4d908d4383e5f5cb",
@@ -34865,7 +35480,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 62,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-63-c19-addrecipe0-0f3bd16353456030",
@@ -34874,7 +35498,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 63,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-65-c19-addrecipe0-dd5b0bd70f308ed9",
@@ -35011,7 +35644,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 82,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-83-c19-addrecipe0-f423878ce6d94bfe",
@@ -35020,7 +35662,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 83,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-86-c19-addrecipe0-069b8cc2a00c0644",
@@ -35029,7 +35680,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 86,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-87-c19-addrecipe0-c7d8cd25a72ec6d5",
@@ -35038,7 +35698,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 87,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-90-c19-addrecipe0-f75f5186ccb6ade7",
@@ -35047,7 +35716,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 90,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-91-c19-addrecipe0-cbd898c0182f5f17",
@@ -35056,7 +35734,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 91,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-94-c19-addrecipe0-db40b06b002580c0",
@@ -35065,7 +35752,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 94,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-95-c19-addrecipe0-2387039a4343c836",
@@ -35074,7 +35770,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 95,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-97-c19-addrecipe0-1cccc875b01ce4b2",
@@ -35083,7 +35788,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 97,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (burn: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (burn; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-98-c19-addrecipe0-268fd01ba3893ffa",
@@ -35092,7 +35806,16 @@
       "kind": "recipe-registration-call",
       "sourcePath": "src/main/java/gregtech/loaders/b/Loader_Fuels.java",
       "sourceLine": 98,
-      "resolution": "UNREVIEWED"
+      "resolution": "PARTIALLY_MIGRATED",
+      "target": "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java (engine: 1 row(s))",
+      "decision": "F06-S2",
+      "evidence": "Runtime rows land in migration/reviewed/batch-021-fuels.json (engine; 1 row(s) with the signed legacy rate, positive duration, mB-conserving inputs/outputs and abs(rate*duration) EU per input unit, Recipe.getAbsoluteTotalPower L723-725). PARTIALLY: machine tank/inventory consumption wiring and its GameTest land with P12-F06 S3 (SolidBurningBox fuel-map drive and generator consumption); the keys move to MIGRATED once that boundary closes.",
+      "testEvidence": [
+        "FuelMapTest",
+        "FuelReviewedBatchLedgerTest",
+        "FuelResolutionLedgerTest"
+      ],
+      "reviewSource": "t128-recipes-fuels"
     },
     {
       "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_itemiterator.java-45-c12-addrecipe2-0d478c25c774ad30",
