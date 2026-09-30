@@ -130,8 +130,6 @@ class FuelResolutionLedgerTest {
         // boundary, D162) and 6 runtime-honest drops.
         assertEquals(75, resolution.getAsJsonObject("decisionSummary")
             .get("MIGRATED").getAsInt());
-        assertEquals(0, resolution.getAsJsonObject("decisionSummary")
-            .get("PARTIALLY_MIGRATED").getAsInt());
         assertEquals(6, resolution.getAsJsonObject("decisionSummary")
             .get("INTENTIONAL_DROP").getAsInt());
         assertEquals(0, resolution.getAsJsonObject("decisionSummary")

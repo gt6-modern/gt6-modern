@@ -122,7 +122,7 @@ class FuelReviewedBatchLedgerTest {
             resolutionByKey.put(entry.get("sourceEntryKey").getAsString(),
                 entry.get("resolution").getAsString());
         });
-        rowKeys.forEach(key -> assertEquals("PARTIALLY_MIGRATED", resolutionByKey.get(key), key));
+        rowKeys.forEach(key -> assertEquals("MIGRATED", resolutionByKey.get(key), key));
         dropKeys.forEach(key -> assertEquals("INTENTIONAL_DROP", resolutionByKey.get(key), key));
     }
 
