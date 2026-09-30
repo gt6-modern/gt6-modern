@@ -523,7 +523,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:butane"), 7),
                 -64,
                 42,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 7), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 6)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 7), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 6)),
                 List.of()
             ),
             new FuelEntry(
@@ -589,7 +589,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:ethylene"), 1),
                 -64,
                 4,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
                 List.of()
             ),
             new FuelEntry(
@@ -622,7 +622,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:gas_natural_gas"), 5),
                 -64,
                 24,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
                 List.of()
             ),
             new FuelEntry(
@@ -655,7 +655,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2),
                 -16,
                 1,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 3)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 3)),
                 List.of()
             ),
             new FuelEntry(
@@ -743,7 +743,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:methane"), 5),
                 -64,
                 24,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
                 List.of()
             ),
             new FuelEntry(
@@ -831,7 +831,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:propane"), 5),
                 -64,
                 30,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 5), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 4)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 5), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 4)),
                 List.of()
             ),
             new FuelEntry(
@@ -842,7 +842,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:propylene"), 1),
                 -64,
                 3,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
                 List.of()
             ),
             new FuelEntry(
@@ -935,7 +935,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:butane"), 7),
                 -64,
                 56,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 7), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 6)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 7), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 6)),
                 List.of()
             ),
             new FuelEntry(
@@ -957,7 +957,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:ethylene"), 1),
                 -64,
                 5,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
                 List.of()
             ),
             new FuelEntry(
@@ -968,7 +968,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:gas_natural_gas"), 5),
                 -64,
                 30,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
                 List.of()
             ),
             new FuelEntry(
@@ -979,7 +979,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:hydrogen"), 2),
                 -16,
                 2,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 3)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 3)),
                 List.of()
             ),
             new FuelEntry(
@@ -990,7 +990,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:methane"), 5),
                 -64,
                 30,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 6), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 3)),
                 List.of()
             ),
             new FuelEntry(
@@ -1001,7 +1001,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:propane"), 5),
                 -64,
                 40,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 5), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 4)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 5), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 4)),
                 List.of()
             ),
             new FuelEntry(
@@ -1012,7 +1012,7 @@ public final class GeneratedReviewedFuelEntries {
                 new FluidVolume(FluidId.parse("gt6modern:propylene"), 1),
                 -64,
                 4,
-                List.of(new FluidVolume(FluidId.parse("gt6modern:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
+                List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1), new FluidVolume(FluidId.parse("gt6modern:carbon_dioxide"), 1)),
                 List.of()
             ),
             new FuelEntry(
