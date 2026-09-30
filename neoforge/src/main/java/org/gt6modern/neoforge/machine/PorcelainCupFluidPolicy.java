@@ -28,14 +28,20 @@ final class PorcelainCupFluidPolicy {
     static boolean allows(FluidStack stack) {
         if (stack == null || stack.isEmpty() || stack.getFluid() == Fluids.EMPTY) return false;
         Optional<FluidCatalogEntry> catalog = Gt6Fluids.idOf(stack.getFluid()).flatMap(Gt6Fluids.catalog()::get);
-        String name = registryName(stack);
+        ResourceLocation fluidId = BuiltInRegistries.FLUID.getKey(stack.getFluid());
+        if (fluidId == null) return false;
+        String name = fluidId.toString().toLowerCase(Locale.ROOT);
+        // LegacyTapFluidClassification and POWER_CONDUCTING_NAMES hold bare legacy
+        // paths, while VANILLA_LIQUIDS holds full ids; the two bases must stay
+        // separate (issue #317 — merging them into one string broke one side).
+        String path = fluidId.getPath().toLowerCase(Locale.ROOT);
         // Unknown mod fluids have no reviewed legacy classification. Reject them rather than
         // assuming they are safe liquid contents; the two vanilla fluids are explicit inputs.
         if (catalog.isEmpty() && !VANILLA_LIQUIDS.contains(name)) return false;
         FluidPhase phase = catalog.map(FluidCatalogEntry::phase).orElse(FluidPhase.LIQUID);
         boolean acid = catalog.map(LegacyTapFluidClassification::isCatalogAcid).orElse(false)
-            || LegacyTapFluidClassification.isLegacyAcidName(name);
-        boolean power = POWER_CONDUCTING_NAMES.contains(name) || catalog.stream()
+            || LegacyTapFluidClassification.isLegacyAcidName(path);
+        boolean power = POWER_CONDUCTING_NAMES.contains(path) || catalog.stream()
             .flatMap(entry -> entry.legacyNames().stream())
             .map(value -> value.toLowerCase(Locale.ROOT)).anyMatch(POWER_CONDUCTING_NAMES::contains);
         long temperature = catalog.map(FluidCatalogEntry::temperatureKelvin)
@@ -44,10 +50,5 @@ final class PorcelainCupFluidPolicy {
             new PorcelainCupDefinition.FluidProperties(phase, power, acid,
                 phase == FluidPhase.PLASMA, false, temperature)
         );
-    }
-
-    private static String registryName(FluidStack stack) {
-        ResourceLocation id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
-        return id == null ? "" : id.toString().toLowerCase(Locale.ROOT);
     }
 }
