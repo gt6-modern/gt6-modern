@@ -677,3 +677,30 @@ The thirteenth shared point, `refreshConnections`, differs semantically in all t
 **Related.** Issue #355 records a defect this classification surfaced: `HandlerRecipeRuleAuditGenerator` hashes a text legacy source by **working-tree raw bytes** (`:83`) while reading the same file as text (`:82`) and normalising newlines for its own rows (`:344`), and the committed `legacy-inventory.json` therefore pins the CRLF digest (measured: 64 occurrences) rather than the pinned revision's content digest (0 occurrences). That is the #205-F1 shape and is tracked separately.
 
 **Links.** Issue #279; slice spec `docs/reports/P12-E02-S10-DIGEST-CONTRACTS-2026-10-01.md`; issue #355; no code change was made.
+
+### D161 — A class in the `neoforge` source set is not misplaced merely because it does not import Minecraft; relocation needs role independence too
+
+**Context.** `[review][M12] #294`. Forty-three of the `neoforge/src/main/java` files do not import `net.minecraft` or `net.neoforged`. The re-review warned that **not importing Minecraft does not prove a class sits in the wrong layer**, rated the item P3, and explicitly named `MultiblockMachineStructures` as a genuine candidate while predicting `SteamEngineVisualBands` would still be presentation.
+
+**Measured classification (S11, all 43 sites, each verdict evidenced by the class's own declaration or javadoc).** The warning holds: of the 43, only one is genuinely platform-independent. The rest are platform **by role**, despite core-only imports:
+
+| Role | Count | Examples |
+|---|---|---|
+| Capability seam / platform adapter | 7 | `Gt6EnergyHandler` ("native sided GT packet boundary … never Forge Energy"), `KineticEnergyHandler`, three adapters, `Gt6TransportHandler`, `SideAttachmentHost` |
+| Registry / publication holder | 6 | `Gt6Attachments`, `Gt6BumbleCombs`, `ProcessingRecipePublication`, two recipe managers, `FoodProcessingDomain` |
+| Data generation / asset tables | 9 | `data/*` (AGENTS.md assigns resource/data generation to `neoforge`) |
+| Platform serialisation | 5 | DFU `Codec` users and the gson audit-report writers |
+| Presentation / platform semantics | 2 | `SteamEngineVisualBands` (self-described "presentation-only"), `ItemStateOwnership` |
+| Placement / orchestration seam | 5 | stone-layer and fluid-spring orchestrators, `CrystalPlacementAccess` |
+| Depends on `neoforge` code transitively | 2 | `MultiblockEnergyRuntime`, `CustomWorldgenRuntime` |
+| **Moved** | **1** | `MultiblockMachineStructures` |
+
+**Decision.** Relocation requires **both** conditions: the class's direct imports *and its transitive closure* are reachable from `core` (i.e. no `neoforge.*` dependency anywhere), **and** its role is platform-independent — not a registry, capability seam, datagen producer, presentation rule, platform serialisation, or world-placement orchestration. Satisfying only the first is not sufficient, and the table above is the evidence: forty-two classes satisfy it while remaining correctly placed.
+
+Acting on that, `MultiblockMachineStructures` moved from `neoforge.machine` to `core.machine`. It imports only `java.util`, `core.machine.MachineCatalogEntry` and `core.multiblock.*`, is `public final` with no package-private members, and has no `DeferredRegister` or static-registration coupling — while hard-coding legacy structure rules (`COKE_OVEN_LEGACY_ID = 17000`). The change is a `package` line plus one now-redundant import, with each of the five consumers gaining one import (`+6/−2`), and it introduces no package cycle (`core.machine` and `core.multiblock` did not reference each other before).
+
+**Deliberately no guard.** The only rule that would cover this slice, "no Minecraft import ⇒ must live in `core`", would falsely flag every platform-role class in the table above. A sound rule needs an explicit platform-role allow-list, which is an owner policy decision, so this slice records the boundary instead of encoding it.
+
+**Open items.** Six further classes satisfy the dependency condition but their role assignment needs a case-by-case ruling (`PortalChannels`, `PortalRedstoneChannels`, `SteamEngineControlDecision`, `SteamEngineControlValidation`, `OreHostRock`, `FluidSpringBodyScheduler`); they were **not** moved.
+
+**Links.** Issue #294; slice spec `docs/reports/P12-E02-S11-NEOFORGE-LAYERING-2026-10-01.md`; branch `agent/captain/e02-neoforge-layering`.
