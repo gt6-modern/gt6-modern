@@ -83,6 +83,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-09-30 P12-E02 S7 双目录体系的方向性交叉校验
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S7 处理 `[review][M1] #283`：先验证再固化方向性不变量（registry ⊆ MaterialCatalog / 符号往返 / 形态归属自洽），记录三套材料数据的权威边界 | dsh-captain | agent/captain/e02-catalog-crosscheck | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S7-CATALOG-CROSSCHECK-2026-09-30.md。**复核明确禁止「两份数据全量相等」**，故只做子集/自洽方向；**顺序是「先验证、再固化」**，不成立就如实报告、不裁剪数据。与 #312（词汇方言，在未合并的 #335 里）**解耦**。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-30 P12-E02 S6 打断 material ↔ material.generated 包级循环
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
