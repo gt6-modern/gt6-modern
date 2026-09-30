@@ -31,6 +31,8 @@ import org.gt6modern.neoforge.machine.ToolSmelteryBlock;
 import org.gt6modern.neoforge.machine.AutoToolBlock;
 import org.gt6modern.neoforge.machine.BatteryBoxBlock;
 import org.gt6modern.neoforge.machine.EnergyConverterBlock;
+import org.gt6modern.neoforge.machine.PassiveBatteryBlock;
+import org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity;
 import org.gt6modern.neoforge.machine.EnergyConverterBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.PorcelainCupBlock;
