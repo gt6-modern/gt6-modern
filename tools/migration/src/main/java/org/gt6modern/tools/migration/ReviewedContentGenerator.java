@@ -776,11 +776,14 @@ public final class ReviewedContentGenerator {
             boolean fuelLane) {
         Set<String> seen = new HashSet<>();
         for (FluidVolumeDef volume : volumes) {
-            // P12-F06: the fuel lane allows minecraft:water and minecraft:lava
-            // as native identities (FM.Hot lava row, Loader_Fuels L192); the
-            // recipe lanes stay strictly gt6modern.
-            boolean allowedNative = fuelLane && volume.fluid().startsWith("minecraft:")
-                && Set.of("water", "lava").contains(volume.fluid().substring("minecraft:".length()));
+            // Native identities: minecraft:water is allowed on every lane
+            // (pre-existing rule); P12-F06 additionally allows minecraft:lava
+            // on the fuel lane only (FM.Hot lava row, Loader_Fuels L192).
+            String nativeSuffix = volume.fluid().startsWith("minecraft:")
+                ? volume.fluid().substring("minecraft:".length()) : null;
+            boolean allowedNative = nativeSuffix != null
+                && ("water".equals(nativeSuffix)
+                    || (fuelLane && "lava".equals(nativeSuffix)));
             if (!FLUID_ID.matcher(volume.fluid()).matches() && !allowedNative) {
                 throw new IllegalArgumentException(
                     "Fluid id must be a gt6modern identity or an allowed native identity: "
