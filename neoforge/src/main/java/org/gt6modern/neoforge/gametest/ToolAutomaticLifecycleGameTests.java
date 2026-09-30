@@ -86,7 +86,14 @@ public final class ToolAutomaticLifecycleGameTests {
     }
 
     private static net.minecraft.nbt.CompoundTag saved(GameTestHelper helper, BlockPos pos) {
-        return helper.getLevel().getBlockEntity(pos).saveWithoutMetadata(helper.getLevel().registryAccess())
+        var entity = helper.getLevel().getBlockEntity(pos);
+        if (entity == null) {
+            // A raw NPE here escapes GameTestSequence and crashes the whole test server;
+            // surface the actual block instead so the fixture failure is observable.
+            throw new GameTestAssertException("automatic tool block entity vanished at " + pos
+                + "; block is now " + helper.getLevel().getBlockState(pos).getBlock());
+        }
+        return entity.saveWithoutMetadata(helper.getLevel().registryAccess())
             .getCompound("gt6modern_auto_tool");
     }
 
