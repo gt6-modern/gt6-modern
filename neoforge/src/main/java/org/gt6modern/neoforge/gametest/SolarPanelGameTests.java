@@ -41,9 +41,10 @@ public final class SolarPanelGameTests {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos front = solarPos.north();
         BlockPos rear = solarPos.south();
-        helper.getLevel().setDayTime(1_000);
-        // The generated amount divides by eight in rain, and the shared test world's
-        // weather is nondeterministic; pin clear weather or the fixture flakes per run.
+        helper.getLevel().setDayTime(6_000);
+        // The generated amount divides by eight in rain and halves at night, and the
+        // shared test world's weather/clock are nondeterministic; pin a clear noon or
+        // the fixture flakes per run.
         helper.getLevel().setWeatherParameters(1200, 0, false, false);
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
@@ -61,6 +62,7 @@ public final class SolarPanelGameTests {
                 "front receiver did not receive solar EU: stored " + frontSink.energyStored()
                 + " lastEmit " + solar.lastEmittedUnits() + " offer " + solar.solarState().storedEnergy()
                 + " boxInput " + frontSink.inputPerPacket() + " boxMax " + frontSink.bufferMax()
+                + " day " + helper.getLevel().isDay() + " rain " + helper.getLevel().isRaining()
                 + " block " + helper.getLevel().getBlockState(helper.absolutePos(front)).getBlock());
             if (rearSink.energyStored() != 0) throw new GameTestAssertException("roof neighbour absorbed solar EU");
             if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("ticker did not record one 8 EU front dispatch");
@@ -83,9 +85,10 @@ public final class SolarPanelGameTests {
     public void nonFrontReceiverNeverConsumesAndRejectedOfferStaysBuffered(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos wrongSide = solarPos.south();
-        helper.getLevel().setDayTime(1_000);
-        // The generated amount divides by eight in rain, and the shared test world's
-        // weather is nondeterministic; pin clear weather or the fixture flakes per run.
+        helper.getLevel().setDayTime(6_000);
+        // The generated amount divides by eight in rain and halves at night, and the
+        // shared test world's weather/clock are nondeterministic; pin a clear noon or
+        // the fixture flakes per run.
         helper.getLevel().setWeatherParameters(1200, 0, false, false);
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         helper.setBlock(wrongSide, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
