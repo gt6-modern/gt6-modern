@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeIngredient;
 import org.gt6modern.core.recipe.RecipeItemSelector;
@@ -200,7 +201,7 @@ public final class F04RemainingCatalogPublicationGameTests {
         if (selector instanceof RecipeItemSelector.CatalogMaterial material) {
             var components = new TreeMap<NamespacedId, String>();
             components.put(NamespacedId.parse("gt6modern:material_id"), "\"" + material.materialId() + "\"");
-            return probeItem(NamespacedId.parse("gt6modern:form_" + material.formPath()),
+            return probeItem(MaterialFormKeys.formItemId(material.formPath()),
                 components, Optional.empty(), count, registries, adapter);
         }
         if (selector instanceof RecipeItemSelector.EmptySlot) {
