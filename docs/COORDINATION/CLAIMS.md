@@ -71,6 +71,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Issue #325 GameTest 全服存量红 + ToolAutomaticLifecycleGameTests:89 NPE 崩运行 + 无基线无门禁 | wb-captain | agent/captain/issue-325-gametest-baseline-npe | DONE af7a98b70（[PR #339](https://github.com/gt6-modern/gt6-modern/pull/339) OPEN Ready、未合并；issue 保持 open） | 2026-09-29 | 2026-09-29 | 同日 | 本单只做 issue 可自主的 2/3 两项：修 saved() NPE 使全服确定性产出汇总行 + 机读已知红基线入库；逐条定性在回帖给证据清单，CI 门禁决策留 owner。先在 main 上服务器复现拿完整堆栈与红名单。交付：① saved() 对缺失 BlockEntity fail-closed 抛 GameTestAssertException（原裸 NPE 逃出 harness 杀死整次运行）；② 机读基线 docs/reports/data/P12-GAMETEST-KNOWN-RED-BASELINE.tsv 入库（14 行：cluster + 断言原文 + 分类），GameTestKnownRedBaselineTest 钉 schema（meta 键集、排序唯一、sha/日期格式、分类词表、red_count 一致）。两轮全服 456 tests 均确定性产出汇总行（main 一轮 + 修复分支一轮，名单逐行一致，0 NPE）；fluid fixture 0/1000 簇 4 条、requires-normal-terrain 设计不可满足 4 条、product-defect-candidate 2 条（acid funnel 未消耗/solar EU delta 16→2）、test-code-bug 1 条（对 cfoam 设 color 属性）、stale-expectation 1 条（PR #333 修）、flaky 1 条（realrandomtick 两轮皆红但 issue 观察过波动）、needs-stacktrace 1 条（NoSuchElementException 无堆栈）。CI 门禁决策与 sapling 堆栈深挖留后续，issue 不关 |
 
+## 2026-09-30 P12-E02 S3 双配方模型常量归一与边界显式化
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S3 处理 `[review][H1] #277`：chance basis-points 常量归一（UniversalProcessingRecipe 5 处裸 10_000 → 单一权威常量）、双模型边界显式化、索引决策可证伪 | dsh-captain | agent/captain/e02-recipe-model-boundary | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S3-RECIPE-MODEL-BOUNDARY-2026-09-30.md。**明确不合并两套模型**（40 条旧配方属已验收面，A/B 选项未定案，需 owner 先裁决）；不重开 #334 的 chance==0（已修）；不在未测出性能退化前声称性能缺陷。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-08 Survival M1 功能批次
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
