@@ -75,6 +75,14 @@ public final class ReviewedContentGenerator {
         // P12-F03: Mixer hydration and Drying salt-family slices.
         "mixer", "drying"
     );
+    /**
+     * P12-F06: fuel maps a reviewed fuel batch may fill. The furnace map stays
+     * out: its legacy counterpart derives every entry at runtime from vanilla
+     * burn values (RecipeMapFurnaceFuel), so there is no static row to review.
+     */
+    private static final Set<String> ALLOWED_FUEL_MAPS = Set.of(
+        "fluid_bed", "burn", "gas", "hot", "plasma", "engine", "turbine", "magic"
+    );
     private static final Set<String> ALLOWED_ORE_PROCESSING_WASHES = Set.of(
         "MERCURY", "PERSULFATE", "FIRESTONE"
     );
@@ -193,6 +201,10 @@ public final class ReviewedContentGenerator {
             generateGeneralizedRecipesJava(batch)
         );
         files.put(
+            "core/src/main/java/org/gt6modern/core/fuel/generated/GeneratedReviewedFuelEntries.java",
+            generateFuelEntriesJava(batch)
+        );
+        files.put(
             "neoforge/src/main/java/org/gt6modern/neoforge/data/generated/GeneratedBulkMaterialPresentation.java",
             generatePresentationJava(batch, content)
         );
@@ -235,6 +247,7 @@ public final class ReviewedContentGenerator {
         manifest.addProperty("oreProfileCount", batch.oreProfiles().size());
         manifest.addProperty("fluidRecipeCount", batch.fluidRecipes().size());
         manifest.addProperty("generalizedRecipeCount", batch.generalizedRecipes().size());
+        manifest.addProperty("fuelEntryCount", batch.fuelEntries().size());
         manifest.addProperty("universalRecipeCount", batch.universalRecipes().size());
         manifest.addProperty("handlerRuleCount", batch.handlerRuleCount());
         manifest.addProperty("translationKeyCount", content.entries().size());
@@ -243,6 +256,7 @@ public final class ReviewedContentGenerator {
         manifest.add("oreProfileBatchIds", stringArray(batch.oreProfileBatchIds()));
         manifest.add("fluidRecipeBatchIds", stringArray(batch.fluidRecipeBatchIds()));
         manifest.add("generalizedRecipeBatchIds", stringArray(batch.generalizedRecipeBatchIds()));
+        manifest.add("fuelEntryBatchIds", stringArray(batch.fuelEntryBatchIds()));
         manifest.add("handlerRuleBatchIds", stringArray(batch.handlerRuleBatchIds()));
         manifest.add("runtimeRecipeCarriers", stringArray(batch.runtimeRecipeCarriers()));
         manifest.addProperty("reviewBoundary", "Only APPROVED_FOR_GENERATION mappings are emitted");
@@ -347,6 +361,26 @@ public final class ReviewedContentGenerator {
                 }
                 for (GeneralizedRecipeDef recipe : reviewed.generalizedRecipes()) {
                     validateGeneralizedRecipe(recipe, generalizedMaterials);
+                }
+                continue;
+            }
+            if (reviewed.kind().equals("fuel-entries")) {
+                if (!reviewed.materials().isEmpty() || !reviewed.forms().isEmpty()
+                        || !reviewed.recipes().isEmpty()
+                        || !reviewed.fluidRecipes().isEmpty()
+                        || !reviewed.generalizedRecipes().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A fuel-entries batch must not define materials/forms or recipes: "
+                            + reviewed.batchId()
+                    );
+                }
+                if (reviewed.fuelEntries().isEmpty()) {
+                    throw new IllegalArgumentException(
+                        "A fuel-entries batch must contain fuel entries: " + reviewed.batchId()
+                    );
+                }
+                for (FuelEntryDef entry : reviewed.fuelEntries()) {
+                    validateFuelEntry(entry);
                 }
                 continue;
             }
@@ -532,6 +566,16 @@ public final class ReviewedContentGenerator {
                 );
             }
         }
+
+        Set<String> fuelEntryIds = new HashSet<>();
+        for (FuelEntryDef entry : batch.fuelEntries()) {
+            requireInventoryKey(entry.sourceEntryKey(), "recipes/", inventoryKeys);
+            if (!ID.matcher(entry.modernId()).matches() || !fuelEntryIds.add(entry.modernId())) {
+                throw new IllegalArgumentException(
+                    "Invalid/duplicate fuel entry ID: " + entry.modernId()
+                );
+            }
+        }
     }
 
     private static void validateOreTarget(String material, String kind, TargetDef target) {
@@ -672,12 +716,73 @@ public final class ReviewedContentGenerator {
         validateFluidVolumes(recipe.fluidOutputs(), recipe.modernId());
     }
 
+    /**
+     * P12-F06: a reviewed fuel row must carry the signed legacy rate semantics
+     * (negative = net generation), a positive burn duration, at least one
+     * input, and legacy provenance. Outputs stay optional: several fuel maps
+     * (Hot) have rows whose only by-product is the input carrier itself, and
+     * the legacy aNeedsOutputs check operates on the runtime row, which the
+     * reviewed batch mirrors honestly.
+     */
+    private static void validateFuelEntry(FuelEntryDef entry) {
+        if (entry.legacyProvenance().isEmpty()
+                || !entry.legacyProvenance().keySet().containsAll(
+                    Set.of("reviewBasis", "legacyFile", "legacyLines", "registrationSite"))
+                || entry.legacyProvenance().values().stream().anyMatch(String::isBlank)
+                || !entry.legacyProvenance().get("legacyFile").startsWith("legacy-reference/")) {
+            throw new IllegalArgumentException(
+                "Reviewed fuel entry lacks legacy provenance: " + entry.modernId()
+            );
+        }
+        if (!ALLOWED_FUEL_MAPS.contains(entry.fuelMap())) {
+            throw new IllegalArgumentException(
+                "Unsupported fuel map: " + entry.fuelMap() + " in " + entry.modernId()
+            );
+        }
+        if (entry.burnRatePerTick() >= 0) {
+            throw new IllegalArgumentException(
+                "Fuel rate is generation semantics and must be negative: " + entry.modernId()
+            );
+        }
+        if (entry.burnDurationTicks() <= 0) {
+            throw new IllegalArgumentException(
+                "Fuel burn duration must be positive: " + entry.modernId()
+            );
+        }
+        boolean hasFluidInput = entry.safeInputFluid() != null;
+        boolean hasMaterialInput = !entry.safeInputMaterial().isEmpty();
+        if (!hasFluidInput && !hasMaterialInput) {
+            throw new IllegalArgumentException(
+                "Fuel entry needs a fluid or material-form input: " + entry.modernId()
+            );
+        }
+        if (hasMaterialInput != !entry.safeInputForm().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Fuel entry material and form inputs must come in pairs: " + entry.modernId()
+            );
+        }
+        if (hasFluidInput) {
+            validateFluidVolumes(List.of(entry.safeInputFluid()), entry.modernId());
+        }
+        if (entry.safeFluidOutputs().size() > 2 || entry.safeItemOutputs().size() > 2) {
+            throw new IllegalArgumentException(
+                "Fuel entry exceeds the two-output fluidized-bed shape: " + entry.modernId()
+            );
+        }
+        validateFluidVolumes(entry.safeFluidOutputs(), entry.modernId());
+    }
+
     private static void validateFluidVolumes(List<FluidVolumeDef> volumes, String modernId) {
         Set<String> seen = new HashSet<>();
         for (FluidVolumeDef volume : volumes) {
-            if (!FLUID_ID.matcher(volume.fluid()).matches() && !volume.fluid().equals("minecraft:water")) {
+            // P12-F06: minecraft:lava joins minecraft:water as an allowed native
+            // identity (FM.Hot lava row, Loader_Fuels L192).
+            if (!FLUID_ID.matcher(volume.fluid()).matches()
+                && !(volume.fluid().startsWith("minecraft:")
+                    && Set.of("water", "lava").contains(volume.fluid().substring("minecraft:".length())))) {
                 throw new IllegalArgumentException(
-                    "Fluid id must be a gt6modern identity or the existing native water identity: " + volume.fluid()
+                    "Fluid id must be a gt6modern identity or an allowed native identity: "
+                        + volume.fluid()
                 );
             }
             if (volume.amountMb() <= 0) {
@@ -1134,6 +1239,126 @@ public final class ReviewedContentGenerator {
             .reduce((left, right) -> left + ", " + right).orElse("");
     }
 
+    /**
+     * P12-F06: emits the reviewed fuel rows as one static list per fuel map.
+     * The furnace map is intentionally absent (runtime-derived in legacy);
+     * {@code plasma} and {@code magic} carry no reviewed rows yet and still
+     * get empty lists so the core registry can bind all nine maps uniformly.
+     */
+    private static String generateFuelEntriesJava(Batch batch) {
+        StringBuilder source = new StringBuilder("""
+            // SPDX-License-Identifier: AGPL-3.0-or-later
+            // Generated by ReviewedContentGenerator from approved migration/reviewed batches.
+            package org.gt6modern.core.fuel.generated;
+
+            import java.util.List;
+            import org.gt6modern.core.fluid.FluidId;
+            import org.gt6modern.core.fluid.FluidVolume;
+            import org.gt6modern.core.fuel.FuelEntry;
+            import org.gt6modern.core.fuel.FuelMapId;
+            import org.gt6modern.core.registry.NamespacedId;
+
+            public final class GeneratedReviewedFuelEntries {
+                private GeneratedReviewedFuelEntries() {
+                }
+
+                public static List<FuelEntry> fluidBed() {
+                    return List.of(
+            """);
+        appendFuelEntries(source, batch, "fluid_bed");
+        source.append("""
+                );
+                }
+
+                public static List<FuelEntry> burn() {
+                    return List.of(
+            """);
+        appendFuelEntries(source, batch, "burn");
+        source.append("""
+                );
+                }
+
+                public static List<FuelEntry> gas() {
+                    return List.of(
+            """);
+        appendFuelEntries(source, batch, "gas");
+        source.append("""
+                );
+                }
+
+                public static List<FuelEntry> hot() {
+                    return List.of(
+            """);
+        appendFuelEntries(source, batch, "hot");
+        source.append("""
+                );
+                }
+
+                public static List<FuelEntry> engine() {
+                    return List.of(
+            """);
+        appendFuelEntries(source, batch, "engine");
+        source.append("""
+                );
+                }
+
+                public static List<FuelEntry> turbine() {
+                    return List.of(
+            """);
+        appendFuelEntries(source, batch, "turbine");
+        source.append("""
+                );
+                }
+
+                public static List<FuelEntry> plasma() {
+                    return List.of();
+                }
+
+                public static List<FuelEntry> magic() {
+                    return List.of();
+                }
+            }
+            """);
+        return source.toString();
+    }
+
+    private static void appendFuelEntries(StringBuilder source, Batch batch, String fuelMap) {
+        List<FuelEntryDef> entries = batch.fuelEntries().stream()
+            .filter(entry -> entry.fuelMap().equals(fuelMap)).toList();
+        for (int index = 0; index < entries.size(); index++) {
+            FuelEntryDef entry = entries.get(index);
+            source.append("            new FuelEntry(\n")
+                .append("                FuelMapId.").append(recipeMapConstant(fuelMap)).append(",\n")
+                .append("                null,\n");
+            if (entry.safeInputMaterial().isEmpty()) {
+                source.append("                null,\n                null,\n");
+            } else {
+                source.append("                NamespacedId.parse(\"").append(entry.safeInputMaterial()).append("\"),\n")
+                    .append("                \"").append(entry.safeInputForm()).append("\",\n");
+            }
+            if (entry.safeInputFluid() != null) {
+                source.append("                new FluidVolume(FluidId.parse(\"")
+                    .append(entry.safeInputFluid().fluid()).append("\"), ")
+                    .append(entry.safeInputFluid().amountMb()).append("),\n");
+            } else {
+                source.append("                null,\n");
+            }
+            source.append("                ").append(entry.burnRatePerTick()).append(",\n")
+                .append("                ").append(entry.burnDurationTicks()).append(",\n")
+                .append("                ").append(fluidVolumesJava(entry.safeFluidOutputs())).append(",\n")
+                .append("                List.of(").append(itemYieldsJava(entry.safeItemOutputs())).append(")\n")
+                .append("            )")
+                .append(index + 1 == entries.size() ? "\n" : ",\n");
+        }
+    }
+
+    private static String itemYieldsJava(List<StackDef> outputs) {
+        return outputs.stream()
+            .map(stack -> "new FuelEntry.ItemYield(NamespacedId.parse(\""
+                + stack.material() + "\"), \"" + stack.form() + "\", " + stack.count() + ")")
+            .reduce((left, right) -> left + ", " + right).orElse("");
+    }
+
     private static String recipeMapConstant(String recipeMap) {
         String constant = recipeMap.toUpperCase(Locale.ROOT);
         if (!constant.matches("[A-Z0-9_]+")) {
@@ -1583,6 +1808,49 @@ public final class ReviewedContentGenerator {
     ) {
     }
 
+    /**
+     * P12-F06: one reviewed fuel-map row. The rate is the signed legacy
+     * {@code mEUt} (negative = net generation); {@code abs(rate * duration)} is
+     * the total EU yield of one input unit (Recipe.getAbsoluteTotalPower). An
+     * entry has at least one input: a fluid volume, or a material form stack
+     * (fluidized-bed rows carry both). Runtime-honest drops (rows whose legacy
+     * {@code addRecipe} call returns null) never become entries; they live in
+     * the batch JSON notes and the resolution ledger.
+     */
+    private record FuelEntryDef(
+        String sourceEntryKey,
+        String modernId,
+        String fuelMap,
+        String inputMaterial,
+        String inputForm,
+        FluidVolumeDef inputFluid,
+        long burnRatePerTick,
+        long burnDurationTicks,
+        List<FluidVolumeDef> fluidOutputs,
+        List<StackDef> itemOutputs,
+        Map<String, String> legacyProvenance
+    ) {
+        String safeInputMaterial() {
+            return inputMaterial == null ? "" : inputMaterial;
+        }
+
+        String safeInputForm() {
+            return inputForm == null ? "" : inputForm;
+        }
+
+        FluidVolumeDef safeInputFluid() {
+            return inputFluid;
+        }
+
+        List<FluidVolumeDef> safeFluidOutputs() {
+            return fluidOutputs == null ? List.of() : List.copyOf(fluidOutputs);
+        }
+
+        List<StackDef> safeItemOutputs() {
+            return itemOutputs == null ? List.of() : List.copyOf(itemOutputs);
+        }
+    }
+
     private record TargetDef(String material, long numerator, long denominator) {
     }
 
@@ -1637,6 +1905,7 @@ public final class ReviewedContentGenerator {
         List<OreProfileDef> oreProfiles,
         List<FluidRecipeDef> fluidRecipes,
         List<GeneralizedRecipeDef> generalizedRecipes,
+        List<FuelEntryDef> fuelEntries,
         List<JsonObject> universalRecipes,
         int handlerRuleCount,
         List<String> runtimeRecipeCarriers,
@@ -1645,6 +1914,7 @@ public final class ReviewedContentGenerator {
         List<String> oreProfileBatchIds,
         List<String> fluidRecipeBatchIds,
         List<String> generalizedRecipeBatchIds,
+        List<String> fuelEntryBatchIds,
         List<String> handlerRuleBatchIds
     ) {
         private static List<Batch> loadAll(Path input) throws IOException {
@@ -1698,6 +1968,12 @@ public final class ReviewedContentGenerator {
             List<String> generalizedRecipeBatchIds = batches.stream()
                 .filter(batch -> !batch.generalizedRecipes().isEmpty())
                 .map(Batch::batchId).sorted().toList();
+            List<FuelEntryDef> fuelEntries = batches.stream()
+                .flatMap(batch -> batch.fuelEntries().stream())
+                .sorted(Comparator.comparing(FuelEntryDef::modernId)).toList();
+            List<String> fuelEntryBatchIds = batches.stream()
+                .filter(batch -> !batch.fuelEntries().isEmpty())
+                .map(Batch::batchId).sorted().toList();
             int handlerRuleCount = batches.stream().mapToInt(Batch::handlerRuleCount).sum();
             List<String> runtimeRecipeCarriers = batches.stream()
                 .flatMap(batch -> batch.runtimeRecipeCarriers().stream()).sorted().toList();
@@ -1723,6 +1999,7 @@ public final class ReviewedContentGenerator {
                 oreProfiles,
                 fluidRecipes,
                 generalizedRecipes,
+                fuelEntries,
                 batches.stream().flatMap(value -> value.universalRecipes().stream())
                     .sorted(Comparator.comparing(value -> string(value, "modernId"))).toList(),
                 handlerRuleCount,
@@ -1732,6 +2009,7 @@ public final class ReviewedContentGenerator {
                 oreProfileBatchIds,
                 fluidRecipeBatchIds,
                 generalizedRecipeBatchIds,
+                fuelEntryBatchIds,
                 handlerRuleBatchIds
             );
         }
@@ -1870,6 +2148,28 @@ public final class ReviewedContentGenerator {
                 }
             }
             generalizedRecipes.sort(Comparator.comparing(GeneralizedRecipeDef::modernId));
+            List<FuelEntryDef> fuelEntries = new ArrayList<>();
+            if (root.has("fuelEntries")) {
+                for (JsonElement element : root.getAsJsonArray("fuelEntries")) {
+                    JsonObject entry = element.getAsJsonObject();
+                    fuelEntries.add(new FuelEntryDef(
+                        string(entry, "sourceEntryKey"),
+                        string(entry, "modernId"),
+                        string(entry, "fuelMap"),
+                        entry.has("inputMaterial") ? string(entry, "inputMaterial") : null,
+                        entry.has("inputForm") ? string(entry, "inputForm") : null,
+                        entry.has("inputFluid")
+                            ? fluidVolume(entry.getAsJsonObject("inputFluid"))
+                            : null,
+                        number(entry, "burnRatePerTick"),
+                        number(entry, "burnDurationTicks"),
+                        fluidVolumes(entry.getAsJsonArray("fluidOutputs")),
+                        stacks(entry.getAsJsonArray("itemOutputs")),
+                        provenance(entry)
+                    ));
+                }
+            }
+            fuelEntries.sort(Comparator.comparing(FuelEntryDef::modernId));
             return new Batch(
                 string(root, "batchId"),
                 string(root, "legacyCommit"),
@@ -1881,6 +2181,7 @@ public final class ReviewedContentGenerator {
                 List.copyOf(oreProfiles),
                 List.copyOf(fluidRecipes),
                 List.copyOf(generalizedRecipes),
+                List.copyOf(fuelEntries),
                 universal ? root.getAsJsonArray("universalRecipes").asList().stream()
                     .map(JsonElement::getAsJsonObject).toList() : List.of(),
                 root.has("handlerRules") ? root.getAsJsonArray("handlerRules").size() : 0,
@@ -1891,6 +2192,7 @@ public final class ReviewedContentGenerator {
                 oreProfiles.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 fluidRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 generalizedRecipes.isEmpty() ? List.of() : List.of(string(root, "batchId")),
+                fuelEntries.isEmpty() ? List.of() : List.of(string(root, "batchId")),
                 root.has("handlerRules") && !root.getAsJsonArray("handlerRules").isEmpty()
                     ? List.of(string(root, "batchId")) : List.of()
             );
@@ -1899,13 +2201,16 @@ public final class ReviewedContentGenerator {
         private static List<FluidVolumeDef> fluidVolumes(JsonArray array) {
             List<FluidVolumeDef> volumes = new ArrayList<>();
             for (JsonElement element : array) {
-                JsonObject volume = element.getAsJsonObject();
-                volumes.add(new FluidVolumeDef(
-                    string(volume, "fluid"),
-                    number(volume, "amountMb")
-                ));
+                volumes.add(fluidVolume(element.getAsJsonObject()));
             }
             return List.copyOf(volumes);
+        }
+
+        private static FluidVolumeDef fluidVolume(JsonObject volume) {
+            return new FluidVolumeDef(
+                string(volume, "fluid"),
+                number(volume, "amountMb")
+            );
         }
 
         private static Map<String, String> provenance(JsonObject recipe) {

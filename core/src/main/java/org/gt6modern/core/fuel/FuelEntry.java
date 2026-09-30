@@ -23,23 +23,30 @@ import org.gt6modern.core.registry.NamespacedId;
  * consumer reads; those rows are represented here by their effective
  * rate/duration equivalents instead.</p>
  *
- * <p>An entry needs at least one input (item, fluid, or both — the legacy
- * fluidized-bed rows take a dust item plus calcite water). Item outputs are
- * semantic content ids with counts; the fluidized-bed ash rows are the users.</p>
+ * <p>An entry needs at least one input: a fluid volume (every Loader_Fuels
+ * fluid row), a material form pair (the fluidized-bed rows take one dust of a
+ * material plus calcite water), or a direct item id (kept for non-material
+ * fuel rows). Item outputs are material form stacks with counts; the
+ * fluidized-bed ash rows are the users.</p>
  */
 public record FuelEntry(
     FuelMapId map,
     NamespacedId inputItemId,
+    NamespacedId inputMaterial,
+    String inputForm,
     FluidVolume inputFluid,
     long burnRatePerTick,
     long burnDurationTicks,
     List<FluidVolume> fluidOutputs,
     List<ItemYield> itemOutputs
 ) {
-    /** One item output row of a fuel entry. */
-    public record ItemYield(NamespacedId itemId, long count) {
+    /** One item output row of a fuel entry: a material form stack with a count. */
+    public record ItemYield(NamespacedId material, String form, long count) {
         public ItemYield {
-            Objects.requireNonNull(itemId, "itemId");
+            Objects.requireNonNull(material, "material");
+            if (form == null || form.isBlank()) {
+                throw new IllegalArgumentException("Item yield form must be present");
+            }
             if (count <= 0) throw new IllegalArgumentException("Item yield count must be positive: " + count);
         }
     }
@@ -48,7 +55,12 @@ public record FuelEntry(
         Objects.requireNonNull(map, "map");
         Objects.requireNonNull(fluidOutputs, "fluidOutputs");
         Objects.requireNonNull(itemOutputs, "itemOutputs");
-        if (inputItemId == null && inputFluid == null) {
+        boolean hasMaterialInput = inputMaterial != null;
+        if (hasMaterialInput != (inputForm != null)) {
+            throw new IllegalArgumentException(
+                "Fuel entry material and form inputs must come in pairs: " + map.id());
+        }
+        if (inputItemId == null && inputFluid == null && !hasMaterialInput) {
             throw new IllegalArgumentException("Fuel entry needs an item or fluid input: " + map.id());
         }
         if (burnRatePerTick > 0) {
@@ -66,5 +78,11 @@ public record FuelEntry(
     /** Legacy {@code getAbsoluteTotalPower()}: the total EU yield of one input unit. */
     public long absoluteFuelValue() {
         return Math.abs(burnRatePerTick * burnDurationTicks);
+    }
+
+    /** True when this entry consumes the given material form (fluidized-bed rows). */
+    public boolean consumesMaterialForm(NamespacedId material, String form) {
+        return material != null && material.equals(inputMaterial)
+            && form != null && form.equals(inputForm);
     }
 }

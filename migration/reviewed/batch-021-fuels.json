@@ -1,0 +1,3178 @@
+{
+  "schemaVersion": 1,
+  "batchId": "batch-021-fuels",
+  "kind": "fuel-entries",
+  "domain": "fuels",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "fuelEntries": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-109-c19-addrecipe0-3eeda0e9f35556c2",
+      "modernId": "burn/applevinegar",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "109",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:applevinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-57-c19-addrecipe0-1bd31db239cc67ae",
+      "modernId": "burn/binnie_juiceolive",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "57",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_juiceolive",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-101-c19-addrecipe0-ae34bccdbce8e6e9",
+      "modernId": "burn/binnie_rumdark",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "101",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_rumdark",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-101-c19-addrecipe0-ae34bccdbce8e6e9",
+      "modernId": "burn/binnie_rumwhite",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "101",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_rumwhite",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-114-c19-addrecipe0-beccb8a6d86369a0",
+      "modernId": "burn/binnie_vodka",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "114",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_vodka",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-105-c19-addrecipe0-fe5bdc99b78398c7",
+      "modernId": "burn/binnie_whiskeywheat",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "105",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_whiskeywheat",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-122-c19-addrecipe0-ca63c05169556624",
+      "modernId": "burn/bioethanol",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "122",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:bioethanol",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-53-c19-addrecipe0-d69957c0793fd543",
+      "modernId": "burn/biomass",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "53",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:biomass",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-179-c19-addrecipe0-ec03a07e5af3f87f",
+      "modernId": "burn/butane",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 42,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 7
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 6
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "179",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:butane",
+        "amountMb": 7
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-109-c19-addrecipe0-3eeda0e9f35556c2",
+      "modernId": "burn/canevinegar",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "109",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:canevinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-55-c19-addrecipe0-3e4664a07697cc7d",
+      "modernId": "burn/coconutmilk",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "55",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:coconutmilk",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-52-c19-addrecipe0-c4e0df07c6725ca3",
+      "modernId": "burn/creosote",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "52",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:creosote",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-154-c19-addrecipe0-282acc8fe5f09075",
+      "modernId": "burn/deuterium",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 1,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:heavy_water",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "154",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:deuterium",
+        "amountMb": 2
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-90-c19-addrecipe0-f75f5186ccb6ade7",
+      "modernId": "burn/diesel",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 5,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "90",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:diesel",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-185-c19-addrecipe0-461841b1d9618929",
+      "modernId": "burn/ethylene",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "185",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:ethylene",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-62-c19-addrecipe0-4d908d4383e5f5cb",
+      "modernId": "burn/fish_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "62",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:fish_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-94-c19-addrecipe0-db40b06b002580c0",
+      "modernId": "burn/fuel",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "94",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:fuel",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-160-c19-addrecipe0-abcbe734c3c27c5e",
+      "modernId": "burn/gas_natural_gas",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 24,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 6
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "160",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:gas_natural_gas",
+        "amountMb": 5
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-45-c19-addrecipe0-f2be4eb68a8bf3bf",
+      "modernId": "burn/glue",
+      "fuelMap": "burn",
+      "burnRatePerTick": -4,
+      "burnDurationTicks": 1,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "45",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:glue",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-59-c19-addrecipe0-7af3f537d54a2149",
+      "modernId": "burn/hemp_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "59",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hemp_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-152-c19-addrecipe0-4dafa9e49d6ff516",
+      "modernId": "burn/hydrogen",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 1,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "152",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hydrogen",
+        "amountMb": 2
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-54-c19-addrecipe0-28e79eab62c4a9fd",
+      "modernId": "burn/ic2biomass",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "54",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:ic2biomass",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-82-c19-addrecipe0-f1fdbe0a89c17fde",
+      "modernId": "burn/kerosine",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 5,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "82",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:kerosine",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-58-c19-addrecipe0-6bbf57e39ca71294",
+      "modernId": "burn/lin_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "58",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:lin_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-46-c19-addrecipe0-c9592adf89316e59",
+      "modernId": "burn/liquid_extra_heavy_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 48,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "46",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:liquid_extra_heavy_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-47-c19-addrecipe0-05c8de5d7b297aea",
+      "modernId": "burn/liquid_heavy_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 36,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "47",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:liquid_heavy_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-49-c19-addrecipe0-d37b12485286f7fd",
+      "modernId": "burn/liquid_light_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 18,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "49",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:liquid_light_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-48-c19-addrecipe0-841095140f9ef51e",
+      "modernId": "burn/liquid_medium_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 24,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "48",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:liquid_medium_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-159-c19-addrecipe0-a1f7fe81b4c91024",
+      "modernId": "burn/methane",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 24,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 6
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "159",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:methane",
+        "amountMb": 5
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-97-c19-addrecipe0-1cccc875b01ce4b2",
+      "modernId": "burn/nitro_fuel",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "97",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:nitro_fuel",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-56-c19-addrecipe0-338919018f4852ba",
+      "modernId": "burn/nut_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "56",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:nut_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-50-c19-addrecipe0-476710020b94bd39",
+      "modernId": "burn/oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 24,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "50",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-86-c19-addrecipe0-069b8cc2a00c0644",
+      "modernId": "burn/petrol",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 5,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "86",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:petrol",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-118-c19-addrecipe0-e325413f8c562ed0",
+      "modernId": "burn/potion_dragonblood",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 12,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "118",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:potion_dragonblood",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-118-c19-addrecipe0-e325413f8c562ed0",
+      "modernId": "burn/potion_goldencider",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 12,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "118",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:potion_goldencider",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-118-c19-addrecipe0-e325413f8c562ed0",
+      "modernId": "burn/potion_notchesbrew",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 12,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "118",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:potion_notchesbrew",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-182-c19-addrecipe0-92664b416a58d6fa",
+      "modernId": "burn/propane",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 30,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 5
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 4
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "182",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:propane",
+        "amountMb": 5
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-188-c19-addrecipe0-c0b28a693f5eb195",
+      "modernId": "burn/propylene",
+      "fuelMap": "burn",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 3,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "188",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:propylene",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-109-c19-addrecipe0-3eeda0e9f35556c2",
+      "modernId": "burn/ricevinegar",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "109",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:ricevinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-61-c19-addrecipe0-f6cb3bd72cedc89a",
+      "modernId": "burn/seed_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "61",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:seed_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-51-c19-addrecipe0-b1cbada7aeaada16",
+      "modernId": "burn/soulsandoil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 18,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "51",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:soulsandoil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-60-c19-addrecipe0-b9b76f7d254b5d72",
+      "modernId": "burn/sunflower_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "60",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:sunflower_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-156-c19-addrecipe0-84fa893e48fc9c33",
+      "modernId": "burn/tritium",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 1,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:tritiated_water",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "156",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:tritium",
+        "amountMb": 2
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-109-c19-addrecipe0-3eeda0e9f35556c2",
+      "modernId": "burn/vinegar",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 6,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "109",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:vinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-63-c19-addrecipe0-0f3bd16353456030",
+      "modernId": "burn/whale_oil",
+      "fuelMap": "burn",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 8,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "63",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Burn)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:whale_oil",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-110-c19-addrecipe0-0d8e5af86aad7101",
+      "modernId": "engine/applevinegar",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "110",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:applevinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-102-c19-addrecipe0-8ecc0f2e8bf430b4",
+      "modernId": "engine/binnie_rumdark",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "102",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_rumdark",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-102-c19-addrecipe0-8ecc0f2e8bf430b4",
+      "modernId": "engine/binnie_rumwhite",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "102",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_rumwhite",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-115-c19-addrecipe0-0531055363255373",
+      "modernId": "engine/binnie_vodka",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "115",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_vodka",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-106-c19-addrecipe0-c8dbd426419b923d",
+      "modernId": "engine/binnie_whiskeywheat",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "106",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:binnie_whiskeywheat",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-123-c19-addrecipe0-82f6d072a635d9db",
+      "modernId": "engine/bioethanol",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 12,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "123",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:bioethanol",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-110-c19-addrecipe0-0d8e5af86aad7101",
+      "modernId": "engine/canevinegar",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "110",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:canevinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-91-c19-addrecipe0-cbd898c0182f5f17",
+      "modernId": "engine/diesel",
+      "fuelMap": "engine",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 7,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "91",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:diesel",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-95-c19-addrecipe0-2387039a4343c836",
+      "modernId": "engine/fuel",
+      "fuelMap": "engine",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 8,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "95",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:fuel",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-83-c19-addrecipe0-f423878ce6d94bfe",
+      "modernId": "engine/kerosine",
+      "fuelMap": "engine",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 7,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "83",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:kerosine",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-98-c19-addrecipe0-268fd01ba3893ffa",
+      "modernId": "engine/nitro_fuel",
+      "fuelMap": "engine",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 12,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "98",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:nitro_fuel",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-87-c19-addrecipe0-c7d8cd25a72ec6d5",
+      "modernId": "engine/petrol",
+      "fuelMap": "engine",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 7,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "87",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:petrol",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-119-c19-addrecipe0-09a880b9375efa5a",
+      "modernId": "engine/potion_dragonblood",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 18,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "119",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:potion_dragonblood",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-119-c19-addrecipe0-09a880b9375efa5a",
+      "modernId": "engine/potion_goldencider",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 18,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "119",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:potion_goldencider",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-119-c19-addrecipe0-09a880b9375efa5a",
+      "modernId": "engine/potion_notchesbrew",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 18,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "119",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:potion_notchesbrew",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-110-c19-addrecipe0-0d8e5af86aad7101",
+      "modernId": "engine/ricevinegar",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "110",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:ricevinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-110-c19-addrecipe0-0d8e5af86aad7101",
+      "modernId": "engine/vinegar",
+      "fuelMap": "engine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 9,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "Legacy FluidsGT set expanded to its modern registered members (T127C catalog): each registered fluid of the family gets the verbatim Burn/Engine row.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "110",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Engine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:vinegar",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/anthracite_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 3240000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:anthracite",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/anthracite_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 360000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:anthracite",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/anthracite_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 90000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:anthracite",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/anthracite_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 40000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:anthracite",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/charcoal_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 1080000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "tiny_dust",
+          "count": 10
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:charcoal",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/charcoal_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 120000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "dust_div72",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:charcoal",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/charcoal_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 30000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "dust_div72",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:charcoal",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/charcoal_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 13333,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "dust_div72",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:charcoal",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/coal_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 1080000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "tiny_dust",
+          "count": 10
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:coal",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/coal_coke_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 2160000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:coal_coke",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/coal_coke_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 240000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:coal_coke",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/coal_coke_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 60000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:coal_coke",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/coal_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 120000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:coal",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/coal_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 30000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:coal",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/coal_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 13333,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:coal",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/lignite_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 540000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "tiny_dust",
+          "count": 10
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:lignite",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/lignite_coke_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 1080000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:lignite_coke",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/lignite_coke_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 120000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:lignite_coke",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/lignite_coke_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 30000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:lignite_coke",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/lignite_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 60000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:lignite",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/lignite_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 15000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:lignite",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/lignite_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 6666,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:lignite",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/lonsdaleite_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 12960000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:lonsdaleite",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/lonsdaleite_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 1440000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:lonsdaleite",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/lonsdaleite_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 360000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:lonsdaleite",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/lonsdaleite_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 160000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:lonsdaleite",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/peat_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 1350000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "small_dust",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:peat",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/peat_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 150000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "small_dust",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:peat",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/peat_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 37500,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:peat",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/peat_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 16666,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:ashes",
+          "form": "dust_div72",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:peat",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/pet_coke_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 4320000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:pet_coke",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/pet_coke_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 480000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:pet_coke",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/pet_coke_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 120000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 1
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:pet_coke",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-38-c19-addrecipe1-e8ccda8a2211dee4",
+      "modernId": "fluid_bed/prismane_block_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 6480000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 18
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "38",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 648
+      },
+      "inputMaterial": "gt6modern:prismane",
+      "inputForm": "block_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-39-c19-addrecipe1-e22c0e281409f97e",
+      "modernId": "fluid_bed/prismane_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 720000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "small_dust",
+          "count": 2
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "39",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 72
+      },
+      "inputMaterial": "gt6modern:prismane",
+      "inputForm": "dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-40-c19-addrecipe1-08a2d451fdb04dbe",
+      "modernId": "fluid_bed/prismane_small_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 180000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 9
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "40",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 18
+      },
+      "inputMaterial": "gt6modern:prismane",
+      "inputForm": "small_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "modernId": "fluid_bed/prismane_tiny_dust",
+      "fuelMap": "fluid_bed",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 80000,
+      "fluidOutputs": [],
+      "itemOutputs": [
+        {
+          "material": "gt6modern:dark_ashes",
+          "form": "dust_div72",
+          "count": 4
+        }
+      ],
+      "legacyProvenance": {
+        "reviewBasis": "Fluidized bed material cycle verbatim: duration = mFurnaceBurnTime * 3 * EU_PER_FURNACE_TICK scaled by the dust size factor, rate -1, calcite water input and the OM.dust ash by-product of mTargetBurning (UT.Code.units from U*2 basis).",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "41",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.FluidBed)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:molten_calcite",
+        "amountMb": 8
+      },
+      "inputMaterial": "gt6modern:prismane",
+      "inputForm": "tiny_dust"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-180-c19-addrecipe0-730e514d2a3b6065",
+      "modernId": "gas/butane",
+      "fuelMap": "gas",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 56,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 7
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 6
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "180",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:butane",
+        "amountMb": 7
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-155-c19-addrecipe0-e4a6ff1dca78dd1c",
+      "modernId": "gas/deuterium",
+      "fuelMap": "gas",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:heavy_water",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "155",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:deuterium",
+        "amountMb": 2
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-186-c19-addrecipe0-ad4dc14e2b764c4b",
+      "modernId": "gas/ethylene",
+      "fuelMap": "gas",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 5,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "186",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:ethylene",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-162-c19-addrecipe0-0206c483028feb81",
+      "modernId": "gas/gas_natural_gas",
+      "fuelMap": "gas",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 30,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 6
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "162",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:gas_natural_gas",
+        "amountMb": 5
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-153-c19-addrecipe0-31b1302fcbc1386e",
+      "modernId": "gas/hydrogen",
+      "fuelMap": "gas",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "153",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hydrogen",
+        "amountMb": 2
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-161-c19-addrecipe0-86b818e67822e79d",
+      "modernId": "gas/methane",
+      "fuelMap": "gas",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 30,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 6
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "161",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:methane",
+        "amountMb": 5
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-183-c19-addrecipe0-bf512eafd4f376ca",
+      "modernId": "gas/propane",
+      "fuelMap": "gas",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 40,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 5
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 4
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "183",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:propane",
+        "amountMb": 5
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-189-c19-addrecipe0-64b54daabcb04f2e",
+      "modernId": "gas/propylene",
+      "fuelMap": "gas",
+      "burnRatePerTick": -64,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:water",
+          "amountMb": 1
+        },
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "189",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:propylene",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-157-c19-addrecipe0-19793a3f35bb92bf",
+      "modernId": "gas/tritium",
+      "fuelMap": "gas",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 2,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:tritiated_water",
+          "amountMb": 3
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "157",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Gas)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:tritium",
+        "amountMb": 2
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-209-c19-addrecipe0-2788df336e2039c8",
+      "modernId": "hot/hotcarbondioxide",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 20,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:carbon_dioxide",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "209",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hotcarbondioxide",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-206-c19-addrecipe0-2b7fc90b0197db0a",
+      "modernId": "hot/hotheavywater",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 50,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:heavy_water",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "206",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hotheavywater",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-210-c19-addrecipe0-e5444b188602325f",
+      "modernId": "hot/hothelium",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 30,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:helium",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "210",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hothelium",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-211-c19-addrecipe0-e646bb275f71cef5",
+      "modernId": "hot/hotmoltenlicl",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 15,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:molten_lithium_chloride",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "211",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hotmoltenlicl",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-204-c19-addrecipe0-9a3fb79c5b06d21e",
+      "modernId": "hot/hotmoltensodium",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 30,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:molten_sodium",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "204",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hotmoltensodium",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-205-c19-addrecipe0-167fb25753feb420",
+      "modernId": "hot/hotmoltentin",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 40,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:molten_tin",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "205",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hotmoltentin",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-207-c19-addrecipe0-c4e2b34e28e5c29e",
+      "modernId": "hot/hotsemiheavywater",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 40,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:semiheavy_water",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "207",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hotsemiheavywater",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-208-c19-addrecipe0-a789658befdea736",
+      "modernId": "hot/hottritiatedwater",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 60,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:tritiated_water",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "208",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:hottritiatedwater",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-203-c19-addrecipe0-d3cb56a5555d5056",
+      "modernId": "hot/ic2hotcoolant",
+      "fuelMap": "hot",
+      "burnRatePerTick": -1,
+      "burnDurationTicks": 20,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:ic2coolant",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "203",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:ic2hotcoolant",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-192-c19-addrecipe0-20d99f454da8e727",
+      "modernId": "hot/lava",
+      "fuelMap": "hot",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 5,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:ic2pahoehoelava",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "192",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "minecraft:lava",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-201-c19-addrecipe0-72c725c3e8d0b1e3",
+      "modernId": "hot/watergeothermal",
+      "fuelMap": "hot",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 4,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:potion_mineralwater",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned heat-carrier fluid verbatim: signed rate and EU_PER_* constant duration from Loader_Fuels; modern fuel map reproduces abs(rate*duration) EU and the cold-carrier mB output.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "201",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Hot)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:watergeothermal",
+        "amountMb": 1
+      }
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-213-c19-addrecipe0-b43eed0819dacec3",
+      "modernId": "turbine/steam",
+      "fuelMap": "turbine",
+      "burnRatePerTick": -16,
+      "burnDurationTicks": 5,
+      "fluidOutputs": [
+        {
+          "fluid": "gt6modern:distilled_water",
+          "amountMb": 1
+        }
+      ],
+      "itemOutputs": [],
+      "legacyProvenance": {
+        "reviewBasis": "GT6-owned fluid verbatim: signed legacy rate (negative = generation), duration, 1 mB input and CO2 by-product from Loader_Fuels; the modern fuel map runtime (P12-F06 S1/S2) reproduces abs(rate*duration) EU, mB-conserving outputs.",
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_Fuels.java",
+        "legacyLines": "213",
+        "registrationSite": "legacy-reference/src/main/java/gregapi/data/FM.java (FM.Turbine)"
+      },
+      "inputFluid": {
+        "fluid": "gt6modern:steam",
+        "amountMb": 160
+      }
+    }
+  ],
+  "runtimeHonestDrops": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-191-c19-addrecipe0-e0b8a2da67a9f21f",
+      "legacyLine": 191,
+      "reason": "FM.Hot Blaze row has NF output and the map needs outputs (RecipeMap aNeedsOutputs=T, Recipe.java L323): legacy addRecipe returns null, so the modern side faithfully has no row.",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "F06-S2"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-164-c19-addrecipe0-04b3f6009a09cbb1",
+      "legacyLine": 164,
+      "reason": "naturalgas is a FL alias of gas_natural_gas (FL.java L410); the row duplicates L160 and is rejected by the collision check (Recipe.java L285). Modern side has the single canonical row.",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "F06-S2"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-165-c19-addrecipe0-c162734fe849087a",
+      "legacyLine": 165,
+      "reason": "Same alias duplicate as L164, Gas map.",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "F06-S2"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-168-c19-addrecipe0-7984f27d0431dec1",
+      "legacyLine": 168,
+      "reason": "gas.natural is a FL alias of gas_natural_gas (FL.java L410); the row duplicates L160 and is rejected by the collision check.",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "F06-S2"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-169-c19-addrecipe0-c95401c00e535e71",
+      "legacyLine": 169,
+      "reason": "Same alias duplicate as L168, Gas map.",
+      "resolution": "INTENTIONAL_DROP",
+      "decision": "F06-S2"
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "legacyLine": 41,
+      "material": "coal_coke",
+      "form": "tiny_dust",
+      "reason": "OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "legacyLine": 41,
+      "material": "lignite_coke",
+      "form": "tiny_dust",
+      "reason": "OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-41-c19-addrecipe1-3c3d2a0459c8c247",
+      "legacyLine": 41,
+      "material": "pet_coke",
+      "form": "tiny_dust",
+      "reason": "OM.dust(ash amount 4004000) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "charcoal",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 1126125) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "coal",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 1126125) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "coal_coke",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 500500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "anthracite",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 2252250) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "prismane",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 4504500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "lonsdaleite",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 2252250) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "lignite",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 1126125) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "lignite_coke",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 500500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "pet_coke",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 500500) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    },
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_fuels.java-42-c19-addrecipe1-fe68d0177d5cd9af",
+      "legacyLine": 42,
+      "material": "peat",
+      "form": "dust_div72",
+      "reason": "OM.dust(ash amount 2252250) is below the 1/72 dust granularity (OM.java L461) and returns null; the row has no outputs and legacy aNeedsOutputs (Recipe.java L323) rejects it. Modern side faithfully has no row."
+    }
+  ],
+  "notes": "Runtime-honest drops are calls whose legacy addRecipe returns null (collision check or aNeedsOutputs rejection); the modern fuel map faithfully has no row for them, so their keys resolve to INTENTIONAL_DROP. All other owned keys resolve to MIGRATED with the rows above as runtime evidence."
+}

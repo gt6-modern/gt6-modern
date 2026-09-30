@@ -57,4 +57,13 @@ public final class FuelMap {
         }
         return null;
     }
+
+    /** First entry consuming the given material form (fluidized-bed rows). */
+    public FuelEntry find(NamespacedId material, String form) {
+        if (material == null || form == null) return null;
+        for (FuelEntry entry : entries) {
+            if (entry.consumesMaterialForm(material, form)) return entry;
+        }
+        return null;
+    }
 }

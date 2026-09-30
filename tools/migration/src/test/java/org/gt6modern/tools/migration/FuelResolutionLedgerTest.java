@@ -125,10 +125,17 @@ class FuelResolutionLedgerTest {
         assertEquals(SOURCE, resolution.get("sourcePath").getAsString());
         assertEquals(27, resolution.getAsJsonObject("decisionSummary")
             .get("PHASE_13_COMPAT").getAsInt());
-        assertEquals(81, resolution.getAsJsonObject("decisionSummary")
+        // P12-F06 S2: the 81 owned keys resolve to 75 partially-migrated keys
+        // (batch-021 runtime rows) and 6 runtime-honest drops.
+        assertEquals(75, resolution.getAsJsonObject("decisionSummary")
+            .get("PARTIALLY_MIGRATED").getAsInt());
+        assertEquals(6, resolution.getAsJsonObject("decisionSummary")
+            .get("INTENTIONAL_DROP").getAsInt());
+        assertEquals(0, resolution.getAsJsonObject("decisionSummary")
             .get("UNREVIEWED_BLOCKED").getAsInt());
 
-        Map<Integer, JsonObject> inventoryByLine = byLine(inventoryRows(), "source");
+        List<JsonObject> inventoryRows = inventoryRows();
+        Map<Integer, JsonObject> inventoryByLine = byLine(inventoryRows, "source");
         Map<Integer, JsonObject> callsByLine = byLine(catalogCalls(), "source");
         Map<Integer, ExpectedFuel> expectedByLine = new LinkedHashMap<>();
         PHASE_13.forEach(expected -> assertTrue(
@@ -137,13 +144,19 @@ class FuelResolutionLedgerTest {
         ));
 
         JsonArray entries = resolution.getAsJsonArray("entries");
-        assertEquals(PHASE_13.size(), entries.size());
+        assertEquals(108, entries.size());
         Set<Integer> actualLines = new HashSet<>();
         for (JsonElement element : entries) {
             JsonObject entry = element.getAsJsonObject();
             int line = entry.get("legacyLine").getAsInt();
             ExpectedFuel expected = expectedByLine.get(line);
-            assertNotNull(expected, "unexpected terminal line " + line);
+            if (expected == null) {
+                // P12-F06 S2 rows carry their own ledger tests; the pin here is
+                // that every non-compat entry belongs to the owned keys and
+                // names its follow-up decision.
+                assertEquals("F06-S2", entry.get("decision").getAsString(), "line " + line);
+                continue;
+            }
             assertTrue(actualLines.add(line), "duplicate resolution line " + line);
             assertEquals(inventoryByLine.get(line).get("entryKey").getAsString(),
                 entry.get("sourceEntryKey").getAsString());
@@ -218,11 +231,11 @@ class FuelResolutionLedgerTest {
             assertFalse(aliasResolutions.containsKey(name), name);
         });
         assertTrue(ownedNames.containsAll(Set.of("naturalgas", "gas.natural")),
-            "base-owned natural-gas aliases must stay UNREVIEWED with the missing fuel runtime");
+            "base-owned natural-gas aliases resolve to the owned gas_natural_gas fluid");
     }
 
     @Test
-    void semanticLedgerMovesOnlyPureCompatRowsAndLeavesRuntimeBlockersUnreviewed()
+    void semanticLedgerMovesCompatRowsToTerminalAndOwnedKeysToTheirRuntimeResolution()
         throws IOException {
         JsonObject ledger = load("migration/generated/semantic-coverage-ledger.json");
         Map<String, Integer> counts = new HashMap<>();
@@ -239,7 +252,12 @@ class FuelResolutionLedgerTest {
                 assertEquals("t128-recipes-fuels", entry.get("reviewSource").getAsString());
             }
         }
-        assertEquals(Map.of("PHASE_13_COMPAT", 27, "UNREVIEWED", 81), counts);
+        // P12-F06 S2: every owned key carries a runtime resolution; the partial
+        // keys move to MIGRATED when S3 closes the machine-consumption boundary.
+        assertEquals(Map.of(
+            "PHASE_13_COMPAT", 27,
+            "PARTIALLY_MIGRATED", 75,
+            "INTENTIONAL_DROP", 6), counts);
         assertEquals(PHASE_13.stream().map(ExpectedFuel::line).collect(java.util.stream.Collectors.toSet()),
             terminalLines);
     }
