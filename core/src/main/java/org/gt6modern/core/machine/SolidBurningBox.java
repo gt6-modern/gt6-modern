@@ -41,6 +41,14 @@ public final class SolidBurningBox {
     public Snapshot snapshot() { return state; }
     public void restore(Snapshot value) { state = Objects.requireNonNull(value); }
 
+    /** Marks the box lit; legacy contact semantics (fire neighbour or player action). */
+    public void ignite() {
+        if (state.burning) return;
+        state = new Snapshot(2, state.fuelMaterial, state.fuelForm, state.fuelCount,
+            state.ashMaterial, state.ashCount, state.pendingMaterial, state.pendingAsh,
+            state.heat, true);
+    }
+
     /** Accepts more items of the burning material, or the first one; M1 slot semantics. */
     public int insert(String fuelMaterial, String fuelForm, int amount, boolean simulate) {
         Objects.requireNonNull(fuelMaterial, "fuelMaterial");

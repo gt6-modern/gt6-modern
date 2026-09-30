@@ -171,6 +171,17 @@ public final class ProgressionReachabilityChecker {
                 ));
                 continue;
             }
+            if ("fuel-entries".equals(kind)) {
+                if (hasAny) {
+                    throw new IllegalStateException(
+                        "Fuel-entries batch " + batchId + " must not carry static recipe arrays");
+                }
+                if (readArray(batch, "fuelEntries").isEmpty()) {
+                    throw new IllegalStateException(
+                        "Fuel-entries batch " + batchId + " carries no fuel entries");
+                }
+                continue; // consumption data, not production recipes: no graph rows
+            }
             if (!hasAny) {
                 if (kind != null) {
                     throw new IllegalStateException(
