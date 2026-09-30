@@ -350,7 +350,8 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
         data.putLong("total_emitted", totalEmittedUnits);
         ListTag slotList = new ListTag();
         for (ItemStack slot : slots) {
-            slotList.add(slot.save(registries));
+            // ItemStack.save throws on empty stacks; empty slots round-trip as empty tags.
+            slotList.add(slot.isEmpty() ? new CompoundTag() : slot.save(registries));
         }
         data.put("slots", slotList);
         tag.put(DATA, data);
