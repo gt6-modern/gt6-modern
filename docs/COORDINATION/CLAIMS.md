@@ -83,6 +83,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-09-30 P12-E02 S4 form 键单一权威补全
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S4 处理 `[review][M5] #287`：`MaterialFormKeys` 补逆向操作（isFormPath/formPathOf）+ 5 个生产站点去手工 `form_` 字面量 + grep 型守卫 | dsh-captain | agent/captain/e02-form-key-authority | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S4-FORM-KEY-AUTHORITY-2026-09-30.md。**纯结构归一、产物逐字节不变**；不含 #287 的另外 12 处配方键拼接点，也不与 #335（form 词汇方言）合并。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-30 P12-E02 S3 双配方模型常量归一与边界显式化
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
