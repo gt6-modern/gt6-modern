@@ -71,8 +71,16 @@ class ReviewedContentGeneratorTest {
         // P12-F03: the sixteen generalized Mixer hydration recipes of batch-010;
         // P12-F03 batch-012: the twelve Mixer alkali-hydration recipes;
         // P12-F03 batch-013: the sixteen Mixer Si/Mn hydration + Ca/Mg
-        // carbonation recipes.
-        assertEquals(24, manifest.get("batchCount").getAsInt());
+        // carbonation recipes;
+        // P12-F06 batch-021: the reviewed fuel-entries batch.
+        assertEquals(25, manifest.get("batchCount").getAsInt());
+        assertEquals(83, manifest.get("generalizedRecipeCount").getAsInt());
+        assertEquals(120, manifest.get("fuelEntryCount").getAsInt());
+        assertEquals(1, manifest.getAsJsonArray("fuelEntryBatchIds").size());
+        assertEquals(
+            "batch-021-fuels",
+            manifest.getAsJsonArray("fuelEntryBatchIds").get(0).getAsString()
+        );
         assertEquals(83, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(6, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
