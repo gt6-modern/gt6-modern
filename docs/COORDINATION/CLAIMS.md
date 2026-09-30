@@ -83,6 +83,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-09-30 P12-E02 S6 打断 material ↔ material.generated 包级循环
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S6 处理 `[review][M14] #316`：消除 `material` → `material.generated` 这条边（向下边只 1 处：StarterMaterials:6/119），加架构守卫，并同步生成器 | dsh-captain | agent/captain/e02-material-cycle | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S6-MATERIAL-PACKAGE-CYCLE-2026-09-30.md。硬约束：**注册表内容逐项不变**（断环不是裁剪内容）、**不改 createRegistry() 调用点**、**生成器与测试同步改并验证幂等**、守卫先红后绿。#296/#315/#288 不在本片。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-30 P12-E02 S5 每 tick 预算重置的责任与回归锁定
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
