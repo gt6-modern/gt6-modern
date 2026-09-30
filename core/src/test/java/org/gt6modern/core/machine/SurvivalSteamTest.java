@@ -16,7 +16,7 @@ class SurvivalSteamTest {
     @Test void fuelRequiresIgnitionAndSpendsHeatWithoutReceiver() {
         SolidBurningBox box = new SolidBurningBox();
         assertEquals(0, box.tick(true).heat());
-        box.insert(SolidBurningBox.Fuel.COAL, 2, false);
+        box.insert("gt6modern:coal", "dust", 2, false);
         assertEquals(0, box.tick(true).heat());
         box.ignite();
         assertEquals(0, box.tick(true).heat());
@@ -33,9 +33,9 @@ class SurvivalSteamTest {
     @Test void ashAndAirBlockRefuelingAndSimulationDoesNotMutate() {
         SolidBurningBox box = new SolidBurningBox();
         var empty = box.snapshot();
-        assertEquals(64, box.insert(SolidBurningBox.Fuel.CHARCOAL, 64, true));
+        assertEquals(64, box.insert("gt6modern:charcoal", "dust", 64, true));
         assertEquals(empty, box.snapshot());
-        box.insert(SolidBurningBox.Fuel.CHARCOAL, 64, false);
+        box.insert("gt6modern:charcoal", "dust", 64, false);
         box.ignite();
         box.tick(false);
         assertEquals(64, box.snapshot().fuelCount());
@@ -72,8 +72,8 @@ class SurvivalSteamTest {
 
     @Test void fullOrDifferentAshStackStopsNextFuelButDoesNotRecoverSpentHeat() {
         SolidBurningBox box = new SolidBurningBox();
-        box.restore(new SolidBurningBox.Snapshot(1, SolidBurningBox.Fuel.COAL, 1,
-            SolidBurningBox.Fuel.COAL, 64, SolidBurningBox.Fuel.COAL, 1, 24, true));
+        box.restore(new SolidBurningBox.Snapshot(2, "gt6modern:coal", "dust", 1,
+            "gt6modern:dark_ashes", 64, "gt6modern:dark_ashes", 1, 24, true));
         assertEquals(24, box.tick(true).heat());
         assertEquals(1, box.snapshot().fuelCount());
         assertEquals(1, box.snapshot().pendingAsh());
@@ -85,6 +85,50 @@ class SurvivalSteamTest {
         assertEquals(0, box.snapshot().fuelCount());
         assertEquals(1, box.snapshot().ashCount());
         assertEquals(30000, box.snapshot().heat());
+    }
+
+    @Test void reviewedRowsScaleHeatWithLegacyBurnTimes() {
+        SolidBurningBox box = new SolidBurningBox();
+        box.insert("gt6modern:lignite", "dust", 1, false); // 800 burn ticks -> 15,000.
+        box.ignite();
+        assertEquals(0, box.tick(true).heat());
+        assertEquals(15000, box.snapshot().heat());
+        assertEquals(1, box.snapshot().pendingAsh()); // lignite leaves one small dark ash.
+        SolidBurningBox coke = new SolidBurningBox();
+        coke.insert("gt6modern:coal_coke", "dust", 1, false); // 3200 burn ticks -> 60,000.
+        coke.ignite();
+        assertEquals(0, coke.tick(true).heat());
+        assertEquals(60000, coke.snapshot().heat());
+        assertEquals(1, coke.snapshot().pendingAsh()); // tiny dark ash.
+        SolidBurningBox bituminous = new SolidBurningBox();
+        bituminous.insert("gt6modern:peat_bituminous", "dust", 1, false); // 2400 ticks -> 45,000.
+        bituminous.ignite();
+        assertEquals(0, bituminous.tick(true).heat());
+        assertEquals(45000, bituminous.snapshot().heat());
+        assertEquals(0, bituminous.snapshot().pendingAsh());
+        assertNull(bituminous.snapshot().pendingMaterial()); // PeatBituminous burns to nothing.
+    }
+
+    @Test void snapshotsStayStrictAndMixedMaterialsAreRejected() {
+        SolidBurningBox box = new SolidBurningBox();
+        assertThrows(IllegalArgumentException.class,
+            () -> box.insert("gt6modern:copper", "dust", 1, false)); // not a burning material.
+        box.insert("gt6modern:coal", "dust", 1, false);
+        assertEquals(0, box.insert("gt6modern:charcoal", "dust", 1, true)); // no mixed fuel stacks.
+        assertThrows(IllegalArgumentException.class,
+            () -> box.restore(new SolidBurningBox.Snapshot(1, "gt6modern:coal", "dust", 1,
+                null, 0, null, 0, 0, false))); // schema 1 is gone.
+        assertThrows(IllegalArgumentException.class,
+            () -> box.restore(new SolidBurningBox.Snapshot(2, null, null, 0, "gt6modern:ashes", 0,
+                null, 0, 0, false))); // zero-count material.
+        assertThrows(IllegalArgumentException.class,
+            () -> box.restore(new SolidBurningBox.Snapshot(2, "gt6modern:coal", null, 1,
+                null, 0, null, 0, 0, false))); // form must ride with the material.
+        SolidBurningBox blocks = new SolidBurningBox();
+        blocks.insert("gt6modern:coal", "block_dust", 2, false);
+        assertEquals(2, blocks.extractFuel(64, false));
+        assertNull(blocks.snapshot().fuelMaterial());
+        assertNull(blocks.snapshot().fuelForm()); // the form leaves with the last item.
     }
 
     @Test void boilerCoolingCalcificationAndHazardsMatchSource() {
