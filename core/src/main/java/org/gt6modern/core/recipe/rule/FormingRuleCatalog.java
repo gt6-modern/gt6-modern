@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.material.MaterialAmount;
@@ -322,7 +323,7 @@ public final class FormingRuleCatalog {
     }
 
     private static NamespacedId formItem(String form) {
-        return new NamespacedId("gt6modern", "form_" + form);
+        return MaterialFormKeys.formItemId(form);
     }
 
     private static Map<NamespacedId, String> materialComponent(MaterialId material) {
