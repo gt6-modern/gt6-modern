@@ -22,7 +22,7 @@
 /** Basis points denominator of the legacy chance system: 10000 = 100%. */
 public static final int MAX_CHANCE_BASIS_POINTS = 10000;
 ```
-而 `UniversalProcessingRecipe` 在 **5 处**写**裸字面量** `10_000`（`:40` 默认补齐、`:51` 校验上界、`:78-81` 若干预置 chance 列表）——**同一个语义常量双份**，且新模型这侧没有引用旧模型的常量。
+而 `UniversalProcessingRecipe` 在 **9 个源码行 / 24 个 token** 写**裸字面量** `10_000`（`:40` 默认补齐、`:51` 校验上界、`:78-83` 六条表项、`:86`；实现时实测，非 5 处）——**同一个语义常量双份**，且新模型这侧没有引用旧模型的常量。
 
 > #334 已修复「`chance==0` 语义相反」这一**行为**分叉（已验证归一方向与 legacy 一致）。本片处理的是**结构**分叉，不重开 #334。
 
@@ -46,7 +46,7 @@ public static final int MAX_CHANCE_BASIS_POINTS = 10000;
 ## 4. 验收标准
 
 1. `10_000` 裸字面量在 `UniversalProcessingRecipe` 中**归零**，且两侧引用**同一**权威常量（用 grep 型守卫或测试锁定）。
-2. 常量归一后，`chance` 校验/默认行为**逐项不变**（含 #334 的 `0 → 必出` 归一）：既有的 `UniversalProcessingPlannerTest` 两条用例保持绿，并补一条「两模型对同一 basis-points 值解释一致」的对照断言。
+2. 常量归一后，`chance` 校验/默认行为**逐项不变**（**注意**：`0 → 必出` 的归一在 `main` 上**尚不存在**——它在 mydanyi 的 **#334（未合并）** 里，且 #334 只覆盖 `UniversalProcessingRecipe` 的存储侧，**不覆盖** `UniversalProcessingPlanner:66` 的投骰与本片 §5 所列的 neoforge 投骰点。故两模型对 `0` 的分歧在 main 上**真实存在且分两层**）：既有的 `UniversalProcessingPlannerTest`（实际 6 条用例）保持绿，并补一条「两模型对同一 basis-points 值解释一致」的对照断言。
 3. 索引部分：给出可复现的候选数/耗时口径 + **明确结论**（分桶或不分桶 + 理由）；若分桶，须有「首个匹配次序不变」「重复 id 仍报错」「selector/能量策略不变」三条断言。
 4. 不得放宽/删除任何既有断言；不得在未测出性能退化的前提下声称性能缺陷。
 
