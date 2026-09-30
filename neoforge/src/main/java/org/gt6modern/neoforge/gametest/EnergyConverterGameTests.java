@@ -175,8 +175,11 @@ public final class EnergyConverterGameTests {
     public void laserAbsorberConvertsLightIntoElectricityForABatteryBox(GameTestHelper helper) {
         BlockPos converterPos = new BlockPos(3, 1, 3);
         BlockPos front = converterPos.north();
-        helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(ABSORBER).get().defaultBlockState());
+        // The sink runs its per-tick budget reset in placement order: place it first so
+        // the budget is live when the waste-energy converter makes its single push —
+        // a rejected opening packet would be drained as waste and lost for good.
         helper.setBlock(front, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
+        helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(ABSORBER).get().defaultBlockState());
         EnergyConverterBlockEntity absorber = (EnergyConverterBlockEntity) helper.getBlockEntity(converterPos);
         BatteryBoxBlockEntity sink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
         sink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
