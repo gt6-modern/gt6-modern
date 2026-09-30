@@ -84,6 +84,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-10-01 P12-E02 S11 neoforge main 源集的平台无关类分层
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S11 处理 `[review][M12] #294`：按**角色**（不是按「无 MC import」）分类 neoforge main 源集中 44 个平台无关类，仅对**被证明可下沉**者做移动，并记录边界 | dsh-captain | agent/captain/e02-neoforge-layering | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S11-NEOFORGE-LAYERING-2026-10-01.md。复核警告「**仅凭不 import Minecraft 不能确定类放错层**」，且抽查已证（`Gt6Attachments`/`Gt6EnergyHandler`/`StarterTranslations` 按角色属平台层；`MultiblockMachineStructures` 是真候选）。**禁止**过强守卫、**禁止**批量搬迁；**「不明显下沉」是合法结论**。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-10-01 P12-E02 S10 SHA-256 站点的输入契约分类与有条件收敛
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
