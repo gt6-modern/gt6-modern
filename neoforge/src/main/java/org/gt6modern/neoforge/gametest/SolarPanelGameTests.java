@@ -48,9 +48,11 @@ public final class SolarPanelGameTests {
         // reads the live level — pin both, exactly like the fluid rain tests do.
         helper.getLevel().setWeatherParameters(1200, 0, false, false);
         helper.getLevel().setRainLevel(0.0F);
-        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
+        // Block entity tickers run in placement order: place the sinks first so
+        // their per-tick budget reset is live before the panel's first dispatch.
         helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         helper.setBlock(rear, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
+        helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
         // One empty battery per sink opens the doInject budget (mChargeableCount *
         // mInput * 2 = 16 EU/tick) while batteryCount stays zero (no emission), so
