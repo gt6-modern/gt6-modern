@@ -649,3 +649,31 @@ The thirteenth shared point, `refreshConnections`, differs semantically in all t
 **Locked accepted surface.** Registered ids (`brass_item_pipe`, `bronze_fluid_pipe`), blockstate variant structure (shared `TransportConnectionGeometry`), models/blockstates (id-driven via `TransportConnectionModelProvider`), and lang keys.
 
 **Links.** Issues #288 and #315; slice spec `docs/reports/P12-E02-S8-TRANSPORT-LANES-2026-10-01.md`; no code change was made (branch `agent/captain/e02-transport-lanes` carries only the slice definition).
+
+### D160 — Five SHA-256 input contracts; convergence is not warranted and contracts must not be merged
+
+**Context.** `[review][H3] #279`. Forty-two `MessageDigest` SHA-256 sites exist across `core`, `neoforge`, `tools/localization` and `tools/migration`. The re-review classified the scatter as maintenance debt, explicitly found **no evidence that the scatter itself caused hash errors**, and warned that *the same algorithm does not imply the same input contract*: CRLF/LF, character encoding, hex format and exception context all affect audit evidence.
+
+**Measured classification (S10, all 42 sites).**
+
+| Contract | Input → output | Sites |
+|---|---|---|
+| **A** | UTF-8 text of one string → lower-case hex, no separators | 3 sharing an identical body (`Legacy{Fluid,FormContent,Material}CatalogGenerator`) + 1 hand-written `%02x` variant (`T128TriageGenerator`) |
+| **B** | ordered map stream `key NUL value` (no trailing NUL) | 3 (`LegacyRecipeCatalogGenerator`, `LegacyMachineCatalogGenerator`, `LegacyEnergyTransportCoverCatalogGenerator`) |
+| **C** | ordered map stream `key NUL value NUL` (trailing NUL per entry) | 2 (`ReviewedContentGenerator`, `SemanticCoverageGenerator`) |
+| **D** | raw file or resource bytes | 3 production helpers + 28 test sites |
+| **E/F** | audit-normalised text (worldgen rule; surface-rock observation) | 1 each |
+| — | Git blob (`blob <len>\0<bytes>`) | **0** |
+
+**Decision.** No cross-contract convergence. Specifically:
+- **B and C differ by a single NUL byte**, so their digests necessarily differ; merging them (or parameterising one helper) would turn "silently change a digest" into a one-line edit. Each stays independent.
+- **D's production helpers are contract-agnostic** — the same helper is fed both raw file bytes and explicit UTF-8 text depending on the call site — so extracting a helper would not remove the ambiguity at all.
+- **D's 28 test sites stay as independent recomputation.** Their value is that they re-derive expected values by a route independent of production; unifying them onto a production helper would destroy exactly that independence.
+- **A′** shares A's contract but formats hex by hand and has no regeneration gate; rewriting it is riskier than leaving it.
+- **E and F** are one site each with different normalisation rules.
+
+**Consequence for any future refactor.** Do not introduce a generic `sha256(...)`. Any shared helper must be **named for its contract** (`sha256OfUtf8Text`, `sha256OfGitBlob`, `sha256OfOrderedMapStream`, …), and a change to any site's input shape is a change to audit evidence, which requires regenerating and re-committing the affected artefacts.
+
+**Related.** Issue #355 records a defect this classification surfaced: `HandlerRecipeRuleAuditGenerator` hashes a text legacy source by **working-tree raw bytes** (`:83`) while reading the same file as text (`:82`) and normalising newlines for its own rows (`:344`), and the committed `legacy-inventory.json` therefore pins the CRLF digest (measured: 64 occurrences) rather than the pinned revision's content digest (0 occurrences). That is the #205-F1 shape and is tracked separately.
+
+**Links.** Issue #279; slice spec `docs/reports/P12-E02-S10-DIGEST-CONTRACTS-2026-10-01.md`; issue #355; no code change was made.
