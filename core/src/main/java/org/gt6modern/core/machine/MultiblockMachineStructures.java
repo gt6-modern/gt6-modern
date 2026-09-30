@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.neoforge.machine;
+package org.gt6modern.core.machine;
 
 import java.util.Optional;
 
-import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.multiblock.MultiblockStructureDefinition;
 import org.gt6modern.core.multiblock.StarterMultiblockStructures;
 
