@@ -87,6 +87,11 @@ public final class Gt6MachineCapabilities {
         // identities still on the generic shell (steam turbine, liquid motor, electromagnet).
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.ENERGY_CONVERTER.get(), EnergyConverterBlockEntity::nativeEnergyHandler);
+        // P12-E06 S5: the dedicated passive battery BE owns the single-block battery
+        // rows (BatteryEU/AdvEU/LU, Power Cells); the ZPM stays on the generic shell
+        // because the modern family catalog has no QU family yet.
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.PASSIVE_BATTERY.get(), PassiveBatteryBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,

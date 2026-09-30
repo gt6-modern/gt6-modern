@@ -54,7 +54,11 @@ public final class SolarPanelGameTests {
         frontSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         rearSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         helper.startSequence().thenIdle(2).thenExecute(() -> {
-            if (frontSink.energyStored() != 16) throw new GameTestAssertException("front receiver did not receive solar EU: stored " + frontSink.energyStored());
+            if (frontSink.energyStored() != 16) throw new GameTestAssertException(
+                "front receiver did not receive solar EU: stored " + frontSink.energyStored()
+                + " lastEmit " + solar.lastEmittedUnits() + " offer " + solar.solarState().storedEnergy()
+                + " boxInput " + frontSink.inputPerPacket() + " boxMax " + frontSink.bufferMax()
+                + " block " + helper.getLevel().getBlockState(helper.absolutePos(front)).getBlock());
             if (rearSink.energyStored() != 0) throw new GameTestAssertException("roof neighbour absorbed solar EU");
             if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("ticker did not record one 8 EU front dispatch");
             if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("successful front dispatch did not clear offer");

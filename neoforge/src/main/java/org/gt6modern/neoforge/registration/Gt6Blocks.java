@@ -600,6 +600,10 @@ public final class Gt6Blocks {
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry
+                ) : PassiveBatteryBlockEntity.isPassiveBattery(entry) ? new PassiveBatteryBlock(
+                    BlockBehaviour.Properties.of()
+                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
+                        .sound(SoundType.METAL), entry
                 ) : (entry.legacyClass().equals("MultiTileEntityAdvancedCraftingTable")
                     || entry.legacyClass().equals("MultiTileEntityChargingCraftingTable")) ? new ToolCraftingTableBlock(
                     BlockBehaviour.Properties.of()
