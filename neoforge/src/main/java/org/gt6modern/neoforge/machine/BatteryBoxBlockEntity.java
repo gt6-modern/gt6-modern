@@ -50,10 +50,6 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
  */
 public final class BatteryBoxBlockEntity extends BlockEntity {
     private static final String DATA = "gt6modern_battery_box";
-    /** Legacy CS.V (pinned 3703e403), indexed by the machine tier. */
-    private static final long[] LEGACY_VOLTAGES = {
-        8, 32, 128, 512, 2048, 8192, 32768, 131072, 524288, 2097152
-    };
 
     private final MachineCatalogEntry entry;
     private final long input;
@@ -75,8 +71,8 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
         if (tier < 0) {
             throw new IllegalArgumentException("not a legacy battery box id: " + entry.legacyId());
         }
-        input = LEGACY_VOLTAGES[tier];
-        output = LEGACY_VOLTAGES[tier];
+        input = LegacyVoltages.V[tier];
+        output = LegacyVoltages.V[tier];
         inventorySize = entry.legacyId() >= 10090 ? 16 : 4;
         bufferMax = input * 320 * inventorySize;
         slots = new ItemStack[inventorySize];

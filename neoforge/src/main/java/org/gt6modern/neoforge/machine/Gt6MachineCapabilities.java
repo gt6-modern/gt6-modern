@@ -82,6 +82,11 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::itemHandler);
+        // P12-E06 S4: the dedicated packet-to-packet converter BE owns its family
+        // conversion; the family-wide registration above keeps serving the converter
+        // identities still on the generic shell (steam turbine, liquid motor, electromagnet).
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.ENERGY_CONVERTER.get(), EnergyConverterBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,

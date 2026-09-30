@@ -135,6 +135,12 @@ public final class Gt6BlockEntities {
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof org.gt6modern.neoforge.machine.BatteryBoxBlock).toList()), null
         ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.EnergyConverterBlockEntity>> ENERGY_CONVERTER =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("energy_converter", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.EnergyConverterBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolCoinBlockEntity>> TOOL_COIN =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_coin", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.ToolCoinBlockEntity::new,
