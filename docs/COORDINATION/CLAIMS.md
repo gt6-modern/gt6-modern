@@ -71,6 +71,18 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Issue #325 GameTest 全服存量红 + ToolAutomaticLifecycleGameTests:89 NPE 崩运行 + 无基线无门禁 | wb-captain | agent/captain/issue-325-gametest-baseline-npe | DONE af7a98b70（[PR #339](https://github.com/gt6-modern/gt6-modern/pull/339) OPEN Ready、未合并；issue 保持 open） | 2026-09-29 | 2026-09-29 | 同日 | 本单只做 issue 可自主的 2/3 两项：修 saved() NPE 使全服确定性产出汇总行 + 机读已知红基线入库；逐条定性在回帖给证据清单，CI 门禁决策留 owner。先在 main 上服务器复现拿完整堆栈与红名单。交付：① saved() 对缺失 BlockEntity fail-closed 抛 GameTestAssertException（原裸 NPE 逃出 harness 杀死整次运行）；② 机读基线 docs/reports/data/P12-GAMETEST-KNOWN-RED-BASELINE.tsv 入库（14 行：cluster + 断言原文 + 分类），GameTestKnownRedBaselineTest 钉 schema（meta 键集、排序唯一、sha/日期格式、分类词表、red_count 一致）。两轮全服 456 tests 均确定性产出汇总行（main 一轮 + 修复分支一轮，名单逐行一致，0 NPE）；fluid fixture 0/1000 簇 4 条、requires-normal-terrain 设计不可满足 4 条、product-defect-candidate 2 条（acid funnel 未消耗/solar EU delta 16→2）、test-code-bug 1 条（对 cfoam 设 color 属性）、stale-expectation 1 条（PR #333 修）、flaky 1 条（realrandomtick 两轮皆红但 issue 观察过波动）、needs-stacktrace 1 条（NoSuchElementException 无堆栈）。CI 门禁决策与 sapling 堆栈深挖留后续，issue 不关 |
 
+## Issue 状态约定：`shelved`（2026-09-30 起）
+
+**已讨论并决定搁置的 issue** 一律加标签 **`shelved`**（同时保留其原有优先级标签，如 `P2`），并在 issue 内留一条「处置决定」评论，写明：
+
+1. **决定内容**（做什么 / 不做什么）；
+2. **依据**（复核结论或讨论结论）；
+3. **将来若要重启时的注意事项**（避免重算已澄清的事实）；
+4. **状态说明**：保留 open 作已知差异索引，但**不应再被盘账当作待办项**。
+
+首个应用：#330（石层岩石与原版同名显示名冲突）。
+
+注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
 ## 2026-09-30 P12-E02 S3 双配方模型常量归一与边界显式化
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
