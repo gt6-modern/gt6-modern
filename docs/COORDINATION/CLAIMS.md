@@ -51,7 +51,8 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P12-E06 能量存储与转换族（battery/converter/charger/gear/laser/nuclear） | wb-captain | agent/captain/p12-e06-energy-storage-conversion | ACTIVE | 2026-09-30 | — | — | 按 PHASE12-capability-packages.md 认领（Owner 拍板选 E06，写入配额第 5 席）。整包验收边界：目录与通用状态机已在 main；剩余 receive-to-convert、真实世界端点、全族测试。先缺口审计（现存族 vs legacy battery 族），再按依赖实现，RED 先行。审计结论（2026-09-30）：E06 族 catalog 身份 battery_box 42 + energy_converter 93 + nuclear_reactor 49 = 184；core 已有 S1 BatteryBoxEnergyLogic（legacy TileEntityBase10EnergyBatBox per-second band 扫描+mode 排放，含测试）与 S2 EnergyConverterLogic（family 转换语义，含测试），但两者在 neoforge **零接线**（同 #313 模式）；EnergyMachineState 通用状态机 javadoc 已把 battery box/converter/crystal charger 列为目标；排放走推送模式（BronzeSteamEngineBlockEntity 先例：capability 查相邻 receiver.receive），D130 临时面语义可复用（DOWN 输出/其余输入）；battery/battery_singleuse form 物品已在 form-item catalog。第一刀定为 S3：BatteryBox 真实世界端点（专属 Block 分派 + BE + 电池槽 BatteryCell 适配 + 收/排包 + GameTest RED 先行）。S3 交付（2026-09-30，PR #341，分支同认领分支，3 commits 7512566b5/57043b1dc/a00622be8）：专用 BatteryBoxBlock/BlockEntity 承接 legacy TileEntityBase10EnergyBatBox 全语义（doInject 收包门/预算/超压拆机、S1 band 扫描、每 tick 计数+FRONT mode 排放、电池槽 ItemHandler、NBT），新增 battery_energy DataComponent（legacy NBT_ENERGY/NBT_CAPACITY 对应）；legacy 参数全部 GitHub API 核对 pinned 3703e403（BatBox 全文/Loader L894 V[i] 循环/CS.V 电压表/Root 超压窗口）；服务器验证 951 单测唯一失败=已知继承红、459 GameTest 失败 14=已知基线全名单、新增 3 测试全绿；BatteryEU8 等 40 身份维持通用壳留后续切片，INJECT 世界级长周期验证随电池物品切片补。包继续 ACTIVE，下一刀 S4：EnergyConverterLogic 接线（S2 孤悬）。 |
+
+| P12-E06 能量存储与转换族（battery/converter/charger/gear/laser/nuclear） | wb-captain | agent/captain/p12-e06-energy-storage-conversion | ACTIVE | 2026-09-30 | — | — | 按 PHASE12-capability-packages.md 认领（Owner 拍板选 E06，写入配额第 5 席）。整包验收边界：目录与通用状态机已在 main；剩余 receive-to-convert、真实世界端点、全族测试。先缺口审计（现存族 vs legacy battery 族），再按依赖实现，RED 先行。审计结论（2026-09-30）：E06 族 catalog 身份 battery_box 42 + energy_converter 93 + nuclear_reactor 49 = 184；core 已有 S1 BatteryBoxEnergyLogic（legacy TileEntityBase10EnergyBatBox per-second band 扫描+mode 排放，含测试）与 S2 EnergyConverterLogic（family 转换语义，含测试），但两者在 neoforge **零接线**（同 #313 模式）；EnergyMachineState 通用状态机 javadoc 已把 battery box/converter/crystal charger 列为目标；排放走推送模式（BronzeSteamEngineBlockEntity 先例：capability 查相邻 receiver.receive），D130 临时面语义可复用（DOWN 输出/其余输入）；battery/battery_singleuse form 物品已在 form-item catalog。第一刀定为 S3：BatteryBox 真实世界端点（专属 Block 分派 + BE + 电池槽 BatteryCell 适配 + 收/排包 + GameTest RED 先行）。S3 交付（2026-09-30，PR #341，分支同认领分支，3 commits 7512566b5/57043b1dc/a00622be8）：专用 BatteryBoxBlock/BlockEntity 承接 legacy TileEntityBase10EnergyBatBox 全语义（doInject 收包门/预算/超压拆机、S1 band 扫描、每 tick 计数+FRONT mode 排放、电池槽 ItemHandler、NBT），新增 battery_energy DataComponent（legacy NBT_ENERGY/NBT_CAPACITY 对应）；legacy 参数全部 GitHub API 核对 pinned 3703e403（BatBox 全文/Loader L894 V[i] 循环/CS.V 电压表/Root 超压窗口）；服务器验证 951 单测唯一失败=已知继承红、459 GameTest 失败 14=已知基线全名单、新增 3 测试全绿；BatteryEU8 等 40 身份维持通用壳留后续切片，INJECT 世界级长周期验证随电池物品切片补。包继续 ACTIVE，下一刀 S4：EnergyConverterLogic 接线（S2 孤悬）。 S4 交付（同日，PR #341 滚动）：EnergyConverter 真实世界端点——包对包转换 9 类 61 身份接线（Heater EU→HU、EngineElectric、MotorElectric、Dynamo、Cooler EU→CU、TransformerElectric 10040+i、LongDistTransformer 10064+k、RotationEngine/TransformerRotation 13 材质档），legacy TE_Behavior_Energy_Stats 全语义（overload 100 次容忍+清空 capacitor+拆机、waste-energy 免扣减、limit-consumption）；TurbineSteam 15+MotorLiquid 8（流体输入）+MagnetElectric 5（MU 族未定义）留通用壳。连带修复：BatteryBox 空槽序列化（ItemStack.save 对空栈抛异常中断 saveAdditional 致 energy/mode 全不落盘，空槽改写空 tag）；igniter GameTest NPE 服务器 crash（E04 既有，sequence 裸调 getBlockEntity 的 NPE 穿透 GameTestSequence 打爆 server tick 截断后续全部测试，改抛 GameTestAssertException；根因=自然地形类测试污染相邻结构，顺序相关 flake）；solar fixture 双回归（10040 变真变压器拒收 solar 8 EU 包 → receiver 改电池箱 sink+塞空电池开 budget；GameTest 世界随机雨 → setWeatherParameters+setRainLevel 钉晴天）。 S5 交付（同日）：单方块被动电池端点——PassiveBatteryBlock/BE 承接 BatteryEU/AdvEU 25+BatteryLU 12+PowerCell 2 身份，legacy TileEntityBase08Battery 全语义（收发门 [sizeRec/2(≤8→1), sizeRec*2]、容量截断、单包溢出注入、无自产；现代推送模型=每 tick FRONT 推 1 包 sizeRec），Base09 PowerCell 拒一切注入+14701 满电放置+耗尽塌缩 14700；参数按 legacyId 段解析（14000-44×K、14500-15×K、14700-1）；ZPM 14999 留通用壳（现代族目录无 QU 族）。GameTest 新增 8 个全绿；runGameTest 467 tests 失败 13 条=基线全名单（含 cooler crucible 归位）；包继续 ACTIVE，下一刀 S6：charger/gear/laser 族接线。 S6 交付（2026-09-30，PR #341 滚动，分支 head ba328ec6）：laser 10（EnergyConverter 2 case，EU↔LU waste）+ crystal charger 20（BatteryBox 扩 voltageTier 10130/10140 段 + packetType 回落 EMITTED 族，L969-972/L67-68 锚点）+ 3 个新 GameTest 绿（服务器 ba328ec6 验证：13 失败=基线，formed drill 为概率抽样 flake 轮换，与 igniter 同族）；gear_box 61 身份冻结待 #350 讨论（catalog 将 48 Axle 误标为 GearBox——aClass 变量未求值，真类 MultiTileEntityAxle；13 真 GearBox 为交互机器量级）；QuantumEnergizerLaser 5 + ZPMDecharger 2 留通用壳（QU 族不存在）。剩余 S7 nuclear 49 身份、S8 全族收口 |
 
 ## 2026-09-29 接班 captain issue 维护批次
 
@@ -83,6 +84,36 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-10-01 P12-E02 S9 形成态位布局契约与两条 codec 一致性
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S9 处理 `[review][M9] #291`：钉住 `MultiblockFormedState` 的位布局（现无任何断言锁定位移）+ 锁定 `formed_v1`/`v1` 两条 codec 语义一致 + 测量并记录 `mode` 31 位溢出行为 | dsh-captain | agent/captain/e02-formed-state-codec | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S9-FORMED-STATE-CODEC-2026-10-01.md。复核口径：两者**都带版本**（`formed_v1`/`v1`），「无版本」表述过强 → 本片**不引入版本框架**，只**钉住现状 + 记录**。**不改序列化行为**；发现真兼容性问题则停下报告。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
+## 2026-10-01 P12-E02 S8 transport 两条 lane 的合一评估
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S8 处理 `[review][M6] #288` + `#315`（复核建议两者一起规划）：先量化 `CatalogTransportBlock` 与 `BrassItemPipeBlock`/`BronzeFluidPipeBlock` 的真实 delta，安全才做最小收敛，不安全则记录有意并存 | dsh-captain | agent/captain/e02-transport-lanes | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S8-TRANSPORT-LANES-2026-10-01.md。**复核预先警告「直接落到 CatalogTransportBlock 不是已证明安全的替换方案」**，故顺序为「先度量 → 判据 → 才动手」，且『不合一』是合法结论。硬约束：注册 id/blockstate/lang 逐项不变、不得动 S5 刚锁的每 tick 预算契约。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
+## 2026-09-30 P12-E02 S7 双目录体系的方向性交叉校验
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S7 处理 `[review][M1] #283`：先验证再固化方向性不变量（registry ⊆ MaterialCatalog / 符号往返 / 形态归属自洽），记录三套材料数据的权威边界 | dsh-captain | agent/captain/e02-catalog-crosscheck | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S7-CATALOG-CROSSCHECK-2026-09-30.md。**复核明确禁止「两份数据全量相等」**，故只做子集/自洽方向；**顺序是「先验证、再固化」**，不成立就如实报告、不裁剪数据。与 #312（词汇方言，在未合并的 #335 里）**解耦**。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
+## 2026-09-30 P12-E02 S6 打断 material ↔ material.generated 包级循环
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S6 处理 `[review][M14] #316`：消除 `material` → `material.generated` 这条边（向下边只 1 处：StarterMaterials:6/119），加架构守卫，并同步生成器 | dsh-captain | agent/captain/e02-material-cycle | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S6-MATERIAL-PACKAGE-CYCLE-2026-09-30.md。硬约束：**注册表内容逐项不变**（断环不是裁剪内容）、**不改 createRegistry() 调用点**、**生成器与测试同步改并验证幂等**、守卫先红后绿。#296/#315/#288 不在本片。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
+## 2026-09-30 P12-E02 S5 每 tick 预算重置的责任与回归锁定
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S5 处理 `[review][M7] #289`：把「宿主每 tick 调用 beginTick」从口头约定变成可证伪回归 + 补调用方契约 javadoc | dsh-captain | agent/captain/e02-tick-budget-reset | ACTIVE | 2026-09-30 | — | — | 切片定义见 docs/reports/P12-E02-S5-TICK-BUDGET-RESET-2026-09-30.md。**复核已纠正原题**：`beginTick` 存在，唯一生产调用点是 CatalogTransportBlockEntity:105；本片**不是**补功能，而是锁「漏调会让每 tick 上限被静默绕过」这一风险。默认只加测试+注释，发现真缺口则停下报告。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-09-30 P12-E02 S4 form 键单一权威补全
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |

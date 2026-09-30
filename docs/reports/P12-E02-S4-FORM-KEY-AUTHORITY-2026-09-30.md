@@ -2,7 +2,7 @@
 
 - 能力包：**P12-E02**；切片：**S4 = 处理 `[review][M5] #287`**
 - 分支：`agent/captain/e02-form-key-authority`；owner：captain
-- 基线：main `685842d11`；legacy pin：`3703e40308c8c030763fd6297dea8b210d2a77b1`
+- 基线：main `685842d11`（切片定义/认领 commit `c3f5c7138` 的父提交；实现分支基点为 `c3f5c7138`）；legacy pin：`3703e40308c8c030763fd6297dea8b210d2a77b1`
 - 来源：issue #287（2026-09-10 审查 M5），mydanyi 2026-09-29 复核结论「**已部分修复，尚未完全收敛**；原题「三处」的范围已过时」
 
 ## 0. 现状（已在 main 实测）
