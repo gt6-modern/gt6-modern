@@ -47,6 +47,15 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
  * The catalog carries {@code input = output = V[tier]} from the legacy voltage
  * table and {@code invsize} 4 (small) / 16 (large); the buffer has no additional
  * capacity beyond the legacy ceiling above.</p>
+ *
+ * <p>P12-E06 S6: the crystal chargers ({@code MultiTileEntityCrystalCharger[Large]},
+ * legacy 10130-10149) are pure texture subclasses of the same
+ * {@code TileEntityBase10EnergyBatBox} (Loader L969-972, {@code NBT_INPUT = NBT_OUTPUT = V[i]},
+ * {@code NBT_ENERGY_EMITTED = LU}, {@code NBT_INV_SIZE} 4/16), so they share this block
+ * entity. Because the legacy base falls back {@code mEnergyType} to the emitted type when
+ * no {@code NBT_ENERGY_ACCEPTED} is given (TileEntityBase10EnergyBatBox L67-68), the
+ * chargers exchange light packets on every side while the battery boxes exchange
+ * electricity; the packet family is derived from the legacy id range.</p>
  */
 public final class BatteryBoxBlockEntity extends BlockEntity {
     private static final String DATA = "gt6modern_battery_box";
@@ -54,6 +63,7 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
     private final MachineCatalogEntry entry;
     private final long input;
     private final long output;
+    private final EnergyTypeId packetType;
     private final int inventorySize;
     private final long bufferMax;
     private final ItemStack[] slots;
@@ -73,16 +83,29 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
         }
         input = LegacyVoltages.V[tier];
         output = LegacyVoltages.V[tier];
-        inventorySize = entry.legacyId() >= 10090 ? 16 : 4;
+        // Legacy NBT_ENERGY_ACCEPTED falls back to the NBT_ENERGY_EMITTED value when
+        // absent (TileEntityBase10EnergyBatBox L67-68): the crystal chargers register
+        // only NBT_ENERGY_EMITTED = LU, so they exchange light packets end to end.
+        packetType = entry.legacyId() >= 10130 && entry.legacyId() < 10150
+            ? StarterEnergyTypes.LIGHT : StarterEnergyTypes.ELECTRICITY;
+        // Legacy NBT_INV_SIZE: 10090-10099 and 10140-10149 are the 16-slot large variants.
+        inventorySize = (entry.legacyId() >= 10090 && entry.legacyId() < 10100)
+            || (entry.legacyId() >= 10140 && entry.legacyId() < 10150) ? 16 : 4;
         bufferMax = input * 320 * inventorySize;
         slots = new ItemStack[inventorySize];
         Arrays.fill(slots, ItemStack.EMPTY);
     }
 
-    /** Legacy Loader_MultiTileEntities L894: tiers 0-9 from 10080 (small) and 10090 (large). */
+    /**
+     * Legacy Loader_MultiTileEntities L894: battery tiers 0-9 from 10080 (small) and
+     * 10090 (large); L969-972: crystal charger tiers 0-9 from 10130 (small) and 10140
+     * (large), same V[i] table.
+     */
     static int voltageTier(int legacyId) {
         if (legacyId >= 10080 && legacyId < 10090) return legacyId - 10080;
         if (legacyId >= 10090 && legacyId < 10100) return legacyId - 10090;
+        if (legacyId >= 10130 && legacyId < 10140) return legacyId - 10130;
+        if (legacyId >= 10140 && legacyId < 10150) return legacyId - 10140;
         return -1;
     }
 
@@ -115,14 +138,14 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
         return new Gt6EnergyHandler() {
             @Override
             public EnergyTypeId energyType() {
-                return StarterEnergyTypes.ELECTRICITY;
+                return packetType;
             }
 
             @Override
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
                 Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
                 if (level == null || level.isClientSide || side == null || side == facing
-                    || !packet.energyType().equals(StarterEnergyTypes.ELECTRICITY)) {
+                    || !packet.energyType().equals(packetType)) {
                     return new EnergyReception(0, energy, false);
                 }
                 return receiveFromNeighbour(packet, simulate);
@@ -176,9 +199,9 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
                 Gt6EnergyHandler receiver = level.getCapability(
                     Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
                 );
-                if (receiver != null && receiver.acceptsEnergyType(StarterEnergyTypes.ELECTRICITY)) {
+                if (receiver != null && receiver.acceptsEnergyType(box.packetType)) {
                     long emitted = receiver.receive(
-                        new EnergyPacket(StarterEnergyTypes.ELECTRICITY, box.output, packets), false
+                        new EnergyPacket(box.packetType, box.output, packets), false
                     ).acceptedPackets();
                     if (emitted > 0) {
                         box.energy -= box.output * emitted;

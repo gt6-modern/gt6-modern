@@ -91,6 +91,10 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
             case "MultiTileEntityMotorElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.KINETIC_ROTATION, true);
             case "MultiTileEntityDynamoElectric" -> params(entry, StarterEnergyTypes.KINETIC_ROTATION, StarterEnergyTypes.ELECTRICITY, true);
             case "MultiTileEntityCoolerElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.CRYO, true);
+            // Electric CO2 Laser L929-935 (10101-10105): EU in, LU out; Laser Absorber
+            // L975-981 (10151-10155): LU in, EU out. Both register NBT_WASTE_ENERGY, T.
+            case "MultiTileEntityLaserElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.LIGHT, true);
+            case "MultiTileEntityLaserAbsorberElectric" -> params(entry, StarterEnergyTypes.LIGHT, StarterEnergyTypes.ELECTRICITY, true);
             // Electric Transformer L881-889: tiers 10040+i take V[i+1] in and emit V[i] out.
             case "MultiTileEntityTransformerElectric" -> {
                 int tier = legacyId - 10040;

@@ -594,7 +594,10 @@ public final class Gt6Blocks {
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry
                 ) : (entry.legacyClass().equals("MultiTileEntityBatteryBox")
-                    || entry.legacyClass().equals("MultiTileEntityBatteryBoxLarge")) ? new BatteryBoxBlock(
+                    || entry.legacyClass().equals("MultiTileEntityBatteryBoxLarge")
+                    // Legacy pure texture subclasses of TileEntityBase10EnergyBatBox (S6).
+                    || entry.legacyClass().equals("MultiTileEntityCrystalCharger")
+                    || entry.legacyClass().equals("MultiTileEntityCrystalChargerLarge")) ? new BatteryBoxBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry

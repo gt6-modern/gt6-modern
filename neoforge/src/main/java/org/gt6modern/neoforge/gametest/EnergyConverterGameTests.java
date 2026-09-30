@@ -19,6 +19,7 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.machine.BatteryBoxBlockEntity;
 import org.gt6modern.neoforge.machine.BatteryItemEnergy;
 import org.gt6modern.neoforge.machine.EnergyConverterBlockEntity;
+import org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 
@@ -37,6 +38,9 @@ public final class EnergyConverterGameTests {
     private static final ResourceLocation TRANSFORMER = ResourceLocation.parse("gt6modern:machine/energy_converter/10040");
     private static final ResourceLocation HEATER = ResourceLocation.parse("gt6modern:machine/energy_converter/10001");
     private static final ResourceLocation BOX = ResourceLocation.parse("gt6modern:machine/battery_box/10080939");
+    private static final ResourceLocation LASER = ResourceLocation.parse("gt6modern:machine/laser_chain/10101");
+    private static final ResourceLocation ABSORBER = ResourceLocation.parse("gt6modern:machine/laser_chain/10151");
+    private static final ResourceLocation LIGHT_CELL = ResourceLocation.parse("gt6modern:machine/battery_box/14500");
 
     @GameTest(template = TEMPLATE, timeoutTicks = 60)
     public void transformerConvertsVoltageLosslesslyIntoNeighbour(GameTestHelper helper) {
@@ -133,6 +137,62 @@ public final class EnergyConverterGameTests {
             throw new GameTestAssertException("wrong-family packet was accepted");
         }
         helper.succeed();
+    }
+
+    /**
+     * P12-E06 S6: the electric CO2 laser (legacy 10101, EU in 32 / LU out 16,
+     * waste energy) feeds a passive light cell placed at its front; the cell's
+     * admission window [1, 16] takes the whole converted packet.
+     */
+    @GameTest(template = TEMPLATE, timeoutTicks = 60)
+    public void laserConvertsElectricityIntoLightForAPassiveCell(GameTestHelper helper) {
+        BlockPos converterPos = new BlockPos(3, 1, 3);
+        BlockPos front = converterPos.north();
+        helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(LASER).get().defaultBlockState());
+        helper.setBlock(front, Gt6Blocks.machineBlocks().get(LIGHT_CELL).get().defaultBlockState());
+        EnergyConverterBlockEntity laser = (EnergyConverterBlockEntity) helper.getBlockEntity(converterPos);
+        PassiveBatteryBlockEntity cell = (PassiveBatteryBlockEntity) helper.getBlockEntity(front);
+        Gt6EnergyHandler rear = sideHandler(helper, converterPos, Direction.SOUTH);
+        if (rear.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
+            throw new GameTestAssertException("laser rejected a legal input packet");
+        }
+        if (laser.storageEnergy() != 32) {
+            throw new GameTestAssertException("storage holds " + laser.storageEnergy() + " instead of 32");
+        }
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            // units(32, 32, 16) = 16: one 16-LU packet pushed into the cell.
+            if (cell.energyStored() != 16) {
+                throw new GameTestAssertException("cell got " + cell.energyStored() + " instead of 16");
+            }
+            if (laser.totalEmittedUnits() != 16) {
+                throw new GameTestAssertException("emitted " + laser.totalEmittedUnits() + " instead of 16");
+            }
+        }).thenSucceed();
+    }
+
+    /** The laser absorber runs the same conversion in reverse: 32 LU in, 16 EU out. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 60)
+    public void laserAbsorberConvertsLightIntoElectricityForABatteryBox(GameTestHelper helper) {
+        BlockPos converterPos = new BlockPos(3, 1, 3);
+        BlockPos front = converterPos.north();
+        helper.setBlock(converterPos, Gt6Blocks.machineBlocks().get(ABSORBER).get().defaultBlockState());
+        helper.setBlock(front, Gt6Blocks.machineBlocks().get(BOX).get().defaultBlockState());
+        EnergyConverterBlockEntity absorber = (EnergyConverterBlockEntity) helper.getBlockEntity(converterPos);
+        BatteryBoxBlockEntity sink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
+        sink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        sink.itemHandler(null).insertItem(1, battery(0, 32_000), false);
+        Gt6EnergyHandler rear = sideHandler(helper, converterPos, Direction.SOUTH);
+        if (rear.receive(new EnergyPacket(StarterEnergyTypes.LIGHT, 32, 1), false).acceptedPackets() != 1) {
+            throw new GameTestAssertException("absorber rejected a legal light packet");
+        }
+        helper.startSequence().thenIdle(2).thenExecute(() -> {
+            if (sink.energyStored() != 16) {
+                throw new GameTestAssertException("sink got " + sink.energyStored() + " instead of 16");
+            }
+            if (absorber.totalEmittedUnits() != 16) {
+                throw new GameTestAssertException("emitted " + absorber.totalEmittedUnits() + " instead of 16");
+            }
+        }).thenSucceed();
     }
 
     private static Gt6EnergyHandler sideHandler(GameTestHelper helper, BlockPos pos, Direction side) {
