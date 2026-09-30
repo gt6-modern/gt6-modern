@@ -113,7 +113,7 @@ class FuelReviewedBatchLedgerTest {
         JsonObject resolution = load(RESOLUTION);
         assertEquals(Map.of(
             "PHASE_13_COMPAT", 27,
-            "PARTIALLY_MIGRATED", 75,
+            "MIGRATED", 75,
             "INTENTIONAL_DROP", 6,
             "UNREVIEWED_BLOCKED", 0), mapOf(resolution.getAsJsonObject("decisionSummary")));
         Map<String, String> resolutionByKey = new HashMap<>();

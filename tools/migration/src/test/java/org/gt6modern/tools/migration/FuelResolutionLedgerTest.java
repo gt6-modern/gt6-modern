@@ -154,8 +154,11 @@ class FuelResolutionLedgerTest {
             if (expected == null) {
                 // P12-F06 rows carry their own ledger tests; the pin here is
                 // that every non-compat entry belongs to the owned keys and
-                // names its follow-up decision.
-                assertEquals("F06-S3", entry.get("decision").getAsString(), "line " + line);
+                // names its follow-up decision. The six runtime-honest drops
+                // keep their S2 decision; the migrated keys carry S4's.
+                String ownedResolution = entry.get("resolution").getAsString();
+                assertEquals("INTENTIONAL_DROP".equals(ownedResolution) ? "F06-S2" : "F06-S3",
+                    entry.get("decision").getAsString(), "line " + line);
                 continue;
             }
             assertTrue(actualLines.add(line), "duplicate resolution line " + line);
