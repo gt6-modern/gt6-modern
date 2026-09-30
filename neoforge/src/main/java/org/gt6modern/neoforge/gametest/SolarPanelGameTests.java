@@ -18,7 +18,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.machine.BatteryBoxBlockEntity;
+import org.gt6modern.neoforge.machine.BatteryItemEnergy;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
@@ -28,7 +31,10 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 public final class SolarPanelGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation SOLAR = ResourceLocation.parse("gt6modern:machine/burning_box_generator/10050");
-    private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/energy_converter/10040");
+    // Dedicated battery boxes are the only stable EU sink fixture: since S4 the
+    // energy_converter identities are real packet converters whose admission gates
+    // no longer accept the panel's 8 EU packets, so the room-probe fixture broke.
+    private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/battery_box/10080939");
 
     @GameTest(template = TEMPLATE, timeoutTicks = 160)
     public void frontReceiverConsumesAndRoofNeighbourImmediatelyBlocksThenRestores(GameTestHelper helper) {
@@ -40,18 +46,28 @@ public final class SolarPanelGameTests {
         helper.setBlock(front, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         helper.setBlock(rear, Gt6Blocks.machineBlocks().get(RECEIVER).get().defaultBlockState());
         MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
+        // One empty battery per sink opens the doInject budget (mChargeableCount *
+        // mInput * 2 = 16 EU/tick) while batteryCount stays zero (no emission), so
+        // the buffers rise exactly by the amounts the panel dispatches.
+        BatteryBoxBlockEntity frontSink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
+        BatteryBoxBlockEntity rearSink = (BatteryBoxBlockEntity) helper.getBlockEntity(rear);
+        frontSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        rearSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
         helper.startSequence().thenIdle(2).thenExecute(() -> {
-            assertFrontOnlyDelta(helper, front, rear, solar, 16, "front receiver did not receive solar EU");
+            if (frontSink.energyStored() != 16) throw new GameTestAssertException("front receiver did not receive solar EU: stored " + frontSink.energyStored());
+            if (rearSink.energyStored() != 0) throw new GameTestAssertException("roof neighbour absorbed solar EU");
             if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("ticker did not record one 8 EU front dispatch");
             if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("successful front dispatch did not clear offer");
             helper.setBlock(solarPos.above(), Blocks.STONE);
         }).thenIdle(2).thenExecute(() -> {
             if (solar.solarState().storedEnergy() != 0) throw new GameTestAssertException("roof neighbour update did not immediately force zero output");
-            assertFrontOnlyDelta(helper, front, rear, solar, 16, "roofed panel leaked to front receiver");
+            if (frontSink.energyStored() != 16) throw new GameTestAssertException("roofed panel leaked to front receiver");
+            if (rearSink.energyStored() != 0) throw new GameTestAssertException("roofed panel leaked to rear neighbour");
             if (solar.lastEmittedUnits() != 0) throw new GameTestAssertException("roofed panel recorded an emit");
             helper.setBlock(solarPos.above(), Blocks.AIR);
         }).thenIdle(2).thenExecute(() -> {
-            assertFrontOnlyDelta(helper, front, rear, solar, 32, "removing roof did not immediately restore sky generation");
+            if (frontSink.energyStored() != 32) throw new GameTestAssertException("removing roof did not immediately restore sky generation: stored " + frontSink.energyStored());
+            if (rearSink.energyStored() != 0) throw new GameTestAssertException("unroofed panel leaked to rear neighbour");
             if (solar.lastEmittedUnits() != 8) throw new GameTestAssertException("unroofed panel did not record an emit");
         }).thenSucceed();
     }
@@ -110,20 +126,9 @@ public final class SolarPanelGameTests {
         helper.succeed();
     }
 
-    private static void assertFrontOnlyDelta(GameTestHelper helper, BlockPos front, BlockPos rear,
-                                             MachineBlockEntity solar, long expectedDelta, String message) {
-        long frontRoom = remainingRoom(helper, front, Direction.SOUTH);
-        long rearRoom = remainingRoom(helper, rear, Direction.NORTH);
-        if (rearRoom - frontRoom != expectedDelta) {
-            throw new GameTestAssertException(message + ": expected delta " + expectedDelta + ", got " + (rearRoom - frontRoom));
-        }
-    }
-
-    private static long remainingRoom(GameTestHelper helper, BlockPos pos, Direction side) {
-        Gt6EnergyHandler receiver = helper.getLevel().getCapability(
-            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, helper.absolutePos(pos), side
-        );
-        if (receiver == null) throw new GameTestAssertException("expected registered energy receiver");
-        return receiver.receive(new org.gt6modern.core.energy.EnergyPacket(receiver.energyType(), 1, Long.MAX_VALUE / 2), true).acceptedPackets();
+    private static ItemStack battery(long stored, long capacity) {
+        ItemStack stack = new ItemStack(Items.REDSTONE);
+        stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), new BatteryItemEnergy(stored, capacity));
+        return stack;
     }
 }
