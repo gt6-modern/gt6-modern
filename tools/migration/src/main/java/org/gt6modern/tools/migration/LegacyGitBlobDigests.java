@@ -11,8 +11,8 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
 /**
- * Computes SHA-256 digests over the raw git-blob content of legacy files at a
- * pinned revision, instead of the working-tree bytes.
+ * Reads the raw git-blob content of legacy files at a pinned revision, so that
+ * digests and sizes are independent of the working-tree checkout (LF vs CRLF).
  *
  * <p>Contract (D165, issue #355): a legacy fingerprint recorded in a committed
  * ledger must equal the digest of the pinned revision's blob content, so the
@@ -28,6 +28,10 @@ import java.util.HexFormat;
  * strictly interleaved on one pipe pair.</p>
  */
 public final class LegacyGitBlobDigests implements AutoCloseable {
+
+    /** Blob content digest and byte size at the pinned revision. */
+    public record PinnedBlob(String sha256, long size) {
+    }
 
     private final Process process;
     private final OutputStream stdin;
@@ -49,13 +53,15 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
     }
 
     /**
-     * Returns the SHA-256 of the blob content stored for {@code path} at
-     * {@code commit} in the legacy repository.
+     * Returns the SHA-256 and byte size of the blob content stored for
+     * {@code path} at {@code commit} in the legacy repository. The size is the
+     * committed blob size, which is checkout-independent (unlike {@code
+     * Files.size} on the working tree under {@code core.autocrlf=true}).
      *
-     * @throws IOException        if the git child process fails
+     * @throws IOException           if the git child process fails
      * @throws IllegalStateException if the pinned blob does not exist
      */
-    public String sha256(String commit, String path) throws IOException {
+    public PinnedBlob info(String commit, String path) throws IOException {
         String request = commit + ":" + path + "\n";
         stdin.write(request.getBytes(StandardCharsets.UTF_8));
         stdin.flush();
@@ -63,8 +69,8 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         String header = readLine();
         String[] parts = header.trim().split(" ");
         // Batch responses do not echo the request: "<oid> blob <size>" or
-        // "<oid> missing" for absent objects.
-        if (parts.length < 2 || !parts[1].equals("blob")) {
+        // "<req> missing" (echoed) for absent objects.
+        if (parts.length < 3 || !parts[1].equals("blob")) {
             throw new IllegalStateException(
                 "Pinned legacy blob is missing for " + path + " at " + commit
                     + " (git answered: " + header.trim() + ")"
@@ -73,7 +79,7 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         long size;
         try {
             size = Long.parseLong(parts[2]);
-        } catch (ArrayIndexOutOfBoundsException | NumberFormatException exception) {
+        } catch (NumberFormatException exception) {
             throw new IOException("Malformed git cat-file header: " + header.trim(), exception);
         }
 
@@ -97,7 +103,15 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
         if (terminator != '\n') {
             throw new IOException("Missing response terminator after blob " + path);
         }
-        return HexFormat.of().formatHex(digest.digest());
+        return new PinnedBlob(HexFormat.of().formatHex(digest.digest()), size);
+    }
+
+    /**
+     * Returns the SHA-256 of the blob content stored for {@code path} at
+     * {@code commit} in the legacy repository.
+     */
+    public String sha256(String commit, String path) throws IOException {
+        return info(commit, path).sha256();
     }
 
     private String readLine() throws IOException {

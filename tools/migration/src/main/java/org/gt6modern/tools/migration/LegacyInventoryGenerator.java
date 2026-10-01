@@ -766,7 +766,10 @@ public final class LegacyInventoryGenerator {
                 path,
                 1,
                 fileHashes.computeIfAbsent(file, key -> this.blobSha256(key)),
-                "resource-file size=" + Files.size(file) + " path=" + path
+                // D165: the evidence size pins the committed blob size, not
+                // the working-tree file size (which differs under autocrlf).
+                "resource-file size=" + blobDigests.info(legacyCommit, path).size()
+                    + " path=" + path
             );
             categories.get(category).add(new Entry(
                 entryKey,
