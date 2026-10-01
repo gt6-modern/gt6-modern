@@ -38,7 +38,7 @@ public final class Gt6MobDrops {
     }
 
     public static boolean resolvable(DropRule rule) {
-        return rule.options().stream().anyMatch(Gt6MobDrops::resolvableRef);
+        return rule.options().stream().anyMatch(ref -> resolvableRef(ref));
     }
 
     private static final CompleteContentCatalog CATALOG = CompleteContentCatalog.loadDefault();
@@ -74,7 +74,7 @@ public final class Gt6MobDrops {
         rule("zombie", 1, 20, 1, 0, true, false,
             modern("standalone_multi_item_random_tools_5000"), 1, 1, 384),
         rule("zombie", 1, 36, 1, 0, true, false,
-            List.of(
+            List.<Gt6LootTables.LootRef>of(
                 modern("standalone_multi_item_food_101"),
                 modern("standalone_multi_item_food_61"),
                 modern("standalone_multi_item_food_71"),
@@ -94,7 +94,7 @@ public final class Gt6MobDrops {
         rule("spider", 1, 4, 1, 0, false, true,
             vanilla("spider_eye"), 1, 1, 405),
         rule("spider", 1, 36, 1, 0, true, false,
-            List.of(
+            List.<Gt6LootTables.LootRef>of(
                 unavailable("Food_Cookie_Chocolate_Raisins", "not in the modern catalog"),
                 modern("standalone_multi_item_food_2003"),
                 unavailable("Food_Cookie_Chocolate_Raisins", "not in the modern catalog")),
@@ -103,7 +103,7 @@ public final class Gt6MobDrops {
         // EntitySkeleton rare gift (legacy L419-L436): milk bottles plus the
         // four GT arrow variants (all unavailable).
         rule("skeleton", 1, 36, 1, 0, true, false,
-            List.of(
+            List.<Gt6LootTables.LootRef>of(
                 modern("standalone_multi_item_bottles_1100"),
                 modern("standalone_multi_item_bottles_1100"),
                 modern("standalone_multi_item_bottles_1100"),
