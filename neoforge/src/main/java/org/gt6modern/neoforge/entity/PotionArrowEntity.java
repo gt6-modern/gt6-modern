@@ -3,13 +3,14 @@ package org.gt6modern.neoforge.entity;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.core.BlockHitResult;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.gt6modern.core.entity.Gt6ArrowSpecs;
@@ -19,7 +20,8 @@ import org.gt6modern.core.entity.Gt6ArrowSpecs;
  *
  * <p>Carries the legacy quartet array (effect id, duration ticks, level,
  * chance 1-100) and applies each effect on entity hit with the legacy
- * {@code nextInt(100) < chance} roll. The arrow breaks on impact. Effect ids
+ * {@code nextInt(100) < chance} roll. The arrow breaks on impact (legacy
+ * {@code breaksOnImpact() == true}) and is never recovered whole. Effect ids
  * are the modern MobEffect registry ids (a documented deviation from the
  * legacy 1.7-era numeric ids).
  */
@@ -30,14 +32,16 @@ public class PotionArrowEntity extends MaterialArrowEntity {
         super(type, level);
     }
 
-    public PotionArrowEntity(Level level, LivingEntity shooter, ItemStack arrowStack,
+    public PotionArrowEntity(Level level, LivingEntity shooter, ItemStack payload,
         List<Gt6ArrowSpecs.PotionQuartet> potions) {
-        super(Gt6EntityTypes.POTION_ARROW.get(), level, shooter, arrowStack);
+        super(Gt6EntityTypes.POTION_ARROW.get(), level, shooter, payload);
         this.potions = List.copyOf(potions);
     }
 
-    public PotionArrowEntity(Level level, double x, double y, double z) {
-        super(Gt6EntityTypes.POTION_ARROW.get(), level, x, y, z);
+    public PotionArrowEntity(Level level, double x, double y, double z, ItemStack payload,
+        List<Gt6ArrowSpecs.PotionQuartet> potions) {
+        super(Gt6EntityTypes.POTION_ARROW.get(), level, x, y, z, payload);
+        this.potions = List.copyOf(potions);
     }
 
     public List<Gt6ArrowSpecs.PotionQuartet> getPotions() {
@@ -45,9 +49,10 @@ public class PotionArrowEntity extends MaterialArrowEntity {
     }
 
     @Override
-    protected ItemStack getPickupItem() {
-        // legacy potion arrows break on impact and are never recovered whole
-        return ItemStack.EMPTY;
+    protected void onHitBlock(BlockHitResult result) {
+        super.onHitBlock(result);
+        // legacy breaksOnImpact(): the arrow dies on the first block hit
+        discard();
     }
 
     @Override

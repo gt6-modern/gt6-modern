@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.registration;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.core.component.DataComponentType;

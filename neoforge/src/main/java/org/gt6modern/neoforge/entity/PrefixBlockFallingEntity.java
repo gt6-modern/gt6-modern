@@ -2,18 +2,20 @@
 package org.gt6modern.neoforge.entity;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.gt6modern.core.entity.Gt6ArrowSpecs;
 
 /**
  * Prefix falling block: the modern port of {@code PrefixBlockFallingEntity}.
  *
  * <p>Vanilla {@code FallingBlockEntity} already reproduces the legacy landing
- * semantics (place the carried state, restore the BlockEntity tag, drop the
- * stack when the landing spot is occupied). Fall damage is tuned via
+ * semantics (place the carried state, restore the {@code TileEntityData} tag,
+ * drop the stack when the landing spot is occupied). Fall damage is tuned via
  * {@code setHurtsEntities(160, 3200)} so the vanilla
  * {@code min(i * perDistance, max)} formula equals the legacy
  * {@code 80 * min(i * 2, 40)} (TFC_DAMAGE_MULTIPLIER folded in). The legacy
@@ -25,7 +27,16 @@ public class PrefixBlockFallingEntity extends net.minecraft.world.entity.item.Fa
     }
 
     public PrefixBlockFallingEntity(Level level, double x, double y, double z, BlockState state) {
-        super(level, x, y, z, state);
+        super(Gt6EntityTypes.FALLING_PREFIX_BLOCK.get(), level);
+        // the blockState setter is private upstream; route through the
+        // additional-save-data reader, which assigns it from NBT.
+        CompoundTag tag = new CompoundTag();
+        tag.put("BlockState", NbtUtils.writeBlockState(state));
+        readAdditionalSaveData(tag);
+        this.blocksBuilding = true;
+        setPos(x, y, z);
+        setDeltaMovement(Vec3.ZERO);
+        setStartPos(blockPosition());
         setHurtsEntities(Gt6ArrowSpecs.FALLING_DAMAGE_PER_DISTANCE, Gt6ArrowSpecs.FALLING_MAX_DAMAGE);
     }
 
@@ -41,11 +52,5 @@ public class PrefixBlockFallingEntity extends net.minecraft.world.entity.item.Fa
             return;
         }
         super.tick();
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        // vanilla already persists BlockState + BlockEntityData; nothing extra.
     }
 }

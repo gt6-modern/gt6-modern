@@ -27,47 +27,49 @@ public final class ProjectileGameTests {
     public void materialArrowCarriesPayloadThroughNbtRoundTrip(GameTestHelper helper) {
         MaterialArrowEntity arrow = new MaterialArrowEntity(
             Gt6EntityTypes.MATERIAL_ARROW.get(), helper.getLevel());
+        arrow.payload().copy(); // empty before launch is fine
         ItemStack payload = new ItemStack(Gt6ArrowItems.WOODEN_ARROW.get());
-        arrow.setArrowStack(payload);
+        MaterialArrowEntity launched = new MaterialArrowEntity(
+            helper.getLevel(), 0.5, 2.0, 0.5, payload);
 
         CompoundTag tag = new CompoundTag();
-        arrow.saveWithoutId(tag);
+        launched.saveWithoutId(tag);
         MaterialArrowEntity loaded = new MaterialArrowEntity(
             Gt6EntityTypes.MATERIAL_ARROW.get(), helper.getLevel());
         loaded.load(tag);
 
-        helper.assertTrue("round trip must keep the payload stack",
-            loaded.getArrowStack().is(Gt6ArrowItems.WOODEN_ARROW.get())
-                && loaded.getArrowStack().getCount() == 1);
+        helper.assertTrue(loaded.payload().is(Gt6ArrowItems.WOODEN_ARROW.get())
+            && loaded.payload().getCount() == 1,
+            "round trip must keep the payload stack");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY_TEMPLATE)
     public void materialArrowRecoversItsPayloadOnPickup(GameTestHelper helper) {
         MaterialArrowEntity arrow = new MaterialArrowEntity(
-            Gt6EntityTypes.MATERIAL_ARROW.get(), helper.getLevel());
-        arrow.setArrowStack(new ItemStack(Gt6ArrowItems.PLASTIC_ARROW.get()));
+            helper.getLevel(), 0.5, 2.0, 0.5, new ItemStack(Gt6ArrowItems.PLASTIC_ARROW.get()));
 
-        ItemStack recovered = arrow.getPickupItem();
-        helper.assertTrue("pickup must return the carried stack",
-            recovered.is(Gt6ArrowItems.PLASTIC_ARROW.get())
-                && recovered.getCount() == 1);
+        helper.assertTrue(arrow.getPickupItemStackOrigin().is(Gt6ArrowItems.PLASTIC_ARROW.get())
+            && arrow.getPickupItemStackOrigin().getCount() == 1,
+            "pickup origin must be the carried stack");
         helper.succeed();
     }
 
     @GameTest(template = EMPTY_TEMPLATE)
     public void arrowItemsLaunchMatchingEntityTypes(GameTestHelper helper) {
         AbstractArrow material = Gt6ArrowItems.WOODEN_ARROW.get()
-            .createArrow(helper.getLevel(), new ItemStack(Gt6ArrowItems.WOODEN_ARROW.get()), null);
-        helper.assertTrue("wooden arrow must launch a material_arrow entity",
-            material.getType() == Gt6EntityTypes.MATERIAL_ARROW.get());
+            .createArrow(helper.getLevel(), new ItemStack(Gt6ArrowItems.WOODEN_ARROW.get()),
+                helper.makeMockPlayer(), null);
+        helper.assertTrue(material.getType() == Gt6EntityTypes.MATERIAL_ARROW.get(),
+            "wooden arrow must launch a material_arrow entity");
 
         AbstractArrow potion = Gt6ArrowItems.POTION_ARROW.get()
-            .createArrow(helper.getLevel(), new ItemStack(Gt6ArrowItems.POTION_ARROW.get()), null);
-        helper.assertTrue("potion arrow must launch a potion_arrow entity",
-            potion.getType() == Gt6EntityTypes.POTION_ARROW.get());
-        helper.assertTrue("potion arrows must be PotionArrowEntity instances",
-            potion instanceof PotionArrowEntity);
+            .createArrow(helper.getLevel(), new ItemStack(Gt6ArrowItems.POTION_ARROW.get()),
+                helper.makeMockPlayer(), null);
+        helper.assertTrue(potion.getType() == Gt6EntityTypes.POTION_ARROW.get(),
+            "potion arrow must launch a potion_arrow entity");
+        helper.assertTrue(potion instanceof PotionArrowEntity,
+            "potion arrow item must produce a PotionArrowEntity");
         helper.succeed();
     }
 
@@ -82,9 +84,10 @@ public final class ProjectileGameTests {
         helper.getLevel().addFreshEntity(falling);
 
         helper.runAfterDelay(60, () -> {
-            helper.assertTrue("falling entity must have placed bricks on landing",
+            helper.assertTrue(
                 helper.getBlockState(spawn).is(Blocks.BRICKS)
-                    || helper.getBlockState(new BlockPos(1, 2, 1)).is(Blocks.BRICKS));
+                    || helper.getBlockState(new BlockPos(1, 2, 1)).is(Blocks.BRICKS),
+                "falling entity must have placed bricks on landing");
             helper.succeed();
         });
     }
