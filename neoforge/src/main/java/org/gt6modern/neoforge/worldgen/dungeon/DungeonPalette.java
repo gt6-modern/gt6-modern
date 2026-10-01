@@ -56,6 +56,36 @@ public final class DungeonPalette {
         return set(lx, ly, lz, Blocks.COBBLESTONE, 2);
     }
 
+    /** legacy cobbles(): rough cobblestone filler (breakable walls). */
+    public boolean cobbles(int lx, int ly, int lz) {
+        return cobble(lx, ly, lz);
+    }
+
+    /** legacy chiseled(). */
+    public boolean chiseled(int lx, int ly, int lz) {
+        return set(lx, ly, lz, Blocks.CHISELED_STONE_BRICKS, 2);
+    }
+
+    /** legacy cracked(). */
+    public boolean cracked(int lx, int ly, int lz) {
+        return set(lx, ly, lz, Blocks.CRACKED_STONE_BRICKS, 2);
+    }
+
+    /** legacy mossy(). */
+    public boolean mossy(int lx, int ly, int lz) {
+        return set(lx, ly, lz, Blocks.MOSSY_STONE_BRICKS, 2);
+    }
+
+    /** legacy smalltiles(): the small-tile metatype stand-in. */
+    public boolean smalltiles(int lx, int ly, int lz) {
+        return set(lx, ly, lz, Blocks.STONE_BRICKS, 2);
+    }
+
+    /** legacy plain glowstone. */
+    public boolean glowstone(int lx, int ly, int lz) {
+        return set(lx, ly, lz, Blocks.GLOWSTONE, 2);
+    }
+
     private static final net.minecraft.world.level.block.Block[] CONCRETES = {
         Blocks.WHITE_CONCRETE, Blocks.ORANGE_CONCRETE, Blocks.MAGENTA_CONCRETE,
         Blocks.LIGHT_BLUE_CONCRETE, Blocks.YELLOW_CONCRETE, Blocks.LIME_CONCRETE,

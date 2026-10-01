@@ -267,6 +267,22 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S8: the glowtus lane for the dungeon fish farm.
+    public static net.minecraft.world.level.block.Block glowtusBlock() {
+        return Gt6Registries.BLOCKS.getEntries().stream()
+            .filter(holder -> holder.getId().getPath().equals("glowtus"))
+            .findFirst().map(Supplier::get)
+            .orElseThrow(() -> new IllegalStateException("No glowtus block registered"));
+    }
+
+    // P12-G08 S8: the coin-pile lane (legacy MTE 32700) — the catalog serves
+    // the ToolCoinBlock instances; the dungeon needs one to place.
+    public static net.minecraft.world.level.block.Block toolCoinBlock() {
+        return machineBlocks().values().stream().map(Supplier::get)
+            .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolCoinBlock)
+            .findFirst().orElseThrow(() -> new IllegalStateException("No MultiTileEntityCoin block in the machine catalog"));
+    }
+
     // P12-G08 S7: key-locked dungeon safe (GAP-11 lock half, D-5; legacy
     // MTE 3010 lane). gt.key NBT binding plus vanilla chest open flow.
     public static final ResourceLocation DUNGEON_SAFE_ID =

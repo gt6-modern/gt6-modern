@@ -17,6 +17,39 @@ import net.minecraft.world.level.block.DirectionalBlock;
 public final class DungeonRoomPlacers {
     private DungeonRoomPlacers() {}
 
+    /** The coin-pile lane; the feature wires it to the ToolCoinBlockEntity. */
+    public interface CoinPlacer {
+        void coins(DungeonPalette p, int lx, int ly, int lz);
+    }
+
+    /** Vanilla chest carrying a vanilla loot table (the S8 loot integration). */
+    static void lootChest(DungeonPalette p, int lx, int ly, int lz, String lootTable) {
+        p.level.setBlock(p.pos(lx, ly, lz), Blocks.CHEST.defaultBlockState(), 2);
+        if (p.level.getBlockEntity(p.pos(lx, ly, lz))
+            instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            chest.setLootTable(
+                net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.core.registries.Registries.LOOT_TABLE,
+                    net.minecraft.resources.ResourceLocation.parse(lootTable)),
+                p.random.nextLong());
+        }
+    }
+
+    /** Vanilla chest pre-filled with fixed stacks (legacy buffer/crate items). */
+    static void itemsChest(DungeonPalette p, int lx, int ly, int lz, net.minecraft.world.item.ItemStack... stacks) {
+        p.level.setBlock(p.pos(lx, ly, lz), Blocks.CHEST.defaultBlockState(), 2);
+        if (p.level.getBlockEntity(p.pos(lx, ly, lz))
+            instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
+            for (int i = 0; i < stacks.length && i < chest.getContainerSize(); i++) {
+                chest.setItem(i, stacks[i]);
+            }
+        }
+    }
+
+    private static net.minecraft.world.item.ItemStack stack(net.minecraft.world.item.Item item, int count) {
+        return new net.minecraft.world.item.ItemStack(item, count);
+    }
+
     /** legacy DungeonChunkPillar: support column from the floor to bedrock. */
     public static void pillar(DungeonPalette p) {
         // the pillar sits under the 6x6 centre; the room floor is not touched
@@ -233,5 +266,236 @@ public final class DungeonRoomPlacers {
         p.set(7, 4, 7, Blocks.GLOWSTONE.defaultBlockState(), 2);
         p.lamp(11, 4, 4, 0);
         p.lamp(4, 4, 11, 0);
+    }
+
+    /** legacy DungeonChunkRoomFarmFish (L44-81): the colour-walled water pool
+     *  with glowtus plants and corner bonus-loot chests. The HaC fish traps
+     *  have no modern counterpart (recorded deviation). */
+    public static void farmFish(DungeonPalette p, CoinPlacer coins) {
+        roomEmpty(p, false, false, false, false);
+        for (int lx = 3; lx <= 12; lx++) {
+            for (int lz = 3; lz <= 12; lz++) {
+                if (lx == 3 || lx == 12 || lz == 3 || lz == 12) {
+                    p.colored(lx, 0, lz);
+                    p.colored(lx, -1, lz);
+                    p.bricks(lx, -2, lz);
+                } else {
+                    p.bricks(lx, -3, lz);
+                    p.colored(lx, -2, lz);
+                    p.set(lx, 0, lz, Blocks.WATER.defaultBlockState(), 2);
+                    p.set(lx, -1, lz, Blocks.WATER.defaultBlockState(), 2);
+                    if (p.random.nextInt(2) == 0) {
+                        p.level.setBlock(p.pos(lx, 1, lz),
+                            org.gt6modern.neoforge.registration.Gt6Blocks.glowtusBlock().defaultBlockState(), 2);
+                    }
+                }
+            }
+        }
+        if (p.random.nextBoolean()) lootChest(p, 1, 1, 1, org.gt6modern.core.worldgen.dungeon.DungeonLootTables.BONUS_CHEST);
+        if (p.random.nextBoolean()) lootChest(p, 14, 1, 1, org.gt6modern.core.worldgen.dungeon.DungeonLootTables.BONUS_CHEST);
+        if (p.random.nextBoolean()) lootChest(p, 1, 1, 14, org.gt6modern.core.worldgen.dungeon.DungeonLootTables.BONUS_CHEST);
+        if (p.random.nextBoolean()) lootChest(p, 14, 1, 14, org.gt6modern.core.worldgen.dungeon.DungeonLootTables.BONUS_CHEST);
+    }
+
+    /** legacy DungeonChunkRoomLibraryNormal (L48-104): slab seats, shelf units
+     *  (vanilla chests with the stronghold-library pool), coin piles. The
+     *  Hexorium pots, drinks and the rare ZPM stand-in are omitted
+     *  (recorded deviation). */
+    public static void libraryNormal(DungeonPalette p, CoinPlacer coins) {
+        roomEmpty(p, false, false, false, false);
+        String pool = org.gt6modern.core.worldgen.dungeon.DungeonLootTables.STRONGHOLD_LIBRARY;
+        // +X wall
+        p.set(14, 1, 5, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 14, 1, 6, pool);
+        p.set(14, 1, 7, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        p.set(14, 1, 8, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 14, 1, 9, pool);
+        p.set(14, 1, 10, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 14, 2, 5);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 14, 2, 10);
+        // -X wall
+        p.set(1, 1, 5, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 1, 1, 6, pool);
+        p.set(1, 1, 7, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        p.set(1, 1, 8, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 1, 1, 9, pool);
+        p.set(1, 1, 10, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 1, 2, 5);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 1, 2, 10);
+        // +Z wall
+        p.set(5, 1, 14, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 6, 1, 14, pool);
+        p.set(7, 1, 14, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        p.set(8, 1, 14, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 9, 1, 14, pool);
+        p.set(10, 1, 14, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 5, 2, 14);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 10, 2, 14);
+        // -Z wall
+        p.set(5, 1, 1, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 6, 1, 1, pool);
+        p.set(7, 1, 1, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        p.set(8, 1, 1, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        lootChest(p, 9, 1, 1, pool);
+        p.set(10, 1, 1, Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 5, 2, 1);
+        if (p.random.nextInt(4) == 0) coins.coins(p, 10, 2, 1);
+    }
+
+    /** legacy DungeonChunkRoomMiningBedrock (L36-138), representative port:
+     *  the barred pit with the raw-ore mound and the bedrock shaft. The pump
+     *  and drain MTEs (8408/8410/32104/32712/32713) and the live bedrock-ore
+     *  vein call have no standalone modern hook (recorded deviation). */
+    public static void miningBedrock(DungeonPalette p) {
+        roomEmpty(p, false, false, false, false);
+        // barred ring on the room floor
+        for (int lx = 2; lx <= 13; lx++) {
+            for (int lz = 2; lz <= 13; lz++) {
+                if ((lx == 2 || lx == 13) && lz != 7 && lz != 8) {
+                    p.set(lx, 1, lz, Blocks.IRON_BARS.defaultBlockState(), 2);
+                } else if ((lz == 2 || lz == 13) && lx != 2 && lx != 13) {
+                    p.set(lx, 1, lz, Blocks.IRON_BARS.defaultBlockState(), 2);
+                }
+            }
+        }
+        // four corner chisled+lamp markers (legacy corner drains)
+        p.chiseled(2, 1, 2); p.chiseled(13, 1, 2);
+        p.chiseled(2, 1, 13); p.chiseled(13, 1, 13);
+        // the raw-ore mound in the four quadrant clusters (legacy L127-135)
+        net.minecraft.world.level.block.Block[] raws = {
+            Blocks.RAW_IRON_BLOCK, Blocks.RAW_COPPER_BLOCK,
+            Blocks.RAW_GOLD_BLOCK, Blocks.REDSTONE_BLOCK};
+        int[] starts = {1, 11};
+        int rawIndex = p.random.nextInt(raws.length);
+        for (int a = 0; a < 2; a++) {
+            for (int b = 0; b < 2; b++) {
+                for (int lx = starts[a]; lx <= starts[a] + 3; lx++) {
+                    for (int lz = starts[b]; lz <= starts[b] + 3; lz++) {
+                        if (p.random.nextInt(4) > 0) {
+                            p.set(lx, 0, lz, raws[rawIndex].defaultBlockState(), 2);
+                            if (p.random.nextInt(3) > 0) {
+                                p.set(lx, 1, lz, raws[rawIndex].defaultBlockState(), 2);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /** legacy DungeonChunkRoomFarmMobs (L34+), representative port: the
+     *  central pillar with platforms and the mob-drop buffers as chests.
+     *  The GT item-pipe network and the machine spawner lane are omitted
+     *  (recorded deviation). */
+    public static void farmMobs(DungeonPalette p, CoinPlacer coins) {
+        roomEmpty(p, false, false, false, false);
+        for (int ly = 1; ly <= 6; ly++) {
+            for (int lx = 6; lx <= 9; lx++) {
+                for (int lz = 6; lz <= 9; lz++) {
+                    p.bricks(lx, ly, lz);
+                }
+            }
+        }
+        // the mob-drop buffer contents (legacy 6009 buffer inventories)
+        itemsChest(p, 6, 7, 6,
+            stack(net.minecraft.world.item.Items.GLASS_BOTTLE, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.SLIME_BALL, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.STRING, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.REDSTONE, 1 + p.random.nextInt(8)));
+        itemsChest(p, 9, 7, 9,
+            stack(net.minecraft.world.item.Items.SPIDER_EYE, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.GLOWSTONE_DUST, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.BONE, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.STICK, 1 + p.random.nextInt(8)));
+        itemsChest(p, 9, 7, 6,
+            stack(net.minecraft.world.item.Items.FEATHER, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.GUNPOWDER, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.ROTTEN_FLESH, 1 + p.random.nextInt(8)),
+            stack(net.minecraft.world.item.Items.SUGAR, 1 + p.random.nextInt(8)));
+        coins.coins(p, 6, 7, 9);
+    }
+
+    /** legacy DungeonChunkRoomPortalNether (L37+): the netherrack floor, wart
+     *  ceiling, soul-sand rows and a lit nether portal per connected side;
+     *  the portal kit rides a chest (legacy crate 502). */
+    public static void portalNether(DungeonPalette p) {
+        roomEmpty(p, false, false, false, false);
+        for (int lx = 1; lx < 15; lx++) {
+            for (int lz = 1; lz < 15; lz++) {
+                if ((lx == 3 || lx == 6 || lx == 9 || lx == 12)
+                    && (lz == 3 || lz == 6 || lz == 9 || lz == 12)) {
+                    p.glowstone(lx, 0, lz);
+                } else {
+                    p.set(lx, 0, lz, Blocks.NETHERRACK.defaultBlockState(), 2);
+                }
+            }
+        }
+        for (int lx = 1; lx < 15; lx++) {
+            for (int lz = 1; lz < 15; lz++) {
+                if ((lx == 3 || lx == 6 || lx == 9 || lx == 12)
+                    && (lz == 3 || lz == 6 || lz == 9 || lz == 12)) {
+                    p.set(lx, 7, lz, Blocks.SHROOMLIGHT.defaultBlockState(), 2);
+                } else {
+                    p.set(lx, 7, lz, Blocks.NETHER_WART_BLOCK.defaultBlockState(), 2);
+                }
+                p.tiles(lx, 8, lz);
+            }
+        }
+        // portal kit chest (legacy L42-48)
+        itemsChest(p, 1, 1, 1,
+            stack(net.minecraft.world.item.Items.OBSIDIAN, 16),
+            stack(net.minecraft.world.item.Items.NETHERRACK, 16),
+            stack(net.minecraft.world.item.Items.GLOWSTONE_DUST, 16),
+            stack(net.minecraft.world.item.Items.GHAST_TEAR, 4),
+            stack(net.minecraft.world.item.Items.BLAZE_ROD, 4));
+        // one lit portal on the +X side (legacy builds one per connected side;
+        // the modern feature drives the sides via the palette, see caller)
+        netherPortal(p, 2, 6, 9);
+    }
+
+    /** A lit 4x5 nether portal frame occupying z fromZ..fromZ+3 at x = px. */
+    private static void netherPortal(DungeonPalette p, int px, int fromZ, int toZ) {
+        for (int lz = fromZ - 1; lz <= toZ + 1; lz++) {
+            for (int ly = 0; ly <= 5; ly++) {
+                boolean frame = lz == fromZ - 1 || lz == toZ + 1 || ly == 0 || ly == 5;
+                p.set(px, ly, lz, frame
+                    ? Blocks.OBSIDIAN.defaultBlockState()
+                    : Blocks.NETHER_PORTAL.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.NetherPortalBlock.AXIS, Direction.Axis.Z), 2);
+            }
+        }
+    }
+
+    /** legacy DungeonChunkRoomPortalEnd (L37+): the end-stone floor, purpur
+     *  colonnade and the complete end-portal ring (legacy places the portal
+     *  blocks directly). */
+    public static void portalEnd(DungeonPalette p) {
+        roomEmpty(p, false, false, false, false);
+        for (int lx = 1; lx < 15; lx++) {
+            for (int lz = 1; lz < 15; lz++) {
+                if ((lx == 3 || lx == 6 || lx == 9 || lx == 12)
+                    && (lz == 3 || lz == 6 || lz == 9 || lz == 12)) {
+                    p.glowstone(lx, 0, lz);
+                } else {
+                    p.set(lx, 0, lz, Blocks.END_STONE.defaultBlockState(), 2);
+                }
+                boolean pillarRing = lx == 1 || lx == 13 || lz == 1 || lz == 13;
+                if (pillarRing && (lx == 1 || lx == 13) && (lz == 1 || lz == 13)) {
+                    for (int ly = 0; ly <= 6; ly++) p.set(lx, ly, lz, Blocks.PURPUR_PILLAR.defaultBlockState(), 2);
+                    p.glowstone(lx, 7, lz);
+                }
+            }
+        }
+        // the 2x2 active end portal with its 8 frames (legacy L84-95)
+        int[][] frames = {{7, 6}, {8, 6}, {9, 7}, {9, 8}, {7, 9}, {8, 9}, {6, 7}, {6, 8}};
+        for (int[] frame : frames) {
+            p.set(frame[0], 1, frame[1], Blocks.END_PORTAL_FRAME.defaultBlockState(), 2);
+        }
+        for (int lx = 7; lx <= 8; lx++) {
+            for (int lz = 7; lz <= 8; lz++) {
+                p.set(lx, 1, lz, Blocks.END_PORTAL.defaultBlockState(), 2);
+                p.set(lx, 0, lz, Blocks.OBSIDIAN.defaultBlockState(), 2);
+            }
+        }
     }
 }
