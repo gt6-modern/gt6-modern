@@ -26,7 +26,7 @@ public final class DungeonGameTests {
     public void safeStoresAndRestoresItsKeyIdThroughNbt(GameTestHelper helper) {
         BlockPos pos = new BlockPos(1, 1, 1);
         helper.setBlock(pos, Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState());
-        BlockEntity placed = helper.getLevel().getBlockEntity(pos);
+        BlockEntity placed = helper.getLevel().getBlockEntity(helper.absolutePos(pos));
         helper.assertTrue(placed instanceof DungeonSafeBlockEntity,
             "the dungeon safe block must create a DungeonSafeBlockEntity, got: "
                 + (placed == null ? "null" : placed.getClass().getName()));
