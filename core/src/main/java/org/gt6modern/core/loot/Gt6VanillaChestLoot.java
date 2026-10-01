@@ -5,6 +5,10 @@ import java.util.List;
 import java.util.Map;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.loot.Gt6LootTables.FormMaterialRef;
+import org.gt6modern.core.loot.Gt6LootTables.ModernRef;
+import org.gt6modern.core.loot.Gt6LootTables.UnavailableRef;
+import org.gt6modern.core.loot.Gt6LootTables.VanillaRef;
 
 /**
  * The GAP-7 vanilla-chest half (pinned legacy {@code 3703e403},
