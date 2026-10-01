@@ -36,9 +36,12 @@ public class Gt6DungeonFeature extends Feature<NoneFeatureConfiguration> {
         int baseY = 20;
         int color = random.nextInt(16);
 
-        byte[][] layout = DungeonLayout.generate(random, 3, 7, 6);
+        // RandomSource does not implement the core RandomGenerator surface;
+        // legacy wraps the chunk random exactly the same way (L256/286).
+        java.util.Random legacyRandom = new java.util.Random(random.nextLong());
+        byte[][] layout = DungeonLayout.generate(legacyRandom, 3, 7, 6);
         long[] keyIds = DungeonKeyPlan.generateKeyIds(
-            DungeonKeyPlan.firstKeyId(random, System.nanoTime()));
+            DungeonKeyPlan.firstKeyId(legacyRandom, System.nanoTime()));
 
         int centerX = origin.getX(), centerZ = origin.getZ();
         int halfX = layout.length / 2, halfZ = layout[0].length / 2;
@@ -73,7 +76,7 @@ public class Gt6DungeonFeature extends Feature<NoneFeatureConfiguration> {
                         case DungeonLayout.ENTRANCE -> DungeonRoomPlacers.roomEmpty(palette, px, nx, pz, nz);
                         case DungeonLayout.BARRACKS -> {
                             DungeonRoomPlacers.barracks(palette);
-                            bindSafes(level, baseX + i * 16, baseY, baseZ + j * 16, keyIds, random);
+                            bindSafes(level, baseX + i * 16, baseY, baseZ + j * 16, keyIds, legacyRandom);
                         }
                         default -> DungeonRoomPlacers.doorPiston(palette, px, nx, pz, nz);
                     }
@@ -105,7 +108,7 @@ public class Gt6DungeonFeature extends Feature<NoneFeatureConfiguration> {
      * DungeonChunkBarracks L113-154: keyIDs[0/1/3/4], key slot next(28),
      * a cobble wall hint when the key sits in the upper half).
      */
-    private void bindSafes(WorldGenLevel level, int x, int y, int z, long[] keyIds, RandomSource random) {
+    private void bindSafes(WorldGenLevel level, int x, int y, int z, long[] keyIds, java.util.Random random) {
         // {safe lx,lz, shelf lx,lz, hint lz}, mirroring the legacy coordinates
         int[][] layout = {
             {4, 1, 3, 1, 0}, {4, 14, 3, 14, 15}, {11, 1, 12, 1, 0}, {11, 14, 12, 14, 15}

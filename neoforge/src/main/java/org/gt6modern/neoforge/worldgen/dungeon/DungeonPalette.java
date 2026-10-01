@@ -56,9 +56,17 @@ public final class DungeonPalette {
         return set(lx, ly, lz, Blocks.COBBLESTONE, 2);
     }
 
+    private static final net.minecraft.world.level.block.Block[] CONCRETES = {
+        Blocks.WHITE_CONCRETE, Blocks.ORANGE_CONCRETE, Blocks.MAGENTA_CONCRETE,
+        Blocks.LIGHT_BLUE_CONCRETE, Blocks.YELLOW_CONCRETE, Blocks.LIME_CONCRETE,
+        Blocks.PINK_CONCRETE, Blocks.GRAY_CONCRETE, Blocks.LIGHT_GRAY_CONCRETE,
+        Blocks.CYAN_CONCRETE, Blocks.PURPLE_CONCRETE, Blocks.BLUE_CONCRETE,
+        Blocks.BROWN_CONCRETE, Blocks.GREEN_CONCRETE, Blocks.RED_CONCRETE,
+        Blocks.BLACK_CONCRETE};
+
     /** legacy colored(): concrete in the dungeon color. */
     public boolean colored(int lx, int ly, int lz) {
-        return set(lx, ly, lz, Blocks.CONCRETE, 2);
+        return set(lx, ly, lz, CONCRETES[Math.floorMod(color, CONCRETES.length)], 2);
     }
 
     /** legacy air(). */
