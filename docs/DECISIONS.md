@@ -717,3 +717,28 @@ Acting on that, `MultiblockMachineStructures` moved from `neoforge.machine` to `
 **Deliberately no guard.** No test asserts "every fuel-map row has a RecipeMap consumer" — that would re-open the boundary this ruling closes and would pin the data domain to a machine timeline it does not own. The machine lane is recorded here instead.
 
 **Links.** Slices P12-F06 S1-S4; resolution `migration/resolutions/020-t128-recipes-fuels.json`; batch `migration/reviewed/batch-021-fuels.json`; branch `agent/captain/p12-f06-fuel-graph`.
+
+### D162 — GameTest classes with package-private collaboration stay where they are; relocation must not widen visibility
+
+**Context.** `[review][M13] #295`. GameTest classes live in the `neoforge` **main** source set alongside product code (source-set separation is a separate question, not decided here). Of the 206 `@GameTestHolder` files, **22** sat outside the `org.gt6modern.neoforge.gametest` package. It was measured first that the package path is **not load-bearing**: every holder declares the namespace string `gt6modern`, they use `@PrefixGameTestTemplate(false)` with templates referenced by explicit name, only one structure template exists, and `neoforge/build.gradle`'s `gameTest { }` block has no package-path filter.
+
+**Decision.** Relocation is permitted **only** where it is a pure move. **Eleven** of the 22 were moved; the remaining **eleven are documented exceptions** and stay in place, because each collaborates with **package-private** types or members of its current package, so moving it would require widening those to `public`:
+
+| Class | Package-private dependency |
+|---|---|
+| `worldgen/BedrockIndicatorRockGameTests` | `final class BedrockIndicatorFlowerPlacement` |
+| `worldgen/G02NaturalOreLifecycleGameTests` | `final class LargeOreVeinIndicators` |
+| `recipe/VanillaNativeRecipeDomainGameTests` | `final class VanillaNativeSelectorAdapter` |
+| `machine/SurvivalSteamGameTests` | `MachineBlockEntity.survivalSteam()`, `SurvivalSteamRuntime.box/boiler` |
+| `recipe/NativeReloadLifecycleGameTests` | `NativeRecipeEditBootstrap.publishTagsUpdated(MinecraftServer)` |
+| `machine/HandCrankMalformedNbtGameTests` | `HandCrankBlockEntity.playerPulsePending()/saveCrankData()` |
+| `worldgen/SurfaceWaterFamilyGameTests` | `classify(...)` and related members |
+| `worldgen/BushWorldgenGameTests` | `Gt6SurfacePlantFeature` members |
+| `worldgen/G02OreVeinGameTests` | `Gt6LargeOreVeinFeature` constructor/methods |
+| `machine/ToolAnvilChanceReviewGameTests`, `machine/ToolAnvilSourceReviewGameTests` | `MachineBlock.useItemOn(...)` |
+
+**Why not widen.** These GameTests live in the **main source set**, so `public` there means public in the shipped artefact — the relocation would permanently enlarge the production API surface of `machine`, `recipe` and `worldgen` internals purely to tidy file placement. That is a real cost with no functional benefit, and it would remove a genuine signal: package-private collaboration between a test and its subject is informative, not a defect. A bridging class in the old package was also rejected, since it adds new production code for the same cosmetic goal.
+
+**Result of the permitted subset.** Eleven classes moved to `org.gt6modern.neoforge.gametest` with a diff containing **only** `package` and `import` lines (zero content lines); holder count 206 → 206 with in-package 184 → 195, exceptions 22 → 11. Acceptance was the same-idiom before/after `runGameTest` comparison rather than green, because main already carries known-red gametests: the **test count stayed 456 → 456** (nothing lost), the only failure-set difference was one test turning green, and no failure was added. That run also showed the known-red set is itself unstable between runs (16 then 15, against a reported 13–14), which is evidence for issue #325 and was deliberately not encoded into any baseline here.
+
+**Links.** Issue #295; slice spec `docs/reports/P12-E02-S12-GAMETEST-SOURCESET-2026-10-01.md`; issue #325 (known-red set and CI gate, untouched).
