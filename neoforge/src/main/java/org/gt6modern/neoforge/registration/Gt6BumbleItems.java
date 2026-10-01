@@ -60,6 +60,14 @@ public final class Gt6BumbleItems {
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             "bumbliary_advanced", Gt6Blocks.BUMBLIARY_ADVANCED, new Item.Properties());
 
+    /** P12-G08 S2: BlockItems of the five Bumblelyzer voltage tiers (MTE 20541-20545). */
+    public static final java.util.List<Supplier<net.minecraft.world.item.BlockItem>>
+        BUMBLELYZERS = Gt6Blocks.BUMBLELYZER_IDS.stream()
+            .map(id -> Gt6Registries.ITEMS.registerSimpleBlockItem(
+                id.getPath(), Gt6Blocks.BUMBLELYZERS.get(Gt6Blocks.BUMBLELYZER_IDS.indexOf(id)),
+                new Item.Properties()))
+            .toList();
+
     /** All four caste items keyed by their registry ids. */
     public static Map<ResourceLocation, Supplier<? extends Item>> bumbleItems() {
         return BUMBLE_ITEMS;

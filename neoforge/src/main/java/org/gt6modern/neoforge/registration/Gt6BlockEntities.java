@@ -266,6 +266,13 @@ public final class Gt6BlockEntities {
             org.gt6modern.neoforge.block.BumbliaryBlockEntity::new,
             Set.of(Gt6Blocks.BUMBLIARY.get(), Gt6Blocks.BUMBLIARY_ADVANCED.get()), null));
 
+    // P12-G08 S2: one BE type serves all five Bumblelyzer voltage tiers; the tier comes
+    // from the block instance and only scales the accepted EU packet size.
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumblelyzerBlockEntity>>
+        BUMBLELYZER = Gt6Registries.BLOCK_ENTITY_TYPES.register("bumblelyzer", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.BumblelyzerBlockEntity::new,
+            Set.copyOf(Gt6Blocks.BUMBLELYZERS.stream().map(Supplier::get).toList()), null));
+
     private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
         FAMILY_TYPES = registerFamilyTypes();
 

@@ -284,6 +284,32 @@ public final class Gt6Blocks {
                 org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), true)
         );
 
+    // P12-G08 S2: Bumblelyzer analyzers (legacy MTE 20541-20545, NBT_INPUT 32..8192).
+    // Five tier bodies share one block entity type; only tier 1 has a crafting recipe
+    // (the legacy tier ingredients for circuits/cables/emitters/sensors are not ported).
+    public static final java.util.List<ResourceLocation> BUMBLELYZER_IDS = java.util.stream.IntStream
+        .rangeClosed(1, 5)
+        .mapToObj(tier -> tier == 1
+            ? ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumblelyzer")
+            : ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID,
+                "bumblelyzer_tier_" + tier))
+        .toList();
+    public static final java.util.List<Supplier<org.gt6modern.neoforge.block.BumblelyzerBlock>>
+        BUMBLELYZERS = BUMBLELYZER_IDS.stream()
+            .map(id -> Gt6Registries.BLOCKS.register(id.getPath(),
+                () -> new org.gt6modern.neoforge.block.BumblelyzerBlock(
+                    org.gt6modern.neoforge.block.BumblelyzerBlock.buildProperties(),
+                    tierOf(id))))
+            .toList();
+
+    private static int tierOf(ResourceLocation bumblelyzerId) {
+        return bumblelyzerId.getPath().endsWith("_tier_2") ? 2
+            : bumblelyzerId.getPath().endsWith("_tier_3") ? 3
+            : bumblelyzerId.getPath().endsWith("_tier_4") ? 4
+            : bumblelyzerId.getPath().endsWith("_tier_5") ? 5
+            : 1;
+    }
+
     private Gt6Blocks() {
     }
 
@@ -423,6 +449,7 @@ public final class Gt6Blocks {
         // (identity-preserving self-drop like the other machines).
         ids.add(BUMBLIARY_ID);
         ids.add(BUMBLIARY_ADVANCED_ID);
+        ids.addAll(BUMBLELYZER_IDS);
         ids.add(KINETIC_CRUSHER_ID);
         ids.add(BRONZE_STEAM_ENGINE_ID);
         ids.add(BRONZE_FLUID_PIPE_ID);

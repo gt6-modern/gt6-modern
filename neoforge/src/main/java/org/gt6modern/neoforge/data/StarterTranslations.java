@@ -125,10 +125,16 @@ public final class StarterTranslations {
             {"bumble_dead", "Dead Bumblebee", "死蜂"},
             {"bumble_hive", "Wild Bumblehive", "野生大黄蜂巢"},
             {"bumbliary", "Bumbliary", "蜂房机"},
-            {"bumbliary_advanced", "Advanced Bumbliary", "高级蜂房机"}
+            {"bumbliary_advanced", "Advanced Bumbliary", "高级蜂房机"},
+            {"bumblelyzer", "Bumblelyzer (LV)", "蜂分析仪（低压）"},
+            {"bumblelyzer_tier_2", "Bumblelyzer (MV)", "蜂分析仪（中压）"},
+            {"bumblelyzer_tier_3", "Bumblelyzer (HV)", "蜂分析仪（高压）"},
+            {"bumblelyzer_tier_4", "Bumblelyzer (EV)", "蜂分析仪（超强压）"},
+            {"bumblelyzer_tier_5", "Bumblelyzer (IV)", "蜂分析仪（极端压）"}
         };
         for (String[] entry : items) {
             String key = entry[0].startsWith("bumble_hive") || entry[0].startsWith("bumbliary")
+                || entry[0].startsWith("bumblelyzer")
                 ? "block.gt6modern." + entry[0]
                 : "item.gt6modern." + entry[0];
             translations.put(key, chinese ? entry[2] : entry[1]);

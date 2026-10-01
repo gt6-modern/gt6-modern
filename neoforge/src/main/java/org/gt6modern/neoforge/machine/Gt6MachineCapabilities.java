@@ -79,6 +79,17 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::itemHandler);
+        // P12-G08 S2: the Bumblelyzer exposes its 3-slot inventory, the honey tank and
+        // the tier-gated EU packet buffer on every side (legacy basic-machine sides).
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.BUMBLELYZER.get(),
+            (entity, side) -> entity.inventory());
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.BUMBLELYZER.get(),
+            (entity, side) -> entity.tank());
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.BUMBLELYZER.get(),
+            (entity, side) -> entity.nativeEnergyHandler());
         event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.KINETIC_CRUSHER.get(),
