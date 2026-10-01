@@ -736,7 +736,7 @@ public final class LegacyInventoryGenerator {
             SourceRef source = new SourceRef(
                 path,
                 line,
-                fileHashes.computeIfAbsent(file, builder -> builder.blobSha256(file)),
+                fileHashes.computeIfAbsent(file, key -> this.blobSha256(key)),
                 normalizedEvidence
             );
             categories.get(category).add(new Entry(
@@ -765,7 +765,7 @@ public final class LegacyInventoryGenerator {
             SourceRef source = new SourceRef(
                 path,
                 1,
-                fileHashes.computeIfAbsent(file, builder -> builder.blobSha256(file)),
+                fileHashes.computeIfAbsent(file, key -> this.blobSha256(key)),
                 "resource-file size=" + Files.size(file) + " path=" + path
             );
             categories.get(category).add(new Entry(
