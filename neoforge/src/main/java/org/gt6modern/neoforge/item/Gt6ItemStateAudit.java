@@ -256,6 +256,15 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,
             MACHINE_RATIONALE
         ));
+        // P12-G08 S2: the five Bumblelyzer voltage-tier BlockItems are stateless; all
+        // machine state (slots, tank, energy buffer, job) is BlockEntity-owned.
+        for (ResourceLocation analyzerId : org.gt6modern.neoforge.registration.Gt6Blocks.BUMBLELYZER_IDS) {
+            declarations.add(new ItemStateDeclaration(
+                analyzerId,
+                ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+                MACHINE_RATIONALE
+            ));
+        }
         // P12-G08 S4: comb products are stateless standalone items.
         for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
             declarations.add(new ItemStateDeclaration(
