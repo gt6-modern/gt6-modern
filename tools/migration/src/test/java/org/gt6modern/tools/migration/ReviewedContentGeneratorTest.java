@@ -25,6 +25,11 @@ class ReviewedContentGeneratorTest {
 
     @Test
     void approvedBatchGenerationIsDeterministicAndComplete() throws IOException {
+        // This test runs the real generator over the repository's reviewed
+        // batches, whose universal-recipe provenance is validated against the
+        // actual pinned legacy source file (UniversalReviewedRecipes join),
+        // so it needs the submodule (issue #309; D129 correction).
+        LegacyReferenceAvailability.assumePresent();
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path batch = root.resolve("migration/reviewed");
 
@@ -208,6 +213,9 @@ class ReviewedContentGeneratorTest {
 
     @Test
     void trackedOutputVerificationRejectsDrift() throws IOException {
+        // Same generator-over-real-batches path as above: the universal-recipe
+        // provenance join reads the pinned legacy source file (issue #309).
+        LegacyReferenceAvailability.assumePresent();
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path batch = root.resolve("migration/reviewed");
         var generated = ReviewedContentGenerator.generate(root, batch);
