@@ -27,7 +27,7 @@ final class BumblelyzerRuntimeTest {
         assertTrue(plan.isPresent(), "unscanned bee must resolve the scanning branch");
         BumblelyzerRuntime.StartPlan start = plan.orElseThrow();
         assertEquals(0, start.output().speciesId());
-        assertTrue(start.output().scan(), "scanning output is the scanned twin");
+        assertTrue(start.output().scanned(), "scanning output is the scanned twin");
         assertEquals(64, start.durationTicks(), "legacy scan duration");
         assertEquals(16, start.energyPerTick(), "legacy scan energy rate");
         assertEquals(10, start.honeyMbToConsume(), "legacy honey cost");
