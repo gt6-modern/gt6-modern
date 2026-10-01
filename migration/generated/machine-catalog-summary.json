@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-  "machineDefinitionCount": 1354,
+  "machineDefinitionCount": 1390,
   "families": {
     "autotool": 10,
     "basic_processing": 247,
-    "battery_box": 42,
+    "battery_box": 60,
     "boiler_tank": 26,
     "buildcraft_compat": 5,
     "burning_box_generator": 108,
     "computer": 2,
-    "crystal_charger": 4,
+    "crystal_charger": 22,
     "energy_converter": 93,
     "fluid_pump": 4,
     "fluid_tank": 88,
@@ -31,10 +31,10 @@
     "transport": 12
   },
   "resolutions": {
-    "MIGRATED": 1314,
+    "MIGRATED": 1350,
     "PHASE_13_COMPAT": 40
   },
   "recipeMappedMachineCount": 321,
   "energyAcceptedMachineCount": 517,
-  "energyEmittedMachineCount": 304
+  "energyEmittedMachineCount": 340
 }
