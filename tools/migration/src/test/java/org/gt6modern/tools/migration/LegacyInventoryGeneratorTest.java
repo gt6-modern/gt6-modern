@@ -191,14 +191,17 @@ class LegacyInventoryGeneratorTest {
     }
 
     private static String run(Path dir, String... args) throws IOException {
-        ProcessBuilder pb = new ProcessBuilder("git", args);
+        String[] command = new String[args.length + 1];
+        command[0] = "git";
+        System.arraycopy(args, 0, command, 1, args.length);
+        ProcessBuilder pb = new ProcessBuilder(command);
         pb.directory(dir.toFile());
         // Isolate the fixture from developer global git configuration (autocrlf, hooks, ...).
         pb.environment().put("GIT_CONFIG_GLOBAL", "dev/null");
         pb.environment().put("GIT_CONFIG_SYSTEM", "dev/null");
         pb.redirectErrorStream(true);
         Process process = pb.start();
-        String output = new String(process.readAllBytes(), StandardCharsets.UTF_8);
+        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         try {
             if (process.waitFor() != 0) {
                 throw new IOException("git " + String.join(" ", args) + " failed: " + output);
