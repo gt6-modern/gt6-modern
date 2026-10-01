@@ -56,7 +56,7 @@ public final class LootBagItem extends Item {
                 .map(Gt6LootTables::table).toArray(Gt6LootTables.LootTable[]::new);
             // RandomSource does not implement java.util.random.RandomGenerator;
             // bridge by seeding a java.util.Random from the level's source.
-            java.util.RandomGenerator random = new java.util.Random(level.random.nextLong());
+            java.util.random.RandomGenerator random = new java.util.Random(level.random.nextLong());
             for (Gt6LootTables.Roll roll : LootRoller.rollBag(random, tables)) {
                 ItemStack drop = LootRefResolver.resolve(roll.ref());
                 if (drop == null) {
