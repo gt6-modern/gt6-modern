@@ -267,6 +267,20 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S7: key-locked dungeon safe (GAP-11 lock half, D-5; legacy
+    // MTE 3010 lane). gt.key NBT binding plus vanilla chest open flow.
+    public static final ResourceLocation DUNGEON_SAFE_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "dungeon_safe");
+    public static final Supplier<org.gt6modern.neoforge.block.DungeonSafeBlock> DUNGEON_SAFE =
+        Gt6Registries.BLOCKS.register(
+            DUNGEON_SAFE_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.DungeonSafeBlock(
+                net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .strength(3.5F).sound(net.minecraft.world.level.block.SoundType.STONE)
+                    .noOcclusion()
+            )
+        );
+
     // P12-G08 S3: bumble hive (legacy MTE 32755-32764 lane successor).
     public static final ResourceLocation BUMBLE_HIVE_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumble_hive");

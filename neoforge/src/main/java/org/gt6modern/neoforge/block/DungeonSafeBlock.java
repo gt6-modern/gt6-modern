@@ -1,0 +1,89 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
+import org.gt6modern.neoforge.item.DungeonKeyItem;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+/**
+ * The key-locked dungeon safe block (P12-G08 S7, GAP-11 lock half, D-5):
+ * chest visuals from the vanilla chest chain, open flow gated by the
+ * {@code gt.key} binding of {@link DungeonSafeBlockEntity} (legacy MTE 3010
+ * Key-Locked Safe lane).
+ *
+ * <p>{@link net.minecraft.world.item.BlockItem} right-clicks: a key item
+ * runs the legacy {@code Behavior_Key} flow (bind/mint/open), any other
+ * item on a bound safe is refused; a bound safe never opens without its
+ * key. Dungeon safes carry no clone permission — a blank key cannot clone
+ * their id (deviation note: legacy cloning requires an owner-authorized
+ * lock, which a worldgen-placed safe has none of).</p>
+ */
+public final class DungeonSafeBlock extends ChestBlock {
+
+    public DungeonSafeBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties, Gt6BlockEntities.DUNGEON_SAFE::get);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new DungeonSafeBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(
+        Level level, BlockState state, BlockEntityType<T> type) {
+        return type == Gt6BlockEntities.DUNGEON_SAFE.get()
+            ? createTickerHelper(type, Gt6BlockEntities.DUNGEON_SAFE.get(),
+                ChestBlockEntity::lidAnimateTick)
+            : null;
+    }
+
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+        BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof DungeonSafeBlockEntity safe) {
+            if (stack.getItem() instanceof DungeonKeyItem) {
+                if (!level.isClientSide) {
+                    long heldId = DungeonKeyItem.getKeyId(stack);
+                    if (heldId == 0 && !safe.isLocked()) {
+                        // legacy Behavior_Key L53-57: a blank key on a blank lock
+                        // mints and binds 1 + max(nextInt(1e6), nanoTime).
+                        heldId = 1 + Math.max(level.random.nextInt(1000000), System.nanoTime());
+                        DungeonKeyItem.setKeyId(stack, heldId);
+                    }
+                    if (heldId == 0 || !safe.useKey(player, heldId)) {
+                        return ItemInteractionResult.FAIL;
+                    }
+                    player.openMenu(safe);
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
+            if (safe.isLocked()) {
+                return ItemInteractionResult.FAIL;
+            }
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hit);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level,
+        BlockPos pos, Player player, BlockHitResult hit) {
+        if (level.getBlockEntity(pos) instanceof DungeonSafeBlockEntity safe && safe.isLocked()) {
+            return InteractionResult.FAIL;
+        }
+        return super.useWithoutItem(state, level, pos, player, hit);
+    }
+}

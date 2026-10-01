@@ -65,6 +65,11 @@ public final class Gt6Items {
         Gt6Registries.ITEMS.registerSimpleBlockItem(
             "dungeon_chest", Gt6Blocks.DUNGEON_CHEST, new Item.Properties());
 
+    /** P12-G08 S7: BlockItem of the key-locked dungeon safe (GAP-11 lock half). */
+    public static final Supplier<net.minecraft.world.item.BlockItem> DUNGEON_SAFE_ITEM =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "dungeon_safe", Gt6Blocks.DUNGEON_SAFE, new Item.Properties());
+
     /**
      * P12-G08 S3: the loot-bag behavior mapping (GAP-8). Legacy
      * {@code new Behavior_Drop_Loot(...)} constructor order is preserved —

@@ -80,6 +80,20 @@ public final class StarterTranslations {
             ? "药水箭" : "Potion Arrow");
         translations.put("entity.gt6modern.falling_prefix_block", locale.equals(ZH_CN)
             ? "前缀方块掉落实体" : "Prefix Block");
+        // P12-G08 S7 (GAP-9/11): the DungeonGT skeleton lane — the key-locked
+        // safe and the KEYS_CHEAP key family (legacy MTE 3010 + Behavior_Key).
+        translations.put("block.gt6modern.dungeon_safe", locale.equals(ZH_CN)
+            ? "上锁地牢保险箱" : "Key-Locked Safe");
+        translations.put("item.gt6modern.dungeon_key_brass", locale.equals(ZH_CN)
+            ? "黄铜钥匙" : "Brass Key");
+        translations.put("item.gt6modern.dungeon_key_bronze", locale.equals(ZH_CN)
+            ? "青铜钥匙" : "Bronze Key");
+        translations.put("item.gt6modern.dungeon_key_iron", locale.equals(ZH_CN)
+            ? "铁钥匙" : "Iron Key");
+        translations.put("item.gt6modern.dungeon_key_lead", locale.equals(ZH_CN)
+            ? "铅钥匙" : "Lead Key");
+        translations.put("item.gt6modern.dungeon_key_tin", locale.equals(ZH_CN)
+            ? "锡钥匙" : "Tin Key");
         return Collections.unmodifiableMap(translations);
     }
 

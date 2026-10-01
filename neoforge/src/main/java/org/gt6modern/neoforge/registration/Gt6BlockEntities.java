@@ -266,6 +266,13 @@ public final class Gt6BlockEntities {
                 org.gt6modern.neoforge.block.DungeonChestBlockEntity::new,
                 Set.of(Gt6Blocks.DUNGEON_CHEST.get()), null));
 
+    // P12-G08 S7: the key-locked dungeon safe (GAP-11 lock half, D-5).
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.DungeonSafeBlockEntity>>
+        DUNGEON_SAFE = Gt6Registries.BLOCK_ENTITY_TYPES.register("dungeon_safe",
+            () -> new BlockEntityType<>(
+                org.gt6modern.neoforge.block.DungeonSafeBlockEntity::new,
+                Set.of(Gt6Blocks.DUNGEON_SAFE.get()), null));
+
     // P12-G08 S4: one BE type serves both Bumbliary variants; the advanced flag comes
     // from the block instance.
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbliaryBlockEntity>>
