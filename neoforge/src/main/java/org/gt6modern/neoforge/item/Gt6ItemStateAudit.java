@@ -274,6 +274,13 @@ public final class Gt6ItemStateAudit {
                 CATALOG_STANDALONE_RATIONALE
             ));
         }
+        // P12-G08 S4: the dungeon loot chest BlockItem is stateless; the carried
+        // loot table and seed live on the BlockEntity (GAP-7 replacement half).
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.DUNGEON_CHEST_ID,
+            ItemStateOwnership.STATELESS_BLOCK,
+            CATALOG_BLOCK_RATIONALE
+        ));
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
         for (ItemStateDeclaration declaration : declarations) {
