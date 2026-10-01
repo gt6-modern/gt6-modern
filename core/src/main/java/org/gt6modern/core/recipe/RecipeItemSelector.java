@@ -14,7 +14,8 @@ public sealed interface RecipeItemSelector {
         public CatalogMaterial {
             java.util.Objects.requireNonNull(materialId, "materialId");
             java.util.Objects.requireNonNull(formPath, "formPath");
-            if (!org.gt6modern.core.content.CompleteContentCatalog.loadDefault().supports(materialId, formPath)) {
+            String contentPath = org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(formPath);
+            if (!org.gt6modern.core.content.CompleteContentCatalog.loadDefault().supports(materialId, contentPath)) {
                 throw new IllegalArgumentException("Unavailable material form: " + materialId + "/" + formPath);
             }
         }
