@@ -54,6 +54,7 @@ public final class Gt6Registries {
         // types into ENTITY_TYPES before the deferred registers are bound.
         Gt6EntityTypes.bootstrap();
         Gt6ArrowItems.bootstrap();
+        org.gt6modern.neoforge.item.DungeonKeyItems.bootstrap();
         Gt6MachineCapabilities.bootstrap(modEventBus);
         Gt6TransportCapabilities.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
