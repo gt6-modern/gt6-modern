@@ -85,16 +85,16 @@ public final class Gt6VanillaChestLoot {
     }
 
     private static final Map<String, List<Injection>> INJECTIONS = Map.of(
-        "bonusChest", bonus_chest(),
-        "dungeonChest", dungeon_chest(),
-        "mineshaftCorridor", mineshaft_corridor(),
-        "pyramidDesertyChest", pyramid_desert_chest(),
-        "pyramidJungleChest", pyramid_jungle_chest(),
-        "pyramidJungleDispenser", pyramid_jungle_dispenser(),
-        "strongholdCorridor", stronghold_corridor(),
-        "strongholdCrossing", stronghold_crossing(),
-        "strongholdLibrary", stronghold_library(),
-        "villageBlacksmith", village_blacksmith());
+        "bonusChest", bonusChest(),
+        "dungeonChest", dungeonChest(),
+        "mineshaftCorridor", mineshaftCorridor(),
+        "pyramidDesertyChest", pyramidDesertyChest(),
+        "pyramidJungleChest", pyramidJungleChest(),
+        "pyramidJungleDispenser", pyramidJungleDispenser(),
+        "strongholdCorridor", strongholdCorridor(),
+        "strongholdCrossing", strongholdCrossing(),
+        "strongholdLibrary", strongholdLibrary(),
+        "villageBlacksmith", villageBlacksmith());
 
     /** All injection pools keyed by legacy category name. */
     public static Map<String, List<Injection>> injections() {
