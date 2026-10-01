@@ -28,7 +28,8 @@ public final class DungeonGameTests {
         helper.setBlock(pos, Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState());
         BlockEntity placed = helper.getLevel().getBlockEntity(pos);
         helper.assertTrue(placed instanceof DungeonSafeBlockEntity,
-            "the dungeon safe block must create a DungeonSafeBlockEntity");
+            "the dungeon safe block must create a DungeonSafeBlockEntity, got: "
+                + (placed == null ? "null" : placed.getClass().getName()));
         DungeonSafeBlockEntity safe = (DungeonSafeBlockEntity) placed;
         helper.assertTrue(safe.getType() == Gt6BlockEntities.DUNGEON_SAFE.get(),
             "the safe block entity must report the dungeon_safe type");
