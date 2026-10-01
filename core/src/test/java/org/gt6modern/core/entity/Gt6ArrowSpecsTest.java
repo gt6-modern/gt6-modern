@@ -57,18 +57,18 @@ public class Gt6ArrowSpecsTest {
         assertEquals(9.0, Gt6ArrowSpecs.materialDamage(3.0, 2.0, 2), 1e-9);
         // quality 1 contributes nothing -> ceil(3.0 * 2.0) = 6
         assertEquals(6.0, Gt6ArrowSpecs.materialDamage(3.0, 2.0, 1), 1e-9);
-        // fractional speeds still round up -> ceil(0.5 * 3.0) = 2
-        assertEquals(2.0, Gt6ArrowSpecs.materialDamage(0.5, 2.0, 1), 1e-9);
+        // fractional speeds still round up; quality 1 adds nothing -> ceil(0.5 * 2.0) = 1
+        assertEquals(1.0, Gt6ArrowSpecs.materialDamage(0.5, 2.0, 1), 1e-9);
     }
 
     @Test
     public void criticalBonusBoundsMatchLegacy() {
         // legacy L180: tDamage += rand.nextInt((int)(tDamage / 2.0 + 2.0))
-        // damage 1 -> nextInt(3) -> [0, 2]
+        // damage 1 -> (int)(0.5 + 2.0) = 2 -> nextInt(2) -> [0, 1]
         assertEquals(0, Gt6ArrowSpecs.criticalBonus(1.0, new FixedRandom(0)));
         assertEquals(1, Gt6ArrowSpecs.criticalBonus(1.0, new FixedRandom(1)));
-        assertEquals(2, Gt6ArrowSpecs.criticalBonus(1.0, new FixedRandom(2)));
-        // damage 10 -> nextInt(7) -> 6 wraps to 0
+        assertEquals(0, Gt6ArrowSpecs.criticalBonus(1.0, new FixedRandom(2)));
+        // damage 10 -> (int)(5.0 + 2.0) = 7 -> nextInt(7) -> 6 stays 6
         assertEquals(6, Gt6ArrowSpecs.criticalBonus(10.0, new FixedRandom(6)));
     }
 
