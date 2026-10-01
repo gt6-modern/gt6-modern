@@ -5,7 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -13,7 +12,7 @@ import org.junit.jupiter.api.Test;
  * (gregapi/worldgen/dungeon/WorldgenDungeonGT.java L137-295).
  */
 public class DungeonLayoutTest {
-    private static final class FixedRandom implements RandomGenerator {
+    private static final class FixedRandom extends java.util.Random {
         private final long[] values;
         private int index;
         FixedRandom(long... values) { this.values = values; }
