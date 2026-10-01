@@ -104,7 +104,7 @@ class Gt6MobDropsTest {
         assertEquals("standalone_multi_item_food_101",
             ((Gt6LootTables.ModernRef) zombieRaisins.options().get(0)).path());
         assertEquals("standalone_multi_item_food_67",
-            ((Gt6LootTables.ModernRef) zombieRaisins.options().get(5)).path());
+            ((Gt6LootTables.ModernRef) zombieRaisins.options().get(4)).path());
 
         Gt6MobDrops.DropRule skeletonGift = Gt6MobDrops.rules("skeleton").get(0);
         assertEquals(8, skeletonGift.options().size());
