@@ -718,7 +718,9 @@ Acting on that, `MultiblockMachineStructures` moved from `neoforge.machine` to `
 
 **Links.** Slices P12-F06 S1-S4; resolution `migration/resolutions/020-t128-recipes-fuels.json`; batch `migration/reviewed/batch-021-fuels.json`; branch `agent/captain/p12-f06-fuel-graph`.
 
-### D162 — GameTest classes with package-private collaboration stay where they are; relocation must not widen visibility
+### D163 — GameTest classes with package-private collaboration stay where they are; relocation must not widen visibility
+
+> Renumbered from D162 (2026-10-01): the fuel-data-domain decision landed on `main` first with the merge of PR #357 and already claimed D162; this entry kept its content and takes the next free number. No other reference to the old number exists.
 
 **Context.** `[review][M13] #295`. GameTest classes live in the `neoforge` **main** source set alongside product code (source-set separation is a separate question, not decided here). Of the 206 `@GameTestHolder` files, **22** sat outside the `org.gt6modern.neoforge.gametest` package. It was measured first that the package path is **not load-bearing**: every holder declares the namespace string `gt6modern`, they use `@PrefixGameTestTemplate(false)` with templates referenced by explicit name, only one structure template exists, and `neoforge/build.gradle`'s `gameTest { }` block has no package-path filter.
 
