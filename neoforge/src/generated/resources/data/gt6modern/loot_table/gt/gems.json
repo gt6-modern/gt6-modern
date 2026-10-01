@@ -80,69 +80,6 @@
           "functions": [
             {
               "components": {
-                "gt6modern:material_id": "gt6modern:diamond_pink"
-              },
-              "function": "minecraft:set_components"
-            },
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "gt6modern:form_gem",
-          "weight": 144
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "gt6modern:material_id": "gt6modern:diamond_pink"
-              },
-              "function": "minecraft:set_components"
-            },
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 8.0,
-                "min": 2.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "gt6modern:form_gem_flawed",
-          "weight": 144
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
-                "gt6modern:material_id": "gt6modern:diamond_pink"
-              },
-              "function": "minecraft:set_components"
-            },
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 16.0,
-                "min": 4.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "gt6modern:form_gem_chipped",
-          "weight": 144
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
                 "gt6modern:material_id": "gt6modern:craponite"
               },
               "function": "minecraft:set_components"

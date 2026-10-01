@@ -29,27 +29,6 @@
           "functions": [
             {
               "components": {
-                "gt6modern:material_id": "gt6modern:diamond_pink"
-              },
-              "function": "minecraft:set_components"
-            },
-            {
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 1.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
-            }
-          ],
-          "name": "gt6modern:form_gem_flawless",
-          "weight": 144
-        },
-        {
-          "type": "minecraft:item",
-          "functions": [
-            {
-              "components": {
                 "gt6modern:material_id": "gt6modern:emerald"
               },
               "function": "minecraft:set_components"
