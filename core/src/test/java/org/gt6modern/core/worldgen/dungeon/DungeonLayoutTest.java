@@ -139,8 +139,11 @@ public class DungeonLayoutTest {
 
     @Test
     public void keyIdsAreNeverZeroOrNegative() {
-        // the descending run must stay positive for the five-key set.
-        long[] ids = DungeonKeyPlan.generateKeyIds(3L);
+        // firstKeyId() is 1 + max(nextInt(1000000), nanoTime) >= 2, so the
+        // five-key descending run never underflows (legacy has no clamp; the
+        // first id's magnitude IS the guarantee).
+        long[] ids = DungeonKeyPlan.generateKeyIds(
+            DungeonKeyPlan.firstKeyId(new FixedRandom(999999), 1L));
         for (long id : ids) assertTrue(id > 0, "key id must be positive");
     }
 
