@@ -130,7 +130,7 @@ public final class BumblelyzerBlockEntity extends BlockEntity implements MenuPro
     /** The tiny paper plate the scanning branch consumes (legacy OP.plateTiny Paper). */
     static boolean isTinyPaperPlate(ItemStack stack) {
         if (stack.isEmpty()) return false;
-        var item = Gt6Items.materialFormItems().get(ResourceLocation.fromNamespaceAndPath(
+        var item = Gt6Items.catalogFormItems().get(ResourceLocation.fromNamespaceAndPath(
             Gt6ModernCore.MOD_ID, "form_plate_tiny"));
         if (item == null || stack.getItem() != item.get()) return false;
         String material = stack.get(Gt6DataComponents.MATERIAL_ID.get());

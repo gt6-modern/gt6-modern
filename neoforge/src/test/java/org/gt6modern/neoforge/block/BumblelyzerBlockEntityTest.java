@@ -56,7 +56,7 @@ class BumblelyzerBlockEntityTest {
     }
 
     private static ItemStack plate() {
-        Item item = Gt6Items.materialFormItems().get(ResourceLocation.fromNamespaceAndPath(
+        Item item = Gt6Items.catalogFormItems().get(ResourceLocation.fromNamespaceAndPath(
             Gt6ModernCore.MOD_ID, "form_plate_tiny")).get();
         ItemStack stack = new ItemStack(item);
         stack.set(Gt6DataComponents.MATERIAL_ID.get(), "gt6modern:paper");
@@ -86,7 +86,7 @@ class BumblelyzerBlockEntityTest {
             assertTrue(validBlocks.contains(block.get()));
         }
         assertEquals("gt6modern:bumblelyzer",
-            BuiltInRegistries.MENU.getKey(Gt6Menus.BUMBLELYZER.get()));
+            BuiltInRegistries.MENU.getKey(Gt6Menus.BUMBLELYZER.get()).toString());
         for (int tier = 1; tier <= 5; tier++) {
             assertTrue(Gt6Blocks.selfDroppingBlockIds().contains(
                 BuiltInRegistries.BLOCK.getKey(Gt6Blocks.BUMBLELYZERS.get(tier - 1).get())));

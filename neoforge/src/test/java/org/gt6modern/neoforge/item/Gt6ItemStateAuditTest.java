@@ -67,8 +67,8 @@ class Gt6ItemStateAuditTest {
             .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
-        // G08 S4: +2 Bumbliary machine BlockItems (1_356 + 2).
-        assertEquals(1_356 + 2, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // G08 S4: +2 Bumbliary machine BlockItems; G08 S2: +5 Bumblelyzer tiers.
+        assertEquals(1_356 + 2 + 5, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         // G08 S3: +1 bumble hive BlockItem.
