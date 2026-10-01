@@ -54,13 +54,16 @@ public final class LootBagItem extends Item {
             BlockPos target = context.getClickedPos().relative(context.getClickedFace());
             Gt6LootTables.LootTable[] tables = lootTables.stream()
                 .map(Gt6LootTables::table).toArray(Gt6LootTables.LootTable[]::new);
-            for (Gt6LootTables.Roll roll : LootRoller.rollBag(level.random, tables)) {
+            // RandomSource does not implement java.util.random.RandomGenerator;
+            // bridge by seeding a java.util.Random from the level's source.
+            java.util.RandomGenerator random = new java.util.Random(level.random.nextLong());
+            for (Gt6LootTables.Roll roll : LootRoller.rollBag(random, tables)) {
                 ItemStack drop = LootRefResolver.resolve(roll.ref());
                 if (drop == null) {
                     continue;
                 }
                 drop.setCount(roll.count());
-                Block.popResource(level, getCenter(target), drop);
+                Block.popResource(level, target, drop);
             }
             level.playSound(null, target, SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 0.7F, 1.0F);
             if (player == null || !player.hasInfiniteMaterials()) {
@@ -68,11 +71,6 @@ public final class LootBagItem extends Item {
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    private static net.minecraft.world.phys.Vec3 getCenter(BlockPos pos) {
-        return new net.minecraft.world.phys.Vec3(pos.getX() + 0.5, pos.getY() + 0.5,
-            pos.getZ() + 0.5);
     }
 
     @Override
