@@ -179,7 +179,7 @@ class BumblelyzerBlockEntityTest {
             .getStackInSlot(BumblelyzerBlockEntity.SLOT_OUTPUT);
         assertFalse(output.isEmpty());
         assertEquals(Boolean.TRUE, output.get(Gt6DataComponents.BUMBLE_SCANNED.get()));
-        assertEquals(0, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE)
+        assertEquals(1, analyzer.inventory().getStackInSlot(BumblelyzerBlockEntity.SLOT_PLATE)
             .getCount(), "pass-through consumes no plates");
         assertEquals(0, analyzer.tank().getFluidInTank(0).getAmount());
     }
