@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.neoforge.worldgen;
+package org.gt6modern.neoforge.gametest;
 
 import java.util.Optional;
 import java.util.Set;
@@ -13,6 +13,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.worldgen.StoneLayerOreSettings;
+import org.gt6modern.neoforge.worldgen.Gt6StoneLayerFeature;
+import org.gt6modern.neoforge.worldgen.StoneLayerConfiguration;
 
 /** Exercises the actual feature against a dedicated ServerLevel. */
 @GameTestHolder("gt6modern")

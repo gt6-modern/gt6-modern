@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.neoforge.machine;
+package org.gt6modern.neoforge.gametest;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
