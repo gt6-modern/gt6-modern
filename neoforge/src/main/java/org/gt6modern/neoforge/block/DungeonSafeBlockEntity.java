@@ -2,11 +2,11 @@
 package org.gt6modern.neoforge.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
-import net.minecraft.world.level.block.entity.HolderLookup;
 import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
