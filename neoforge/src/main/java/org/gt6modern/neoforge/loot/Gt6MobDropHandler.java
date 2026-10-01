@@ -16,11 +16,11 @@ import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.loot.Gt6LootTables;
 import org.gt6modern.core.loot.Gt6MobDrops;
 import org.gt6modern.core.material.MaterialId;
-import org.gt6modern.neoforge.Gt6ModernCore;
-import org.gt6modern.neoforge.item.Gt6DataComponents;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 
 /**
@@ -55,7 +55,7 @@ public final class Gt6MobDropHandler {
         }
         String target = targetOf(dead);
         boolean playerKill = event.getSource().getEntity() instanceof Player;
-        int looting = event.getLootingLevel();
+        int looting = net.minecraft.world.item.enchantment.EnchantmentHelper.getMobLooting(dead);
         RandomSource random = dead.getRandom();
         if (target != null) {
             rollExtraDrops(event, dead, target, playerKill, looting, random);

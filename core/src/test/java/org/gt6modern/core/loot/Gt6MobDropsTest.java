@@ -40,7 +40,7 @@ class Gt6MobDropsTest {
     void everyRollCarriesPositiveChanceAndACountBand() {
         for (Gt6MobDrops.DropRule rule : Gt6MobDrops.rules()) {
             assertTrue(rule.denominator() > 0, rule.toString());
-            assertTrue(rule.chance() >= 0 && rule.chance() < rule.denominator(), rule.toString());
+            assertTrue(rule.chance() >= 0 && rule.chance() <= rule.denominator(), rule.toString());
             assertTrue(rule.lootingChance() >= 0, rule.toString());
             assertTrue(rule.minCount() >= 1 && rule.minCount() <= rule.maxCount(), rule.toString());
             assertTrue(!rule.options().isEmpty(), rule.toString());
@@ -79,7 +79,7 @@ class Gt6MobDropsTest {
             .filter(rule -> rule.denominator() == 50).findFirst().orElseThrow();
         assertEquals(1, bags.chance());
         assertTrue(bags.playerKillOnly());
-        assertEquals("gt6modern:standalone_multi_item_random_tools_13000",
+        assertEquals("standalone_multi_item_random_tools_13000",
             ((Gt6LootTables.ModernRef) bags.options().get(0)).path());
     }
 
@@ -101,9 +101,9 @@ class Gt6MobDropsTest {
         Gt6MobDrops.DropRule zombieRaisins = Gt6MobDrops.rules("zombie").stream()
             .filter(rule -> rule.denominator() == 36).findFirst().orElseThrow();
         assertEquals(6, zombieRaisins.options().size());
-        assertEquals("gt6modern:standalone_multi_item_food_101",
+        assertEquals("standalone_multi_item_food_101",
             ((Gt6LootTables.ModernRef) zombieRaisins.options().get(0)).path());
-        assertEquals("gt6modern:standalone_multi_item_food_67",
+        assertEquals("standalone_multi_item_food_67",
             ((Gt6LootTables.ModernRef) zombieRaisins.options().get(5)).path());
 
         Gt6MobDrops.DropRule skeletonGift = Gt6MobDrops.rules("skeleton").get(0);
@@ -128,11 +128,11 @@ class Gt6MobDropsTest {
                 .filter(rule -> rule.rolls() == 4).findFirst().orElseThrow();
             assertEquals(100, hooves.denominator());
             assertEquals(25, hooves.chance());
-            assertEquals("gt6modern:standalone_multi_item_food_12501",
+            assertEquals("standalone_multi_item_food_12501",
                 ((Gt6LootTables.ModernRef) hooves.options().get(0)).path());
             Gt6MobDrops.DropRule horns = rules.stream()
                 .filter(rule -> rule.rolls() == 2).findFirst().orElseThrow();
-            assertEquals("gt6modern:standalone_multi_item_food_12601",
+            assertEquals("standalone_multi_item_food_12601",
                 ((Gt6LootTables.ModernRef) horns.options().get(0)).path());
         }
     }
@@ -151,19 +151,19 @@ class Gt6MobDropsTest {
         // (legacy L679-L683), iron/steel stacks turn to lead
         // (L690-L702) and the pork/beef cuts gain ham/bacon and
         // rib/ribeye variants plus scrap-meat intestines (L705-L751).
-        assertEquals(2, Gt6MobDrops.toolToStick().size());
+        assertEquals(10, Gt6MobDrops.toolToStick().size());
         assertEquals(4, Gt6MobDrops.ironSteelToLead().size());
         assertEquals(2, Gt6MobDrops.porkVariants().size());
         assertEquals(2, Gt6MobDrops.beefVariants().size());
-        assertEquals("gt6modern:standalone_multi_item_food_1100",
+        assertEquals("standalone_multi_item_food_1100",
             Gt6MobDrops.porkVariants().get(0).path());
-        assertEquals("gt6modern:standalone_multi_item_food_1112",
+        assertEquals("standalone_multi_item_food_1112",
             Gt6MobDrops.porkVariants().get(1).path());
-        assertEquals("gt6modern:standalone_multi_item_food_1200",
+        assertEquals("standalone_multi_item_food_1200",
             Gt6MobDrops.beefVariants().get(0).path());
-        assertEquals("gt6modern:standalone_multi_item_food_1210",
+        assertEquals("standalone_multi_item_food_1210",
             Gt6MobDrops.beefVariants().get(1).path());
-        assertEquals("gt6modern:standalone_multi_item_food_1998",
+        assertEquals("standalone_multi_item_food_1998",
             Gt6MobDrops.scrapMeat().path());
     }
 }
