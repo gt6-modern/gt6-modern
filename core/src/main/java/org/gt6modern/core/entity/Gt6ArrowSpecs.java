@@ -51,11 +51,9 @@ public final class Gt6ArrowSpecs {
     /**
      * legacy EntityArrow_Material L178:
      * {@code roundUp(sqrt(motion^2) * (getDamage() + max(0, toolQuality - 1)))}.
-     * The quality bonus is folded into {@code baseDamage} upstream, so this
-     * only applies the speed factor and the round-up.
      */
-    public static double materialDamage(double speed, double baseDamage) {
-        return Math.ceil(speed * baseDamage);
+    public static double materialDamage(double speed, double baseDamage, int toolQuality) {
+        return Math.ceil(speed * (baseDamage + Math.max(0, toolQuality - 1)));
     }
 
     /** legacy L180: {@code tDamage += rand.nextInt((int)(tDamage / 2.0 + 2.0))}. */

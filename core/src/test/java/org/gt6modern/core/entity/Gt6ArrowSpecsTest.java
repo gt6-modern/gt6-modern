@@ -5,19 +5,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 /** Legacy fidelity tests for the GT6 projectile specs (EntityArrow_Material, Behavior_Arrow). */
 public class Gt6ArrowSpecsTest {
-    private static final class FixedRandom implements RandomGenerator {
+    private static final class FixedRandom extends java.util.Random {
         private final int value;
         FixedRandom(int value) { this.value = value; }
         @Override public int nextInt(int bound) {
             if (bound <= 0) throw new IllegalArgumentException("bound must be positive");
             return value % bound;
         }
-        @Override public void setSeed(long seed) {}
     }
 
     @Test
