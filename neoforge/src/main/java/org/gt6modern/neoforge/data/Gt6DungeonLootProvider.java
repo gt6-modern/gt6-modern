@@ -74,6 +74,11 @@ public final class Gt6DungeonLootProvider implements DataProvider {
 
     /** Null when the entry is guarded or its item does not exist on this install. */
     private JsonObject entryJson(Gt6LootTables.LootEntry entry) {
+        // Mirror the roll-time guard exactly: the emitted set must equal the
+        // resolvable set (D-6), otherwise chest JSON and bag rolls diverge.
+        if (!Gt6LootTables.resolvable(entry)) {
+            return null;
+        }
         String itemId = switch (entry.ref()) {
             case Gt6LootTables.VanillaRef ref -> exists("minecraft", ref.path())
                 ? "minecraft:" + ref.path() : null;
