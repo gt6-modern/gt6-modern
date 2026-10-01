@@ -54,7 +54,7 @@ class FluidAssetResolutionJLedgerTest {
     private static final String BINDING_SHA256 =
         "8e0f84f73fb10cb5434746c402c5821e50f800f2fd4bf064071a4f95c5a4f4c9";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "b9a7d8bccccf3347d5b33ef5777749d706a9edc56457a9ad09e22f4a434a851e";
+        "0582c9f4585861639259ffc0c9dedbdee448a9eaaff5f7544583efc28da973b6";
     private static final String EXTERNAL_012_KEYSET_SHA256 =
         "8410b51a519e973b27dcf532d24858c519486a3bc14f61a34bb74fa3102dba50";
     private static final String STILL_SHA256 =
