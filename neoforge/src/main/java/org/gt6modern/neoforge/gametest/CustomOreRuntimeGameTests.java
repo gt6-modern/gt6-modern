@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-package org.gt6modern.neoforge.worldgen;
+package org.gt6modern.neoforge.gametest;
 
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -14,6 +14,10 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.worldgen.CustomWorldgenRuntime;
+import org.gt6modern.neoforge.worldgen.Gt6SmallOreCatalogs;
+import org.gt6modern.neoforge.worldgen.Gt6SmallOreFeature;
+import org.gt6modern.neoforge.worldgen.Gt6SmallOreFeatureConfiguration;
 
 /** Isolated complete-chunk fixture for runtime reload to actual block placement. */
 @GameTestHolder("gt6modern")
