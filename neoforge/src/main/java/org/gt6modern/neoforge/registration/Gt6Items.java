@@ -60,6 +60,11 @@ public final class Gt6Items {
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_STANDALONE_ITEMS =
         registerCatalogStandaloneItems();
 
+    /** P12-G08 S4: BlockItem of the dungeon loot chest (GAP-7 replacement half). */
+    public static final Supplier<net.minecraft.world.item.BlockItem> DUNGEON_CHEST_ITEM =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "dungeon_chest", Gt6Blocks.DUNGEON_CHEST, new Item.Properties());
+
     /**
      * P12-G08 S3: the loot-bag behavior mapping (GAP-8). Legacy
      * {@code new Behavior_Drop_Loot(...)} constructor order is preserved —

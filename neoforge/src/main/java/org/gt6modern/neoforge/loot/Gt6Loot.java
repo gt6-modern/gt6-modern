@@ -16,6 +16,7 @@ public final class Gt6Loot {
 
     static {
         MODIFIERS.register("small_ore_drop", () -> SmallOreDropModifier.CODEC);
+        MODIFIERS.register("chest_injection", () -> Gt6ChestInjectionModifier.CODEC);
     }
 
     private Gt6Loot() {

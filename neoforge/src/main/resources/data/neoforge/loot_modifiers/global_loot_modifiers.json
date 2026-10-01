@@ -1,6 +1,16 @@
 {
   "replace": false,
   "entries": [
-    "gt6modern:small_ore_drop"
+    "gt6modern:small_ore_drop",
+    "gt6modern:chest_injection_bonusChest",
+    "gt6modern:chest_injection_dungeonChest",
+    "gt6modern:chest_injection_mineshaftCorridor",
+    "gt6modern:chest_injection_pyramidDesertyChest",
+    "gt6modern:chest_injection_pyramidJungleChest",
+    "gt6modern:chest_injection_pyramidJungleDispenser",
+    "gt6modern:chest_injection_strongholdCorridor",
+    "gt6modern:chest_injection_strongholdCrossing",
+    "gt6modern:chest_injection_strongholdLibrary",
+    "gt6modern:chest_injection_villageBlacksmith"
   ]
 }

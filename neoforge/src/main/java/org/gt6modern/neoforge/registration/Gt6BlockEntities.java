@@ -259,6 +259,13 @@ public final class Gt6BlockEntities {
         Gt6Registries.BLOCK_ENTITY_TYPES.register("bumble_hive", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.block.BumbleHiveBlockEntity::new, Set.of(Gt6Blocks.BUMBLE_HIVE.get()), null));
 
+    // P12-G08 S4: the dungeon loot chest (GAP-7 replacement half, D-4).
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.DungeonChestBlockEntity>>
+        DUNGEON_CHEST = Gt6Registries.BLOCK_ENTITY_TYPES.register("dungeon_chest",
+            () -> new BlockEntityType<>(
+                org.gt6modern.neoforge.block.DungeonChestBlockEntity::new,
+                Set.of(Gt6Blocks.DUNGEON_CHEST.get()), null));
+
     // P12-G08 S4: one BE type serves both Bumbliary variants; the advanced flag comes
     // from the block instance.
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbliaryBlockEntity>>

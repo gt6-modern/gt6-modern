@@ -253,6 +253,20 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S4: dungeon loot chest (GAP-7 replacement half, D-4; legacy MTE
+    // 32745 lane). Trapped-parity redstone and vanilla chest open flow.
+    public static final ResourceLocation DUNGEON_CHEST_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "dungeon_chest");
+    public static final Supplier<org.gt6modern.neoforge.block.DungeonChestBlock> DUNGEON_CHEST =
+        Gt6Registries.BLOCKS.register(
+            DUNGEON_CHEST_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.DungeonChestBlock(
+                net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .strength(2.5F).sound(net.minecraft.world.level.block.SoundType.WOOD)
+                    .noOcclusion()
+            )
+        );
+
     // P12-G08 S3: bumble hive (legacy MTE 32755-32764 lane successor).
     public static final ResourceLocation BUMBLE_HIVE_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumble_hive");
