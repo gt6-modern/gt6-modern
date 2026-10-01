@@ -41,7 +41,7 @@ public final class OreDictRecipeRuleAuditGenerator {
         "src/main/java/gregtech/loaders/c/Loader_Recipes_OreDict.java";
     static final String CATALOG_SOURCE_PATH = "legacy-reference/" + SOURCE_PATH;
     static final String EXPECTED_SOURCE_SHA256 =
-        "b56a2e24bff741edb1b029cccb00bf8ce9b5a7c194110723d20831b7ebef76c5";
+        "41ae81cf565d8d4d999620b8dbfeaf24163ddd0d70a50efbdd620f453a2b1215";
     static final String AUDIT_PATH =
         "migration/generated/t128-recipes-oredict-rule-audit.json";
     static final String PLANNED_RESOLUTION_PATH =

@@ -4,7 +4,7 @@
   "decision": "D086",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "legacySourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_Handlers.java",
-  "legacySourceSha256": "1a7d8b0a749f4bbc32534e373ed59e5dd4a05bdfae6e8ad0874b640012722167",
+  "legacySourceSha256": "b6e4973cd8fe16038868f6fafd28528234b8299c6da8f448aad18414055c382b",
   "sourceEntryCount": 64,
   "ruleCount": 64,
   "runtimeRuleCount": 45,
