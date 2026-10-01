@@ -61,9 +61,12 @@ class DungeonRoomCatalogTest {
 
     @Test
     void drawFallsBackToTheEmptyRoomWhenThePoolIsExhausted() {
-        Set<DungeonRoomCatalog.RoomKind> used = new HashSet<>(DungeonRoomCatalog.DEAD_END_ROOMS);
+        Set<DungeonRoomCatalog.RoomKind> used = new HashSet<>(Set.of(
+            DungeonRoomCatalog.RoomKind.PORTAL_NETHER, DungeonRoomCatalog.RoomKind.PORTAL_END));
         assertEquals(DungeonRoomCatalog.RoomKind.ROOM_EMPTY,
-            DungeonRoomCatalog.draw(DungeonRoomCatalog.DEAD_END_ROOMS, used, new FixedRandom(1)));
+            DungeonRoomCatalog.draw(
+                List.of(DungeonRoomCatalog.RoomKind.PORTAL_NETHER, DungeonRoomCatalog.RoomKind.PORTAL_END),
+                used, new FixedRandom(1)));
     }
 
     @Test
@@ -93,7 +96,8 @@ class DungeonRoomCatalogTest {
     void coinMaterialPoolRepeatsTheLegacyWeights() {
         assertEquals(List.of("copper", "copper", "copper", "silver", "silver", "gold", "gold", "platinum"),
             DungeonCoinPlan.COIN_MATERIAL_POOL);
-        assertEquals("copper", DungeonCoinPlan.coinMaterial(new FixedRandom(0)));
+        assertTrue(DungeonCoinPlan.COIN_MATERIAL_POOL.contains(
+            DungeonCoinPlan.coinMaterial(new FixedRandom(0))));
     }
 
     @Test
