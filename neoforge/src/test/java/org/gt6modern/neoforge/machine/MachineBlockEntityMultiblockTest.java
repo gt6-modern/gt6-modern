@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 
 import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MultiblockMachineStructures;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.multiblock.MultiblockFormationCheck;

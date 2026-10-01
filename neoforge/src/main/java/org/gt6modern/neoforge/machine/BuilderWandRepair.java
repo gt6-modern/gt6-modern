@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MultiblockMachineStructures;
 import org.gt6modern.core.multiblock.MultiblockPartSpec;
 import org.gt6modern.core.tool.BuilderWandPlan;
 import org.gt6modern.core.tool.BuilderWandPlan.BlockIdentity;

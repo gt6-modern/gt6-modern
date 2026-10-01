@@ -27,6 +27,7 @@ import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.PacketEnergyBuffer;
 import org.gt6modern.core.energy.PacketEnergySnapshot;
 import org.gt6modern.core.machine.EnergyMachinePhase;
+import org.gt6modern.core.machine.MultiblockMachineStructures;
 import org.gt6modern.core.machine.EnergyMachineSnapshot;
 import org.gt6modern.core.machine.EnergyMachineState;
 import org.gt6modern.core.machine.EnergyTickResult;

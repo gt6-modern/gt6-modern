@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.Optional;
 
 import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MultiblockMachineStructures;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.multiblock.MultiblockStructureDefinition;

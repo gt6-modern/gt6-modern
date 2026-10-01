@@ -5,6 +5,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.core.machine.MultiblockMachineStructures;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 
 /** Registers side-aware platform capabilities for machine BlockEntities. */
