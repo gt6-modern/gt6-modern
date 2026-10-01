@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /**
@@ -23,7 +23,7 @@ public final class DungeonChestBlock extends ChestBlock {
     public DungeonChestBlock(Properties properties) {
         // The trapped redstone parity needs ChestBlock.getOpenCount, which is
         // package-private; the signal is dropped (S4 deviation, revisit with S8).
-        super(ChestBlock.ChestType.SINGLE, Gt6BlockEntities.DUNGEON_CHEST::get, properties);
+        super(ChestType.SINGLE, Gt6BlockEntities.DUNGEON_CHEST::get, properties);
     }
 
     @Override

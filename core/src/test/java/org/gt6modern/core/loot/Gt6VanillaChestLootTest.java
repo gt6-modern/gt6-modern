@@ -56,10 +56,10 @@ class Gt6VanillaChestLootTest {
                     continue;
                 }
                 if (injection.ref() instanceof Gt6LootTables.UnavailableRef unavailable
-                    && unavailable.legacyName().startsWith("coin:")) {
+                    && unavailable.legacyName().startsWith("coin_")) {
                     coins++;
                 } else if (injection.ref() instanceof Gt6LootTables.UnavailableRef unavailable
-                    && unavailable.legacyName().equals("Paper_Magic_Research_*")) {
+                    && unavailable.legacyName().startsWith("Paper_Magic_Research")) {
                     papers++;
                 }
             }

@@ -61,7 +61,7 @@ public final class Gt6ChestReplacement {
         if (table == null) {
             return; // already opened: legacy leaves opened chests alone too
         }
-        String category = categoryFor(table);
+        String category = categoryFor(table.location());
         if (category == null || !Gt6VanillaChestLoot.REPLACED.contains(category)) {
             return;
         }
