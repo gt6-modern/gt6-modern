@@ -4,7 +4,7 @@ package org.gt6modern.core.worldgen.dungeon;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.RandomGenerator;
+import java.util.random.RandomGenerator;
 import java.util.Set;
 
 /**

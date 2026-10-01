@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen.dungeon;
 
-import java.util.RandomGenerator;
+import java.util.random.RandomGenerator;
 
 /**
  * The dungeon coin-pile plan (P12-G08 S8; pinned legacy {@code 3703e403},
