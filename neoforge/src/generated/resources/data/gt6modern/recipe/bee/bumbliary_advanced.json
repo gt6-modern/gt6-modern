@@ -1,0 +1,50 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "gt6modern:bumbliary"
+      }
+    },
+    "C": {
+      "ingredient": {
+        "item": "minecraft:chest"
+      }
+    },
+    "H": {
+      "ingredient": {
+        "item": "minecraft:honey_bottle"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "R": {
+      "ingredient": {
+        "item": "gt6modern:comb_military"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PRP",
+    "HBH",
+    "PCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:bumbliary_advanced"
+  },
+  "source": {
+    "legacyLines": "2223",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L2223#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
