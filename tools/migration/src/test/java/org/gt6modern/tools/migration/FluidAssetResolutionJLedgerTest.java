@@ -145,7 +145,10 @@ class FluidAssetResolutionJLedgerTest {
             Path source = repoRoot().resolve(
                 "legacy-reference/src/main/resources/assets/gregtech/" + binding.legacyId());
             assertTrue(Files.isRegularFile(source), binding.legacyId());
-            sourceManifest.add(binding.legacyId() + "\t" + sha256(Files.readAllBytes(source)));
+            // D165 blob contract: expected fingerprints pin the blob content.
+            sourceManifest.add(binding.legacyId() + "\t"
+                + BlobDigestTestSupport.legacyBlobSha256(repoRoot(),
+                    "src/main/resources/assets/gregtech/" + binding.legacyId()));
         }
         assertEquals(SOURCE_MANIFEST_SHA256,
             sha256(String.join("\n", sourceManifest).getBytes(StandardCharsets.UTF_8)));

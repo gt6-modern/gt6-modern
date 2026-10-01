@@ -123,21 +123,22 @@ public final class LegacyInventoryGenerator {
     public static GeneratedFiles generate(Path legacyRoot, String legacyCommit) throws IOException {
         Path root = legacyRoot.toAbsolutePath().normalize();
         validateCommit(legacyCommit);
-        InventoryBuilder builder = new InventoryBuilder(root, legacyCommit);
-        builder.scanMaterials();
-        builder.scanPrefixes();
-        builder.scanRecipes();
-        builder.scanMachines();
-        builder.scanFluids();
-        builder.scanCovers();
-        builder.scanWorldgen();
-        builder.scanItems();
-        builder.scanBlocks();
-        builder.scanMultiTileRegistrations();
-        builder.scanEntities();
-        builder.scanEnergyAndTransport();
-        builder.scanAssets();
-        return builder.finish();
+        try (InventoryBuilder builder = new InventoryBuilder(root, legacyCommit)) {
+            builder.scanMaterials();
+            builder.scanPrefixes();
+            builder.scanRecipes();
+            builder.scanMachines();
+            builder.scanFluids();
+            builder.scanCovers();
+            builder.scanWorldgen();
+            builder.scanItems();
+            builder.scanBlocks();
+            builder.scanMultiTileRegistrations();
+            builder.scanEntities();
+            builder.scanEnergyAndTransport();
+            builder.scanAssets();
+            return builder.finish();
+        }
     }
 
     private static void validateCommit(String commit) {
@@ -202,18 +203,25 @@ public final class LegacyInventoryGenerator {
         }
     }
 
-    private static final class InventoryBuilder {
+    private static final class InventoryBuilder implements AutoCloseable {
         private final Path root;
         private final String legacyCommit;
         private final Map<String, List<Entry>> categories = new LinkedHashMap<>();
         private final Map<Path, String> fileHashes = new HashMap<>();
+        private final LegacyGitBlobDigests blobDigests;
 
-        private InventoryBuilder(Path root, String legacyCommit) {
+        private InventoryBuilder(Path root, String legacyCommit) throws IOException {
             this.root = root;
             this.legacyCommit = legacyCommit;
+            this.blobDigests = LegacyGitBlobDigests.open(root);
             for (String category : CATEGORIES) {
                 categories.put(category, new ArrayList<>());
             }
+        }
+
+        @Override
+        public void close() {
+            blobDigests.close();
         }
 
         private void scanMaterials() throws IOException {
@@ -728,7 +736,7 @@ public final class LegacyInventoryGenerator {
             SourceRef source = new SourceRef(
                 path,
                 line,
-                fileHashes.computeIfAbsent(file, InventoryBuilder::fileSha256),
+                fileHashes.computeIfAbsent(file, builder -> builder.blobSha256(file)),
                 normalizedEvidence
             );
             categories.get(category).add(new Entry(
@@ -757,7 +765,7 @@ public final class LegacyInventoryGenerator {
             SourceRef source = new SourceRef(
                 path,
                 1,
-                fileHashes.computeIfAbsent(file, InventoryBuilder::fileSha256),
+                fileHashes.computeIfAbsent(file, builder -> builder.blobSha256(file)),
                 "resource-file size=" + Files.size(file) + " path=" + path
             );
             categories.get(category).add(new Entry(
@@ -818,11 +826,14 @@ public final class LegacyInventoryGenerator {
             return root.relativize(file.toAbsolutePath().normalize()).toString().replace('\\', '/');
         }
 
-        private static String fileSha256(Path file) {
+        private String blobSha256(Path file) {
+            // D165 / issue #355: fingerprints pin the git blob content at the
+            // pinned legacy commit, never the working-tree bytes, so the same
+            // digest reproduces on LF and CRLF checkouts alike.
             try {
-                return sha256(Files.readAllBytes(file));
+                return blobDigests.sha256(legacyCommit, relative(file));
             } catch (IOException exception) {
-                throw new IllegalStateException("Cannot hash source file: " + file, exception);
+                throw new IllegalStateException("Cannot hash legacy blob: " + file, exception);
             }
         }
     }

@@ -80,7 +80,14 @@ public final class HandlerRecipeRuleAuditGenerator {
 
         Path sourceFile = legacy.resolve(HandlerCraftingRuleCatalog.LEGACY_SOURCE);
         List<String> sourceLines = Files.readAllLines(sourceFile, StandardCharsets.UTF_8);
-        String sourceSha = sha256(Files.readAllBytes(sourceFile));
+        // D165 / issue #355: the fingerprint pins the git blob content at the
+        // pinned legacy commit (same contract as every committed ledger), not
+        // the working-tree bytes; the line-based parse above stays on the
+        // working tree because readAllLines is line-ending agnostic.
+        String sourceSha;
+        try (LegacyGitBlobDigests blobDigests = LegacyGitBlobDigests.open(legacy)) {
+            sourceSha = blobDigests.sha256(legacyCommit, HandlerCraftingRuleCatalog.LEGACY_SOURCE);
+        }
         List<InventoryEntry> entries = inventoryEntries(inventory, sourceSha);
         Map<Integer, InventoryEntry> inventoryByLine = uniqueByLine(entries);
 

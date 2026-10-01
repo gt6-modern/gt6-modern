@@ -97,7 +97,9 @@ class FluidAssetResolutionDLedgerTest {
                 "legacy-reference/src/main/resources/assets/gregtech"
             ).resolve(binding.legacyId());
             assertTrue(Files.isRegularFile(rawSource), binding.legacyId());
-            assertEquals(binding.sourceSha256(), sha256(Files.readAllBytes(rawSource)),
+            // D165 blob contract: expected fingerprints pin the blob content.
+            assertEquals(binding.sourceSha256(), BlobDigestTestSupport.legacyBlobSha256(ROOT,
+                "src/main/resources/assets/gregtech/" + binding.legacyId()),
                 binding.legacyId());
         }
     }

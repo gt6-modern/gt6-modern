@@ -144,7 +144,8 @@ class T128FluidAssetBatchBResolutionTest {
         for (AssetBinding asset : sourceOrder) {
             Path source = ROOT.resolve("legacy-reference").resolve(asset.sourcePath());
             assertTrue(Files.isRegularFile(source), "missing pinned source " + asset.legacyId());
-            String rawSha256 = sha256(Files.readAllBytes(source));
+            // D165 blob contract: expected fingerprints pin the blob content.
+            String rawSha256 = BlobDigestTestSupport.legacyBlobSha256(ROOT, asset.sourcePath());
             assertEquals(asset.inventorySha256(), rawSha256, asset.legacyId());
             sourceManifest.add(asset.legacyId() + "\t" + rawSha256);
         }

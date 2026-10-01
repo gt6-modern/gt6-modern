@@ -227,9 +227,9 @@ class FluidAssetResolution053Test {
                 assertEquals("src/main/resources/assets/gregtech/" + legacyId,
                     source.get("path").getAsString(), legacyId);
                 assertEquals(1, source.get("line").getAsInt(), legacyId);
-                String rawSha = sha256(Files.readAllBytes(repoRoot().resolve(
-                    "legacy-reference/src/main/resources/assets/gregtech/" + legacyId
-                )));
+                // D165 blob contract: expected fingerprints pin the blob content.
+                String rawSha = BlobDigestTestSupport.legacyBlobSha256(repoRoot(),
+                    "src/main/resources/assets/gregtech/" + legacyId);
                 assertEquals(rawSha, source.get("fileSha256").getAsString(), legacyId);
                 String key = inventoryEntry.get("entryKey").getAsString();
                 assertFalse(byKey.containsKey(key), "duplicate owned key " + key);

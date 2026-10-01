@@ -112,8 +112,9 @@ class T128FluidAssetResolutionFTest {
             .collect(Collectors.joining("\n"))));
 
         for (Binding binding : bindings) {
-            assertEquals(binding.sourceSha256(), sha256(ROOT.resolve("legacy-reference")
-                .resolve(binding.sourcePath())));
+            // D165 blob contract: expected fingerprints pin the blob content.
+            assertEquals(binding.sourceSha256(),
+                BlobDigestTestSupport.legacyBlobSha256(ROOT, binding.sourcePath()));
         }
     }
 
