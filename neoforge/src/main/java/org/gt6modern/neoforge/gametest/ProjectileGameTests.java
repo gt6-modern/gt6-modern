@@ -92,6 +92,4 @@ public final class ProjectileGameTests {
             helper.succeed();
         });
     }
-
-    private ProjectileGameTests() {}
 }
