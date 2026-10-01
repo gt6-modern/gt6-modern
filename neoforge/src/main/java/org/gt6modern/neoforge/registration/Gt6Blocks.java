@@ -294,7 +294,7 @@ public final class Gt6Blocks {
             : ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID,
                 "bumblelyzer_tier_" + tier))
         .toList();
-    public static final java.util.List<Supplier<org.gt6modern.neoforge.block.BumblelyzerBlock>>
+    public static final java.util.List<? extends Supplier<org.gt6modern.neoforge.block.BumblelyzerBlock>>
         BUMBLELYZERS = BUMBLELYZER_IDS.stream()
             .map(id -> Gt6Registries.BLOCKS.register(id.getPath(),
                 () -> new org.gt6modern.neoforge.block.BumblelyzerBlock(
