@@ -35,7 +35,7 @@ public final class Gt6ArrowMeleeHandler {
             .findFirst()
             .orElse(null);
         if (holder != null) {
-            fireAspect = stack.getEnchantmentLevel(holder.value());
+            fireAspect = stack.getEnchantmentLevel(holder);
         }
         if (fireAspect > 0) {
             target.igniteForTicks(Gt6ArrowSpecs.fireDamage(target.isOnFire(), fireAspect));

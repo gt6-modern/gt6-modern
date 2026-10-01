@@ -7,6 +7,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -59,13 +60,13 @@ public final class ProjectileGameTests {
     public void arrowItemsLaunchMatchingEntityTypes(GameTestHelper helper) {
         AbstractArrow material = Gt6ArrowItems.WOODEN_ARROW.get()
             .createArrow(helper.getLevel(), new ItemStack(Gt6ArrowItems.WOODEN_ARROW.get()),
-                helper.makeMockPlayer(), null);
+                helper.makeMockPlayer(GameType.SURVIVAL), null);
         helper.assertTrue(material.getType() == Gt6EntityTypes.MATERIAL_ARROW.get(),
             "wooden arrow must launch a material_arrow entity");
 
         AbstractArrow potion = Gt6ArrowItems.POTION_ARROW.get()
             .createArrow(helper.getLevel(), new ItemStack(Gt6ArrowItems.POTION_ARROW.get()),
-                helper.makeMockPlayer(), null);
+                helper.makeMockPlayer(GameType.SURVIVAL), null);
         helper.assertTrue(potion.getType() == Gt6EntityTypes.POTION_ARROW.get(),
             "potion arrow must launch a potion_arrow entity");
         helper.assertTrue(potion instanceof PotionArrowEntity,

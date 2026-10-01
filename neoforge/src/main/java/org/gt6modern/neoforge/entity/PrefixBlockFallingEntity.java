@@ -22,6 +22,8 @@ import org.gt6modern.core.entity.Gt6ArrowSpecs;
  * over-600-tick drop is reproduced by discarding one tick early with a drop.
  */
 public class PrefixBlockFallingEntity extends net.minecraft.world.entity.item.FallingBlockEntity {
+    private BlockState savedState = net.minecraft.world.level.block.Blocks.SAND.defaultBlockState();
+
     public PrefixBlockFallingEntity(EntityType<? extends PrefixBlockFallingEntity> type, Level level) {
         super(type, level);
     }
@@ -33,6 +35,7 @@ public class PrefixBlockFallingEntity extends net.minecraft.world.entity.item.Fa
         CompoundTag tag = new CompoundTag();
         tag.put("BlockState", NbtUtils.writeBlockState(state));
         readAdditionalSaveData(tag);
+        savedState = state;
         this.blocksBuilding = true;
         setPos(x, y, z);
         setDeltaMovement(Vec3.ZERO);
@@ -47,10 +50,25 @@ public class PrefixBlockFallingEntity extends net.minecraft.world.entity.item.Fa
             && !isRemoved()) {
             // legacy: drop the payload and die one tick before the vanilla
             // silent discard at 600.
-            spawnAtLocation(new ItemStack(blockState.getBlock()));
+            spawnAtLocation(new ItemStack(savedState.getBlock()));
             discard();
             return;
         }
         super.tick();
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        if (tag.contains("BlockState")) {
+            savedState = NbtUtils.readBlockState(
+                level().holderLookup(net.minecraft.core.registries.Registries.BLOCK),
+                tag.getCompound("BlockState"));
+        }
     }
 }

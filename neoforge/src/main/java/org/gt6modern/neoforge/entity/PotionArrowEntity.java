@@ -3,7 +3,6 @@ package org.gt6modern.neoforge.entity;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.core.BlockHitResult;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -13,6 +12,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import org.gt6modern.core.entity.Gt6ArrowSpecs;
 
 /**
@@ -59,7 +59,9 @@ public class PotionArrowEntity extends MaterialArrowEntity {
     protected void doPostHurtEffects(LivingEntity target) {
         super.doPostHurtEffects(target);
         for (Gt6ArrowSpecs.PotionQuartet quartet : potions) {
-            if (Gt6ArrowSpecs.shouldApplyPotion(quartet.chancePercent(), random)) {
+            // legacy EntityArrow_Potion L82: RNGSUS.nextInt(100) < chance
+            // (inlined: RandomSource does not extend java.util.random.RandomGenerator)
+            if (random.nextInt(100) < quartet.chancePercent()) {
                 applyEffect(target, quartet);
             }
         }

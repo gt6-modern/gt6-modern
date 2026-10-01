@@ -36,7 +36,7 @@ public final class Gt6ArrowSpecs {
     /** Falling block damage tuned so vanilla {@code min(i * perDistance, max)}
      *  reproduces {@code 80 * min(i * 2, 40)}. */
     public static final float FALLING_DAMAGE_PER_DISTANCE = 160.0F;
-    public static final float FALLING_MAX_DAMAGE = 3200.0F;
+    public static final int FALLING_MAX_DAMAGE = 3200;
 
     /** legacy EntityArrow_Material: {@code mTicksAlive == 3000 -> setDead()}. */
     public static final int ARROW_MAX_LIFETIME_TICKS = 3000;

@@ -99,7 +99,7 @@ public class Gt6ArrowSpecsTest {
         // vanilla-style fall damage is min(i * perDistance, maxDamage), so
         // perDistance = 160 and max = 3200 is exactly 80 * min(i * 2, 40).
         assertEquals(160.0F, Gt6ArrowSpecs.FALLING_DAMAGE_PER_DISTANCE, 1e-6F);
-        assertEquals(3200.0F, Gt6ArrowSpecs.FALLING_MAX_DAMAGE, 1e-6F);
+        assertEquals(3200, Gt6ArrowSpecs.FALLING_MAX_DAMAGE);
     }
 
     @Test
