@@ -61,6 +61,10 @@ public final class StarterTranslations {
         // Behavior_Drop_Loot "Rightclick this on a Block to loot").
         translations.put("item.gt6modern.loot_bag.tooltip", locale.equals(ZH_CN)
             ? "对着方块右键点击以取出战利品" : "Rightclick this on a Block to loot");
+        // P12-G08 S4 (GAP-7): the dungeon loot chest replacing vanilla
+        // structure chests (legacy ChestGenHooksChestReplacer).
+        translations.put("block.gt6modern.dungeon_chest", locale.equals(ZH_CN)
+            ? "地牢战利品箱" : "Dungeon Loot Chest");
         return Collections.unmodifiableMap(translations);
     }
 
