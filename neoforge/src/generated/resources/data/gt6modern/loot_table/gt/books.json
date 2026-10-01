@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 24.0,
+        "min": 8.0
+      }
+    }
+  ]
+}
