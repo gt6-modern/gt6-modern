@@ -46,7 +46,7 @@ class Gt6ChestInjectionTest {
         var pool = Gt6VanillaChestLoot.injections("dungeonChest");
         RandomSource random = RandomSource.create(42L);
         for (int i = 0; i < 500; i++) {
-            var roll = Gt6ChestInjectionModifier.pick(pool, random);
+            var roll = Gt6ChestInjectionModifier.pick("dungeonChest", pool, random);
             var injection = pool.stream()
                 .filter(candidate -> candidate.ref() == roll.ref())
                 .findFirst().orElseThrow();
@@ -60,8 +60,8 @@ class Gt6ChestInjectionTest {
     @Test
     void picksAreDeterministicForASeededRandom() {
         var pool = Gt6VanillaChestLoot.injections("villageBlacksmith");
-        var a = Gt6ChestInjectionModifier.pick(pool, RandomSource.create(20261002L));
-        var b = Gt6ChestInjectionModifier.pick(pool, RandomSource.create(20261002L));
+        var a = Gt6ChestInjectionModifier.pick("villageBlacksmith", pool, RandomSource.create(20261002L));
+        var b = Gt6ChestInjectionModifier.pick("villageBlacksmith", pool, RandomSource.create(20261002L));
         assertEquals(a.ref(), b.ref());
         assertEquals(a.count(), b.count());
     }

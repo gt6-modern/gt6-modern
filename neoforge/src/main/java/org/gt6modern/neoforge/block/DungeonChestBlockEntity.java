@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.block;
 
-import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -34,8 +35,8 @@ public final class DungeonChestBlockEntity extends ChestBlockEntity {
     }
 
     @Override
-    protected void unpackLootTable(@Nullable Player player) {
-        net.minecraft.resources.ResourceLocation pending = getLootTable();
+    public void unpackLootTable(net.minecraft.world.entity.player.Player player) {
+        ResourceKey<LootTable> pending = getLootTable();
         super.unpackLootTable(player);
         if (pending != null && getLootTable() == null && level != null && !level.isClientSide) {
             // Legacy generateDungeonLoot: five orbs of 5 + 2d5 around the chest.
@@ -44,7 +45,7 @@ public final class DungeonChestBlockEntity extends ChestBlockEntity {
                 double dz = 0.4 + (i / 2) * 0.2;
                 level.addFreshEntity(new ExperienceOrb(level,
                     worldPosition.getX() + dx, worldPosition.getY() + 1.25,
-                    worldPosition.getZ() + dz, 5 + random.nextInt(5) + random.nextInt(5)));
+                    worldPosition.getZ() + dz, 5 + level.random.nextInt(5) * 2));
             }
         }
     }

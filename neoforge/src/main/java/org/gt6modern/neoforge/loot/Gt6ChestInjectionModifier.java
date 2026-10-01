@@ -8,6 +8,7 @@ import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
@@ -64,7 +65,7 @@ public final class Gt6ChestInjectionModifier extends LootModifier {
         RandomSource random = context.getRandom();
         int rolls = MIN_ROLLS + random.nextInt(MAX_ROLLS - MIN_ROLLS + 1);
         for (int roll = 0; roll < rolls; roll++) {
-            Gt6LootTables.Roll picked = pick(pool, random);
+            Gt6LootTables.Roll picked = pick(category, pool, random);
             ItemStack stack = LootRefResolver.resolve(picked.ref());
             if (stack != null) {
                 stack.setCount(picked.count());
@@ -75,8 +76,8 @@ public final class Gt6ChestInjectionModifier extends LootModifier {
     }
 
     /** One weighted pick over the resolvable injections with the legacy count band. */
-    static Gt6LootTables.Roll pick(java.util.List<Gt6VanillaChestLoot.Injection> pool,
-        RandomSource random) {
+    static Gt6LootTables.Roll pick(String category,
+        java.util.List<Gt6VanillaChestLoot.Injection> pool, RandomSource random) {
         java.util.List<Gt6VanillaChestLoot.Injection> resolvable = pool.stream()
             .filter(Gt6VanillaChestLoot::resolvable).toList();
         long totalWeight = 0;

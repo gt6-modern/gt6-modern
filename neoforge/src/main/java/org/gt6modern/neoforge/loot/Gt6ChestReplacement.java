@@ -2,9 +2,11 @@
 package org.gt6modern.neoforge.loot;
 
 import java.util.Map;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.RandomizableContainer;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.Level;
 import net.minecraft.core.BlockPos;
@@ -52,10 +54,10 @@ public final class Gt6ChestReplacement {
             return;
         }
         BlockEntity blockEntity = level.getBlockEntity(pos);
-        if (!(blockEntity instanceof RandomizableContainer container)) {
+        if (!(blockEntity instanceof RandomizableContainerBlockEntity container)) {
             return;
         }
-        ResourceLocation table = container.getLootTable();
+        ResourceKey<LootTable> table = container.getLootTable();
         if (table == null) {
             return; // already opened: legacy leaves opened chests alone too
         }
@@ -78,7 +80,7 @@ public final class Gt6ChestReplacement {
     }
 
     private static void replaceWithDungeonChest(Level level, BlockPos pos,
-        BlockState vanillaState, RandomizableContainer container) {
+        BlockState vanillaState, RandomizableContainerBlockEntity container) {
         net.minecraft.world.level.block.state.properties.DirectionProperty facing =
             net.minecraft.world.level.block.ChestBlock.FACING;
         BlockState newState = Gt6Blocks.DUNGEON_CHEST.get().defaultBlockState();
@@ -87,7 +89,7 @@ public final class Gt6ChestReplacement {
         }
         // Merge the carried loot into the new chest before the swap, then open
         // flow proceeds on the next interaction (vanilla cancels this click).
-        ResourceLocation table = container.getLootTable();
+        ResourceKey<LootTable> table = container.getLootTable();
         long seed = container.getLootTableSeed();
         level.setBlock(pos, newState, 3);
         if (level.getBlockEntity(pos) instanceof DungeonChestBlockEntity dungeonChest) {

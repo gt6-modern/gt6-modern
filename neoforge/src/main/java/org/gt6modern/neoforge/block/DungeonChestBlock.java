@@ -2,8 +2,6 @@
 package org.gt6modern.neoforge.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
@@ -11,6 +9,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /**
@@ -22,22 +21,14 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 public final class DungeonChestBlock extends ChestBlock {
 
     public DungeonChestBlock(Properties properties) {
-        super(ChestType.SINGLE, Gt6BlockEntities.DUNGEON_CHEST::get, properties);
+        // The trapped redstone parity needs ChestBlock.getOpenCount, which is
+        // package-private; the signal is dropped (S4 deviation, revisit with S8).
+        super(ChestBlock.ChestType.SINGLE, Gt6BlockEntities.DUNGEON_CHEST::get, properties);
     }
 
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new DungeonChestBlockEntity(pos, state);
-    }
-
-    @Override
-    public boolean isSignalSource(BlockState state) {
-        return true;
-    }
-
-    @Override
-    public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return Math.min(15, getOpenCount(level, pos));
     }
 
     @Override
