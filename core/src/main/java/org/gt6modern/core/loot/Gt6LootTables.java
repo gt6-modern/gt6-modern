@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.material.MaterialCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.OverworldTrees;
 
