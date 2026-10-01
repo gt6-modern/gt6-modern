@@ -77,7 +77,7 @@ class Gt6LootTablesTest {
     }
 
     private static boolean hasRandomSmallGemOre(MaterialCatalogEntry entry) {
-        return entry.propertyCallExpressions().stream()
+        return entry.factoryArgumentExpressions().stream()
             .anyMatch(expression -> expression.contains("RANDOM_SMALL_GEM_ORE"));
     }
     @Test

@@ -4,7 +4,8 @@ package org.gt6modern.core.loot;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.gt6modern.core.material.MaterialCatalog;
+import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.OverworldTrees;
 
 /**
@@ -65,17 +66,20 @@ public final class Gt6LootTables {
         List<LootEntry> entries) {
     }
 
-    private static final Set<String> MATERIAL_PATHS = MaterialCatalog.loadDefault()
-        .entries().stream()
-        .map(entry -> entry.id().value().path())
-        .collect(Collectors.toUnmodifiableSet());
+    private static final CompleteContentCatalog CATALOG = CompleteContentCatalog.loadDefault();
 
-    /** True when a roll may produce this entry (D-6 load/roll-time guard). */
+    /**
+     * True when a roll may produce this entry (D-6 load/roll-time guard).
+     * Vanilla and modern item paths are validated against the live registry
+     * by the platform shell; form-material refs are validated here against
+     * the reviewed variant catalog.
+     */
     public static boolean resolvable(LootEntry entry) {
         return switch (entry.ref()) {
             case VanillaRef ref -> true;
             case ModernRef ref -> true;
-            case FormMaterialRef ref -> MATERIAL_PATHS.contains(ref.material());
+            case FormMaterialRef ref -> CATALOG.supports(
+                MaterialId.gt6Modern(ref.material()), ref.form());
             case ExternalModRef ref -> false;
             case UnavailableRef ref -> false;
         };
@@ -152,7 +156,7 @@ public final class Gt6LootTables {
     /** Legacy {@code OreDictMaterial.MATERIAL_ARRAY} scan for RANDOM_SMALL_GEM_ORE. */
     private static List<String> randomSmallGemOreMaterials() {
         return MaterialCatalog.loadDefault().entries().stream()
-            .filter(entry -> entry.propertyCallExpressions().stream()
+            .filter(entry -> entry.factoryArgumentExpressions().stream()
                 .anyMatch(expression -> expression.contains("RANDOM_SMALL_GEM_ORE")))
             .map(entry -> entry.id().value().path())
             .sorted()
@@ -281,6 +285,7 @@ public final class Gt6LootTables {
             // BlocksGT.Glowtus 16 colors (L223-L224) collapse onto the one
             // modern 16-variant glowtus block item; the aggregate weight of
             // 144 matches legacy exactly.
+            modern(t, 224, 9, 8, 24, "glowtus"),
             modern(t, 224, 9, 8, 24, "glowtus"),
             modern(t, 224, 9, 8, 24, "glowtus"),
             modern(t, 224, 9, 8, 24, "glowtus"),
@@ -490,15 +495,5 @@ public final class Gt6LootTables {
     }
 
     private Gt6LootTables() {
-    }
-
-    static {
-        // Fail fast if a material-path filter was written with a namespace
-        // prefix by mistake; the paths above are namespace-free on purpose.
-        for (String path : MATERIAL_PATHS) {
-            if (path.contains(":")) {
-                throw new IllegalStateException("material path leak: " + path);
-            }
-        }
     }
 }
