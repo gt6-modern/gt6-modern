@@ -86,6 +86,12 @@ Owner 已明确批准 [十任务计划](../PLANS/TEN-TASKS-2026-09-08.md)：本�
 首个应用：#330（石层岩石与原版同名显示名冲突）。
 
 注意（工具限制）：`mcp__github-write__issue_write` 的 `labels` 参数是**整体替换**而非追加 —— 追加标签时必须把原有标签一并列出（如 `["P2","shelved"]`），否则会静默丢掉原标签。`github-write` 工具集不含 `update_label`，故标签颜色/描述需在 UI 设置。
+## 2026-10-01 P12-E02 S12 GameTest 混居 main 源集的包路径收拢
+
+| Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P12-E02 S12 处理 `[review][M13] #295`：把 22 个不在 `neoforge/gametest/` 包路径下的 holder 类收拢（206 → 206 全在包内），并以「命名空间过滤跑 runGameTest 前后失败集与用例数一致」取证 | dsh-captain | agent/captain/e02-gametest-sourceset | ACTIVE | 2026-10-01 | — | — | 切片定义见 docs/reports/P12-E02-S12-GAMETEST-SOURCESET-2026-10-01.md。**实测确认包路径非载荷**（holder 为命名空间字符串、模板按显式名解析、build.gradle 无包过滤）⇒ 搬迁机械；判据是「**不得新增失败、不得减少用例**」（main 有 13–14 条存量红，**不是全绿判据**）。**不碰 #325 的存量红与其基线**；若基线会因搬迁失配则停下报告。**交付形式：独立 PR，等外部复审，不自行合并。** |
+
 ## 2026-10-01 P12-E02 S11 neoforge main 源集的平台无关类分层
 
 | Task | Agent | Branch | Status | Claimed | Done | Elapsed | Note |
