@@ -57,6 +57,10 @@ public final class StarterTranslations {
         addMachineVariantTranslations(translations, locale);
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
+        // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
+        // Behavior_Drop_Loot "Rightclick this on a Block to loot").
+        translations.put("item.gt6modern.loot_bag.tooltip", locale.equals(ZH_CN)
+            ? "对着方块右键点击以取出战利品" : "Rightclick this on a Block to loot");
         return Collections.unmodifiableMap(translations);
     }
 
