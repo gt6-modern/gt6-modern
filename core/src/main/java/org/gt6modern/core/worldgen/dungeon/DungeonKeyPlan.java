@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.worldgen.dungeon;
 
+import java.util.List;
 import java.util.random.RandomGenerator;
 
 /**
