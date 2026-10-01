@@ -18,6 +18,7 @@ public final class Gt6Client {
         TreePlantColors.bootstrap(modEventBus);
         modEventBus.addListener(Gt6Client::registerScreens);
         modEventBus.addListener(Gt6Client::registerBlockEntityRenderers);
+        modEventBus.addListener(Gt6EntityRenderers::register);
         modEventBus.addListener(Gt6Client::bindCellModels);
         modEventBus.addListener(Gt6Client::bindMoldModels);
         modEventBus.addListener(Gt6Client::registerPipelineBlockColors);

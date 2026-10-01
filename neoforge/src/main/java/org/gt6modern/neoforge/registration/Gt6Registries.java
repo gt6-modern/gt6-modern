@@ -9,7 +9,9 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.neoforge.data.Gt6DataGenerators;
+import org.gt6modern.neoforge.entity.Gt6EntityTypes;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.neoforge.item.Gt6ArrowItems;
 import org.gt6modern.neoforge.machine.Gt6MachineCapabilities;
 import org.gt6modern.neoforge.recipe.Gt6RecipeSerializers;
 import org.gt6modern.neoforge.transport.Gt6TransportCapabilities;
@@ -28,6 +30,8 @@ public final class Gt6Registries {
         DeferredRegister.create(Registries.MENU, Gt6ModernCore.MOD_ID);
     public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENT_TYPES =
         DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, Gt6ModernCore.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+        DeferredRegister.create(Registries.ENTITY_TYPE, Gt6ModernCore.MOD_ID);
 
     private Gt6Registries() {
     }
@@ -45,6 +49,10 @@ public final class Gt6Registries {
         Gt6BumbleItems.bootstrap();
         Gt6BumbleCombs.bootstrap();
         Gt6Items.bootstrap(modEventBus);
+        // class-init registers the arrow items into ITEMS and the entity
+        // types into ENTITY_TYPES before the deferred registers are bound.
+        Gt6EntityTypes.bootstrap();
+        Gt6ArrowItems.bootstrap();
         Gt6MachineCapabilities.bootstrap(modEventBus);
         Gt6TransportCapabilities.bootstrap(modEventBus);
         Gt6ItemTags.bootstrap();
@@ -55,5 +63,6 @@ public final class Gt6Registries {
         BLOCK_ENTITY_TYPES.register(modEventBus);
         MENUS.register(modEventBus);
         DATA_COMPONENT_TYPES.register(modEventBus);
+        ENTITY_TYPES.register(modEventBus);
     }
 }

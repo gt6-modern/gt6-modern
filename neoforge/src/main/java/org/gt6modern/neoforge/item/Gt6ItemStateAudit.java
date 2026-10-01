@@ -281,6 +281,15 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.STATELESS_BLOCK,
             CATALOG_BLOCK_RATIONALE
         ));
+        // P12-G08 S6: the three GT arrow items are stateless standalone items;
+        // the projectile payload stack lives on the arrow entity (GAP-3).
+        for (ResourceLocation arrowId : org.gt6modern.neoforge.item.Gt6ArrowItems.ALL.keySet()) {
+            declarations.add(new ItemStateDeclaration(
+                ResourceLocation.fromNamespaceAndPath(arrowId.namespace(), arrowId.path()),
+                ItemStateOwnership.STATELESS_STANDALONE,
+                CATALOG_STANDALONE_RATIONALE
+            ));
+        }
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
         for (ItemStateDeclaration declaration : declarations) {

@@ -79,8 +79,8 @@ class Gt6ItemStateAuditTest {
         assertEquals(503 - 8 + 1, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
-        // G08 S4: +20 comb products.
-        assertEquals(588 + 8 + 20, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        // G08 S4: +20 comb products; G08 S6: +3 GT arrow items.
+        assertEquals(588 + 8 + 20 + 3, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
         // Four wood slabs plus the six reviewed world-material slabs are
         // catalog BlockItems. Basalt bricks use their independent BlockItem.
         // G08 S4: +1 dungeon-chest BlockItem.

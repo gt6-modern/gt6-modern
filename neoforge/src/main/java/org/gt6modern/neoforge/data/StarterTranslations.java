@@ -65,6 +65,21 @@ public final class StarterTranslations {
         // structure chests (legacy ChestGenHooksChestReplacer).
         translations.put("block.gt6modern.dungeon_chest", locale.equals(ZH_CN)
             ? "地牢战利品箱" : "Dungeon Loot Chest");
+        // P12-G08 S6 (GAP-3): the GT arrow family (legacy Behavior_Arrow).
+        translations.put("item.gt6modern.wooden_arrow", locale.equals(ZH_CN)
+            ? "木质箭" : "Wooden Arrow");
+        translations.put("item.gt6modern.plastic_arrow", locale.equals(ZH_CN)
+            ? "塑料箭" : "Plastic Arrow");
+        translations.put("item.gt6modern.potion_arrow", locale.equals(ZH_CN)
+            ? "药水箭" : "Potion Arrow");
+        // P12-G08 S6 (GAP-4): the prefix falling block (legacy
+        // PrefixBlockFallingEntity).
+        translations.put("entity.gt6modern.material_arrow", locale.equals(ZH_CN)
+            ? "材料箭" : "Material Arrow");
+        translations.put("entity.gt6modern.potion_arrow", locale.equals(ZH_CN)
+            ? "药水箭" : "Potion Arrow");
+        translations.put("entity.gt6modern.falling_prefix_block", locale.equals(ZH_CN)
+            ? "前缀方块掉落实体" : "Prefix Block");
         return Collections.unmodifiableMap(translations);
     }
 
