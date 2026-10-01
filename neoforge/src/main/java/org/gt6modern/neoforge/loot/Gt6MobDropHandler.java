@@ -4,15 +4,21 @@ package org.gt6modern.neoforge.loot;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -55,7 +61,7 @@ public final class Gt6MobDropHandler {
         }
         String target = targetOf(dead);
         boolean playerKill = event.getSource().getEntity() instanceof Player;
-        int looting = net.minecraft.world.item.enchantment.EnchantmentHelper.getMobLooting(dead);
+        int looting = lootingLevel(event.getSource(), dead);
         RandomSource random = dead.getRandom();
         if (target != null) {
             rollExtraDrops(event, dead, target, playerKill, looting, random);
@@ -119,7 +125,7 @@ public final class Gt6MobDropHandler {
                 && LEADABLE_FORMS.contains(formItem.form().path())
                 && stack.get(Gt6DataComponents.MATERIAL_ID.get()) != null) {
                 String materialPath = MaterialId.parse(stack.get(Gt6DataComponents.MATERIAL_ID.get()))
-                    .value().getPath();
+                    .value().path();
                 if (LEADABLE_MATERIALS.contains(materialPath)) {
                     ItemStack lead = LootRefResolver.resolve(new Gt6LootTables.FormMaterialRef(
                         formItem.form().path(), "lead"));
@@ -168,6 +174,24 @@ public final class Gt6MobDropHandler {
 
     private static ItemEntity itemEntity(LivingEntity dead, ItemStack stack) {
         return new ItemEntity(dead.level(), dead.getX(), dead.getY(), dead.getZ(), stack);
+    }
+
+    /**
+     * The 1.21.1 drop event no longer carries a looting level; read the
+     * Looting enchantment off the killing weapon, as vanilla does.
+     */
+    private static int lootingLevel(DamageSource source, LivingEntity dead) {
+        ItemStack weapon = source.getWeaponItem();
+        if (weapon == null || weapon.isEmpty()) {
+            return 0;
+        }
+        ItemEnchantments enchantments = weapon.get(DataComponents.ENCHANTMENTS);
+        if (enchantments == null) {
+            return 0;
+        }
+        Holder<Enchantment> looting = dead.level().registryAccess()
+            .lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING);
+        return enchantments.getLevel(looting);
     }
 
     private static String targetOf(LivingEntity dead) {
