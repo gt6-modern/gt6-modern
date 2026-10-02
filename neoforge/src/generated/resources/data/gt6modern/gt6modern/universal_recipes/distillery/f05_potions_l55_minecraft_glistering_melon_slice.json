@@ -1,1 +1,38 @@
-{"duration_ticks":16,"energy_type":"gt6modern:heat","energy_units_per_tick":16,"flags":{"can_be_buffered":true,"needs_empty_output":false,"no_nbt_checks":true},"fluid_inputs":[{"amount_mb":250,"fluid":"gt6modern:potion_thick"}],"fluid_outputs":[{"amount_mb":250,"fluid":"gt6modern:potion_health_strong"}],"item_inputs":[{"count":1,"return_container":false,"selector":{"components":{},"id":"minecraft:glistering_melon_slice","kind":"item"}}],"output_chances":[],"outputs":[],"recipe_map":"gt6modern:distillery","schema_version":2,"special_value":0}
+{
+  "duration_ticks": 16,
+  "energy_type": "gt6modern:heat",
+  "energy_units_per_tick": 16,
+  "flags": {
+    "can_be_buffered": true,
+    "needs_empty_output": false,
+    "no_nbt_checks": true
+  },
+  "fluid_inputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:potion_thick"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 250,
+      "fluid": "gt6modern:potion_health_strong"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "selector": {
+        "components": {},
+        "id": "minecraft:glistering_melon_slice",
+        "kind": "item"
+      }
+    }
+  ],
+  "output_chances": [],
+  "outputs": [],
+  "recipe_map": "gt6modern:distillery",
+  "schema_version": 2,
+  "selector": 0,
+  "special_value": 0
+}

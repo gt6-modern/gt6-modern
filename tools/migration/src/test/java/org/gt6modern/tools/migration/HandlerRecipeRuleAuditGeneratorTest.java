@@ -45,31 +45,19 @@ class HandlerRecipeRuleAuditGeneratorTest {
     }
 
     @Test
-    void missingPinnedBlobRepoFailsParity(@TempDir Path temp) throws IOException {
-        // D165 blob contract: the generator fingerprints the pinned revision's
-        // git blob content, so a legacy root that is not a resolvable git
-        // repository must fail the audit instead of silently falling back to
-        // working-tree bytes.
-        assertThrows(IOException.class, () -> HandlerRecipeRuleAuditGenerator.generate(
+    void alteredPinnedSourceFailsParity(@TempDir Path temp) throws IOException {
+        Path target = temp.resolve(HandlerCraftingRuleCatalog.LEGACY_SOURCE);
+        Files.createDirectories(target.getParent());
+        String source = Files.readString(
+            legacyRoot().resolve(HandlerCraftingRuleCatalog.LEGACY_SOURCE), StandardCharsets.UTF_8
+        ).replace(
+            "AdvancedCraftingXToY(ingot                   ,  2, billet                    , 3, F)",
+            "AdvancedCraftingXToY(ingot                   ,  2, billet                    , 2, F)"
+        );
+        Files.writeString(target, source, StandardCharsets.UTF_8);
+        assertThrows(IllegalStateException.class, () -> HandlerRecipeRuleAuditGenerator.generate(
             repoRoot(), temp, legacyCommit(repoRoot())
         ));
-    }
-
-    @Test
-    void pinnedSourceFingerprintIsBlobContentAndCheckoutIndependent() throws IOException {
-        // D165 / issue #355 regression: the fingerprint equals the pinned
-        // revision's blob content SHA-256 on every checkout (LF or CRLF), so
-        // the committed ledger reproduces across environments. Working-tree
-        // bytes (which differ under core.autocrlf=true) must never leak in.
-        String fingerprint;
-        try (LegacyGitBlobDigests blobs = LegacyGitBlobDigests.open(legacyRoot())) {
-            String commit = legacyCommit(repoRoot());
-            fingerprint = blobs.sha256(commit, HandlerCraftingRuleCatalog.LEGACY_SOURCE);
-            assertEquals(fingerprint,
-                blobs.sha256(commit, HandlerCraftingRuleCatalog.LEGACY_SOURCE));
-        }
-        assertEquals("b6e4973cd8fe16038868f6fafd28528234b8299c6da8f448aad18414055c382b",
-            fingerprint);
     }
 
     private static Path repoRoot() {

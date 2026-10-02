@@ -54,12 +54,9 @@ public final class CatalogRecipeFormResolver {
         var wire=Catalogs.TRANSPORT.find(TransportKind.ELECTRIC_WIRE,material,modernFormPath);
         if(wire.isPresent()) return Optional.of(new RecipeItemStack(wire.orElseThrow().id(),count,
             Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
-        // Issue #312: the catalog TSV speaks the dust_small/dust_tiny dialect, while
-        // rule definitions may pass the registry-side small_dust/tiny_dust.
-        String contentPath=org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(modernFormPath);
-        if(!Catalogs.CONTENT.supports(material,contentPath)) return Optional.empty();
+        if(!Catalogs.CONTENT.supports(material,modernFormPath)) return Optional.empty();
         var components=Map.of(MaterialFormKeys.materialIdComponent(),MaterialFormKeys.quotedMaterialId(material));
-        return Optional.of(new RecipeItemStack(MaterialFormKeys.formItemId(contentPath),count,
+        return Optional.of(new RecipeItemStack(MaterialFormKeys.formItemId(modernFormPath),count,
             Set.of(),components,new RecipeComponentPatch(components,Set.of()),Optional.empty()));
     }
     private static final class Catalogs {

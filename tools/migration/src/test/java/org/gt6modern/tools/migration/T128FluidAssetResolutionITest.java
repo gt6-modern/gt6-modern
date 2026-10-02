@@ -41,7 +41,7 @@ class T128FluidAssetResolutionITest {
     private static final String BINDING_SHA256 =
         "0e42328480fae16e8abe5f96fd7ae954ae04c28c3bdab1499bf5fe7b0efeb8a0";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "4eda10ccd66b761f0b1f8e04f61aa3766b8d0168c60b0d196bd696556c475b71";
+        "656c4f9fb436463034e2155e95f3c945633d974db2ff26084b25036188c5a60b";
     private static final String STILL_SHA256 =
         "91c13c255ba9394764dcb527dee4afc606313bcc2ce6303b009a6f630d73d681";
     private static final String FLOWING_SHA256 =

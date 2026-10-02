@@ -29,11 +29,6 @@ import org.gt6modern.neoforge.machine.ToolAnvilBlock;
 import org.gt6modern.neoforge.machine.ToolCraftingTableBlock;
 import org.gt6modern.neoforge.machine.ToolSmelteryBlock;
 import org.gt6modern.neoforge.machine.AutoToolBlock;
-import org.gt6modern.neoforge.machine.BatteryBoxBlock;
-import org.gt6modern.neoforge.machine.EnergyConverterBlock;
-import org.gt6modern.neoforge.machine.PassiveBatteryBlock;
-import org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity;
-import org.gt6modern.neoforge.machine.EnergyConverterBlockEntity;
 import org.gt6modern.neoforge.machine.MeasuringPotBlock;
 import org.gt6modern.neoforge.machine.PorcelainCupBlock;
 import org.gt6modern.neoforge.machine.CeramicJugBlock;
@@ -258,6 +253,50 @@ public final class Gt6Blocks {
             )
         );
 
+    // P12-G08 S4: dungeon loot chest (GAP-7 replacement half, D-4; legacy MTE
+    // 32745 lane). Trapped-parity redstone and vanilla chest open flow.
+    public static final ResourceLocation DUNGEON_CHEST_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "dungeon_chest");
+    public static final Supplier<org.gt6modern.neoforge.block.DungeonChestBlock> DUNGEON_CHEST =
+        Gt6Registries.BLOCKS.register(
+            DUNGEON_CHEST_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.DungeonChestBlock(
+                net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .strength(2.5F).sound(net.minecraft.world.level.block.SoundType.WOOD)
+                    .noOcclusion()
+            )
+        );
+
+    // P12-G08 S8: the glowtus lane for the dungeon fish farm.
+    public static net.minecraft.world.level.block.Block glowtusBlock() {
+        return Gt6Registries.BLOCKS.getEntries().stream()
+            .filter(holder -> holder.getId().getPath().equals("glowtus"))
+            .findFirst().map(Supplier::get)
+            .orElseThrow(() -> new IllegalStateException("No glowtus block registered"));
+    }
+
+    // P12-G08 S8: the coin-pile lane (legacy MTE 32700) — the catalog serves
+    // the ToolCoinBlock instances; the dungeon needs one to place.
+    public static net.minecraft.world.level.block.Block toolCoinBlock() {
+        return machineBlocks().values().stream().map(Supplier::get)
+            .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolCoinBlock)
+            .findFirst().orElseThrow(() -> new IllegalStateException("No MultiTileEntityCoin block in the machine catalog"));
+    }
+
+    // P12-G08 S7: key-locked dungeon safe (GAP-11 lock half, D-5; legacy
+    // MTE 3010 lane). gt.key NBT binding plus vanilla chest open flow.
+    public static final ResourceLocation DUNGEON_SAFE_ID =
+        ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "dungeon_safe");
+    public static final Supplier<org.gt6modern.neoforge.block.DungeonSafeBlock> DUNGEON_SAFE =
+        Gt6Registries.BLOCKS.register(
+            DUNGEON_SAFE_ID.getPath(),
+            () -> new org.gt6modern.neoforge.block.DungeonSafeBlock(
+                net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .strength(3.5F).sound(net.minecraft.world.level.block.SoundType.STONE)
+                    .noOcclusion()
+            )
+        );
+
     // P12-G08 S3: bumble hive (legacy MTE 32755-32764 lane successor).
     public static final ResourceLocation BUMBLE_HIVE_ID =
         ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumble_hive");
@@ -288,6 +327,32 @@ public final class Gt6Blocks {
             () -> new org.gt6modern.neoforge.block.BumbliaryBlock(
                 org.gt6modern.neoforge.block.BumbliaryBlock.buildProperties(), true)
         );
+
+    // P12-G08 S2: Bumblelyzer analyzers (legacy MTE 20541-20545, NBT_INPUT 32..8192).
+    // Five tier bodies share one block entity type; only tier 1 has a crafting recipe
+    // (the legacy tier ingredients for circuits/cables/emitters/sensors are not ported).
+    public static final java.util.List<ResourceLocation> BUMBLELYZER_IDS = java.util.stream.IntStream
+        .rangeClosed(1, 5)
+        .mapToObj(tier -> tier == 1
+            ? ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, "bumblelyzer")
+            : ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID,
+                "bumblelyzer_tier_" + tier))
+        .toList();
+    public static final java.util.List<? extends Supplier<org.gt6modern.neoforge.block.BumblelyzerBlock>>
+        BUMBLELYZERS = BUMBLELYZER_IDS.stream()
+            .map(id -> Gt6Registries.BLOCKS.register(id.getPath(),
+                () -> new org.gt6modern.neoforge.block.BumblelyzerBlock(
+                    org.gt6modern.neoforge.block.BumblelyzerBlock.buildProperties(),
+                    tierOf(id))))
+            .toList();
+
+    private static int tierOf(ResourceLocation bumblelyzerId) {
+        return bumblelyzerId.getPath().endsWith("_tier_2") ? 2
+            : bumblelyzerId.getPath().endsWith("_tier_3") ? 3
+            : bumblelyzerId.getPath().endsWith("_tier_4") ? 4
+            : bumblelyzerId.getPath().endsWith("_tier_5") ? 5
+            : 1;
+    }
 
     private Gt6Blocks() {
     }
@@ -428,6 +493,7 @@ public final class Gt6Blocks {
         // (identity-preserving self-drop like the other machines).
         ids.add(BUMBLIARY_ID);
         ids.add(BUMBLIARY_ADVANCED_ID);
+        ids.addAll(BUMBLELYZER_IDS);
         ids.add(KINETIC_CRUSHER_ID);
         ids.add(BRONZE_STEAM_ENGINE_ID);
         ids.add(BRONZE_FLUID_PIPE_ID);
@@ -590,22 +656,6 @@ public final class Gt6Blocks {
                             .sound(SoundType.METAL),
                         entry
                     ) : entry.family() == MachineFamily.AUTOTOOL ? new AutoToolBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL), entry
-                ) : (entry.legacyClass().equals("MultiTileEntityBatteryBox")
-                    || entry.legacyClass().equals("MultiTileEntityBatteryBoxLarge")
-                    // Legacy pure texture subclasses of TileEntityBase10EnergyBatBox (S6).
-                    || entry.legacyClass().equals("MultiTileEntityCrystalCharger")
-                    || entry.legacyClass().equals("MultiTileEntityCrystalChargerLarge")) ? new BatteryBoxBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL), entry
-                ) : EnergyConverterBlockEntity.isPacketConverter(entry) ? new EnergyConverterBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
-                        .sound(SoundType.METAL), entry
-                ) : PassiveBatteryBlockEntity.isPassiveBattery(entry) ? new PassiveBatteryBlock(
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 4.0F), parseFloat(entry.resistance(), 6.0F))
                         .sound(SoundType.METAL), entry

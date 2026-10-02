@@ -1458,16 +1458,6 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // Catalog id-path tails for these two rows are the combined legacy ids
         // 10080/939 and 10090/940 (MultiTileEntityBatteryBox(Large) mid-tier slots).
         Map.entry(10080939, "battery_electric"), Map.entry(10090940, "battery_electric_large"),
-        // Issue #354: the unrolled battery box tiers 1-9 (small 10081-10089, large
-        // 10091-10099) resolve to the same two S4 texture families as the tier-0
-        // representative rows; crystal chargers stay on the default cube asset
-        // exactly like their 101301015/101401016 representatives.
-        Map.entry(10081, "battery_electric"), Map.entry(10082, "battery_electric"), Map.entry(10083, "battery_electric"),
-        Map.entry(10084, "battery_electric"), Map.entry(10085, "battery_electric"), Map.entry(10086, "battery_electric"),
-        Map.entry(10087, "battery_electric"), Map.entry(10088, "battery_electric"), Map.entry(10089, "battery_electric"),
-        Map.entry(10091, "battery_electric_large"), Map.entry(10092, "battery_electric_large"), Map.entry(10093, "battery_electric_large"),
-        Map.entry(10094, "battery_electric_large"), Map.entry(10095, "battery_electric_large"), Map.entry(10096, "battery_electric_large"),
-        Map.entry(10097, "battery_electric_large"), Map.entry(10098, "battery_electric_large"), Map.entry(10099, "battery_electric_large"),
         Map.entry(1512, "rotation_steam"), Map.entry(1515, "rotation_steam"), Map.entry(1518, "rotation_steam"),
         Map.entry(1522, "rotation_steam"), Map.entry(1525, "rotation_steam"), Map.entry(1527, "rotation_steam"),
         Map.entry(1528, "rotation_steam"), Map.entry(1529, "rotation_steam"), Map.entry(1530, "rotation_steam"),

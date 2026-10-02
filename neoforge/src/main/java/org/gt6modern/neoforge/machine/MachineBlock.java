@@ -24,7 +24,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.registry.NamespacedId;
-import org.gt6modern.neoforge.attachment.SideAttachmentInteractions;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.network.ToggleSolarPanelPayload;
 
@@ -112,13 +111,6 @@ public class MachineBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
-        // P12-E02 S2: an installed cover owns the empty-hand click; anything but PASS falls
-        // through to the family-specific handling below.
-        InteractionResult coverResult =
-            SideAttachmentInteractions.useWithoutItem(level, pos, player, hitResult);
-        if (coverResult != InteractionResult.PASS) {
-            return coverResult;
-        }
         if (isSurvivalSteam()) {
             if (!level.isClientSide && player.mayBuild() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.survivalSteam() != null) {
@@ -155,14 +147,6 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
-        // P12-E02 S2: a redstone emitter cover reports through the host exactly like the
-        // transport hosts do; without an emitter the attachment value is zero.
-        if (level instanceof Level actualLevel
-            && actualLevel.getBlockEntity(pos) instanceof MachineBlockEntity machine
-            && machine.hasCovers()) {
-            int coverSignal = SideAttachmentInteractions.weakSignal(actualLevel, pos, direction);
-            if (coverSignal > 0) return coverSignal;
-        }
         // P12-E08 S3b: legacy isProvidingWeakPower(OPOS[side]) → mRedstone[side];
         // the emitted face carries the committed relay face of the same index.
         if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
@@ -200,19 +184,6 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
-        BlockPos pos, net.minecraft.core.Direction direction) {
-        // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
-        if (level instanceof Level actualLevel
-            && actualLevel.getBlockEntity(pos) instanceof MachineBlockEntity machine
-            && machine.hasCovers()) {
-            int coverSignal = SideAttachmentInteractions.strongSignal(actualLevel, pos, direction);
-            if (coverSignal > 0) return coverSignal;
-        }
-        return super.getDirectSignal(state, level, pos, direction);
-    }
-
-    @Override
     protected boolean isSignalSource(BlockState state) {
         // Portals are signal sources only while paired-and-receiving; the
         // committed relay values are zero otherwise, so a constant source
@@ -221,11 +192,6 @@ public class MachineBlock extends BaseEntityBlock {
         // (the GT block base class reports isSignalSource for every
         // MultiTileEntity, including MultiTileEntitySensor), so the neighbour
         // update graph receives correct notifications from the weak redstone.
-        // P12-E02 S2: a redstone emitter cover reports through getSignal/getDirectSignal
-        // above and notifies its neighbours through attachmentChanged(); the machine
-        // itself deliberately stays a non-source (see
-        // SensorPlatformIntegrationTest.nonSensorMachineBlockIsNotASignalSource), because
-        // the cover presence is not part of the block state.
         if (isSensor()) return true;
         return isPortal() || super.isSignalSource(state);
     }
@@ -237,13 +203,6 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
-        // P12-E02 S2: an installed cover owns the click (install/configure/remove); a pass falls
-        // through to the machine's own activation below.
-        net.minecraft.world.ItemInteractionResult coverResult =
-            SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
-        if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
-            return coverResult;
-        }
         // P12-E08 S3: legacy onBlockActivated2 — any diamond activates the portal.
         if (isPortal() && !stack.isEmpty() && stack.is(net.minecraft.world.item.Items.DIAMOND)) {
             if (!level.isClientSide && player.mayBuild()

@@ -69,19 +69,6 @@ public final class NativeTransportRuntime {
     public int redstoneSignal() { return redstoneSignal; }
     public long usedUnitsThisTick() { return usedUnitsThisTick; }
 
-    /**
-     * Starts one server tick: clears the per-tick transport budget ({@link #usedUnitsThisTick()})
-     * and, for energy conductors, the per-tick packet budget.
-     *
-     * <p><b>Caller contract.</b> The runtime never resets itself, so the host owning it must call
-     * this exactly once per server tick, before any {@link #reserve} or
-     * {@link #transferEnergy} for that tick. A host that skips it does not fail loudly:
-     * {@code usedUnitsThisTick} and the conductor's packet counter only accumulate, so the
-     * per-tick bounds silently stop holding and throughput degrades tick over tick. The production
-     * host is {@code CatalogTransportBlockEntity.serverTick}
-     * ({@code neoforge/.../transport/CatalogTransportBlockEntity.java:105}); the cross-tick restore
-     * it owes is locked by {@code CatalogTransportTickBudgetResetTest}.
-     */
     public void beginTick() {
         usedUnitsThisTick = 0;
         if (energyConductor != null) energyConductor.beginTick();

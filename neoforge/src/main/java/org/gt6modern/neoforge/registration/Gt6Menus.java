@@ -30,6 +30,14 @@ public final class Gt6Menus {
                 FeatureFlags.VANILLA_SET)
         );
 
+    /** P12-G08 S2: the 3-slot Bumblelyzer analyzer menu. */
+    public static final Supplier<MenuType<org.gt6modern.neoforge.block.BumblelyzerMenu>>
+        BUMBLELYZER = Gt6Registries.MENUS.register(
+            "bumblelyzer",
+            () -> new MenuType<>(org.gt6modern.neoforge.block.BumblelyzerMenu::new,
+                FeatureFlags.VANILLA_SET)
+        );
+
     private Gt6Menus() {
     }
 

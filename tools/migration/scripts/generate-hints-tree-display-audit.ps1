@@ -32,13 +32,27 @@ $inventory = Get-Content -LiteralPath $inventoryPath -Raw | ConvertFrom-Json
 $legacyText = [System.IO.File]::ReadAllText($legacySourcePath)
 $legacyText = $legacyText.Replace("`r`n", "`n").Replace("`r", "`n")
 $legacyLines = $legacyText -split "`n"
-$expectedSourceFileSha256 = '0555ca400c8a2d6890c4788ff1adb5227808b053f6300815175ac629495b0763'
+$expectedSourceFileSha256 = '98166f3dc9247a9ad8fe38d558d8054eda61d6dc9a8c85d406dbc54a6827342e'
 
 function Get-Sha256Text([string]$Text) {
     $sha = [System.Security.Cryptography.SHA256]::Create()
     try {
         $bytes = [System.Text.UTF8Encoding]::new($false).GetBytes($Text)
         return ([BitConverter]::ToString($sha.ComputeHash($bytes)) -replace '-', '').ToLowerInvariant()
+    } finally {
+        $sha.Dispose()
+    }
+}
+
+function Get-Sha256File([string]$Path) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [System.IO.File]::OpenRead($Path)
+        try {
+            return ([BitConverter]::ToString($sha.ComputeHash($stream)) -replace '-', '').ToLowerInvariant()
+        } finally {
+            $stream.Dispose()
+        }
     } finally {
         $sha.Dispose()
     }
@@ -275,9 +289,10 @@ foreach ($sourceEntry in $sourceEntries) {
     })
 }
 
-# D165 blob contract: the audit pins the pinned revision's git blob content,
-# which the T120 inventory already carries as source.fileSha256.
-$actualSourceFileSha256 = $inventoryFileHashes[0]
+$actualSourceFileSha256 = Get-Sha256File $legacySourcePath
+if ($actualSourceFileSha256 -cne $expectedSourceFileSha256) {
+    throw "Pinned Loader_Recipes_Hints.java SHA-256 drift: $actualSourceFileSha256 != $expectedSourceFileSha256"
+}
 
 $expectedClassificationCounts = [ordered]@{
     'T128-RCP-HINTS-TREES/dust-block-display-pending' = 2

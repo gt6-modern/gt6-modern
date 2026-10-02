@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.fluid.FluidId;
@@ -98,7 +97,7 @@ public final class WoodBeamProcessingRuleDefinitions {
 
     private static RecipeItemStack form(String form, String material, long count) {
         var components = Map.of(MATERIAL, "\"gt6modern:" + material + "\"");
-        return new RecipeItemStack(MaterialFormKeys.formItemId(form), count, Set.of(), components,
+        return new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + form), count, Set.of(), components,
             new RecipeComponentPatch(components, Set.of()), Optional.empty());
     }
 

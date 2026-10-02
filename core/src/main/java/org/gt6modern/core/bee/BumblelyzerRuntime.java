@@ -1,0 +1,120 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.bee;
+
+import java.util.Optional;
+
+/**
+ * Pure per-tick Bumblelyzer machine runtime: the dynamic scanning/pass-through job
+ * lifecycle around {@link BumblelyzerLogic} recipe resolution.
+ *
+ * <p>The platform shell (NeoForge block entity) resolves the ItemStack-level analysis,
+ * offers the semantic input state plus the available honey and paper-plate resources
+ * through {@link #tryStart}, applies the returned consumption atomically, and then
+ * ticks with a per-tick power verdict. Energy cost is charged by the caller from the
+ * buffer every powered tick ({@code energyPerTick} units), matching the legacy
+ * BasicMachine energy drain at {@code NBT_INPUT}-gated input.</p>
+ *
+ * <p>State transitions: {@code IDLE → (tryStart+begin) → RUNNING → COMPLETED → IDLE}.
+ * The runtime never mutates resources itself — preflight only; consumption ownership
+ * stays with the caller so a failed output insertion cannot leak inputs.</p>
+ */
+public final class BumblelyzerRuntime {
+
+    /** One accepted start: the resolved output plus the cost the caller must apply. */
+    public record StartPlan(
+        BumbleItemState output,
+        long durationTicks,
+        long energyPerTick,
+        long honeyMbToConsume,
+        long platesToConsume
+    ) {
+        public StartPlan {
+            if (durationTicks <= 0) throw new IllegalArgumentException("durationTicks must be positive");
+            if (energyPerTick < 0) throw new IllegalArgumentException("energyPerTick must not be negative");
+            if (honeyMbToConsume < 0 || platesToConsume < 0) {
+                throw new IllegalArgumentException("Negative resource consumption");
+            }
+        }
+    }
+
+    /** One tick outcome; {@code COMPLETED} fires exactly once, then the runtime is idle. */
+    public enum TickEvent {
+        /** No active job; the caller may call {@link #tryStart} again. */
+        IDLE,
+        /** The active job progressed (powered tick) or stalled (unpowered tick). */
+        RUNNING,
+        /** The active job finished this tick; {@link #activePlan()} still holds the job. */
+        COMPLETED
+    }
+
+    private StartPlan plan;
+    private long remainingTicks;
+
+    /** True when no job is running and a new one may start. */
+    public boolean idle() {
+        return plan == null;
+    }
+
+    /** The currently active (or just-completed) plan; null while idle. */
+    public StartPlan activePlan() {
+        return plan;
+    }
+
+    /** Ticks remaining until completion; 0 while idle. */
+    public long remainingTicks() {
+        return remainingTicks;
+    }
+
+    /**
+     * Resolves the recipe for the input against the offered resources. Empty when the
+     * machine is busy, the input is invalid, or the scanning branch lacks honey or a
+     * paper plate. Pass-through always resolves (its only cost is energy, checked per
+     * tick by the caller).
+     */
+    public Optional<StartPlan> tryStart(BumbleItemState input, long honeyMb, long plates) {
+        if (plan != null) return Optional.empty();
+        return BumblelyzerLogic.analyze(input)
+            .filter(analysis -> analysis.passThrough()
+                || (honeyMb >= analysis.honeyDropsMb() && plates >= analysis.paperTinyPlates()))
+            .map(analysis -> new StartPlan(
+                analysis.output(),
+                analysis.durationTicks(),
+                analysis.energyUnitsPerTick(),
+                analysis.honeyDropsMb(),
+                analysis.paperTinyPlates()));
+    }
+
+    /**
+     * Accepts a plan previously returned by {@link #tryStart}; the caller must apply
+     * the plan's resource consumption before or atomically with this call.
+     */
+    public void begin(StartPlan accepted) {
+        if (plan != null) throw new IllegalStateException("Runtime is busy");
+        this.plan = java.util.Objects.requireNonNull(accepted, "plan");
+        this.remainingTicks = accepted.durationTicks();
+    }
+
+    /**
+     * Advances the active job one tick. A powered tick decrements the countdown; an
+     * unpowered tick stalls it (legacy machine pause semantics). When the countdown
+     * reaches zero the job completes, {@link #activePlan()} keeps returning the plan
+     * for the caller to read the output, and the next tick reports {@code IDLE}.
+     */
+    public TickEvent tick(boolean powered) {
+        if (plan == null) return TickEvent.IDLE;
+        if (powered && remainingTicks > 0) remainingTicks--;
+        if (remainingTicks == 0) {
+            plan = null;
+            return TickEvent.IDLE;
+        }
+        return TickEvent.RUNNING;
+    }
+
+    /** Test/inspection hook: completes the active job immediately, returning COMPLETED. */
+    public TickEvent forceComplete() {
+        if (plan == null) return TickEvent.IDLE;
+        remainingTicks = 0;
+        plan = null;
+        return TickEvent.COMPLETED;
+    }
+}

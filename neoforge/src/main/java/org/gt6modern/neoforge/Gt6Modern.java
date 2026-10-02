@@ -26,6 +26,7 @@ public final class Gt6Modern {
         Gt6WorldgenAudit.bootstrap();
         org.gt6modern.neoforge.worldgen.CustomWorldgenReloadListener.bootstrap();
         org.gt6modern.neoforge.machine.ToolSiftingLastInteraction.bootstrap();
+        org.gt6modern.neoforge.loot.Gt6ChestReplacement.bootstrap();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             Gt6Client.bootstrap(modEventBus);
         }

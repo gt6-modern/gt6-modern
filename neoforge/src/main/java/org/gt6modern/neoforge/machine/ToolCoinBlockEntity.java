@@ -29,6 +29,22 @@ public final class ToolCoinBlockEntity extends BlockEntity {
         counts[cell] = 1;
         updatePile();
     }
+
+    /**
+     * P12-G08 S8: dungeon stocking — legacy {@code DungeonData.coins} places
+     * a pile whose sixteen cells carry pre-rolled stack sizes, bypassing the
+     * one-cell-at-a-time {@link #initialize} path.
+     */
+    public void stockPile(CoinItemState state, int[] piles) {
+        if (coin != null) throw new IllegalStateException("Coin pile already initialized");
+        if (piles == null || piles.length != 16
+            || java.util.Arrays.stream(piles).anyMatch(count -> count < 0 || count > 16)) {
+            throw new IllegalArgumentException("Invalid dungeon coin pile counts");
+        }
+        coin = java.util.Objects.requireNonNull(state);
+        counts = piles.clone();
+        updatePile();
+    }
     private void updatePile() {
         setChanged();
         requestModelDataUpdate();

@@ -4,7 +4,7 @@
   "taskId": "T128-RCP-SRC-POTIONS",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "sourcePath": "legacy-reference/src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java",
-  "sourceSha256": "3106f6540626f1531d988f9b9f03a44a5601ea486c91b6c0a09e3331b9b9a891",
+  "sourceSha256": "8bcd3dae8d14a70a91b64760ef813b967db05cdc64fee7faca6c3fe1960c2df9",
   "coverageLedger": "migration/generated/semantic-coverage-ledger.json",
   "recipeCatalog": "migration/generated/recipe-catalog.json",
   "reviewedBatch": "migration/reviewed/batch-006-potions-fluids.json",

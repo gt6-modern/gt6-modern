@@ -25,7 +25,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.machine.tool.ToolItemState;
 import org.gt6modern.core.material.MaterialId;
@@ -117,7 +116,7 @@ public final class ToolAnvilChanceReviewGameTests {
     /** copper plate_curved + copper ring matches no production anvil recipe (198 is +EmptySlot, 188 is ring+ring). */
     private static RecipeItemStack semanticStack(String form, long count) {
         var components = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"gt6modern:copper\"");
-        return new RecipeItemStack(MaterialFormKeys.formItemId(form), count, Set.of(), components,
+        return new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + form), count, Set.of(), components,
             new RecipeComponentPatch(components, Set.of()), Optional.empty());
     }
 

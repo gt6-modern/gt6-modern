@@ -15,7 +15,6 @@ class VanillaFixedMachineSourceParityTest {
 
     @Test
     void ownsTheReviewedCompleteProcessingPartition() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var lines = Files.readAllLines(Path.of("..", "..", "legacy-reference")
             .resolve(VanillaFixedMachineRuleDefinitions.LEGACY_SOURCE));
         var actual = new LinkedHashSet<Integer>();

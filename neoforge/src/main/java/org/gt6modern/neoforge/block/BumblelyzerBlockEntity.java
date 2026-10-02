@@ -1,0 +1,353 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.bee.BumbleItemState;
+import org.gt6modern.core.energy.CompleteEnergyCatalog;
+import org.gt6modern.core.energy.EnergyFamilyDefinition;
+import org.gt6modern.core.energy.EnergyTypeId;
+import org.gt6modern.core.energy.PacketEnergyBuffer;
+import org.gt6modern.core.energy.PacketEnergySnapshot;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.neoforge.energy.PacketEnergyCapabilityAdapter;
+import org.gt6modern.neoforge.energy.PacketEnergyNbt;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.neoforge.item.bumble.BumbleBeeItem;
+import org.gt6modern.neoforge.recipe.bumble.BumblelyzerRecipeAdapter;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
+import org.gt6modern.neoforge.registration.Gt6Items;
+
+/**
+ * Modern equivalent of the legacy Bumblelyzer (pinned legacy {@code 3703e403},
+ * MTE 20541-20545, {@code MultiTileEntityBasicMachineElectric}): the bee analyzer.
+ * One bee stack per run; the scanning branch consumes 10 mB honey and one tiny paper
+ * plate over 64 ticks at 16 units/tick, the pass-through branch re-publishes an
+ * already-scanned bee in 1 tick. The pure job lifecycle lives in core
+ * ({@link org.gt6modern.core.bee.BumblelyzerRuntime}); this shell owns the slots,
+ * the honey tank, the EU packet buffer and persistence.
+ *
+ * <p>Energy gate: the voltage tier only scales the accepted packet size
+ * (legacy {@code NBT_INPUT} 32/128/512/2048/8192); every tier draws 16 units/tick.</p>
+ */
+public final class BumblelyzerBlockEntity extends BlockEntity implements MenuProvider {
+    static final int PERSISTENCE_SCHEMA_VERSION = 1;
+    static final int SLOT_COUNT = 3;
+    static final int SLOT_BEE = 0;
+    static final int SLOT_PLATE = 1;
+    static final int SLOT_OUTPUT = 2;
+    static final int TANK_CAPACITY_MB = 1000;
+    private static final long ENERGY_BUFFER_TICKS = 600;
+    private static final String MACHINE_DATA = "gt6modern_bumblelyzer";
+    private static final String SCHEMA_VERSION = "schema";
+    private static final String INVENTORY = "inventory";
+    private static final String TANK = "tank";
+    private static final String BUFFER = "buffer";
+    private static final String PENDING = "pending";
+
+    private final int tier;
+    private final ItemStackHandler inventory = new ItemStackHandler(SLOT_COUNT) {
+        @Override protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+    private final HoneyTank tank = new HoneyTank();
+    private final PacketEnergyBuffer energyBuffer;
+    private final PacketEnergyCapabilityAdapter nativeEnergyHandler;
+    private final BumblelyzerRecipeAdapter recipeAdapter = new BumblelyzerRecipeAdapter();
+    private final org.gt6modern.core.bee.BumblelyzerRuntime runtime =
+        new org.gt6modern.core.bee.BumblelyzerRuntime();
+    private ItemStack pendingOutput = ItemStack.EMPTY;
+
+    public BumblelyzerBlockEntity(BlockPos pos, BlockState state) {
+        super(Gt6BlockEntities.BUMBLELYZER.get(), pos, state);
+        this.tier = state.getBlock() instanceof BumblelyzerBlock block
+            ? block.tier() : 1;
+        long maximumInput = maximumInputUnits(this.tier);
+        this.energyBuffer = new PacketEnergyBuffer(
+            energyFamily(), 1, maximumInput, maximumInput,
+            Math.multiplyExact(maximumInput, ENERGY_BUFFER_TICKS));
+        this.nativeEnergyHandler = new PacketEnergyCapabilityAdapter(energyBuffer, this::setChanged);
+    }
+
+    /** Legacy NBT_INPUT of the tier (units/tick packet gate). */
+    public static long maximumInputUnits(int tier) {
+        return switch (tier) {
+            case 1 -> 32;
+            case 2 -> 128;
+            case 3 -> 512;
+            case 4 -> 2048;
+            default -> 8192;
+        };
+    }
+
+    public long maximumInputUnits() {
+        return maximumInputUnits(tier);
+    }
+
+    public int tier() {
+        return tier;
+    }
+
+    private static EnergyFamilyDefinition energyFamily() {
+        return CompleteEnergyCatalog.loadDefault()
+            .require(EnergyTypeId.parse("gt6modern:electricity"));
+    }
+
+    public ItemStackHandler inventory() {
+        return inventory;
+    }
+
+    public PacketEnergyBuffer energyBuffer() {
+        return energyBuffer;
+    }
+
+    public PacketEnergyCapabilityAdapter nativeEnergyHandler() {
+        return nativeEnergyHandler;
+    }
+
+    public HoneyTank tank() {
+        return tank;
+    }
+
+    /** The tiny paper plate the scanning branch consumes (legacy OP.plateTiny Paper). */
+    static boolean isTinyPaperPlate(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        var item = Gt6Items.catalogFormItems().get(ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID, "form_plate_tiny"));
+        if (item == null || stack.getItem() != item.get()) return false;
+        String material = stack.get(Gt6DataComponents.MATERIAL_ID.get());
+        return ("gt6modern:paper").equals(material);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState blockState,
+        BumblelyzerBlockEntity blockEntity) {
+        blockEntity.tickMachine(level);
+    }
+
+    void tickMachine(Level level) {
+        if (!runtime.idle()) {
+            var plan = runtime.activePlan();
+            boolean powered = plan.energyPerTick() == 0
+                || energyBuffer.consumeExact(plan.energyPerTick(), false);
+            runtime.tick(powered);
+            if (runtime.idle()) publishOutput(level);
+            return;
+        }
+        if (!pendingOutput.isEmpty()) return; // output blocked; never double-consume
+        ItemStack bee = inventory.getStackInSlot(SLOT_BEE);
+        if (bee.isEmpty() || !inventory.getStackInSlot(SLOT_OUTPUT).isEmpty()) return;
+        var analysis = recipeAdapter.analyze(bee).orElse(null);
+        if (analysis == null) return;
+        var plan = runtime.tryStart(semanticState(bee),
+            tank.getFluidInTank(0).getAmount(),
+            inventory.getStackInSlot(SLOT_PLATE).getCount());
+        if (plan.isEmpty()) return;
+        // Atomic consumption ownership (core contract): inputs leave the slots
+        // exactly when the job is accepted, so an aborted job cannot leak them.
+        if (analysis.honeyDropsMb() > 0) {
+            tank.drainInternal((int) analysis.honeyDropsMb());
+        }
+        if (analysis.paperTinyPlates() > 0) {
+            inventory.extractItem(SLOT_PLATE, (int) analysis.paperTinyPlates(), false);
+        }
+        inventory.extractItem(SLOT_BEE, 1, false);
+        pendingOutput = analysis.output().copy();
+        runtime.begin(plan.orElseThrow());
+        setChanged();
+    }
+
+    private void publishOutput(Level level) {
+        if (pendingOutput.isEmpty()) return;
+        ItemStack leftover = inventory.insertItem(SLOT_OUTPUT, pendingOutput, false);
+        pendingOutput = ItemStack.EMPTY;
+        // The level is absent only in unit tests, whose output slots always fit.
+        if (!leftover.isEmpty() && level != null) {
+            net.minecraft.world.level.block.Block.popResource(level, getBlockPos(), leftover);
+        }
+        setChanged();
+    }
+
+    private BumbleItemState semanticState(ItemStack beeStack) {
+        Integer speciesId = beeStack.get(Gt6DataComponents.BUMBLE_SPECIES.get());
+        Boolean scanned = beeStack.get(Gt6DataComponents.BUMBLE_SCANNED.get());
+        return new BumbleItemState(speciesId,
+            ((BumbleBeeItem) beeStack.getItem()).caste(), scanned == Boolean.TRUE);
+    }
+
+    /** Break behaviour: contained items drop with the body. */
+    java.util.List<ItemStack> breakContents() {
+        java.util.List<ItemStack> dropped = new java.util.ArrayList<>();
+        for (int slot = 0; slot < inventory.getSlots(); slot++) {
+            ItemStack stack = inventory.getStackInSlot(slot);
+            if (!stack.isEmpty()) {
+                dropped.add(stack);
+                inventory.setStackInSlot(slot, ItemStack.EMPTY);
+            }
+        }
+        pendingOutput = ItemStack.EMPTY;
+        setChanged();
+        return dropped;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return Component.translatable("block.gt6modern.bumblelyzer");
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory,
+        Player player) {
+        return new BumblelyzerMenu(containerId, playerInventory, inventory,
+            net.minecraft.world.inventory.ContainerLevelAccess.create(getLevel(), getBlockPos()));
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        CompoundTag data = new CompoundTag();
+        data.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
+        data.put(INVENTORY, inventory.serializeNBT(registries));
+        CompoundTag tankTag = new CompoundTag();
+        FluidStack contents = tank.getFluidInTank(0);
+        if (!contents.isEmpty()) {
+            tankTag.put(TANK, contents.save(registries));
+        }
+        data.put(TANK, tankTag);
+        data.put(BUFFER, PacketEnergyNbt.write(energyBuffer.snapshot()));
+        CompoundTag pending = new CompoundTag();
+        if (!pendingOutput.isEmpty() && runtime.activePlan() != null) {
+            pending.put("output", pendingOutput.save(registries));
+            pending.putLong("remaining", runtime.remainingTicks());
+            pending.putLong("energy_per_tick", runtime.activePlan().energyPerTick());
+        }
+        data.put(PENDING, pending);
+        tag.put(MACHINE_DATA, data);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
+        CompoundTag data = tag.getCompound(MACHINE_DATA);
+        int schema = data.getInt(SCHEMA_VERSION);
+        if (schema < 1 || schema > PERSISTENCE_SCHEMA_VERSION
+            || !data.contains(INVENTORY, Tag.TAG_COMPOUND)) {
+            return; // Unknown schema: keep the default empty machine atomically.
+        }
+        inventory.deserializeNBT(registries, data.getCompound(INVENTORY));
+        if (data.contains(TANK, Tag.TAG_COMPOUND)) {
+            CompoundTag tankTag = data.getCompound(TANK);
+            tank.contents = tankTag.contains(TANK, Tag.TAG_COMPOUND)
+                ? FluidStack.parse(registries, tankTag.getCompound(TANK)).orElse(FluidStack.EMPTY)
+                : FluidStack.EMPTY;
+        }
+        if (data.contains(BUFFER, Tag.TAG_COMPOUND)) {
+            energyBuffer.restore(PacketEnergyNbt.read(data.getCompound(BUFFER)));
+        }
+        pendingOutput = ItemStack.EMPTY;
+        if (data.contains(PENDING, Tag.TAG_COMPOUND)) {
+            CompoundTag pending = data.getCompound(PENDING);
+            ItemStack output = pending.contains("output", Tag.TAG_COMPOUND)
+                ? ItemStack.parse(registries, pending.getCompound("output")).orElse(ItemStack.EMPTY)
+                : ItemStack.EMPTY;
+            long remaining = pending.getLong("remaining");
+            long energyPerTick = pending.getLong("energy_per_tick");
+            if (!output.isEmpty() && remaining > 0) {
+                // Exact resume: the countdown restarts at the persisted remaining
+                // ticks and the resources were already consumed before the save.
+                pendingOutput = output;
+                runtime.begin(new org.gt6modern.core.bee.BumblelyzerRuntime.StartPlan(
+                    semanticState(output), remaining, energyPerTick, 0, 0));
+            }
+        }
+    }
+
+    /** Single-slot honey/honeydew tank (legacy tank capacity 1000, input-only fluids). */
+    public final class HoneyTank implements IFluidHandler {
+        private FluidStack contents = FluidStack.EMPTY;
+
+        static boolean accepts(FluidStack stack) {
+            if (stack.isEmpty()) return false;
+            FluidId id = Gt6Fluids.idOf(stack.getFluid()).orElse(null);
+            return id != null && org.gt6modern.core.bee.BumblelyzerLogic.acceptsFluidPath(
+                id.value().path());
+        }
+
+        void drainInternal(int amountMb) {
+            if (contents.isEmpty()) return;
+            contents = contents.copyWithAmount(contents.getAmount() - amountMb);
+            if (contents.getAmount() <= 0) contents = FluidStack.EMPTY;
+            setChanged();
+        }
+
+        @Override public int getTanks() {
+            return 1;
+        }
+
+        @Override public FluidStack getFluidInTank(int tankIndex) {
+            return contents;
+        }
+
+        @Override public int getTankCapacity(int tankIndex) {
+            return TANK_CAPACITY_MB;
+        }
+
+        @Override public boolean isFluidValid(int tankIndex, FluidStack stack) {
+            return accepts(stack);
+        }
+
+        @Override public int fill(FluidStack resource, FluidAction action) {
+            if (!accepts(resource)) return 0;
+            if (contents.isEmpty()) {
+                int accepted = Math.min(resource.getAmount(), TANK_CAPACITY_MB);
+                if (action.execute()) {
+                    contents = resource.copyWithAmount(accepted);
+                    setChanged();
+                }
+                return accepted;
+            }
+            if (!FluidStack.isSameFluidSameComponents(contents, resource)) return 0;
+            int accepted = Math.min(resource.getAmount(), TANK_CAPACITY_MB - contents.getAmount());
+            if (accepted > 0 && action.execute()) {
+                contents = contents.copyWithAmount(contents.getAmount() + accepted);
+                setChanged();
+            }
+            return accepted;
+        }
+
+        @Override public FluidStack drain(FluidStack resource, FluidAction action) {
+            if (contents.isEmpty() || !FluidStack.isSameFluidSameComponents(contents, resource)) {
+                return FluidStack.EMPTY;
+            }
+            return drain(resource.getAmount(), action);
+        }
+
+        @Override public FluidStack drain(int maxDrain, FluidAction action) {
+            if (contents.isEmpty() || maxDrain <= 0) return FluidStack.EMPTY;
+            int amount = Math.min(maxDrain, contents.getAmount());
+            FluidStack result = contents.copyWithAmount(amount);
+            if (action.execute()) {
+                drainInternal(amount);
+            }
+            return result;
+        }
+    }
+}

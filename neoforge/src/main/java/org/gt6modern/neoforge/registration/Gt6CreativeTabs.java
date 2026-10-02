@@ -58,6 +58,10 @@ public final class Gt6CreativeTabs {
                 accept(Gt6BumbleItems.HIVE, added, output);
                 accept(Gt6BumbleItems.BUMBLIARY, added, output);
                 accept(Gt6BumbleItems.BUMBLIARY_ADVANCED, added, output);
+                for (java.util.function.Supplier<? extends Item> analyzer
+                    : Gt6BumbleItems.BUMBLELYZERS) {
+                    accept(analyzer, added, output);
+                }
                 for (java.util.function.Supplier<? extends Item> comb
                     : Gt6BumbleCombs.ITEMS) {
                     accept(comb, added, output);

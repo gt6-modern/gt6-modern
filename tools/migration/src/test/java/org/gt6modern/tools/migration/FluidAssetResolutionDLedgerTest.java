@@ -48,7 +48,7 @@ class FluidAssetResolutionDLedgerTest {
     private static final String BINDING_SHA256 =
         "d502835bd168b0e1cee4dabcd0049bfb6e310d7d6024e11426e1c77e56482a52";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "60ba245cd0b48541d578dfc1a191e451d30d767118052257d582df113e61d774";
+        "08cb59ba49353b53531be9255cab2b4938ca93ab7c07c21227e1b92332400784";
     private static final String SHARED_STILL_SHA256 =
         "91c13c255ba9394764dcb527dee4afc606313bcc2ce6303b009a6f630d73d681";
     private static final String SHARED_FLOWING_SHA256 =
@@ -97,9 +97,7 @@ class FluidAssetResolutionDLedgerTest {
                 "legacy-reference/src/main/resources/assets/gregtech"
             ).resolve(binding.legacyId());
             assertTrue(Files.isRegularFile(rawSource), binding.legacyId());
-            // D165 blob contract: expected fingerprints pin the blob content.
-            assertEquals(binding.sourceSha256(), BlobDigestTestSupport.legacyBlobSha256(ROOT,
-                "src/main/resources/assets/gregtech/" + binding.legacyId()),
+            assertEquals(binding.sourceSha256(), sha256(Files.readAllBytes(rawSource)),
                 binding.legacyId());
         }
     }

@@ -142,6 +142,10 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(
             event.includeServer(),
+            new Gt6DungeonLootProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
             new StarterProcessingRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(
@@ -163,6 +167,10 @@ public final class Gt6DataGenerators {
         event.getGenerator().addProvider(
             event.includeServer(),
             new FormingCraftingRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new BeeMachineCraftingRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(
             event.includeServer(),

@@ -256,6 +256,15 @@ public final class Gt6ItemStateAudit {
             ItemStateOwnership.STATELESS_MACHINE_BLOCK,
             MACHINE_RATIONALE
         ));
+        // P12-G08 S2: the five Bumblelyzer voltage-tier BlockItems are stateless; all
+        // machine state (slots, tank, energy buffer, job) is BlockEntity-owned.
+        for (ResourceLocation analyzerId : org.gt6modern.neoforge.registration.Gt6Blocks.BUMBLELYZER_IDS) {
+            declarations.add(new ItemStateDeclaration(
+                analyzerId,
+                ItemStateOwnership.STATELESS_MACHINE_BLOCK,
+                MACHINE_RATIONALE
+            ));
+        }
         // P12-G08 S4: comb products are stateless standalone items.
         for (org.gt6modern.core.bee.BumbleComb comb : org.gt6modern.core.bee.BumbleComb.ALL) {
             declarations.add(new ItemStateDeclaration(
@@ -265,6 +274,41 @@ public final class Gt6ItemStateAudit {
                 CATALOG_STANDALONE_RATIONALE
             ));
         }
+        // P12-G08 S4: the dungeon loot chest BlockItem is stateless; the carried
+        // loot table and seed live on the BlockEntity (GAP-7 replacement half).
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.DUNGEON_CHEST_ID,
+            ItemStateOwnership.STATELESS_BLOCK,
+            CATALOG_BLOCK_RATIONALE
+        ));
+        // P12-G08 S6: the three GT arrow items are stateless standalone items;
+        // the projectile payload stack lives on the arrow entity (GAP-3).
+        for (org.gt6modern.core.registry.NamespacedId arrowId
+            : org.gt6modern.neoforge.item.Gt6ArrowItems.ALL.keySet()) {
+            declarations.add(new ItemStateDeclaration(
+                ResourceLocation.fromNamespaceAndPath(arrowId.namespace(), arrowId.path()),
+                ItemStateOwnership.STATELESS_STANDALONE,
+                CATALOG_STANDALONE_RATIONALE
+            ));
+        }
+        // P12-G08 S7: the five dungeon keys carry their binding id in the
+        // namespaced gt.key custom data; a blank key has none until it first
+        // binds (GAP-11 lock half, D-5).
+        for (String material : org.gt6modern.core.worldgen.dungeon.DungeonKeyPlan.KEY_MATERIALS) {
+            declarations.add(new ItemStateDeclaration(
+                ResourceLocation.fromNamespaceAndPath(
+                    Gt6ModernCore.MOD_ID, "dungeon_key_" + material),
+                ItemStateOwnership.ITEM_OWNED,
+                "The binding key id lives in the item's namespaced gt.key custom data."
+            ));
+        }
+        // P12-G08 S7: the dungeon safe BlockItem is stateless; the gt.key
+        // binding is BlockEntity state placed up front by worldgen.
+        declarations.add(new ItemStateDeclaration(
+            Gt6Blocks.DUNGEON_SAFE_ID,
+            ItemStateOwnership.STATELESS_BLOCK,
+            CATALOG_BLOCK_RATIONALE
+        ));
         declarations.sort(java.util.Comparator.comparing(ItemStateDeclaration::itemId));
         Set<ResourceLocation> unique = new TreeSet<>();
         for (ItemStateDeclaration declaration : declarations) {

@@ -125,12 +125,8 @@ public final class SmallOreDropModifier extends LootModifier {
         return replacement.isEmpty() || loot.isEmpty() ? loot : replacement;
     }
 
-    /**
-     * Resolves {@code <material>_crushed} / {@code <material>_dust}; null if
-     * absent. Public because the GameTest parity guard for issue #324 replays
-     * exactly this drop resolution when computing the expected drops.
-     */
-    public static ItemStack dropStack(SmallOreDrops.Drop drop) {
+    /** Resolves {@code <material>_crushed} / {@code <material>_dust}; null if absent. */
+    static ItemStack dropStack(SmallOreDrops.Drop drop) {
         String path = drop.material().value().path() + "_"
             + drop.form().value().path();
         Item item = BuiltInRegistries.ITEM.get(

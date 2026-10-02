@@ -83,7 +83,7 @@
       "resolution": "MIGRATED",
       "target": "assets/gt6modern/textures/block/machine/crusher/overlay_active/front.png.mcmeta",
       "decision": "D059",
-      "evidence": "T120 records the pinned Windows-checkout CRLF snapshot of overlay_active/front.png.mcmeta at SHA-256 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891; pinned and modern canonical content is identical after LF normalization at SHA-256 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891, parses as the same JSON, and T111/D059 retains frametime 2 for the PROCESSING front texture.",
+      "evidence": "T120 records the pinned Windows-checkout CRLF snapshot of overlay_active/front.png.mcmeta at SHA-256 95f5ff49de6550ce4619e971492ba11a1304dc5a03e44e4dcd9239d001653eb8; pinned and modern canonical content is identical after LF normalization at SHA-256 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891, parses as the same JSON, and T111/D059 retains frametime 2 for the PROCESSING front texture.",
       "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
     },
     {
@@ -139,7 +139,7 @@
       "resolution": "MIGRATED",
       "target": "assets/gt6modern/textures/block/machine/crusher/overlay_running/front.png.mcmeta",
       "decision": "D059",
-      "evidence": "T120 records the pinned Windows-checkout CRLF snapshot of overlay_running/front.png.mcmeta at SHA-256 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891; pinned and modern canonical content is identical after LF normalization at SHA-256 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891, parses as the same JSON, and T111/D059 retains frametime 2 for the OUTPUT_BLOCKED front texture.",
+      "evidence": "T120 records the pinned Windows-checkout CRLF snapshot of overlay_running/front.png.mcmeta at SHA-256 95f5ff49de6550ce4619e971492ba11a1304dc5a03e44e4dcd9239d001653eb8; pinned and modern canonical content is identical after LF normalization at SHA-256 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891, parses as the same JSON, and T111/D059 retains frametime 2 for the OUTPUT_BLOCKED front texture.",
       "testEvidence": ["CrusherAssetResolutionLedgerTest", "GeneratedStarterResourcesTest", "MachineVisualStateTest"]
     },
     {

@@ -1,0 +1,47 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "B": {
+      "ingredient": {
+        "item": "gt6modern:bumble_hive"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:wood_treated"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iron"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PPP",
+    "PBP",
+    "TdT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:bumbliary"
+  },
+  "source": {
+    "legacyLines": "2222",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L2222#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -7,22 +7,6 @@ import java.util.Optional;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.fluid.FluidVolume;
 
-/**
- * Index over {@link UniversalProcessingRecipe} rows: the universal model's counterpart to
- * {@link RecipeIndex}, holding the catalog-driven 1,073-row surface rather than the 40
- * behaviour-locked legacy recipes.
- *
- * <p>The two indexes are deliberately not merged, for the same reason the two recipe records are
- * not (see {@link UniversalProcessingRecipe}): issue #277 leaves merge (A) versus freeze (B) to the
- * owner. This class documents the boundary instead of dissolving it.
- *
- * <p>Lookup walks the id-ordered list and rejects cheaply before matching: energy profile, recipe
- * map, selector and the caller's energy budget are all checked first, so only rows that can be
- * admitted reach {@link UniversalRecipeMatcher}. The constructor re-sorts through a {@code TreeMap}
- * rather than trusting the caller's order, which both fixes the first-match order to ascending
- * {@link RecipeId} and rejects duplicate ids. The scan's candidate labour is measured by
- * {@code UniversalRecipeIndexLabourTest}.
- */
 public final class UniversalRecipeIndex {
     private final List<UniversalProcessingRecipe> recipes;
 

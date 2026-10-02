@@ -43,7 +43,7 @@ class FluidAssetResolution053Test {
     private static final String BINDING_SHA256 =
         "93a614242913833e105fc7d20543476d16c582a41c220dd4095fffda7f33be48";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "a3220022f27bd4160776d83c41c8572da9bb86c3cfa59f3a2220070d1686f88d";
+        "f12f739db6ff651bea2aac462864744793bdac05231f359a6be7911cd45be08d";
     private static final String STILL_SHA256 =
         "91c13c255ba9394764dcb527dee4afc606313bcc2ce6303b009a6f630d73d681";
     private static final String FLOWING_SHA256 =
@@ -227,9 +227,9 @@ class FluidAssetResolution053Test {
                 assertEquals("src/main/resources/assets/gregtech/" + legacyId,
                     source.get("path").getAsString(), legacyId);
                 assertEquals(1, source.get("line").getAsInt(), legacyId);
-                // D165 blob contract: expected fingerprints pin the blob content.
-                String rawSha = BlobDigestTestSupport.legacyBlobSha256(repoRoot(),
-                    "src/main/resources/assets/gregtech/" + legacyId);
+                String rawSha = sha256(Files.readAllBytes(repoRoot().resolve(
+                    "legacy-reference/src/main/resources/assets/gregtech/" + legacyId
+                )));
                 assertEquals(rawSha, source.get("fileSha256").getAsString(), legacyId);
                 String key = inventoryEntry.get("entryKey").getAsString();
                 assertFalse(byKey.containsKey(key), "duplicate owned key " + key);

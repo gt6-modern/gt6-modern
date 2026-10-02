@@ -67,8 +67,8 @@ class Gt6ItemStateAuditTest {
             .filter(entry -> entry.ownership() == ItemStateOwnership.STATELESS_MATERIAL_FORM)
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
-        // G08 S4: +2 Bumbliary machine BlockItems (1_356 + 2).
-        assertEquals(1_356 + 2, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // G08 S4: +2 Bumbliary machine BlockItems; G08 S2: +5 Bumblelyzer tiers.
+        assertEquals(1_356 + 2 + 5, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         // G08 S3: +1 bumble hive BlockItem.
@@ -79,11 +79,12 @@ class Gt6ItemStateAuditTest {
         assertEquals(503 - 8 + 1, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
-        // G08 S4: +20 comb products.
-        assertEquals(588 + 8 + 20, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
+        // G08 S4: +20 comb products; G08 S6: +3 GT arrow items.
+        assertEquals(588 + 8 + 20 + 3, counts.get(ItemStateOwnership.STATELESS_STANDALONE));
         // Four wood slabs plus the six reviewed world-material slabs are
         // catalog BlockItems. Basalt bricks use their independent BlockItem.
-        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1,
+        // G08 S4: +1 dungeon-chest BlockItem. G08 S7: +1 dungeon-safe BlockItem.
+        assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1 + 1 + 1,
             counts.get(ItemStateOwnership.STATELESS_BLOCK));
         assertEquals(2, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
