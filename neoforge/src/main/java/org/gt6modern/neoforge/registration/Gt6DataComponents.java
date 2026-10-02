@@ -97,6 +97,14 @@ public final class Gt6DataComponents {
                 .networkSynchronized(org.gt6modern.neoforge.item.bumble.BumbleGeneData.STREAM_CODEC)
                 .build());
 
+    /** P12-E06 S3: legacy battery item charge state ({@code NBT_ENERGY}/{@code NBT_CAPACITY}). */
+    public static final Supplier<DataComponentType<org.gt6modern.neoforge.machine.BatteryItemEnergy>> BATTERY_ENERGY =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("battery_energy", () ->
+            DataComponentType.<org.gt6modern.neoforge.machine.BatteryItemEnergy>builder()
+                .persistent(org.gt6modern.neoforge.machine.BatteryItemEnergy.CODEC)
+                .networkSynchronized(org.gt6modern.neoforge.machine.BatteryItemEnergy.STREAM_CODEC)
+                .build());
+
     private Gt6DataComponents() {
     }
 
