@@ -49,7 +49,7 @@ class T128FluidAssetResolutionFTest {
     private static final String BINDING_SHA256 =
         "4c32b90d32efb1d3150ba9e5d4d62188cf75af4ea4aa73e404a3a35dae0115e7";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "8628965b1f4e867a4e1ffcaf42091f3606ca63976c538932c44d95392819da2c";
+        "b21a12bcd05761e4a7834f1ef43a39c6cac7c5cc5a47f4983fd9d083a8e47668";
     private static final String STILL_SHA256 =
         "91c13c255ba9394764dcb527dee4afc606313bcc2ce6303b009a6f630d73d681";
     private static final String FLOWING_SHA256 =
@@ -112,9 +112,8 @@ class T128FluidAssetResolutionFTest {
             .collect(Collectors.joining("\n"))));
 
         for (Binding binding : bindings) {
-            // D165 blob contract: expected fingerprints pin the blob content.
-            assertEquals(binding.sourceSha256(),
-                BlobDigestTestSupport.legacyBlobSha256(ROOT, binding.sourcePath()));
+            assertEquals(binding.sourceSha256(), sha256(ROOT.resolve("legacy-reference")
+                .resolve(binding.sourcePath())));
         }
     }
 

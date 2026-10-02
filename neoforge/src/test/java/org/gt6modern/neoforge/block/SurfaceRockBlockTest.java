@@ -11,9 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.EmptyBlockGetter;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.material.MaterialId;
-import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.worldgen.SurfaceRockPayload;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -122,9 +120,8 @@ class SurfaceRockBlockTest {
     }
 
     private static net.minecraft.world.item.Item catalogForm(String formPath) {
-        NamespacedId formItem = MaterialFormKeys.formItemId(formPath);
         return Gt6Items.catalogFormItems().get(
-            ResourceLocation.fromNamespaceAndPath(formItem.namespace(), formItem.path())
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "form_" + formPath)
         ).get();
     }
 }

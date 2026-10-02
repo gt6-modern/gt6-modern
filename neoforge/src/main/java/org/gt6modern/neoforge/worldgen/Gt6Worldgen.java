@@ -93,6 +93,12 @@ public final class Gt6Worldgen {
     public static final DeferredHolder<Feature<?>, BumbleHiveFeature>
         BUMBLE_HIVES = FEATURES.register("bumble_hives", BumbleHiveFeature::new);
 
+    // P12-G08 S7: legacy WorldgenDungeonGT — the DungeonGT skeleton with the
+    // three representative rooms and the key-locked barracks safes (D-3/D-5).
+    public static final DeferredHolder<Feature<?>, org.gt6modern.neoforge.worldgen.dungeon.Gt6DungeonFeature>
+        DUNGEON_GT = FEATURES.register("dungeon_gt",
+            org.gt6modern.neoforge.worldgen.dungeon.Gt6DungeonFeature::new);
+
     private Gt6Worldgen() {
     }
 

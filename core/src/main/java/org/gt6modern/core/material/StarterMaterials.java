@@ -3,6 +3,7 @@ package org.gt6modern.core.material;
 
 import java.util.List;
 import java.util.Set;
+import org.gt6modern.core.material.generated.GeneratedBulkMaterials;
 
 /** The deliberately small GT6 material catalog used to prove the Phase 1 model. */
 public final class StarterMaterials {

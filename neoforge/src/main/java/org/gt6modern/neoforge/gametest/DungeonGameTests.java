@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.gametest;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.neoforge.block.DungeonSafeBlockEntity;
+import org.gt6modern.neoforge.item.DungeonKeyItem;
+import org.gt6modern.neoforge.item.DungeonKeyItems;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+
+/** GAP-9/11 acceptance: the key-locked safe lock semantics and key ids. */
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class DungeonGameTests {
+    private static final String EMPTY_TEMPLATE =
+        "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void safeStoresAndRestoresItsKeyIdThroughNbt(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState());
+        BlockEntity placed = helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+        helper.assertTrue(placed instanceof DungeonSafeBlockEntity,
+            "the dungeon safe block must create a DungeonSafeBlockEntity, got: "
+                + (placed == null ? "null" : placed.getClass().getName()));
+        DungeonSafeBlockEntity safe = (DungeonSafeBlockEntity) placed;
+        helper.assertTrue(safe.getType() == Gt6BlockEntities.DUNGEON_SAFE.get(),
+            "the safe block entity must report the dungeon_safe type");
+        safe.setKeyId(987654321L);
+
+        CompoundTag tag = safe.saveWithFullMetadata(helper.getLevel().registryAccess());
+        DungeonSafeBlockEntity loaded = new DungeonSafeBlockEntity(
+            pos, Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState());
+        loaded.loadWithComponents(tag, helper.getLevel().registryAccess());
+
+        helper.assertTrue(loaded.getKeyId() == 987654321L,
+            "the gt.key binding must survive the NBT round trip");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void safeBindsTheFirstKeyAndThenOnlyAnswersItsOwnId(GameTestHelper helper) {
+        DungeonSafeBlockEntity safe = new DungeonSafeBlockEntity(
+            new BlockPos(0, 0, 0), Gt6Blocks.DUNGEON_SAFE.get().defaultBlockState());
+        helper.assertTrue(!safe.isLocked(), "a fresh safe must be blank");
+
+        helper.assertTrue(safe.useKey(null, 42L), "the first key must bind");
+        helper.assertTrue(safe.getKeyId() == 42L && safe.isLocked(),
+            "the binding must persist on the safe");
+        helper.assertTrue(safe.useKey(null, 42L), "the matching key must open");
+        helper.assertTrue(!safe.useKey(null, 43L), "a foreign key must be refused");
+        helper.assertTrue(!safe.useKey(null, 0L), "a blank id must never bind");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void keyItemCarriesItsBindingThroughTheCustomData(GameTestHelper helper) {
+        ItemStack key = DungeonKeyItem.createStack(DungeonKeyItems.BRASS_KEY.get(),
+            42L, "Key #1");
+        helper.assertTrue(DungeonKeyItem.getKeyId(key) == 42L,
+            "the minted key must carry gt.key = 42");
+        helper.assertTrue(key.getCount() == 1, "the key stack must be one item");
+
+        DungeonKeyItem.setKeyId(key, 43L);
+        helper.assertTrue(DungeonKeyItem.getKeyId(key) == 43L,
+            "rebinding must overwrite gt.key");
+
+        helper.assertTrue(DungeonKeyItem.getKeyId(new ItemStack(DungeonKeyItems.TIN_KEY.get())) == 0L,
+            "a fresh key must be blank");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_TEMPLATE)
+    public void everyKeysCheapMaterialHasARegisteredKeyItem(GameTestHelper helper) {
+        helper.assertTrue(org.gt6modern.core.worldgen.dungeon.DungeonKeyPlan.KEY_MATERIALS.size() == 5,
+            "KEYS_CHEAP must carry five materials");
+        for (String material : org.gt6modern.core.worldgen.dungeon.DungeonKeyPlan.KEY_MATERIALS) {
+            helper.assertTrue(DungeonKeyItems.ALL.get(material) != null,
+                "material " + material + " must have a registered key item");
+        }
+        helper.succeed();
+    }
+}

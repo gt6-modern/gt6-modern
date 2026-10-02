@@ -86,17 +86,7 @@ public final class ToolAutomaticLifecycleGameTests {
     }
 
     private static net.minecraft.nbt.CompoundTag saved(GameTestHelper helper, BlockPos pos) {
-        var entity = helper.getLevel().getBlockEntity(pos);
-        if (entity == null) {
-            // Issue #325: a bare NPE here (sequence callback racing a torn-down
-            // structure) used to escape the harness and kill the whole server
-            // run before the summary line was printed. Fail this step loudly
-            // as a game-test assertion instead so the run stays reportable.
-            throw new GameTestAssertException(
-                "automatic tool block entity missing at " + pos.toShortString()
-                    + "; cannot verify persistence state");
-        }
-        return entity.saveWithoutMetadata(helper.getLevel().registryAccess())
+        return helper.getLevel().getBlockEntity(pos).saveWithoutMetadata(helper.getLevel().registryAccess())
             .getCompound("gt6modern_auto_tool");
     }
 

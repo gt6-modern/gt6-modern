@@ -129,24 +129,6 @@ public final class Gt6BlockEntities {
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof AutoToolBlock).toList()), null
         ));
-    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.BatteryBoxBlockEntity>> BATTERY_BOX =
-        Gt6Registries.BLOCK_ENTITY_TYPES.register("battery_box", () -> new BlockEntityType<>(
-            org.gt6modern.neoforge.machine.BatteryBoxBlockEntity::new,
-            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
-                .filter(block -> block instanceof org.gt6modern.neoforge.machine.BatteryBoxBlock).toList()), null
-        ));
-    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.EnergyConverterBlockEntity>> ENERGY_CONVERTER =
-        Gt6Registries.BLOCK_ENTITY_TYPES.register("energy_converter", () -> new BlockEntityType<>(
-            org.gt6modern.neoforge.machine.EnergyConverterBlockEntity::new,
-            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
-                .filter(block -> block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock).toList()), null
-        ));
-    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity>> PASSIVE_BATTERY =
-        Gt6Registries.BLOCK_ENTITY_TYPES.register("passive_battery", () -> new BlockEntityType<>(
-            org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity::new,
-            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
-                .filter(block -> block instanceof org.gt6modern.neoforge.machine.PassiveBatteryBlock).toList()), null
-        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.ToolCoinBlockEntity>> TOOL_COIN =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_coin", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.ToolCoinBlockEntity::new,
@@ -277,12 +259,33 @@ public final class Gt6BlockEntities {
         Gt6Registries.BLOCK_ENTITY_TYPES.register("bumble_hive", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.block.BumbleHiveBlockEntity::new, Set.of(Gt6Blocks.BUMBLE_HIVE.get()), null));
 
+    // P12-G08 S4: the dungeon loot chest (GAP-7 replacement half, D-4).
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.DungeonChestBlockEntity>>
+        DUNGEON_CHEST = Gt6Registries.BLOCK_ENTITY_TYPES.register("dungeon_chest",
+            () -> new BlockEntityType<>(
+                org.gt6modern.neoforge.block.DungeonChestBlockEntity::new,
+                Set.of(Gt6Blocks.DUNGEON_CHEST.get()), null));
+
+    // P12-G08 S7: the key-locked dungeon safe (GAP-11 lock half, D-5).
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.DungeonSafeBlockEntity>>
+        DUNGEON_SAFE = Gt6Registries.BLOCK_ENTITY_TYPES.register("dungeon_safe",
+            () -> new BlockEntityType<>(
+                org.gt6modern.neoforge.block.DungeonSafeBlockEntity::new,
+                Set.of(Gt6Blocks.DUNGEON_SAFE.get()), null));
+
     // P12-G08 S4: one BE type serves both Bumbliary variants; the advanced flag comes
     // from the block instance.
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumbliaryBlockEntity>>
         BUMBLIARY = Gt6Registries.BLOCK_ENTITY_TYPES.register("bumbliary", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.block.BumbliaryBlockEntity::new,
             Set.of(Gt6Blocks.BUMBLIARY.get(), Gt6Blocks.BUMBLIARY_ADVANCED.get()), null));
+
+    // P12-G08 S2: one BE type serves all five Bumblelyzer voltage tiers; the tier comes
+    // from the block instance and only scales the accepted EU packet size.
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.block.BumblelyzerBlockEntity>>
+        BUMBLELYZER = Gt6Registries.BLOCK_ENTITY_TYPES.register("bumblelyzer", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.block.BumblelyzerBlockEntity::new,
+            Set.copyOf(Gt6Blocks.BUMBLELYZERS.stream().map(Supplier::get).toList()), null));
 
     private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
         FAMILY_TYPES = registerFamilyTypes();

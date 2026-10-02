@@ -14,25 +14,23 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class LegacyInventoryGeneratorTest {
+    private static final String COMMIT = "3703e40308c8c030763fd6297dea8b210d2a77b1";
+
     @TempDir
     Path temporaryDirectory;
 
-    /** D165 blob contract: fingerprints come from git blobs, so the fixture is committed. */
-    private record Fixture(Path root, String commit) {
-    }
-
     @Test
     void generationIsDeterministicAndEveryCandidateRequiresReview() throws IOException {
-        Fixture fixture = fixture();
+        Path legacy = fixture();
 
-        var first = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
-        var second = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+        var first = LegacyInventoryGenerator.generate(legacy, COMMIT);
+        var second = LegacyInventoryGenerator.generate(legacy, COMMIT);
 
         assertEquals(first.files(), second.files());
         assertEquals(first.digest(), second.digest());
         var inventory = JsonParser.parseString(first.files().get("legacy-inventory.json"))
             .getAsJsonObject();
-        assertEquals(fixture.commit(), inventory.get("legacyCommit").getAsString());
+        assertEquals(COMMIT, inventory.get("legacyCommit").getAsString());
         assertEquals(26, inventory.get("entryCount").getAsInt());
         inventory.getAsJsonObject("categories").entrySet().forEach(category -> {
             assertTrue(category.getValue().getAsJsonArray().size() > 0, category.getKey());
@@ -51,8 +49,7 @@ class LegacyInventoryGeneratorTest {
 
     @Test
     void verificationRejectsTrackedOutputDrift() throws IOException {
-        Fixture fixture = fixture();
-        var generated = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+        var generated = LegacyInventoryGenerator.generate(fixture(), COMMIT);
         Path output = temporaryDirectory.resolve("generated");
         generated.writeTo(output);
         generated.verifyAgainst(output);
@@ -77,7 +74,7 @@ class LegacyInventoryGeneratorTest {
         );
     }
 
-    private Fixture fixture() throws IOException {
+    private Path fixture() throws IOException {
         Path root = temporaryDirectory.resolve("legacy");
         write(root, "src/main/java/gregapi/data/MT.java", """
             class MT {
@@ -174,43 +171,7 @@ class LegacyInventoryGeneratorTest {
             "src/main/resources/assets/gregtech/textures/items/test.png",
             "fixture-resource"
         );
-        return new Fixture(root, commitAll(root));
-    }
-
-    private static String commitAll(Path root) throws IOException {
-        run(root, "init", "-q", ".");
-        run(root, "add", "-A");
-        run(
-            root,
-            "-c", "user.name=fixture",
-            "-c", "user.email=fixture@example.invalid",
-            "-c", "commit.gpgsign=false",
-            "commit", "-q", "-m", "fixture"
-        );
-        return run(root, "rev-parse", "HEAD");
-    }
-
-    private static String run(Path dir, String... args) throws IOException {
-        String[] command = new String[args.length + 1];
-        command[0] = "git";
-        System.arraycopy(args, 0, command, 1, args.length);
-        ProcessBuilder pb = new ProcessBuilder(command);
-        pb.directory(dir.toFile());
-        // Isolate the fixture from developer global git configuration (autocrlf, hooks, ...).
-        pb.environment().put("GIT_CONFIG_GLOBAL", "dev/null");
-        pb.environment().put("GIT_CONFIG_SYSTEM", "dev/null");
-        pb.redirectErrorStream(true);
-        Process process = pb.start();
-        String output = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-        try {
-            if (process.waitFor() != 0) {
-                throw new IOException("git " + String.join(" ", args) + " failed: " + output);
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IOException("interrupted while running git", e);
-        }
-        return output.trim();
+        return root;
     }
 
     private static void write(Path root, String relative, String content) throws IOException {

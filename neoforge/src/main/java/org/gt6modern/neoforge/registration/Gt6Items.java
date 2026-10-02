@@ -59,6 +59,28 @@ public final class Gt6Items {
         registerCatalogFormItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_STANDALONE_ITEMS =
         registerCatalogStandaloneItems();
+
+    /** P12-G08 S4: BlockItem of the dungeon loot chest (GAP-7 replacement half). */
+    public static final Supplier<net.minecraft.world.item.BlockItem> DUNGEON_CHEST_ITEM =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "dungeon_chest", Gt6Blocks.DUNGEON_CHEST, new Item.Properties());
+
+    /** P12-G08 S7: BlockItem of the key-locked dungeon safe (GAP-11 lock half). */
+    public static final Supplier<net.minecraft.world.item.BlockItem> DUNGEON_SAFE_ITEM =
+        Gt6Registries.ITEMS.registerSimpleBlockItem(
+            "dungeon_safe", Gt6Blocks.DUNGEON_SAFE, new Item.Properties());
+
+    /**
+     * P12-G08 S3: the loot-bag behavior mapping (GAP-8). Legacy
+     * {@code new Behavior_Drop_Loot(...)} constructor order is preserved —
+     * the Gem Pouch rolls one flawless plus two random gems.
+     */
+    private static final Map<String, String[]> LOOT_BAG_TABLES = Map.of(
+        "standalone_multi_item_random_tools_13000", new String[] {"gt.saplings"},
+        "standalone_multi_item_random_tools_13001", new String[] {"gt.seeds"},
+        "standalone_multi_item_random_tools_13002",
+            new String[] {"gt.flawless", "gt.gems", "gt.gems"},
+        "standalone_multi_item_random_tools_13003", new String[] {"gt.misc"});
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_BLOCK_ITEMS =
         registerCatalogBlockItems();
     private static final Map<ResourceLocation, Supplier<? extends Item>> CATALOG_TRANSPORT_ITEMS =
@@ -319,6 +341,14 @@ public final class Gt6Items {
         // ToolsGT.BUILDERWAND / Behavior_Builderwand).
         if (entry.registryPath().equals("standalone_tool_builderwand")) {
             return new org.gt6modern.neoforge.tool.BuilderWandItem(properties);
+        }
+        // P12-G08 S3: the four loot bags get the Behavior_Drop_Loot port
+        // (legacy MultiItemRandomTools L583-L586). The bags are consumables,
+        // so the vanilla-durability default does not apply to them.
+        var bagTables = LOOT_BAG_TABLES.get(entry.registryPath());
+        if (bagTables != null) {
+            return new org.gt6modern.neoforge.item.LootBagItem(
+                new Item.Properties().stacksTo(64), bagTables);
         }
         var food = org.gt6modern.core.food.FoodItemDefinitions.find(
             org.gt6modern.core.registry.NamespacedId.parse(Gt6ModernCore.MOD_ID + ":" + entry.registryPath()));

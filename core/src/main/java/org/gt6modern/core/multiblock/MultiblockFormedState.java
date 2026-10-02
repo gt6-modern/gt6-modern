@@ -9,28 +9,6 @@ package org.gt6modern.core.multiblock;
  * so the client shows the formed texture without a structure re-check. The
  * port keeps the same three facts (formed, design, mode) as a small record the
  * platform layer serializes; no 1.7.10 bit layout is reproduced.</p>
- *
- * <p><b>{@link #packed()} / {@link #unpack(long)} are an accepted save format.</b> The layout is
- * fixed and pinned bit by bit by {@code MultiblockFormedStateTest}:
- * <pre>
- *   bit  0      formed
- *   bit  1..32  design   (32 bits; the constructor admits 0..2^31-1, so the top bit is spare)
- *   bit 33..63  mode     (31 bits; 0..2^31-1 is exactly 31 bits, so no admitted value is truncated)
- * </pre>
- * Both fields are non-negative by construction ({@link IllegalArgumentException} otherwise), which is
- * why those widths are sufficient: {@link Integer#MAX_VALUE} is the largest admitted value and
- * round-trips unchanged. Changing a shift or mask silently reinterprets every existing save, so it
- * needs a migration plan - it is not a free refactor.</p>
- *
- * <p><b>Two key names, deliberately distinct.</b> The platform layer persists this value through two
- * independent paths with different keys, and neither may be renamed without a migration strategy:
- * <ul>
- *   <li>{@code MultiblockControllerRuntime.save()/load()} stores the long under {@code "formed_v1"}.</li>
- *   <li>{@code MultiblockStructureRuntime.saveFormedState()/loadFormedState()} stores it under
- *   {@code "v1"}, which callers embed under {@code MultiblockStructureRuntime.TAG_FORMED_STATE}.</li>
- * </ul>
- * Both fall back to {@link #UNFORMED} when their own key is missing, and - pinned by
- * {@code FormedStateCodecParityTest} - neither path honours the other path's key.</p>
  */
 public record MultiblockFormedState(boolean formed, int design, int mode) {
 

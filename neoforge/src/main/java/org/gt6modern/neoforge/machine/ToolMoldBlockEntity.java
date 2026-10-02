@@ -24,7 +24,6 @@ import org.gt6modern.core.machine.tool.ToolMaterialProfile;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.content.CompleteContentCatalog;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
@@ -64,16 +63,10 @@ public class ToolMoldBlockEntity extends BlockEntity implements ToolMoltenReceiv
         }
         return form;
     }
-    /** Form item id as a resource location; the key shape lives in MaterialFormKeys. */
-    private static ResourceLocation formItem(String form) {
-        var item = MaterialFormKeys.formItemId(form);
-        return ResourceLocation.fromNamespaceAndPath(item.namespace(), item.path());
-    }
-
     private boolean outputAvailable(MaterialId solid) {
         String form = outputForm(solid);
         return form != null && FORMS.supports(solid, form)
-            && BuiltInRegistries.ITEM.containsKey(formItem(form));
+            && BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("gt6modern:form_" + form));
     }
     public long fillMold(MoltenMaterialState material, long kelvin, Direction side, boolean simulate) {
         if (level == null || level.isClientSide || !isMoldInputSide(side) || material == null || kelvin < 1) return 0;
@@ -121,7 +114,7 @@ public class ToolMoldBlockEntity extends BlockEntity implements ToolMoltenReceiv
         long unit = RuleMaterialProfiles.formAmount(form).units();
         int count = Math.toIntExact(output.get().amount().units() / unit);
         if (count == 0) return ItemStack.EMPTY;
-        var stack = new ItemStack(BuiltInRegistries.ITEM.get(formItem(form)), count);
+        var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:form_" + form)), count);
         stack.set(Gt6DataComponents.MATERIAL_ID.get(), output.get().materialId().toString());
         return stack;
     }

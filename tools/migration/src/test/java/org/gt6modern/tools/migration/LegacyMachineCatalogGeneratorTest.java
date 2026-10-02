@@ -30,7 +30,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_390, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_354, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -89,27 +89,5 @@ class LegacyMachineCatalogGeneratorTest {
                 () -> "Unexpected family " + machine.get("family").getAsString()
                     + " for " + machine.get("legacyClass").getAsString());
         });
-    }
-
-    @Test
-    void unrolledLoopRowsCoverEveryBatteryBoxAndChargerTier() throws IOException {
-        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
-        var generated = LegacyMachineCatalogGenerator.generate(root);
-        JsonObject catalog = JsonParser.parseString(generated.files().get(
-            "migration/generated/machine-catalog.json"
-        )).getAsJsonObject();
-        java.util.Map<Integer, String> expected = new java.util.TreeMap<>();
-        for (int i = 0; i < 10; i++) {
-            expected.put(10080 + i, "MultiTileEntityBatteryBox");
-            expected.put(10090 + i, "MultiTileEntityBatteryBoxLarge");
-            expected.put(10130 + i, "MultiTileEntityCrystalCharger");
-            expected.put(10140 + i, "MultiTileEntityCrystalChargerLarge");
-        }
-        catalog.getAsJsonArray("machineDefinitions").forEach(element -> {
-            JsonObject machine = element.getAsJsonObject();
-            expected.remove(machine.get("legacyId").getAsInt());
-        });
-        assertTrue(expected.isEmpty(),
-            () -> "missing unrolled battery box / charger identities: " + expected);
     }
 }

@@ -17,7 +17,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeItemStack;
@@ -110,10 +109,10 @@ public final class OreDictionaryFurnaceNativeDomain {
         String encodedMaterial = stack.components().get(
             NamespacedId.parse("gt6modern:material_id"));
         if (stack.itemId().namespace().equals("gt6modern")
-                && MaterialFormKeys.isFormPath(path) && encodedMaterial != null) {
+                && path.startsWith("form_") && encodedMaterial != null) {
             String material = JsonParser.parseString(encodedMaterial).getAsString();
             return MaterialFormStacks.create(MaterialId.parse(material),
-                MaterialFormKeys.formPathOf(path), Math.toIntExact(stack.itemCount()));
+                path.substring("form_".length()), Math.toIntExact(stack.itemCount()));
         }
         ResourceLocation id = ResourceLocation.parse(stack.itemId().toString());
         if (!BuiltInRegistries.ITEM.containsKey(id)) {

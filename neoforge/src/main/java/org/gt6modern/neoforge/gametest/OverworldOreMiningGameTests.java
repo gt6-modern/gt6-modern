@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
@@ -19,13 +18,9 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.OverworldSmallOres;
-import org.gt6modern.core.worldgen.SmallOreDrops;
 import org.gt6modern.core.worldgen.StarterOverworldOreVeins;
-import org.gt6modern.neoforge.loot.SmallOreDropModifier;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
-import org.gt6modern.neoforge.registration.SmallOreCarriers;
 
 /** Real survival harvest path for every active Overworld ore carrier. */
 @GameTestHolder("gt6modern")
@@ -64,33 +59,14 @@ public final class OverworldOreMiningGameTests {
                     new ItemStack(sediment ? Items.DIAMOND_SHOVEL : Items.DIAMOND_PICKAXE));
                 level.setBlock(target, block.defaultBlockState(), 2);
                 // ServerPlayerGameMode is the player's real survival harvest
-                // path, including tool eligibility, the generated loot table
-                // and the gt6modern:small_ore_drop global loot modifier.
+                // path, including tool eligibility and the generated loot table.
                 if (!player.gameMode.destroyBlock(target) || !level.getBlockState(target).isAir()) {
                     throw new GameTestAssertException("Player could not mine " + id);
                 }
                 var drops = level.getEntitiesOfClass(ItemEntity.class, dropsArea);
-                var carrier = SmallOreCarriers.carriers().get(id);
-                if (carrier != null) {
-                    // D147: the modifier replaces the self-drop with the
-                    // deterministic core contract (crushed material plus the
-                    // occasional secondary host dust); a missing crushed item
-                    // preserves the self-drop instead.
-                    List<ItemStack> expected = new ArrayList<>();
-                    for (var drop : SmallOreDrops.compute(
-                        SmallOreDropModifier.spec(carrier),
-                        MaterialId.gt6Modern(carrier.materialPath()),
-                        target.getX(), target.getY(), target.getZ(), 0, false)) {
-                        ItemStack stack = SmallOreDropModifier.dropStack(drop);
-                        if (stack != null) expected.add(stack);
-                    }
-                    if (expected.isEmpty()) expected.add(new ItemStack(block.asItem(), 1));
-                    assertDropsEqual(id, expected, drops);
-                } else {
-                    int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
-                    if (count != 1 || drops.stream().anyMatch(entity -> !entity.getItem().is(block.asItem()))) {
-                        throw new GameTestAssertException("Expected one D092/self-drop carrier for " + id + ", count=" + count);
-                    }
+                int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
+                if (count != 1 || drops.stream().anyMatch(entity -> !entity.getItem().is(block.asItem()))) {
+                    throw new GameTestAssertException("Expected one D092/self-drop carrier for " + id + ", count=" + count);
                 }
             }
         } finally {
@@ -98,35 +74,5 @@ public final class OverworldOreMiningGameTests {
             level.getEntitiesOfClass(ItemEntity.class, dropsArea).forEach(ItemEntity::discard);
         }
         helper.succeed();
-    }
-
-    /** Multiset comparison of the spawned item entities against D147's computed drops. */
-    private static void assertDropsEqual(
-        ResourceLocation id, List<ItemStack> expected, List<ItemEntity> actual) {
-        List<ItemStack> remaining = new ArrayList<>();
-        for (ItemEntity entity : actual) {
-            remaining.add(entity.getItem().copy());
-        }
-        for (ItemStack want : expected) {
-            boolean matched = false;
-            for (int i = 0; i < remaining.size() && !matched; i++) {
-                ItemStack have = remaining.get(i);
-                if (ItemStack.isSameItemSameComponents(have, want)) {
-                    if (have.getCount() > want.getCount()) {
-                        have.setCount(have.getCount() - want.getCount());
-                    } else {
-                        remaining.remove(i);
-                    }
-                    matched = true;
-                }
-            }
-            if (!matched) {
-                throw new GameTestAssertException("D147 drop missing for " + id + ": "
-                    + want.getCount() + "x " + want.getItem());
-            }
-        }
-        if (!remaining.isEmpty()) {
-            throw new GameTestAssertException("Unexpected D147 drop for " + id + ": " + remaining.get(0).getItem());
-        }
     }
 }

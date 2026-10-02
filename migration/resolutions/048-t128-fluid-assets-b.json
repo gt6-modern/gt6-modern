@@ -26,7 +26,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_rumdark",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.rumdark.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_rumdark is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.rumdark.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_rumdark is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -50,7 +50,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_rumwhite",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.rumwhite.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_rumwhite is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.rumwhite.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_rumwhite is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -74,7 +74,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_vodka",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.vodka.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_vodka is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.vodka.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_vodka is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -98,7 +98,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_whiskeywheat",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.whiskeywheat.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_whiskeywheat is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.whiskeywheat.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_whiskeywheat is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -122,7 +122,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_winepineapple",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.winepineapple.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_winepineapple is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.winepineapple.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_winepineapple is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -146,7 +146,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_winered",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.winered.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_winered is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.winered.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_winered is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -170,7 +170,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:binnie_winewhite",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/binnie.winewhite.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:binnie_winewhite is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/binnie.winewhite.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:binnie_winewhite is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -194,7 +194,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:bioethanol",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/bioethanol.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:bioethanol is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/bioethanol.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:bioethanol is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -206,7 +206,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:biomass",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/biomass.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:biomass is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/biomass.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:biomass is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -230,7 +230,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:blackberryjuice",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/blackberryjuice.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:blackberryjuice is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/blackberryjuice.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:blackberryjuice is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -254,7 +254,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:blackberrysmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/blackberrysmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:blackberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/blackberrysmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:blackberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -266,7 +266,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:blaze",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/blaze.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:blaze is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/blaze.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:blaze is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -290,7 +290,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:blueberryjuice",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/blueberryjuice.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:blueberryjuice is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/blueberryjuice.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:blueberryjuice is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -314,7 +314,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:blueberrysmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/blueberrysmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:blueberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/blueberrysmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:blueberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -338,7 +338,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:cactuswater",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/cactuswater.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:cactuswater is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/cactuswater.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:cactuswater is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -362,7 +362,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:canevinegar",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/canevinegar.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:canevinegar is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/canevinegar.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:canevinegar is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -386,7 +386,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:chargedmatter",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/chargedmatter.png.mcmeta at SHA-256 01a4ea56f3505704d42cfa5437d69d4dab7815a3ffbec1761cc4c66e270bfdf4 is not copied as a per-fluid modern texture. gt6modern:chargedmatter is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/chargedmatter.png.mcmeta at SHA-256 6f0877c3a5817f182adc70d66966852b72e8677de36e0199eca34cd4c575dee4 is not copied as a per-fluid modern texture. gt6modern:chargedmatter is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -410,7 +410,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:cherrysmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/cherrysmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:cherrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/cherrysmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:cherrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -434,7 +434,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:chillysauce",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/chillysauce.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:chillysauce is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/chillysauce.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:chillysauce is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -470,7 +470,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:chocolatemilk",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/chocolatemilk.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:chocolatemilk is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/chocolatemilk.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:chocolatemilk is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -494,7 +494,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:coconutcream",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/coconutcream.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:coconutcream is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/coconutcream.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:coconutcream is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -518,7 +518,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:coconutmilk",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/coconutmilk.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:coconutmilk is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/coconutmilk.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:coconutmilk is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -542,7 +542,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:coconutsmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/coconutsmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:coconutsmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/coconutsmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:coconutsmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -554,7 +554,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:concrete",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/concrete.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:concrete is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/concrete.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:concrete is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -578,7 +578,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:cranberrysmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/cranberrysmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:cranberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/cranberrysmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:cranberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -590,7 +590,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:creosote",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/creosote.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:creosote is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/creosote.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:creosote is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -602,7 +602,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:cryotheum",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/cryotheum.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:cryotheum is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/cryotheum.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:cryotheum is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -626,7 +626,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:currantjuice",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/currantjuice.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:currantjuice is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/currantjuice.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:currantjuice is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -650,7 +650,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:currantsmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/currantsmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:currantsmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/currantsmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:currantsmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -674,7 +674,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:darkbeer",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/darkbeer.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:darkbeer is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/darkbeer.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:darkbeer is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -686,7 +686,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:diesel",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/diesel.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:diesel is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/diesel.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:diesel is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -710,7 +710,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:dragonbreath",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/dragonbreath.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:dragonbreath is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/dragonbreath.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:dragonbreath is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -734,7 +734,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:elderberrysmoothie",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/elderberrysmoothie.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:elderberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/elderberrysmoothie.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:elderberrysmoothie is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",
@@ -758,7 +758,7 @@
       "resolution": "MODERN_REPLACEMENT",
       "target": "gt6modern:distilled_water",
       "decision": "D072",
-      "evidence": "Pinned textures/blocks/fluids/ic2distilledwater.png.mcmeta at SHA-256 20c309d9ff4175bf0f04b4c57efbd58fa1915f1c69907abd3bd91d6d01b70138 is not copied as a per-fluid modern texture. gt6modern:distilled_water is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
+      "evidence": "Pinned textures/blocks/fluids/ic2distilledwater.png.mcmeta at SHA-256 896d196211b3e2a8b5474c85e08cc0ebd4383bdc91f942e9822258e48b68edfc is not copied as a per-fluid modern texture. gt6modern:distilled_water is the unique T127C catalog join; Gt6Fluids.createFluidType renders it with shared gt6modern:block/fluid/still and gt6modern:block/fluid/flowing sprites plus the catalog RGBA tint. This is a modern platform representation replacement, not a byte-for-byte asset migration.",
       "testEvidence": [
         "T128FluidAssetBatchBResolutionTest",
         "CompleteFluidCatalogTest",

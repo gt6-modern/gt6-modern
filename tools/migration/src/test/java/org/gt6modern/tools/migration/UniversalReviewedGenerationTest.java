@@ -15,7 +15,6 @@ class UniversalReviewedGenerationTest {
 
     @Test
     void reviewedActualItemSourceProducesUnifiedCatalogAndProvenanceManifest() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         Path source = Path.of(System.getProperty("gt6modern.repoRoot"));
         for (String relative : List.of("migration/generated/legacy-inventory.json",
             "neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json",

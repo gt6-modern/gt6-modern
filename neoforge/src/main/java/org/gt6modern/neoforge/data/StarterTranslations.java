@@ -57,6 +57,43 @@ public final class StarterTranslations {
         addMachineVariantTranslations(translations, locale);
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
+        // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
+        // Behavior_Drop_Loot "Rightclick this on a Block to loot").
+        translations.put("item.gt6modern.loot_bag.tooltip", locale.equals(ZH_CN)
+            ? "对着方块右键点击以取出战利品" : "Rightclick this on a Block to loot");
+        // P12-G08 S4 (GAP-7): the dungeon loot chest replacing vanilla
+        // structure chests (legacy ChestGenHooksChestReplacer).
+        translations.put("block.gt6modern.dungeon_chest", locale.equals(ZH_CN)
+            ? "地牢战利品箱" : "Dungeon Loot Chest");
+        // P12-G08 S6 (GAP-3): the GT arrow family (legacy Behavior_Arrow).
+        translations.put("item.gt6modern.wooden_arrow", locale.equals(ZH_CN)
+            ? "木质箭" : "Wooden Arrow");
+        translations.put("item.gt6modern.plastic_arrow", locale.equals(ZH_CN)
+            ? "塑料箭" : "Plastic Arrow");
+        translations.put("item.gt6modern.potion_arrow", locale.equals(ZH_CN)
+            ? "药水箭" : "Potion Arrow");
+        // P12-G08 S6 (GAP-4): the prefix falling block (legacy
+        // PrefixBlockFallingEntity).
+        translations.put("entity.gt6modern.material_arrow", locale.equals(ZH_CN)
+            ? "材料箭" : "Material Arrow");
+        translations.put("entity.gt6modern.potion_arrow", locale.equals(ZH_CN)
+            ? "药水箭" : "Potion Arrow");
+        translations.put("entity.gt6modern.falling_prefix_block", locale.equals(ZH_CN)
+            ? "前缀方块掉落实体" : "Prefix Block");
+        // P12-G08 S7 (GAP-9/11): the DungeonGT skeleton lane — the key-locked
+        // safe and the KEYS_CHEAP key family (legacy MTE 3010 + Behavior_Key).
+        translations.put("block.gt6modern.dungeon_safe", locale.equals(ZH_CN)
+            ? "上锁地牢保险箱" : "Key-Locked Safe");
+        translations.put("item.gt6modern.dungeon_key_brass", locale.equals(ZH_CN)
+            ? "黄铜钥匙" : "Brass Key");
+        translations.put("item.gt6modern.dungeon_key_bronze", locale.equals(ZH_CN)
+            ? "青铜钥匙" : "Bronze Key");
+        translations.put("item.gt6modern.dungeon_key_iron", locale.equals(ZH_CN)
+            ? "铁钥匙" : "Iron Key");
+        translations.put("item.gt6modern.dungeon_key_lead", locale.equals(ZH_CN)
+            ? "铅钥匙" : "Lead Key");
+        translations.put("item.gt6modern.dungeon_key_tin", locale.equals(ZH_CN)
+            ? "锡钥匙" : "Tin Key");
         return Collections.unmodifiableMap(translations);
     }
 
@@ -125,10 +162,16 @@ public final class StarterTranslations {
             {"bumble_dead", "Dead Bumblebee", "死蜂"},
             {"bumble_hive", "Wild Bumblehive", "野生大黄蜂巢"},
             {"bumbliary", "Bumbliary", "蜂房机"},
-            {"bumbliary_advanced", "Advanced Bumbliary", "高级蜂房机"}
+            {"bumbliary_advanced", "Advanced Bumbliary", "高级蜂房机"},
+            {"bumblelyzer", "Bumblelyzer (LV)", "蜂分析仪（低压）"},
+            {"bumblelyzer_tier_2", "Bumblelyzer (MV)", "蜂分析仪（中压）"},
+            {"bumblelyzer_tier_3", "Bumblelyzer (HV)", "蜂分析仪（高压）"},
+            {"bumblelyzer_tier_4", "Bumblelyzer (EV)", "蜂分析仪（超强压）"},
+            {"bumblelyzer_tier_5", "Bumblelyzer (IV)", "蜂分析仪（极端压）"}
         };
         for (String[] entry : items) {
             String key = entry[0].startsWith("bumble_hive") || entry[0].startsWith("bumbliary")
+                || entry[0].startsWith("bumblelyzer")
                 ? "block.gt6modern." + entry[0]
                 : "item.gt6modern." + entry[0];
             translations.put(key, chinese ? entry[2] : entry[1]);

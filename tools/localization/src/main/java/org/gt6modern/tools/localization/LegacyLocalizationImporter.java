@@ -332,17 +332,6 @@ public final class LegacyLocalizationImporter {
         }
     }
 
-    /**
-     * Gate the local input file against the pinned upstream source hash.
-     *
-     * <p>Contract (D165, issue #355): {@code mapping.source().sha256} must be
-     * the SHA-256 of the source repository's pinned revision blob content (the
-     * same value a {@code git cat-file blob} of that revision yields), never a
-     * working-tree checkout digest. The local {@code input} is an externally
-     * fetched byte-exact copy of that blob (e.g. a raw download), so this
-     * comparison rejects any locally re-encoded copy, including one whose line
-     * endings were rewritten by a CRLF checkout or editor.</p>
-     */
     private static void verifyPinnedInput(Path input, LegacyKeyMapping mapping) throws IOException {
         JsonElement expectedElement = mapping.source().get("sha256");
         if (expectedElement == null) {
@@ -352,8 +341,7 @@ public final class LegacyLocalizationImporter {
         String actual = sha256(Files.readAllBytes(input));
         if (!expected.equals(actual)) {
             throw new IllegalArgumentException(
-                "Legacy input SHA-256 does not match the pinned source revision's git blob"
-                    + " (blob contract, D165); expected="
+                "Legacy input SHA-256 does not match pinned source; expected="
                     + expected + ", actual=" + actual
             );
         }

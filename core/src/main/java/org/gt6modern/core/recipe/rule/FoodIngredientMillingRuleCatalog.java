@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.material.MaterialAmount;
 import org.gt6modern.core.material.MaterialId;
@@ -62,9 +61,8 @@ final class FoodIngredientMillingRuleCatalog {
 
     private static boolean dustBased(RecipeItemStack input) {
         if (NATIVE_DUSTS.contains(input.itemId())) return true;
-        String path = input.itemId().path();
-        if (input.itemId().namespace().equals("gt6modern") && MaterialFormKeys.isFormPath(path)
-                && DUST_FORMS.contains(MaterialFormKeys.formPathOf(path))) return true;
+        if (input.itemId().namespace().equals("gt6modern") && input.itemId().path().startsWith("form_")
+                && DUST_FORMS.contains(input.itemId().path().substring(5))) return true;
         if (input.materialForm().map(form -> DUST_FORMS.contains(form.form().id().value().path())).orElse(false)) return true;
         return DUST_FORMS.stream().anyMatch(form -> input.tags().contains(NamespacedId.parse("gt6modern:forms/" + form)));
     }

@@ -23,7 +23,9 @@ public final class Gt6Loot {
      * pass the unit gate while failing the real registry lookup on a server.
      */
     private static final Map<String, MapCodec<? extends IGlobalLootModifier>> SERIALIZERS =
-        Map.of("small_ore_drop", SmallOreDropModifier.CODEC);
+        Map.of(
+            "small_ore_drop", SmallOreDropModifier.CODEC,
+            "chest_injection", Gt6ChestInjectionModifier.CODEC);
 
     static {
         SERIALIZERS.forEach((name, codec) -> MODIFIERS.register(name, () -> codec));

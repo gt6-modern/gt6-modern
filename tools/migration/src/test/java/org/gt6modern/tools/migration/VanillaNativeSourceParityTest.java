@@ -13,14 +13,12 @@ import org.junit.jupiter.api.Test;
 class VanillaNativeSourceParityTest {
     @Test
     void declarationsPointAtThePinnedNativeCallsTheyImplement() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         assertCalls(VanillaNativeRecipeDefinitions.otherNativeTemplates(), "CR.shaped");
         assertCalls(VanillaNativeRecipeDefinitions.vanillaFurnaceRules(), "RM.add_smelting");
     }
 
     @Test
     void completeVanillaInventoryPointsAtItsExactCallCategory() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var lines = source(VanillaNativeRecipeDefinitions.VANILLA_SOURCE);
         for (var call : VanillaNativeRecipeDefinitions.vanillaSourceCalls()) {
             assertTrue(lines.get(call.sourceLine() - 1).contains(call.legacySymbol() + "("),
@@ -30,7 +28,6 @@ class VanillaNativeSourceParityTest {
 
     @Test
     void completeOtherInventoryPointsAtItsExactCallCategory() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var lines = source(VanillaNativeRecipeDefinitions.OTHER_SOURCE);
         for (var call : VanillaNativeRecipeDefinitions.otherSourceCalls()) {
             assertTrue(lines.get(call.sourceLine() - 1).contains(call.legacySymbol() + "("),
@@ -54,7 +51,6 @@ class VanillaNativeSourceParityTest {
 
     @Test
     void typedCraftingDefinitionsPointAtActualShapedOrShapelessCalls() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var lines=source(VanillaNativeRecipeDefinitions.VANILLA_SOURCE);
         for(var rule:VanillaNativeRecipeDefinitions.vanillaCraftingRules()) {
             String symbol=rule.shapeless()?"CR.shapeless":"CR.shaped";
@@ -88,7 +84,6 @@ class VanillaNativeSourceParityTest {
 
     @Test
     void mossNativeBranchesPointAtMixedAndNativeOnlyHelpers() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var lines=source(VanillaNativeRecipeDefinitions.VANILLA_SOURCE);
         for(var rule:VanillaNativeRecipeDefinitions.vanillaMossCraftingRules()) {
             String symbol=rule.sourceLine()==580?"RM.growmoss":"RM.moss";
@@ -98,7 +93,6 @@ class VanillaNativeSourceParityTest {
 
     @Test
     void selectorRecipesHaveTheirOwnTwentySixEntryDenominator() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var lines=source(VanillaNativeRecipeDefinitions.SELECTOR_SOURCE);
         var rules=VanillaNativeRecipeDefinitions.selectorCraftingRules();
         assertEquals(26,rules.size());
@@ -111,7 +105,6 @@ class VanillaNativeSourceParityTest {
 
     @Test
     void dynamicDeclarationsRemainGuardedByTheirActualSourceLoops() throws Exception {
-        LegacyReferenceAvailability.assumePresent();
         var other = source(VanillaNativeRecipeDefinitions.OTHER_SOURCE);
         assertTrue(other.get(402).trim().startsWith("for (OreDictMaterial tWax : ANY.Wax.mToThis)"));
         assertTrue(other.get(406).trim().startsWith("for (OreDictMaterial tRubber : ANY.Rubber.mToThis)"));

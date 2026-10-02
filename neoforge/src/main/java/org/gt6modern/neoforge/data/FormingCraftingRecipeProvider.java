@@ -12,7 +12,6 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import org.gt6modern.core.content.CompleteContentCatalog;
-import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 
 /** Source-owned mould acquisition through the real native crafting manager. */
@@ -142,7 +141,7 @@ public final class FormingCraftingRecipeProvider implements DataProvider {
     private static JsonObject materialIngredient(String form, String material) {
         var value = new JsonObject();
         value.addProperty("type", "neoforge:components");
-        value.addProperty("items", MaterialFormKeys.formItemId(form).toString());
+        value.addProperty("items", "gt6modern:form_" + form);
         var components = new JsonObject();
         components.addProperty("gt6modern:material_id", material);
         value.add("components", components);

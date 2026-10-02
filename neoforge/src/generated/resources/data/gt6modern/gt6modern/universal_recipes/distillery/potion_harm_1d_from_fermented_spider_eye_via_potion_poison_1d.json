@@ -1,1 +1,38 @@
-{"duration_ticks":48,"energy_type":"gt6modern:heat","energy_units_per_tick":16,"fluid_inputs":[{"amount_mb":750,"fluid":"gt6modern:potion_poison_lingering"}],"fluid_outputs":[{"amount_mb":750,"fluid":"gt6modern:potion_damage_lingering"}],"item_inputs":[{"count":1,"selector":{"components":{},"id":"minecraft:fermented_spider_eye","kind":"item"}}],"outputs":[],"recipe_map":"gt6modern:distillery","schema_version":2}
+{
+  "duration_ticks": 48,
+  "energy_type": "gt6modern:heat",
+  "energy_units_per_tick": 16,
+  "flags": {
+    "can_be_buffered": true,
+    "needs_empty_output": false,
+    "no_nbt_checks": false
+  },
+  "fluid_inputs": [
+    {
+      "amount_mb": 750,
+      "fluid": "gt6modern:potion_poison_lingering"
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "amount_mb": 750,
+      "fluid": "gt6modern:potion_damage_lingering"
+    }
+  ],
+  "item_inputs": [
+    {
+      "count": 1,
+      "selector": {
+        "components": {},
+        "id": "minecraft:fermented_spider_eye",
+        "kind": "item"
+      }
+    }
+  ],
+  "output_chances": [],
+  "outputs": [],
+  "recipe_map": "gt6modern:distillery",
+  "schema_version": 2,
+  "selector": 0,
+  "special_value": 0
+}

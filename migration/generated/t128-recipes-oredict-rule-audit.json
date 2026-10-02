@@ -3,7 +3,7 @@
   "batchId": "T128-RCP-SRC-OREDICT",
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "sourcePath": "src/main/java/gregtech/loaders/c/Loader_Recipes_OreDict.java",
-  "sourceFileSha256": "41ae81cf565d8d4d999620b8dbfeaf24163ddd0d70a50efbdd620f453a2b1215",
+  "sourceFileSha256": "b56a2e24bff741edb1b029cccb00bf8ce9b5a7c194110723d20831b7ebef76c5",
   "sourceEntryCount": 74,
   "listenerRuleCount": 16,
   "catalogCallCount": 74,
