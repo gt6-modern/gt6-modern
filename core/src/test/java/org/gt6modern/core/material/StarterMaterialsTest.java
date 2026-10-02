@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.stream.Stream;
-import org.gt6modern.core.material.generated.GeneratedBulkMaterials;
 import org.junit.jupiter.api.Test;
 
 class StarterMaterialsTest {
