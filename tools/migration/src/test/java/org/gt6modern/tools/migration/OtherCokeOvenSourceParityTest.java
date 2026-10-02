@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.fluid.CompleteFluidCatalog;
 import org.gt6modern.core.recipe.RecipeFlags;
@@ -174,7 +175,7 @@ class OtherCokeOvenSourceParityTest {
                 assertTrue(material != null && material.startsWith("\"gt6modern:") && material.endsWith("\""),
                     recipe.id().toString());
                 return new Item(material.substring("\"gt6modern:".length(), material.length() - 1),
-                    stack.itemId().path().substring("form_".length()), stack.itemCount());
+                    MaterialFormKeys.formPathOf(stack.itemId().path()), stack.itemCount());
             }).toList());
     }
 

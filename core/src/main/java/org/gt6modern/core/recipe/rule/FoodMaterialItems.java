@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import org.gt6modern.core.content.CompleteContentCatalog;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeItemSelector;
@@ -30,7 +31,7 @@ public final class FoodMaterialItems {
         String contentForm = org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(form);
         if (!CONTENT.supports(material, contentForm)) return Optional.empty();
         var identity = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
-        return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + contentForm), count,
+        return Optional.of(new RecipeItemStack(MaterialFormKeys.formItemId(contentForm), count,
             Set.of(), identity, new RecipeComponentPatch(identity, Set.of()), Optional.empty()));
     }
 

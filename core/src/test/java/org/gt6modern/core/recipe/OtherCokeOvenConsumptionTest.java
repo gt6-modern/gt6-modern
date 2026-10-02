@@ -21,6 +21,7 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.generated.GeneratedReviewedGeneralizedRecipes;
 import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 import org.gt6modern.core.recipe.rule.OtherCokeOvenRuleDefinitions;
+import org.gt6modern.core.content.MaterialFormKeys;
 import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
@@ -163,7 +164,7 @@ class OtherCokeOvenConsumptionTest {
             String material = output.components().get(MATERIAL);
             assertTrue(material != null && material.startsWith("\"gt6modern:") && material.endsWith("\""));
             return material.substring("\"gt6modern:".length(), material.length() - 1) + "/"
-                + output.itemId().path().substring("form_".length()) + ":" + output.itemCount();
+                + MaterialFormKeys.formPathOf(output.itemId().path()) + ":" + output.itemCount();
         }).toList();
     }
 
