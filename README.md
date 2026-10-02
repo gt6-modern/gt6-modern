@@ -12,7 +12,8 @@ repository uses a modern architecture instead of compiling the 1.7.10 source.
 
 The set of GT6 content that exists in the repository changes with each
 completed task; the current task status and milestones are tracked in
-`docs/PORTING_PLAN.md` rather than snapshotted here.
+[the current claim board](docs/COORDINATION/CLAIMS.md#current-delivery-board) and
+[delivery plan](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md).
 
 ## Build
 
@@ -53,9 +54,13 @@ modern Gradle build.
 
 ## Execution plan
 
-Work proceeds one task at a time according to `docs/PORTING_PLAN.md` and
-`AGENTS.md`. Do not begin the next task until the active task has met every
-acceptance criterion and its completion report is finished.
+Read `AGENTS.md`, then the [active delivery plan](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md)
+and [current claim board](docs/COORDINATION/CLAIMS.md#current-delivery-board).
+Work is grouped into B00–B11 (base content), B12 (optional compatibility), and
+B13 (release hardening), with at most three ACTIVE implementation packages.
+Claim an existing package row before coding; preserve valid in-flight owners.
+Historical plans and claim tables are archived and do not authorize new tasks.
+The retained behavioral scope is documented in `docs/PORTING_PLAN.md`.
 
 Localization is an architectural foundation. See `docs/topics/LOCALIZATION.md`.
 
@@ -64,10 +69,11 @@ The development-only legacy localization importer lives in
 separate standard resource pack plus an audit report; third-party translations
 are not bundled in the base mod.
 Localization and the pure-core domain catalogs are foundational early tasks;
-their current scope and status are defined in `docs/PORTING_PLAN.md`. Legacy
-and community translation import remains a separate later task. What each
-completed phase delivered is recorded in that plan and the task reports, not
-as time-stamped counts here.
+their existing implementations and translation importer are retained. Remaining
+shared text and presentation work belongs to B10; each delivery package owns
+its own new player-visible text. Use the active delivery plan for scope and
+the current claim board for status, without creating a separate translation
+task. Historical phase evidence remains in `docs/PORTING_PLAN.md` and reports.
 
 ## License and provenance
 

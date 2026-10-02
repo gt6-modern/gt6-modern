@@ -1,5 +1,17 @@
 # GT6 Modern — Codex Execution Plan
 
+> **Current execution plan — 2026-10-03:** use
+> [PROJECT-DELIVERY-2026-10-03.md](PLANS/PROJECT-DELIVERY-2026-10-03.md)
+> for package boundaries, dependencies and acceptance: B00–B11 are twelve base
+> packages, B12 is optional compatibility, and B13 is release hardening.
+> New claims belong only in the current board at the top of
+> [CLAIMS.md](COORDINATION/CLAIMS.md), with at most three ACTIVE implementation
+> packages. Preserve and reconcile existing in-flight ownership before new
+> claims. The task descriptions below retain behavioral requirements and
+> historical evidence; they do not authorize new T/P12 micro-slice claims.
+> The old forty-package count, 32–50 sizing rule and 3/5/10-task batches are
+> superseded. Historical status/count/date statements are not current progress.
+
 ## 0. Mission
 
 Create a modern, maintainable GregTech 6 behavioral port for:
@@ -1310,18 +1322,21 @@ boundary.
 
 This phase is essential for scale.
 
-The Owner-approved 2026-09-08 execution amendment in
-`docs/PLANS/SURVIVAL-M1-2026-09-08.md` supersedes the older three-active limit
-and first-wave-only sequencing below, without changing the forty-package
-scope or completion gates. Verified functional checkpoint PRs remain PARTIAL.
+The Owner-approved 2026-10-03 execution plan is
+`docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`. B00–B11 own the remaining base
+content and the T129 exit gate; B12 and B13 own optional compatibility and
+release hardening respectively. T120–T127D retain their historical completion
+boundaries, subject to checking that the claimed behavior still exists on the
+current main branch. Previously merged work is inherited, not reimplemented
+merely because package IDs changed.
 
-As of the 2026-08-31 execution rebaseline, T127E–T129 are implemented only
-through the fixed 40 capability packages in
-`docs/PLANS/PHASE12-capability-packages.md`. T120–T127D retain their completed
-boundaries. Source files, ledger keys, audit slices and sub-agent roles are
-internal checkpoints, not new project tasks. At most three Phase 12 capability
-packages may be active repository-wide; adding or splitting packages must obey
-the fixed plan's 32–50 total and net-non-growth rule.
+`PHASE12-capability-packages.md`, `SURVIVAL-M1-2026-09-08.md` and
+`TEN-TASKS-2026-09-08.md` are historical plans. Their forty-package denominator,
+32–50 sizing restriction and earlier parallel batches no longer govern new
+claims. Use the current CLAIMS board, with at most three ACTIVE implementation
+packages. Preserve existing in-flight owners and reconcile overlapping work
+before opening a new claim. Source files, ledger keys, audit slices and
+sub-agent roles are internal checkpoints, not additional project tasks.
 
 ## T120 — Legacy content inventory generator
 
@@ -1579,12 +1594,14 @@ after T127D is 2,520 terminal entries, 1,344 partial entries and 25,255
 `UNREVIEWED` entries. Material/form/fluid plus shared energy/transport/cover
 closure is visible but does not count as Phase 12 completion.
 
-The live `main` snapshot at the 2026-08-31 capability rebaseline is 4,180
+The historical `main` snapshot at the 2026-08-31 capability rebaseline was 4,180
 terminal, 2,999 partially migrated, 21,940 unreviewed and 24,939 pending out of
 29,119 entries. Assets (20,139) and recipes (3,169) account for 93.5% of the
-pending surface. These are evidence rows, not 24,939 tasks: they must be closed
-by the owning E/F/G/H runtime or presentation capability and consolidated by
-P12-R02/R03. A resolution-only micro-batch may not replace missing behavior.
+pending surface in that snapshot. These were evidence rows, not 24,939 tasks.
+Current closure belongs to the corresponding B packages, with global aggregate
+generation temporarily owned by B00 and explicitly handed over to B11. Use the
+current plan and main evidence for today's counts. A resolution-only
+micro-batch may not replace missing behavior.
 
 ## T129 — Phase 12 full-content exit gate
 
@@ -1623,7 +1640,8 @@ AE2 or other integrations only after base material/recipe/transport APIs are sta
 
 ## T133+ — Additional compat
 
-One mod per task.
+Historical per-mod breakdown, now owned by B12. Select and record optional
+integrations within B12; do not create additional project claims per mod.
 
 ---
 
@@ -1730,43 +1748,32 @@ Release gates T140–T145 satisfied.
 
 # 5. Task sizing rule for Codex
 
-A task should ideally change one coherent behavior and remain reviewable.
+The delivery package is the unit of ownership and completion. Use the B00–B13
+boundaries in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`; B00–B11 are the
+twelve base packages. There is no 32–50 package-count requirement. Each package
+has one accountable owner in the current CLAIMS board, a defined dependency
+boundary and full runtime/presentation acceptance criteria. At most three
+implementation packages may be ACTIVE. Existing in-flight claims retain their
+owners while being mapped and reconciled; rebaselining is not a takeover.
 
-For Phase 12 after 2026-08-31, the project-level task is a fixed `P12-*`
-capability package, not an arbitrary review slice. Internal commits and agent
-briefs may stay small, but they do not create new CLAIMS rows or one PR each.
-One capability package has one owner, one final branch, one Ready PR and one
-runtime/presentation acceptance boundary. Ten agents may support two or three
-active packages through implementation, legacy inspection, tests and review;
-they do not imply ten new project tasks.
+Keep the logic, platform wiring, recipes, networking, UI, assets/localization,
+persistence and tests required for one working capability in that package.
+Their coexistence is not a reason to create separate project tasks. Shared
+contracts and shared-file writes must have an agreed owner and integration
+order before dependent implementation proceeds.
 
-Split a task if:
-- it touches unrelated subsystems;
-- it requires more than one new architectural abstraction;
-- acceptance cannot be expressed precisely;
-- it combines logic + networking + rendering + bulk content;
-- Codex begins making broad speculative changes.
+Use reviewable functional-stage PRs when a package is too large for one review.
+Each stage must have a real behavior boundary, identify its remaining package
+scope and pass the applicable checks and independent review. It does not create
+a second claim or mark the whole package complete. The package closes only
+after its full acceptance boundary has been independently reviewed, merged
+and verified on main. Do not force an entire package into one oversized PR.
 
-Do not split a Phase 12 capability package solely because:
-- a ledger category contains many keys;
-- a source file or line range is convenient to audit separately;
-- a batch can be divided evenly among agents;
-- a partial audit would otherwise need to remain `UNREVIEWED`;
-- a separate PR would make local review easier.
-
-Any Phase 12 package split must first update the fixed capability plan, keep the
-total between 32 and 50, give both resulting packages independent runtime or
-presentation acceptance, and merge an equal or larger obsolete boundary so the
-project task count does not grow.
-
-Good:
-- “Implement T031 recipe matching.”
-
-Bad:
-- “Port GT6 machines.”
-
-Very bad:
-- “Make GT6 work on 1.21.1.”
+Do not create project tasks solely for a file, ledger key range, audit batch,
+test-only slice, agent role or an even division of work. Necessary supporting
+checks and fixes stay with the responsible package. If a genuinely separate
+delivery boundary is discovered, update the current plan and old-to-new mapping
+before claiming it; do not revive historical T/P12 micro-slices.
 
 ---
 
@@ -1785,15 +1792,18 @@ Before moving to the next task, the human reviewer should check:
 9. Did it introduce hard-coded player-visible strings or language-dependent IDs?
 10. Do new player-visible strings have translation keys and `en_us` coverage?
 11. Did it introduce future-system abstractions prematurely?
-12. Is the next task still small and well-defined?
+12. Does the next claim use a defined current delivery package without fragmenting its required behavior?
 
 If any answer is bad, fix the current task before advancing.
 
 ---
 
-# 7. First eleven Codex sessions
+# 7. Historical bootstrap sequence
 
-Use this sequence exactly at the start:
+The following records the original project bootstrap order. It is not a
+current claim queue; do not restart these sessions or claim T IDs. Use B00–B13
+and the current CLAIMS board for remaining work, inheriting verified existing
+implementation.
 
 1. `T000` modern workspace
 2. `T001` legacy reference
@@ -1807,9 +1817,9 @@ Use this sequence exactly at the start:
 10. `T013` form/prefix model
 11. `T014` amount/stack semantics
 
-Then continue to T020–T025.
-
-Do not skip directly to machines.
+The original sequence then continued to T020–T025 before machines. Current
+execution follows the delivery plan's dependencies instead of replaying this
+historical sequence.
 
 ---
 

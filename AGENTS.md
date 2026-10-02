@@ -26,13 +26,38 @@ Pin the exact NeoForge/Gradle dependency versions chosen during T000 and record 
 
 When sources disagree, use this order:
 
-1. The active task's acceptance criteria in `docs/PORTING_PLAN.md`.
+1. The active delivery package's scope and acceptance criteria in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`, with the retained behavioral requirements in `docs/PORTING_PLAN.md`.
 2. Explicit decisions already recorded in `docs/DECISIONS.md`.
 3. Verified behavior of the pinned GT6 legacy source.
 4. Current NeoForge 1.21.1 APIs and official documentation.
 5. A new assumption, only when unavoidable; record it in `docs/DECISIONS.md`.
 
 Do not guess legacy behavior when the source can be inspected.
+
+## Current task and claim entry point
+
+The Owner-approved plan effective 2026-10-03 is
+[`docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md):
+**B00–B11** are the twelve base-content delivery packages, **B12** is optional
+compatibility, and **B13** is release hardening. Claim work only in the current
+board at the top of [`docs/COORDINATION/CLAIMS.md`](docs/COORDINATION/CLAIMS.md).
+
+The old forty `P12-*` packages, 32–50 package-count rule, 3/5/10-task batches,
+and micro-slices are historical evidence, not additional claimable tasks.
+At most **three implementation packages may be ACTIVE** repository-wide.
+Check existing owners, worktrees, branches, PRs and shared-file ownership before
+claiming. Existing in-flight work is preserved and mapped to its new package;
+do not cancel it, take over another owner's work, or create a duplicate claim.
+If migration leaves more than three packages actively being implemented,
+coordinate the existing work and open no additional implementation package
+until capacity is available.
+
+A package includes its own recipes, UI, assets/text, persistence and tests.
+Reviewable functional-stage PRs are allowed within the package; a file, ledger
+key, audit slice or test-only slice is not a new delivery task. Stage delivery
+does not complete the package: its full acceptance boundary must be independently
+reviewed, merged and verified on `main` before closure. Code PR and independent
+review requirements below remain in force.
 
 ## Architecture boundary
 
@@ -102,7 +127,7 @@ If the skill is not installed or cannot be loaded, state that briefly and apply 
 For every task:
 
 1. Read this `AGENTS.md`.
-2. Read the active task in `docs/PORTING_PLAN.md`.
+2. Read the active package in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`, the current claim board in `docs/COORDINATION/CLAIMS.md`, and its retained behavioral requirements in `docs/PORTING_PLAN.md`.
 3. Read relevant parts of:
    - `docs/topics/ARCHITECTURE.md`
    - `docs/LEGACY_MAPPING.md`
@@ -277,7 +302,7 @@ placeholders. Keep each imported path traceable in `docs/topics/ASSET_PROVENANCE
 At the end of every task, report exactly these sections:
 
 ### Task
-`Txxx — name`
+`Bxx — name` (include mapped historical `Txxx`/`P12-*` references where relevant)
 
 ### Changed
 Files/modules and the behavior implemented.
@@ -304,3 +329,4 @@ Only unresolved items relevant to the completed task.
 Name the next task from the plan, but **do not implement it**.
 
 Then stop.
+

@@ -2,21 +2,22 @@
 
 入口顺序（新会话/新 agent 必读）：
 
-1. 根目录 `AGENTS.md` — 工作方法与边界（最高优先）
-2. [`PORTING_PLAN.md`](PORTING_PLAN.md) — 任务计划与进度（内嵌已完成边界）
-3. [`DECISIONS.md`](DECISIONS.md) — 全部决策记录 D001–D0xx（线性追加，含 Correction 段）
-4. [`LEGACY_MAPPING.md`](LEGACY_MAPPING.md) / [`PARITY_MATRIX.md`](PARITY_MATRIX.md) — 旧符号分类 / 相等性状态
-5. [`LEGACY_REFERENCE.md`](LEGACY_REFERENCE.md) — 固定旧版参考的初始化与只读规则
-6. [`../HANDOFF.md`](../HANDOFF.md) — 会话交接（最新状态）
+1. 根目录 [AGENTS.md](../AGENTS.md) — 工作方法与边界。
+2. [当前交付计划](PLANS/PROJECT-DELIVERY-2026-10-03.md) — B00–B13 的职责、依赖和验收。
+3. [CLAIMS 当前看板](COORDINATION/CLAIMS.md#current-delivery-board) — 唯一实时认领、owner 与分支记录。
+4. [HANDOFF](../HANDOFF.md) — 当前基线与下一步；[重基线报告](reports/PROJECT-REBASELINE-2026-10-03.md) — 旧包/历史认领/Issue 全量映射。
+5. [PORTING_PLAN](PORTING_PLAN.md) — 保留的项目目标、里程碑和行为要求；[DECISIONS](DECISIONS.md) — 决策记录及 Correction。
+6. [LEGACY_MAPPING](LEGACY_MAPPING.md) / [PARITY_MATRIX](PARITY_MATRIX.md) / [LEGACY_REFERENCE](LEGACY_REFERENCE.md) — 旧符号、证据状态与固定参考规则。
 
 ## 目录结构
 
 | 目录 | 内容 | 时效规则 |
-|---|---|---|
-| `WORKFLOW/` | 多角色 agent 工作流（循环框架/规范/角色模板） | 活文档，随流程改进迭代 |
-| `PLANS/` | 各 T 任务的实施计划；Phase 12 新认领以 [`PHASE12-capability-packages.md`](PLANS/PHASE12-capability-packages.md) 的固定 40 个能力包为准 | 随任务冻结；能力包变更须保持 32–50 且净不增长 |
-| `reports/` | 冻结的历史报告：T127A–T127F 各批报告、勘察、阶段审计、世界生成 QA 报告 | **写完即冻结**；数字冲突时以最新日期的报告 + `DECISIONS.md` Correction 段为准 |
-| `topics/` | 主题参考：架构、能源模型、世界生成模型、本地化、网络、运输图等 | 活文档，随内容演进 |
+| --- | --- | --- |
+| `WORKFLOW/` | 执行循环、代码规范与角色模板 | 当前工作流，与 Bxx 计划和看板一致 |
+| `PLANS/` | 当前正式交付计划与旧路径停用通知 | 只有 PROJECT-DELIVERY-2026-10-03.md 定义当前任务；旧计划全文在 `PLANS/archive/`，不可认领 |
+| `COORDINATION/` | 唯一当前看板与协作入口 | 只更新 CLAIMS 的既有 B00–B13 行；旧看板和手册在 `COORDINATION/archive/` |
+| `reports/` | 冻结的来源核对、阶段交付与验收证据 | 以报告明确的提交/环境理解，不把历史结果当作当前 main 验收；旧交接在 `reports/archive/` |
+| `topics/` | 架构、能源、世界生成、本地化、网络等主题参考 | 保留领域知识，不从主题文档另建项目认领 |
 
 ## topics/ 速查
 
@@ -24,3 +25,4 @@
 - 架构与模型：`topics/ARCHITECTURE.md`、`topics/DOMAIN_MODEL.md`、`topics/ENERGY_MODEL.md`、`topics/WORLDGEN_MODEL.md`、`topics/TRANSPORT_GRAPH.md`、`topics/FLUID_CATALOG.md`
 - 平台专题：`topics/LOCALIZATION.md`、`topics/TRANSLATING.md`、`topics/NETWORKING.md`、`topics/MULTIPLAYER_HARDENING.md`、`topics/ITEM_STATE.md`、`topics/ASSET_PROVENANCE.md`、`topics/COMPATIBILITY.md`
 - 纵切片记录（冻结快照性质）：`topics/STEAM_SLICE.md`、`topics/BRONZE_FLUID_PIPE.md`、`topics/BRASS_ITEM_PIPE.md`、`topics/STARTER_RECIPES.md`、`topics/FLUID_RECIPES.md`、`topics/MACHINE_VISUALS.md`、`topics/STATIC_MATERIAL_TEXTURES.md`、`topics/UI_COMPONENT_AUDIT.md`、`topics/SIDE_ATTACHMENTS.md`、`topics/BULK_MIGRATION.md`、`topics/WORLDGEN_QA.md`、`topics/CODEX_TASK_PROMPT.md`
+

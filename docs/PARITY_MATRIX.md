@@ -1,5 +1,27 @@
 # GT6 Modern Parity Matrix
 
+## Current baseline correction — 2026-10-03
+
+Current task scope and acceptance come from the [delivery plan](PLANS/PROJECT-DELIVERY-2026-10-03.md)
+and [claim board](COORDINATION/CLAIMS.md#current-delivery-board). Historical rows below retain their
+stated test evidence; TESTED is not a blanket assertion that the current combined main or a complete Bxx package has passed.
+The following source-tree findings at `241aecc6d05ded784e83f284af6685cfa7e27ed8` override incompatible older completion claims.
+This documentation update did not run Gradle or runtime acceptance.
+
+| Area | Current evidence / remaining work | Package |
+| --- | --- | --- |
+| Machine catalog and energy endpoints | 1,354 definitions remain after the prior 1,390; 36 tier definitions and eight dedicated E06 platform classes are missing. Restore generators, outputs and dispatch with evidence. | B00 recovery, then B03 full behavior |
+| Machine covers and form conversion | PolicyGated handler classes and CatalogFormVocabulary are missing; actual stack conversion/matching/roundtrip still needs closure. | B00 recovery/contracts, B04 behavior |
+| Materials/forms | Current tracked catalog has 452 forms and 78,682 variants; normalized starter forms are present. Missing-form premises in #365/#366 are not established. | B00 contract, consuming packages |
+| Nuclear and multiblocks | 49 nuclear catalog identities do not supply reactor physics; the current explicit multiblock structures do not cover the full industrial family. | B08 / B07 |
+| New G08 content | Preserve the newly merged bee/exploration content; close or explicitly adjudicate documented DungeonGT omissions and representative substitutions. | B06 / B09 |
+| Public presentation | Imported H02 assets do not prove runtime model consumption; Juicer installer wiring is already present and should not be reimplemented. | B10 public assets, B02 own display |
+| Whole-product acceptance | No fresh combined-version acceptance was performed by this audit. Re-establish the failure baseline, then meet the same-candidate integration/release gates. | B00 / B11 / B13 |
+
+See the [full evidence and historical mapping](reports/PROJECT-REBASELINE-2026-10-03.md).
+
+## Historical subsystem evidence
+
 Statuses:
 
 - `NOT_STARTED`
@@ -56,7 +78,7 @@ Statuses:
 | GT6 energy vocabulary | `VERIFIED_AGAINST_GT6` | M4+ | T052/D024: Steam/KU/RU/HU/EU meanings, signs, packet fields, side rules, losses and users are pinned in ENERGY_MODEL.md without FE collapse |
 | KU energy family | `TESTED` | M4 | T052/T053/D024/D025: signed push/pull packets, whole-packet capacity, 16/32/64 Crusher window, persistence and custom sided platform capability tested |
 | Other GT6 energy families | `TESTED` | M4→M6 | T127D/D073: EU, RU and HU now have distinct native catalog identities, signed/size-irrelevant packet rules, whole-packet receivers, schema-1 snapshots and a custom NeoForge packet capability; concrete machine producers/consumers and world damage belong to T127E |
-| Complete machine catalog | `TESTED` | M6 | T127E/D075: 1,354 live machine variants across 26 behavior families are generated, registered as catalog world blocks sharing per-family BlockEntityTypes, and resolved to terminal T128 states; energy-family shells tick with conservation and overflow accounting; machine blockstates/models/loot are catalog-driven (13,661 generated resources) |
+| Complete machine catalog | `PLATFORM_PORT` | M6 | **2026-10-03 correction:** current 1,354 is a regression from 1,390, not complete; B00 must recover the missing 36 definitions and energy dispatch. Earlier evidence follows: T127E/D075: 1,354 live machine variants across 26 behavior families are generated, registered as catalog world blocks sharing per-family BlockEntityTypes, and resolved to terminal T128 states; energy-family shells tick with conservation and overflow accounting; machine blockstates/models/loot are catalog-driven (13,661 generated resources) |
 | Basic-processing shared runtime | `TESTED` | M6 | P12-E03/D129: all 247 `basic_processing` rows use one real consumer for both recipe indexes with all item/fluid inputs, fluid selector state, template presence, chance buffering, normal or parallel-duration batches, exact family-aware native energy, output blocking, 12+12 item slots, 6+9 tanks and schema-2 outer/nested persistence. All 124 loaded fluid-only rows join 26 compatible catalog machines after correcting 11 provisional D080 family bindings; recipe expansion, per-row sides/complete GUI and the P12-E10 multiplayer/chunk exit gate remain open |
 | Measuring Pot fluid containers | `PLATFORM_PORT` | M6 | T127E-MEASURING-POT: the four 1000 L catalog identities (32738/32743/32744/32077) have dedicated top-port-only placed BlockEntities with a persisted adjustable 1..1000 L limit, no-loss lowering, standard held-container interaction and half-height collision; item-form state, rain/source/crop behavior, temperature/proof filters, GUI and recipes remain deferred |
 | Complete fluid storage and transport | `TESTED` | M6 | P12-E07/D080/D119/D133: all 88 `fluid_tank` identities are live as dedicated modern families (40 Cell, 14 wood barrels, 1 plastic barrel, 20 metal barrels, 1 logistics barrel, endpoint 10061, 4 Measuring Pots, 4 Barometer Gas Cylinders, Porcelain Cup, Ceramic Jug and Thermos), alongside the existing pumps 16001–16004 and four real long-distance fluid-pipeline segments. Exact capacities/material proofs, complete FluidStack components, versioned placed/item persistence, attachments, tools, barrel modes/fermentation, drink effects, rain/source interaction and loaded-region route discovery are conservation-tested. Formal generation is stable, the E07 GameTest set is 50/50 GREEN, and real-client evidence covers Cell contents plus endpoint facing on all six sides. Item pipelines, full GUIs, optional-mod hooks and direct 1.7.10 save conversion remain outside this task. |
@@ -94,3 +116,4 @@ Statuses:
 | Broad GT6 feature parity | `NOT_STARTED` | M6→M7 | T127A-T129 must close base content before Phase 13 compatibility and Phase 14 release hardening |
 | P12-E05 Survival M1 Bronze 1102/1202 | `PARTIAL` | M6 | D141: coal/charcoal burning box, actual HU/water boiler, pressure/cooling/calcification/world hazards, player fuel/ignition/buckets and versioned save runtime. Focused unit and accelerated real-level chain tests supplied; final remote gates, process restart and player acceptance remain separate. Other fuels/tools/variants and reviewed visual art remain open. |
 | P12-G03 extraction interaction (small-ore drops + Prospector) | `PARTIAL` | M6 | D147/D148: small-ore carriers (stone/deepslate/gravel/sand/netherrack/endstone families) drop `crushed_<material>` plus the legacy-seeded secondary host dust via the `gt6modern:small_ore_drop` global loot modifier, replacing the D092 temporary self-drop for those carriers (stone-layer small carriers keep D139 self-drop). The legacy gem-tier/`gemLegendary`/`rockGt` selector stays deferred until those forms exist. The Prospector tool ports `ToolCompat.prospectOre/prospectStone` (front scan + seeded trace cube, 10 damage/use) on a standalone item with en/zh messages and a placeholder icon. |
+
