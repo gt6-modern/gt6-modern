@@ -55,8 +55,20 @@ public final class ToolCrucibleColdEnergyGameTests {
         }
         // This is a routing regression through the existing registered producer.
         // Its pre-existing generic fuel/conversion semantics are NOT E05 acceptance.
+        // P12-E06 S4 made the cooler a real EU→CU converter, so the fixture faces
+        // the crucible and receives one legal 32-EU feed packet before the pass.
+        // The cooler sits west of the crucible, so its emission face (FACING) must
+        // point EAST toward the crucible; the EU feed then enters through the
+        // opposite (non-front) face so the doInject gate does not reject it.
         helper.setBlock(relative.west(), BuiltInRegistries.BLOCK.get(
-            ResourceLocation.parse("gt6modern:machine/energy_converter/10161")));
+                ResourceLocation.parse("gt6modern:machine/energy_converter/10161")).defaultBlockState()
+            .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, Direction.EAST));
+        var coolerRear = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            helper.absolutePos(relative.west()), Direction.WEST);
+        if (coolerRear == null || coolerRear.receive(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false).acceptedPackets() != 1) {
+            throw new GameTestAssertException("cooler fixture did not accept its EU feed");
+        }
         helper.startSequence().thenIdle(4).thenExecute(() -> {
             if (heat(helper, pos) >= 0) {
                 throw new GameTestAssertException("real cooler world emission was filtered by the receiver primary type instead of multi-family admission");
