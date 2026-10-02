@@ -25,11 +25,6 @@ class ReviewedContentGeneratorTest {
 
     @Test
     void approvedBatchGenerationIsDeterministicAndComplete() throws IOException {
-        // This test runs the real generator over the repository's reviewed
-        // batches, whose universal-recipe provenance is validated against the
-        // actual pinned legacy source file (UniversalReviewedRecipes join),
-        // so it needs the submodule (issue #309; D129 correction).
-        LegacyReferenceAvailability.assumePresent();
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path batch = root.resolve("migration/reviewed");
 
@@ -76,16 +71,8 @@ class ReviewedContentGeneratorTest {
         // P12-F03: the sixteen generalized Mixer hydration recipes of batch-010;
         // P12-F03 batch-012: the twelve Mixer alkali-hydration recipes;
         // P12-F03 batch-013: the sixteen Mixer Si/Mn hydration + Ca/Mg
-        // carbonation recipes;
-        // P12-F06 batch-021: the reviewed fuel-entries batch.
-        assertEquals(25, manifest.get("batchCount").getAsInt());
-        assertEquals(83, manifest.get("generalizedRecipeCount").getAsInt());
-        assertEquals(120, manifest.get("fuelEntryCount").getAsInt());
-        assertEquals(1, manifest.getAsJsonArray("fuelEntryBatchIds").size());
-        assertEquals(
-            "batch-021-fuels",
-            manifest.getAsJsonArray("fuelEntryBatchIds").get(0).getAsString()
-        );
+        // carbonation recipes.
+        assertEquals(24, manifest.get("batchCount").getAsInt());
         assertEquals(83, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(6, manifest.getAsJsonArray("generalizedRecipeBatchIds").size());
         assertEquals(
@@ -170,7 +157,7 @@ class ReviewedContentGeneratorTest {
         assertEquals(100, translationDiff.get("preservedExistingZhCount").getAsInt());
         assertEquals(0, translationDiff.get("collisionCount").getAsInt());
         assertTrue(first.files().get(
-            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+            "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"tungsten\")"));
         // T127G tasks 4 and 6 (D089/D092): reviewed extraTags grant ORE_FORMS to
         // the nine vein/small-ore bulk metals (silver/lead/neodymium/palladium/
@@ -178,7 +165,7 @@ class ReviewedContentGeneratorTest {
         // required metal triple; W-END (D122) adds platinum for the End
         // small-ore primary family.
         String bulkJava = first.files().get(
-            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+            "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         );
         assertTrue(bulkJava.contains("MaterialTags.ORE_FORMS"));
         assertTrue(bulkJava.contains("MaterialId.gt6Modern(\"silver\"),"));
@@ -213,9 +200,6 @@ class ReviewedContentGeneratorTest {
 
     @Test
     void trackedOutputVerificationRejectsDrift() throws IOException {
-        // Same generator-over-real-batches path as above: the universal-recipe
-        // provenance join reads the pinned legacy source file (issue #309).
-        LegacyReferenceAvailability.assumePresent();
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         Path batch = root.resolve("migration/reviewed");
         var generated = ReviewedContentGenerator.generate(root, batch);
@@ -313,7 +297,7 @@ class ReviewedContentGeneratorTest {
         assertEquals(40, manifest.get("materialCount").getAsInt());
         assertEquals(200, manifest.get("formVariantCount").getAsInt());
         assertTrue(generated.files().get(
-            "core/src/main/java/org/gt6modern/core/material/generated/GeneratedBulkMaterials.java"
+            "core/src/main/java/org/gt6modern/core/material/GeneratedBulkMaterials.java"
         ).contains("MaterialId.gt6Modern(\"test_tungsten\")"));
     }
 
