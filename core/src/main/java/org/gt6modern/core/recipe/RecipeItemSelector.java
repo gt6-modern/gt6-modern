@@ -14,9 +14,16 @@ public sealed interface RecipeItemSelector {
         public CatalogMaterial {
             java.util.Objects.requireNonNull(materialId, "materialId");
             java.util.Objects.requireNonNull(formPath, "formPath");
-            if (!org.gt6modern.core.content.CompleteContentCatalog.loadDefault().supports(materialId, formPath)) {
+            org.gt6modern.core.material.MaterialId catalogMaterial =
+                org.gt6modern.core.content.CatalogMaterialBindings.catalogId(materialId);
+            String catalogForm =
+                org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(formPath);
+            if (!org.gt6modern.core.content.CompleteContentCatalog.loadDefault()
+                    .supports(catalogMaterial, catalogForm)) {
                 throw new IllegalArgumentException("Unavailable material form: " + materialId + "/" + formPath);
             }
+            materialId = catalogMaterial;
+            formPath = catalogForm;
         }
     }
     record Material(MaterialFormVariant variant) implements RecipeItemSelector {

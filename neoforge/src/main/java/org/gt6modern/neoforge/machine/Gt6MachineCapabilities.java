@@ -75,6 +75,23 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.TOOL_SMELTERY.get(), ToolSmelteryBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.AUTO_TOOL.get(), AutoToolBlockEntity::nativeEnergyHandler);
+        // P12-E06 S3: the dedicated battery box BE owns its front-only emission and
+        // battery-slot handlers; the family-wide registration above keeps serving the
+        // remaining battery_box catalog identities (BatteryEU8 etc.).
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::itemHandler);
+        // P12-E06 S4: the dedicated packet-to-packet converter BE owns its family
+        // conversion. The family-wide registration above keeps serving the converter
+        // identities still on the generic shell (steam turbine, liquid motor, electromagnet).
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.ENERGY_CONVERTER.get(), EnergyConverterBlockEntity::nativeEnergyHandler);
+        // P12-E06 S5: the dedicated passive battery BE owns the single-block battery
+        // rows (BatteryEU/AdvEU/LU, Power Cells). The ZPM stays on the generic shell
+        // because the modern family catalog has no QU family yet.
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.PASSIVE_BATTERY.get(), PassiveBatteryBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableBlockEntity::nativeEnergyHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,

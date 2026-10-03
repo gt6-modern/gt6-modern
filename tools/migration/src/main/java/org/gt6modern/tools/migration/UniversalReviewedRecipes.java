@@ -178,10 +178,48 @@ final class UniversalReviewedRecipes {
             entry.add("legacyProvenance", row.get("legacyProvenance").deepCopy());
             provenance.add(entry);
             files.put("neoforge/src/generated/resources/data/" + text(row, "modernId").replace(":", "/gt6modern/universal_recipes/") + ".json",
-                JSON.toJson(resource(row)) + "\n");
+                renderResource(resource(row)));
         }
         files.put("migration/generated/reviewed-universal-provenance.json", JSON.toJson(provenance) + "\n");
         return files;
+    }
+
+    /**
+     * Renders a reviewed resource exactly as NeoForge's DataProvider.saveStable would:
+     * no nulls, two-space indent, no trailing newline, KEY_COMPARATOR key ordering.
+     */
+    static String renderResource(JsonObject resource) {
+        return new GsonBuilder().disableHtmlEscaping().setPrettyPrinting().create()
+            .toJson(sortForSave(resource));
+    }
+
+    /** Sorts object keys with DataProvider.KEY_COMPARATOR priorities then lexicographic order. */
+    private static JsonElement sortForSave(JsonElement value) {
+        if (value.isJsonObject()) {
+            var result = new JsonObject();
+            value.getAsJsonObject().entrySet().stream()
+                .sorted((left, right) -> {
+                    int byPriority = Integer.compare(priority(left.getKey()), priority(right.getKey()));
+                    return byPriority != 0 ? byPriority : left.getKey().compareTo(right.getKey());
+                })
+                .forEach(entry -> result.add(entry.getKey(), sortForSave(entry.getValue())));
+            return result;
+        }
+        if (value.isJsonArray()) {
+            var result = new JsonArray();
+            value.getAsJsonArray().forEach(item -> result.add(sortForSave(item)));
+            return result;
+        }
+        return value;
+    }
+
+    private static int priority(String key) {
+        return switch (key) {
+            case "neoforge:conditions" -> -1;
+            case "type" -> 0;
+            case "parent" -> 1;
+            default -> 2;
+        };
     }
 
     private static String recipe(JsonObject row) {
@@ -246,35 +284,110 @@ final class UniversalReviewedRecipes {
         return list(array(row, key), value -> "new FluidVolume(FluidId.parse(" + quote(id(value.getAsJsonObject(), "fluid"))
             + "), " + number(value.getAsJsonObject(), "amountMb") + "L)");
     }
+    /**
+     * Projects a reviewed row into the runtime JSON shape, mirroring
+     * UniversalProcessingRecipeJson.encode for every serializer-owned field.
+     */
     private static JsonObject resource(JsonObject row) {
         var result = new JsonObject();
         result.addProperty("schema_version", 2);
-        if (row.has("selector")) result.add("selector", row.get("selector").deepCopy());
-        for (var mapping : Map.of("recipeMap", "recipe_map", "itemInputs", "item_inputs", "outputs", "outputs",
-            "outputChances", "output_chances", "fluidInputs", "fluid_inputs", "fluidOutputs", "fluid_outputs",
-            "durationTicks", "duration_ticks", "energyType", "energy_type", "energyUnitsPerTick", "energy_units_per_tick",
-            "specialValue", "special_value").entrySet()) {
-            if (row.has(mapping.getKey())) result.add(mapping.getValue(), row.get(mapping.getKey()).deepCopy());
+        result.addProperty("recipe_map", text(row, "recipeMap"));
+        var inputs = new JsonArray();
+        for (var value : array(row, "itemInputs")) {
+            var input = value.getAsJsonObject();
+            var projected = new JsonObject();
+            projected.add("selector", selectorResource(input.getAsJsonObject("selector")));
+            projected.addProperty("count", number(input, "count"));
+            if (flag(input, "returnContainer", false)) projected.addProperty("return_container", true);
+            inputs.add(projected);
         }
-        for (var input : array(result, "item_inputs")) {
-            rename(input.getAsJsonObject(), "returnContainer", "return_container");
-            rename(input.getAsJsonObject().getAsJsonObject("selector"), "legacyNbt", "legacy_nbt");
+        result.add("item_inputs", inputs);
+        var outputs = new JsonArray();
+        for (var value : array(row, "outputs")) {
+            var output = value.getAsJsonObject();
+            var projected = new JsonObject();
+            projected.addProperty("item", id(output, "item"));
+            projected.addProperty("count", number(output, "count"));
+            projected.add("components", output.has("components")
+                ? output.getAsJsonObject("components").deepCopy() : new JsonObject());
+            var removed = new JsonArray();
+            new java.util.TreeSet<>(array(output, "removedComponents").asList().stream()
+                .map(JsonElement::getAsString).toList()).forEach(removed::add);
+            projected.add("removed_components", removed);
+            if (output.has("materialForm")) {
+                var hint = new JsonObject();
+                var form = output.getAsJsonObject("materialForm");
+                hint.addProperty("material", id(form, "material"));
+                hint.addProperty("form", id(form, "form"));
+                projected.add("material_form", hint);
+            }
+            outputs.add(projected);
         }
-        for (var output : array(result, "outputs")) {
-            rename(output.getAsJsonObject(), "removedComponents", "removed_components");
-            rename(output.getAsJsonObject(), "materialForm", "material_form");
+        result.add("outputs", outputs);
+        var chances = new JsonArray();
+        for (int index = 0; index < array(row, "outputs").size(); index++) {
+            if (row.has("outputChances")) {
+                chances.add(array(row, "outputChances").get(index).getAsBigDecimal().intValueExact());
+            } else {
+                chances.add(10000);
+            }
         }
-        for (String side : List.of("fluid_inputs", "fluid_outputs")) {
-            for (var volume : array(result, side)) rename(volume.getAsJsonObject(), "amountMb", "amount_mb");
+        result.add("output_chances", chances);
+        result.add("fluid_inputs", fluidResource(row, "fluidInputs"));
+        result.add("fluid_outputs", fluidResource(row, "fluidOutputs"));
+        result.addProperty("duration_ticks", number(row, "durationTicks"));
+        result.addProperty("energy_type", id(row, "energyType"));
+        result.addProperty("energy_units_per_tick", number(row, "energyUnitsPerTick"));
+        result.addProperty("special_value", row.has("specialValue") ? number(row, "specialValue") : 0);
+        result.addProperty("selector", row.has("selector") ? number(row, "selector") : 0);
+        var flags = row.has("flags") ? row.getAsJsonObject("flags") : new JsonObject();
+        var projectedFlags = new JsonObject();
+        projectedFlags.addProperty("needs_empty_output", flag(flags, "needsEmptyOutput", false));
+        projectedFlags.addProperty("no_nbt_checks", flag(flags, "noNBTChecks", false));
+        projectedFlags.addProperty("can_be_buffered", flag(flags, "canBeBuffered", true));
+        result.add("flags", projectedFlags);
+        return result;
+    }
+
+    private static JsonObject selectorResource(JsonObject selector) {
+        var projected = new JsonObject();
+        String kind = text(selector, "kind");
+        projected.addProperty("kind", kind);
+        switch (kind) {
+            case "empty_slot" -> {
+            }
+            case "catalog_material" -> {
+                var material = org.gt6modern.core.material.MaterialId.parse(id(selector, "material"));
+                projected.addProperty("material", org.gt6modern.core.content.CatalogMaterialBindings
+                    .catalogId(material).toString());
+                projected.addProperty("form", org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(
+                    text(selector, selector.has("formPath") ? "formPath" : "form")));
+            }
+            case "material" -> {
+                projected.addProperty("material", id(selector, "material"));
+                projected.addProperty("form", id(selector, "form"));
+            }
+            case "item", "tag" -> {
+                projected.addProperty("id", id(selector, "id"));
+                projected.add("components", selector.has("components")
+                    ? selector.getAsJsonObject("components").deepCopy() : new JsonObject());
+                if (selector.has("legacyNbt")) projected.add("legacy_nbt", selector.get("legacyNbt").deepCopy());
+            }
+            default -> throw new IllegalArgumentException("Unknown selector kind");
         }
-        if (row.has("flags")) {
-            var flags = row.getAsJsonObject("flags").deepCopy();
-            rename(flags, "needsEmptyOutput", "needs_empty_output");
-            rename(flags, "noNBTChecks", "no_nbt_checks");
-            rename(flags, "canBeBuffered", "can_be_buffered");
-            result.add("flags", flags);
+        return projected;
+    }
+
+    private static JsonArray fluidResource(JsonObject row, String key) {
+        var result = new JsonArray();
+        for (var value : array(row, key)) {
+            var volume = value.getAsJsonObject();
+            var projected = new JsonObject();
+            projected.addProperty("fluid", id(volume, "fluid"));
+            projected.addProperty("amount_mb", number(volume, "amountMb"));
+            result.add(projected);
         }
-        return canonical(result).getAsJsonObject();
+        return result;
     }
     private static void rename(JsonObject value, String oldKey, String newKey) {
         if (value.has(oldKey)) value.add(newKey, value.remove(oldKey));

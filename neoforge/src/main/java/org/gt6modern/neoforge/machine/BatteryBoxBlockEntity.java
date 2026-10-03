@@ -1,0 +1,403 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.EnergyReception;
+import org.gt6modern.core.energy.EnergyTypeId;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.BatteryBoxEnergyLogic;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
+
+/**
+ * P12-E06 S3: world endpoint for the legacy battery box
+ * ({@code TileEntityBase10EnergyBatBox} + {@code MultiTileEntityBatteryBox[Large]}).
+ *
+ * <p>Legacy semantics carried over (pinned 3703e403): every non-front side accepts
+ * EU packets through {@code doInject} — reception is zero while no chargeable
+ * battery exists ({@code mReceivablePower <= 0}), clamped by the buffer ceiling
+ * {@code mInput * 320 * invsize()}, shrunk toward the per-tick receivable budget
+ * {@code mChargeableCount * mInput * 2}, and an over-voltage packet
+ * ({@code size > mInput * 2}) destroys the machine. The per-second battery scan
+ * (bands via {@link BatteryBoxEnergyLogic}) drains batteries into the buffer at
+ * bands 0-1 (40x / 20x output packets) and recharges them at bands 6-7 (20x / 40x
+ * input packets). Every tick an active box ({@code mEnergy >= mOutput}) pushes
+ * {@code mode == 0 ? batteryCount : min(mode, batteryCount)} whole output packets
+ * to the front neighbour; battery and chargeable counts are re-derived each tick.
+ * The catalog carries {@code input = output = V[tier]} from the legacy voltage
+ * table and {@code invsize} 4 (small) / 16 (large); the buffer has no additional
+ * capacity beyond the legacy ceiling above.</p>
+ *
+ * <p>P12-E06 S6: the crystal chargers ({@code MultiTileEntityCrystalCharger[Large]},
+ * legacy 10130-10149) are pure texture subclasses of the same
+ * {@code TileEntityBase10EnergyBatBox} (Loader L969-972, {@code NBT_INPUT = NBT_OUTPUT = V[i]},
+ * {@code NBT_ENERGY_EMITTED = LU}, {@code NBT_INV_SIZE} 4/16), so they share this block
+ * entity. Because the legacy base falls back {@code mEnergyType} to the emitted type when
+ * no {@code NBT_ENERGY_ACCEPTED} is given (TileEntityBase10EnergyBatBox L67-68), the
+ * chargers exchange light packets on every side while the battery boxes exchange
+ * electricity; the packet family is derived from the legacy id range.</p>
+ */
+public final class BatteryBoxBlockEntity extends BlockEntity {
+    private static final String DATA = "gt6modern_battery_box";
+
+    private final MachineCatalogEntry entry;
+    private final long input;
+    private final long output;
+    private final EnergyTypeId packetType;
+    private final int inventorySize;
+    private final long bufferMax;
+    private final ItemStack[] slots;
+    private long energy;
+    private int mode;
+    private boolean stopped;
+    /** Legacy mReceivablePower: per-tick reception budget, re-derived at each tick end. */
+    private long receivableBudget;
+    private long totalEmittedUnits;
+
+    public BatteryBoxBlockEntity(BlockPos pos, BlockState blockState) {
+        super(Gt6BlockEntities.BATTERY_BOX.get(), pos, blockState);
+        entry = ((BatteryBoxBlock) blockState.getBlock()).entry();
+        int tier = voltageTier(entry.legacyId());
+        if (tier < 0) {
+            throw new IllegalArgumentException("not a legacy battery box id: " + entry.legacyId());
+        }
+        input = LegacyVoltages.V[tier];
+        output = LegacyVoltages.V[tier];
+        // Legacy NBT_ENERGY_ACCEPTED falls back to the NBT_ENERGY_EMITTED value when
+        // absent (TileEntityBase10EnergyBatBox L67-68): the crystal chargers register
+        // only NBT_ENERGY_EMITTED = LU, so they exchange light packets end to end.
+        packetType = entry.legacyId() >= 10130 && entry.legacyId() < 10150
+            ? StarterEnergyTypes.LIGHT : StarterEnergyTypes.ELECTRICITY;
+        // Legacy NBT_INV_SIZE: 10090-10099 and 10140-10149 are the 16-slot large variants.
+        inventorySize = (entry.legacyId() >= 10090 && entry.legacyId() < 10100)
+            || (entry.legacyId() >= 10140 && entry.legacyId() < 10150) ? 16 : 4;
+        bufferMax = input * 320 * inventorySize;
+        slots = new ItemStack[inventorySize];
+        Arrays.fill(slots, ItemStack.EMPTY);
+    }
+
+    /**
+     * Legacy Loader_MultiTileEntities L894: battery tiers 0-9 from 10080 (small) and
+     * 10090 (large); L969-972: crystal charger tiers 0-9 from 10130 (small) and 10140
+     * (large), same V[i] table.
+     */
+    static int voltageTier(int legacyId) {
+        if (legacyId >= 10080 && legacyId < 10090) return legacyId - 10080;
+        if (legacyId >= 10090 && legacyId < 10100) return legacyId - 10090;
+        if (legacyId >= 10130 && legacyId < 10140) return legacyId - 10130;
+        if (legacyId >= 10140 && legacyId < 10150) return legacyId - 10140;
+        return -1;
+    }
+
+    public long energyStored() {
+        return energy;
+    }
+
+    public long totalEmittedUnits() {
+        return totalEmittedUnits;
+    }
+
+    public long inputPerPacket() {
+        return input;
+    }
+
+    public long outputPerPacket() {
+        return output;
+    }
+
+    public long bufferMax() {
+        return bufferMax;
+    }
+
+    /**
+     * Native GT packet receiver boundary. The front side emits only (legacy
+     * {@code isInput: aSide != mFacing}), so it exposes no reception; null-side
+     * probes likewise carry no receiving face.
+     */
+    public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        return new Gt6EnergyHandler() {
+            @Override
+            public EnergyTypeId energyType() {
+                return packetType;
+            }
+
+            @Override
+            public EnergyReception receive(EnergyPacket packet, boolean simulate) {
+                Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+                if (level == null || level.isClientSide || side == null || side == facing
+                    || !packet.energyType().equals(packetType)) {
+                    return new EnergyReception(0, energy, false);
+                }
+                return receiveFromNeighbour(packet, simulate);
+            }
+        };
+    }
+
+    /** Legacy {@code doInject}: the complete reception gate, budget shrink and overcharge. */
+    private EnergyReception receiveFromNeighbour(EnergyPacket packet, boolean simulate) {
+        if (receivableBudget <= 0) return new EnergyReception(0, energy, false);
+        long size = packet.absoluteSize();
+        long amount = packet.packetCount();
+        if (size > input * 2) {
+            // TileEntityBase01Root.overcharge always breaks the source machine when its
+            // destructive world effect is enabled; the probe reports the offer consumed.
+            if (!simulate) {
+                level.destroyBlock(worldPosition, false);
+                level.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE.value(),
+                    SoundSource.BLOCKS, 1, 1);
+            }
+            return new EnergyReception(amount, energy, true);
+        }
+        if (energy >= bufferMax) return new EnergyReception(0, energy, false);
+        long tInput = Math.min(bufferMax - energy, Math.multiplyExact(size, amount));
+        long consumed = Math.min(amount, tInput / size + (tInput % size != 0 ? 1 : 0));
+        while (consumed > 1 && (consumed - 1) * size > receivableBudget) consumed--;
+        if (!simulate && consumed > 0) {
+            energy += consumed * size;
+            receivableBudget -= consumed * size;
+            setChanged();
+        }
+        return new EnergyReception(consumed, energy, false);
+    }
+
+    /**
+     * Legacy onTick2 server section: per-second battery scan, per-tick battery
+     * counting and active front emission, per-tick receivable budget reset.
+     */
+    public static void serverTick(Level level, BlockPos pos, BlockState blockState, BatteryBoxBlockEntity box) {
+        if (level.isClientSide) return;
+        // Do only once per second because the Item Callback can be slightly laggy (legacy comment).
+        if (level.getGameTime() % 20 == 1) {
+            scanBatteries(box);
+        }
+        long batteryCount = countBatteries(box, false);
+        long chargeableCount = countBatteries(box, true);
+        if (box.energy >= box.output && !box.stopped) {
+            long packets = box.mode == 0 ? batteryCount : Math.min(box.mode, batteryCount);
+            if (packets > 0) {
+                Direction facing = blockState.getValue(BlockStateProperties.FACING);
+                Gt6EnergyHandler receiver = level.getCapability(
+                    Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
+                );
+                if (receiver != null && receiver.acceptsEnergyType(box.packetType)) {
+                    long emitted = receiver.receive(
+                        new EnergyPacket(box.packetType, box.output, packets), false
+                    ).acceptedPackets();
+                    if (emitted > 0) {
+                        box.energy -= box.output * emitted;
+                        box.totalEmittedUnits += box.output * emitted;
+                        box.setChanged();
+                    }
+                }
+            }
+        }
+        box.receivableBudget = chargeableCount * box.input * 2;
+    }
+
+    /** Legacy per-second scan: band-selected battery drain/recharge through the S1 core. */
+    private static void scanBatteries(BatteryBoxBlockEntity box) {
+        int band = BatteryBoxEnergyLogic.energyBand(box.energy, box.input, box.inventorySize);
+        BatteryBoxEnergyLogic.BatteryAction action = BatteryBoxEnergyLogic.batteryAction(band);
+        if (action == BatteryBoxEnergyLogic.BatteryAction.NONE) return;
+        long multiplier = switch (band) {
+            case 0, 7 -> 40;
+            case 1, 6 -> 20;
+            default -> 0;
+        };
+        long delta = BatteryBoxEnergyLogic.scanBatteries(
+            batteryCells(box), action, box.input, box.output, multiplier, box.energy
+        );
+        if (delta != 0) {
+            box.energy = Math.max(0, box.energy + delta);
+            box.setChanged();
+        }
+    }
+
+    /** Legacy mBatteryCount/mChargeableCount, re-derived each tick. */
+    private static long countBatteries(BatteryBoxBlockEntity box, boolean chargeable) {
+        long count = 0;
+        for (ItemStack slot : box.slots) {
+            if (slot.isEmpty()) continue;
+            BatteryItemEnergy component = slot.get(Gt6DataComponents.BATTERY_ENERGY.get());
+            if (component == null) continue;
+            if (chargeable
+                ? component.capacity() - component.stored() >= box.input
+                : component.stored() >= box.output) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static List<BatteryBoxEnergyLogic.BatteryCell> batteryCells(BatteryBoxBlockEntity box) {
+        List<BatteryBoxEnergyLogic.BatteryCell> cells = new ArrayList<>(box.inventorySize);
+        for (ItemStack slot : box.slots) {
+            if (!slot.isEmpty() && slot.get(Gt6DataComponents.BATTERY_ENERGY.get()) != null) {
+                cells.add(new ItemBatteryCell(slot, box.output, box.input));
+            }
+        }
+        return cells;
+    }
+
+    /**
+     * Whole-packet battery cell over an ItemStack: legacy {@code IItemEnergy} item
+     * exchanges are packet-granular ({@code doEnergyExtraction/doEnergyInjection}
+     * return whole packets at the box's own packet size), so partial remainders
+     * never move.
+     */
+    private record ItemBatteryCell(ItemStack stack, long output, long input)
+        implements BatteryBoxEnergyLogic.BatteryCell {
+
+        @Override
+        public boolean canInject() {
+            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
+            return component != null && component.capacity() - component.stored() >= input;
+        }
+
+        @Override
+        public boolean canExtract() {
+            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
+            return component != null && component.stored() >= output;
+        }
+
+        @Override
+        public long inject(long units) {
+            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
+            if (component == null || units < input) return 0;
+            long packets = Math.min((component.capacity() - component.stored()) / input, units / input);
+            if (packets <= 0) return 0;
+            long filled = packets * input;
+            stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), component.withAdded(filled));
+            return filled;
+        }
+
+        @Override
+        public long extract(long units) {
+            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
+            if (component == null || units < output) return 0;
+            long packets = Math.min(component.stored() / output, units / output);
+            if (packets <= 0) return 0;
+            long drained = packets * output;
+            stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), component.withRemoved(drained));
+            return drained;
+        }
+    }
+
+    /**
+     * Battery inventory: every side reaches all slots (legacy
+     * {@code getAccessibleSlotsFromSide2}), one stack per slot, battery items only
+     * (legacy {@code canInsertItem2} accepts {@code IItemEnergy} items).
+     */
+    public IItemHandler itemHandler(Direction side) {
+        return new IItemHandler() {
+            @Override
+            public int getSlots() {
+                return inventorySize;
+            }
+
+            @Override
+            public ItemStack getStackInSlot(int slot) {
+                return slot >= 0 && slot < inventorySize ? slots[slot] : ItemStack.EMPTY;
+            }
+
+            @Override
+            public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (slot < 0 || slot >= inventorySize || stack.isEmpty()
+                    || !slots[slot].isEmpty() || !isBatteryItem(stack)) {
+                    return stack;
+                }
+                // One item is admitted into the slot-limit-1 slot; both simulate and execute
+                // report exactly the incoming stack minus that single admitted item.
+                ItemStack remainder = stack.copy();
+                remainder.shrink(1);
+                if (!simulate) {
+                    slots[slot] = stack.copyWithCount(1);
+                    setChanged();
+                }
+                return remainder;
+            }
+
+            @Override
+            public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (slot < 0 || slot >= inventorySize || amount <= 0 || slots[slot].isEmpty()) {
+                    return ItemStack.EMPTY;
+                }
+                ItemStack extracted = slots[slot].copyWithCount(1);
+                if (!simulate) {
+                    slots[slot] = ItemStack.EMPTY;
+                    setChanged();
+                }
+                return extracted;
+            }
+
+            @Override
+            public int getSlotLimit(int slot) {
+                return 1;
+            }
+
+            @Override
+            public boolean isItemValid(int slot, ItemStack stack) {
+                return isBatteryItem(stack);
+            }
+        };
+    }
+
+    private static boolean isBatteryItem(ItemStack stack) {
+        return stack.has(Gt6DataComponents.BATTERY_ENERGY.get());
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        CompoundTag data = new CompoundTag();
+        data.putLong("energy", energy);
+        data.putInt("mode", mode);
+        data.putBoolean("stopped", stopped);
+        data.putLong("total_emitted", totalEmittedUnits);
+        ListTag slotList = new ListTag();
+        for (ItemStack slot : slots) {
+            // ItemStack.save throws on empty stacks; empty slots round-trip as empty tags.
+            slotList.add(slot.isEmpty() ? new CompoundTag() : slot.save(registries));
+        }
+        data.put("slots", slotList);
+        tag.put(DATA, data);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) return;
+        CompoundTag data = tag.getCompound(DATA);
+        energy = Math.max(0, Math.min(data.getLong("energy"), bufferMax));
+        mode = data.contains("mode", Tag.TAG_INT) ? data.getInt("mode") : 0;
+        stopped = data.getBoolean("stopped");
+        totalEmittedUnits = data.getLong("total_emitted");
+        if (data.contains("slots", Tag.TAG_LIST)) {
+            ListTag slotList = data.getList("slots", Tag.TAG_COMPOUND);
+            Arrays.fill(slots, ItemStack.EMPTY);
+            for (int i = 0; i < slotList.size() && i < inventorySize; i++) {
+                slots[i] = ItemStack.parse(registries, slotList.getCompound(i)).orElse(ItemStack.EMPTY);
+            }
+        }
+    }
+}

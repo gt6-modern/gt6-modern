@@ -37,8 +37,9 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
         fluidInputs = List.copyOf(fluidInputs);
         fluidOutputs = List.copyOf(fluidOutputs);
         outputChances = outputChances == null
-            ? java.util.Collections.nCopies(itemOutputs.size(), 10_000)
-            : compactChances(normalizeChances(outputChances));
+            ? java.util.Collections.nCopies(itemOutputs.size(),
+                ProcessingRecipe.MAX_CHANCE_BASIS_POINTS)
+            : compactChances(outputChances);
         if (itemInputs.isEmpty() && fluidInputs.isEmpty()) {
             throw new IllegalArgumentException("Recipe needs at least one input or template");
         }
@@ -49,7 +50,8 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
             throw new IllegalArgumentException("Empty physical slot is not a recipe output");
         }
         if (durationTicks <= 0 || specialValue < 0 || selector < 0 || outputChances.size() != itemOutputs.size()
-                || outputChances.stream().anyMatch(chance -> chance < 0 || chance > 10_000)) {
+                || outputChances.stream().anyMatch(chance -> chance < 0
+                    || chance > ProcessingRecipe.MAX_CHANCE_BASIS_POINTS)) {
             throw new IllegalArgumentException("Invalid recipe duration, special value or chances");
         }
         if (energyProfile.specialValueIsStartupEnergy() && specialValue == 0) {
@@ -74,35 +76,36 @@ public record UniversalProcessingRecipe(RecipeId id, RecipeMapId recipeMapId,
     }
 
     /**
-     * Legacy contract ({@link ProcessingRecipe#outputChanceBasisPoints}): a stored
-     * {@link ProcessingRecipe#UNSET_CHANCE} is an unset chance and means a guaranteed
-     * output. This model normalizes it at construction so the planner's roll path
-     * can never observe it — a raw 0 there would mean the opposite semantic
-     * (never produce), and a legacy recipe converted via
-     * {@code UniversalProcessingRecipeManager} would silently lose its outputs.
+     * Shared backing instances for the uniform chance lists catalog expansion repeats.
+     *
+     * <p>Model coexistence: this native universal model stores chances verbatim — a
+     * literal {@code 0} is a real never-produce chance ({@code roll < 0} never hits).
+     * That differs from the legacy {@link ProcessingRecipe} contract, where a stored
+     * {@link ProcessingRecipe#UNSET_CHANCE} (0) is legacy-unset and means a guaranteed
+     * output (see {@link ProcessingRecipe#outputChanceBasisPoints}). The two semantics
+     * are reconciled only at the legacy -> universal adaptation boundary in
+     * {@code UniversalProcessingRecipeManager.build}, which resolves legacy chances to
+     * explicit basis points before constructing this model.</p>
      */
-    private static List<Integer> normalizeChances(List<Integer> chances) {
-        if (chances.stream().noneMatch(chance -> chance == ProcessingRecipe.UNSET_CHANCE)) {
-            return chances;
-        }
-        return chances.stream()
-            .map(chance -> chance == ProcessingRecipe.UNSET_CHANCE
-                ? ProcessingRecipe.FULL_CHANCE : chance)
-            .toList();
-    }
-
-    /** Shared backing instances for the uniform chance lists catalog expansion repeats. */
     private static final List<List<Integer>> SHARED_UNIFORM = List.of(
         List.of(),
-        List.of(10000),
-        List.of(10000, 10000),
-        List.of(10000, 10000, 10000),
-        List.of(10000, 10000, 10000, 10000),
-        List.of(10000, 10000, 10000, 10000, 10000),
-        List.of(10000, 10000, 10000, 10000, 10000, 10000));
+        List.of(ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+        List.of(ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+        List.of(ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS,
+            ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+        List.of(ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS,
+            ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+        List.of(ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS,
+            ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS,
+            ProcessingRecipe.MAX_CHANCE_BASIS_POINTS),
+        List.of(ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS,
+            ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS,
+            ProcessingRecipe.MAX_CHANCE_BASIS_POINTS, ProcessingRecipe.MAX_CHANCE_BASIS_POINTS));
 
     private static List<Integer> uniformChances(int size, int value) {
-        if (value == 10_000 && size < SHARED_UNIFORM.size()) return SHARED_UNIFORM.get(size);
+        if (value == ProcessingRecipe.MAX_CHANCE_BASIS_POINTS && size < SHARED_UNIFORM.size()) {
+            return SHARED_UNIFORM.get(size);
+        }
         return java.util.Collections.nCopies(size, value);
     }
 }

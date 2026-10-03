@@ -92,6 +92,58 @@ class SemanticCoverageGeneratorTest {
     }
 
     @Test
+    void ledgerIsCompactLosslessJsonWithTrailingNewlineAndRetainedSchema() throws IOException {
+        Path root = fixture();
+        write(root, "migration/resolutions/001.json", batch("""
+            {
+              "sourceEntryKey": "materials/copper",
+              "resolution": "MIGRATED",
+              "target": "gt6modern:copper\\u2122 \\"quoted\\" \\u00e9",
+              "decision": "D012",
+              "evidence": "Reviewed\\nmultiline",
+              "testEvidence": ["CopperMaterialTest", "CopperMaterial\\u2122Test"]
+            }
+            """));
+
+        var first = SemanticCoverageGenerator.generate(root, root.resolve("migration/resolutions"));
+        var second = SemanticCoverageGenerator.generate(root, root.resolve("migration/resolutions"));
+        assertEquals(first.files(), second.files());
+
+        String ledger = first.files().get("migration/generated/semantic-coverage-ledger.json");
+        assertTrue(ledger.endsWith("\n"));
+        assertFalse(ledger.substring(0, ledger.length() - 1).contains("\n"));
+
+        var parsed = JsonParser.parseString(ledger).getAsJsonObject();
+        assertEquals(1, parsed.get("schemaVersion").getAsInt());
+        assertEquals(COMMIT, parsed.get("legacyCommit").getAsString());
+        assertEquals(3, parsed.get("inventoryEntryCount").getAsInt());
+        assertEquals(1, parsed.get("resolutionBatchCount").getAsInt());
+        var entries = parsed.getAsJsonArray("entries");
+        assertEquals(3, entries.size());
+        var row = entries.get(0).getAsJsonObject();
+        assertEquals("materials/copper", row.get("sourceEntryKey").getAsString());
+        assertEquals("materials", row.get("category").getAsString());
+        assertEquals("290", row.get("legacyId").getAsString());
+        assertEquals("material-call", row.get("kind").getAsString());
+        assertEquals("MT.java", row.get("sourcePath").getAsString());
+        assertEquals(1, row.get("sourceLine").getAsInt());
+        assertEquals("MIGRATED", row.get("resolution").getAsString());
+        assertEquals("gt6modern:copper\u2122 \"quoted\" \u00e9", row.get("target").getAsString());
+        assertEquals("D012", row.get("decision").getAsString());
+        assertEquals("Reviewed\nmultiline", row.get("evidence").getAsString());
+        assertEquals(2, row.getAsJsonArray("testEvidence").size());
+        assertEquals("CopperMaterialTest", row.getAsJsonArray("testEvidence").get(0).getAsString());
+        assertEquals("CopperMaterial\u2122Test", row.getAsJsonArray("testEvidence").get(1).getAsString());
+        assertEquals("fixture", row.get("reviewSource").getAsString());
+
+        String summary = first.files().get("migration/generated/semantic-coverage-summary.json");
+        assertTrue(summary.contains("\n"));
+
+        first.writeTo(root);
+        first.verifyAgainst(root);
+    }
+
+    @Test
     void unknownSourceAndEvidenceFreeMigrationAreRejected() throws IOException {
         Path root = fixture();
         write(root, "migration/resolutions/001.json", batch("""

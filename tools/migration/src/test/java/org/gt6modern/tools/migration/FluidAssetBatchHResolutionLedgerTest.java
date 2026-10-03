@@ -41,7 +41,7 @@ class FluidAssetBatchHResolutionLedgerTest {
     private static final String BINDING_SHA256 =
         "022af268a89a10eb3e1667217abd646c9e93dd9f46bb50487795d3e6c2ba080d";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "dfd80ec367f6503400f219bb623f36d5c80a749ad6b48f97b96faad5eebb8fde";
+        "8def3039192173152409d8394eb73da4f2305b053e246a6e903ba1aefbd46617";
     private static final String STILL_SHA256 =
         "91c13c255ba9394764dcb527dee4afc606313bcc2ce6303b009a6f630d73d681";
     private static final String FLOWING_SHA256 =

@@ -134,6 +134,22 @@ public final class ItemStackRecipeAdapter {
         var tagged = MaterialFormTagResolver.resolve(stack);
         if (tagged.isPresent()) return tagged;
         var itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        var vanilla = org.gt6modern.core.content.CatalogMaterialBindings.vanillaForms().stream()
+            .filter(provider -> provider.itemId().toString().equals(itemId.toString()))
+            .findFirst();
+        if (vanilla.isPresent()) {
+            var provider = vanilla.orElseThrow();
+            MaterialId registryMaterial =
+                org.gt6modern.core.content.CatalogMaterialBindings.registryId(provider.materialId());
+            String registryForm =
+                org.gt6modern.core.content.CatalogFormVocabulary.registryPath(provider.formPath());
+            var variant = STARTER_MATERIALS.get(registryMaterial).flatMap(material ->
+                STARTER_FORMS.get(MaterialFormId.gt6Modern(registryForm))
+                    .filter(form -> form.supports(material))
+                    .map(form -> new MaterialFormVariant(material, form))
+            );
+            if (variant.isPresent()) return variant;
+        }
         return org.gt6modern.neoforge.tag.StarterMaterialFormTags.entries().stream()
             .map(org.gt6modern.neoforge.tag.MaterialFormItemTag::registration)
             .filter(registration -> registration.itemId().equals(itemId))
@@ -152,8 +168,10 @@ public final class ItemStackRecipeAdapter {
         }
         String formPath = genericForm.form().path();
         if (!CONTENT.supports(materialId, formPath)) return Optional.empty();
-        return STARTER_MATERIALS.get(materialId).flatMap(material ->
-            STARTER_FORMS.get(MaterialFormId.gt6Modern(formPath))
+        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings.registryId(materialId);
+        String registryForm = org.gt6modern.core.content.CatalogFormVocabulary.registryPath(formPath);
+        return STARTER_MATERIALS.get(registryMaterial).flatMap(material ->
+            STARTER_FORMS.get(MaterialFormId.gt6Modern(registryForm))
                 .filter(form -> form.supports(material))
                 .map(form -> new MaterialFormVariant(material, form))
         );

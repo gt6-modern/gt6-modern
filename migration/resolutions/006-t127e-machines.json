@@ -7740,7 +7740,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1672-c3-ab891d866d24ad80",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24810",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24810) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24810) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7750,7 +7750,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1673-c3-49e24270f342fb2c",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24811",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24811) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24811) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7760,7 +7760,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1674-c3-622cbaba3f3bfbcc",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24812",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24812) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24812) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7770,7 +7770,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1675-c3-66549f3ca977999c",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24813",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24813) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24813) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7810,7 +7810,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1680-c3-b85d7a591ea88315",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24770",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24770) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24770) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7820,7 +7820,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1681-c3-c82916c6b19ea9fe",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24771",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24771) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24771) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7830,7 +7830,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1682-c3-a34bff4f84d6aeb9",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24772",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24772) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24772) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7840,7 +7840,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1683-c3-74086a0966237ee2",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24773",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24773) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24773) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7880,7 +7880,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1688-c3-68c57bd707eace2b",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24780",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24780) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24780) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7890,7 +7890,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1689-c3-9e6fbd4040710c53",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24781",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24781) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24781) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7910,7 +7910,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1690-c3-864f6f2056cfd964",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24782",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24782) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24782) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7920,7 +7920,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1691-c3-2c4cc0a8ef509b4f",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24783",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24783) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24783) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7960,7 +7960,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1696-c3-e760dd113c9cbe83",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24790",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24790) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24790) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7970,7 +7970,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1697-c3-7fc25be6ecd6c9eb",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24791",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24791) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24791) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7980,7 +7980,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1698-c3-e9f31e6db6ca3bf0",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24792",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24792) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24792) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -7990,7 +7990,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1699-c3-d6778845de084593",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24793",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24793) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24793) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8040,7 +8040,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1704-c3-6fed07c4ad38f5d9",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24820",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24820) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24820) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8050,7 +8050,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1705-c3-361e4703b40030fe",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24821",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24821) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24821) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8060,7 +8060,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1706-c3-88b3c138cd3b9cff",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24822",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24822) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24822) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8070,7 +8070,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1707-c3-c72af6a2edd679a5",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24823",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24823) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24823) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8120,7 +8120,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1712-c3-fbcf5bd63494a83c",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24830",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24830) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24830) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8130,7 +8130,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1713-c3-c97e73325e2fa8c6",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24831",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24831) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24831) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8140,7 +8140,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1714-c3-1cb609cf278629c9",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24832",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24832) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24832) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8150,7 +8150,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1715-c3-b5ff37213cccb65d",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24833",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24833) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24833) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8200,7 +8200,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1720-c3-c90c3032a9f76e41",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24840",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24840) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24840) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8210,7 +8210,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1721-c3-6b3f659e88b56719",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24841",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24841) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24841) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8220,7 +8220,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1722-c3-974edf977a98330a",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24842",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24842) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24842) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8230,7 +8230,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1723-c3-ec549ab8619ebc6e",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24843",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24843) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24843) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8270,7 +8270,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1728-c3-6dc547da509a25c8",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24850",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24850) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24850) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8280,7 +8280,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1729-c3-b078f82c2a0b78d6",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24851",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24851) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24851) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8290,7 +8290,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1730-c3-b314962b503087e7",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24852",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24852) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24852) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8300,7 +8300,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1731-c3-5725228dfbee1bab",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24853",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24853) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24853) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8340,7 +8340,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1736-c3-60286a6869ffa0e3",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24860",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24860) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24860) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8350,7 +8350,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1737-c3-19a28ec6216ea0e5",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24861",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24861) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24861) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8360,7 +8360,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1738-c3-24ef1ebe2f843bc0",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24862",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24862) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24862) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8370,7 +8370,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1739-c3-4c64fa4595b1851a",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24863",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24863) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24863) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8410,7 +8410,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1744-c3-882c045ba6c15315",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24870",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24870) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24870) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8420,7 +8420,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1745-c3-65bd8604c5350d58",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24871",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24871) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24871) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8430,7 +8430,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1746-c3-85594da1749d0ba1",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24872",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24872) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24872) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8440,7 +8440,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1747-c3-d70f43958ca9b07a",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24873",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24873) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24873) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8480,7 +8480,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1752-c3-e5bb6c3cdccf2b94",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24880",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24880) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24880) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8490,7 +8490,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1753-c3-8d849e13cfc1152e",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24881",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24881) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24881) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8500,7 +8500,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1754-c3-d510bdddf5d16b98",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24882",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24882) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24882) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8510,7 +8510,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1755-c3-613f4b5d72772355",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24883",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24883) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24883) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8550,7 +8550,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1760-c3-9edd8dd71826418c",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24890",
-      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24890) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Small \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24890) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8560,7 +8560,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1761-c3-3b70cd42a8d8433e",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24891",
-      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24891) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Medium \" + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24891) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8570,7 +8570,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1762-c3-a58bc91a4cc39a4c",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24892",
-      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24892) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Large \"  + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24892) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
@@ -8580,7 +8580,7 @@
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1763-c3-4564f49f07a5819c",
       "resolution": "MIGRATED",
       "target": "gt6modern:machine/gear_box/24893",
-      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityGearBox, id 24893) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
+      "evidence": "Machine variant Huge \"   + aMat.mNameLocal +    \" Axle (legacy class MultiTileEntityAxle, id 24893) is represented by the data-driven machine catalog under family gear_box with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
         "CompleteMachineCatalogTest"
