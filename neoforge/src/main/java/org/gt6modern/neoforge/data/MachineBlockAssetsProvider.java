@@ -884,7 +884,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     private static final Map<Integer, String> S9_PLACEABLE_TOPSIDES = Map.ofEntries(
         Map.entry(32084, "placeables/ingot"), Map.entry(32085, "placeables/plate"),
-        Map.entry(32086, "placeables/plateGem"), Map.entry(32103, "placeables/scrap")
+        Map.entry(32086, "placeables/plate_gem"), Map.entry(32103, "placeables/scrap")
     );
 
     private static final Map<Integer, String> S9_PLACEABLE_PLAIN = Map.ofEntries(
