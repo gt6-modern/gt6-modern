@@ -297,6 +297,28 @@ For implemented GT6 content with a direct visual match, prefer the pinned
 legacy repository's verified non-logo CC0 art over Minecraft built-in
 placeholders. Keep each imported path traceable in `docs/topics/ASSET_PROVENANCE.md`.
 
+### Resource paths and form names (hard constraint)
+
+A `ResourceLocation` (namespace and path) may contain **only lowercase letters,
+digits, underscores, dots and hyphens**; a path may additionally contain forward
+slashes. Uppercase is **not discouraged, it is illegal** and throws
+`ResourceLocationException: Non [a-z0-9/._-] character in path of location`.
+See the NeoForge *Resource Locations* documentation. This applies to every
+logical id: registry names, model/texture references, and recipe/data ids.
+
+Consequences for this repository:
+
+- Resource paths under `assets/`, `data/` and `src/generated` resolve from a
+  `ResourceLocation`, so they **must be all lowercase**.
+- Use **`snake_case`** for resource paths and form names. The authority for the
+  form vocabulary is `form-item-block-catalog.tsv`.
+- Do not write camelCase into a path (for example `plateGem` must be
+  `plate_gem`). It may appear to work on a case-insensitive filesystem, but it
+  fails to resolve on Linux servers and case-sensitive CI.
+- When a legacy name must be preserved for provenance, keep the traceability
+  record in `docs/topics/ASSET_PROVENANCE.md` and use a lowercase path in the
+  tree; do not mirror the legacy capitalisation into an id.
+
 ## Completion report format
 
 At the end of every task, report exactly these sections:
@@ -329,4 +351,3 @@ Only unresolved items relevant to the completed task.
 Name the next task from the plan, but **do not implement it**.
 
 Then stop.
-
