@@ -23,7 +23,13 @@ public final class MaterialFormKeys {
     private MaterialFormKeys() {
     }
 
-    /** Item id of the reviewed form item {@code gt6modern:form_<formPath>}. */
+    /**
+     * Item id of the reviewed form item {@code gt6modern:form_<formPath>}.
+     *
+     * <p>{@code formPath} must be the lowercase {@code snake_case} catalogue path
+     * (for example {@code dust_small}), never a registry-dialect alias such as
+     * {@code small_dust}; see AGENTS.md "Resource paths and form names".
+     */
     public static NamespacedId formItemId(String formPath) {
         return NamespacedId.parse("gt6modern:" + FORM_PATH_PREFIX + formPath);
     }
