@@ -2615,7 +2615,7 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
 - **placeables\plate**
   - `E:/src/gt6-modern/.wt/f02/sides.png` SHA-256 `4B8045E02D7F7C2AF3136EA1CAB4B8032F6271C4B4D719F8183BF28F403F7DB6`
   - `E:/src/gt6-modern/.wt/f02/top.png` SHA-256 `EA1DB3D6C20FF3D18B588A9BC9C71A51BB3A361D528EA1A8385E18E33BC9F9D6`
-- **placeables\plateGem**
+- **placeables\plate_gem** (renamed from the legacy `placeables\plateGem`; the pinned legacy tree capitalises the folder, the modern tree cannot because a resource path becomes a `ResourceLocation` path and uppercase is illegal — see AGENTS.md "Resource paths and form names")
   - `E:/src/gt6-modern/.wt/f02/top.png` SHA-256 `EA87DB37AA367B54B98F4BCB33F460EF55B92F628A80364C8907941C61B963B4`
   - `E:/src/gt6-modern/.wt/f02/sides.png` SHA-256 `FBE0854AA49345595159F1CC41B998765EC66D7733990CCF3315B9128BBECEBB`
 - **placeables\scrap**
