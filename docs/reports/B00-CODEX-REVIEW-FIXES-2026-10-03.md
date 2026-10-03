@@ -1,5 +1,7 @@
 # B00 Codex review fixes — 2026-10-03
 
+This is the first-review candidate’s historical evidence. Codex subsequently identified portable energy-family binding and portal cover eligibility gaps. The [second-review report](B00-CODEX-REVIEW-ROUND2-2026-10-03.md) records their correction and current validation.
+
 ### Task
 
 B00 — 恢复主线和统一基础契约: address the eleven findings on [draft PR #370](https://github.com/gt6-modern/gt6-modern/pull/370), validate the combined candidate and request re-review. This is the same restoration package and branch; no merge, main update or next-package implementation is included.

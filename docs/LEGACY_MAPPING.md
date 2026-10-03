@@ -1,5 +1,9 @@
 # Legacy Mapping
 
+## B00 second-review corrections — 2026-10-03
+
+`TileEntityBase08Battery` item family/voltage/count eligibility and `TileEntityBase09PowerCell` one-way/collapse behavior map to `PortableBatteryItem` and the box slot adapter (`TRANSLATE_MODEL` / `REWRITE_PLATFORM`). `TileEntityBase10EnergyBatBox` capability counts are independent of stored charge; incompatible persisted items remain recoverable but inert. `MultiTileEntityMiniPortal` item/fluid relays now advertise the matching cover-host requirements (`REWRITE_PLATFORM`); inactive/unpaired handlers remain absent. [Second-review report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md).
+
 ## B00 review corrections — 2026-10-03
 
 `TileEntityBase08Battery.writeItemNBT2` maps to charge-bearing real loot and BlockItem placement (`TRANSLATE_MODEL`); its explicit `allowCovers=false` is preserved. `TileEntityBase10EnergyBatBox` inventory removal and battery/converter cover hosts map to their dedicated NeoForge blocks and `CoveredEnergyBlockEntity` (`REWRITE_PLATFORM`). Earlier modern generic-family saves migrate to dedicated semantic schemas without converting incompatible energy families. Inventory evidence and digests now both read the pinned Git source. [Verification and per-finding adjudication](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md).

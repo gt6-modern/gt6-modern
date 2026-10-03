@@ -21,7 +21,7 @@
 
 | ID / 交付包 | 状态 | Owner | 分支 / base SHA | 当前允许写入范围与共享入口占用 | 解锁条件 / 交付证据 | 更新（UTC+8） |
 | --- | --- | --- | --- | --- | --- | --- |
-| B00 恢复主线和统一基础契约 | DELIVERED_PR | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-foundation-restoration` / `ceba3b4bea013010b40008dadba0778177b209fc` | 正式计划 §3 全包候选已提交；本包共享入口/公共生成器及聚合账本增量见 PR；保留 #360 G08，后续实现修改须恢复 ACTIVE 并重新协调写入范围 | [草稿 PR #370](https://github.com/gt6-modern/gt6-modern/pull/370) 等待人工审查，未合并；runtime/source `30d7033`；2,843 Java +50 Python 测试、test/build/datagen 通过；完整 GameTest 各479例，17→15→14红，18个实际失败ID逐项分类；最终比较对新观察 cold-iron 失败保持红。按 §3 交付可靠分类基线，不宣称全产品无红；须审查/合并及 main 验证后才 COMPLETE_ON_MAIN | 2026-10-03 10:41 |
+| B00 恢复主线和统一基础契约 | DELIVERED_PR | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-foundation-restoration` / `ceba3b4bea013010b40008dadba0778177b209fc` | B00 原范围的复审修复候选已提交：实际便携电池能源合同、portal 覆板资格、可用缓冲限制和真实回归；保留 G08 与 B10 独立资源命名工作 | [草稿 PR #370](https://github.com/gt6-modern/gt6-modern/pull/370)，runtime/source `7b05fc7`；2,883 Java +53 Python/test/build 通过；两次完整493例，14/12红，新4例均通过；19-ID分类含新观察 thermal，比较保持红，一次中断独立披露；待 Codex 和人工审查/合并，不是 COMPLETE_ON_MAIN | 2026-10-03 23:16 |
 | B01 世界资源与勘探开采 | GATED | — | — | 尚未认领 | B00 相关注册/资源/保存合同合入；继承已有世界生成成果 | 2026-10-03 |
 | B02 基础工业与工具制造 | GATED | — | — | 尚未认领；流体端口归 B04、动力曲柄归 B03 | B00 基础与资源/零件 ID、B03 供能接口证据；不要求 B03 整包先完成 | 2026-10-03 |
 | B03 完整动力与储能 | GATED | — | — | 尚未认领；已交付端点的恢复先归 B00 | B00 基础、B02 零件和 B04 流体端口合同；不等待对方整包关闭 | 2026-10-03 |
@@ -31,7 +31,7 @@
 | B07 多方块工业 | GATED | — | — | 尚未认领；拥有公共形成/part API | B02/B03/B04 接口及所需 B05 共享化学 map | 2026-10-03 |
 | B08 核反应堆 | GATED | — | — | 尚未认领；核心/棒/中子/热/冷却/蒸汽同包 | B03/B04 热与流体端点；仅复用 B07 适用结构，不借通用壳宣告实现 | 2026-10-03 |
 | B09 实体战利品与地牢 | GATED | — | — | 尚未认领；保留 #360 新成果 | B01/B02 世界获取和交互接口；具体房间按所用 B03/B04/B07 机器解锁 | 2026-10-03 |
-| B10 公共材质呈现与文本 | OPEN | — | — | B00 前仅 #367 资源 ID/实际引用/provenance 与 #369 文档落点；认领时列具体文件 | 全面呈现待 B00 注册/资源合同稳定；#368 随本包闭合，不另开任务 | 2026-10-03 |
+| B10 公共材质呈现与文本 | ACTIVE | huangsijun17 (dsh-captain) | `agent/captain/b10-asset-naming` / `8ee71ec23a19d7d2668d702bf823a1ae2e50884f` | B00 前限定范围：#367 资源 ID 修复（`neoforge/src/main/resources/assets/gt6modern/textures/block/machine/placeables/plateGem/{top,sides}.png` → `plate_gem`；引用点 `MachineBlockAssetsProvider.java`、生成物 `neoforge/src/generated/resources/assets/gt6modern/models/block/machine/placeable/32086.json`；`ASSET_PROVENANCE.md` 登记旧→新映射）+ #369 文档落点（`AGENTS.md` Asset rules + 3 处短注释：`MachineBlockAssetsProvider` 路径表、`CatalogFormVocabulary` 别名表、`MaterialFormKeys.formItemId`）。不触碰 Gt6Blocks/Gt6Items/Gt6Client/公共生成器等 B00 独占共享入口 | 全面呈现待 B00 注册/资源合同稳定；#368 随本包闭合，不另开任务；先提交本认领并同步 main 再写代码 | 2026-10-03 |
 | B11 本体集成和 Phase 12 完成 | GATED | — | — | 尚未认领；聚合账本在显式交接前由 B00 暂管 | B00–B10 全部 COMPLETE_ON_MAIN；同一候选整体验收 | 2026-10-03 |
 | B12 可选模组兼容 | GATED | — | — | 尚未认领；只做明确选定的外部兼容 | B11 完成并确认本次兼容集合；不是本体必做分母 | 2026-10-03 |
 | B13 1.0 发布加固 | GATED | — | — | 尚未认领 | B11 完成；若发布含 B12，所选兼容同时通过 | 2026-10-03 |

@@ -1,6 +1,10 @@
 # GT6 Modern Parity Matrix
 
 
+## B00 second-review candidate — 2026-10-03
+
+Source `7b05fc732a84dd489af2a785fb908f6a1c99cdcf` binds portable cells to actual item energy contracts, restores portal cover eligibility and bounds box emission by available buffer. Test/build passes2,883 Java tests;53 Python tests pass. Two complete493-case native captures pass all4 new world regressions but retain14/12 required failures and red exact comparisons. One interrupted attempt is preserved as incomplete. The19-ID triage includes a newly observed, provisionally fixture-classified thermal failure. [Current report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md). This remains a draft restoration candidate, not whole-product acceptance or COMPLETE_ON_MAIN.
+
 ## B00 review-fix candidate — 2026-10-03
 
 Source `89847a6b3ed81f5ab49f4b456ad06fbe5347afb6` addresses the reviewed endpoint charge/inventory/save, cover, model and provenance gaps. 2,873 Java and 53 Python tests pass; both 489-case native captures pass all 10 new world regressions but retain 13/14 required residual failures and red exact comparisons. [Current report](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md). Draft PR #370 remains unmerged; this does not unlock dependent packages or establish whole-product acceptance.

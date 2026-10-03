@@ -1,0 +1,681 @@
+{
+  "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+  "scope": "PR370 second-review corrections and same-path battery conservation fix after0b9be484",
+  "successful_paid_calls": 19,
+  "prompt_tokens": 216849,
+  "completion_tokens": 70959,
+  "total_tokens": 287808,
+  "credit": 6.81,
+  "credit_currency": "unspecified by provider",
+  "includes_rejected_and_truncated_drafts": true,
+  "prior_review_fix_usage": {
+    "total_tokens": 589289,
+    "credit": 14.78
+  },
+  "initial_implementation_usage": {
+    "total_tokens": 846037,
+    "credit": 21.23
+  },
+  "calls": [
+    {
+      "call": 1,
+      "key": "batteryPrimaryPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 24434,
+        "completion_tokens": 7114,
+        "total_tokens": 31548,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 24434,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.76,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 2,
+      "key": "batteryRevision2Payload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32126,
+        "completion_tokens": 9422,
+        "total_tokens": 41548,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 24320
+        },
+        "prompt_cache_hit_tokens": 24320,
+        "prompt_cache_miss_tokens": 7806,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.66,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 3,
+      "key": "batteryRevision3Payload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 9862,
+        "completion_tokens": 3854,
+        "total_tokens": 13716,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 9862,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.36,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 4,
+      "key": "batteryFixturePayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 34783,
+        "completion_tokens": 3529,
+        "total_tokens": 38312,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 34783,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.7,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 5,
+      "key": "batteryFixtureRevisionPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 3992,
+        "completion_tokens": 3681,
+        "total_tokens": 7673,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 3992,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.27,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 6,
+      "key": "batteryUnitPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 14530,
+        "completion_tokens": 6657,
+        "total_tokens": 21187,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 14530,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.59,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 7,
+      "key": "batteryUnitRevisionPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 16157,
+        "completion_tokens": 5407,
+        "total_tokens": 21564,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 16157,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.54,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 8,
+      "key": "batteryUnitRevision3Payload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5701,
+        "completion_tokens": 859,
+        "total_tokens": 6560,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5701,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.13,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 9,
+      "key": "batterySmallAdditionsPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 5393,
+        "completion_tokens": 1529,
+        "total_tokens": 6922,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5393,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.16,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 10,
+      "key": "batteryNativePayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 6769,
+        "completion_tokens": 6263,
+        "total_tokens": 13032,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 6769,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.45,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 11,
+      "key": "batteryNativeRevisionPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 17964,
+        "completion_tokens": 4547,
+        "total_tokens": 22511,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 17964,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.52,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 12,
+      "key": "batteryNativeRevision3Payload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 4915,
+        "completion_tokens": 1268,
+        "total_tokens": 6183,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 4915,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.14,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 13,
+      "key": "batteryConservationPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 6291,
+        "completion_tokens": 1321,
+        "total_tokens": 7612,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 6291,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.17,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 14,
+      "key": "batteryConservationRevisionPayload",
+      "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "returned_model": "deepseek-v4.1-flash",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 1558,
+        "completion_tokens": 155,
+        "total_tokens": 1713,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1558,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.03,
+        "cached_tokens": 0
+      },
+      "scope": "battery-family"
+    },
+    {
+      "call": 1,
+      "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 8341,
+        "completion_tokens": 5427,
+        "total_tokens": 13768,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 8341,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.43,
+        "cached_tokens": 0
+      },
+      "truncated": false,
+      "accepted": "production and unit test accepted; initial native test rejected",
+      "scope": "portal-covers"
+    },
+    {
+      "call": 2,
+      "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 13693,
+        "completion_tokens": 4883,
+        "total_tokens": 18576,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 13693,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.47,
+        "cached_tokens": 0
+      },
+      "truncated": false,
+      "accepted": "native test base accepted with requested assertion and fixture corrections",
+      "scope": "portal-covers"
+    },
+    {
+      "call": 3,
+      "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 4395,
+        "completion_tokens": 3500,
+        "total_tokens": 7895,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 4395,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.26,
+        "cached_tokens": 0
+      },
+      "truncated": true,
+      "accepted": "first four complete edits applied; truncated fifth rejected",
+      "scope": "portal-covers"
+    },
+    {
+      "call": 4,
+      "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 5562,
+        "completion_tokens": 1386,
+        "total_tokens": 6948,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 5562,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.16,
+        "cached_tokens": 0
+      },
+      "truncated": false,
+      "accepted": "distilled-water fixture correction accepted with two small corrections",
+      "scope": "portal-covers"
+    },
+    {
+      "call": 5,
+      "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 157,
+        "total_tokens": 540,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0,
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 383,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0,
+        "prompt_cache_write_tokens": 0,
+        "completion_thinking_tokens": 0,
+        "credit": 0.01,
+        "cached_tokens": 0
+      },
+      "truncated": false,
+      "accepted": "var and raw positive simulation fixes accepted",
+      "scope": "portal-covers"
+    }
+  ]
+}

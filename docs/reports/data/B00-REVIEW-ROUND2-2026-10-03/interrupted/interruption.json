@@ -1,0 +1,12 @@
+{
+  "kind": "interrupted-native-attempt",
+  "source_commit": "7b05fc732a84dd489af2a785fb908f6a1c99cdcf",
+  "discovered_count": 493,
+  "last_server_progress_utc": "2026-10-03T14:59:56Z",
+  "interrupted_at_utc": "2026-10-03T15:04:11Z",
+  "launcher_exit_code": 130,
+  "complete_marker_present": false,
+  "results_xml_present": false,
+  "valid_capture": false,
+  "reason": "Server progress stopped mid-batch while capture command stayed active. Interrupted once; no complete result is claimed. Authlib background fetch continued logging. Child process diagnostics cannot be read from another command PID namespace; next attempt collects thread diagnostics inside its own execution context if still running after five minutes."
+}
