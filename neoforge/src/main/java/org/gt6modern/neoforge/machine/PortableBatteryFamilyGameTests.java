@@ -309,6 +309,77 @@ public final class PortableBatteryFamilyGameTests {
             .thenSucceed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
+    public void availableBufferBoundsMultiCellEmission(GameTestHelper helper) {
+        Block euHostBlock = block(EU_HOST_RL);
+        Block euPassiveBlock = block(EU_PASSIVE_RL);
+
+        BlockPos sourcePos = new BlockPos(3, 1, 3);
+        BlockPos receiverPos = new BlockPos(3, 1, 2);
+        helper.setBlock(sourcePos, euHostBlock.defaultBlockState());
+        helper.setBlock(receiverPos, euPassiveBlock.defaultBlockState());
+        BatteryBoxBlockEntity source = requireBox(helper, sourcePos, "EU source");
+        require(sourcePos.north().equals(receiverPos),
+            "receiver is sourcePos.north()");
+
+        BlockEntity receiverRaw = helper.getBlockEntity(receiverPos);
+        require(receiverRaw instanceof PassiveBatteryBlockEntity, "passive receiver BE expected");
+        PassiveBatteryBlockEntity receiver = (PassiveBatteryBlockEntity) receiverRaw;
+        require(receiver.energyStored() == 0L, "fresh receiver starts empty");
+
+        IItemHandler handler = source.itemHandler(null);
+        require(handler != null, "source slot handler present");
+        for (int i = 0; i < 4; i++) {
+            ItemStack cell = new ItemStack(euPassiveBlock);
+            require(handler.insertItem(i, cell, false).isEmpty(),
+                "empty passive cell admitted at slot " + i);
+        }
+
+        HolderLookup.Provider access = helper.getLevel().registryAccess();
+        CompoundTag saved = source.saveWithoutMetadata(access);
+        CompoundTag data = saved.getCompound(DATA);
+        data.putLong("energy", 8L);
+        saved.put(DATA, data);
+        source.loadWithComponents(saved, access);
+        require(source.energyStored() == 8L, "source buffer restored to 8");
+
+        var state = helper.getBlockState(sourcePos);
+        BatteryBoxBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(sourcePos), state, source);
+        require(receiver.energyStored() == 8L, "receiver charged by 8 only");
+        require(source.energyStored() == 0L, "source drained to 0");
+        require(source.totalEmittedUnits() == 8L, "total emitted 8");
+        for (int i = 0; i < 4; i++) {
+            require(componentStored(handler.getStackInSlot(i)) <= 0L,
+                "empty cell " + i + " has no charge");
+        }
+
+        saved = source.saveWithoutMetadata(access);
+        data = saved.getCompound(DATA);
+        data.putLong("energy", 32L);
+        saved.put(DATA, data);
+        source.loadWithComponents(saved, access);
+        require(source.energyStored() == 32L, "source buffer restored to 32");
+        require(source.totalEmittedUnits() == 8L, "total emitted preserved at 8");
+
+        BatteryBoxBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(sourcePos), state, source);
+        require(receiver.energyStored() == 40L, "receiver charged to 40 by full 4 packets");
+        require(source.energyStored() == 0L, "source drained to 0 on full output");
+        require(source.totalEmittedUnits() == 40L, "total emitted 40");
+
+        saved = source.saveWithoutMetadata(access);
+        source.loadWithComponents(saved, access);
+        require(source.energyStored() == 0L, "persisted buffer non-negative");
+        require(source.totalEmittedUnits() == 40L, "persisted total 40");
+        IItemHandler reloaded = source.itemHandler(null);
+        require(reloaded != null, "reloaded slot handler present");
+        for (int i = 0; i < 4; i++) {
+            require(reloaded.getStackInSlot(i).getCount() == 1,
+                "reloaded cell " + i + " count 1");
+        }
+
+        helper.succeed();
+    }
+
     private static Block block(ResourceLocation id) {
         Block block = Gt6Blocks.machineBlocks().get(id).get();
         require(block != null, "block " + id + " present");

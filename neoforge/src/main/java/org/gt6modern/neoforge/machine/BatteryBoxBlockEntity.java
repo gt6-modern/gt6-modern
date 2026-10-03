@@ -200,6 +200,7 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         long chargeableCount = countBatteries(box, true);
         if (box.energy >= box.output && !box.stopped) {
             long packets = box.mode == 0 ? batteryCount : Math.min(box.mode, batteryCount);
+            packets = Math.min(packets, box.energy / box.output);
             if (packets > 0) {
                 Direction facing = blockState.getValue(BlockStateProperties.FACING);
                 Gt6EnergyHandler receiver = box.connectionAllowed(facing) ? level.getCapability(
