@@ -1,6 +1,10 @@
 # GT6 Modern Parity Matrix
 
 
+## B00 review-fix candidate — 2026-10-03
+
+Source `89847a6b3ed81f5ab49f4b456ad06fbe5347afb6` addresses the reviewed endpoint charge/inventory/save, cover, model and provenance gaps. 2,873 Java and 53 Python tests pass; both 489-case native captures pass all 10 new world regressions but retain 13/14 required residual failures and red exact comparisons. [Current report](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md). Draft PR #370 remains unmerged; this does not unlock dependent packages or establish whole-product acceptance.
+
 ## B00 candidate restoration — 2026-10-03
 
 **Draft PR #370 awaiting human review; not COMPLETE_ON_MAIN.** Compared with

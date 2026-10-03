@@ -1,0 +1,109 @@
+Starting a Gradle Daemon, 1 busy and 1 incompatible and 2 stopped Daemons could not be reused, use --status for details
+Calculating task graph as no cached configuration is available for tasks: :neoforge:runData
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge:writeDataLegacyClasspath
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :neoforge:prepareDataRun
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+
+> Task :neoforge:runData
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[06:01:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgedatadev, --assetIndex, 17, --assetsDir, /workspace/shared/gt6-gradle-home/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.42, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.230, --fml.neoFormVersion, 20240808.144430, --mod, gt6modern, --all, --output, /workspace/shared/gt6-b00-repo/neoforge/src/generated/resources, --existing, /workspace/shared/gt6-b00-repo/neoforge/src/main/resources]
+[06:01:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.12.1+1-LTS
+[06:01:14] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.44
+[06:01:14] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgedatadev
+[06:01:14] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/workspace/shared/gt6-gradle-home/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23128!/ Service=ModLauncher Env=CLIENT
+[06:01:14] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:01:14] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		GT6 Modern 0.0.1-dev (gt6modern)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.230 (neoforge)
+[06:01:14] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[06:01:14] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgedatadev' with arguments [--gameDir, ., --assetsDir, /workspace/shared/gt6-gradle-home/caches/neoformruntime/assets, --assetIndex, 17, --mod, gt6modern, --all, --output, /workspace/shared/gt6-b00-repo/neoforge/src/generated/resources, --existing, /workspace/shared/gt6-b00-repo/neoforge/src/main/resources]
+[06:01:14] [main/INFO] [ne.ne.ne.da.lo.DatagenModLoader/]: Initializing Data Gatherer for mods [gt6modern]
+[06:01:14] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[06:01:18] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.230, for MC 1.21.1
+[06:01:21] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/shared/gt6-b00-repo/neoforge/build/moddev/artifacts/neoforge-21.1.230.jar%23179!/assets/.mcassetsroot' uses unexpected schema
+[06:01:21] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/shared/gt6-b00-repo/neoforge/build/moddev/artifacts/neoforge-21.1.230.jar%23179!/data/.mcassetsroot' uses unexpected schema
+[06:01:21] [main/INFO] [minecraft/DataGenerator]: Starting provider: Source basalt BRICK3 assets and loot
+[06:01:21] [main/INFO] [minecraft/DataGenerator]: Source basalt BRICK3 assets and loot finished after 3 ms
+[06:01:21] [main/INFO] [minecraft/DataGenerator]: Starting provider: Languages: en_us for mod: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Languages: en_us for mod: gt6modern finished after 184 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Languages: zh_cn for mod: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Languages: zh_cn for mod: gt6modern finished after 88 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Localization coverage: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Localization coverage: gt6modern finished after 138 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Static material models: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Static material models: gt6modern finished after 412 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Form icon assets: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Form icon assets: gt6modern finished after 37 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Fluid container icons: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Fluid container icons: gt6modern finished after 71 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Form ore host models: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Form ore host models: gt6modern finished after 4 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Static machine state models: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Static machine state models: gt6modern finished after 4 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: Surface-rock block assets: gt6modern
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Surface-rock block assets: gt6modern finished after 1 ms
+[06:01:22] [main/INFO] [minecraft/DataGenerator]: Starting provider: GT6 tree and plant assets
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: GT6 tree and plant assets finished after 146 ms
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Starting provider: Nether-rack block assets: gt6modern
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Nether-rack block assets: gt6modern finished after 1 ms
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Starting provider: Bumble-hive block assets: gt6modern
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Bumble-hive block assets: gt6modern finished after 0 ms
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Starting provider: Bumbliary block assets: gt6modern
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Bumbliary block assets: gt6modern finished after 1 ms
+[06:01:23] [main/INFO] [minecraft/DataGenerator]: Starting provider: Block States: gt6modern
+[06:01:24] [main/INFO] [minecraft/DataGenerator]: Block States: gt6modern finished after 1548 ms
+[06:01:24] [main/INFO] [minecraft/DataGenerator]: Starting provider: Legacy colored material block states
+[06:01:24] [main/INFO] [minecraft/DataGenerator]: Legacy colored material block states finished after 54 ms
+[06:01:24] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned legacy grass variant assets
+[06:01:24] [main/INFO] [minecraft/DataGenerator]: Pinned legacy grass variant assets finished after 1 ms
+[06:01:24] [main/INFO] [minecraft/DataGenerator]: Starting provider: Machine block assets: gt6modern
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Machine block assets: gt6modern finished after 387 ms
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Starting provider: Transport connection models: gt6modern
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Transport connection models: gt6modern finished after 5 ms
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Starting provider: Item Models: gt6modern
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Item Models: gt6modern finished after 309 ms
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Starting provider: Tags for minecraft:item mod id gt6modern
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Tags for minecraft:item mod id gt6modern finished after 215 ms
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Starting provider: Tags for minecraft:block mod id gt6modern
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Tags for minecraft:block mod id gt6modern finished after 15 ms
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Starting provider: Tags for minecraft:fluid mod id gt6modern
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Tags for minecraft:fluid mod id gt6modern finished after 5 ms
+[06:01:25] [main/INFO] [minecraft/DataGenerator]: Starting provider: Starter self-drop loot: gt6modern
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starter self-drop loot: gt6modern finished after 721 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: P12-G08 S3 GT6 dungeon loot tables
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: P12-G08 S3 GT6 dungeon loot tables finished after 25 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: Starter GT6 Modern processing recipes
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starter GT6 Modern processing recipes finished after 97 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: Starter GT6 Modern fluid processing recipes
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starter GT6 Modern fluid processing recipes finished after 33 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: GT6 material-component furnace mirrors
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: GT6 material-component furnace mirrors finished after 122 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned GT6 vanilla recipe replacements
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Pinned GT6 vanilla recipe replacements finished after 0 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned GT6 native wood hand recipes
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Pinned GT6 native wood hand recipes finished after 3 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned source forming crafting recipes
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Pinned source forming crafting recipes finished after 7 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: P12-G08 S2 bee machine crafting recipes
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: P12-G08 S2 bee machine crafting recipes finished after 1 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Starting provider: Reviewed GT6 Modern universal processing recipes
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: Reviewed GT6 Modern universal processing recipes finished after 81 ms
+[06:01:26] [main/INFO] [minecraft/DataGenerator]: All providers took: 4772 ms
+[06:01:27] [main/INFO] [minecraft/HashCache]: Caching: total files: 47243, old count: 0, new count: 47244, removed stale: 0, written: 47243
+
+BUILD SUCCESSFUL in 26s
+11 actionable tasks: 3 executed, 8 up-to-date
+Configuration cache entry stored.

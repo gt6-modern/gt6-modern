@@ -1,0 +1,1175 @@
+{
+  "source_commit": "89847a6b3ed81f5ab49f4b456ad06fbe5347afb6",
+  "source_tree": "27023e83b7a889fba77af36a993d43e7be5f5023",
+  "capture_git_revision": "24f4a0f5166c17ec64bfda1e109931d2345b8ff8",
+  "attribution": "Both native captures ran the frozen reviewed working tree before the source ref update. Raw capture git_revision is preserved. The 185-file raw-blob publication manifest and Git tree reconstruction matched the published source tree exactly. Evidence/documentation commit does not change runtime source.",
+  "java_tests": {
+    "core": {
+      "tests": 1501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "neoforge": {
+      "tests": 1046,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/migration": {
+      "tests": 323,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/localization": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "python_tests": {
+    "tests": 53,
+    "failures": 0
+  },
+  "jar": {
+    "name": "gt6modern-neoforge-0.0.1-dev.jar",
+    "bytes": 36824993,
+    "sha256": "4c01bb4f99fbde3a34ed8344b50c9da704beb4922838801034f997e097276513"
+  },
+  "native_captures": [
+    {
+      "run": 1,
+      "total": 489,
+      "required_failures": 13,
+      "status": "complete",
+      "exit_code": 1
+    },
+    {
+      "run": 2,
+      "total": 489,
+      "required_failures": 14,
+      "status": "complete",
+      "exit_code": 1
+    }
+  ],
+  "viito": {
+    "prompt_tokens": 436984,
+    "completion_tokens": 152305,
+    "total_tokens": 589289,
+    "credit": 14.78
+  },
+  "reviewed_change_blobs": [
+    {
+      "path": "docs/reports/screenshots/visual-families-manifest.json",
+      "mode": "100644",
+      "sha": "15a2856312bff71f101701fe06e54508c3248572",
+      "bytes": 3381
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10080939.json",
+      "mode": "100644",
+      "sha": "9a47184a39f7de3959ead8b75b16b0ba59da6422",
+      "bytes": 640
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10081.json",
+      "mode": "100644",
+      "sha": "30dee37e1977d176e27a8f9ae6ce14f0acfd4d43",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10082.json",
+      "mode": "100644",
+      "sha": "a77db518314c8d88632eed29a7de5cca26b66ed2",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10083.json",
+      "mode": "100644",
+      "sha": "f8dae92eb2187844eb4d4fc1062fc7965e179cd2",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10084.json",
+      "mode": "100644",
+      "sha": "d7648ea6daad3c371e4519a6375d01d03f4df723",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10085.json",
+      "mode": "100644",
+      "sha": "446332e1783b258b6bb8fd0cf82158976400904f",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10086.json",
+      "mode": "100644",
+      "sha": "e919a21d192173301dda66de84dc1c28638e4212",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10087.json",
+      "mode": "100644",
+      "sha": "4782b8c5bb071a73603b61938d58da3b7bc6920c",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10088.json",
+      "mode": "100644",
+      "sha": "2de80f828750819ec7eff48d96d19bca56f3e6e2",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10089.json",
+      "mode": "100644",
+      "sha": "f980c288d140a1151b893d45b34168c99c913884",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10090940.json",
+      "mode": "100644",
+      "sha": "2b6a66917bbc730178f80e1bef377dd1fd5581a6",
+      "bytes": 640
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10091.json",
+      "mode": "100644",
+      "sha": "d60913a69abcffe6b40a3ec7f7d39fdc78a53e05",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10092.json",
+      "mode": "100644",
+      "sha": "0b3d2c705eac9f5e492a5319ba741f15d61e6f73",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10093.json",
+      "mode": "100644",
+      "sha": "9193712509c93096a4151eb6b845e517d225a7fb",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10094.json",
+      "mode": "100644",
+      "sha": "97d632a3527f7a6d09bb3306157d6cee9ad72f08",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10095.json",
+      "mode": "100644",
+      "sha": "f274642b6401d8cb6b37ceebc9df61a2343ebff2",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10096.json",
+      "mode": "100644",
+      "sha": "347ef45db09c2cf8f47148492d278fdc83299c55",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10097.json",
+      "mode": "100644",
+      "sha": "f92cc9bb84667b9a60ff88f25bc7a79421ad2adc",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10098.json",
+      "mode": "100644",
+      "sha": "f0fbd36d936d162fb03d7eb147fc856dcdb6c8bc",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/10099.json",
+      "mode": "100644",
+      "sha": "ce825b9c9f94fd726c316368729b4d2bfe5cd087",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14000.json",
+      "mode": "100644",
+      "sha": "3add515d93d900246a93fee4e3ffd0dd82a43a13",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14001.json",
+      "mode": "100644",
+      "sha": "8d37043019a79a028ad7524dbe6f307849e90991",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14002.json",
+      "mode": "100644",
+      "sha": "847656793361a0cfed84b7e951cecd0efbaf1b56",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14003.json",
+      "mode": "100644",
+      "sha": "ed0f351a3a20ac34d5b0d42052c7891915198ef6",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14004.json",
+      "mode": "100644",
+      "sha": "0414b19d3701154bc46abae096362b599f1aada8",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14010.json",
+      "mode": "100644",
+      "sha": "e0166114fbd41c101d02e6d25721a149586ee194",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14011.json",
+      "mode": "100644",
+      "sha": "69598b3b5c9bf6acc6b9579051c29b1f86420aec",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14012.json",
+      "mode": "100644",
+      "sha": "54e800a1f159cefada6495e8d091de7abea48344",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14013.json",
+      "mode": "100644",
+      "sha": "10938f7713fbee451a72c23f4c054b52ad897d2f",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14014.json",
+      "mode": "100644",
+      "sha": "ce11c3271c096751c73202ea06df7d477ee3b9a3",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14020.json",
+      "mode": "100644",
+      "sha": "fdfe8b79b232e957ec7993440901ddbd31061031",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14021.json",
+      "mode": "100644",
+      "sha": "0f7d521707adf71a824518b476f56f30ae578d9f",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14022.json",
+      "mode": "100644",
+      "sha": "c8a555d09fe1a90dfde617b83cfba28fbfcc7835",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14023.json",
+      "mode": "100644",
+      "sha": "a02d479a7cb4facfc122286c027140ced53e6084",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14024.json",
+      "mode": "100644",
+      "sha": "e6aa28966b1a67ad3883a2e78d21693d4df847d5",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14030.json",
+      "mode": "100644",
+      "sha": "fa884ffc77568201c93ea0fc85a9bca76b422ccb",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14031.json",
+      "mode": "100644",
+      "sha": "77b2345d7b7f292ddfcb8a844ddf667660d12907",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14032.json",
+      "mode": "100644",
+      "sha": "3ca6746d86598f230ff1ab6082424e3b143f9901",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14033.json",
+      "mode": "100644",
+      "sha": "85e8bab9729063aee6e86eb8356e0ff8197fcc61",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14034.json",
+      "mode": "100644",
+      "sha": "89583fc8d5e72a559cf7e7c0d64902fb2eacfecc",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14040.json",
+      "mode": "100644",
+      "sha": "87204645feb8fadcab7069e63de40dbaff01183c",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14041.json",
+      "mode": "100644",
+      "sha": "a97548d1e4fbdb168cdf9d95e33c0f5b1502eb51",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14042.json",
+      "mode": "100644",
+      "sha": "8f29bde388fede05511714dd6de845ab93edc638",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14043.json",
+      "mode": "100644",
+      "sha": "d7a18b883877163f3d75e77ec76f3de54bad10d5",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14044.json",
+      "mode": "100644",
+      "sha": "edf255c6f60c17ecfbea4012d67e6a737c80da63",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14500.json",
+      "mode": "100644",
+      "sha": "15c48ee0fc881299f2fdcb386a4a45f09ea4766f",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14501.json",
+      "mode": "100644",
+      "sha": "4033b3b67ca493e204e966f654aca11c57735ebd",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14502.json",
+      "mode": "100644",
+      "sha": "c5cef039c192962942e70b4f8a9170ce93862e28",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14503.json",
+      "mode": "100644",
+      "sha": "3a7b9a9f13a36b1eecdc189fc53072604021ce9f",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14504.json",
+      "mode": "100644",
+      "sha": "2b7787164aaaf94b0f6f1c191206edc37bc97f28",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14505.json",
+      "mode": "100644",
+      "sha": "a86798c8215054f906d151e606c749ad65debd10",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14510.json",
+      "mode": "100644",
+      "sha": "df96a8126189d44149d05b7ab4fadd352d8228c2",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14511.json",
+      "mode": "100644",
+      "sha": "b5409693d528d81ae4b799fd295d533e6a06c87d",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14512.json",
+      "mode": "100644",
+      "sha": "dff56400935bff04dd6cf7e2d95fcf028dd553cd",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14513.json",
+      "mode": "100644",
+      "sha": "9ad4c92253acdc555749d857e2a393346773dce4",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14514.json",
+      "mode": "100644",
+      "sha": "a051de7576a15d31f305702e83f54f79a034a7f0",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14515.json",
+      "mode": "100644",
+      "sha": "7b4668c1b7f824604dfbe97846a515b9a6f76c19",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14700.json",
+      "mode": "100644",
+      "sha": "fc2d87d8f024d4491c160fde47fd737a18a25b02",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14701.json",
+      "mode": "100644",
+      "sha": "181e6c9ad81ef5cd3c045a673a4c9f3510d0de8e",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/101301015.json",
+      "mode": "100644",
+      "sha": "1f83535b41f9cf2bb5bf771d7de98443f2c6bb72",
+      "bytes": 670
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10131.json",
+      "mode": "100644",
+      "sha": "7da479886d2317296e8512323f3965fb18608faf",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10132.json",
+      "mode": "100644",
+      "sha": "01d1b1aaa6bdf1edd7d08c74610e3629daaa7826",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10133.json",
+      "mode": "100644",
+      "sha": "0925a7bfbdda7ca5f029a36548a996c05063cdc8",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10134.json",
+      "mode": "100644",
+      "sha": "a371aefff16929f33c88b61def62693967751b32",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10135.json",
+      "mode": "100644",
+      "sha": "50072ee5aba91cc21f5085cafe623ffd0994bf2a",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10136.json",
+      "mode": "100644",
+      "sha": "b9947b653df86befd40413128fc8dc4e838d8c7d",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10137.json",
+      "mode": "100644",
+      "sha": "1ee636454cc625eec549b72101026ded6087d6fc",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10138.json",
+      "mode": "100644",
+      "sha": "f6df63707b0f36cecba8910ac6cbfad15fbb38d5",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10139.json",
+      "mode": "100644",
+      "sha": "8e9ed6520a56964deccd73bb96cd1cddca967c9a",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/101401016.json",
+      "mode": "100644",
+      "sha": "03015e32bb2de41698146a6f72449b5610092259",
+      "bytes": 670
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10141.json",
+      "mode": "100644",
+      "sha": "a8337333c40e14856bace5a250594c0fd355092a",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10142.json",
+      "mode": "100644",
+      "sha": "c2baf1c069ae011907f3b866650ff590a87b06fc",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10143.json",
+      "mode": "100644",
+      "sha": "fb3ca8ca3c6c6174d78a3bd390e108f11b4bbd24",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10144.json",
+      "mode": "100644",
+      "sha": "b9e605c39fb396d1aa2569efa512f9663797eec6",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10145.json",
+      "mode": "100644",
+      "sha": "99220dbbb91253e4de8f89da9ac6ae1c0f0a27d1",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10146.json",
+      "mode": "100644",
+      "sha": "cbd531596b98ca878082d7c877a368b74fc3c660",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10147.json",
+      "mode": "100644",
+      "sha": "d6bebc93383ddb03c59b02b6d6abe4d023574933",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10148.json",
+      "mode": "100644",
+      "sha": "ecdf0bd8b0776caf47af9792a5192bee435b7649",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/crystal_charger/10149.json",
+      "mode": "100644",
+      "sha": "f0bb47185b43da485b5bf933a004e5f0623c11fa",
+      "bytes": 646
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10001.json",
+      "mode": "100644",
+      "sha": "6433d38eb9f62b4ec83c981bf25bff3924847420",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10002.json",
+      "mode": "100644",
+      "sha": "9f4dd86d75af6672ca9ffafbb9d520701b9d5f2a",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10003.json",
+      "mode": "100644",
+      "sha": "380640ac40e52e53271b785c265635d684dfaaae",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10004.json",
+      "mode": "100644",
+      "sha": "39ff2c5a5e36872f6477f8f0a8adffa3c1d8b1ad",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10005.json",
+      "mode": "100644",
+      "sha": "7832bd157116e1ad5cb0ba2d89dd18e8ffd9c4b2",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10011.json",
+      "mode": "100644",
+      "sha": "364b693aaff74d9cc5bafb9c7897a556aedbae7d",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10012.json",
+      "mode": "100644",
+      "sha": "a1536dea871c23a751f9601196b9a54041712a86",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10013.json",
+      "mode": "100644",
+      "sha": "c2bc25d517e7dfcfb0f1e847d0121790033af9ef",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10014.json",
+      "mode": "100644",
+      "sha": "25290aea9a48ea713dc529d2a6b9180d8ce96841",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10015.json",
+      "mode": "100644",
+      "sha": "88483438aa368f837669cd29bcf13b77fb52b4ec",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10021.json",
+      "mode": "100644",
+      "sha": "6062229825077489274f84eaa2814887c5b748ed",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10022.json",
+      "mode": "100644",
+      "sha": "b37eb6d6f24f77708b1f4c0e1364b08b9e4f1c0d",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10023.json",
+      "mode": "100644",
+      "sha": "a77fa2f489737e3db2bb5bae0b4734dc7cf3f63e",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10024.json",
+      "mode": "100644",
+      "sha": "b93c2de8f60edec503a338e0f6cf55fb783b5dd9",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10025.json",
+      "mode": "100644",
+      "sha": "32bbba9d60e6629866b30720649ca29ec8c8e0ff",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10040.json",
+      "mode": "100644",
+      "sha": "1b98329b94f12f1391e7148bd25ad11d6c6aed3a",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10041.json",
+      "mode": "100644",
+      "sha": "874389fb4ae4cb60318357fd2b603cafbd770391",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10042.json",
+      "mode": "100644",
+      "sha": "298890757c5791db6e4ccb9550f968057d17a620",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10043.json",
+      "mode": "100644",
+      "sha": "cdd5982b0f22ba1e030ab4bf33053756df26c84a",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10044.json",
+      "mode": "100644",
+      "sha": "9169fffab79f2dd676c64efcb83cc268c2f875aa",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10045.json",
+      "mode": "100644",
+      "sha": "6f0dd5af216757a1d2213a9d1847ac7eae48f53b",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10046.json",
+      "mode": "100644",
+      "sha": "34fe9257d391e6e68d897832d47a1e8ea5200f25",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10047.json",
+      "mode": "100644",
+      "sha": "734c3292c282acd5ed16e45bb7cbbceb68d25ab5",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10048.json",
+      "mode": "100644",
+      "sha": "a8a64745201a5a9df185a6e99fcf8bb1d9ab9f6a",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10064.json",
+      "mode": "100644",
+      "sha": "5601fa099e86836ca3666ccf9a3faaf79347dd79",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10065.json",
+      "mode": "100644",
+      "sha": "84dfa92252792236736f3ad9da5f7f6fc9433520",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10066.json",
+      "mode": "100644",
+      "sha": "2ea51ae12d044a225f2c50ffdd00e5569890f139",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10067.json",
+      "mode": "100644",
+      "sha": "89e6277cbbaf4971546eb621a29608e5bd994a9f",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10068.json",
+      "mode": "100644",
+      "sha": "ce323d07cb66237fa97e9f51e764b1fda65d9bb1",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10111.json",
+      "mode": "100644",
+      "sha": "02ab35645fb38e084bff21a03fb54f616e537c10",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10112.json",
+      "mode": "100644",
+      "sha": "24c51d79d91b970ad9a417645eca529f2967505a",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10113.json",
+      "mode": "100644",
+      "sha": "dac70bba1c5552a9739b8f82feefd8fbfaf201b2",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10114.json",
+      "mode": "100644",
+      "sha": "7b814e36fc0ae19fe3f4c77cff0bccd86977c0c0",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10115.json",
+      "mode": "100644",
+      "sha": "3d4c63f7412b28fdb2326cdc8fb66b14d1d7ca76",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10161.json",
+      "mode": "100644",
+      "sha": "fd9c162a901315f9b34f43d8425bdf8b2b51b8ef",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10162.json",
+      "mode": "100644",
+      "sha": "9b2eace818e00b761acba3dd77670b39318087b2",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10163.json",
+      "mode": "100644",
+      "sha": "17667633d6457d1e7b1516b62847d95f281478f1",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10164.json",
+      "mode": "100644",
+      "sha": "0ecfa45278c0c29ca769ade3ffe95d52b9fbde04",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/10165.json",
+      "mode": "100644",
+      "sha": "79573e9c71e57378c5ff727b650fe3173f1c363b",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24777.json",
+      "mode": "100644",
+      "sha": "07d65be55f26feb1cc4221d5b25ae8b91a9478eb",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24778.json",
+      "mode": "100644",
+      "sha": "660a489fea8c066cd0d21159d350e042b35b9ba0",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24787.json",
+      "mode": "100644",
+      "sha": "b3925ff10e78312f82146ae2fff613816d9a60bb",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24788.json",
+      "mode": "100644",
+      "sha": "7c7f025308469ddbcb555da0e21c58b97bbbafaf",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24797.json",
+      "mode": "100644",
+      "sha": "187988287097c72085235a0867194e7b12030ad2",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24798.json",
+      "mode": "100644",
+      "sha": "ed9ac47f5d8ec4db5681e2250b45edaa02a660de",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24807.json",
+      "mode": "100644",
+      "sha": "acf27bcd1ad08cd79443bd9196d4cd91421c8d02",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24808.json",
+      "mode": "100644",
+      "sha": "24f259630bf32905cbe0e8611101820214a8cd13",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24817.json",
+      "mode": "100644",
+      "sha": "8d1fa62ba07bfc5420bba3a58ea7c87c16605a8d",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24818.json",
+      "mode": "100644",
+      "sha": "7763ec84b025310bb0fb6ad57d5c92b0f9004b3d",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24827.json",
+      "mode": "100644",
+      "sha": "fd4783344e9036cc086abf3f764fd8207a966c44",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24828.json",
+      "mode": "100644",
+      "sha": "8651b7dfe0ed43daa660231f36595f986e2759a2",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24837.json",
+      "mode": "100644",
+      "sha": "fa4518c2e78e44831d0ea72d55582404470c88c9",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24838.json",
+      "mode": "100644",
+      "sha": "1699a1b5ebc4e5ded6fde7fb2805c7d37b1d5554",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24847.json",
+      "mode": "100644",
+      "sha": "84a80fa834776368b19ff9b591c7ef96cfae08bc",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24848.json",
+      "mode": "100644",
+      "sha": "3152cf6b28dcc3a5db08aebaa3edf08635e20f09",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24857.json",
+      "mode": "100644",
+      "sha": "b09789ca5ebfefdecb01be1fd73e3bb3fd12ee3a",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24858.json",
+      "mode": "100644",
+      "sha": "a67ed0013a086006a69a4c80fb0facef5e18602c",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24867.json",
+      "mode": "100644",
+      "sha": "26d9f40ad9f81ebff30f4563ea3b8353862e6bfa",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24868.json",
+      "mode": "100644",
+      "sha": "9ce43544edae2d918801f116df3525baeb3489f8",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24877.json",
+      "mode": "100644",
+      "sha": "3b2f12e6d7c850771810e8d7971ea95c752ca54c",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24878.json",
+      "mode": "100644",
+      "sha": "4976f82a4e3b570f5c326b4712f4a7c46e451c05",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24887.json",
+      "mode": "100644",
+      "sha": "d828c922a20d93595cac519befff760a00baf056",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24888.json",
+      "mode": "100644",
+      "sha": "2f8ae694531e0eaa4959766a6c6261d548e01832",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24897.json",
+      "mode": "100644",
+      "sha": "650fc9e6089da8b3b3989211e539a475af664c2c",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/24898.json",
+      "mode": "100644",
+      "sha": "84fe928ea8422ca34331a60193bddd94875aa8a6",
+      "bytes": 652
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10101.json",
+      "mode": "100644",
+      "sha": "9ac534a7afdff859d8d2124f75aa07c73c001b9d",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10102.json",
+      "mode": "100644",
+      "sha": "8031d1bf4a6b047307db70065c8728cf6b7923a7",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10103.json",
+      "mode": "100644",
+      "sha": "f4131d65a0a315b37dd25edfd1736a5b8d4447a8",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10104.json",
+      "mode": "100644",
+      "sha": "cc5e5aa2483a504350d9bd3fe267c735d7905084",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10105.json",
+      "mode": "100644",
+      "sha": "ae2e7ae9ba243bfbd4d44cfb3d45baac42e7c5b0",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10151.json",
+      "mode": "100644",
+      "sha": "34c463ff4e12392ab5612925f1f86b8de9363702",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10152.json",
+      "mode": "100644",
+      "sha": "83d4624b4ca6c8a02236403babe023d1254f8cf4",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10153.json",
+      "mode": "100644",
+      "sha": "f8fbb8767e6b50464563128649a804aac96f520d",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10154.json",
+      "mode": "100644",
+      "sha": "044d6a7217c2e4adc4ac45b827192159411aeb22",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/laser_chain/10155.json",
+      "mode": "100644",
+      "sha": "fb856d88ba99004cac634b7e98016cd388f9f10b",
+      "bytes": 622
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/client/Gt6Client.java",
+      "mode": "100644",
+      "sha": "6ea25e4dd59b0b2274d6c01c53075cefd1805207",
+      "bytes": 7558
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java",
+      "mode": "100644",
+      "sha": "a89472d154b8ee03f170266ed32d3b6118681d0d",
+      "bytes": 8481
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/data/MachineBlockAssetsProvider.java",
+      "mode": "100644",
+      "sha": "df06e00a6ad162599719820936096409478b0b0e",
+      "bytes": 110817
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlock.java",
+      "mode": "100644",
+      "sha": "abc08e46df6101263f46c32c88e0d933d317cf51",
+      "bytes": 6787
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlockEntity.java",
+      "mode": "100644",
+      "sha": "924de4ea8d79aea61ca01f7ed31e94403e533cf8",
+      "bytes": 23635
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/CoveredEnergyBlockEntity.java",
+      "mode": "100644",
+      "sha": "879549caff3d1dfbec126378ff3497039fbda23d",
+      "bytes": 12834
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyConverterBlock.java",
+      "mode": "100644",
+      "sha": "2edde58d1385ac317deaceb8e008c91e7dc62a4f",
+      "bytes": 5580
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyConverterBlockEntity.java",
+      "mode": "100644",
+      "sha": "9b988b1f8c00f25923cc30a4e5fffc6f7e0e8b11",
+      "bytes": 18247
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverGameTests.java",
+      "mode": "100644",
+      "sha": "59ce5542248ed309bdfb065cec87e1fdb79dac59",
+      "bytes": 21608
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverWorldGameTests.java",
+      "mode": "100644",
+      "sha": "c6ff48fe360a26c94a74def7c26a1d7309b779a7",
+      "bytes": 22085
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointPersistenceGameTests.java",
+      "mode": "100644",
+      "sha": "d4125ae6ebcc6386ccd7de843520c5286758f9c6",
+      "bytes": 13844
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/Gt6MachineCapabilities.java",
+      "mode": "100644",
+      "sha": "ea9d63bab42758dbe32913b5d1f39ef9d97df7da",
+      "bytes": 16823
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/LegacyMachineEnergyData.java",
+      "mode": "100644",
+      "sha": "7ae432583d0edce414ff196433bc6a3244cdd1d3",
+      "bytes": 4261
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlock.java",
+      "mode": "100644",
+      "sha": "067ed23f576a08a5eb95cc185d97e5cea404fc9e",
+      "bytes": 19056
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java",
+      "mode": "100644",
+      "sha": "aa590b19abee300a7ab8cb1c77d130397ca133cd",
+      "bytes": 63562
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineCoverRedstoneGameTests.java",
+      "mode": "100644",
+      "sha": "c2b691e806ec0b72a91ae67a3c4e0ee30b4f55e9",
+      "bytes": 4136
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PassiveBatteryBlock.java",
+      "mode": "100644",
+      "sha": "5a7759f9531000f6ada571896345e99510b21c2e",
+      "bytes": 5766
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PassiveBatteryBlockEntity.java",
+      "mode": "100644",
+      "sha": "e9d37ac780da73b288ba6e8a9027f055d355f0c3",
+      "bytes": 13784
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6BlockEntities.java",
+      "mode": "100644",
+      "sha": "b6f5cdf8ab387f046d687a473a95f1ac649c8823",
+      "bytes": 27177
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/data/DedicatedEnergyBlockAssetsTest.java",
+      "mode": "100644",
+      "sha": "6230f1a4139feb146251edb1d94934f6f798be1f",
+      "bytes": 8701
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/EnergyEndpointPersistenceTest.java",
+      "mode": "100644",
+      "sha": "8372c986489b13fe37af2209b91be5390ca5434c",
+      "bytes": 26166
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/LegacyMachineEnergyDataTest.java",
+      "mode": "100644",
+      "sha": "e72b937559cad75f8d082758b056220f99185313",
+      "bytes": 4382
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineRuntimeCoverRegressionTest.java",
+      "mode": "100644",
+      "sha": "d2def183bb63fcde3e0734e45413773f4de869e3",
+      "bytes": 20338
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/SensorPlatformIntegrationTest.java",
+      "mode": "100644",
+      "sha": "f8f1d2dd47b3024371af62b574d44ce1ce0f1f4f",
+      "bytes": 17241
+    },
+    {
+      "path": "qa/gametest_gate.py",
+      "mode": "100644",
+      "sha": "f58232ca86109a130c1cf3e1e34d44d300dd72b6",
+      "bytes": 28345
+    },
+    {
+      "path": "qa/tests/test_gametest_gate.py",
+      "mode": "100644",
+      "sha": "951c467c100d46f474e270cb89010518923bb5d3",
+      "bytes": 29870
+    },
+    {
+      "path": "tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyGitBlobDigests.java",
+      "mode": "100644",
+      "sha": "ca03f27fd09a9dd07b84ef7cf6a9816ed6023d29",
+      "bytes": 9525
+    },
+    {
+      "path": "tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyInventoryGenerator.java",
+      "mode": "100644",
+      "sha": "92ccb72cfcf7f32a5eb45b7f0a2f69682344821c",
+      "bytes": 37745
+    },
+    {
+      "path": "tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyMaterialParser.java",
+      "mode": "100644",
+      "sha": "0c73638c422c8a84b8fbfe09d82178e431371fb5",
+      "bytes": 31392
+    },
+    {
+      "path": "tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyInventoryGeneratorTest.java",
+      "mode": "100644",
+      "sha": "e5dcf04097b63f41ec089a9d5f438c764e2f68f7",
+      "bytes": 17517
+    }
+  ]
+}

@@ -777,3 +777,6 @@ Acting on that, `MultiblockMachineStructures` moved from `neoforge.machine` to `
 
 
 B00 restoration note (2026-10-03): D164–D166 above are restored prior owner decisions, not new scope expansion. D165 clarifies the implemented SHA-256 input: pinned blob content bytes without the Git object header. Under the current delivery plan, remaining bee work belongs to B06 and exploration/DungeonGT work to B09. The candidate preserves existing G08 code; these historical rulings do not declare those packages complete.
+
+
+B00 review implementation clarification (2026-10-03): the three dedicated energy payloads use schema version 1 and actual namespaced catalog ids; their previously unversioned dedicated payload is an explicit v0 input. Earlier modern generic machine schema 1/2 migrates only matching packet-family charge and validated cover state, then saves under the dedicated BE id. A failed persisted Power Cell load never restores the fresh-item full-charge default. This is not 1.7.10 save compatibility. Passive cells keep the pinned legacy no-cover contract. Dedicated endpoint resources follow the actual six-facing block properties; unrelated active-overlay work is not added. D165 now pairs pinned digest bytes with the same pinned parsing/enumeration source. See [review-fix report](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md).

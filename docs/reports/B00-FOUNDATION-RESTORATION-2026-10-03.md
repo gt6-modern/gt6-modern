@@ -1,5 +1,7 @@
 # B00 foundation restoration candidate — 2026-10-03
 
+Latest review-fix candidate and validation: [B00 Codex review fixes](B00-CODEX-REVIEW-FIXES-2026-10-03.md). The results below describe the initial candidate.
+
 ### Task
 
 B00 — 恢复主线和统一基础契约. Restores the applicable T127A/B/E,
