@@ -875,6 +875,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false))
     );
 
+    // Path segments in these tables become ResourceLocation paths (see s9PlaceableJson),
+    // so they must be lowercase snake_case; see AGENTS.md "Resource paths and form names".
     private static final Map<Integer, String> S9_PLACEABLE_EXTENDERS = Map.ofEntries(
         Map.entry(30000, "extenders/inv"), Map.entry(30001, "extenders/tank"),
         Map.entry(30002, "extenders/inv_tank"), Map.entry(30255, "extenders/universal")
