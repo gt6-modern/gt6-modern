@@ -5,7 +5,7 @@ This file is a living migration index.
 
 ## B00 restoration candidate — 2026-10-03
 
-Status: **candidate awaiting draft PR/human review; not COMPLETE_ON_MAIN**.
+Status: **draft PR #370 awaiting human review; not COMPLETE_ON_MAIN**.
 This section describes the B00 working candidate against claim commit
 `8ee71ec23a19d7d2668d702bf823a1ae2e50884f`; it does not rewrite historical audit facts.
 All upstream references use pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`.

@@ -7,14 +7,14 @@ T128 and P12-E02/E06/F08 maintenance deliveries under
 [delivery plan §3](../PLANS/PROJECT-DELIVERY-2026-10-03.md#3-先交付-b00恢复已合并成果和基础合同),
 while preserving P12-G08 (#360).
 
-Status: **candidate awaiting draft PR and human review; not COMPLETE_ON_MAIN**.
+Status: **DELIVERED_PR — [draft PR #370](https://github.com/gt6-modern/gt6-modern/pull/370), awaiting human review; not COMPLETE_ON_MAIN**.
 Branch: `agent/dot/b00-foundation-restoration`.
 Comparison baseline: claim commit `8ee71ec23a19d7d2668d702bf823a1ae2e50884f`
 (the claim records code base `ceba3b4bea013010b40008dadba0778177b209fc`).
 Implementation: Viito `CodeBuddy-CN/deepseek-v4.1-flash`; coordination and independent review: dot.
 Runtime/source commit: `30d703334d4c2fbe9e94426c018f65739fbed53f` (final evidence/documentation commit follows).
 NeoForge JAR: `gt6modern-neoforge-0.0.1-dev.jar`, SHA-256 `31ae5970720d1dd91aa59500743c0b840952bddf2eb8fb312e58f6d5807cc283`; 36,773,304 bytes.
-Draft PR: **PENDING**. No merge is authorized by this delivery.
+Draft PR: [#370](https://github.com/gt6-modern/gt6-modern/pull/370). No merge is authorized by this delivery.
 
 ### Changed
 
@@ -114,11 +114,11 @@ The current candidate passes `./gradlew test build`; all 2,843 Java unit tests a
 | A→B exact comparison | PASS for comparison only: no new/changed failures, missing IDs or required-flag changes; igniter and spring passed B without code changes, so they are intermittent, not repaired. [Comparison](data/B00-gametest-2026-10-03/comparison.json). |
 | Final full GameTest C on `30d7033` | COMPLETE,479 IDs,14 required failures, raw exit1. Powered cooler assertion passes. [Native evidence](data/B00-gametest-2026-10-03/run3/summary.json). |
 | C→B comparison | **FAIL/exit1**, correctly reporting the newly observed `coldironmaterialreturnsninescrapsandcannotduplicate` assertion. No missing IDs or changed existing failure messages. Cooler is corrected; drill merely passed this observation. [Unsuppressed comparator result](data/B00-gametest-2026-10-03/comparison-run3-vs-run2.json). |
-| Review and publication | Independent contract review found no actionable introduced bug. Human draft-PR review remains required. Draft PR **PENDING**; no merge performed. |
+| Review and publication | Independent contract review found no actionable introduced bug. Human draft-PR review remains required. Draft PR [#370](https://github.com/gt6-modern/gt6-modern/pull/370); no merge performed. |
 
 The first two captures were made from the restored working tree before the final cooler fixture correction. Their `git_revision` is the claim/base HEAD, not a claim that unmodified main was tested. The final capture is separately attributed. Generated-content changes after A/B only made migration output match unchanged runtime bytes, and the lossless ledger format does not affect gameplay.
 
-B00 explicitly permits a classified residual baseline: delivery plan §3 says known failures must be traced per ID and restoration is not equivalent to clearing all product issues. [Current triage TSV](data/B00-GAMETEST-CANDIDATE-2026-10-03.tsv) contains exact observed messages, source/stack evidence, category, confidence and B-package owner for the union of 18 observed failure IDs across all three runs. It is not an allowlist. The initial two-run categories were10 test, 5 environment and 2 product findings (confirmed slab/full-block COLOR mismatch, provisional brass compound accounting). Several normal-terrain or separate-server-restart tests deliberately reject the flat/same-JVM full suite. Stale fluid fixtures violate real host policies. Historical matches and unchanged direct source are recorded where established; two same-candidate observations alone do not prove all failures predate B00.
+B00 explicitly permits a classified residual baseline: delivery plan §3 says known failures must be traced per ID and restoration is not equivalent to clearing all product issues. [Current triage TSV](data/B00-GAMETEST-CANDIDATE-2026-10-03.tsv) contains exact observed messages, source/stack evidence, category, confidence and B-package owner for the union of 18 observed failure IDs across all three runs. It is not an allowlist. Across all three runs, the union is classified as 11 test (including provisional cold-iron), 5 environment, and 2 product findings; confidence and unresolved alternatives stay visible. The initial two-run categories were 10 test, 5 environment and 2 product findings (confirmed slab/full-block COLOR mismatch, provisional brass compound accounting). Several normal-terrain or separate-server-restart tests deliberately reject the flat/same-JVM full suite. Stale fluid fixtures violate real host policies. Historical matches and unchanged direct source are recorded where established; two same-candidate observations alone do not prove all failures predate B00.
 
 The cooler mismatch was directly caused by restoring the real previously delivered converter: its old fixture assumed free generic emission. B00 repairs that fixture by facing the converter toward the crucible, supplying one real 32 EU packet through an allowed side and checking simulation purity; the original normal-tick signed-cooling assertion remains. Other package gameplay is not changed merely to turn this baseline green. The final cold-iron assertion is newly observed, passed A/B, and remains explicitly unresolved; its exact held-item/count condition does not expose the failed conjunct. The test and smeltery implementation are byte-identical to the claim baseline, while actual iron adapter resolution has focused passing coverage. This is evidence for provisional B02 ownership, not proof that the runtime cannot regress. The comparator remains red; the draft requests human review of the classified baseline rather than a whole-product pass.
 
@@ -138,7 +138,7 @@ Actual Viito usage returned by the provider totals **846,037 tokens; 21.23 repor
 
 ### Risks / TODO
 
-- Full-server GameTests remain red:479 tests with17/15/14 required failures. The final comparison is red for the newly observed cold-iron assertion. Each observed ID has category/confidence/source/package evidence; the brass/cold-iron conservation findings retain uncertainty and require B02 investigation. The confirmed slab COLOR mismatch belongs to B10. Do not describe the successful Java build as a full-gameplay pass.
+- Full-server GameTests remain red: 479 tests with 17/15/14 required failures. The final comparison is red for the newly observed cold-iron assertion. Each observed ID has category/confidence/source/package evidence; the brass/cold-iron conservation findings retain uncertainty and require B02 investigation. The confirmed slab COLOR mismatch belongs to B10. Do not describe the successful Java build as a full-gameplay pass.
 - Publish only a draft PR awaiting human review. B00 remains unmerged and must not be
   marked `COMPLETE_ON_MAIN`; dependent packages are not unlocked by this draft report.
 - B03 retains its complete-energy/axle/gearbox gameplay obligations; B04 retains the

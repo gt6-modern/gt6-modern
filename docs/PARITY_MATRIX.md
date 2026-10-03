@@ -3,7 +3,7 @@
 
 ## B00 candidate restoration — 2026-10-03
 
-**Candidate awaiting draft PR/human review; not COMPLETE_ON_MAIN.** Compared with
+**Draft PR #370 awaiting human review; not COMPLETE_ON_MAIN.** Compared with
 claim commit `8ee71ec23a19d7d2668d702bf823a1ae2e50884f`, the working candidate restores
 the foundation described below. The following historical baseline correction remains
 an audit of `241aecc6…`, not a description of this candidate.
