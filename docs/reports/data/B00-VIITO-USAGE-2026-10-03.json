@@ -1,0 +1,27 @@
+{
+  "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+  "reported_units": "credit (provider-supplied unit; no currency quoted)",
+  "implementation": "Viito-generated code reviewed and applied by dot; generated data produced by repository generators",
+  "central_calls": 28,
+  "central": {
+    "total_tokens": 369937,
+    "credit": 8.47
+  },
+  "recipe_contracts": {
+    "total_tokens": 233758,
+    "credit": 5.67
+  },
+  "energy_endpoints_including_cooler_fixture": {
+    "total_tokens": 123379,
+    "credit": 3.65
+  },
+  "test_baseline": {
+    "total_tokens": 118963,
+    "credit": 3.44
+  },
+  "totals": {
+    "total_tokens": 846037,
+    "credit": 21.23
+  },
+  "accounting": "Sum of actual returned successful-call usage, including generated revisions rejected during review. Pre-execution denials did not return usage and are not presented as charged calls. No automatic retries of ambiguous paid calls."
+}

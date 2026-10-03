@@ -1,0 +1,47 @@
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33433 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33433 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :migration-tools:generateSemanticCoverage :migration-tools:generateReviewedContent :migration-tools:test --tests *SemanticCoverageGeneratorTest --tests *UniversalReviewedResourceProjectionTest :neoforge:test --tests *ReviewedUniversalProcessingRecipeProviderByteParityTest
+> Task :core:processResources UP-TO-DATE
+> Task :migration-tools:processResources NO-SOURCE
+> Task :migration-tools:processTestResources UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :migration-tools:compileJava
+> Task :migration-tools:classes
+
+> Task :migration-tools:generateSemanticCoverage
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33433 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33433 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Generated T128 semantic coverage ledger (6c196822c17d50dbcc25486d3c71c604215868f0d57450b65920c458cc72e2ed).
+
+> Task :migration-tools:generateReviewedContent
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33433 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33433 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :neoforge:processResources UP-TO-DATE
+> Task :migration-tools:compileTestJava
+> Task :migration-tools:testClasses
+
+> Task :migration-tools:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33433 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33433 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+> Task :neoforge:compileTestJava
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:testClasses
+
+> Task :neoforge:test
+Picked up JAVA_TOOL_OPTIONS: -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=33433 -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=33433 -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :migration-tools:generateReviewedContent
+Generated reviewed Phase 12 content (20351179324372688b8a42bf138b1ea8f8f4575e6f0655425b4a08b109b00d13).
+
+BUILD SUCCESSFUL in 30s
+19 actionable tasks: 7 executed, 12 up-to-date
+Configuration cache entry stored.

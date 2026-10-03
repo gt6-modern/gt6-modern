@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 617,
+      "members": 635,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -50,7 +50,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1726,
+      "members": 1744,
       "screenshot": null,
       "status": "pending-real-client"
     },

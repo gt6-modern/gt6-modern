@@ -1,0 +1,25 @@
+schema_version	2
+baseline_commit	ab42e45d2
+baseline_date	2026-09-29
+confirmation_commit	af7a98b705
+run_command	./gradlew :neoforge:runGameTest
+source	PR339 / issue325 https://github.com/gt6-modern/gt6-modern/pull/339 https://github.com/gt6-modern/gt6-modern/issues/325
+provenance_note	Provenance only; NOT an allowlist; not read by qa/gametest_gate.py. Historical IDs are method-name only; 'heldcontainers...' was ambiguous across two runtime classes. classification values are original triage hypotheses, not verified current product conclusions.
+total_tests	456
+red_count	14
+summary_line	14 required tests failed :(
+gametest_name	last_observed_commit	last_observed_date	cluster	assertion_message	classification
+everycatalogcarriercanbeminedwithoutlossorduplication	af7a98b705	2026-09-29	stale-expectation	Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2	test-stale-expectation
+frontreceiverconsumesandroofneighbourimmediatelyblocksthenrestores	af7a98b705	2026-09-29	solar-eu-delta-mismatch	front receiver did not receive solar EU: expected delta 16, got 2	product-defect-candidate
+heldcontainersrespectstackinventoryfullandcreativetransactions	af7a98b705	2026-09-29	fluid-fixture-0-1000	could not prepare fluid fixture: 0/1000	harness-environment
+naturallayeroresurvivesrealunloadandcanbesurvivalminedexactlyonce	af7a98b705	2026-09-29	requires-normal-terrain	Natural layer lifecycle requires normal terrain, not flat fixtures	test-design-unsatisfiable
+naturalmaterialmarkerssurviverealchunkunloadandyieldexactlyonce	af7a98b705	2026-09-29	requires-normal-terrain	Natural ore lifecycle requires normal terrain, not flat fixtures	test-design-unsatisfiable
+normalterrainsuppliesrealtreeleavesandhandcollectiblesticks	af7a98b705	2026-09-29	requires-normal-terrain	natural gate requires normal terrain	test-design-unsatisfiable
+primaryslabmergerequiresmatchingfamilyandcolor	af7a98b705	2026-09-29	wrong-block-property	Cannot set property IntegerProperty{name=color, values=[0-15]} as it does not exist in Block{gt6modern:cfoam}	test-code-bug
+realplacementfaceshostfillsgasandexposesnocapability	af7a98b705	2026-09-29	fluid-fixture-0-1000	could not prepare fluid fixture: 0/1000	harness-environment
+realrandomtickhonorslightandoneinsevengate	af7a98b705	2026-09-29	probabilistic-dark-setup	dark random-tick setup has light 14	flaky-probabilistic
+registeredfiltersacceptgasandplasmaandvoidbeforefiltering	af7a98b705	2026-09-29	fluid-fixture-0-1000	could not prepare fluid fixture: 0/1000	harness-environment
+registeredfiltersrejectgasandacidacceptmagicandvoidbeforefiltering	af7a98b705	2026-09-29	fluid-fixture-0-1000	could not prepare fluid fixture: 0/1000	harness-environment
+registeredphaseandacidfiltersrunbeforehostmutation	af7a98b705	2026-09-29	acid-funnel-not-consuming	acid-proof funnel did not consume the acid container: 1 gt6modern:sulfuric_acid_bucket	product-defect-candidate
+saplingandlogcallbacksreachtheiractualmachineindexes	af7a98b705	2026-09-29	nosuchelement-no-stack	java.util.NoSuchElementException	needs-stacktrace
+verifytreeproductsafteractualserverrestart	af7a98b705	2026-09-29	same-jvm-restart-refusal	restart verification refuses same-JVM prepare/verify; stop and restart required	test-design-unsatisfiable

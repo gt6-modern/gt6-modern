@@ -1,5 +1,27 @@
 # GT6 Modern Parity Matrix
 
+
+## B00 candidate restoration — 2026-10-03
+
+**Candidate awaiting draft PR/human review; not COMPLETE_ON_MAIN.** Compared with
+claim commit `8ee71ec23a19d7d2668d702bf823a1ae2e50884f`, the working candidate restores
+the foundation described below. The following historical baseline correction remains
+an audit of `241aecc6…`, not a description of this candidate.
+
+| Area | Candidate evidence / boundary |
+| --- | --- |
+| Catalog / registration | 1,390 definitions; 36 battery-box/crystal-charger tiers and their resources/en/zh names restored. 52 axles (48 metal + four wood) and 13 custom gearboxes have pinned source-class metadata and unchanged modern IDs. |
+| Energy endpoints | Eight #341 platform classes and block/BE/component/capability dispatch restored, with the stacked BatteryBox simulation-remainder correction. Remaining complete-energy work is B03. |
+| Covers | #331 host, resource-policy wrappers, interactions and persisted/synchronized cover state restored. #340/#344 new cover semantics remain B04. |
+| Forms / providers / recipes | Shared dust vocabulary, exact calcite/pyrolusite/osmium_elemental aliases, eight vanilla-provider pairs, actual ItemStack adapter round trips and production bootstrap guards. Native universal zero chance is preserved; legacy defaults are resolved only at adaptation. |
+| Retained maintenance / G08 | Applicable #343/#345/#346/#347/#349/#352/#361 restored; #356/#358 package moves adjudicated without treating existing implementation/tests as deleted. #360 bee/exploration/entity/loot/dungeon additions and existing #336 client installer wiring retained. |
+| Verification tooling | #339 historical 14-row TSV restored as provenance only. Current runner requires complete unique-ID discovery/results and compares actual failures/messages, with manual execution documented in `qa/README.md`. |
+| Observed validation |2,843 Java tests, zero failures/errors/skips (1,501 core /1,020 NeoForge /319 migration /3 localization) ; 50 Python gate tests pass; full test/build and datagen/generator contracts pass. Full GameTests:479 IDs,17 → 15 → 14 required reds. Powered cooler passes; final comparison is red for newly observed cold-iron assertion. Exact evidence and18-ID union triage are in the report; full gameplay is not all green. |
+
+Detailed candidate evidence and remaining review boundary:
+[B00 restoration report](reports/B00-FOUNDATION-RESTORATION-2026-10-03.md).
+This candidate does not unlock dependent packages or establish B11/B13 acceptance.
+
 ## Current baseline correction — 2026-10-03
 
 Current task scope and acceptance come from the [delivery plan](PLANS/PROJECT-DELIVERY-2026-10-03.md)

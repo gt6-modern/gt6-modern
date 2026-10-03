@@ -2,6 +2,27 @@
 
 This file is a living migration index.
 
+
+## B00 restoration candidate — 2026-10-03
+
+Status: **candidate awaiting draft PR/human review; not COMPLETE_ON_MAIN**.
+This section describes the B00 working candidate against claim commit
+`8ee71ec23a19d7d2668d702bf823a1ae2e50884f`; it does not rewrite historical audit facts.
+All upstream references use pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`.
+
+| Pinned source / existing contract | Classification | Candidate mapping |
+| --- | --- | --- |
+| `gregtech/loaders/b/Loader_MultiTileEntities.java`, battery-box/crystal-charger loops L893/L969 and axle/gearbox registrations | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | #359 restoration produces 1,390 machine definitions including 36 restored tiers. Issue #350 is adjudicated as 52 axles (48 metal + four wood) and 13 custom gearboxes; source-class metadata is corrected while shipped modern IDs remain fixed. Resources and bilingual names accompany the recovered tiers. |
+| `gregapi/tileentity/energy/TileEntityBase10EnergyBatBox.java`, `TileEntityBase10EnergyConverter.java`, `TileEntityBase08Battery.java`, `TileEntityBase09PowerCell.java`; `gregapi/tileentity/behavior/TE_Behavior_Energy_Stats.java` / `TE_Behavior_Energy_Converter.java` | `KEEP_LOGIC` / `REWRITE_PLATFORM` | #341's eight dedicated energy platform classes, registry dispatch, native capabilities and battery data component are restored. The stacked-insertion simulation remainder is corrected. Full remaining energy behavior stays B03. |
+| Previously delivered #331 machine cover host and resource-policy adapters | `REWRITE_PLATFORM` | `MachineBlockEntity` again implements `SideAttachmentHost`; PolicyGated item/fluid wrappers, configured cover save/load, interactions and visual sync are restored. Later #340/#344 semantics remain B04. |
+| `gregapi/data/OP.java`, `gregapi/data/MT.java` (`CaCO3`, `MnO2`, `Os`) and `gregapi/load/LoaderUnificationTargets.java` L1298–1310 | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | #335 and issues #312/#363/#348 are closed at concrete vocabulary/provider/ItemStack boundaries: small/tiny dust dialects, three exact material aliases, eight vanilla provider pairs and production bootstrap validation. MnO₂ maps to pyrolusite, never manganese. No whole-catalog equality or removed availability guard. |
+| `gregapi/recipes/Recipe.java` default chance contract; modern `ProcessingRecipe` and `UniversalProcessingRecipe` | `KEEP_LOGIC` / `TRANSLATE_MODEL` | #343 / issue #277 retain model coexistence. Legacy unset chance is resolved at `UniversalProcessingRecipeManager`; native universal zero remains a never-produce chance. |
+| D157/D158/D160; existing transport and multiblock persistence contracts | `KEEP_LOGIC` / `TRANSLATE_MODEL` | Applicable #345/#346/#347/#349/#352/#361 behavior and regressions are restored. #356/#358 package movements are adjudicated separately from behavior: current structure/test implementations remain present without an unnecessary package migration. Pinned source fingerprints use committed blob-content bytes, not checkout text. |
+
+Full checkpoint/reference accounting, preserved G08 scope, intentional differences and
+current validation: [B00 restoration report](reports/B00-FOUNDATION-RESTORATION-2026-10-03.md).
+Current Java evidence is 2,843 tests with zero failures/errors/skips and a successful full build ; 50 Python gate tests pass. Full GameTest observations are479 tests/17 → 15 → 14 reds, with exact per-ID triage rather than an all-green claim. Powered cooler passes; final comparison remains red for a newly observed cold-iron assertion. The draft-PR review boundary is recorded in that report.
+
 ## P12-G04 current stone-layer mapping (D139)
 
 This package supersedes the historical partial stone-layer counts and deferrals below;
