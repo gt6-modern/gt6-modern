@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-03T15:50:46.964Z" hostname="fa66d18b434f" time="0.02">
+  <properties/>
+  <testcase name="unpairedPortalExposesNoCapabilitiesWithoutALevel()" classname="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" time="0.009"/>
+  <testcase name="unpairedPortalStillReturnsNullHandlersForRealDirections()" classname="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" time="0.001"/>
+  <testcase name="activationSurvivesSaveAndLoad()" classname="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" time="0.006"/>
+  <testcase name="nonPortalMachinesHaveNoRuntime()" classname="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" time="0.0"/>
+  <testcase name="portalMachinesCarryARuntime()" classname="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" time="0.001"/>
+  <testcase name="everyPortalCatalogEntryAdvertisesItemAndFluidCoversWhileInactive()" classname="org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

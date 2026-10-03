@@ -1,0 +1,23 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :neoforge:test --tests org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest --tests org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest --tests org.gt6modern.neoforge.machine.MachineBlockEntityPortalTest
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge:compileJava FROM-CACHE
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+> Task :neoforge:test
+
+BUILD SUCCESSFUL in 25s
+13 actionable tasks: 1 executed, 1 from cache, 11 up-to-date
+Configuration cache entry stored.

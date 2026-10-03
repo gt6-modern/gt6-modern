@@ -1,0 +1,4 @@
+1400 jdk.jcmd/sun.tools.jcmd.JCmd -l
+56 org.gradle.launcher.daemon.bootstrap.GradleDaemon 9.2.1
+13 /workspace/shared/gt6-b00-repo/gradle/wrapper/gradle-wrapper.jar :neoforge:runGameTest --no-daemon --console=plain -Pgt6GameTestReportDir=/workspace/shared/b00-review-round3/run1
+238 net.neoforged.devlaunch.Main @/workspace/shared/gt6-b00-repo/neoforge/build/moddev/gameTestRunProgramArgs.txt

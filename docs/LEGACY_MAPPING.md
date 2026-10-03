@@ -1,5 +1,9 @@
 # Legacy Mapping
 
+## B00 third-review corrections — 2026-10-03
+
+`TileEntityBase06Covers.writeItemNBT`/`onToolClick` cover-material retention maps to clear-before-drop standalone returns on true machine removal (`REWRITE_PLATFORM`; configuration-reset representation difference recorded in DECISIONS). `CoverFilterFluid.interceptFluidDrain` and MiniPortal/MixingBowl output selection map to simulated actual-fluid policy checks (`REWRITE_PLATFORM`). The three existing MT-backed material aliases normalize at saved-stack validation and catalog recipe matching without rewriting component patches (`TRANSLATE_MODEL`). [Third-review report](reports/B00-CODEX-REVIEW-ROUND3-2026-10-03.md).
+
 ## B00 second-review corrections — 2026-10-03
 
 `TileEntityBase08Battery` item family/voltage/count eligibility and `TileEntityBase09PowerCell` one-way/collapse behavior map to `PortableBatteryItem` and the box slot adapter (`TRANSLATE_MODEL` / `REWRITE_PLATFORM`). `TileEntityBase10EnergyBatBox` capability counts are independent of stored charge; incompatible persisted items remain recoverable but inert. `MultiTileEntityMiniPortal` item/fluid relays now advertise the matching cover-host requirements (`REWRITE_PLATFORM`); inactive/unpaired handlers remain absent. [Second-review report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md).

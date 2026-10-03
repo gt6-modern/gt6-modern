@@ -21,7 +21,7 @@
 
 | ID / 交付包 | 状态 | Owner | 分支 / base SHA | 当前允许写入范围与共享入口占用 | 解锁条件 / 交付证据 | 更新（UTC+8） |
 | --- | --- | --- | --- | --- | --- | --- |
-| B00 恢复主线和统一基础契约 | DELIVERED_PR | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-foundation-restoration` / `ceba3b4bea013010b40008dadba0778177b209fc` | B00 原范围的复审修复候选已提交：实际便携电池能源合同、portal 覆板资格、可用缓冲限制和真实回归；保留 G08 与 B10 独立资源命名工作 | [草稿 PR #370](https://github.com/gt6-modern/gt6-modern/pull/370)，runtime/source `7b05fc7`；2,883 Java +53 Python/test/build 通过；两次完整493例，14/12红，新4例均通过；19-ID分类含新观察 thermal，比较保持红，一次中断独立披露；待 Codex 和人工审查/合并，不是 COMPLETE_ON_MAIN | 2026-10-03 23:16 |
+| B00 恢复主线和统一基础契约 | DELIVERED_PR | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-foundation-restoration` / `ceba3b4bea013010b40008dadba0778177b209fc` | 三项 P1 复审修复候选：端点/通用机覆盖板返回、实际 drain 过滤、存档材料别名识别；相关共享调用与回归；保留 G08/B10 | [草稿 PR #370](https://github.com/gt6-modern/gt6-modern/pull/370)，runtime/source `ba6b7f4`；2,892 Java +53 Python/test/build 通过；明确4GiB堆的两次497例各12红、4新例双通过；A比较通过，B对矿掉落诊断差异保持红；两次默认堆超时独立披露，20-ID历史保留；待复审/人工审查/合并 | 2026-10-04 00:41 |
 | B01 世界资源与勘探开采 | GATED | — | — | 尚未认领 | B00 相关注册/资源/保存合同合入；继承已有世界生成成果 | 2026-10-03 |
 | B02 基础工业与工具制造 | GATED | — | — | 尚未认领；流体端口归 B04、动力曲柄归 B03 | B00 基础与资源/零件 ID、B03 供能接口证据；不要求 B03 整包先完成 | 2026-10-03 |
 | B03 完整动力与储能 | GATED | — | — | 尚未认领；已交付端点的恢复先归 B00 | B00 基础、B02 零件和 B04 流体端口合同；不等待对方整包关闭 | 2026-10-03 |

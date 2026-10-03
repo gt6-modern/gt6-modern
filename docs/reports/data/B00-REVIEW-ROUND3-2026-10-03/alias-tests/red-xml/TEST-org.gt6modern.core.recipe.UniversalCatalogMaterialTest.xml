@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" tests="4" skipped="0" failures="1" errors="0" timestamp="2026-10-03T15:47:05.650Z" hostname="fa66d18b434f" time="0.172">
+  <properties/>
+  <testcase name="completeFormComponentMatchesWithoutInventingAStarterMaterial()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.158"/>
+  <testcase name="canonicalAndRawAliasMaterialSelectorsMatchTheirDustStack()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.007">
+    <failure message="org.opentest4j.AssertionFailedError: calcite ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: calcite ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at app//org.gt6modern.core.recipe.UniversalCatalogMaterialTest.canonicalAndRawAliasMaterialSelectorsMatchTheirDustStack(UniversalCatalogMaterialTest.java:57)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="exactItemAndTagSelectorsDoNotNormalizeRequiredComponents()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.002"/>
+  <testcase name="malformedForeignAndCrossMaterialIdentitiesFailEvenWhenNbtChecksDisabled()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

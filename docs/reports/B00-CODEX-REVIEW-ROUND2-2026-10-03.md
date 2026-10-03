@@ -1,5 +1,7 @@
 # B00 second Codex review corrections — 2026-10-03
 
+This candidate’s evidence is historical. Codex review on `e2219a7` subsequently identified cover-return, actual-drain filtering and saved-material alias gaps. The [third-review report](B00-CODEX-REVIEW-ROUND3-2026-10-03.md) records the next correction and validation.
+
 ### Task
 
 B00 — 恢复主线和统一基础契约, continuing [draft PR #370](https://github.com/gt6-modern/gt6-modern/pull/370). Address the two findings on `0b9be484c0cd9089d622bb0648761c146a64cc96`, validate the combined candidate and obtain an independent re-review. The Owner authorized continuing this same repair/re-review loop until no review issues remain; the PR stays draft for human review.

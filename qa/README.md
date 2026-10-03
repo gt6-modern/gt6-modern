@@ -94,6 +94,23 @@ Normal red: every real required failure keeps the
 process exit nonzero. Optional/skipped failures are recorded but do not by themselves
 demand a nonzero exit. Optional failures remain visible in `summary.json`.
 
+### Heap used for the full-catalog candidate
+
+The B00 third-review captures on source `ba6b7f4` use an explicit 4 GiB JVM heap:
+
+```sh
+JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Xmx4g" \
+  python3 qa/gametest_gate.py run --timeout 600 --report-dir /abs/fresh/candidate-A
+```
+
+Two default-heap attempts timed out during the native reload-lifecycle test. A
+SIGQUIT dump showed the server actively rebuilding recipe domains, with the
+approximately 2.43 GiB default heap 98% occupied and heavy GC activity. The same
+unchanged source completed with 4 GiB. Keep RAM available for Gradle and the OS
+as well; the recorded cloud host had about 9.7 GiB RAM. This is a documented
+capture resource setting, not a production memory optimization or a waiver of
+failed tests. The invalid attempts remain in the round-three evidence.
+
 ### compare - current candidate vs a prior complete actual run
 
 ```

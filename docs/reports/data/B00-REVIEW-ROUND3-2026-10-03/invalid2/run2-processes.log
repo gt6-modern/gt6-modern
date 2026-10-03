@@ -1,0 +1,9 @@
+    PID    PPID     ELAPSED STAT COMMAND
+      1       0       05:00 Ss   codex
+      2       1       05:00 S    bash
+     10       2       05:00 S    python3
+     11       2       05:00 S    bash
+     13      10       04:59 Ssl  java
+     56      13       04:59 Ssl  java
+    239      56       04:46 Sl   java
+   1397      11       00:00 R    ps

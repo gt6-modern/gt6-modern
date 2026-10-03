@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-03T15:50:46.985Z" hostname="fa66d18b434f" time="0.042">
+  <properties/>
+  <testcase name="drillSeededOutputExtractionRejectsThenAllowsDiamond()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.027"/>
+  <testcase name="boilerFluidResourceGatingRejectsThenAllowsWater()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.003"/>
+  <testcase name="drillLubricantFillAndDrainAreResourceGated()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.002"/>
+  <testcase name="shuttersCloseSidedRoutesAndNullProbeKeepsRawIdentity()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.004"/>
+  <testcase name="formedControllerItemResourceGatingRejectsGoldThenAllowsIron()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.001"/>
+  <testcase name="burningBoxAdvertisesItemOnlyAndPreservesFluidFaceBlock()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.0"/>
+  <testcase name="steamBoilerAdvertisesFluidOnlyAndPreservesItemFaceBlock()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.001"/>
+  <testcase name="burningBoxItemResourceGatingRejectsThenAllowsCoal()" classname="org.gt6modern.neoforge.machine.MachineRuntimeCoverRegressionTest" time="0.001"/>
+  <system-out><![CDATA[[09:50:46] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Machine gt6modern:machine/multiblock_processor/17999 has no usable processing config: Basic-processing input must be positive: gt6modern:machine/multiblock_processor/17999
+[09:50:47] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Machine gt6modern:machine/multiblock_processor/17999 has no usable processing config: Basic-processing input must be positive: gt6modern:machine/multiblock_processor/17999
+[09:50:47] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Machine gt6modern:machine/multiblock_processor/17999 has no usable processing config: Basic-processing input must be positive: gt6modern:machine/multiblock_processor/17999
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,6 +1,10 @@
 # GT6 Modern Parity Matrix
 
 
+## B00 third-review candidate — 2026-10-03
+
+Source `ba6b7f40d66713cd46657f607158f3e566ffe2b4` returns installed covers on true removal, filters the actually selected drain resource, and recognizes existing saved material aliases in both recipe paths. Full test/build:2,892 Java and53 Python tests pass. Two explicit4 GiB native captures complete497 cases with12 required failures each, and all4 new world regressions pass twice. The A comparison passes; B comparison stays red for the ore diagnostic change. Two default-heap timeouts and their memory evidence remain invalid/disclosed;20-ID history preserves the newly logged raw-iron water-contamination assertion. Standalone cover returns reset configuration, a documented difference from legacy host-item NBT. [Current report](reports/B00-CODEX-REVIEW-ROUND3-2026-10-03.md). Draft/unmerged, not whole-product acceptance.
+
 ## B00 second-review candidate — 2026-10-03
 
 Source `7b05fc732a84dd489af2a785fb908f6a1c99cdcf` binds portable cells to actual item energy contracts, restores portal cover eligibility and bounds box emission by available buffer. Test/build passes2,883 Java tests;53 Python tests pass. Two complete493-case native captures pass all4 new world regressions but retain14/12 required failures and red exact comparisons. One interrupted attempt is preserved as incomplete. The19-ID triage includes a newly observed, provisionally fixture-classified thermal failure. [Current report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md). This remains a draft restoration candidate, not whole-product acceptance or COMPLETE_ON_MAIN.

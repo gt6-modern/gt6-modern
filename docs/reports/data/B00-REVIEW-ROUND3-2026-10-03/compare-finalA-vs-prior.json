@@ -1,0 +1,17 @@
+{
+  "actual": "/workspace/shared/b00-review-round3/run3/summary.json",
+  "added_passing": [
+    "batteryboxconservesinstalledcoversandcontentsonce",
+    "converterconservesinstalledcoversonce",
+    "genericmachineconservescoversandrespectsmanualremoval",
+    "portalcoverrelaysrealmixingbowldraingate"
+  ],
+  "baseline": "/workspace/shared/b00-review-round2/run4/summary.json",
+  "changed_failures": [],
+  "fixed_failures": [],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": true,
+  "required_changes": [],
+  "unexpected_failures": []
+}

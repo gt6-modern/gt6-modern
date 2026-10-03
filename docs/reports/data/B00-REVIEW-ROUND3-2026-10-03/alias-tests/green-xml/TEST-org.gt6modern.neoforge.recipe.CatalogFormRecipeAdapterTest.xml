@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-03T15:48:00.990Z" hostname="fa66d18b434f" time="0.102">
+  <properties/>
+  <testcase name="catalogFormStackRoundTripsThroughAdapterWithComponentsPreserved()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.058"/>
+  <testcase name="tinyDustAliasesAlsoResolveThroughAdapter()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.002"/>
+  <testcase name="unrelatedItemsStillHaveNoMaterialForm()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.014"/>
+  <testcase name="catalogMaterialSelectorRoundTripsThroughRecipeJsonAndMatchesParsedStack()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.014"/>
+  <testcase name="chemicalRuntimeIdsResolveThroughCanonicalCatalogMapping()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.003"/>
+  <testcase name="savedOldMaterialAliasesResolveThroughAdapter()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
