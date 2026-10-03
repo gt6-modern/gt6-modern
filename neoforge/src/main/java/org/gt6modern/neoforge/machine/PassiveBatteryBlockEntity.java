@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.EnergyReception;
 import org.gt6modern.core.energy.EnergyTypeId;
@@ -43,6 +45,8 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
  */
 public final class PassiveBatteryBlockEntity extends BlockEntity {
     private static final String DATA = "gt6modern_passive_battery";
+    private static final int SCHEMA_VERSION = 1;
+    private static final Logger LOGGER = LoggerFactory.getLogger("gt6modern.passive_battery");
 
     private static final java.util.Set<String> PASSIVE_CLASSES = java.util.Set.of(
         "MultiTileEntityBatteryEU8", "MultiTileEntityBatteryEU32", "MultiTileEntityBatteryEU128",
@@ -167,6 +171,24 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         return stored;
     }
 
+    /**
+     * The cell's real catalog capacity, exposed for drop/clone decoration.
+     */
+    public long capacity() {
+        return capacity;
+    }
+
+    /**
+     * Applies the BATTERY_ENERGY payload carried by the BlockItem onto this
+     * fresh cell. The carrier capacity is not authoritative: the stored value
+     * is clamped against the cell's catalog capacity. A persisted zero is
+     * honoured exactly.
+     */
+    public void applyPlacedCharge(long carriedStored) {
+        this.stored = Math.max(0, Math.min(carriedStored, capacity));
+        setChanged();
+    }
+
     public EnergyTypeId batteryType() {
         return type;
     }
@@ -182,10 +204,16 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
         };
     }
 
+    private String machineId() {
+        return ((PassiveBatteryBlock) getBlockState().getBlock()).entry().id().toString();
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         CompoundTag data = new CompoundTag();
+        data.putInt("schema_version", SCHEMA_VERSION);
+        data.putString("machine_id", machineId());
         data.putLong("energy", stored);
         tag.put(DATA, data);
     }
@@ -193,9 +221,60 @@ public final class PassiveBatteryBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) return;
-        long energy = tag.getCompound(DATA).getLong("energy");
+        if (!tag.contains(DATA)) {
+            // Any failed/missing legacy payload leaves the fresh cell empty; the
+            // constructed filledOnPlace charge must never survive a persistence load.
+            stored = 0;
+            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                    tag, machineId(), type, capacity);
+                if (legacy.valid()) {
+                    stored = Math.min(legacy.energy(), capacity);
+                    setChanged();
+                } else if (legacy.present()) {
+                    LOGGER.warn("Discarding unrecognised legacy passive battery payload at {} for {}",
+                        worldPosition, machineId());
+                }
+            }
+            return;
+        }
+        // Wrongtype at the persisted load boundary must fail safe: never keep the
+        // freshly constructed (minted) charge.
+        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+            LOGGER.warn("Discarding incorrectly typed passive battery payload at {} for {}", worldPosition, machineId());
+            stored = 0;
+            return;
+        }
+        CompoundTag raw = tag.getCompound(DATA);
+        long loaded = parse(raw);
+        if (loaded < 0) {
+            // Corrupt/unknown payload must not mint a charge into the fresh cell.
+            LOGGER.warn("Discarding unrecognised passive battery payload at {} for {}", worldPosition, machineId());
+            stored = 0;
+            return;
+        }
         // Legacy readFromNBT2 clamps the persisted charge into the capacity.
-        stored = Math.max(0, Math.min(energy, capacity));
+        stored = Math.min(loaded, capacity);
+    }
+
+    /**
+     * Version-aware, type-strict payload reader. Current payloads carry
+     * schema_version=1 with a string machine_id; only a genuinely absent version
+     * marker is treated as v0. A wrongly typed/unknown version marker,
+     * mismatched machine_id, or missing/mistyped energy fails closed (-1).
+     */
+    private long parse(CompoundTag raw) {
+        if (raw.contains("schema_version")) {
+            if (!raw.contains("schema_version", Tag.TAG_INT)
+                || raw.getInt("schema_version") != SCHEMA_VERSION) {
+                return -1;
+            }
+            if (!raw.contains("machine_id", Tag.TAG_STRING) || !machineId().equals(raw.getString("machine_id"))) {
+                return -1;
+            }
+        }
+        if (!raw.contains("energy", Tag.TAG_LONG)) return -1;
+        long energy = raw.getLong("energy");
+        return energy < 0 ? -1 : energy;
     }
 }

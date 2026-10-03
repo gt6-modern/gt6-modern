@@ -130,11 +130,20 @@ public final class Gt6Client {
             Gt6BlockEntities.BRASS_ITEM_PIPE.get(),
             SideAttachmentRenderer::new
         );
+        // P12-E06: dedicated energy endpoint hosts carry the same cover renderer.
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.BATTERY_BOX.get(),
+            SideAttachmentRenderer::new
+        );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.ENERGY_CONVERTER.get(),
+            SideAttachmentRenderer::new
+        );
         // P12-E02 S2: machines host covers too, so their family shells need the same renderer.
         for (org.gt6modern.core.machine.MachineFamily family
             : org.gt6modern.core.machine.MachineFamily.values()) {
             net.minecraft.world.level.block.entity.BlockEntityType
-                <org.gt6modern.neoforge.machine.MachineBlockEntity> type =
+                <net.minecraft.world.level.block.entity.BlockEntity> type =
                 Gt6BlockEntities.familyType(family);
             if (type != null) {
                 event.registerBlockEntityRenderer(type, SideAttachmentRenderer::new);

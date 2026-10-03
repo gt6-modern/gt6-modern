@@ -312,6 +312,8 @@ def _console_evidence_errors(summary: dict, label: str) -> list[str]:
             errors.append(
                 f"{label}: console reports all {reported} required passed but derived {required_failures} failed"
             )
+        # Minecraft 1.21.1 GameTestServer logs getTotalCount() on this line
+        # despite the "required" wording, so it must equal the native total.
         if reported != native_total:
             errors.append(
                 f"{label}: console required-pass count {reported} does not match native total {native_total}"

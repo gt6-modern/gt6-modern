@@ -28,9 +28,8 @@ import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 
 /** Renders layered legacy-art cover surfaces without multiplying block states. */
-public final class SideAttachmentRenderer<
-    T extends BlockEntity & SideAttachmentHost
-> implements BlockEntityRenderer<T> {
+public final class SideAttachmentRenderer<T extends BlockEntity>
+    implements BlockEntityRenderer<T> {
     private static final float LAYER_OFFSET = 0.0005F;
     private static final ResourceLocation BASE = texture("base");
 
@@ -46,7 +45,10 @@ public final class SideAttachmentRenderer<
         int packedLight,
         int packedOverlay
     ) {
-        var visuals = blockEntity.attachments().visibleVisuals(true);
+        if (!(blockEntity instanceof SideAttachmentHost host)) {
+            return;
+        }
+        var visuals = host.attachments().visibleVisuals(true);
         for (Direction direction : Direction.values()) {
             AttachmentVisual visual = visuals.get(
                 AttachmentDirections.attachmentSide(direction)

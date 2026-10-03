@@ -119,12 +119,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return basicProcessing != null || bedrockDrill != null || survivalSteam != null
+        return basicProcessing != null || bedrockDrill != null
+            || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null;
     }
 
     private boolean fluidCapable() {
-        return basicProcessing != null || bedrockDrill != null || survivalSteam != null;
+        return basicProcessing != null || bedrockDrill != null
+            || (survivalSteam != null && survivalSteam.boiler != null);
     }
 
     /**
@@ -361,6 +363,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public IItemHandler itemHandler(Direction side) {
+        IItemHandler raw = rawItemHandler(side);
+        if (raw == null || side == null) return raw;
+        var attachmentSide = toAttachmentSide(side);
+        var policy = attachments.accessPolicy(attachmentSide);
+        if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
+        // P12-E02 S2: a configured cover enforces its resource-level list per operation;
+        // with no cover the raw view is returned unchanged.
+        if (attachments.attachment(attachmentSide).isPresent()) {
+            return new PolicyGatedItemHandler(raw, attachments, attachmentSide);
+        }
+        return raw;
+    }
+
+    private IItemHandler rawItemHandler(Direction side) {
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -383,24 +399,26 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             }
             return null;
         }
-        // ISSUE-184: null side = context-free probe, skips the cover filter.
-        var attachmentSide = side == null ? null : toAttachmentSide(side);
-        var itemView = side == Direction.DOWN
+        return side == Direction.DOWN
             ? basicProcessing.inventory().outputView()
             : basicProcessing.inventory().inputView();
-        if (attachmentSide != null) {
-            var policy = attachments.accessPolicy(attachmentSide);
-            if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
-            // P12-E02 S2: a configured cover enforces its resource-level list per operation;
-            // with no cover the raw view is returned unchanged.
-            if (attachments.attachment(attachmentSide).isPresent()) {
-                return new PolicyGatedItemHandler(itemView, attachments, attachmentSide);
-            }
-        }
-        return itemView;
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        IFluidHandler raw = rawFluidHandler(side);
+        if (raw == null || side == null) return raw;
+        var attachmentSide = toAttachmentSide(side);
+        var policy = attachments.accessPolicy(attachmentSide);
+        if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
+        // P12-E02 S2: a configured cover enforces its resource-level list per operation;
+        // with no cover the raw view is returned unchanged.
+        if (attachments.attachment(attachmentSide).isPresent()) {
+            return new PolicyGatedFluidHandler(raw, attachments, attachmentSide);
+        }
+        return raw;
+    }
+
+    private IFluidHandler rawFluidHandler(Direction side) {
         // P12-E08 S3: legacy portals relay sided fluid access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -417,21 +435,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (basicProcessing == null) {
             return null;
         }
-        // ISSUE-184: null side = context-free probe, skips the cover filter.
-        var attachmentSide = side == null ? null : toAttachmentSide(side);
-        var fluidView = side == Direction.DOWN
+        return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
             : basicProcessing.fluids().inputView();
-        if (attachmentSide != null) {
-            var policy = attachments.accessPolicy(attachmentSide);
-            if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
-            // P12-E02 S2: a configured cover enforces its resource-level list per operation;
-            // with no cover the raw view is returned unchanged.
-            if (attachments.attachment(attachmentSide).isPresent()) {
-                return new PolicyGatedFluidHandler(fluidView, attachments, attachmentSide);
-            }
-        }
-        return fluidView;
     }
 
     /**

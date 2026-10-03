@@ -8,7 +8,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.ArrayList;
 import java.util.HexFormat;
+import java.util.List;
 
 /**
  * Reads the raw git-blob content of legacy files at a pinned revision, so that
@@ -36,10 +38,12 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
     private final Process process;
     private final OutputStream stdin;
     private final InputStream stdout;
+    private final String rootPath;
 
     private LegacyGitBlobDigests(Path legacyRoot) throws IOException {
+        this.rootPath = legacyRoot.toAbsolutePath().normalize().toString();
         ProcessBuilder builder = new ProcessBuilder(
-            "git", "-C", legacyRoot.toAbsolutePath().normalize().toString(),
+            "git", "-C", rootPath,
             "cat-file", "--batch"
         );
         builder.redirectErrorStream(false);
@@ -112,6 +116,108 @@ public final class LegacyGitBlobDigests implements AutoCloseable {
      */
     public String sha256(String commit, String path) throws IOException {
         return info(commit, path).sha256();
+    }
+
+    /**
+     * Returns the raw blob content stored for {@code path} at {@code commit}
+     * in the legacy repository. Git never applies end-of-line conversion to
+     * {@code cat-file} output, so the returned bytes are checkout-independent.
+     *
+     * @throws IOException           if the git child process fails
+     * @throws IllegalStateException if the pinned blob does not exist
+     */
+    public byte[] content(String commit, String path) throws IOException {
+        String request = commit + ":" + path + "\n";
+        stdin.write(request.getBytes(StandardCharsets.UTF_8));
+        stdin.flush();
+
+        String header = readLine();
+        String[] parts = header.trim().split(" ");
+        if (parts.length < 3 || !parts[1].equals("blob")) {
+            throw new IllegalStateException(
+                "Pinned legacy blob is missing for " + path + " at " + commit
+                    + " (git answered: " + header.trim() + ")"
+            );
+        }
+        int size;
+        try {
+            size = Integer.parseInt(parts[2]);
+        } catch (NumberFormatException exception) {
+            throw new IOException("Malformed git cat-file header: " + header.trim(), exception);
+        }
+        if (size < 0) {
+            throw new IOException("Malformed git cat-file size: " + header.trim());
+        }
+        byte[] content = new byte[size];
+        int filled = 0;
+        while (filled < size) {
+            int chunk = stdout.read(content, filled, size - filled);
+            if (chunk < 0) {
+                throw new IOException("git cat-file stream ended early for " + path);
+            }
+            filled += chunk;
+        }
+        int terminator = stdout.read();
+        if (terminator != '\n') {
+            throw new IOException("Missing response terminator after blob " + path);
+        }
+        return content;
+    }
+
+    /**
+     * Returns all blob paths present in the tree at {@code commit}. The
+     * listing is taken from the pinned tree (via {@code git ls-tree -r}), so
+     * deleted, added or modified checkout files cannot change the
+     * enumeration.
+     *
+     * @throws IOException if the git child process fails
+     */
+    public List<String> listBlobPaths(String commit) throws IOException {
+        ProcessBuilder builder = new ProcessBuilder(
+            "git", "-C", rootPath,
+            "ls-tree", "-r", "-z", "--full-tree", commit
+        );
+        builder.redirectErrorStream(true);
+        Process listing = builder.start();
+        byte[] output;
+        try (InputStream stream = listing.getInputStream()) {
+            output = stream.readAllBytes();
+        }
+        int exit;
+        try {
+            exit = listing.waitFor();
+        } catch (InterruptedException exception) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while listing pinned tree at " + commit, exception);
+        }
+        String listingOutput = new String(output, StandardCharsets.UTF_8);
+        if (exit != 0) {
+            throw new IOException(
+                "git ls-tree failed for " + commit + " (exit " + exit + "): " + listingOutput.trim()
+            );
+        }
+        List<String> paths = new ArrayList<>();
+        for (String record : listingOutput.split("\u0000")) {
+            if (record.isEmpty()) {
+                continue;
+            }
+            int tab = record.indexOf('\t');
+            if (tab < 0) {
+                throw new IOException("Malformed git ls-tree record: " + record);
+            }
+            // git ls-tree -r emits "<mode> <type> <object-id>\t<path>".
+            // Parse the type field rather than pattern-matching the whole
+            // header, so blobs are selected correctly.
+            String[] metadata = record.substring(0, tab).trim().split(" ");
+            if (metadata.length < 3) {
+                throw new IOException("Malformed git ls-tree record: " + record);
+            }
+            if (!metadata[1].equals("blob")) {
+                continue;
+            }
+            paths.add(record.substring(tab + 1));
+        }
+        return paths;
     }
 
     private String readLine() throws IOException {

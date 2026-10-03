@@ -214,20 +214,12 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     protected boolean isSignalSource(BlockState state) {
-        // Portals are signal sources only while paired-and-receiving; the
-        // committed relay values are zero otherwise, so a constant source
-        // declaration keeps the neighbour update graph stable.
-        // P12-E08 S2 parity fix: legacy sensor blocks are always signal sources
-        // (the GT block base class reports isSignalSource for every
-        // MultiTileEntity, including MultiTileEntitySensor), so the neighbour
-        // update graph receives correct notifications from the weak redstone.
-        // P12-E02 S2: a redstone emitter cover reports through getSignal/getDirectSignal
-        // above and notifies its neighbours through attachmentChanged(); the machine
-        // itself deliberately stays a non-source (see
-        // SensorPlatformIntegrationTest.nonSensorMachineBlockIsNotASignalSource), because
-        // the cover presence is not part of the block state.
-        if (isSensor()) return true;
-        return isPortal() || super.isSignalSource(state);
+        // P12-E02 S2: any catalog-identity machine can host a redstone emitter cover, which
+        // reports through getSignal/getDirectSignal and notifies neighbours through
+        // attachmentChanged(); since cover presence is not part of the block state, every such
+        // machine stays a constant signal source. Codec-only entries (no catalog identity) and
+        // the block base fall back to super.
+        return entry != null || super.isSignalSource(state);
     }
 
 

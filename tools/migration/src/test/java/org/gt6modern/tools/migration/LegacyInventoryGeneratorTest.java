@@ -154,7 +154,111 @@ class LegacyInventoryGeneratorTest {
                     "src/main/java/gregapi/data/MT.java"
                 )
             );
+            assertThrows(
+                IllegalStateException.class,
+                () -> blobs.content(
+                    fixture.commit(),
+                    "src/main/java/gregapi/data/DoesNotExist.java"
+                )
+            );
+            assertThrows(
+                IllegalStateException.class,
+                () -> blobs.content(
+                    "0000000000000000000000000000000000000000",
+                    "src/main/java/gregapi/data/MT.java"
+                )
+            );
         }
+    }
+
+    @Test
+    void contentRoundTripsExactPinnedLfBytesAndKeepsStreamInSync() throws IOException {
+        Fixture fixture = fixture();
+        String relative = "src/main/java/gregapi/data/MT.java";
+        byte[] expected = Files.readAllBytes(fixture.root().resolve(relative));
+        assertTrue(
+            new String(expected, StandardCharsets.UTF_8).indexOf('\r') < 0,
+            "fixture sample is committed with LF line endings"
+        );
+
+        try (LegacyGitBlobDigests blobs = LegacyGitBlobDigests.open(fixture.root())) {
+            // content() followed by info() exercises shared-pipe request/response
+            // synchronization: a desynchronized pair would misattribute headers.
+            byte[] actual = blobs.content(fixture.commit(), relative);
+            assertEquals(expected.length, actual.length);
+            assertEquals(sha256(expected), sha256(actual));
+            var blob = blobs.info(fixture.commit(), relative);
+            assertEquals(sha256(expected), blob.sha256());
+            assertEquals(expected.length, blob.size());
+        }
+    }
+
+    @Test
+    void dirtySourceChangesDoNotAlterPinnedInventory() throws IOException {
+        Fixture fixture = fixture();
+        var baseline = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+
+        write(fixture.root(), "src/main/java/gregapi/data/MT.java", """
+            class MT {
+              public static final OreDictMaterial Cu = noblemetal(290, "Copper", "Cu");
+              public static final OreDictMaterial Ag = noblemetal(291, "DirtySilver", "Ds");
+            }
+            """);
+        write(fixture.root(), "src/main/java/gregtech/loaders/b/Loader.java", """
+            class Loader {
+              void load() {
+                RM.Crusher.addRecipe999();
+                CoverRegistry.put(stack, cover);
+                new WorldgenOresLarge("ore.large.copper", true);
+              }
+            }
+            """);
+
+        var after = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+        assertEquals(baseline.files(), after.files());
+        assertEquals(baseline.digest(), after.digest());
+    }
+
+    @Test
+    void deletedAndExtraFilesDoNotAlterPinnedInventory() throws IOException {
+        Fixture fixture = fixture();
+        var baseline = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+
+        Files.delete(fixture.root().resolve("src/main/java/gregapi/data/OP.java"));
+        Files.delete(fixture.root().resolve("src/main/resources/assets/gregtech/textures/items/test.png"));
+        write(fixture.root(), "src/main/java/gregtech/loaders/a/NewLoader.java", """
+            class NewLoader { void load() { RM.Crusher.addRecipe1(); } }
+            """);
+        write(fixture.root(), "src/main/resources/assets/gregtech/extra/extra.txt", "extra");
+
+        var after = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+        assertEquals(baseline.files(), after.files());
+        assertEquals(baseline.digest(), after.digest());
+    }
+
+    @Test
+    void otherCheckedOutRevisionDoesNotAlterSuppliedCommitOutput() throws IOException {
+        Fixture fixture = fixture();
+        var baseline = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+
+        write(fixture.root(), "src/main/java/gregapi/data/MT.java", """
+            class MT {
+              public static final OreDictMaterial Cu = noblemetal(290, "Copper", "Cu");
+              public static final OreDictMaterial Ag = noblemetal(292, "OtherSilver", "Os");
+            }
+            """);
+        run(fixture.root(), "add", "-A");
+        run(
+            fixture.root(),
+            "-c", "user.name=fixture",
+            "-c", "user.email=fixture@example.invalid",
+            "-c", "commit.gpgsign=false",
+            "commit", "-q", "-m", "other"
+        );
+
+        var after = LegacyInventoryGenerator.generate(fixture.root(), fixture.commit());
+        assertEquals(baseline.files(), after.files());
+        assertEquals(baseline.digest(), after.digest());
     }
 
     private static String sha256(byte[] content) {
@@ -263,6 +367,14 @@ class LegacyInventoryGeneratorTest {
             root,
             "src/main/resources/assets/gregtech/textures/items/test.png",
             "fixture-resource"
+        );
+        // Committed non-.java file under a scanned source directory: proves
+        // javaFiles() filters by .java extension. Content mimics Java so that
+        // any accidental inclusion would register a recipe call.
+        write(
+            root,
+            "src/main/java/gregtech/loaders/notes.txt",
+            "RM.Crusher.addRecipe999(); public class MultiTileEntityNotes {}\n"
         );
         return new Fixture(root, commitAll(root));
     }

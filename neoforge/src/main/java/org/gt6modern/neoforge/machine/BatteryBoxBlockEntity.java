@@ -17,6 +17,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.EnergyReception;
@@ -57,8 +59,10 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
  * chargers exchange light packets on every side while the battery boxes exchange
  * electricity; the packet family is derived from the legacy id range.</p>
  */
-public final class BatteryBoxBlockEntity extends BlockEntity {
+public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
     private static final String DATA = "gt6modern_battery_box";
+    private static final int SCHEMA_VERSION = 1;
+    private static final Logger LOGGER = LoggerFactory.getLogger("gt6modern.battery_box");
 
     private final MachineCatalogEntry entry;
     private final long input;
@@ -135,6 +139,7 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
      * probes likewise carry no receiving face.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
             @Override
             public EnergyTypeId energyType() {
@@ -145,6 +150,7 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
                 Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
                 if (level == null || level.isClientSide || side == null || side == facing
+                    || !connectionAllowed(side)
                     || !packet.energyType().equals(packetType)) {
                     return new EnergyReception(0, energy, false);
                 }
@@ -186,6 +192,7 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
      */
     public static void serverTick(Level level, BlockPos pos, BlockState blockState, BatteryBoxBlockEntity box) {
         if (level.isClientSide) return;
+        box.refreshAttachmentHostState(level, pos);
         // Do only once per second because the Item Callback can be slightly laggy (legacy comment).
         if (level.getGameTime() % 20 == 1) {
             scanBatteries(box);
@@ -196,9 +203,9 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
             long packets = box.mode == 0 ? batteryCount : Math.min(box.mode, batteryCount);
             if (packets > 0) {
                 Direction facing = blockState.getValue(BlockStateProperties.FACING);
-                Gt6EnergyHandler receiver = level.getCapability(
+                Gt6EnergyHandler receiver = box.connectionAllowed(facing) ? level.getCapability(
                     Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
-                );
+                ) : null;
                 if (receiver != null && receiver.acceptsEnergyType(box.packetType)) {
                     long emitted = receiver.receive(
                         new EnergyPacket(box.packetType, box.output, packets), false
@@ -309,6 +316,10 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
      * (legacy {@code canInsertItem2} accepts {@code IItemEnergy} items).
      */
     public IItemHandler itemHandler(Direction side) {
+        return gatedItemHandler(side, rawItemHandler());
+    }
+
+    private IItemHandler rawItemHandler() {
         return new IItemHandler() {
             @Override
             public int getSlots() {
@@ -367,9 +378,40 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
     }
 
     @Override
+    protected boolean supportsItemAttachment() {
+        return true;
+    }
+
+    /** Stable namespaced machine identity for the versioned payload. */
+    private String machineId() {
+        return entry.id().toString();
+    }
+
+    /**
+     * Removal snapshot for {@code onRemove}: copies each occupied slot exactly
+     * once and then clears it, so a removal ejects the whole 4/16 inventory
+     * including components and cannot double-drop.
+     */
+    public List<ItemStack> contentsForRemoval() {
+        List<ItemStack> ejected = new ArrayList<>(inventorySize);
+        for (int i = 0; i < inventorySize; i++) {
+            if (!slots[i].isEmpty()) {
+                ejected.add(slots[i].copy());
+                slots[i] = ItemStack.EMPTY;
+            }
+        }
+        if (!ejected.isEmpty()) {
+            setChanged();
+        }
+        return ejected;
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         CompoundTag data = new CompoundTag();
+        data.putInt("schema_version", SCHEMA_VERSION);
+        data.putString("machine_id", machineId());
         data.putLong("energy", energy);
         data.putInt("mode", mode);
         data.putBoolean("stopped", stopped);
@@ -386,18 +428,107 @@ public final class BatteryBoxBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) return;
-        CompoundTag data = tag.getCompound(DATA);
-        energy = Math.max(0, Math.min(data.getLong("energy"), bufferMax));
-        mode = data.contains("mode", Tag.TAG_INT) ? data.getInt("mode") : 0;
-        stopped = data.getBoolean("stopped");
-        totalEmittedUnits = data.getLong("total_emitted");
-        if (data.contains("slots", Tag.TAG_LIST)) {
-            ListTag slotList = data.getList("slots", Tag.TAG_COMPOUND);
-            Arrays.fill(slots, ItemStack.EMPTY);
-            for (int i = 0; i < slotList.size() && i < inventorySize; i++) {
-                slots[i] = ItemStack.parse(registries, slotList.getCompound(i)).orElse(ItemStack.EMPTY);
+        if (!tag.contains(DATA)) {
+            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                    tag, machineId(), packetType, bufferMax);
+                if (legacy.machine() != null) {
+                    loadLegacyCovers(legacy.machine());
+                }
+                if (legacy.valid()) {
+                    // Legacy carry has no inventory (generic shell had none); the
+                    // dedicated box's own payload is authoritative when present.
+                    energy = legacy.energy();
+                    mode = 0;
+                    stopped = false;
+                    totalEmittedUnits = 0;
+                    Arrays.fill(slots, ItemStack.EMPTY);
+                    setChanged();
+                } else if (legacy.present()) {
+                    LOGGER.warn("Discarding unrecognised legacy battery box payload at {} for {}",
+                        worldPosition, machineId());
+                }
+            }
+            return;
+        }
+        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+            // Wrongtype at the persisted load boundary: keep current state, warn.
+            LOGGER.warn("Discarding incorrectly typed battery box payload at {} for {}", worldPosition, machineId());
+            return;
+        }
+        CompoundTag raw = tag.getCompound(DATA);
+        Parsed parsed = parse(raw, registries);
+        if (parsed == null) {
+            // Corrupt/unknown payload: fail closed, keep current state.
+            LOGGER.warn("Discarding unrecognised battery box payload at {} for {}", worldPosition, machineId());
+            return;
+        }
+        // Stage validated locals, then commit atomically (no partial mutation).
+        energy = parsed.energy;
+        mode = parsed.mode;
+        stopped = parsed.stopped;
+        totalEmittedUnits = parsed.totalEmitted;
+        Arrays.fill(slots, ItemStack.EMPTY);
+        for (int i = 0; i < parsed.slots.length; i++) {
+            slots[i] = parsed.slots[i];
+        }
+    }
+
+    private record Parsed(long energy, int mode, boolean stopped, long totalEmitted, ItemStack[] slots) {
+    }
+
+    /**
+     * Version-aware, type-strict payload reader. Current payloads carry
+     * schema_version=1 with string machine_id; only a genuinely absent version
+     * marker is treated as v0 (pre-versioning layout, all fields present). A
+     * wrongly typed or unknown version marker, wrong machine_id, malformed
+     * field types, or a slot list whose size/content cannot be validated fails
+     * closed (null). No state is mutated here.
+     */
+    private Parsed parse(CompoundTag raw, HolderLookup.Provider registries) {
+        int version;
+        if (raw.contains("schema_version")) {
+            // Marker present must be exactly TAG_INT and the supported version.
+            if (!raw.contains("schema_version", Tag.TAG_INT)
+                || raw.getInt("schema_version") != SCHEMA_VERSION) {
+                return null;
+            }
+            version = SCHEMA_VERSION;
+        } else {
+            version = 0;
+        }
+        if (version == SCHEMA_VERSION) {
+            if (!raw.contains("machine_id", Tag.TAG_STRING) || !machineId().equals(raw.getString("machine_id"))) {
+                return null;
             }
         }
+        // Every owned field must have its exact type (v0 and v1 share the field set).
+        if (!raw.contains("energy", Tag.TAG_LONG)
+            || !raw.contains("mode", Tag.TAG_INT)
+            || !raw.contains("stopped", Tag.TAG_BYTE)
+            || !raw.contains("total_emitted", Tag.TAG_LONG)
+            || !raw.contains("slots", Tag.TAG_LIST)) {
+            return null;
+        }
+        long storedEnergy = raw.getLong("energy");
+        if (storedEnergy < 0) return null;
+        ListTag slotList = raw.getList("slots", Tag.TAG_COMPOUND);
+        if (slotList.size() != inventorySize) return null;
+        ItemStack[] parsedSlots = new ItemStack[inventorySize];
+        for (int i = 0; i < inventorySize; i++) {
+            CompoundTag slotTag = slotList.getCompound(i);
+            if (slotTag.isEmpty()) {
+                parsedSlots[i] = ItemStack.EMPTY;
+                continue;
+            }
+            ItemStack stack = ItemStack.parse(registries, slotTag).orElse(null);
+            if (stack == null || stack.isEmpty()) return null;
+            if (!stack.has(Gt6DataComponents.BATTERY_ENERGY.get())) return null;
+            // Inventory slot limit is 1; a persisted non-empty slot must obey it.
+            if (stack.getCount() != 1) return null;
+            parsedSlots[i] = stack;
+        }
+        return new Parsed(Math.min(storedEnergy, bufferMax), raw.getInt("mode"),
+            raw.getBoolean("stopped"), raw.getLong("total_emitted"), parsedSlots);
     }
 }

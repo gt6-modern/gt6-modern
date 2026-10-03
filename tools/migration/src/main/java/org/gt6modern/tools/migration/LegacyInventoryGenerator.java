@@ -22,7 +22,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 /**
  * Produces deterministic, review-required candidates from the pinned GT6 source tree.
@@ -209,6 +208,7 @@ public final class LegacyInventoryGenerator {
         private final Map<String, List<Entry>> categories = new LinkedHashMap<>();
         private final Map<Path, String> fileHashes = new HashMap<>();
         private final LegacyGitBlobDigests blobDigests;
+        private List<String> pinnedPathsCache;
 
         private InventoryBuilder(Path root, String legacyCommit) throws IOException {
             this.root = root;
@@ -227,7 +227,7 @@ public final class LegacyInventoryGenerator {
         private void scanMaterials() throws IOException {
             Path file = required("src/main/java/gregapi/data/MT.java");
             for (LegacyMaterialParser.ParsedMaterial material
-                    : LegacyMaterialParser.parse(file).materials()) {
+                    : LegacyMaterialParser.parse(pinnedText(relative(file))).materials()) {
                 add(
                     "materials",
                     material.legacyId(),
@@ -576,24 +576,18 @@ public final class LegacyInventoryGenerator {
         }
 
         private void scanAssets() throws IOException {
-            Path directory = root.resolve("src/main/resources/assets/gregtech").normalize();
-            if (!directory.startsWith(root) || !Files.isDirectory(directory)) {
+            String prefix = "src/main/resources/assets/gregtech/";
+            List<String> files = pinnedFiles(prefix);
+            if (files.isEmpty()) {
                 throw new IllegalArgumentException("Missing required legacy asset directory");
             }
-            List<Path> files;
-            try (Stream<Path> walk = Files.walk(directory)) {
-                files = walk.filter(Files::isRegularFile)
-                    .sorted(Comparator.comparing(this::relative))
-                    .toList();
-            }
-            for (Path file : files) {
-                String path = relative(file);
+            for (String path : files) {
                 addResource(
                     "assets",
-                    path.substring("src/main/resources/assets/gregtech/".length()),
+                    path.substring(prefix.length()),
                     "asset-file",
-                    file.getFileName().toString(),
-                    file
+                    path.substring(path.lastIndexOf('/') + 1),
+                    root.resolve(path).normalize()
                 );
             }
         }
@@ -792,25 +786,24 @@ public final class LegacyInventoryGenerator {
             return end > start ? text.substring(start + 1, end) : fallback;
         }
 
-        private Path required(String relative) {
-            Path file = root.resolve(relative).normalize();
-            if (!file.startsWith(root) || !Files.isRegularFile(file)) {
+        private Path required(String relative) throws IOException {
+            if (pinnedPaths().stream().noneMatch(relative::equals)) {
                 throw new IllegalArgumentException("Missing required legacy source: " + relative);
             }
-            return file;
+            return root.resolve(relative).normalize();
         }
 
         private List<Path> javaFiles(String... relativeDirectories) throws IOException {
             List<Path> files = new ArrayList<>();
             for (String relative : relativeDirectories) {
-                Path directory = root.resolve(relative).normalize();
-                if (!directory.startsWith(root) || !Files.isDirectory(directory)) {
+                List<String> pinned = pinnedFiles(relative + "/");
+                if (pinned.isEmpty()) {
                     throw new IllegalArgumentException("Missing required legacy directory: " + relative);
                 }
-                try (Stream<Path> walk = Files.walk(directory)) {
-                    walk.filter(Files::isRegularFile)
-                        .filter(path -> path.getFileName().toString().endsWith(".java"))
-                        .forEach(files::add);
+                for (String path : pinned) {
+                    if (path.endsWith(".java")) {
+                        files.add(root.resolve(path).normalize());
+                    }
                 }
             }
             files.sort(Comparator.comparing(this::relative));
@@ -818,11 +811,37 @@ public final class LegacyInventoryGenerator {
         }
 
         private void scanLines(Path file, LineConsumer consumer) throws IOException {
-            String source = Files.readString(file, StandardCharsets.UTF_8);
+            String source = pinnedText(relative(file));
             List<String> lines = JavaSourceSanitizer.stripComments(source).lines().toList();
             for (int index = 0; index < lines.size(); index++) {
                 consumer.accept(index + 1, lines.get(index));
             }
+        }
+
+        private String pinnedText(String path) {
+            try {
+                return new String(blobDigests.content(legacyCommit, path), StandardCharsets.UTF_8);
+            } catch (IOException exception) {
+                throw new IllegalStateException("Cannot read pinned legacy blob: " + path, exception);
+            }
+        }
+
+        private List<String> pinnedPaths() throws IOException {
+            if (pinnedPathsCache == null) {
+                pinnedPathsCache = blobDigests.listBlobPaths(legacyCommit);
+            }
+            return pinnedPathsCache;
+        }
+
+        private List<String> pinnedFiles(String prefix) throws IOException {
+            List<String> files = new ArrayList<>();
+            for (String path : pinnedPaths()) {
+                if (path.startsWith(prefix)) {
+                    files.add(path);
+                }
+            }
+            files.sort(Comparator.naturalOrder());
+            return files;
         }
 
         private String relative(Path file) {

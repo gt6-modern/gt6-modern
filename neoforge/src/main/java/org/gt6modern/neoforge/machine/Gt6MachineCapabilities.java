@@ -38,21 +38,26 @@ public final class Gt6MachineCapabilities {
         // neighbour (null while unpaired, which NeoForge treats as "no capability").
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PORTAL),
-            MachineBlockEntity::itemHandler);
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.itemHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PORTAL),
-            MachineBlockEntity::fluidHandler);
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PORTAL),
-            MachineBlockEntity::nativeEnergyHandler);
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.CATALOG_FLUID_STORAGE.get(), CatalogFluidStorageBlockEntity::fluidHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR),
-            MachineBlockEntity::itemHandler);
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.itemHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.BOILER_TANK),
-            MachineBlockEntity::fluidHandler);
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.TOOL_JUICER.get(), (juicer, side) -> juicer.fluidHandler());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
@@ -117,14 +122,16 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING
             ),
-            MachineBlockEntity::itemHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.itemHandler(side) : null
         );
         event.registerBlockEntity(
             Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING
             ),
-            MachineBlockEntity::fluidHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.fluidHandler(side) : null
         );
         event.registerBlockEntity(
             Capabilities.FluidHandler.BLOCK,
@@ -186,7 +193,8 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.BASIC_PROCESSING
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
@@ -198,70 +206,80 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.BURNING_BOX_GENERATOR
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.BOILER_TANK
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.STEAM_ENGINE
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.ENERGY_CONVERTER
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.BATTERY_BOX
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.CRYSTAL_CHARGER
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.LASER_CHAIN
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.GEAR_BOX
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.NUCLEAR_REACTOR
             ),
-            MachineBlockEntity::nativeEnergyHandler
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                ? machine.nativeEnergyHandler(side) : null
         );
         event.setNonProxyable(Gt6EnergyCapabilities.KINETIC);
         event.setNonProxyable(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY);
@@ -275,24 +293,27 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_PROCESSOR
             ),
-            (entity, side) -> exposesBedrockDrillCapabilities(entity.entry())
-                ? entity.itemHandler(side) : null
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && exposesBedrockDrillCapabilities(machine.entry())
+                ? machine.itemHandler(side) : null
         );
         event.registerBlockEntity(
             Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_PROCESSOR
             ),
-            (entity, side) -> exposesBedrockDrillCapabilities(entity.entry())
-                ? entity.fluidHandler(side) : null
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && exposesBedrockDrillCapabilities(machine.entry())
+                ? machine.fluidHandler(side) : null
         );
         event.registerBlockEntity(
             Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.familyType(
                 org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_PROCESSOR
             ),
-            (entity, side) -> exposesBedrockDrillCapabilities(entity.entry())
-                ? entity.nativeEnergyHandler(side) : null
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && exposesBedrockDrillCapabilities(machine.entry())
+                ? machine.nativeEnergyHandler(side) : null
         );
     }
 }

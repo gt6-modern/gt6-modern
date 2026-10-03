@@ -54,7 +54,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             boolean s6Steam = isS6Power(entry) && entry.legacyClass().equals("MultiTileEntityEngineSteam");
             writes.add(DataProvider.saveStable(
                 cache,
-                basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
+                isFacingOnlyDedicated(entry)
+                    ? facingBlockstateJson(id)
+                    : basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
                     ? facingMachineStateBlockstateJson(id)
                     : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP || (s9 != null && s9.facing())
                         ? facingBlockstateJson(id) : blockstateJson(id),
@@ -187,6 +189,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     @Override
     public String getName() {
         return "Machine block assets: " + Gt6ModernCore.MOD_ID;
+    }
+
+    /**
+     * Dedicated single-block energy hosts expose only BlockStateProperties.FACING (no
+     * machine_state), unlike their texture-family S4 siblings. Route these exact catalog
+     * identities to facing-only six-direction blockstates before any texture-family dispatch.
+     */
+    private static boolean isFacingOnlyDedicated(MachineCatalogEntry entry) {
+        return switch (entry.legacyClass()) {
+            case "MultiTileEntityBatteryBox", "MultiTileEntityBatteryBoxLarge",
+                 "MultiTileEntityCrystalCharger", "MultiTileEntityCrystalChargerLarge" -> true;
+            default -> org.gt6modern.neoforge.machine.EnergyConverterBlockEntity.isPacketConverter(entry)
+                || org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity.isPassiveBattery(entry);
+        };
     }
 
     static JsonObject blockstateJson(ResourceLocation id) {

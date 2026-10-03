@@ -317,6 +317,63 @@ class ValidateSummaryTests(unittest.TestCase):
             gate.require_complete_actual(bad, "actual")
 
 
+class MixedRequiredOptionalTests(unittest.TestCase):
+    """Public-API regressions for mixed required/optional manifests.
+
+    Minecraft 1.21.1 GameTestServer logs getTotalCount() on the
+    'All N required tests passed :)' line even when optional tests exist, so
+    that N is the native total, not the required count.
+    """
+
+    def _mixed_tests(self, optional_status: str, optional_message: str = "") -> list[dict]:
+        optional_message = optional_message or ("opt" if optional_status == "failed" else "")
+        return [
+            test_entry("req", "passed", required=True),
+            test_entry("opt", optional_status, optional_message, required=False),
+        ]
+
+    def _mixed_console(self, optional_failure_count: int) -> str:
+        lines = [
+            PROTOCOL_PREFIX
+            + "========= 2 GAME TESTS COMPLETE IN 1.000s ======================",
+            PROTOCOL_PREFIX + "All 2 required tests passed :)",
+            PROTOCOL_PREFIX + f"{optional_failure_count} optional tests failed",
+            PROTOCOL_PREFIX + "============================================================",
+        ]
+        return "\n".join(lines) + "\n"
+
+    def test_mixed_required_and_optional_pass_accepted(self):
+        summary = valid_summary(
+            tests=self._mixed_tests("passed"),
+            exit_code=0,
+        )
+        summary["console"] = self._mixed_console(0)
+        gate.validate_summary(summary)
+        gate.require_complete_actual(summary, "actual")
+
+    def test_mixed_required_pass_optional_fail_accepted(self):
+        summary = valid_summary(
+            tests=self._mixed_tests("failed"),
+            exit_code=0,
+        )
+        summary["console"] = self._mixed_console(1)
+        gate.validate_summary(summary)
+        gate.require_complete_actual(summary, "actual")
+
+    def test_green_count_one_on_mixed_manifest_rejected(self):
+        summary = valid_summary(tests=self._mixed_tests("passed"), exit_code=0)
+        green_one = [
+            PROTOCOL_PREFIX
+            + "========= 2 GAME TESTS COMPLETE IN 1.000s ======================",
+            PROTOCOL_PREFIX + "All 1 required tests passed :)",
+            PROTOCOL_PREFIX + "0 optional tests failed",
+            PROTOCOL_PREFIX + "============================================================",
+        ]
+        summary["console"] = "\n".join(green_one) + "\n"
+        with self.assertRaises(ValueError):
+            gate.require_complete_actual(summary, "actual")
+
+
 class CompareTests(unittest.TestCase):
     def _write_pair(self, tmp, actual, baseline):
         return (

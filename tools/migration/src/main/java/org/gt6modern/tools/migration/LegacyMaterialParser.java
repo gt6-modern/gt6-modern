@@ -53,7 +53,10 @@ final class LegacyMaterialParser {
     }
 
     static ParsedCatalog parse(Path sourceFile) throws IOException {
-        String original = Files.readString(sourceFile, StandardCharsets.UTF_8);
+        return parse(Files.readString(sourceFile, StandardCharsets.UTF_8));
+    }
+
+    static ParsedCatalog parse(String original) {
         String sanitized = JavaSourceSanitizer.stripComments(original);
         List<String> originalLines = original.lines().toList();
         List<ClassRange> classRanges = classRanges(sanitized);

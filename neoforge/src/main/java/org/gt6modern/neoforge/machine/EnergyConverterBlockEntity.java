@@ -9,6 +9,8 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -43,8 +45,10 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
  * The Electromagnet needs the undefined MU family and the steam turbine / liquid
  * motor take fluid inputs; both stay on the generic shell until their slices.</p>
  */
-public final class EnergyConverterBlockEntity extends BlockEntity {
+public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private static final String DATA = "gt6modern_energy_converter";
+    private static final int SCHEMA_VERSION = 1;
+    private static final Logger LOGGER = LoggerFactory.getLogger("gt6modern.energy_converter");
 
     private final ConverterParams params;
     private final EnergyConverterLogic logic;
@@ -182,6 +186,7 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
      * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (side != null && !connectionAllowed(side)) return null;
         return new Gt6EnergyHandler() {
             @Override
             public EnergyTypeId energyType() {
@@ -192,6 +197,7 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
             public EnergyReception receive(EnergyPacket packet, boolean simulate) {
                 Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
                 if (level == null || level.isClientSide || side == null || side == facing
+                    || !connectionAllowed(side)
                     || !packet.energyType().equals(params.inType())) {
                     return new EnergyReception(0, storage, false);
                 }
@@ -233,6 +239,7 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
     /** Legacy onTick2: one conversion pass per tick with the front neighbour as emission target. */
     public static void serverTick(Level level, BlockPos pos, BlockState blockState, EnergyConverterBlockEntity converter) {
         if (level.isClientSide) return;
+        converter.refreshAttachmentHostState(level, pos);
         long before = converter.storage;
         EnergyConverterLogic.ConversionResult result =
             converter.logic.convert(converter.storage, converter.mode, level.getGameTime());
@@ -248,9 +255,9 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
         long passEnd = result.storageEnergy();
         if (result.canEmit() && result.outputUnits() > 0) {
             Direction facing = blockState.getValue(BlockStateProperties.FACING);
-            Gt6EnergyHandler receiver = level.getCapability(
+            Gt6EnergyHandler receiver = converter.connectionAllowed(facing) ? level.getCapability(
                 Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
-            );
+            ) : null;
             if (receiver != null && receiver.acceptsEnergyType(converter.params.outType())) {
                 // Legacy emitEnergyToNetwork(type, tOutput*mFactor, mMultiplier, this).
                 long packets = receiver.receive(
@@ -272,10 +279,16 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
         }
     }
 
+    private String machineId() {
+        return ((EnergyConverterBlock) getBlockState().getBlock()).entry().id().toString();
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         CompoundTag data = new CompoundTag();
+        data.putInt("schema_version", SCHEMA_VERSION);
+        data.putString("machine_id", machineId());
         data.putLong("storage", storage);
         data.putInt("mode", mode);
         data.putBoolean("stopped", stopped);
@@ -287,12 +300,77 @@ public final class EnergyConverterBlockEntity extends BlockEntity {
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
-        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) return;
-        CompoundTag data = tag.getCompound(DATA);
-        storage = Math.max(0, Math.min(data.getLong("storage"), storageCapacity()));
-        mode = data.contains("mode", Tag.TAG_INT) ? data.getInt("mode") : 0;
-        stopped = data.getBoolean("stopped");
-        overloadStrikes = data.contains("overload_strikes", Tag.TAG_INT) ? data.getInt("overload_strikes") : 0;
-        totalEmittedUnits = data.getLong("total_emitted");
+        if (!tag.contains(DATA)) {
+            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                    tag, machineId(), params.inType(), storageCapacity());
+                if (legacy.machine() != null) {
+                    loadLegacyCovers(legacy.machine());
+                }
+                if (legacy.valid()) {
+                    storage = legacy.energy();
+                    mode = 0;
+                    stopped = false;
+                    overloadStrikes = 0;
+                    totalEmittedUnits = 0;
+                    setChanged();
+                } else if (legacy.present()) {
+                    LOGGER.warn("Discarding unrecognised legacy energy converter payload at {} for {}",
+                        worldPosition, machineId());
+                }
+            }
+            return;
+        }
+        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+            // Wrongtype at the persisted load boundary: keep current state, warn.
+            LOGGER.warn("Discarding incorrectly typed energy converter payload at {} for {}", worldPosition, machineId());
+            return;
+        }
+        CompoundTag raw = tag.getCompound(DATA);
+        Parsed parsed = parse(raw);
+        if (parsed == null) {
+            // Corrupt/unknown payload: keep current state.
+            LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
+            return;
+        }
+        // Stage validated locals, then commit atomically.
+        storage = Math.min(parsed.storage, storageCapacity());
+        mode = parsed.mode;
+        stopped = parsed.stopped;
+        overloadStrikes = parsed.overloadStrikes;
+        totalEmittedUnits = parsed.totalEmitted;
+    }
+
+    private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted) {
+    }
+
+    /**
+     * Version-aware, type-strict payload reader. Current payloads carry
+     * schema_version=1 with a string machine_id; only a genuinely absent version
+     * marker is treated as v0 (pre-versioning layout, all owned fields present
+     * with exact types). Wrongly typed/unknown version, mismatched machine_id,
+     * or any malformed field fails closed (null); no state is mutated here.
+     */
+    private Parsed parse(CompoundTag raw) {
+        if (raw.contains("schema_version")) {
+            if (!raw.contains("schema_version", Tag.TAG_INT)
+                || raw.getInt("schema_version") != SCHEMA_VERSION) {
+                return null;
+            }
+            if (!raw.contains("machine_id", Tag.TAG_STRING) || !machineId().equals(raw.getString("machine_id"))) {
+                return null;
+            }
+        }
+        if (!raw.contains("storage", Tag.TAG_LONG)
+            || !raw.contains("mode", Tag.TAG_INT)
+            || !raw.contains("stopped", Tag.TAG_BYTE)
+            || !raw.contains("overload_strikes", Tag.TAG_INT)
+            || !raw.contains("total_emitted", Tag.TAG_LONG)) {
+            return null;
+        }
+        long storage = raw.getLong("storage");
+        if (storage < 0) return null;
+        return new Parsed(storage, raw.getInt("mode"), raw.getBoolean("stopped"),
+            raw.getInt("overload_strikes"), raw.getLong("total_emitted"));
     }
 }
