@@ -38,7 +38,7 @@ public final class PassiveBatteryGameTests {
         helper.setBlock(RELATIVE.north(), Gt6Blocks.machineBlocks().get(
             ResourceLocation.parse("gt6modern:machine/battery_box/10080939")).get().defaultBlockState());
         BatteryBoxBlockEntity sink = (BatteryBoxBlockEntity) helper.getBlockEntity(RELATIVE.north());
-        // One empty battery opens the box's doInject budget while batteryCount stays zero.
+        // One empty battery opens the box's doInject budget.
         sink.itemHandler(null).insertItem(0, batteryItem(0, 32_000), false);
         // Legacy pull equivalence: charge the cell through its own admission gate first.
         if (source.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8, 1), false).acceptedPackets() != 1) {
@@ -140,7 +140,9 @@ public final class PassiveBatteryGameTests {
     }
 
     private static net.minecraft.world.item.ItemStack batteryItem(long stored, long capacity) {
-        var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.REDSTONE);
+        var stack = new net.minecraft.world.item.ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/14010"))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(),
             new org.gt6modern.neoforge.machine.BatteryItemEnergy(stored, capacity));
         return stack;

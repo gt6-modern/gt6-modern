@@ -121,12 +121,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private boolean itemCapable() {
         return basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
-            || multiblockInventory != null;
+            || multiblockInventory != null || portal != null;
     }
 
     private boolean fluidCapable() {
         return basicProcessing != null || bedrockDrill != null
-            || (survivalSteam != null && survivalSteam.boiler != null);
+            || (survivalSteam != null && survivalSteam.boiler != null)
+            || portal != null;
     }
 
     /**

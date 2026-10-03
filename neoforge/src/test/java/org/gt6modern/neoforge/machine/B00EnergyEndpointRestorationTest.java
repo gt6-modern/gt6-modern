@@ -211,7 +211,9 @@ class B00EnergyEndpointRestorationTest {
     }
 
     private static net.minecraft.world.item.ItemStack battery(long stored, long capacity) {
-        var stack = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.REDSTONE);
+        var stack = new net.minecraft.world.item.ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/14010"))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), new BatteryItemEnergy(stored, capacity));
         return stack;
     }

@@ -8,11 +8,13 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
@@ -94,5 +96,38 @@ class MachineBlockEntityPortalTest {
         assertNull(be.itemHandler(null));
         assertNull(be.fluidHandler(null));
         assertNull(be.nativeEnergyHandler(null));
+    }
+
+    @Test
+    void everyPortalCatalogEntryAdvertisesItemAndFluidCoversWhileInactive() {
+        var entries = MachineCatalog.loadDefault().ofFamily(MachineFamily.PORTAL);
+        assertFalse(entries.isEmpty(), "the PORTAL family must not be empty");
+        for (MachineCatalogEntry entry : entries) {
+            MachineBlockEntity be = new MachineBlockEntity(
+                    BlockEntityType.FURNACE, POS, Blocks.FURNACE.defaultBlockState(), entry);
+            assertNotNull(be.portal(), "portal catalog row " + entry.legacyId() + " has no runtime");
+            assertFalse(be.portal().active(), "portals start inactive");
+            assertTrue(be.supportsAttachment(AttachmentHostRequirement.ITEM),
+                    "portal " + entry.legacyId() + " rejects item covers");
+            assertTrue(be.supportsAttachment(AttachmentHostRequirement.FLUID),
+                    "portal " + entry.legacyId() + " rejects fluid covers");
+        }
+    }
+
+    @Test
+    void unpairedPortalStillReturnsNullHandlersForRealDirections() {
+        MachineBlockEntity inactive = portal();
+        for (Direction side : Direction.values()) {
+            assertNull(inactive.itemHandler(side), "inactive unpaired portal leaked item side " + side);
+            assertNull(inactive.fluidHandler(side), "inactive unpaired portal leaked fluid side " + side);
+        }
+
+        MachineBlockEntity active = portal();
+        active.activatePortalByPlayer(true);
+        assertTrue(active.portal().active());
+        for (Direction side : Direction.values()) {
+            assertNull(active.itemHandler(side), "active unpaired portal leaked item side " + side);
+            assertNull(active.fluidHandler(side), "active unpaired portal leaked fluid side " + side);
+        }
     }
 }

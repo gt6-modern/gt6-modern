@@ -36,6 +36,8 @@ public final class BatteryBoxGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation BOX = ResourceLocation.parse("gt6modern:machine/battery_box/10080939");
     private static final ResourceLocation CHARGER = ResourceLocation.parse("gt6modern:machine/crystal_charger/101301015");
+    private static final int LU_ID = 14500;
+    private static final int EU_ID = 14010;
 
     /**
      * Discharge chain against real neighbours: the source box (two charged
@@ -249,7 +251,7 @@ public final class BatteryBoxGameTests {
         BatteryBoxBlockEntity charger = (BatteryBoxBlockEntity) helper.getBlockEntity(boxPos);
         Gt6EnergyHandler front = sideHandler(helper, boxPos, Direction.NORTH);
         Gt6EnergyHandler rear = sideHandler(helper, boxPos, Direction.SOUTH);
-        charger.itemHandler(null).insertItem(0, battery(0, 32_000), false);
+        charger.itemHandler(null).insertItem(0, battery(LU_ID, 0, 3_200_000), false);
         helper.startSequence().thenIdle(2).thenExecute(() -> {
             if (rear.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8, 1), true).acceptedPackets() != 0) {
                 throw new GameTestAssertException("charger accepted an electricity packet");
@@ -264,14 +266,15 @@ public final class BatteryBoxGameTests {
                 throw new GameTestAssertException("buffer gained " + charger.energyStored() + " instead of 16");
             }
             // Raise the buffer into legacy band 6 (>= input*40*invsize*6 = 7680) so the
-            // per-second scan fills the battery item; feeding 7680 through the 16-unit
-            // per-tick budget would take 480 ticks.
+            // per-second scan fills the battery item. The box request is 20x input per
+            // slot, but the actual transfer is capped to mSizeRec packets per scan: at
+            // size 8 that is 8 packets = 64 units per scan, not the full 160.
             rewriteStoredEnergy(helper, charger, 8_000);
         }).thenIdle(25).thenExecute(() -> {
             BatteryItemEnergy cell = charger.itemHandler(null).getStackInSlot(0)
                 .get(Gt6DataComponents.BATTERY_ENERGY.get());
-            if (cell == null || cell.stored() < 160) {
-                throw new GameTestAssertException("band-6 scan did not fill the battery item: "
+            if (cell == null || cell.stored() < 64) {
+                throw new GameTestAssertException("band-6 scan did not fill the battery item from the buffer: "
                     + (cell == null ? "missing" : cell.stored()));
             }
             if (charger.energyStored() >= 8_000) {
@@ -291,7 +294,13 @@ public final class BatteryBoxGameTests {
     }
 
     private static ItemStack battery(long stored, long capacity) {
-        ItemStack stack = new ItemStack(Items.REDSTONE);
+        return battery(EU_ID, stored, capacity);
+    }
+
+    private static ItemStack battery(int legacyId, long stored, long capacity) {
+        ItemStack stack = new ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/" + legacyId))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), new BatteryItemEnergy(stored, capacity));
         return stack;
     }

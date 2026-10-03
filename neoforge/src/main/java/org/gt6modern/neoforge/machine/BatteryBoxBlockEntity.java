@@ -14,7 +14,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.slf4j.Logger;
@@ -240,80 +239,113 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         }
     }
 
-    /** Legacy mBatteryCount/mChargeableCount, re-derived each tick. */
+    /**
+     * Legacy mBatteryCount/mChargeableCount, re-derived each tick. This is a
+     * compatibility-only count (legacy {@code canEnergyInjection}/
+     * {@code canEnergyExtraction}): energy family, single stack and packet window.
+     * Stored charge and headroom do NOT gate the count, so a full rechargeable
+     * cell still grants receiving budget and an empty dischargeable cell still
+     * permits emitting the box's existing buffer.
+     */
     private static long countBatteries(BatteryBoxBlockEntity box, boolean chargeable) {
         long count = 0;
         for (ItemStack slot : box.slots) {
             if (slot.isEmpty()) continue;
-            BatteryItemEnergy component = slot.get(Gt6DataComponents.BATTERY_ENERGY.get());
-            if (component == null) continue;
-            if (chargeable
-                ? component.capacity() - component.stored() >= box.input
-                : component.stored() >= box.output) {
-                count++;
-            }
+            PortableBatteryItem cell = PortableBatteryItem.of(slot);
+            if (cell == null) continue;
+            boolean capable = chargeable
+                ? cell.canInject(slot, box.packetType, box.input)
+                : cell.canExtract(slot, box.packetType, box.output);
+            if (capable) count++;
         }
         return count;
     }
 
     private static List<BatteryBoxEnergyLogic.BatteryCell> batteryCells(BatteryBoxBlockEntity box) {
         List<BatteryBoxEnergyLogic.BatteryCell> cells = new ArrayList<>(box.inventorySize);
-        for (ItemStack slot : box.slots) {
-            if (!slot.isEmpty() && slot.get(Gt6DataComponents.BATTERY_ENERGY.get()) != null) {
-                cells.add(new ItemBatteryCell(slot, box.output, box.input));
+        for (int i = 0; i < box.slots.length; i++) {
+            ItemStack slot = box.slots[i];
+            if (!slot.isEmpty() && PortableBatteryItem.of(slot) != null) {
+                cells.add(new ItemBatteryCell(box, i));
             }
         }
         return cells;
     }
 
     /**
-     * Whole-packet battery cell over an ItemStack: legacy {@code IItemEnergy} item
-     * exchanges are packet-granular ({@code doEnergyExtraction/doEnergyInjection}
-     * return whole packets at the box's own packet size), so partial remainders
-     * never move.
+     * Whole-packet battery cell over the actual box slot. Reads the live slot each
+     * time so an in-cell collapse can replace the stored stack. Every callback
+     * re-enforces the family contract (energy family, single stack, packet window)
+     * before consulting charge/headroom, so a persisted incompatible slot can
+     * never act even if the count paths raced.
+     *
+     * <p>Legacy {@code IItemEnergy} exchanges are packet-granular at the box's own
+     * packet size, so partial remainders never move.</p>
      */
-    private record ItemBatteryCell(ItemStack stack, long output, long input)
-        implements BatteryBoxEnergyLogic.BatteryCell {
+    private static final class ItemBatteryCell implements BatteryBoxEnergyLogic.BatteryCell {
+        private final BatteryBoxBlockEntity box;
+        private final int index;
+
+        ItemBatteryCell(BatteryBoxBlockEntity box, int index) {
+            this.box = box;
+            this.index = index;
+        }
+
+        private ItemStack stack() {
+            return box.slots[index];
+        }
+
+        private PortableBatteryItem cell() {
+            return PortableBatteryItem.of(stack());
+        }
 
         @Override
         public boolean canInject() {
-            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
-            return component != null && component.capacity() - component.stored() >= input;
+            ItemStack stack = stack();
+            PortableBatteryItem cell = cell();
+            if (cell == null) return false;
+            if (!cell.canInject(stack, box.packetType, box.input)) return false;
+            return cell.capacity() - cell.storedFor(stack) >= box.input;
         }
 
         @Override
         public boolean canExtract() {
-            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
-            return component != null && component.stored() >= output;
+            ItemStack stack = stack();
+            PortableBatteryItem cell = cell();
+            if (cell == null) return false;
+            if (!cell.canExtract(stack, box.packetType, box.output)) return false;
+            return cell.storedFor(stack) >= box.output;
         }
 
         @Override
         public long inject(long units) {
-            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
-            if (component == null || units < input) return 0;
-            long packets = Math.min((component.capacity() - component.stored()) / input, units / input);
-            if (packets <= 0) return 0;
-            long filled = packets * input;
-            stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), component.withAdded(filled));
+            ItemStack stack = stack();
+            PortableBatteryItem cell = cell();
+            if (cell == null || units < box.input) return 0;
+            long filled = cell.inject(stack, box.packetType, box.input, units);
+            if (filled > 0) box.setChanged();
             return filled;
         }
 
         @Override
         public long extract(long units) {
-            BatteryItemEnergy component = stack.get(Gt6DataComponents.BATTERY_ENERGY.get());
-            if (component == null || units < output) return 0;
-            long packets = Math.min(component.stored() / output, units / output);
-            if (packets <= 0) return 0;
-            long drained = packets * output;
-            stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), component.withRemoved(drained));
-            return drained;
+            ItemStack stack = stack();
+            PortableBatteryItem cell = cell();
+            if (cell == null || units < box.output) return 0;
+            PortableBatteryItem.Transfer transfer = cell.extract(stack, box.packetType, box.output, units);
+            if (transfer.units() > 0) {
+                box.slots[index] = transfer.stack();
+                box.setChanged();
+            }
+            return transfer.units();
         }
     }
 
     /**
      * Battery inventory: every side reaches all slots (legacy
-     * {@code getAccessibleSlotsFromSide2}), one stack per slot, battery items only
-     * (legacy {@code canInsertItem2} accepts {@code IItemEnergy} items).
+     * {@code getAccessibleSlotsFromSide2}), one stack per slot, energy-family
+     * battery items only (legacy {@code canInsertItem2} checks family only, with
+     * no voltage or count gate at admission; the slot holds one item at a time).
      */
     public IItemHandler itemHandler(Direction side) {
         return gatedItemHandler(side, rawItemHandler());
@@ -337,11 +369,15 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
                     || !slots[slot].isEmpty() || !isBatteryItem(stack)) {
                     return stack;
                 }
-                // One item is admitted into the slot-limit-1 slot; both simulate and execute
-                // report exactly the incoming stack minus that single admitted item.
+                // Family-only admission (legacy canInsertItem2): accept a stacked input
+                // one item at a time; a stacked incoming stack keeps the rest as remainder.
+                // No voltage gate here; the size window applies only to energy transfer.
                 ItemStack remainder = stack.copy();
                 remainder.shrink(1);
                 if (!simulate) {
+                    // Components preserved exactly; helper default semantics handle a
+                    // missing component during scans, canonical capacity written only
+                    // on actual transfer.
                     slots[slot] = stack.copyWithCount(1);
                     setChanged();
                 }
@@ -373,8 +409,14 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         };
     }
 
-    private static boolean isBatteryItem(ItemStack stack) {
-        return stack.has(Gt6DataComponents.BATTERY_ENERGY.get());
+    /**
+     * Legacy {@code canInsertItem2}: the item must be a portable battery family
+     * member in this box's energy family. Voltage/size is enforced at transfer
+     * time, never at admission.
+     */
+    private boolean isBatteryItem(ItemStack stack) {
+        PortableBatteryItem cell = PortableBatteryItem.of(stack);
+        return cell != null && cell.acceptsFamily(packetType);
     }
 
     @Override
@@ -484,6 +526,13 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
      * wrongly typed or unknown version marker, wrong machine_id, malformed
      * field types, or a slot list whose size/content cannot be validated fails
      * closed (null). No state is mutated here.
+     *
+     * <p>Slot admission at the persistence boundary rejects only items that are
+     * neither a recognised portable battery nor carry a battery component: such
+     * an entry cannot be recovered, so the whole payload fails closed. Recognised
+     * wrong-family cells, fresh cells without a component, and legacy
+     * component-only carriers survive the reload and stay inert behind the
+     * transfer guards, without widening the transfer-time family gate.</p>
      */
     private Parsed parse(CompoundTag raw, HolderLookup.Provider registries) {
         int version;
@@ -523,9 +572,12 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
             }
             ItemStack stack = ItemStack.parse(registries, slotTag).orElse(null);
             if (stack == null || stack.isEmpty()) return null;
-            if (!stack.has(Gt6DataComponents.BATTERY_ENERGY.get())) return null;
             // Inventory slot limit is 1; a persisted non-empty slot must obey it.
             if (stack.getCount() != 1) return null;
+            if (PortableBatteryItem.of(stack) == null
+                && !stack.has(Gt6DataComponents.BATTERY_ENERGY.get())) {
+                return null;
+            }
             parsedSlots[i] = stack;
         }
         return new Parsed(Math.min(storedEnergy, bufferMax), raw.getInt("mode"),

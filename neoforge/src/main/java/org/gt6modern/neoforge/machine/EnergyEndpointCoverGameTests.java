@@ -133,8 +133,9 @@ public final class EnergyEndpointCoverGameTests {
         helper.assertTrue(battery.itemHandler(null).getStackInSlot(0).isEmpty(),
             "denied battery insert mutated slot 0");
 
-        // Reconfigure to redstone; battery becomes allowed.
-        useItemOn(helper, absolute, Direction.UP, player, new ItemStack(Items.REDSTONE));
+        // Reconfigure the filter to the same real battery identity used by the fixture;
+        // the battery becomes allowed.
+        useItemOn(helper, absolute, Direction.UP, player, charged.copy());
         helper.assertTrue(insert.insertItem(1, charged.copy(), true).isEmpty(),
             "allowed battery insert simulation must empty remainder");
         helper.assertTrue(battery.itemHandler(null).getStackInSlot(1).isEmpty(),
@@ -364,7 +365,9 @@ public final class EnergyEndpointCoverGameTests {
     }
 
     private static ItemStack chargedBattery(long stored) {
-        ItemStack stack = new ItemStack(Items.REDSTONE);
+        ItemStack stack = new ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/14010"))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(),
             new BatteryItemEnergy(stored, BATTERY_CAPACITY));
         return stack;

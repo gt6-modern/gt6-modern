@@ -56,8 +56,9 @@ public final class SolarPanelGameTests {
         helper.setBlock(solarPos, Gt6Blocks.machineBlocks().get(SOLAR).get().defaultBlockState());
         MachineBlockEntity solar = (MachineBlockEntity) helper.getBlockEntity(solarPos);
         // One empty battery per sink opens the doInject budget (mChargeableCount *
-        // mInput * 2 = 16 EU/tick) while batteryCount stays zero (no emission), so
-        // the buffers rise exactly by the amounts the panel dispatches.
+        // mInput * 2 = 16 EU/tick). The sink buffers are only read back here; their
+        // output faces have no accepting neighbor, so any emission stays in the buffer
+        // and the buffers rise exactly by the amounts the panel dispatches.
         BatteryBoxBlockEntity frontSink = (BatteryBoxBlockEntity) helper.getBlockEntity(front);
         BatteryBoxBlockEntity rearSink = (BatteryBoxBlockEntity) helper.getBlockEntity(rear);
         frontSink.itemHandler(null).insertItem(0, battery(0, 32_000), false);
@@ -147,7 +148,9 @@ public final class SolarPanelGameTests {
     }
 
     private static ItemStack battery(long stored, long capacity) {
-        ItemStack stack = new ItemStack(Items.REDSTONE);
+        ItemStack stack = new ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/14010"))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), new BatteryItemEnergy(stored, capacity));
         return stack;
     }

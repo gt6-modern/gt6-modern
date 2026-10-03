@@ -209,7 +209,9 @@ public final class EnergyConverterGameTests {
     }
 
     private static ItemStack battery(long stored, long capacity) {
-        ItemStack stack = new ItemStack(Items.REDSTONE);
+        ItemStack stack = new ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/14010"))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), new BatteryItemEnergy(stored, capacity));
         return stack;
     }

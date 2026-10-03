@@ -8,11 +8,9 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 
 /**
- * P12-E06 S3: per-item battery charge state, the modern counterpart of the legacy
- * battery item NBT pair ({@code NBT_ENERGY}/{@code NBT_CAPACITY}). Charge and
- * discharge granularity is packet-based and owned by the host machine (the legacy
- * battery box passes its own {@code mInput}/{@code mOutput} as packet sizes), so
- * only the stored/capacity pair lives here.
+ * This component is only charge data and never grants energy capability.
+ * Registered passive item identity supplies family, voltage, capacity, direction
+ * and per-call packet limit; the box supplies requested packet size.
  */
 public record BatteryItemEnergy(long stored, long capacity) {
     public static final Codec<BatteryItemEnergy> CODEC = RecordCodecBuilder.create(instance -> instance.group(

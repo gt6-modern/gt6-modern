@@ -394,7 +394,9 @@ public final class EnergyEndpointCoverWorldGameTests {
     // -------------------------------------------------------------------------
 
     private static ItemStack battery(long energy) {
-        ItemStack stack = new ItemStack(Items.REDSTONE);
+        ItemStack stack = new ItemStack(Gt6Blocks.machineBlocks()
+            .get(ResourceLocation.parse("gt6modern:machine/battery_box/14010"))
+            .get());
         stack.set(Gt6DataComponents.BATTERY_ENERGY.get(), new BatteryItemEnergy(energy, 32000));
         return stack;
     }

@@ -166,9 +166,11 @@ public final class EnergyEndpointPersistenceGameTests {
 
             List<ItemStack> expected = new ArrayList<>();
             for (int slot = 0; slot < slotCount; slot++) {
-                ItemStack stack = new ItemStack(Items.REDSTONE);
+                ItemStack stack = new ItemStack(Gt6Blocks.machineBlocks()
+                    .get(ResourceLocation.parse("gt6modern:machine/battery_box/14000"))
+                    .get());
                 stack.set(Gt6DataComponents.BATTERY_ENERGY.get(),
-                    new BatteryItemEnergy(slot + 1, slotCount * 10L));
+                    new BatteryItemEnergy(slot + 1, 16_000L));
                 stack.set(DataComponents.CUSTOM_NAME, Component.literal("slot-" + id + "-" + slot));
                 expected.add(stack.copy());
                 ItemStack remainder = handler.insertItem(slot, stack.copy(), false);
