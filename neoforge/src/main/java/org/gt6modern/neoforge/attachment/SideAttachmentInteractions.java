@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.attachment;
 
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.world.Containers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -300,6 +303,35 @@ public final class SideAttachmentInteractions {
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /**
+     * Installed-cover conservation for true block removal. Server side only.
+     * Drains every installed attachment first so a repeated call or a stale
+     * component cannot drop the same cover twice, then spawns each returned
+     * cover exactly once.
+     */
+    public static void dropCovers(
+        Level level,
+        BlockPos pos,
+        SideAttachmentComponent component
+    ) {
+        if (level.isClientSide) {
+            return;
+        }
+        List<ItemStack> drops = new ArrayList<>();
+        for (AttachmentSide side : AttachmentSide.values()) {
+            SideAttachment installed = component.attachment(side).orElse(null);
+            if (installed == null) {
+                continue;
+            }
+            ItemStack returned = returnedCover(installed.id());
+            component.remove(side);
+            drops.add(returned);
+        }
+        for (ItemStack stack : drops) {
+            Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
+        }
     }
 
     public static int weakSignal(Level level, BlockPos pos, Direction coverSide) {

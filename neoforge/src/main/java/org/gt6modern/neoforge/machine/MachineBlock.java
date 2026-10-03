@@ -310,12 +310,14 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide
-            && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
-            && machine.survivalSteam() != null && machine.survivalSteam().box != null) {
-            var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);
-            Block.popResource(level, pos, items.getStackInSlot(0));
-            Block.popResource(level, pos, items.getStackInSlot(1));
-            Block.popResource(level, pos, machine.survivalSteam().pendingAsh());
+            && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
+            if (machine.survivalSteam() != null && machine.survivalSteam().box != null) {
+                var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);
+                Block.popResource(level, pos, items.getStackInSlot(0));
+                Block.popResource(level, pos, items.getStackInSlot(1));
+                Block.popResource(level, pos, machine.survivalSteam().pendingAsh());
+            }
         }
         super.onRemove(state, level, pos, replacement, moving);
     }

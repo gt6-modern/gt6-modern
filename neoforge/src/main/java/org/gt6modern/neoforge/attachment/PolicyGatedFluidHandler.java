@@ -60,14 +60,17 @@ public final class PolicyGatedFluidHandler implements IFluidHandler {
 
     @Override
     public FluidStack drain(int maxDrain, FluidAction action) {
-        // The tank-agnostic drain form is resolved by the delegate, so consult the first
-        // non-empty tank before letting it drain a blocked resource.
-        for (int tank = 0; tank < delegate.getTanks(); tank++) {
-            FluidStack present = delegate.getFluidInTank(tank);
-            if (present.isEmpty()) continue;
-            if (!attachments.allowsFluidDrain(side, present)) return FluidStack.EMPTY;
-            return delegate.drain(maxDrain, action);
-        }
-        return FluidStack.EMPTY;
+        if (maxDrain <= 0) return FluidStack.EMPTY;
+        // Resolve the candidate through the delegate's own SIMULATE path, so the fluid,
+        // components and amount all match exactly what an untyped drain would have produced.
+        // The visible tanks queried via getFluidInTank need not agree with the delegate's
+        // actual drain selection, so we must not pre-scan them.
+        FluidStack candidate = delegate.drain(maxDrain, FluidAction.SIMULATE);
+        if (candidate.isEmpty()) return FluidStack.EMPTY;
+        if (!attachments.allowsFluidDrain(side, candidate)) return FluidStack.EMPTY;
+        if (action.simulate()) return candidate;
+        // Execute through the typed overload, constraining fluid and components to the
+        // simulated candidate; never execute the untyped form blindly.
+        return delegate.drain(candidate, FluidAction.EXECUTE);
     }
 }

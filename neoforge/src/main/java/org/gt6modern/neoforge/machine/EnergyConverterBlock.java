@@ -122,6 +122,20 @@ public final class EnergyConverterBlock extends BaseEntityBlock {
         return entry == null ? null : new EnergyConverterBlockEntity(pos, state);
     }
 
+    /**
+     * Installed-cover conservation: converter hosts have no inventory drops of
+     * their own, so removal must return each installed attachment exactly once.
+     */
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock())
+            && !level.isClientSide
+            && level.getBlockEntity(pos) instanceof EnergyConverterBlockEntity converter) {
+            SideAttachmentInteractions.dropCovers(level, pos, converter.attachments());
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
+
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
         BlockEntityType<T> type) {

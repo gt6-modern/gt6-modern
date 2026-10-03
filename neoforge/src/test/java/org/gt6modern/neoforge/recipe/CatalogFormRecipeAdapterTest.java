@@ -109,6 +109,16 @@ class CatalogFormRecipeAdapterTest {
     }
 
     @Test
+    void savedOldMaterialAliasesResolveThroughAdapter() {
+        MaterialRecipeAdapterTestSupport.assertSavedOldAliasResolution(
+            MaterialId.gt6Modern("calcium_carbonate"), REGISTRIES);
+        MaterialRecipeAdapterTestSupport.assertSavedOldAliasResolution(
+            MaterialId.gt6Modern("manganese_dioxide"), REGISTRIES);
+        MaterialRecipeAdapterTestSupport.assertSavedOldAliasResolution(
+            MaterialId.gt6Modern("osmium"), REGISTRIES);
+    }
+
+    @Test
     void unrelatedItemsStillHaveNoMaterialForm() {
         ItemStackRecipeAdapter adapter = new ItemStackRecipeAdapter();
         RecipeItemStack stick = adapter.toRecipeInput(new ItemStack(Items.STICK, 3),

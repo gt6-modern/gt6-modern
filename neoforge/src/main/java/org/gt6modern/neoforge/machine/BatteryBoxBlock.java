@@ -138,13 +138,15 @@ public final class BatteryBoxBlock extends BaseEntityBlock {
      * components. BaseEntityBlock drops nothing for this dedicated BE because
      * it is not itself a Container. A same-block state change (FACING) must not
      * spill slots; the raw slot contents are used, bypassing the front-gated
-     * hopper handler, so removal always returns the whole inventory.
+     * hopper handler, so removal always returns the whole inventory. Installed
+     * covers are drained and returned before the contents are popped.
      */
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock())
             && !level.isClientSide
             && level.getBlockEntity(pos) instanceof BatteryBoxBlockEntity box) {
+            SideAttachmentInteractions.dropCovers(level, pos, box.attachments());
             for (ItemStack stack : box.contentsForRemoval()) {
                 if (!stack.isEmpty()) {
                     Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);

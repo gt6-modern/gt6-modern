@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -287,6 +290,155 @@ public final class PortalCoverGameTests {
         helper.succeed();
     }
 
+    // ------------------------------------------------------------------
+    // P12-E02 S2 additive coverage: a real portal (gt6modern:machine/portal/32001)
+    // relaying to a real ToolMixingBowl (gt6modern:machine/tool_machine/32706)
+    // through the native capability path, so the actual registered drain path
+    // (not a fake wrapper) is exercised against the fluid whitelist.
+    // ------------------------------------------------------------------
+
+    private static final ResourceLocation BOWL =
+        ResourceLocation.parse("gt6modern:machine/tool_machine/32706");
+
+    @GameTest(template = TEMPLATE)
+    public void portalCoverRelaysRealMixingBowlDrainGate(GameTestHelper helper) {
+        long sourceId = 9_100_000_011L;
+        long targetId = 9_100_000_012L;
+
+        BlockPos pos = new BlockPos(2, 1, 2);
+        BlockPos targetPos = new BlockPos(4, 1, 3);
+        BlockPos bowlPos = targetPos.relative(FLUID_FACE.getOpposite()); // (3,1,3)
+
+        helper.setBlock(pos, Gt6Blocks.machineBlocks().get(PORTAL).get());
+        helper.setBlock(bowlPos, Gt6Blocks.machineBlocks().get(BOWL).get());
+
+        MachineBlockEntity machine = machineAt(helper, pos);
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var blockedFluid = Gt6Fluids.DISTILLED_WATER.get();
+
+        PortalPairing pairing = PortalChannels.pairingFor(machine.portal().channel());
+        machine.portal().registerForTest(sourceId);
+
+        try {
+            // Install the fluid filter cover and configure a water whitelist via the
+            // real interaction path (same as the existing test).
+            ItemStack coverFluid = new ItemStack(Gt6Items.FLUID_FILTER_COVER.get());
+            ItemInteractionResult fluidInstall = useItemOn(helper, pos, FLUID_FACE, player, coverFluid);
+            helper.assertTrue(fluidInstall == ItemInteractionResult.SUCCESS,
+                "fluid cover install should succeed, got " + fluidInstall);
+            ItemStack waterBucket = new ItemStack(Items.WATER_BUCKET);
+            ItemInteractionResult fluidConfigure = useItemOn(helper, pos, FLUID_FACE, player, waterBucket);
+            helper.assertTrue(fluidConfigure == ItemInteractionResult.SUCCESS,
+                "fluid cover configure should succeed, got " + fluidConfigure);
+
+            helper.assertTrue(machine.activatePortalByPlayer(true), "activation must succeed");
+            pairing.register(sourceEndpoint(helper, pairing, pos, sourceId));
+            pairing.register(targetEndpoint(helper, pairing, targetPos, targetId));
+
+            // Actual native handlers: portal side through the level capability, bowl raw
+            // through the level capability as well.
+            IFluidHandler portal = helper.getLevel().getCapability(
+                Capabilities.FluidHandler.BLOCK, helper.absolutePos(pos), FLUID_FACE);
+            helper.assertTrue(portal != null, "active paired portal must expose a fluid handler");
+            IFluidHandler rawBowl = helper.getLevel().getCapability(
+                Capabilities.FluidHandler.BLOCK, helper.absolutePos(bowlPos), FLUID_FACE);
+            helper.assertTrue(rawBowl != null, "the mixing bowl must expose a fluid handler");
+
+            // --- Phase 1: input water / output distilled; portal must deny the drain ---
+            seedBowlTanks(helper, bowlPos, Fluids.WATER, 250, blockedFluid, 200);
+
+            FluidStack rawSim1 = rawBowl.drain(100, IFluidHandler.FluidAction.SIMULATE);
+            helper.assertTrue(rawSim1.getAmount() == 100 && rawSim1.getFluid() == blockedFluid,
+                "raw bowl SIMULATE drain must resolve the distilled output");
+            helper.assertTrue(portal.drain(100, IFluidHandler.FluidAction.SIMULATE).isEmpty(),
+                "distilled water must be rejected on portal SIMULATE drain");
+            helper.assertTrue(portal.drain(100, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
+                "distilled water must be rejected on portal EXECUTE drain");
+            assertBowlTanks(helper, rawBowl, blockedFluid, 200, Fluids.WATER, 250,
+                "rejected distilled drains must not mutate the bowl");
+
+            // --- Phase 2: input distilled / output water; portal relays the drain ---
+            seedBowlTanks(helper, bowlPos, blockedFluid, 250, Fluids.WATER, 200);
+
+            FluidStack sim2 = portal.drain(100, IFluidHandler.FluidAction.SIMULATE);
+            helper.assertTrue(sim2.getAmount() == 100 && sim2.getFluid() == Fluids.WATER,
+                "water must be relayed on portal SIMULATE drain");
+            assertBowlTanks(helper, rawBowl, Fluids.WATER, 200, blockedFluid, 250,
+                "portal SIMULATE must not mutate the bowl");
+
+            FluidStack exec2 = portal.drain(100, IFluidHandler.FluidAction.EXECUTE);
+            helper.assertTrue(exec2.getAmount() == 100 && exec2.getFluid() == Fluids.WATER,
+                "water must be relayed on portal EXECUTE drain");
+            assertBowlTanks(helper, rawBowl, Fluids.WATER, 100, blockedFluid, 250,
+                "portal EXECUTE must reduce the output to 100 and leave the input");
+
+            FluidStack finish = portal.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
+            helper.assertTrue(finish.getAmount() == 100 && finish.getFluid() == Fluids.WATER,
+                "the remaining output must drain with a large max");
+            assertBowlTanks(helper, rawBowl, Fluids.WATER, 0, blockedFluid, 250,
+                "output must be empty and input untouched after the finish drain");
+            helper.assertTrue(portal.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).isEmpty(),
+                "further SIMULATE drain on an empty output must be empty");
+            helper.assertTrue(portal.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE).isEmpty(),
+                "further EXECUTE drain on an empty output must be empty");
+        } finally {
+            machine.portal().unregister();
+            pairing.unregister(targetId);
+        }
+
+        helper.succeed();
+    }
+
+    private static void seedBowlTanks(
+        GameTestHelper helper, BlockPos bowlPos, Fluid input, int inputAmount,
+        Fluid output, int outputAmount
+    ) {
+        ToolMixingBowlBlockEntity bowl =
+            (ToolMixingBowlBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(bowlPos));
+        var registries = helper.getLevel().registryAccess();
+        var tag = bowl.saveWithoutMetadata(registries);
+        var data = tag.getCompound("gt6modern_mixing_bowl");
+        data.putInt("version", 1);
+        var inputTanks = new net.minecraft.nbt.ListTag();
+        var outputTanks = new net.minecraft.nbt.ListTag();
+        for (int i = 0; i < 6; i++) {
+            inputTanks.add(i == 0 ? tankTag(input, inputAmount) : new CompoundTag());
+        }
+        for (int i = 0; i < 2; i++) {
+            outputTanks.add(i == 0 ? tankTag(output, outputAmount) : new CompoundTag());
+        }
+        data.put("input_tanks", inputTanks);
+        data.put("output_tanks", outputTanks);
+        tag.put("gt6modern_mixing_bowl", data);
+        bowl.loadWithComponents(tag, registries);
+    }
+
+    private static CompoundTag tankTag(Fluid fluid, int amount) {
+        var tag = new CompoundTag();
+        tag.putString("fluid_id", BuiltInRegistries.FLUID.getKey(fluid).toString());
+        tag.putLong("amount_mb", amount);
+        return tag;
+    }
+
+    private static void assertBowlTanks(
+        GameTestHelper helper, IFluidHandler bowl,
+        Fluid output, int outputAmount, Fluid input, int inputAmount, String message
+    ) {
+        FluidStack seenInput = bowl.getFluidInTank(0);
+        helper.assertTrue(seenInput.getAmount() == inputAmount && seenInput.getFluid() == input,
+            message + ": input identity/amount must be preserved");
+        if (outputAmount == 0) {
+            helper.assertTrue(bowl.getFluidInTank(6).isEmpty(),
+                message + ": output must be empty");
+            helper.assertTrue(bowl.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).isEmpty(),
+                message + ": drain must report an empty output");
+        } else {
+            FluidStack seenOutput = bowl.getFluidInTank(6);
+            helper.assertTrue(seenOutput.getAmount() == outputAmount && seenOutput.getFluid() == output,
+                message + ": output identity/amount must be preserved");
+        }
+    }
+
     private static int rawPipeFill(IFluidHandler rawPipe) {
         return rawPipe.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE).getAmount();
     }
@@ -321,11 +473,41 @@ public final class PortalCoverGameTests {
         );
     }
 
+    private static PortalEndpoint sourceEndpoint(
+        GameTestHelper helper, PortalPairing pairing, BlockPos pos, long nodeId
+    ) {
+        return new PortalEndpoint(
+            nodeId,
+            pairing.channel(),
+            PortalSide.A,
+            helper.getLevel().dimension().location().toString(),
+            helper.absolutePos(pos).getX(),
+            helper.absolutePos(pos).getY(),
+            helper.absolutePos(pos).getZ(),
+            true
+        );
+    }
+
     private static PortalEndpoint targetEndpoint(
         GameTestHelper helper, PortalPairing pairing, BlockPos targetEndpointPos
     ) {
         return new PortalEndpoint(
             TARGET_NODE_ID,
+            pairing.channel(),
+            PortalSide.B,
+            helper.getLevel().dimension().location().toString(),
+            helper.absolutePos(targetEndpointPos).getX(),
+            helper.absolutePos(targetEndpointPos).getY(),
+            helper.absolutePos(targetEndpointPos).getZ(),
+            true
+        );
+    }
+
+    private static PortalEndpoint targetEndpoint(
+        GameTestHelper helper, PortalPairing pairing, BlockPos targetEndpointPos, long nodeId
+    ) {
+        return new PortalEndpoint(
+            nodeId,
             pairing.channel(),
             PortalSide.B,
             helper.getLevel().dimension().location().toString(),

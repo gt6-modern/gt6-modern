@@ -58,7 +58,7 @@ public sealed interface RecipeItemSelector {
         return switch (this) {
             case EmptySlot empty -> stack.itemCount() == 0;
             case CatalogMaterial material -> stack.itemId().equals(MaterialFormKeys.formItemId(material.formPath()))
-                && MaterialFormKeys.quotedMaterialId(material.materialId()).equals(
+                && matchesCatalogMaterialId(material.materialId(),
                     stack.components().get(MaterialFormKeys.materialIdComponent()));
             case Material material -> stack.materialForm().filter(material.variant()::equals).isPresent();
             case Item item -> item.itemId().equals(stack.itemId())
@@ -70,6 +70,16 @@ public sealed interface RecipeItemSelector {
         };
     }
     default boolean matches(RecipeItemStack stack) { return matches(stack, false); }
+    private static boolean matchesCatalogMaterialId(
+            org.gt6modern.core.material.MaterialId materialId, String componentValue) {
+        if (componentValue == null) return false;
+        if (MaterialFormKeys.quotedMaterialId(materialId).equals(componentValue)) return true;
+        org.gt6modern.core.material.MaterialId registryMaterial =
+            org.gt6modern.core.content.CatalogMaterialBindings.registryId(
+                org.gt6modern.core.content.CatalogMaterialBindings.catalogId(materialId));
+        return !registryMaterial.equals(materialId)
+            && MaterialFormKeys.quotedMaterialId(registryMaterial).equals(componentValue);
+    }
     private static boolean legacyMatches(Optional<String> expected, RecipeItemStack stack, boolean ignored) {
         return ignored || expected.isEmpty()
             || expected.orElseThrow().equals(stack.components().get(NamespacedId.parse("minecraft:custom_data")));

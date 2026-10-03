@@ -167,8 +167,10 @@ public final class ItemStackRecipeAdapter {
             return Optional.empty();
         }
         String formPath = genericForm.form().path();
-        if (!CONTENT.supports(materialId, formPath)) return Optional.empty();
-        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings.registryId(materialId);
+        MaterialId catalogMaterial =
+            org.gt6modern.core.content.CatalogMaterialBindings.catalogId(materialId);
+        if (!CONTENT.supports(catalogMaterial, formPath)) return Optional.empty();
+        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings.registryId(catalogMaterial);
         String registryForm = org.gt6modern.core.content.CatalogFormVocabulary.registryPath(formPath);
         return STARTER_MATERIALS.get(registryMaterial).flatMap(material ->
             STARTER_FORMS.get(MaterialFormId.gt6Modern(registryForm))
