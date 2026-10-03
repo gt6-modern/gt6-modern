@@ -1,3 +1,5 @@
+> Historical third-review snapshot. The [fourth-review report](B00-CODEX-REVIEW-ROUND4-2026-10-03.md) records subsequent corrections and current validation; these original results retain their source attribution.
+
 # B00 third Codex review corrections — 2026-10-03
 
 ### Task

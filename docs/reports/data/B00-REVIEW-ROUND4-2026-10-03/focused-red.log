@@ -1,0 +1,82 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :neoforge:processResources
+> Task :neoforge:classes
+
+> Task :neoforge:compileTestJava
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java:32: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            type.initializeClient(installed::add);
+                ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/test/java/org/gt6modern/neoforge/fluid/FluidTypeClientExtensionTest.java:85: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            type.initializeClient(installed::add);
+                ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/test/java/org/gt6modern/neoforge/data/CellLayerLightingTest.java:36: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+                actual.getFluidType().initializeClient(registered::add);
+                                     ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/test/java/org/gt6modern/neoforge/data/CellFluidMeshTest.java:101: warning: [removal] initializeClient(Consumer<IClientFluidTypeExtensions>) in FluidType has been deprecated and marked for removal
+            copper.initializeClient(extension -> event.registerFluidType(extension, copper));
+                  ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/test/java/org/gt6modern/neoforge/machine/PorcelainCupFluidPolicyBasisTest.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+4 warnings
+
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath
+> Task :neoforge:prepareNeoForgeTestFiles
+> Task :neoforge:processTestResources
+> Task :neoforge:testClasses
+
+> Task :neoforge:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+DedicatedEnergyBlockAssetsTest > passiveBatteriesUseUnrotatedDefaultVariant() FAILED
+    org.opentest4j.AssertionFailedError at DedicatedEnergyBlockAssetsTest.java:143
+
+MaterialFormAliasDisplayTest > allThreeSavedAliasItemsAndBlockItemsTranslateCanonical() FAILED
+    org.opentest4j.AssertionFailedError at MaterialFormAliasDisplayTest.java:90
+
+MaterialFormAliasDisplayTest > allThreeSavedAliasDustItemsSurviveReloadAndReadCanonical() FAILED
+    org.opentest4j.AssertionFailedError at MaterialFormAliasDisplayTest.java:62
+
+MachineAttachmentPlatformTest > malformedHostStateDoesNotPartiallyApplyCovers() FAILED
+    org.opentest4j.AssertionFailedError at MachineAttachmentPlatformTest.java:203
+
+MachineAttachmentPlatformTest > validCoversReplaceWholeSetAndCorruptFormsAreRejected() FAILED
+    org.opentest4j.AssertionFailedError at MachineAttachmentPlatformTest.java:293
+
+MachineAttachmentPlatformTest > malformedLaterLegacyEntryDoesNotPartiallyApplyCovers() FAILED
+    org.opentest4j.AssertionFailedError at MachineAttachmentPlatformTest.java:245
+
+HandlerAliasDustPackingTest > mixedSavedAliasAndCanonicalSmallDustPacksForAllThree() FAILED
+    java.util.NoSuchElementException at HandlerAliasDustPackingTest.java:83
+
+HandlerAliasDustPackingTest > fourSavedAliasSmallDustPacksForAllThree() FAILED
+    java.util.NoSuchElementException at HandlerAliasDustPackingTest.java:56
+
+22 tests completed, 8 failed
+
+> Task :neoforge:test FAILED
+
+[Incubating] Problems report is available at: file:///workspace/scratch/9ad553bb37a6/gt6-b00-repo/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':neoforge:test'.
+> There were failing tests. See the report at: file:///workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 1m 2s
+13 actionable tasks: 6 executed, 7 up-to-date

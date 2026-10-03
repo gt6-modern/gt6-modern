@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" tests="6" skipped="0" failures="2" errors="0" timestamp="2026-10-03T21:12:40.305Z" hostname="fa66d18b434f" time="0.023">
+  <properties/>
+  <testcase name="allThreeSavedAliasItemsAndBlockItemsTranslateCanonical()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.019">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;translation{key='form.gt6modern.dust', args=[translation{key='material.gt6modern.calcite', args=[]}]}&gt; but was: &lt;translation{key='item.gt6modern.invalid_material_form', args=[]}&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;translation{key='form.gt6modern.dust', args=[translation{key='material.gt6modern.calcite', args=[]}]}&gt; but was: &lt;translation{key='item.gt6modern.invalid_material_form', args=[]}&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest.assertTranslatedName(MaterialFormAliasDisplayTest.java:90)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest.allThreeSavedAliasItemsAndBlockItemsTranslateCanonical(MaterialFormAliasDisplayTest.java:68)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="materialReadRejectsAbsentAndMalformedComponent()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.001"/>
+  <testcase name="allThreeSavedAliasDustItemsSurviveReloadAndReadCanonical()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;gt6modern:calcite&gt; but was: &lt;gt6modern:calcium_carbonate&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;gt6modern:calcite&gt; but was: &lt;gt6modern:calcium_carbonate&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest.assertSavedAlias(MaterialFormAliasDisplayTest.java:62)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest.allThreeSavedAliasDustItemsSurviveReloadAndReadCanonical(MaterialFormAliasDisplayTest.java:51)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="onlyPinnedRuntimeAliasesBindAndCopperStaysIdentity()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.0"/>
+  <testcase name="absentComponentKeepsExistingDisplayFallback()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.0"/>
+  <testcase name="malformedUnknownUnsupportedItemsAndBlocksAreInvalid()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

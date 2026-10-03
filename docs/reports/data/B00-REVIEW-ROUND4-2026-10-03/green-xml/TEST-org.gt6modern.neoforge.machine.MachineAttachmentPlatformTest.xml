@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-10-03T21:15:00.692Z" hostname="fa66d18b434f" time="0.057">
+  <properties/>
+  <testcase name="survivalSteamMachineKeepsItsCoverConfigurationAcrossSaveReload()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.022"/>
+  <testcase name="malformedHostStateDoesNotPartiallyApplyCovers()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.016"/>
+  <testcase name="validCoversReplaceWholeSetAndCorruptFormsAreRejected()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.004"/>
+  <testcase name="connectionBlockingCoverGatesEnergyOnEveryEarlyReturnFamily()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.006"/>
+  <testcase name="machineAdvertisesItemAndFluidAttachmentSupportForItsRuntimes()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.001"/>
+  <testcase name="malformedLaterLegacyEntryDoesNotPartiallyApplyCovers()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.003"/>
+  <testcase name="unsupportedMachineSchemaDoesNotApplyCovers()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.001"/>
+  <testcase name="updateTagCarriesCoverVisualsAndTheClientAppliesThem()" classname="org.gt6modern.neoforge.machine.MachineAttachmentPlatformTest" time="0.001"/>
+  <system-out><![CDATA[[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping corrupt cover attachments for gt6modern:machine/basic_processing/20021: Incomplete attachment host-state envelope
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping corrupt cover attachments for gt6modern:machine/basic_processing/20021: Incomplete attachment host-state envelope
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping corrupt cover attachments for gt6modern:machine/burning_box_generator/1102: Incomplete attachment host-state envelope
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping corrupt cover attachments for gt6modern:machine/burning_box_generator/1102: Incomplete attachment host-state envelope
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Upgraded legacy side+id cover payload for gt6modern:machine/basic_processing/20021; the old format did not persist cover configuration
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover list with non-compound entries for gt6modern:machine/basic_processing/20021
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Upgraded legacy side+id cover payload for gt6modern:machine/burning_box_generator/1102; the old format did not persist cover configuration
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover list with non-compound entries for gt6modern:machine/burning_box_generator/1102
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Machine gt6modern:machine/multiblock_processor/17999 has no usable processing config: Basic-processing input must be positive: gt6modern:machine/multiblock_processor/17999
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover attachments for gt6modern:machine/basic_processing/20021: Malformed legacy cover entry 1
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover attachments for gt6modern:machine/basic_processing/20021: Unknown attachment behavior: gt6modern:no_such_cover
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover attachments for gt6modern:machine/basic_processing/20021: Attachment side is already occupied: DOWN
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover attachments for gt6modern:machine/burning_box_generator/1102: Malformed legacy cover entry 1
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover attachments for gt6modern:machine/burning_box_generator/1102: Unknown attachment behavior: gt6modern:no_such_cover
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping legacy cover attachments for gt6modern:machine/burning_box_generator/1102: Attachment side is already occupied: DOWN
+[15:15:00] [Test worker/WARN] [or.gt.ne.ma.MachineBlockEntity/]: Skipping machine gt6modern:machine/basic_processing/20021 save data: unsupported schema version 3 (expected 2)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

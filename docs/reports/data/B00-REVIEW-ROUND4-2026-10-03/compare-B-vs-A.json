@@ -1,0 +1,25 @@
+{
+  "actual": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runB/summary.json",
+  "added_passing": [],
+  "baseline": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runA/summary.json",
+  "changed_failures": [
+    {
+      "actual_message": "(3239879, -60, -13264899) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+      "baseline_message": "(-1955535, -60, 2794533) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+      "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+    },
+    {
+      "actual_message": "(3239843, -60, -13264301) automatic tool block entity missing at BlockPos{x=3239846, y=-58, z=-13264298}",
+      "baseline_message": "(-1955571, -60, 2795131) automatic tool block entity missing at BlockPos{x=-1955568, y=-58, z=2795134}",
+      "id": "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain"
+    }
+  ],
+  "fixed_failures": [
+    "solidcoveractivatesandpersistsevenwhenproductionfails"
+  ],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": []
+}

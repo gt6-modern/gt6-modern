@@ -1,0 +1,159 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :migration-tools:processResources NO-SOURCE
+> Task :migration-tools:processTestResources
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :migration-tools:compileJava UP-TO-DATE
+> Task :migration-tools:classes UP-TO-DATE
+> Task :migration-tools:jar
+> Task :core:sourcesJar
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :localization-tools:compileJava
+> Task :localization-tools:processResources NO-SOURCE
+> Task :localization-tools:classes
+> Task :localization-tools:jar
+> Task :localization-tools:compileTestJava
+> Task :localization-tools:processTestResources
+> Task :localization-tools:testClasses
+
+> Task :localization-tools:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :localization-tools:startScripts
+> Task :localization-tools:distTar
+> Task :localization-tools:distZip
+> Task :localization-tools:assemble
+> Task :localization-tools:check
+> Task :localization-tools:build
+> Task :migration-tools:compileTestJava
+> Task :migration-tools:testClasses
+
+> Task :migration-tools:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :core:compileTestJava
+> Task :core:processTestResources
+> Task :core:testClasses
+
+> Task :core:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :neoforge:processResources
+> Task :neoforge:classes
+> Task :neoforge:jarJar
+> Task :neoforge:jar
+> Task :neoforge:sourcesJar
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+
+> Task :neoforge:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :core:assemble
+> Task :core:verifyCoreArchitecture
+> Task :core:check
+> Task :core:build
+
+> Task :neoforge:test
+
+VisualFamiliesManifestTest > trackedManifestIsTheExactDeterministicDerivation() FAILED
+    org.opentest4j.AssertionFailedError at VisualFamiliesManifestTest.java:101
+
+> Task :migration-tools:startScripts
+> Task :migration-tools:distTar
+> Task :migration-tools:distZip
+> Task :migration-tools:assemble
+
+> Task :migration-tools:verifyAlloyRules
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :migration-tools:verifyDrinkFluidCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Drink fluid catalog verify; written: 0
+
+> Task :migration-tools:verifyEnergyTransportCoverCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified T127D catalogs (eedae7e6296791f54f387a843796d3dc5da45a196d28341327f0cb4e909d2acb).
+
+> Task :migration-tools:verifyFluidCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified T127C fluid catalog (5bd0a6eefd7b3b7b1ff6c0eb4143976a01b8cff4ccdd174c4d31058fe6925d6b).
+
+> Task :migration-tools:verifyFormContentCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified T127B form/item/block catalog (49c474e8487a0f7d6c0176aabc36f995443b6ef80289d2ff7184cb8b95dd7d99).
+
+> Task :migration-tools:verifyHandlerRecipeRuleAudit
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :migration-tools:verifyLegacyInventory
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified deterministic T120 inventory at /workspace/scratch/9ad553bb37a6/gt6-b00-repo/migration/generated (e843a181cdf2f7409a1ac3485ec5a7208edbeff7ebcba819c2509a834c8a3ddc).
+
+> Task :migration-tools:verifyMachineCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified T127E machine catalog (b9c72ec18e8ce458a507de13cffb90696dd5ce81f05c0d7344c096a137f68ba6).
+
+> Task :migration-tools:verifyMaterialCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified T127A material catalog (11b1c799714bd6d3a41e4ac5dcee12657138082409094c86bdabedc6c2852b4b).
+
+> Task :migration-tools:verifyOreDictRecipeRuleAudit
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :migration-tools:verifyProgressionReport
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :migration-tools:verifyRecipeCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified T127F recipe catalog (3efecf90378ae570c251bff50e3fc41a7e2260eec2e9914c6fc4c5de8196caa9).
+
+> Task :migration-tools:verifyReviewedContent
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified reviewed Phase 12 content (20351179324372688b8a42bf138b1ea8f8f4575e6f0655425b4a08b109b00d13).
+
+> Task :migration-tools:verifyRuleMaterialSource
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+material-rule-source verified
+
+> Task :migration-tools:verifySemanticCoverage
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified current T128 semantic coverage ledger (6c196822c17d50dbcc25486d3c71c604215868f0d57450b65920c458cc72e2ed).
+
+> Task :migration-tools:verifyT128Triage
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Verified current T128 triage (8a62f0aebc60094723725f0a13552af27ba425e49e78078ef6d5f8506fb58f9e).
+
+> Task :migration-tools:verifyVanillaRecipeChanges
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :migration-tools:check
+> Task :migration-tools:build
+
+> Task :neoforge:test
+
+1077 tests completed, 1 failed
+
+> Task :neoforge:test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':neoforge:test'.
+> There were failing tests. See the report at: file:///workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 5m 50s
+54 actionable tasks: 42 executed, 12 up-to-date
