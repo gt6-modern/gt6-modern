@@ -1095,35 +1095,65 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     private void readCovers(CompoundTag machine) {
         if (machine.contains("covers", Tag.TAG_COMPOUND)) {
+            SideAttachmentComponent staged =
+                new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
             try {
-                attachments.loadPersistent(machine.getCompound("covers"));
+                staged.loadPersistent(machine.getCompound("covers"));
             } catch (Exception exception) {
                 LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
                     entry.id(), exception.getMessage());
+                return;
             }
+            commitStagedCovers(staged);
         } else if (machine.contains("covers", Tag.TAG_LIST)) {
             // Legacy payload carries identity only: restore the default attachment per face so
             // the machine still loads, and say that its configuration could not be recovered.
+            net.minecraft.nbt.ListTag coverList = (net.minecraft.nbt.ListTag) machine.get("covers");
+            if (!coverList.isEmpty() && coverList.getElementType() != Tag.TAG_COMPOUND) {
+                LOGGER.warn("Skipping legacy cover list with non-compound entries for {}",
+                    entry.id());
+                return;
+            }
+            SideAttachmentComponent staged =
+                new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
             try {
-                net.minecraft.nbt.ListTag coverList = machine.getList("covers", Tag.TAG_COMPOUND);
                 for (int i = 0; i < coverList.size(); i++) {
                     CompoundTag coverEntry = coverList.getCompound(i);
-                    var attachmentSide = AttachmentSide.parse(coverEntry.getString("side"));
+                    if (!coverEntry.contains("side", Tag.TAG_STRING)
+                        || !coverEntry.contains("id", Tag.TAG_STRING)) {
+                        throw new IllegalArgumentException("Malformed legacy cover entry " + i);
+                    }
+                    AttachmentSide attachmentSide =
+                        AttachmentSide.parse(coverEntry.getString("side"));
                     var attachmentId = org.gt6modern.core.attachment.AttachmentId.parse(
                         coverEntry.getString("id")
                     );
-                    attachments.install(
+                    staged.install(
                         attachmentSide,
                         Gt6Attachments.REGISTRY.require(attachmentId).defaultAttachment()
                     );
                 }
-                LOGGER.warn("Upgraded legacy side+id cover payload for {}; the old format did "
-                    + "not persist cover configuration", entry.id());
             } catch (Exception exception) {
                 LOGGER.warn("Skipping legacy cover attachments for {}: {}",
                     entry.id(), exception.getMessage());
+                return;
+            }
+            commitStagedCovers(staged);
+            if (!coverList.isEmpty()) {
+                LOGGER.warn("Upgraded legacy side+id cover payload for {}; the old format did "
+                    + "not persist cover configuration", entry.id());
             }
         }
+    }
+
+    /**
+     * Replaces the whole live cover set atomically from a fully staged component. The staged
+     * component re-serializes through the same codec, so the host-state carried by a save is
+     * preserved, and the whole swap produces exactly one change notification.
+     */
+    private void commitStagedCovers(SideAttachmentComponent staged) {
+        attachments.loadPersistent(staged.savePersistent());
+        attachmentChanged();
     }
 
     @Override

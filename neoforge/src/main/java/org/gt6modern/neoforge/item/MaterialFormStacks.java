@@ -32,9 +32,16 @@ public final class MaterialFormStacks {
         return stack;
     }
 
+    /**
+     * Semantic read of the stored material identity: parses the namespaced
+     * component and maps it to the canonical catalog material through
+     * {@link org.gt6modern.core.content.CatalogMaterialBindings}. Does not
+     * mutate the source component; raw access remains
+     * {@code stack.get(Gt6DataComponents.MATERIAL_ID.get())}.
+     */
     public static MaterialId material(ItemStack stack) {
         String value = stack.get(Gt6DataComponents.MATERIAL_ID.get());
         if (value == null) throw new IllegalArgumentException("Material-form stack has no material identity");
-        return MaterialId.parse(value);
+        return org.gt6modern.core.content.CatalogMaterialBindings.catalogId(MaterialId.parse(value));
     }
 }

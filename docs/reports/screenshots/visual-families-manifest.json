@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 704,
+      "members": 665,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -74,7 +74,7 @@
       "family": "top-bottom-side",
       "representative": "bumble_hive",
       "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
-      "members": 18,
+      "members": 57,
       "screenshot": null,
       "status": "pending-real-client"
     }

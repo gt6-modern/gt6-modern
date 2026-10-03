@@ -101,19 +101,16 @@ class DedicatedEnergyBlockAssetsTest {
         return block;
     }
 
-    @Test void dedicatedEnergyHostsUseSixFacingOnly() throws Exception {
+    @Test void batteryBoxesAndConvertersUseSixRotatedFacingVariants() throws Exception {
         new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
 
         int batteryBoxCount = 0;
-        int passiveCount = 0;
         int converterCount = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
             Block host = registeredBlock(entry);
             if (host instanceof BatteryBoxBlock) {
                 batteryBoxCount++;
-            } else if (host instanceof PassiveBatteryBlock) {
-                passiveCount++;
             } else if (host instanceof EnergyConverterBlock) {
                 converterCount++;
             } else {
@@ -126,8 +123,46 @@ class DedicatedEnergyBlockAssetsTest {
             assertHostMatchesVariants(host, state);
         }
         assertEquals(40, batteryBoxCount, "batterybox/crystalcharger catalog identity count");
-        assertEquals(39, passiveCount, "passive battery/cell catalog identity count");
         assertTrue(converterCount > 0, "expected at least one packet converter identity");
+    }
+
+    @Test void passiveBatteriesUseUnrotatedDefaultVariant() throws Exception {
+        new MachineBlockAssetsProvider(new PackOutput(output)).run(CachedOutput.NO_CACHE).join();
+
+        int passiveCount = 0;
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue;
+            Block host = registeredBlock(entry);
+            if (!(host instanceof PassiveBatteryBlock)) continue;
+            passiveCount++;
+            String path = entry.id().path();
+            assertHostFacingOnly(host);
+
+            JsonObject state = readState(entry.id().namespace(), path);
+            JsonObject variants = state.getAsJsonObject("variants");
+            assertEquals(1, variants.size(), path + " passive battery must emit exactly one default variant");
+            assertTrue(variants.has(""), path + " passive battery default variant key must be empty");
+            JsonObject variant = variants.getAsJsonObject("");
+            assertFalse(variant.has("x"), path + " passive battery default variant must not rotate x");
+            assertFalse(variant.has("y"), path + " passive battery default variant must not rotate y");
+            String model = variant.get("model").getAsString();
+            assertEquals("gt6modern:block/" + path, model, path + " passive battery model id drift");
+            assertModelResolves(path, model);
+
+            Path modelFile = output.resolve("assets/gt6modern/models/block").resolve(path + ".json");
+            assertTrue(Files.exists(modelFile), "Missing generated model " + modelFile);
+            JsonObject generated = JsonParser.parseString(Files.readString(modelFile)).getAsJsonObject();
+            assertEquals("minecraft:block/cube_bottom_top", generated.get("parent").getAsString(),
+                path + " passive battery model parent drift");
+            JsonObject textures = generated.getAsJsonObject("textures");
+            assertTrue(textures.get("top").getAsString().endsWith("/top"),
+                path + " passive battery top texture must end with /top");
+            assertTrue(textures.get("bottom").getAsString().endsWith("/bottom"),
+                path + " passive battery bottom texture must end with /bottom");
+            assertTrue(textures.get("side").getAsString().endsWith("/sides"),
+                path + " passive battery side texture must end with /sides");
+        }
+        assertEquals(39, passiveCount, "passive battery/cell catalog identity count");
     }
 
     @Test void genericAndBasicOutputsUnchanged() throws Exception {

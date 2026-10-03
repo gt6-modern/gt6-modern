@@ -192,16 +192,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /**
-     * Dedicated single-block energy hosts expose only BlockStateProperties.FACING (no
-     * machine_state), unlike their texture-family S4 siblings. Route these exact catalog
-     * identities to facing-only six-direction blockstates before any texture-family dispatch.
+     * Dedicated single-block energy hosts that must render rotated six-direction blockstates
+     * (battery boxes/chargers and packet converters) expose only BlockStateProperties.FACING
+     * (no machine_state). Passive batteries/cells are deliberately excluded so the existing
+     * unrotated default blockstateJson fallback handles all passive artwork via cube_bottom_top.
      */
     private static boolean isFacingOnlyDedicated(MachineCatalogEntry entry) {
         return switch (entry.legacyClass()) {
             case "MultiTileEntityBatteryBox", "MultiTileEntityBatteryBoxLarge",
                  "MultiTileEntityCrystalCharger", "MultiTileEntityCrystalChargerLarge" -> true;
-            default -> org.gt6modern.neoforge.machine.EnergyConverterBlockEntity.isPacketConverter(entry)
-                || org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity.isPassiveBattery(entry);
+            default -> org.gt6modern.neoforge.machine.EnergyConverterBlockEntity.isPacketConverter(entry);
         };
     }
 

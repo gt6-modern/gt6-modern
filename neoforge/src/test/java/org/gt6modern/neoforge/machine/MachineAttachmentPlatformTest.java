@@ -149,6 +149,201 @@ class MachineAttachmentPlatformTest {
             "at least two families with an energy route must have been gated, gated=" + gated);
     }
 
+    private static CompoundTag baseMachineSave(int legacyId) {
+        CompoundTag tag = new CompoundTag();
+        machine(legacyId).saveAdditional(tag, REGISTRIES);
+        return tag;
+    }
+
+    private static net.minecraft.nbt.ListTag legacyEntry(AttachmentSide side, String id) {
+        net.minecraft.nbt.CompoundTag entry = new net.minecraft.nbt.CompoundTag();
+        entry.putString("side", side.serializedName());
+        entry.putString("id", id);
+        net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+        list.add(entry);
+        return list;
+    }
+
+    /**
+     * A modern cover compound whose attachment snapshot is valid but whose host_state is malformed
+     * (missing required byte, or unsupported schema) must leave the entire live cover set, cover
+     * state and stop state untouched — no partial live mutation.
+     */
+    @Test
+    void malformedHostStateDoesNotPartiallyApplyCovers() {
+        for (int legacyId : new int[]{20021, 1102}) {
+            MachineBlockEntity donor = machine(legacyId);
+            donor.installCover(Direction.DOWN, blacklistOf(PAYLOAD));
+            CompoundTag valid = new CompoundTag();
+            donor.saveAdditional(valid, REGISTRIES);
+
+            for (String field : new String[]{"stopped", "schema_version"}) {
+                CompoundTag corrupt = valid.copy();
+                CompoundTag covers = corrupt.getCompound("gt6modern_machine").getCompound("covers");
+                CompoundTag hostState = covers.getCompound("host_state");
+                if (field.equals("stopped")) {
+                    hostState.remove("stopped");
+                } else {
+                    hostState.putInt("schema_version", 999);
+                }
+                covers.put("host_state", hostState);
+
+                // Target is seeded with an independent prior set and a stopped host state.
+                MachineBlockEntity target = machine(legacyId);
+                target.installCover(Direction.NORTH, whitelistOf(new ItemStack(Items.IRON_INGOT)));
+                target.installCover(Direction.SOUTH,
+                    Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+                target.attachments().refreshHostState(side -> 0);
+                assertTrue(target.attachments().hostState().stopped(),
+                    "legacy id " + legacyId + ": controller default must stop the host");
+                CompoundTag before = target.attachments().savePersistent();
+
+                target.loadAdditional(corrupt, REGISTRIES);
+
+                assertEquals(before, target.attachments().savePersistent(),
+                    "legacy id " + legacyId + " field " + field
+                        + ": a malformed host_state must leave the whole live cover set unchanged");
+            }
+        }
+    }
+
+    /**
+     * A legacy side+id list whose first entry is valid and a later entry is malformed, carries an
+     * unknown id, or repeats a side must leave the whole live cover set untouched. The old
+     * entry-by-entry implementation mutated the first side before failing on the later entry.
+     */
+    @Test
+    void malformedLaterLegacyEntryDoesNotPartiallyApplyCovers() {
+        for (int legacyId : new int[]{20021, 1102}) {
+            String firstId = Gt6Attachments.ITEM_FILTER.id().toString();
+
+            // malformed later entry: first entry valid, second missing id
+            net.minecraft.nbt.ListTag malformed = legacyEntry(AttachmentSide.DOWN, firstId);
+            malformed.add(new net.minecraft.nbt.CompoundTag());
+
+            // unknown later id: first entry valid, second resolves to no registry behavior
+            net.minecraft.nbt.ListTag unknown = legacyEntry(AttachmentSide.DOWN, firstId);
+            unknown.add(legacyEntry(AttachmentSide.SOUTH, "gt6modern:no_such_cover").getCompound(0));
+
+            // duplicate side: two entries on the same face
+            net.minecraft.nbt.ListTag duplicate = legacyEntry(AttachmentSide.DOWN, firstId);
+            duplicate.add(legacyEntry(AttachmentSide.DOWN, firstId).getCompound(0));
+
+            for (net.minecraft.nbt.ListTag candidate :
+                new net.minecraft.nbt.ListTag[]{malformed, unknown, duplicate}) {
+                MachineBlockEntity target = machine(legacyId);
+                target.installCover(Direction.NORTH, whitelistOf(PAYLOAD));
+                target.installCover(Direction.SOUTH,
+                    Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+                target.attachments().refreshHostState(side -> 0);
+                CompoundTag before = target.attachments().savePersistent();
+
+                CompoundTag save = baseMachineSave(legacyId);
+                save.getCompound("gt6modern_machine").put("covers", candidate);
+                target.loadAdditional(save, REGISTRIES);
+
+                assertEquals(before, target.attachments().savePersistent(),
+                    "legacy id " + legacyId
+                        + ": a corrupt legacy list must leave the whole live cover set unchanged");
+            }
+        }
+    }
+
+    /**
+     * A valid complete payload replaces the whole prior set (config and host state), a valid
+     * legacy list installs registry defaults for the listed sides, a wrong-element list and an
+     * absent/wrong-typed covers tag leave the live set untouched, and an empty ListTag clears.
+     */
+    @Test
+    void validCoversReplaceWholeSetAndCorruptFormsAreRejected() {
+        for (int legacyId : new int[]{20021, 1102}) {
+            // Valid modern roundtrip: configured filter plus cover controller, host stopped.
+            MachineBlockEntity donor = machine(legacyId);
+            SideAttachment installed = blacklistOf(PAYLOAD);
+            donor.installCover(Direction.DOWN, installed);
+            donor.installCover(Direction.SOUTH,
+                Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+            donor.attachments().refreshHostState(side -> 0);
+            CompoundTag valid = new CompoundTag();
+            donor.saveAdditional(valid, REGISTRIES);
+            CompoundTag expected = donor.attachments().savePersistent();
+
+            MachineBlockEntity target = machine(legacyId);
+            target.installCover(Direction.UP, whitelistOf(new ItemStack(Items.IRON_INGOT)));
+            target.loadAdditional(valid.copy(), REGISTRIES);
+
+            assertTrue(target.attachments().attachment(AttachmentSide.UP).isEmpty(),
+                "legacy id " + legacyId + ": the prior cover set must be replaced, not merged");
+            assertEquals(expected, target.attachments().savePersistent(),
+                "legacy id " + legacyId + ": the committed set must equal the donor set");
+            assertTrue(target.attachments().hostState().stopped(),
+                "legacy id " + legacyId + ": the persisted stop state must be restored");
+
+            // Valid legacy list: defaults for the listed sides, prior omitted side gone.
+            MachineBlockEntity legacyTarget = machine(legacyId);
+            legacyTarget.installCover(Direction.UP, whitelistOf(new ItemStack(Items.IRON_INGOT)));
+            net.minecraft.nbt.ListTag twoEntries = legacyEntry(AttachmentSide.DOWN, installed.id().toString());
+            twoEntries.add(legacyEntry(
+                AttachmentSide.SOUTH, Gt6Attachments.COVER_CONTROLLER.id().toString())
+                .getCompound(0));
+            CompoundTag legacySave = baseMachineSave(legacyId);
+            legacySave.getCompound("gt6modern_machine").put("covers", twoEntries);
+            legacyTarget.loadAdditional(legacySave, REGISTRIES);
+
+            assertTrue(legacyTarget.attachments().attachment(AttachmentSide.UP).isEmpty(),
+                "legacy id " + legacyId + ": the omitted side must be cleared");
+            assertEquals(Gt6Attachments.ITEM_FILTER.defaultAttachment(),
+                legacyTarget.attachments().attachment(AttachmentSide.DOWN).orElseThrow(),
+                "legacy id " + legacyId + ": legacy list installs the default behavior");
+            assertEquals(Gt6Attachments.COVER_CONTROLLER.defaultAttachment(),
+                legacyTarget.attachments().attachment(AttachmentSide.SOUTH).orElseThrow(),
+                "legacy id " + legacyId + ": legacy list installs the default behavior");
+            assertEquals(org.gt6modern.core.attachment.AttachmentHostState.RUNNING,
+                legacyTarget.attachments().hostState(),
+                "legacy id " + legacyId + ": a migrated legacy list starts running");
+
+            // Empty legacy ListTag clears the set.
+            CompoundTag emptySave = baseMachineSave(legacyId);
+            emptySave.getCompound("gt6modern_machine")
+                .put("covers", new net.minecraft.nbt.ListTag());
+            legacyTarget.loadAdditional(emptySave, REGISTRIES);
+            for (AttachmentSide side : AttachmentSide.values()) {
+                assertTrue(legacyTarget.attachments().attachment(side).isEmpty(),
+                    "legacy id " + legacyId + ": an empty list must clear all sides");
+            }
+            assertEquals(org.gt6modern.core.attachment.AttachmentHostState.RUNNING,
+                legacyTarget.attachments().hostState(),
+                "legacy id " + legacyId + ": an empty list starts running");
+
+            // Wrong-element-type list preserves the live set.
+            MachineBlockEntity wrongType = machine(legacyId);
+            wrongType.installCover(Direction.DOWN, installed);
+            CompoundTag wrongTypeBefore = wrongType.attachments().savePersistent();
+            net.minecraft.nbt.ListTag stringList = new net.minecraft.nbt.ListTag();
+            stringList.add(net.minecraft.nbt.StringTag.valueOf("bad"));
+            CompoundTag wrongTypeSave = baseMachineSave(legacyId);
+            wrongTypeSave.getCompound("gt6modern_machine").put("covers", stringList);
+            wrongType.loadAdditional(wrongTypeSave, REGISTRIES);
+            assertEquals(wrongTypeBefore, wrongType.attachments().savePersistent(),
+                "legacy id " + legacyId + ": a wrong-element list must preserve the live set");
+
+            // Absent and wrong-typed covers both preserve the live set.
+            MachineBlockEntity absent = machine(legacyId);
+            absent.installCover(Direction.DOWN, installed);
+            CompoundTag absentBefore = absent.attachments().savePersistent();
+            absent.loadAdditional(baseMachineSave(legacyId), REGISTRIES);
+            assertEquals(absentBefore, absent.attachments().savePersistent(),
+                "legacy id " + legacyId + ": an absent covers tag must preserve the live set");
+
+            CompoundTag wrongTyped = baseMachineSave(legacyId);
+            wrongTyped.getCompound("gt6modern_machine")
+                .putInt("covers", 7);
+            absent.loadAdditional(wrongTyped, REGISTRIES);
+            assertEquals(absentBefore, absent.attachments().savePersistent(),
+                "legacy id " + legacyId + ": a wrong-typed covers tag must preserve the live set");
+        }
+    }
+
     /**
      * Regression: a machine save with an unsupported/foreign outer schema must not apply any cover
      * payload, so the live attachment state is preserved (fail-closed restore).

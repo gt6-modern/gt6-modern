@@ -18,7 +18,6 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.MaterialRegistry;
 import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.neoforge.item.MaterialFormItem;
-import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.RegistryNames;
 import org.gt6modern.neoforge.tag.MaterialFormTagResolver;
@@ -158,17 +157,13 @@ public final class ItemStackRecipeAdapter {
 
     private static Optional<MaterialFormVariant> resolveGenericMaterialIdentity(
             ItemStack stack, MaterialFormItem genericForm) {
-        String encodedMaterial = stack.get(Gt6DataComponents.MATERIAL_ID.get());
-        if (encodedMaterial == null) return Optional.empty();
-        final MaterialId materialId;
+        final MaterialId catalogMaterial;
         try {
-            materialId = MaterialId.parse(encodedMaterial);
+            catalogMaterial = org.gt6modern.neoforge.item.MaterialFormStacks.material(stack);
         } catch (IllegalArgumentException exception) {
             return Optional.empty();
         }
         String formPath = genericForm.form().path();
-        MaterialId catalogMaterial =
-            org.gt6modern.core.content.CatalogMaterialBindings.catalogId(materialId);
         if (!CONTENT.supports(catalogMaterial, formPath)) return Optional.empty();
         MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings.registryId(catalogMaterial);
         String registryForm = org.gt6modern.core.content.CatalogFormVocabulary.registryPath(formPath);
