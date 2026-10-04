@@ -27,6 +27,12 @@ import org.junit.jupiter.api.Test;
  * and failed on Linux servers and case-sensitive CI. The check therefore scans
  * paths RELATIVE to the resource root; matching the absolute path would be
  * polluted by the drive letter and the user name.
+ *
+ * <p>The check is fail-closed. A declared root that is missing fails the test
+ * instead of being silently skipped, and a scan that found no files at all also
+ * fails, so a green result cannot be vacuous: it certifies that every declared
+ * root was present and non-empty. (A silently skipped root was how this check
+ * could previously pass while inspecting nothing.)
  */
 class ResourcePathLowercaseTest {
     /** Resource roots whose relative paths become ResourceLocation paths. */
@@ -40,13 +46,17 @@ class ResourcePathLowercaseTest {
     void everyResourcePathIsLowercase() throws IOException {
         Path repoRoot = repoRoot();
         List<String> offenders = new ArrayList<>();
+        List<String> missingRoots = new ArrayList<>();
+        int scanned = 0;
         for (String root : RESOURCE_ROOTS) {
             Path base = repoRoot.resolve(root);
             if (!Files.isDirectory(base)) {
+                missingRoots.add(root);
                 continue;
             }
             try (Stream<Path> walk = Files.walk(base)) {
                 for (Path file : walk.filter(Files::isRegularFile).toList()) {
+                    scanned++;
                     String relative = base.relativize(file).toString().replace('\\', '/');
                     String lowered = relative.toLowerCase(Locale.ROOT);
                     if (!relative.equals(lowered)) {
@@ -55,6 +65,12 @@ class ResourcePathLowercaseTest {
                 }
             }
         }
+        assertTrue(missingRoots.isEmpty(),
+            "declared resource roots are missing, so the lowercase check would silently "
+                + "cover less than it claims (issue #367): " + missingRoots);
+        assertTrue(scanned > 0,
+            "the lowercase check scanned no files, so a passing result would be vacuous; "
+                + "resource roots were: " + RESOURCE_ROOTS);
         assertTrue(offenders.isEmpty(),
             "resource paths must be lowercase (issue #367); uppercase breaks ResourceLocation "
                 + "resolution on case-sensitive filesystems. Offenders: " + offenders);
