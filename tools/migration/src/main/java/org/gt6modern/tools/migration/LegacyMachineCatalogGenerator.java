@@ -187,13 +187,16 @@ public final class LegacyMachineCatalogGenerator {
             || !legacyCommit.equals(text(energyCatalog, "legacyCommit"))) {
             throw new IllegalArgumentException("T120/T127A/T127D legacy commits differ");
         }
-        verifyPinnedMachineVocabulary(root);
+        Path legacyRoot = root.resolve("legacy-reference");
+        String loaderSource;
+        try (LegacyGitBlobDigests blobDigests = LegacyGitBlobDigests.open(legacyRoot)) {
+            loaderSource = new String(
+                blobDigests.content(legacyCommit, LEGACY_LOADER), StandardCharsets.UTF_8);
+        }
+        verifyPinnedMachineVocabulary(root, loaderSource);
 
         Map<String, String> materialIds = materialIds(materialCatalog);
-        List<String> loaderLines = Files.readAllLines(
-            root.resolve("legacy-reference").resolve(LEGACY_LOADER),
-            StandardCharsets.UTF_8
-        );
+        List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds);
         if (machines.size() != 1390) {
             throw new IllegalArgumentException("Expected 1390 machine variants, found " + machines.size());
@@ -211,11 +214,7 @@ public final class LegacyMachineCatalogGenerator {
         return new GeneratedFiles(files);
     }
 
-    private static void verifyPinnedMachineVocabulary(Path root) throws IOException {
-        String headline = Files.readString(
-            root.resolve("legacy-reference/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java"),
-            StandardCharsets.UTF_8
-        );
+    private static void verifyPinnedMachineVocabulary(Path root, String headline) throws IOException {
         List<String> required = List.of(
             "MultiTileEntityBasicMachine.class",
             "MultiTileEntityGeneratorBrick.class",

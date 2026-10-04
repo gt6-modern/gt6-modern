@@ -14,6 +14,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.BusBuilder;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite;
 import org.junit.jupiter.api.Test;
 
@@ -31,6 +33,25 @@ class ToolJuicerModelBindingTest {
         assertNotSame(original, models.get(item));
         assertEquals(38, models.get(item).getQuads(null, null, RandomSource.create(1)).size());
         assertSame(original, models.get(other));
+    }
+
+    @Test void actualClientBootstrapReceivesBakingEventAndInstallsJuicerModels() {
+        var bus = BusBuilder.builder().build();
+        Gt6Client.bootstrap(bus);
+        var id = ResourceLocation.parse("gt6modern:machine/tool_machine/32722");
+        var world = new ModelResourceLocation(id, "");
+        var item = ModelResourceLocation.inventory(id);
+        var other = ModelResourceLocation.inventory(ResourceLocation.parse("gt6modern:machine/tool_machine/32703"));
+        var models = new HashMap<ModelResourceLocation, BakedModel>();
+        BakedModel original = new EmptyModel();
+        models.put(world, original); models.put(item, original); models.put(other, original);
+        // This listener consumes only the event's baked map and sprite getter, never a bakery.
+        bus.post(new ModelEvent.ModifyBakingResult(models, ignored -> UnitTextureAtlasSprite.INSTANCE, null));
+        assertNotSame(original, models.get(world), "Actual client event subscription did not install the world Juicer renderer");
+        assertEquals(38, models.get(world).getQuads(null, null, RandomSource.create(1)).size());
+        assertNotSame(original, models.get(item), "Actual client event subscription did not install the inventory Juicer renderer");
+        assertEquals(38, models.get(item).getQuads(null, null, RandomSource.create(1)).size());
+        assertSame(original, models.get(other), "Unrelated tool machine model must stay original");
     }
 
     private static final class EmptyModel implements BakedModel {

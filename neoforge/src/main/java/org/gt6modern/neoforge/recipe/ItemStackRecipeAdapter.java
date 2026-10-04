@@ -17,6 +17,7 @@ import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.material.MaterialRegistry;
 import org.gt6modern.core.material.StarterMaterials;
+import org.gt6modern.neoforge.item.MaterialFormBlockItem;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.RegistryNames;
@@ -128,7 +129,10 @@ public final class ItemStackRecipeAdapter {
     private static Optional<MaterialFormVariant> resolveMaterialIdentity(ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
         if (stack.getItem() instanceof MaterialFormItem genericForm) {
-            return resolveGenericMaterialIdentity(stack, genericForm);
+            return resolveGenericMaterialIdentity(stack, genericForm.form().path());
+        }
+        if (stack.getItem() instanceof MaterialFormBlockItem genericBlockForm) {
+            return resolveGenericMaterialIdentity(stack, genericBlockForm.form().path());
         }
         var tagged = MaterialFormTagResolver.resolve(stack);
         if (tagged.isPresent()) return tagged;
@@ -138,8 +142,8 @@ public final class ItemStackRecipeAdapter {
             .findFirst();
         if (vanilla.isPresent()) {
             var provider = vanilla.orElseThrow();
-            MaterialId registryMaterial =
-                org.gt6modern.core.content.CatalogMaterialBindings.registryId(provider.materialId());
+            MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings
+                .registryLookupId(provider.materialId(), STARTER_MATERIALS);
             String registryForm =
                 org.gt6modern.core.content.CatalogFormVocabulary.registryPath(provider.formPath());
             var variant = STARTER_MATERIALS.get(registryMaterial).flatMap(material ->
@@ -156,16 +160,16 @@ public final class ItemStackRecipeAdapter {
     }
 
     private static Optional<MaterialFormVariant> resolveGenericMaterialIdentity(
-            ItemStack stack, MaterialFormItem genericForm) {
+            ItemStack stack, String formPath) {
         final MaterialId catalogMaterial;
         try {
             catalogMaterial = org.gt6modern.neoforge.item.MaterialFormStacks.material(stack);
         } catch (IllegalArgumentException exception) {
             return Optional.empty();
         }
-        String formPath = genericForm.form().path();
         if (!CONTENT.supports(catalogMaterial, formPath)) return Optional.empty();
-        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings.registryId(catalogMaterial);
+        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings
+            .registryLookupId(catalogMaterial, STARTER_MATERIALS);
         String registryForm = org.gt6modern.core.content.CatalogFormVocabulary.registryPath(formPath);
         return STARTER_MATERIALS.get(registryMaterial).flatMap(material ->
             STARTER_FORMS.get(MaterialFormId.gt6Modern(registryForm))

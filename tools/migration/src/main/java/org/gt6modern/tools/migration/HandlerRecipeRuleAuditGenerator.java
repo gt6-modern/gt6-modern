@@ -78,16 +78,16 @@ public final class HandlerRecipeRuleAuditGenerator {
         require(legacyCommit.equals(inventory.get("legacyCommit").getAsString()), "inventory pin differs");
         require(legacyCommit.equals(reviewed.get("legacyCommit").getAsString()), "reviewed batch pin differs");
 
-        Path sourceFile = legacy.resolve(HandlerCraftingRuleCatalog.LEGACY_SOURCE);
-        List<String> sourceLines = Files.readAllLines(sourceFile, StandardCharsets.UTF_8);
-        // D165 / issue #355: the fingerprint pins the git blob content at the
-        // pinned legacy commit (same contract as every committed ledger), not
-        // the working-tree bytes; the line-based parse above stays on the
-        // working tree because readAllLines is line-ending agnostic.
-        String sourceSha;
+        // D165 / issue #355: both the parsed lines and the fingerprint come
+        // from the pinned revision's git blob content, never the working tree,
+        // so dirty checkouts cannot alter the audit or its ledger pin.
+        byte[] sourceBytes;
         try (LegacyGitBlobDigests blobDigests = LegacyGitBlobDigests.open(legacy)) {
-            sourceSha = blobDigests.sha256(legacyCommit, HandlerCraftingRuleCatalog.LEGACY_SOURCE);
+            sourceBytes = blobDigests.content(legacyCommit, HandlerCraftingRuleCatalog.LEGACY_SOURCE);
         }
+        String sourceSha = sha256(sourceBytes);
+        List<String> sourceLines = new String(sourceBytes, StandardCharsets.UTF_8)
+            .lines().collect(java.util.stream.Collectors.toList());
         List<InventoryEntry> entries = inventoryEntries(inventory, sourceSha);
         Map<Integer, InventoryEntry> inventoryByLine = uniqueByLine(entries);
 

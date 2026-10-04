@@ -370,7 +370,13 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         }
         long storage = raw.getLong("storage");
         if (storage < 0) return null;
-        return new Parsed(storage, raw.getInt("mode"), raw.getBoolean("stopped"),
-            raw.getInt("overload_strikes"), raw.getLong("total_emitted"));
+        int mode = raw.getInt("mode");
+        if (mode < 0 || mode > 15) return null;
+        int overloadStrikes = raw.getInt("overload_strikes");
+        if (overloadStrikes < 0) return null;
+        long totalEmitted = raw.getLong("total_emitted");
+        if (totalEmitted < 0) return null;
+        return new Parsed(storage, mode, raw.getBoolean("stopped"),
+            overloadStrikes, totalEmitted);
     }
 }

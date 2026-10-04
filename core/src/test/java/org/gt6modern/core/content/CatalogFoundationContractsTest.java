@@ -177,14 +177,14 @@ final class CatalogFoundationContractsTest {
     }
 
     @Test
-    void chemicalSelectorUsesRuntimeId() {
+    void chemicalSelectorUsesCanonicalId() {
         MaterialId manganeseDioxide = MaterialId.gt6Modern("manganese_dioxide");
         Optional<RecipeItemSelector> selector = CatalogRecipeFormResolver.resolveInputSelector(
             manganeseDioxide, "dust", 1);
         assertTrue(selector.isPresent());
         RecipeItemSelector.Material material = assertInstanceOf(
             RecipeItemSelector.Material.class, selector.orElseThrow());
-        assertEquals(manganeseDioxide, material.variant().materialId());
+        assertEquals(MaterialId.gt6Modern("pyrolusite"), material.variant().materialId());
 
         RecipeItemSelector.CatalogMaterial catalog =
             new RecipeItemSelector.CatalogMaterial(manganeseDioxide, "dust");

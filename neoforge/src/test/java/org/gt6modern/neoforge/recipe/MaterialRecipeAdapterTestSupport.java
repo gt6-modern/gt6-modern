@@ -13,6 +13,8 @@ import net.minecraft.world.item.ItemStack;
 import org.gt6modern.core.content.CatalogMaterialBindings;
 import org.gt6modern.core.form.StarterMaterialForms;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.material.MaterialRegistry;
+import org.gt6modern.core.material.StarterMaterials;
 import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.neoforge.item.MaterialFormStacks;
@@ -24,6 +26,8 @@ final class MaterialRecipeAdapterTestSupport {
 
     static void assertAliasResolution(MaterialId runtimeId, RegistryAccess registries) {
         MaterialId canonical = CatalogMaterialBindings.catalogId(runtimeId);
+        MaterialId resolved = CatalogMaterialBindings.registryLookupId(
+            canonical, StarterMaterials.createRegistry());
         ItemStack source = MaterialFormStacks.create(runtimeId, "dust", 1);
         assertTrue(!source.isEmpty());
 
@@ -31,7 +35,7 @@ final class MaterialRecipeAdapterTestSupport {
         RecipeItemStack encoded = adapter.toRecipeInput(source, (HolderLookup.Provider) registries)
             .orElseThrow();
 
-        assertEquals(runtimeId, encoded.materialForm().orElseThrow().materialId());
+        assertEquals(resolved, encoded.materialForm().orElseThrow().materialId());
         assertEquals(runtimeId, CatalogMaterialBindings.registryId(canonical));
 
         RecipeItemSelector.CatalogMaterial selector =
@@ -48,6 +52,8 @@ final class MaterialRecipeAdapterTestSupport {
 
     static void assertSavedOldAliasResolution(MaterialId runtimeId, RegistryAccess registries) {
         MaterialId canonical = CatalogMaterialBindings.catalogId(runtimeId);
+        MaterialId resolved = CatalogMaterialBindings.registryLookupId(
+            canonical, StarterMaterials.createRegistry());
         assertEquals(runtimeId, CatalogMaterialBindings.registryId(canonical));
 
         ItemStack source = MaterialFormStacks.create(runtimeId, "dust", 3);
@@ -64,13 +70,13 @@ final class MaterialRecipeAdapterTestSupport {
 
         ItemStackRecipeAdapter adapter = new ItemStackRecipeAdapter();
         var variant = adapter.toCoreInput(parsed).orElseThrow().variant();
-        assertEquals(runtimeId, variant.materialId());
+        assertEquals(resolved, variant.materialId());
         assertEquals(StarterMaterialForms.DUST.id(), variant.formId());
         assertEquals(3, adapter.toCoreInput(parsed).orElseThrow().itemCount());
 
         RecipeItemStack encoded = adapter.toRecipeInput(parsed, (HolderLookup.Provider) registries)
             .orElseThrow();
-        assertEquals(runtimeId, encoded.materialForm().orElseThrow().materialId());
+        assertEquals(resolved, encoded.materialForm().orElseThrow().materialId());
         assertEquals(StarterMaterialForms.DUST.id(), encoded.materialForm().orElseThrow().formId());
         assertEquals(3, encoded.itemCount());
 

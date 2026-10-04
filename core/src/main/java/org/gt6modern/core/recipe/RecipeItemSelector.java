@@ -60,7 +60,8 @@ public sealed interface RecipeItemSelector {
             case CatalogMaterial material -> stack.itemId().equals(MaterialFormKeys.formItemId(material.formPath()))
                 && matchesCatalogMaterialId(material.materialId(),
                     stack.components().get(MaterialFormKeys.materialIdComponent()));
-            case Material material -> stack.materialForm().filter(material.variant()::equals).isPresent();
+            case Material material -> stack.materialForm()
+                .filter(stackVariant -> materialMatches(material.variant(), stackVariant)).isPresent();
             case Item item -> item.itemId().equals(stack.itemId())
                 && stack.components().entrySet().containsAll(item.components().entrySet())
                 && legacyMatches(item.legacyNbt(), stack, noNBTChecks);
@@ -70,6 +71,16 @@ public sealed interface RecipeItemSelector {
         };
     }
     default boolean matches(RecipeItemStack stack) { return matches(stack, false); }
+    private static boolean materialMatches(
+            MaterialFormVariant expected, MaterialFormVariant actual) {
+        if (expected.equals(actual)) return true;
+        if (expected.materialId().equals(actual.materialId())) return false;
+        if (!expected.form().equals(actual.form())) return false;
+        return org.gt6modern.core.content.CatalogMaterialBindings
+            .catalogId(expected.materialId())
+            .equals(org.gt6modern.core.content.CatalogMaterialBindings
+                .catalogId(actual.materialId()));
+    }
     private static boolean matchesCatalogMaterialId(
             org.gt6modern.core.material.MaterialId materialId, String componentValue) {
         if (componentValue == null) return false;

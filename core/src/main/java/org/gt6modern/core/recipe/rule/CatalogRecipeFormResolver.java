@@ -30,7 +30,8 @@ public final class CatalogRecipeFormResolver {
         if (count <= 0) throw new IllegalArgumentException("Nonpositive catalog form count");
         MaterialId catalogMaterial = org.gt6modern.core.content.CatalogMaterialBindings.catalogId(material);
         String catalogForm = org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(modernFormPath);
-        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings.registryId(catalogMaterial);
+        MaterialId registryMaterial = org.gt6modern.core.content.CatalogMaterialBindings
+            .registryLookupId(catalogMaterial, Catalogs.STARTER_MATERIALS);
         String registryForm = org.gt6modern.core.content.CatalogFormVocabulary.registryPath(catalogForm);
         var starterMaterial = Catalogs.STARTER_MATERIALS.get(registryMaterial);
         var starterForm = Catalogs.STARTER_FORMS.get(MaterialFormId.gt6Modern(registryForm));

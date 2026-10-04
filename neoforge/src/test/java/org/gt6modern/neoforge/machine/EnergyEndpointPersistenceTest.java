@@ -545,4 +545,137 @@ class EnergyEndpointPersistenceTest {
         mutation.apply(tag.getCompound(OLD_ROOT));
         return tag;
     }
+
+    // ------------------------------------------------------------------
+    // Acceptance 7: converter dedicated parser rejects invalid mode and
+    // negative counters without mutating any converter state.
+    // ------------------------------------------------------------------
+    private static final int CONVERTER_LEGACY_ID = 10040;
+
+    private static CompoundTag converterDedicatedRoot(boolean v0) {
+        BlockEntity be = newRaw(CONVERTER_LEGACY_ID, BlockPos.ZERO);
+        CompoundTag root = be.saveWithFullMetadata(registries()).getCompound(DEDICATED_CONVERTER);
+        assertNotNull(root, "converter dedicated root on save");
+        if (v0) {
+            stripVersionMarkers(root);
+        }
+        return root;
+    }
+
+    private static CompoundTag converterTag(CompoundTag dedicated) {
+        CompoundTag tag = new CompoundTag();
+        tag.put(DEDICATED_CONVERTER, dedicated);
+        putOuterMetadata(tag, CONVERTER_REGISTRY_ID);
+        return tag;
+    }
+
+    private static EnergyConverterBlockEntity newConverter() {
+        BlockEntity be = newRaw(CONVERTER_LEGACY_ID, BlockPos.ZERO);
+        assertTrue(be instanceof EnergyConverterBlockEntity,
+            "expected EnergyConverterBlockEntity but was " + be.getClass());
+        return (EnergyConverterBlockEntity) be;
+    }
+
+    private static CompoundTag converterSavedRoot(EnergyConverterBlockEntity converter) {
+        CompoundTag root = converter.saveWithFullMetadata(registries()).getCompound(DEDICATED_CONVERTER);
+        assertNotNull(root, "converter dedicated root on resave");
+        return root;
+    }
+
+    private static void assertConverterSavedState(EnergyConverterBlockEntity converter, long storage,
+                                                  int mode, boolean stopped, int overloadStrikes,
+                                                  long totalEmitted) {
+        CompoundTag root = converterSavedRoot(converter);
+        assertEquals(storage, root.getLong("storage"), "saved storage");
+        assertEquals(mode, root.getInt("mode"), "saved mode");
+        assertEquals(stopped, root.getBoolean("stopped"), "saved stopped");
+        assertEquals(overloadStrikes, root.getInt("overload_strikes"), "saved overload_strikes");
+        assertEquals(totalEmitted, root.getLong("total_emitted"), "saved total_emitted");
+        assertEquals(storage, converter.storageEnergy(), "converter storageEnergy");
+        assertEquals(totalEmitted, converter.totalEmittedUnits(), "converter totalEmittedUnits");
+    }
+
+    @Test
+    void converterRejectsInvalidModeAndCountersKeepingState() {
+        for (boolean v0 : List.of(false, true)) {
+            EnergyConverterBlockEntity converter = newConverter();
+
+            CompoundTag seed = converterTag(converterDedicatedRoot(v0));
+            CompoundTag seedRoot = seed.getCompound(DEDICATED_CONVERTER);
+            seedRoot.putLong("storage", 5L);
+            seedRoot.putInt("mode", 3);
+            seedRoot.putBoolean("stopped", true);
+            seedRoot.putInt("overload_strikes", 2);
+            seedRoot.putLong("total_emitted", 9L);
+            converter.loadAdditional(seed, registries());
+            assertConverterSavedState(converter, 5L, 3, true, 2, 9L);
+            CompoundTag populated = converterSavedRoot(converter).copy();
+
+            List<RootMutation> invalidMutations = List.of(
+                root -> {
+                    root.putLong("storage", 1L);
+                    root.putInt("mode", -1);
+                    root.putBoolean("stopped", false);
+                    root.putInt("overload_strikes", 6);
+                    root.putLong("total_emitted", 7L);
+                },
+                root -> {
+                    root.putLong("storage", 2L);
+                    root.putInt("mode", 16);
+                    root.putBoolean("stopped", false);
+                    root.putInt("overload_strikes", 7);
+                    root.putLong("total_emitted", 8L);
+                },
+                root -> {
+                    root.putLong("storage", 3L);
+                    root.putInt("mode", 4);
+                    root.putBoolean("stopped", false);
+                    root.putInt("overload_strikes", -1);
+                    root.putLong("total_emitted", 11L);
+                },
+                root -> {
+                    root.putLong("storage", 4L);
+                    root.putInt("mode", 5);
+                    root.putBoolean("stopped", false);
+                    root.putInt("overload_strikes", 12);
+                    root.putLong("total_emitted", -1L);
+                });
+
+            for (RootMutation mutation : invalidMutations) {
+                CompoundTag bad = converterTag(converterDedicatedRoot(v0));
+                mutation.apply(bad.getCompound(DEDICATED_CONVERTER));
+                converter.loadAdditional(bad, registries());
+                assertConverterSavedState(converter, 5L, 3, true, 2, 9L);
+                CompoundTag after = converterSavedRoot(converter).copy();
+                assertEquals(populated, after,
+                    "invalid payload must not change dedicated save output (v0=" + v0 + ")");
+            }
+        }
+    }
+
+    @Test
+    void converterAcceptsValidBoundaryModeAndCounters() {
+        for (boolean v0 : List.of(false, true)) {
+            for (int mode : List.of(0, 15)) {
+                for (long totalEmitted : List.of(0L, Long.MAX_VALUE)) {
+                    int overloadStrikes = totalEmitted == 0L ? 0 : Integer.MAX_VALUE;
+                    CompoundTag tag = converterTag(converterDedicatedRoot(v0));
+                    CompoundTag validRoot = tag.getCompound(DEDICATED_CONVERTER);
+                    validRoot.putLong("storage", 4L);
+                    validRoot.putInt("mode", mode);
+                    validRoot.putBoolean("stopped", false);
+                    validRoot.putInt("overload_strikes", overloadStrikes);
+                    validRoot.putLong("total_emitted", totalEmitted);
+
+                    EnergyConverterBlockEntity converter = newConverter();
+                    converter.loadAdditional(tag, registries());
+                    assertConverterSavedState(converter, 4L, mode, false, overloadStrikes, totalEmitted);
+
+                    EnergyConverterBlockEntity reloaded = newConverter();
+                    reloaded.loadAdditional(converter.saveWithFullMetadata(registries()), registries());
+                    assertConverterSavedState(reloaded, 4L, mode, false, overloadStrikes, totalEmitted);
+                }
+            }
+        }
+    }
 }

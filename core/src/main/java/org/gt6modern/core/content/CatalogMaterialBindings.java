@@ -76,6 +76,19 @@ public final class CatalogMaterialBindings {
         return RUNTIME_ID_BY_CATALOG.getOrDefault(catalogId, catalogId);
     }
 
+    /**
+     * Runtime lookup id for a catalog material, preferring the registered canonical
+     * material when present and otherwise retaining the explicit runtime alias fallback
+     * (calcite -> calcium_carbonate, osmium_elemental -> osmium).
+     */
+    public static MaterialId registryLookupId(MaterialId catalogId, MaterialRegistry registry) {
+        Objects.requireNonNull(catalogId, "catalogId");
+        Objects.requireNonNull(registry, "registry");
+        MaterialId canonical = catalogId(catalogId);
+        if (registry.get(canonical).isPresent()) return canonical;
+        return registryId(canonical);
+    }
+
     /** Canonical vanilla item id for a catalog material and catalog form, if declared. */
     public static Optional<NamespacedId> vanillaItem(MaterialId catalogMaterialId, String catalogFormPath) {
         Objects.requireNonNull(catalogMaterialId, "catalogMaterialId");
