@@ -562,6 +562,10 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         }
         long storedEnergy = raw.getLong("energy");
         if (storedEnergy < 0) return null;
+        int mode = raw.getInt("mode");
+        if (mode < 0 || mode > 15) return null;
+        long totalEmitted = raw.getLong("total_emitted");
+        if (totalEmitted < 0) return null;
         ListTag slotList = raw.getList("slots", Tag.TAG_COMPOUND);
         if (slotList.size() != inventorySize) return null;
         ItemStack[] parsedSlots = new ItemStack[inventorySize];
@@ -581,7 +585,7 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
             }
             parsedSlots[i] = stack;
         }
-        return new Parsed(Math.min(storedEnergy, bufferMax), raw.getInt("mode"),
-            raw.getBoolean("stopped"), raw.getLong("total_emitted"), parsedSlots);
+        return new Parsed(Math.min(storedEnergy, bufferMax), mode,
+            raw.getBoolean("stopped"), totalEmitted, parsedSlots);
     }
 }

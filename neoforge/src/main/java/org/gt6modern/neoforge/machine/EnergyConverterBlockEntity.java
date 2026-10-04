@@ -208,6 +208,12 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     /** Legacy {@code TE_Behavior_Energy_Stats.doInject} + the base-class overload handler. */
     private EnergyReception receiveFromNeighbour(EnergyPacket packet, boolean simulate) {
+        // Legacy isEnergyAcceptingFrom: mStopped blocks current input admission in both
+        // the probe and the real write, before the overload/storage branches. The
+        // buffered conversion pass (see serverTick / L106-121 doConversion) runs every
+        // server tick regardless of mStopped, so a stopped converter still emits and,
+        // in waste-energy mode, drains its buffer without a sink.
+        if (stopped) return new EnergyReception(0, storage, false);
         long size = packet.absoluteSize();
         long amount = packet.packetCount();
         if (size > params.inRec() * 2) {
