@@ -1248,8 +1248,19 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             );
             return;
         }
-        // The outer schema is valid, so the cover payload (versioned compound or legacy list) may
-        // now be applied.
+        // The envelope must prove it belongs to this machine before the first mutation: a
+        // missing, non-string or foreign machine_id must not replace live covers/host state or
+        // apply energy/basic-processing.
+        if (!machine.contains(MACHINE_ID, Tag.TAG_STRING)
+            || !machine.getString(MACHINE_ID).equals(entry.id().toString())) {
+            LOGGER.warn(
+                "Skipping machine {} save data: missing or foreign machine_id",
+                entry.id()
+            );
+            return;
+        }
+        // The outer schema and identity are valid, so the cover payload (versioned compound or
+        // legacy list) may now be applied.
         readCovers(machine);
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             try {

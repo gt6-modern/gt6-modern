@@ -16,7 +16,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.gt6modern.core.attachment.AttachmentHostState;
 import org.gt6modern.core.attachment.AttachmentInteraction;
+import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.attachment.SideAttachment;
@@ -342,6 +344,150 @@ class MachineAttachmentPlatformTest {
             assertEquals(absentBefore, absent.attachments().savePersistent(),
                 "legacy id " + legacyId + ": a wrong-typed covers tag must preserve the live set");
         }
+    }
+
+    /**
+     * B00 PR #370: the generic envelope must validate its machine identity before the first
+     * mutation. A missing, non-string or foreign machine_id is rejected atomically: the complete
+     * saved state (covers plus energy/basic-processing) and the live host stopped state stay
+     * unchanged for both supported outer schemas, including the legacy side+id cover list.
+     *
+     * <p>The seeded target carries 32 KU of distinguishable energy, a configured filter and a
+     * stopped host; the incoming saves carry a different cover layout and zero energy, so an
+     * invalid load that overwrote the target would be observable.</p>
+     */
+    @Test
+    void genericEnvelopeRejectsMissingNonStringAndForeignMachineIdAtomically() {
+        String foreignId = machine(1102).entry().id().toString();
+
+        // Schema-2 donor: real current compound cover layout (blacklist on NORTH), zero energy.
+        MachineBlockEntity donor = machine(20021);
+        donor.installCover(Direction.NORTH, blacklistOf(PAYLOAD));
+        CompoundTag schemaTwo = new CompoundTag();
+        donor.saveAdditional(schemaTwo, REGISTRIES);
+
+        // Schema-1 save: legacy side+id list, no basic_processing payload.
+        CompoundTag schemaOne = baseMachineSave(20021);
+        CompoundTag schemaOneData = schemaOne.getCompound("gt6modern_machine");
+        schemaOneData.putInt("schema_version", 1);
+        schemaOneData.remove("basic_processing");
+        schemaOneData.put("covers",
+            legacyEntry(AttachmentSide.DOWN, Gt6Attachments.ITEM_FILTER.id().toString()));
+
+        for (int outerSchema : new int[]{1, 2}) {
+            for (String mutation : new String[]{"missing", "non_string", "foreign"}) {
+                CompoundTag save = outerSchema == 2 ? schemaTwo.copy() : schemaOne.copy();
+                CompoundTag machineData = save.getCompound("gt6modern_machine");
+                switch (mutation) {
+                    case "missing" -> machineData.remove("machine_id");
+                    case "non_string" -> machineData.putInt("machine_id", 7);
+                    default -> machineData.putString("machine_id", foreignId);
+                }
+
+                MachineBlockEntity target = machine(20021);
+                target.nativeEnergyHandler(null).receive(new EnergyPacket(
+                    org.gt6modern.core.energy.StarterEnergyTypes.KINETIC_PUSH, -32, 1), false);
+                target.installCover(Direction.DOWN, whitelistOf(PAYLOAD));
+                target.installCover(Direction.SOUTH,
+                    Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+                target.attachments().refreshHostState(side -> 0);
+                assertEquals(AttachmentHostState.STOPPED, target.attachments().hostState(),
+                    "the seeded live host must be stopped before the load");
+                assertTrue(target.basicProcessing().energyBuffer().snapshot().storedUnits() > 0,
+                    "the seeded live machine must carry distinguishable stored energy");
+
+                CompoundTag before = new CompoundTag();
+                target.saveAdditional(before, REGISTRIES);
+                long beforeEnergy = target.basicProcessing().energyBuffer().snapshot().storedUnits();
+
+                target.loadAdditional(save, REGISTRIES);
+
+                CompoundTag after = new CompoundTag();
+                target.saveAdditional(after, REGISTRIES);
+                assertEquals(before, after,
+                    "schema " + outerSchema + " id " + mutation
+                        + ": a rejected identity must leave the complete live machine state unchanged");
+                assertEquals(AttachmentHostState.STOPPED, target.attachments().hostState(),
+                    "schema " + outerSchema + " id " + mutation
+                        + ": a rejected identity must leave the stopped host state unchanged");
+                assertEquals(beforeEnergy,
+                    target.basicProcessing().energyBuffer().snapshot().storedUnits(),
+                    "schema " + outerSchema + " id " + mutation
+                        + ": a rejected identity must leave stored energy unchanged");
+            }
+        }
+    }
+
+    /**
+     * B00 PR #370: a matching identity keeps the supported old/current layouts usable. The
+     * schema-2 compound restores the donor's configured covers and nonzero energy over a target
+     * with a different live cover set and energy baseline; the schema-1 legacy side+id list
+     * installs registry defaults, drops the schema-2 basic_processing payload and restores its
+     * matching generic energy. This is the guard against an unconditional no-op rejection.
+     */
+    @Test
+    void genericEnvelopeWithMatchingIdentityAppliesSupportedLayouts() {
+        MachineBlockEntity donor = machine(20021);
+        donor.nativeEnergyHandler(null).receive(new EnergyPacket(
+            org.gt6modern.core.energy.StarterEnergyTypes.KINETIC_PUSH, -32, 1), false);
+        assertTrue(donor.basicProcessing().energyBuffer().snapshot().storedUnits() > 0,
+            "the donor must carry nonzero energy to make a no-op restore fail");
+        donor.installCover(Direction.DOWN, blacklistOf(PAYLOAD));
+        donor.installCover(Direction.SOUTH,
+            Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+        donor.attachments().refreshHostState(side -> 0);
+        assertEquals(AttachmentHostState.STOPPED, donor.attachments().hostState(),
+            "the donor host must be stopped");
+        CompoundTag current = new CompoundTag();
+        donor.saveAdditional(current, REGISTRIES);
+        long donorEnergy = donor.basicProcessing().energyBuffer().snapshot().storedUnits();
+
+        MachineBlockEntity target = machine(20021);
+        target.installCover(Direction.UP, whitelistOf(new ItemStack(Items.IRON_INGOT)));
+        assertFalse(target.attachments().hostState().stopped(),
+            "the target must start with a running host and no matching covers");
+        assertEquals(0, target.basicProcessing().energyBuffer().snapshot().storedUnits(),
+            "the target must start at a different energy baseline than the donor");
+
+        target.loadAdditional(current.copy(), REGISTRIES);
+
+        CompoundTag restored = new CompoundTag();
+        target.saveAdditional(restored, REGISTRIES);
+        assertEquals(current, restored,
+            "a matching identity must restore the complete schema-2 machine state");
+        assertEquals(donorEnergy,
+            target.basicProcessing().energyBuffer().snapshot().storedUnits(),
+            "schema-2 energy must actually restore into the different baseline");
+        assertTrue(target.attachments().attachment(AttachmentSide.UP).isEmpty(),
+            "the prior cover set must be replaced, not merged");
+        assertEquals(AttachmentHostState.STOPPED, target.attachments().hostState(),
+            "the persisted stop state must be restored");
+
+        // Schema-1 legacy side+id list: registry defaults, no basic_processing, generic energy.
+        CompoundTag schemaOne = current.copy();
+        CompoundTag machineData = schemaOne.getCompound("gt6modern_machine");
+        machineData.putInt("schema_version", 1);
+        machineData.remove("basic_processing");
+        machineData.put("covers",
+            legacyEntry(AttachmentSide.DOWN, Gt6Attachments.ITEM_FILTER.id().toString()));
+
+        MachineBlockEntity legacyTarget = machine(20021);
+        legacyTarget.installCover(Direction.UP, whitelistOf(new ItemStack(Items.IRON_INGOT)));
+        assertEquals(0, legacyTarget.basicProcessing().energyBuffer().snapshot().storedUnits(),
+            "the schema-1 target must start at a different energy baseline");
+
+        legacyTarget.loadAdditional(schemaOne.copy(), REGISTRIES);
+
+        assertTrue(legacyTarget.attachments().attachment(AttachmentSide.UP).isEmpty(),
+            "the schema-1 list must replace the prior cover set");
+        assertEquals(Gt6Attachments.ITEM_FILTER.defaultAttachment(),
+            legacyTarget.attachments().attachment(AttachmentSide.DOWN).orElseThrow(),
+            "the schema-1 list must install registry defaults");
+        assertEquals(AttachmentHostState.RUNNING, legacyTarget.attachments().hostState(),
+            "a migrated legacy list starts running");
+        assertEquals(donorEnergy,
+            legacyTarget.basicProcessing().energyBuffer().snapshot().storedUnits(),
+            "schema-1 matching generic energy must restore");
     }
 
     /**
