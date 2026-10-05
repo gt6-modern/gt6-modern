@@ -465,14 +465,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * render-pass engine-color tint); its active model reuses the static overlay.
      * Legacy {@code overlay_blinking} / {@code overlay_unloaded} middle states are not
      * ported: D145 exposes exactly two presentation states (idle/active).
-     */
-    /**
-     * {@code sideName} is the legacy file name of the four non-front/back faces. It is
-     * "side" everywhere except the burning_* / hot_fluid generators, whose legacy icon
+     *
+     * <p>{@code sideName} is the legacy file name that the four non-front/back faces use. It
+     * is "side" everywhere except the burning_* / hot_fluid generators, whose legacy icon
      * arrays (MultiTileEntityGeneratorMetal.sColoreds/sOverlays/sOverlaysActive) name the
-     * four non-vertical faces left/right/front/back and have no side file at all: there
-     * left.png and right.png are byte-identical, so the modern single "side" reference
-     * maps to "left" without any visual difference.
+     * four non-vertical faces left/right/front/back and carry no side file. Those families
+     * pass "left": in the colored layer left and right are identical, so nothing is lost
+     * there, but in the overlay and overlay_active layers they differ (the overlay is a
+     * directional highlight), so this single-face shape shows the left overlay on both
+     * sides and leaves the right overlay unrepresented. That is a known limit of the S4
+     * shell for these six families, not a resolved equivalence.
      */
     record S4Family(String dir, String baseActive, String overlayActive, boolean hasBack, String sideName) {
         S4Family(String dir, String baseActive, String overlayActive, boolean hasBack) {

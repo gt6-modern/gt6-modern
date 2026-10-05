@@ -67,6 +67,9 @@ class GeneratedTextureReferenceIntegrityTest {
 
     private static final String MOD_PREFIX = "gt6modern:";
 
+    /** Build-provided absolute repository root; see neoforge/build.gradle. */
+    private static final String REPO_ROOT_PROPERTY = "gt6modern.repoRoot";
+
     @Test
     void everyReferencedTextureExistsOrIsAKnownUnimportedDirectory() throws IOException {
         Path repoRoot = repoRoot();
@@ -164,23 +167,34 @@ class GeneratedTextureReferenceIntegrityTest {
         }
     }
 
-    /** Mirrors {@code ResourcePathLowercaseTest.repoRoot()}. */
+    /** Same resolution as {@code ResourcePathLowercaseTest.repoRoot()}. */
     private static Path repoRoot() {
-        String provided = System.getProperty("gt6modern.repoRoot");
-        if (provided != null && !provided.isBlank()) {
+        String provided = System.getProperty(REPO_ROOT_PROPERTY);
+        if (provided != null) {
+            if (provided.isBlank()) {
+                throw new IllegalStateException(REPO_ROOT_PROPERTY + " is set but blank");
+            }
             Path root = Path.of(provided).toAbsolutePath();
-            if (!Files.isDirectory(root.resolve("neoforge"))) {
-                throw new IllegalStateException("gt6modern.repoRoot is not the repository root: " + provided);
+            if (!isRepositoryRoot(root)) {
+                throw new IllegalStateException(
+                    REPO_ROOT_PROPERTY + " does not point at the repository root: " + provided);
             }
             return root;
         }
         Path dir = Path.of("").toAbsolutePath();
         for (int i = 0; i < 6 && dir != null; i++) {
-            if (Files.isDirectory(dir.resolve("core")) && Files.isDirectory(dir.resolve("neoforge"))) {
+            if (isRepositoryRoot(dir)) {
                 return dir;
             }
             dir = dir.getParent();
         }
         throw new IllegalStateException("repository root not found from the working directory");
+    }
+
+    /** True when the directory is this repository: both modules and the first texture root. */
+    private static boolean isRepositoryRoot(Path dir) {
+        return Files.isDirectory(dir.resolve("core"))
+            && Files.isDirectory(dir.resolve("neoforge"))
+            && Files.isDirectory(dir.resolve(TEXTURE_ROOTS.get(0)));
     }
 }
