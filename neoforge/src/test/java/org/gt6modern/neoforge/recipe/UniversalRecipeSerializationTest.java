@@ -40,6 +40,24 @@ class UniversalRecipeSerializationTest {
     }
 
     @Test
+    void nativeZeroChanceRoundTripsWithoutNormalization() {
+        var id = ResourceLocation.parse("gt6modern:f08/native_zero_chance");
+        var json = JsonParser.parseString("""
+            {"schema_version":2,"recipe_map":"gt6modern:mortar",
+             "item_inputs":[{"selector":{"kind":"item","id":"minecraft:stick","components":{}},"count":1}],
+             "outputs":[{"item":"minecraft:apple","count":1}],
+             "output_chances":[0], "fluid_inputs":[], "fluid_outputs":[],
+             "duration_ticks":3, "energy_type":"gt6modern:kinetic_push",
+             "energy_units_per_tick":16}
+            """);
+        var recipe = UniversalProcessingRecipeJson.decode(id, json, REGISTRIES);
+        assertEquals(0, recipe.outputChances().getFirst(),
+            "native 0 must not be normalized at the JSON boundary");
+        assertEquals(recipe, UniversalProcessingRecipeJson.decode(id,
+            UniversalProcessingRecipeJson.encode(recipe, REGISTRIES), REGISTRIES));
+    }
+
+    @Test
     void semanticOutputCountMaySpanMultipleActualStacks() {
         var id = ResourceLocation.parse("gt6modern:f08/oversize_descriptor");
         var recipe = UniversalProcessingRecipeJson.decode(id, JsonParser.parseString(

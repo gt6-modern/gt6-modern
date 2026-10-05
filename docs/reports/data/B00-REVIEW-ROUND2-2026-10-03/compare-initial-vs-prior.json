@@ -1,0 +1,18 @@
+{
+  "actual": "/workspace/shared/b00-review-round2/run1/summary.json",
+  "added_passing": [
+    "persistedincompatiblecellscannotchargedrainorgrantbudget",
+    "portalcoverinstallandrelaywhitelist",
+    "realpassivedropskeepfamilyandtransfer"
+  ],
+  "baseline": "/workspace/shared/b00-review-gametest-run2/summary.json",
+  "changed_failures": [],
+  "fixed_failures": [
+    "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain"
+  ],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": true,
+  "required_changes": [],
+  "unexpected_failures": []
+}

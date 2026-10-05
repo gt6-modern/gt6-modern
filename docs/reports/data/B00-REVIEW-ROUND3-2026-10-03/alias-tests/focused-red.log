@@ -1,0 +1,68 @@
+Starting a Gradle Daemon, 2 busy and 1 incompatible and 2 stopped Daemons could not be reused, use --status for details
+Calculating task graph as no cached configuration is available for tasks: :core:test --tests org.gt6modern.core.recipe.UniversalCatalogMaterialTest :neoforge:test --tests org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest --tests org.gt6modern.neoforge.recipe.ItemStackRecipeAdapterTest --tests org.gt6modern.neoforge.recipe.UniversalItemStackAdapterTest
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :core:processTestResources UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :core:compileTestJava
+> Task :core:testClasses
+
+> Task :core:test FAILED
+
+UniversalCatalogMaterialTest > canonicalAndRawAliasMaterialSelectorsMatchTheirDustStack() FAILED
+    org.opentest4j.AssertionFailedError at UniversalCatalogMaterialTest.java:57
+
+4 tests completed, 1 failed
+
+> Task :neoforge:compileJava
+Note: /workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/LegacyColoredPanelMachineBlock.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes
+> Task :neoforge:compileTestJava
+> Task :neoforge:testClasses
+
+> Task :neoforge:test
+
+CatalogFormRecipeAdapterTest > savedOldMaterialAliasesResolveThroughAdapter() FAILED
+    java.util.NoSuchElementException at CatalogFormRecipeAdapterTest.java:113
+
+12 tests completed, 1 failed
+
+> Task :neoforge:test FAILED
+
+[Incubating] Problems report is available at: file:///workspace/shared/gt6-b00-repo/build/reports/problems/problems-report.html
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':core:test'.
+> There were failing tests. See the report at: file:///workspace/shared/gt6-b00-repo/core/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':neoforge:test'.
+> There were failing tests. See the report at: file:///workspace/shared/gt6-b00-repo/neoforge/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+==============================================================================
+
+BUILD FAILED in 26s
+16 actionable tasks: 5 executed, 11 up-to-date
+Configuration cache entry stored.

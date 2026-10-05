@@ -1,0 +1,486 @@
+{
+  "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+  "round": "fourth_review",
+  "providers": {
+    "covers": {
+      "calls": [
+        {
+          "call": 1,
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 8748,
+            "completion_tokens": 3624,
+            "total_tokens": 12372,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 8748,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.33,
+            "cached_tokens": 0
+          },
+          "review": "rejected"
+        },
+        {
+          "call": 2,
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 12795,
+            "completion_tokens": 4091,
+            "total_tokens": 16886,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 12795,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.42,
+            "cached_tokens": 0
+          },
+          "review": "accepted with call3 corrections"
+        },
+        {
+          "call": 3,
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 3555,
+            "completion_tokens": 947,
+            "total_tokens": 4502,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3555,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.1,
+            "cached_tokens": 0
+          },
+          "review": "accepted corrections"
+        }
+      ],
+      "totals": {
+        "total_tokens": 33760,
+        "credit": 0.85
+      },
+      "status": "No repository edits applied; Gradle not run. Exact source anchor checks passed against GitHub head4f02ad4cc90c00b3f0a3094457516ecf0f2bba52."
+    },
+    "passive_models": {
+      "calls": [
+        {
+          "call": 1,
+          "status": "rejected_truncated_before_patch",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "length",
+          "prompt_tokens": 8607,
+          "completion_tokens": 6500,
+          "total_tokens": 15107,
+          "credit": 0.49,
+          "raw_response_available": false
+        },
+        {
+          "call": 2,
+          "status": "reviewed_pending_source_ready",
+          "prompt_tokens": 4635,
+          "completion_tokens": 1222,
+          "total_tokens": 5857,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "cached_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "accepted_prediction_tokens": 0,
+            "audio_tokens": 0,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": 0,
+            "cached_tokens": 0
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 4635,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 0,
+          "prompt_cache_write_tokens": 0,
+          "completion_thinking_tokens": 0,
+          "credit": 0.14,
+          "cached_tokens": 0
+        }
+      ],
+      "total_tokens": 20964,
+      "credit": 0.63
+    },
+    "aliases": {
+      "calls": [
+        {
+          "call": "viito_draft1",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 24983,
+            "completion_tokens": 8623,
+            "total_tokens": 33606,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 24983,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.85,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "viito_draft2",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 19436,
+            "completion_tokens": 10427,
+            "total_tokens": 29863,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 256
+            },
+            "prompt_cache_hit_tokens": 256,
+            "prompt_cache_miss_tokens": 19180,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.87,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "display3",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 2966,
+            "completion_tokens": 1950,
+            "total_tokens": 4916,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2966,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.15,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "handler3",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 3278,
+            "completion_tokens": 1756,
+            "total_tokens": 5034,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3278,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.15,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "adapter3",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 3898,
+            "completion_tokens": 1327,
+            "total_tokens": 5225,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 3898,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.13,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "smeltery3",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 1614,
+            "completion_tokens": 1382,
+            "total_tokens": 2996,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1614,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.1,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "coinage3",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 1511,
+            "completion_tokens": 1315,
+            "total_tokens": 2826,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1511,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.1,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "imports3",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 254,
+            "completion_tokens": 111,
+            "total_tokens": 365,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 254,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.01,
+            "cached_tokens": 0
+          }
+        },
+        {
+          "call": "display4",
+          "requested_model": "CodeBuddy-CN/deepseek-v4.1-flash",
+          "returned_model": "deepseek-v4.1-flash",
+          "finish_reason": "stop",
+          "truncated": false,
+          "usage": {
+            "prompt_tokens": 2401,
+            "completion_tokens": 464,
+            "total_tokens": 2865,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "cached_tokens": 0
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 2401,
+            "cache_read_input_tokens": 0,
+            "cache_creation_input_tokens": 0,
+            "prompt_cache_write_tokens": 0,
+            "completion_thinking_tokens": 0,
+            "credit": 0.06,
+            "cached_tokens": 0
+          }
+        }
+      ],
+      "total_tokens": 87696,
+      "credit": 2.42
+    }
+  },
+  "total_tokens": 142420,
+  "credit": 3.9,
+  "calls": 14,
+  "currency": null,
+  "continuous_loop_total": {
+    "total_tokens": 577161,
+    "credit": 14.72,
+    "calls": 45
+  },
+  "note": "All completed calls, including rejected drafts, included. Passive call1 raw response unavailable after worker turn reset; exact returned usage preserved from its tool result."
+}

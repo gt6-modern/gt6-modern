@@ -1,0 +1,326 @@
+{
+  "model": "CodeBuddy-CN/deepseek-v4.1-flash",
+  "scope": "PR370 review-fix follow-up only; initial B00 implementation usage excluded",
+  "calls": [
+    {
+      "area": "endpoint-production",
+      "call": 1,
+      "prompt_tokens": 47809,
+      "completion_tokens": 614,
+      "total_tokens": 48423,
+      "credit": 0.72
+    },
+    {
+      "area": "endpoint-production",
+      "call": 2,
+      "prompt_tokens": 20441,
+      "completion_tokens": 9593,
+      "total_tokens": 30034,
+      "credit": 0.84
+    },
+    {
+      "area": "endpoint-production",
+      "call": 3,
+      "prompt_tokens": 30210,
+      "completion_tokens": 8295,
+      "total_tokens": 38505,
+      "credit": 0.91
+    },
+    {
+      "area": "endpoint-production",
+      "call": 4,
+      "prompt_tokens": 8464,
+      "completion_tokens": 2561,
+      "total_tokens": 11025,
+      "credit": 0.27
+    },
+    {
+      "area": "endpoint-production",
+      "call": 5,
+      "prompt_tokens": 30048,
+      "completion_tokens": 4440,
+      "total_tokens": 34488,
+      "credit": 0.68
+    },
+    {
+      "area": "endpoint-production",
+      "call": 6,
+      "prompt_tokens": 14721,
+      "completion_tokens": 5210,
+      "total_tokens": 19931,
+      "credit": 0.51
+    },
+    {
+      "area": "endpoint-production",
+      "call": 7,
+      "prompt_tokens": 13597,
+      "completion_tokens": 2649,
+      "total_tokens": 16246,
+      "credit": 0.35
+    },
+    {
+      "area": "endpoint-production",
+      "call": 8,
+      "prompt_tokens": 3002,
+      "completion_tokens": 3761,
+      "total_tokens": 6763,
+      "credit": 0.26
+    },
+    {
+      "area": "endpoint-production",
+      "call": 9,
+      "prompt_tokens": 1714,
+      "completion_tokens": 1445,
+      "total_tokens": 3159,
+      "credit": 0.11
+    },
+    {
+      "area": "endpoint-production",
+      "call": 10,
+      "prompt_tokens": 8340,
+      "completion_tokens": 9053,
+      "total_tokens": 17393,
+      "credit": 0.64
+    },
+    {
+      "area": "generic-covers",
+      "call": 1,
+      "prompt_tokens": 10450,
+      "completion_tokens": 10,
+      "total_tokens": 10460,
+      "credit": 0.15
+    },
+    {
+      "area": "generic-covers",
+      "call": 2,
+      "prompt_tokens": 3406,
+      "completion_tokens": 2597,
+      "total_tokens": 6003,
+      "credit": 0.2
+    },
+    {
+      "area": "generic-covers",
+      "call": 3,
+      "prompt_tokens": 13034,
+      "completion_tokens": 6624,
+      "total_tokens": 19658,
+      "credit": 0.56
+    },
+    {
+      "area": "generic-covers",
+      "call": 4,
+      "prompt_tokens": 5067,
+      "completion_tokens": 4334,
+      "total_tokens": 9401,
+      "credit": 0.32
+    },
+    {
+      "area": "generic-covers",
+      "call": 5,
+      "prompt_tokens": 4900,
+      "completion_tokens": 2963,
+      "total_tokens": 7863,
+      "credit": 0.24
+    },
+    {
+      "area": "generic-covers",
+      "call": 6,
+      "prompt_tokens": 1675,
+      "completion_tokens": 1217,
+      "total_tokens": 2892,
+      "credit": 0.09
+    },
+    {
+      "area": "gate-provenance",
+      "call": 1,
+      "prompt_tokens": 13633,
+      "completion_tokens": 8365,
+      "total_tokens": 21998,
+      "credit": 0.67
+    },
+    {
+      "area": "gate-provenance",
+      "call": 2,
+      "prompt_tokens": 22330,
+      "completion_tokens": 4528,
+      "total_tokens": 26858,
+      "credit": 0.39
+    },
+    {
+      "area": "gate-provenance",
+      "call": 3,
+      "prompt_tokens": 18288,
+      "completion_tokens": 3018,
+      "total_tokens": 21306,
+      "credit": 0.43
+    },
+    {
+      "area": "gate-provenance",
+      "call": 4,
+      "prompt_tokens": 6356,
+      "completion_tokens": 758,
+      "total_tokens": 7114,
+      "credit": 0.13
+    },
+    {
+      "area": "gate-provenance",
+      "call": 5,
+      "prompt_tokens": 14071,
+      "completion_tokens": 1045,
+      "total_tokens": 15116,
+      "credit": 0.26
+    },
+    {
+      "area": "endpoint-tests",
+      "call": 1,
+      "prompt_tokens": 4387,
+      "completion_tokens": 3229,
+      "total_tokens": 7616,
+      "credit": 0.25
+    },
+    {
+      "area": "endpoint-tests",
+      "call": 2,
+      "prompt_tokens": 3731,
+      "completion_tokens": 3389,
+      "total_tokens": 7120,
+      "credit": 0.25
+    },
+    {
+      "area": "endpoint-tests",
+      "call": 3,
+      "prompt_tokens": 6511,
+      "completion_tokens": 5290,
+      "total_tokens": 11801,
+      "credit": 0.4
+    },
+    {
+      "area": "endpoint-tests",
+      "call": 4,
+      "prompt_tokens": 6045,
+      "completion_tokens": 5931,
+      "total_tokens": 11976,
+      "credit": 0.43
+    },
+    {
+      "area": "endpoint-tests",
+      "call": 5,
+      "prompt_tokens": 548,
+      "completion_tokens": 173,
+      "total_tokens": 721,
+      "credit": 0.02
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 1,
+      "prompt_tokens": 3129,
+      "completion_tokens": 2750,
+      "total_tokens": 5879,
+      "credit": 0.2
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 2,
+      "prompt_tokens": 18240,
+      "completion_tokens": 7544,
+      "total_tokens": 25784,
+      "credit": 0.69
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 3,
+      "prompt_tokens": 25515,
+      "completion_tokens": 8659,
+      "total_tokens": 34174,
+      "credit": 0.86
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 4,
+      "prompt_tokens": 338,
+      "completion_tokens": 188,
+      "total_tokens": 526,
+      "credit": 0.02
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 5,
+      "prompt_tokens": 24612,
+      "completion_tokens": 2470,
+      "total_tokens": 27082,
+      "credit": 0.49
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 6,
+      "prompt_tokens": 12989,
+      "completion_tokens": 5528,
+      "total_tokens": 18517,
+      "credit": 0.5
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 7,
+      "prompt_tokens": 9129,
+      "completion_tokens": 4911,
+      "total_tokens": 14040,
+      "credit": 0.41
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 8,
+      "prompt_tokens": 325,
+      "completion_tokens": 389,
+      "total_tokens": 714,
+      "credit": 0.03
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 9,
+      "prompt_tokens": 7165,
+      "completion_tokens": 4143,
+      "total_tokens": 11308,
+      "credit": 0.34
+    },
+    {
+      "area": "endpoint-covers",
+      "call": 10,
+      "prompt_tokens": 5050,
+      "completion_tokens": 5424,
+      "total_tokens": 10474,
+      "credit": 0.38
+    },
+    {
+      "area": "blockstate-resources",
+      "call": 1,
+      "prompt_tokens": 6301,
+      "completion_tokens": 3984,
+      "total_tokens": 10285,
+      "credit": 0.32
+    },
+    {
+      "area": "blockstate-resources",
+      "call": 2,
+      "prompt_tokens": 8850,
+      "completion_tokens": 2964,
+      "total_tokens": 11814,
+      "credit": 0.29
+    },
+    {
+      "area": "blockstate-resources",
+      "call": 3,
+      "prompt_tokens": 2563,
+      "completion_tokens": 2259,
+      "total_tokens": 4822,
+      "credit": 0.17
+    }
+  ],
+  "totals": {
+    "prompt_tokens": 436984,
+    "completion_tokens": 152305,
+    "total_tokens": 589289,
+    "credit": 14.78
+  },
+  "credit_units": "provider-reported; no currency supplied",
+  "notes": "Includes completed empty/rejected revisions; no ambiguous paid call retried."
+}

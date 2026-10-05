@@ -17,6 +17,18 @@ abstract class VerifyCoreArchitectureTask extends DefaultTask {
         '^\\s*import\\s+(?:static\\s+)?net\\.(?:minecraft|neoforged)(?:\\.[^;\\s]+)*\\s*;.*$'
     )
 
+    // P12-E02 S6 (issue #316 / D157): the material catalog must stay self-contained. A file in
+    // org.gt6modern.core.material may use its sibling types, but must not depend on a
+    // sub-package of itself - that dependency, together with the sub-package's unavoidable
+    // dependency back on the catalog types, is what made material <-> material.generated a
+    // package cycle. The rule is scoped to the material catalog (any lowercase sub-package of
+    // org.gt6modern.core.material) rather than forbidding arbitrary other packages without
+    // rationale; it fires exactly when such a sub-package is introduced again.
+    private static final Pattern FORBIDDEN_MATERIAL_SUBPACKAGE_IMPORT = Pattern.compile(
+        '^\\s*import\\s+(?:static\\s+)?org\\.gt6modern\\.core\\.material\\.'
+            + '[a-z][A-Za-z0-9_]*\\.[^;\\s]+\\s*;.*$'
+    )
+
     @InputDirectory
     @PathSensitive(PathSensitivity.RELATIVE)
     abstract DirectoryProperty getSourceDirectory()
@@ -25,18 +37,25 @@ abstract class VerifyCoreArchitectureTask extends DefaultTask {
     void verifyArchitecture() {
         File root = sourceDirectory.get().asFile
         List<String> violations = []
+        List<String> materialSubpackageViolations = []
 
         root.eachFileRecurse(FileType.FILES) { File sourceFile ->
             if (!sourceFile.name.endsWith('.java')) {
                 return
             }
 
+            String relativePath = root.toPath().relativize(sourceFile.toPath())
+                .toString()
+                .replace('\\', '/')
+            boolean inMaterialCatalog = relativePath == 'org/gt6modern/core/material'
+                || relativePath.startsWith('org/gt6modern/core/material/')
+
             sourceFile.readLines('UTF-8').eachWithIndex { String line, int index ->
                 if (FORBIDDEN_IMPORT.matcher(line).matches()) {
-                    String relativePath = root.toPath().relativize(sourceFile.toPath())
-                        .toString()
-                        .replace('\\', '/')
                     violations.add("${relativePath}:${index + 1}: ${line.trim()}")
+                }
+                if (inMaterialCatalog && FORBIDDEN_MATERIAL_SUBPACKAGE_IMPORT.matcher(line).matches()) {
+                    materialSubpackageViolations.add("${relativePath}:${index + 1}: ${line.trim()}")
                 }
             }
         }
@@ -45,6 +64,14 @@ abstract class VerifyCoreArchitectureTask extends DefaultTask {
             throw new GradleException(
                 'core production sources must not import Minecraft or NeoForge APIs:\n' +
                     violations.sort().collect { " - ${it}" }.join('\n')
+            )
+        }
+
+        if (!materialSubpackageViolations.isEmpty()) {
+            throw new GradleException(
+                'core material catalog sources must not depend on a sub-package of ' +
+                    'org.gt6modern.core.material (P12-E02 S6 / issue #316 / D157):\n' +
+                    materialSubpackageViolations.sort().collect { " - ${it}" }.join('\n')
             )
         }
     }

@@ -1,35 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.recipe.rule;
 
-import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
-import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
-import org.gt6modern.core.recipe.RecipeComponentPatch;
 import org.gt6modern.core.recipe.RecipeItemSelector;
 import org.gt6modern.core.recipe.RecipeItemStack;
-import org.gt6modern.core.registry.NamespacedId;
 
 /** Actual source form bindings needed by the food/potion domain, not a new form registry. */
 public final class FoodMaterialItems {
-    private static final CompleteContentCatalog CONTENT = CompleteContentCatalog.loadDefault();
-    // LoaderUnificationTargets L1305-1310. In particular Blaze overrides dustTiny, not dust.
-    private static final Map<String, String> OVERRIDES = Map.of(
-        "sugar/dust", "sugar", "redstone/dust", "redstone",
-        "gunpowder/dust", "gunpowder", "glowstone/dust", "glowstone_dust",
-        "blaze/dust_tiny", "blaze_powder");
-
     private FoodMaterialItems() {}
 
     public static Optional<RecipeItemStack> resolve(MaterialId material, String form, long count) {
-        String vanilla = OVERRIDES.get(material.toString().replace("gt6modern:", "") + "/" + form);
-        if (vanilla != null) return Optional.of(new RecipeItemStack(NamespacedId.parse("minecraft:" + vanilla),
-            count, Set.of(), Map.of(), RecipeComponentPatch.EMPTY, Optional.empty()));
-        if (!CONTENT.supports(material, form)) return Optional.empty();
-        var identity = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
-        return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + form), count,
-            Set.of(), identity, new RecipeComponentPatch(identity, Set.of()), Optional.empty()));
+        return CatalogRecipeFormResolver.resolve(material, form, count);
     }
 
     public static RecipeItemSelector selector(RecipeItemStack resolved) {

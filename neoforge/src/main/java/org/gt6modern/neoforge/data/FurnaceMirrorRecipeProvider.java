@@ -28,14 +28,14 @@ public final class FurnaceMirrorRecipeProvider implements DataProvider {
             recipe.addProperty("category", "misc");
             JsonObject ingredient = new JsonObject();
             ingredient.addProperty("type", "neoforge:components");
-            ingredient.addProperty("items", "gt6modern:form_" + rule.inputForm());
+            ingredient.addProperty("items", org.gt6modern.core.content.MaterialFormKeys.formItemId(rule.inputForm()).toString());
             JsonObject inputComponents = new JsonObject();
             inputComponents.addProperty("gt6modern:material_id", rule.inputMaterial().toString());
             ingredient.add("components", inputComponents);
             ingredient.addProperty("strict", false);
             recipe.add("ingredient", ingredient);
             JsonObject result = new JsonObject();
-            result.addProperty("id", "gt6modern:form_" + rule.outputForm());
+            result.addProperty("id", org.gt6modern.core.content.MaterialFormKeys.formItemId(rule.outputForm()).toString());
             result.addProperty("count", rule.outputCount());
             JsonObject outputComponents = new JsonObject();
             outputComponents.addProperty("gt6modern:material_id", rule.outputMaterial().toString());
@@ -86,4 +86,3 @@ public final class FurnaceMirrorRecipeProvider implements DataProvider {
         return "GT6 material-component furnace mirrors";
     }
 }
-

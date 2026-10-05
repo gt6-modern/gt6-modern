@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest" tests="5" skipped="0" failures="5" errors="0" timestamp="2026-10-03T15:49:55.839Z" hostname="fa66d18b434f" time="0.032">
+  <properties/>
+  <testcase name="emptyHandlerAndNonpositiveMaxDrainYieldNothing()" classname="org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest" time="0.027">
+    <failure message="org.opentest4j.AssertionFailedError: nonpositive maxDrain must not call untyped execute ==&gt; expected: &lt;0&gt; but was: &lt;2&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: nonpositive maxDrain must not call untyped execute ==&gt; expected: &lt;0&gt; but was: &lt;2&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest.emptyHandlerAndNonpositiveMaxDrainYieldNothing(PolicyGatedFluidHandlerTest.java:221)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="emptyOutputDespiteVisibleInputYieldsNothing()" classname="org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: empty output must not execute untyped overload ==&gt; expected: &lt;0&gt; but was: &lt;1&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: empty output must not execute untyped overload ==&gt; expected: &lt;0&gt; but was: &lt;1&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest.emptyOutputDespiteVisibleInputYieldsNothing(PolicyGatedFluidHandlerTest.java:193)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="allowedDrainRequestExceedingOutputPinsActualSimulatedAmount()" classname="org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: gated simulate amount must match the raw delegate ==&gt; expected: &lt;40&gt; but was: &lt;0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: gated simulate amount must match the raw delegate ==&gt; expected: &lt;40&gt; but was: &lt;0&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest.allowedDrainRequestExceedingOutputPinsActualSimulatedAmount(PolicyGatedFluidHandlerTest.java:249)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="allowedOutputWithDisallowedFirstVisibleTankSimulateThenExecute()" classname="org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest" time="0.0">
+    <failure message="org.opentest4j.AssertionFailedError: allowed output must simulate requested amount ==&gt; expected: &lt;40&gt; but was: &lt;0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: allowed output must simulate requested amount ==&gt; expected: &lt;40&gt; but was: &lt;0&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest.allowedOutputWithDisallowedFirstVisibleTankSimulateThenExecute(PolicyGatedFluidHandlerTest.java:160)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="blockedOutputDeniedBothActionsOnFirstVisibleTankMismatch()" classname="org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest" time="0.001">
+    <failure message="org.opentest4j.AssertionFailedError: disallowed output must simulate as empty ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: disallowed output must simulate as empty ==&gt; expected: &lt;true&gt; but was: &lt;false&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest.blockedOutputDeniedBothActionsOnFirstVisibleTankMismatch(PolicyGatedFluidHandlerTest.java:137)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,125 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Reusing configuration cache.
+> Task :localization-tools:processResources NO-SOURCE
+> Task :migration-tools:processResources NO-SOURCE
+> Task :migration-tools:processTestResources UP-TO-DATE
+> Task :localization-tools:processTestResources UP-TO-DATE
+> Task :core:processTestResources UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :localization-tools:compileJava UP-TO-DATE
+> Task :localization-tools:classes UP-TO-DATE
+
+> Task :neoforge:verifyMachineUiExtractionGate
+T113 UI extraction gate verified four reviewed real machine screens without a shared widget contract.
+
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:sourcesJar
+> Task :neoforge:jarJar
+> Task :core:assemble
+> Task :migration-tools:compileJava UP-TO-DATE
+> Task :migration-tools:classes UP-TO-DATE
+> Task :migration-tools:jar UP-TO-DATE
+> Task :core:verifyCoreArchitecture
+
+> Task :migration-tools:verifyDrinkFluidCatalog
+Drink fluid catalog verify; written: 0
+
+> Task :neoforge:validateLocales
+Validated 3 locale catalogs and 30351 translations.
+
+> Task :migration-tools:startScripts
+> Task :localization-tools:compileTestJava UP-TO-DATE
+> Task :localization-tools:jar UP-TO-DATE
+> Task :localization-tools:testClasses UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :localization-tools:startScripts UP-TO-DATE
+> Task :localization-tools:distTar UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:testClasses UP-TO-DATE
+> Task :localization-tools:distZip UP-TO-DATE
+> Task :localization-tools:assemble UP-TO-DATE
+> Task :migration-tools:compileTestJava UP-TO-DATE
+> Task :migration-tools:testClasses UP-TO-DATE
+> Task :localization-tools:test UP-TO-DATE
+> Task :localization-tools:check UP-TO-DATE
+> Task :localization-tools:build UP-TO-DATE
+> Task :migration-tools:distTar
+> Task :migration-tools:distZip
+> Task :migration-tools:assemble
+> Task :migration-tools:verifyProgressionReport
+> Task :migration-tools:verifyOreDictRecipeRuleAudit
+
+> Task :migration-tools:verifyRuleMaterialSource
+material-rule-source verified
+
+> Task :migration-tools:verifyAlloyRules
+
+> Task :migration-tools:verifyMachineCatalog
+Verified T127E machine catalog (b9c72ec18e8ce458a507de13cffb90696dd5ce81f05c0d7344c096a137f68ba6).
+
+> Task :migration-tools:verifyFluidCatalog
+Verified T127C fluid catalog (5bd0a6eefd7b3b7b1ff6c0eb4143976a01b8cff4ccdd174c4d31058fe6925d6b).
+
+> Task :migration-tools:verifyEnergyTransportCoverCatalog
+Verified T127D catalogs (eedae7e6296791f54f387a843796d3dc5da45a196d28341327f0cb4e909d2acb).
+
+> Task :migration-tools:verifyHandlerRecipeRuleAudit
+
+> Task :migration-tools:verifyMaterialCatalog
+Verified T127A material catalog (11b1c799714bd6d3a41e4ac5dcee12657138082409094c86bdabedc6c2852b4b).
+
+> Task :migration-tools:verifyVanillaRecipeChanges
+
+> Task :migration-tools:verifyRecipeCatalog
+Verified T127F recipe catalog (3efecf90378ae570c251bff50e3fc41a7e2260eec2e9914c6fc4c5de8196caa9).
+
+> Task :migration-tools:verifyT128Triage
+Verified current T128 triage (8a62f0aebc60094723725f0a13552af27ba425e49e78078ef6d5f8506fb58f9e).
+
+> Task :migration-tools:verifySemanticCoverage
+Verified current T128 semantic coverage ledger (6c196822c17d50dbcc25486d3c71c604215868f0d57450b65920c458cc72e2ed).
+
+> Task :neoforge:compileJava UP-TO-DATE
+
+> Task :migration-tools:verifyFormContentCatalog
+Verified T127B form/item/block catalog (49c474e8487a0f7d6c0176aabc36f995443b6ef80289d2ff7184cb8b95dd7d99).
+
+> Task :neoforge:sourcesJar
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+> Task :neoforge:jar
+> Task :neoforge:assemble
+> Task :assemble
+
+> Task :migration-tools:verifyLegacyInventory
+Verified deterministic T120 inventory at /workspace/shared/gt6-b00-repo/migration/generated (e843a181cdf2f7409a1ac3485ec5a7208edbeff7ebcba819c2509a834c8a3ddc).
+
+> Task :core:test
+> Task :migration-tools:test
+> Task :migration-tools:verifyReviewedContent
+Verified reviewed Phase 12 content (20351179324372688b8a42bf138b1ea8f8f4575e6f0655425b4a08b109b00d13).
+
+> Task :neoforge:test
+> Task :core:check
+> Task :core:build
+> Task :migration-tools:check
+> Task :migration-tools:build
+> Task :test
+> Task :check
+> Task :build
+> Task :neoforge:check
+> Task :neoforge:build
+
+BUILD SUCCESSFUL in 5m 47s
+56 actionable tasks: 30 executed, 26 up-to-date
+Configuration cache entry reused.

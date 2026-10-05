@@ -1,15 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeSet;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -18,9 +21,14 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.Gt6ModernCore;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.worldgen.OverworldSmallOres;
+import org.gt6modern.core.worldgen.SmallOreDrops;
 import org.gt6modern.core.worldgen.StarterOverworldOreVeins;
+import org.gt6modern.neoforge.loot.SmallOreDropModifier;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.gt6modern.neoforge.registration.SmallOreCarriers;
 
 /** Real survival harvest path for every active Overworld ore carrier. */
 @GameTestHolder("gt6modern")
@@ -58,15 +66,22 @@ public final class OverworldOreMiningGameTests {
                 player.setItemInHand(InteractionHand.MAIN_HAND,
                     new ItemStack(sediment ? Items.DIAMOND_SHOVEL : Items.DIAMOND_PICKAXE));
                 level.setBlock(target, block.defaultBlockState(), 2);
+                List<ItemStack> expected = expectedDrops(id, target, block);
                 // ServerPlayerGameMode is the player's real survival harvest
-                // path, including tool eligibility and the generated loot table.
+                // path: it applies the loaded gt6modern:small_ore_drop global
+                // loot modifier for D147 small-ore carriers and the untouched
+                // D008 self-drop table otherwise, including tool eligibility
+                // and the generated loot table.
                 if (!player.gameMode.destroyBlock(target) || !level.getBlockState(target).isAir()) {
                     throw new GameTestAssertException("Player could not mine " + id);
                 }
-                var drops = level.getEntitiesOfClass(ItemEntity.class, dropsArea);
-                int count = drops.stream().mapToInt(entity -> entity.getItem().getCount()).sum();
-                if (count != 1 || drops.stream().anyMatch(entity -> !entity.getItem().is(block.asItem()))) {
-                    throw new GameTestAssertException("Expected one D092/self-drop carrier for " + id + ", count=" + count);
+                List<ItemStack> actual = new ArrayList<>();
+                for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, dropsArea)) {
+                    actual.add(entity.getItem().copy());
+                }
+                if (!matches(expected, actual)) {
+                    throw new GameTestAssertException(
+                        "Expected " + dump(expected) + " for " + id + " but got " + dump(actual));
                 }
             }
         } finally {
@@ -74,5 +89,105 @@ public final class OverworldOreMiningGameTests {
             level.getEntitiesOfClass(ItemEntity.class, dropsArea).forEach(ItemEntity::discard);
         }
         helper.succeed();
+    }
+
+    /**
+     * Expected drops for one carrier, resolved independently of any
+     * production access seam. Non-small carriers keep the exact one self-drop
+     * contract; D147 {@link SmallOreCarriers} entries derive the expected
+     * stacks from {@link SmallOreDrops#compute} at fortune 0 and no silk
+     * touch, resolving item identity directly against the item registry. A
+     * carrier whose primary crushed item is absent falls back to one
+     * self-drop; an absent optional host dust is omitted.
+     */
+    private static List<ItemStack> expectedDrops(
+        ResourceLocation id, BlockPos target, net.minecraft.world.level.block.Block block) {
+        SmallOreCarriers.Carrier carrier = SmallOreCarriers.carriers().get(id);
+        if (carrier == null) {
+            return List.of(new ItemStack(block.asItem()));
+        }
+        List<ItemStack> expected = new ArrayList<>();
+        for (SmallOreDrops.Drop drop : SmallOreDrops.compute(
+            SmallOreDropModifier.spec(carrier),
+            MaterialId.gt6Modern(carrier.materialPath()),
+            target.getX(),
+            target.getY(),
+            target.getZ(),
+            0,
+            false
+        )) {
+            ItemStack stack = resolveFormItem(drop);
+            if (stack == null) {
+                if (expected.isEmpty()) {
+                    return List.of(new ItemStack(block.asItem()));
+                }
+                continue;
+            }
+            expected.add(stack);
+        }
+        if (expected.isEmpty()) {
+            throw new GameTestAssertException("No expected drops for " + id);
+        }
+        return expected;
+    }
+
+    /**
+     * Resolves {@code gt6modern:<material>_<form>} against the item registry
+     * by explicit id, using containsKey so the registry's default AIR
+     * fallback is never accepted. Returns null when the item is absent.
+     */
+    private static ItemStack resolveFormItem(SmallOreDrops.Drop drop) {
+        String path = drop.material().value().path() + "_" + drop.form().value().path();
+        ResourceLocation itemId =
+            ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, path);
+        if (!BuiltInRegistries.ITEM.containsKey(itemId)) {
+            return null;
+        }
+        Item item = BuiltInRegistries.ITEM.get(itemId);
+        return new ItemStack(item, drop.count());
+    }
+
+    /**
+     * Exact aggregate-multiplicity comparison by
+     * {@link ItemStack#isSameItemSameComponents}: an actual stack may consume
+     * outstanding counts across several matching expected entries, so split
+     * or merged stacks of identical item and components are accepted.
+     * Rejects any actual remainder after consuming, and any expected
+     * remainder after all actual stacks, i.e. underdrops, overcounts,
+     * missing stacks, mismatched components and extras. Does not mutate the
+     * given stacks.
+     */
+    private static boolean matches(List<ItemStack> expected, List<ItemStack> actual) {
+        int[] required = new int[expected.size()];
+        for (int i = 0; i < expected.size(); i++) {
+            required[i] = expected.get(i).getCount();
+        }
+        for (ItemStack stack : actual) {
+            int remaining = stack.getCount();
+            for (int i = 0; i < expected.size() && remaining > 0; i++) {
+                if (required[i] > 0 && ItemStack.isSameItemSameComponents(stack, expected.get(i))) {
+                    int used = Math.min(required[i], remaining);
+                    required[i] -= used;
+                    remaining -= used;
+                }
+            }
+            if (remaining > 0) {
+                return false;
+            }
+        }
+        for (int outstanding : required) {
+            if (outstanding > 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String dump(List<ItemStack> stacks) {
+        List<String> parts = new ArrayList<>();
+        for (ItemStack stack : stacks) {
+            parts.add(stack.getCount() + "x" + stack.getItem());
+        }
+        return parts.toString();
     }
 }

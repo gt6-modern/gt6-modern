@@ -137,6 +137,32 @@ class OtherMiscMixerConsumptionTest {
     }
 
     @Test
+    void blazeNativeTinyPowderIsConsumedThroughItsExactVanillaProvider() {
+        var recipes = OtherMiscMixerRuleDefinitions.all();
+        var blazeLines = Set.of(522, 523, 524, 525, 539, 540, 541, 542, 565);
+        var matches = recipes.stream()
+            .filter(recipe -> blazeLines.contains(sourceLine(recipe))).toList();
+        assertEquals(blazeLines, matches.stream()
+            .map(OtherMiscMixerConsumptionTest::sourceLine)
+            .collect(java.util.stream.Collectors.toSet()));
+        for (var recipe : matches) {
+            var blaze = recipe.itemInputs().stream()
+                .filter(input -> input.selector() instanceof RecipeItemSelector.Item item
+                    && item.itemId().toString().equals("minecraft:blaze_powder"))
+                .findFirst().orElseThrow(() -> new AssertionError(
+                    "no native blaze_powder input: " + recipe.id()));
+            assertEquals(1, blaze.itemCount(), recipe.id().toString());
+            assertItemSelector(blaze, "minecraft:blaze_powder", 1);
+            var physical = recipe.itemInputs().stream()
+                .map(input -> actual(input.selector(), input.itemCount())).toList();
+            assertTrue(UniversalRecipeMatcher.match(recipe, physical, recipe.fluidInputs()).isPresent(),
+                recipe.id().toString());
+        }
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+            () -> new RecipeItemSelector.CatalogMaterial(material("MT.Blaze"), "dust_tiny"));
+    }
+
+    @Test
     void roadStripeCallUsesTheReachableMetaZeroRailCarrier() {
         var recipe = OtherMiscMixerRuleDefinitions.all().stream()
             .filter(candidate -> sourceLine(candidate) == 635).findFirst().orElseThrow();

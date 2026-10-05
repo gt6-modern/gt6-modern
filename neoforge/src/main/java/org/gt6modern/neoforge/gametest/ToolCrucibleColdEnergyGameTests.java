@@ -53,10 +53,30 @@ public final class ToolCrucibleColdEnergyGameTests {
         if (receiver == null || !receiver.acceptsEnergyType(StarterEnergyTypes.CRYO)) {
             throw new GameTestAssertException("world route prerequisite: actual crucible must first admit cryo");
         }
-        // This is a routing regression through the existing registered producer.
-        // Its pre-existing generic fuel/conversion semantics are NOT E05 acceptance.
-        helper.setBlock(relative.west(), BuiltInRegistries.BLOCK.get(
-            ResourceLocation.parse("gt6modern:machine/energy_converter/10161")));
+        // This is a routing regression through the restored real registered converter.
+        // It consumes 32EU to produce 8CU and is placed facing the crucible; not a generic fuel shell.
+        BlockPos coolerRelative = relative.west();
+        helper.setBlock(coolerRelative, BuiltInRegistries.BLOCK.get(
+            ResourceLocation.parse("gt6modern:machine/energy_converter/10161")).defaultBlockState().setValue(
+            net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING, Direction.EAST));
+        BlockPos coolerPos = helper.absolutePos(coolerRelative);
+        var coolerBe = helper.getLevel().getBlockEntity(coolerPos);
+        if (!(coolerBe instanceof org.gt6modern.neoforge.machine.EnergyConverterBlockEntity cooler)) {
+            throw new GameTestAssertException("registered 10161 cooler endpoint did not restore its converter handler");
+        }
+        var coolerHandler = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, coolerPos, Direction.UP);
+        if (coolerHandler == null || !coolerHandler.acceptsEnergyType(StarterEnergyTypes.ELECTRICITY)) {
+            throw new GameTestAssertException("registered 10161 cooler must expose an EU input handler on UP");
+        }
+        EnergyPacket euPacket = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1);
+        var simulated = coolerHandler.receive(euPacket, true);
+        if (simulated.acceptedPackets() != 1 || cooler.storageEnergy() != 0) {
+            throw new GameTestAssertException("cooler EU simulation must report admission without mutating storage");
+        }
+        var injected = coolerHandler.receive(euPacket, false);
+        if (injected.acceptedPackets() != 1 || cooler.storageEnergy() != 32) {
+            throw new GameTestAssertException("cooler EU injection must store one 32EU packet");
+        }
         helper.startSequence().thenIdle(4).thenExecute(() -> {
             if (heat(helper, pos) >= 0) {
                 throw new GameTestAssertException("real cooler world emission was filtered by the receiver primary type instead of multi-family admission");

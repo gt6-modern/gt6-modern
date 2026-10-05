@@ -1,0 +1,37 @@
+{
+  "actual": "/workspace/shared/b00-review-gametest-run1/summary.json",
+  "added_passing": [
+    "batteryboxemitterdriveswire",
+    "converteremitterdriveswire",
+    "emittercoverdrivesadjacentredstonewire",
+    "frontemissiongatedforbothsourceclasses",
+    "hostrequirementsmatchendpointfamilies",
+    "itemfilterlifecyclethroughbatteryboxblock",
+    "passivecellreallootandplacementpreservecharge",
+    "persistenceandlegacymigrationonbothhosts",
+    "shutterandcontrollergatebothendpoints",
+    "smallandlargeboxesejectallslotsexactlyonce"
+  ],
+  "baseline": "docs/reports/data/B00-gametest-2026-10-03/run3/summary.json",
+  "changed_failures": [
+    {
+      "actual_message": "(10022652, -60, -13185191) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+      "baseline_message": "(-9521684, -60, 9062602) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+      "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+    }
+  ],
+  "fixed_failures": [
+    "actualthirtysixbrasscompoundsconservefourbrassunits",
+    "coldironmaterialreturnsninescrapsandcannotduplicate"
+  ],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": [
+    {
+      "id": "formeddrillextractsthesampledmaterialandmovesitup",
+      "message": "(10022652, -60, -13184645) over 10 runs the sampled material must appear"
+    }
+  ]
+}

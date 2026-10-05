@@ -45,8 +45,10 @@ class PotionsResolutionLedgerTest {
         "src/main/java/gregtech/loaders/c/Loader_Recipes_Potions.java";
     private static final String LEGACY_SOURCE =
         "legacy-reference/" + SOURCE_PATH;
+    // D165 blob contract (issue #355): pins the blob content of the source at
+    // the legacy_reference_commit, not the working-tree checkout bytes.
     private static final String SOURCE_SHA256 =
-        "8bcd3dae8d14a70a91b64760ef813b967db05cdc64fee7faca6c3fe1960c2df9";
+        "3106f6540626f1531d988f9b9f03a44a5601ea486c91b6c0a09e3331b9b9a891";
     private static final Pattern HEADER = Pattern.compile(
         "addRecipe[01][(]T,\\s*(\\d+),\\s*(\\d+)"
     );
@@ -58,7 +60,8 @@ class PotionsResolutionLedgerTest {
     void reviewedRowsMatchEverySourceLineField() throws Exception {
         Path root = root();
         List<String> lines = Files.readAllLines(root.resolve(LEGACY_SOURCE), StandardCharsets.UTF_8);
-        assertEquals(SOURCE_SHA256, sha256(root.resolve(LEGACY_SOURCE)));
+        assertEquals(SOURCE_SHA256,
+            BlobDigestTestSupport.legacyBlobSha256(root, SOURCE_PATH));
 
         Map<Integer, JsonObject> ledgerByLine = entries(load(
             root, "migration/generated/semantic-coverage-ledger.json"

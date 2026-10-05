@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-10-03T15:47:46.511Z" hostname="fa66d18b434f" time="0.24">
+  <properties/>
+  <testcase name="completeFormComponentMatchesWithoutInventingAStarterMaterial()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.231"/>
+  <testcase name="canonicalAndRawAliasMaterialSelectorsMatchTheirDustStack()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.003"/>
+  <testcase name="exactItemAndTagSelectorsDoNotNormalizeRequiredComponents()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.002"/>
+  <testcase name="malformedForeignAndCrossMaterialIdentitiesFailEvenWhenNbtChecksDisabled()" classname="org.gt6modern.core.recipe.UniversalCatalogMaterialTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

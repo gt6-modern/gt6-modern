@@ -31,7 +31,7 @@ public class MaterialFormItem extends Item {
             return Component.translatable("item.gt6modern." + form.registryPath());
         }
         try {
-            MaterialId materialId = MaterialId.parse(encodedMaterial);
+            MaterialId materialId = MaterialFormStacks.material(stack);
             if (!CATALOG.supports(materialId, form.path())) {
                 return Component.translatable("item.gt6modern.invalid_material_form");
             }

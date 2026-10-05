@@ -1,0 +1,17 @@
+{
+  "actual": "/workspace/shared/b00-review-gametest-run2/summary.json",
+  "added_passing": [],
+  "baseline": "/workspace/shared/b00-review-gametest-run1/summary.json",
+  "changed_failures": [],
+  "fixed_failures": [],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": [
+    {
+      "id": "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain",
+      "message": "(-14750478, -60, 12451256) automatic tool block entity missing at BlockPos{x=-14750475, y=-58, z=12451259}"
+    }
+  ]
+}

@@ -370,6 +370,7 @@ no shared machine-screen superclass or widget library. The Bronze Steam Engine
 still has no invented menu. `verifyMachineUiExtractionGate` fails `check` when
 the reviewed screen inventory changes, forcing another comparison of layout,
 progress, tank and energy needs before any reusable contract is extracted.
+B00 reconciles that original audit with the already-merged G08 `BumbliaryScreen` and `BumblelyzerScreen`: four real screens and their existing menu bindings are checked. This inventory repair preserves G08 and does not introduce a shared widget contract.
 
 Separate:
 - processing rules;

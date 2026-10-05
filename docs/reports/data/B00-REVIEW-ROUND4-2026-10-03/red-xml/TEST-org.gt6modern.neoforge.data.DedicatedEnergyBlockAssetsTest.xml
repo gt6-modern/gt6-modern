@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-10-03T21:12:39.853Z" hostname="fa66d18b434f" time="0.448">
+  <properties/>
+  <testcase name="genericAndBasicOutputsUnchanged()" classname="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" time="0.243"/>
+  <testcase name="batteryBoxesAndConvertersUseSixRotatedFacingVariants()" classname="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" time="0.11"/>
+  <testcase name="passiveBatteriesUseUnrotatedDefaultVariant()" classname="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" time="0.093">
+    <failure message="org.opentest4j.AssertionFailedError: machine/battery_box/14000 passive battery must emit exactly one default variant ==&gt; expected: &lt;1&gt; but was: &lt;6&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: machine/battery_box/14000 passive battery must emit exactly one default variant ==&gt; expected: &lt;1&gt; but was: &lt;6&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest.passiveBatteriesUseUnrotatedDefaultVariant(DedicatedEnergyBlockAssetsTest.java:143)
+	at java.base@21.0.12.1/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.12.1/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

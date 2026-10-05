@@ -54,7 +54,7 @@ class T128FluidAssetBatchBResolutionTest {
     private static final String BINDING_SHA256 =
         "27258645096f2273b28045135b4dfea9eefb02446c823fe532933ec7e38316c3";
     private static final String SOURCE_MANIFEST_SHA256 =
-        "2354978a6fe590d9033bb6d71e75455bf76f62926910e869485289ce1562e0eb";
+        "c7eb0813fdcb7fd19e0b207637940131d30145bcb0fb670dbe7ff900a3624643";
     private static final String STILL_SHA256 =
         "91c13c255ba9394764dcb527dee4afc606313bcc2ce6303b009a6f630d73d681";
     private static final String FLOWING_SHA256 =
@@ -144,7 +144,8 @@ class T128FluidAssetBatchBResolutionTest {
         for (AssetBinding asset : sourceOrder) {
             Path source = ROOT.resolve("legacy-reference").resolve(asset.sourcePath());
             assertTrue(Files.isRegularFile(source), "missing pinned source " + asset.legacyId());
-            String rawSha256 = sha256(Files.readAllBytes(source));
+            // D165 blob contract: expected fingerprints pin the blob content.
+            String rawSha256 = BlobDigestTestSupport.legacyBlobSha256(ROOT, asset.sourcePath());
             assertEquals(asset.inventorySha256(), rawSha256, asset.legacyId());
             sourceManifest.add(asset.legacyId() + "\t" + rawSha256);
         }

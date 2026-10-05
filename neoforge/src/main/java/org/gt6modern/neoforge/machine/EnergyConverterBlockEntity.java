@@ -1,0 +1,388 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.level.Level;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.EnergyReception;
+import org.gt6modern.core.energy.EnergyTypeId;
+import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.machine.EnergyConverterLogic;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+/**
+ * P12-E06 S4: world endpoint for the packet-to-packet energy converters
+ * ({@code TileEntityBase10EnergyConverter}, pinned 3703e403). Every non-front
+ * side accepts packets of the input family through legacy {@code doInject}
+ * ({@code TE_Behavior_Energy_Stats}: no minimum gate, per-tick window up to
+ * {@code inRec * 2}, storage ceiling {@code inRec * 2}; an over-window packet
+ * reports consumed and trips the overload counter — 100 tolerated strikes that
+ * dump the capacitor, then the machine breaks). Every tick one conversion pass
+ * ({@link EnergyConverterLogic}, the {@code TE_Behavior_Energy_Converter}
+ * port) runs: the converted offer is pushed to the front neighbour at
+ * {@code tOutput * mFactor} per {@code mMultiplier} packets, storage is
+ * deducted conservatively ({@code units(emitted*tOutput, outRec*mult, inRec, T)})
+ * unless waste-energy mode drains the input maximum instead.
+ *
+ * <p>Covered here: Electric Heater (EU→HU), Electric Engine (EU→KU), Electric
+ * Motor (EU→RU), Electric Dynamo (RU→EU), Thermoelectric Cooler (EU→CU),
+ * Electric Transformer (EU→EU V[i+1]→V[i]), Long Distance Transformer (EU→EU),
+ * Rotation Engine (RU→KU V[i]→V[i]/2) and Transformer Gearbox (RU→RU V[i]→V[i-1]).
+ * The Electromagnet needs the undefined MU family and the steam turbine / liquid
+ * motor take fluid inputs; both stay on the generic shell until their slices.</p>
+ */
+public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
+    private static final String DATA = "gt6modern_energy_converter";
+    private static final int SCHEMA_VERSION = 1;
+    private static final Logger LOGGER = LoggerFactory.getLogger("gt6modern.energy_converter");
+
+    private final ConverterParams params;
+    private final EnergyConverterLogic logic;
+    private long storage;
+    private int mode;
+    private boolean stopped;
+    private int overloadStrikes;
+    private long totalEmittedUnits;
+
+    public EnergyConverterBlockEntity(BlockPos pos, BlockState blockState) {
+        super(Gt6BlockEntities.ENERGY_CONVERTER.get(), pos, blockState);
+        MachineCatalogEntry entry = ((EnergyConverterBlock) blockState.getBlock()).entry();
+        params = paramsFor(entry);
+        if (params == null) {
+            throw new IllegalArgumentException("not a packet-to-packet converter: " + entry.legacyClass()
+                + " " + entry.legacyId());
+        }
+        logic = new EnergyConverterLogic(params.inRec(), params.outRec(), params.outRec() / 2,
+            params.outRec() * 2, params.multiplier(), params.limitConsumption(), params.wasteEnergy());
+    }
+
+    /** Whether this catalog identity routes to the dedicated packet-to-packet converter BE. */
+    public static boolean isPacketConverter(MachineCatalogEntry entry) {
+        return paramsFor(entry) != null;
+    }
+
+    /** Legacy NBT pair (NBT_ENERGY_ACCEPTED / NBT_ENERGY_EMITTED) per converter family. */
+    private record ConverterParams(EnergyTypeId inType, EnergyTypeId outType, long inRec, long outRec,
+                                   long multiplier, boolean wasteEnergy, boolean limitConsumption) {
+    }
+
+    private static ConverterParams params(MachineCatalogEntry entry, EnergyTypeId inType,
+                                          EnergyTypeId outType, boolean wasteEnergy) {
+        return new ConverterParams(inType, outType, entry.input(), Long.parseLong(entry.output()), 1,
+            wasteEnergy, false);
+    }
+
+    /** Per-legacy registration tables (Loader_MultiTileEntities pinned 3703e403). */
+    private static ConverterParams paramsFor(MachineCatalogEntry entry) {
+        int legacyId = entry.legacyId();
+        return switch (entry.legacyClass()) {
+            case "MultiTileEntityHeaterElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.HEAT, true);
+            case "MultiTileEntityEngineElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.KINETIC_PUSH, true);
+            case "MultiTileEntityMotorElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.KINETIC_ROTATION, true);
+            case "MultiTileEntityDynamoElectric" -> params(entry, StarterEnergyTypes.KINETIC_ROTATION, StarterEnergyTypes.ELECTRICITY, true);
+            case "MultiTileEntityCoolerElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.CRYO, true);
+            // Electric CO2 Laser L929-935 (10101-10105): EU in, LU out; Laser Absorber
+            // L975-981 (10151-10155): LU in, EU out. Both register NBT_WASTE_ENERGY, T.
+            case "MultiTileEntityLaserElectric" -> params(entry, StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.LIGHT, true);
+            case "MultiTileEntityLaserAbsorberElectric" -> params(entry, StarterEnergyTypes.LIGHT, StarterEnergyTypes.ELECTRICITY, true);
+            // Electric Transformer L881-889: tiers 10040+i take V[i+1] in and emit V[i] out.
+            case "MultiTileEntityTransformerElectric" -> {
+                int tier = legacyId - 10040;
+                if (tier < 0 || tier > 8) yield null;
+                yield new ConverterParams(StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.ELECTRICITY,
+                    LegacyVoltages.V[tier + 1], LegacyVoltages.V[tier], LegacyVoltages.V[tier + 1] / LegacyVoltages.V[tier],
+                    false, false);
+            }
+            // Long Distance Transformer L905-909: 10064+k is the symmetric V[4+k] endpoint.
+            case "MultiTileEntityLongDistanceTransformer" -> {
+                int tier = legacyId - 10064;
+                if (tier < 0 || tier > 4) yield null;
+                long voltage = LegacyVoltages.V[tier + 4];
+                yield new ConverterParams(StarterEnergyTypes.ELECTRICITY, StarterEnergyTypes.ELECTRICITY,
+                    voltage, voltage, 1, false, false);
+            }
+            // Rotation Engine: material tier drives V[i] in, V[i]/2 out (wooden = tier 0).
+            case "MultiTileEntityEngineRotation" -> {
+                int tier = rotationEngineTier(legacyId);
+                if (tier < 0) yield null;
+                yield new ConverterParams(StarterEnergyTypes.KINETIC_ROTATION, StarterEnergyTypes.KINETIC_PUSH,
+                    LegacyVoltages.V[tier], LegacyVoltages.V[tier] / 2, 1, true, false);
+            }
+            // Transformer Gearbox: V[i] in, V[i-1] out at multiplier 4 (wooden: V[0] in, 2 out).
+            case "MultiTileEntityTransformerRotation" -> {
+                int tier = rotationTransformerTier(legacyId);
+                if (tier < 0) yield null;
+                yield new ConverterParams(StarterEnergyTypes.KINETIC_ROTATION, StarterEnergyTypes.KINETIC_ROTATION,
+                    LegacyVoltages.V[tier], tier == 0 ? 2 : LegacyVoltages.V[tier - 1], 4, true, false);
+            }
+            default -> null;
+        };
+    }
+
+    private static int rotationEngineTier(int legacyId) {
+        return switch (legacyId) {
+            case 24807 -> 0;
+            case 24777, 24787, 24797, 24817 -> 1;
+            case 24827 -> 2;
+            case 24837 -> 3;
+            case 24847 -> 4;
+            case 24857 -> 5;
+            case 24867 -> 6;
+            case 24877 -> 7;
+            case 24887 -> 8;
+            case 24897 -> 9;
+            default -> -1;
+        };
+    }
+
+    private static int rotationTransformerTier(int legacyId) {
+        return switch (legacyId) {
+            case 24808 -> 0;
+            case 24778, 24788, 24798, 24818 -> 1;
+            case 24828 -> 2;
+            case 24838 -> 3;
+            case 24848 -> 4;
+            case 24858 -> 5;
+            case 24868 -> 6;
+            case 24878 -> 7;
+            case 24888 -> 8;
+            case 24898 -> 9;
+            default -> -1;
+        };
+    }
+
+    public long storageEnergy() {
+        return storage;
+    }
+
+    public long totalEmittedUnits() {
+        return totalEmittedUnits;
+    }
+
+    public long inputRecommended() {
+        return params.inRec();
+    }
+
+    public long storageCapacity() {
+        return params.inRec() * 2;
+    }
+
+    /**
+     * Native packet receiver boundary: input family on every side but FRONT
+     * (legacy {@code isInput: aSide != mFacing}); FRONT emits only.
+     */
+    public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (side != null && !connectionAllowed(side)) return null;
+        return new Gt6EnergyHandler() {
+            @Override
+            public EnergyTypeId energyType() {
+                return params.inType();
+            }
+
+            @Override
+            public EnergyReception receive(EnergyPacket packet, boolean simulate) {
+                Direction facing = getBlockState().getValue(BlockStateProperties.FACING);
+                if (level == null || level.isClientSide || side == null || side == facing
+                    || !connectionAllowed(side)
+                    || !packet.energyType().equals(params.inType())) {
+                    return new EnergyReception(0, storage, false);
+                }
+                return receiveFromNeighbour(packet, simulate);
+            }
+        };
+    }
+
+    /** Legacy {@code TE_Behavior_Energy_Stats.doInject} + the base-class overload handler. */
+    private EnergyReception receiveFromNeighbour(EnergyPacket packet, boolean simulate) {
+        // Legacy isEnergyAcceptingFrom: mStopped blocks current input admission in both
+        // the probe and the real write, before the overload/storage branches. The
+        // buffered conversion pass (see serverTick / L106-121 doConversion) runs every
+        // server tick regardless of mStopped, so a stopped converter still emits and,
+        // in waste-energy mode, drains its buffer without a sink.
+        if (stopped) return new EnergyReception(0, storage, false);
+        long size = packet.absoluteSize();
+        long amount = packet.packetCount();
+        if (size > params.inRec() * 2) {
+            // TileEntityBase10EnergyConverter.overload: 100 tolerated strikes dump the
+            // capacitor; afterwards the machine breaks. The probe reports the offer consumed.
+            if (!simulate) {
+                if (overloadStrikes < 100) {
+                    overloadStrikes++;
+                    storage = 0;
+                    setChanged();
+                } else {
+                    level.destroyBlock(worldPosition, false);
+                    level.playSound(null, worldPosition, SoundEvents.GENERIC_EXPLODE.value(),
+                        SoundSource.BLOCKS, 1, 1);
+                }
+            }
+            return new EnergyReception(amount, storage, true);
+        }
+        if (storage >= storageCapacity()) return new EnergyReception(0, storage, false);
+        long tInput = Math.min(storageCapacity() - storage, Math.multiplyExact(size, amount));
+        long consumed = Math.min(amount, tInput / size + (tInput % size != 0 ? 1 : 0));
+        if (!simulate && consumed > 0) {
+            storage += consumed * size;
+            setChanged();
+        }
+        return new EnergyReception(consumed, storage, false);
+    }
+
+    /** Legacy onTick2: one conversion pass per tick with the front neighbour as emission target. */
+    public static void serverTick(Level level, BlockPos pos, BlockState blockState, EnergyConverterBlockEntity converter) {
+        if (level.isClientSide) return;
+        converter.refreshAttachmentHostState(level, pos);
+        long before = converter.storage;
+        EnergyConverterLogic.ConversionResult result =
+            converter.logic.convert(converter.storage, converter.mode, level.getGameTime());
+        if (result.overloaded()) {
+            // Base-class doConversion overload path: dump the capacitor (the strike
+            // counter in receiveFromNeighbour guards the destructive escalation).
+            converter.storage = 0;
+            converter.setChanged();
+            return;
+        }
+        // convert() returns the pass-end storage with the waste drain already applied;
+        // the emission deduction happens here against that value (legacy doConversion).
+        long passEnd = result.storageEnergy();
+        if (result.canEmit() && result.outputUnits() > 0) {
+            Direction facing = blockState.getValue(BlockStateProperties.FACING);
+            Gt6EnergyHandler receiver = converter.connectionAllowed(facing) ? level.getCapability(
+                Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, pos.relative(facing), facing.getOpposite()
+            ) : null;
+            if (receiver != null && receiver.acceptsEnergyType(converter.params.outType())) {
+                // Legacy emitEnergyToNetwork(type, tOutput*mFactor, mMultiplier, this).
+                long packets = receiver.receive(
+                    new EnergyPacket(converter.params.outType(), result.outputUnits(), converter.params.multiplier()),
+                    false
+                ).acceptedPackets();
+                if (packets > 0) {
+                    long emitted = packets * result.outputUnits();
+                    converter.totalEmittedUnits += emitted;
+                    if (!converter.params.wasteEnergy()) {
+                        passEnd = Math.max(0, passEnd - converter.logic.storageDeduction(packets, result.outputUnits()));
+                    }
+                }
+            }
+        }
+        if (before != passEnd) {
+            converter.storage = passEnd;
+            converter.setChanged();
+        }
+    }
+
+    private String machineId() {
+        return ((EnergyConverterBlock) getBlockState().getBlock()).entry().id().toString();
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        CompoundTag data = new CompoundTag();
+        data.putInt("schema_version", SCHEMA_VERSION);
+        data.putString("machine_id", machineId());
+        data.putLong("storage", storage);
+        data.putInt("mode", mode);
+        data.putBoolean("stopped", stopped);
+        data.putInt("overload_strikes", overloadStrikes);
+        data.putLong("total_emitted", totalEmittedUnits);
+        tag.put(DATA, data);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        if (!tag.contains(DATA)) {
+            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                    tag, machineId(), params.inType(), storageCapacity());
+                if (legacy.machine() != null) {
+                    loadLegacyCovers(legacy.machine());
+                }
+                if (legacy.valid()) {
+                    storage = legacy.energy();
+                    mode = 0;
+                    stopped = false;
+                    overloadStrikes = 0;
+                    totalEmittedUnits = 0;
+                    setChanged();
+                } else if (legacy.present()) {
+                    LOGGER.warn("Discarding unrecognised legacy energy converter payload at {} for {}",
+                        worldPosition, machineId());
+                }
+            }
+            return;
+        }
+        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+            // Wrongtype at the persisted load boundary: keep current state, warn.
+            LOGGER.warn("Discarding incorrectly typed energy converter payload at {} for {}", worldPosition, machineId());
+            return;
+        }
+        CompoundTag raw = tag.getCompound(DATA);
+        Parsed parsed = parse(raw);
+        if (parsed == null) {
+            // Corrupt/unknown payload: keep current state.
+            LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
+            return;
+        }
+        // Stage validated locals, then commit atomically.
+        storage = Math.min(parsed.storage, storageCapacity());
+        mode = parsed.mode;
+        stopped = parsed.stopped;
+        overloadStrikes = parsed.overloadStrikes;
+        totalEmittedUnits = parsed.totalEmitted;
+    }
+
+    private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted) {
+    }
+
+    /**
+     * Version-aware, type-strict payload reader. Current payloads carry
+     * schema_version=1 with a string machine_id; only a genuinely absent version
+     * marker is treated as v0 (pre-versioning layout, all owned fields present
+     * with exact types). Wrongly typed/unknown version, mismatched machine_id,
+     * or any malformed field fails closed (null); no state is mutated here.
+     */
+    private Parsed parse(CompoundTag raw) {
+        if (raw.contains("schema_version")) {
+            if (!raw.contains("schema_version", Tag.TAG_INT)
+                || raw.getInt("schema_version") != SCHEMA_VERSION) {
+                return null;
+            }
+            if (!raw.contains("machine_id", Tag.TAG_STRING) || !machineId().equals(raw.getString("machine_id"))) {
+                return null;
+            }
+        }
+        if (!raw.contains("storage", Tag.TAG_LONG)
+            || !raw.contains("mode", Tag.TAG_INT)
+            || !raw.contains("stopped", Tag.TAG_BYTE)
+            || !raw.contains("overload_strikes", Tag.TAG_INT)
+            || !raw.contains("total_emitted", Tag.TAG_LONG)) {
+            return null;
+        }
+        long storage = raw.getLong("storage");
+        if (storage < 0) return null;
+        int mode = raw.getInt("mode");
+        if (mode < 0 || mode > 15) return null;
+        int overloadStrikes = raw.getInt("overload_strikes");
+        if (overloadStrikes < 0) return null;
+        long totalEmitted = raw.getLong("total_emitted");
+        if (totalEmitted < 0) return null;
+        return new Parsed(storage, mode, raw.getBoolean("stopped"),
+            overloadStrikes, totalEmitted);
+    }
+}

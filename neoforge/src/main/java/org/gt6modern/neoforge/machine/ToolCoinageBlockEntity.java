@@ -13,7 +13,6 @@ import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
-import org.gt6modern.neoforge.registration.Gt6DataComponents;
 
 /** One tiny-plate/coin slot; coinage uses no recipe-map substitute. */
 public final class ToolCoinageBlockEntity extends BlockEntity {
@@ -59,10 +58,8 @@ public final class ToolCoinageBlockEntity extends BlockEntity {
     public boolean hammer(Player player, InteractionHand hand) {
         if (level == null || level.isClientSide || !(content.getItem() instanceof MaterialFormItem form)
             || !form.form().legacyId().equals("plateTiny")) return false;
-        String encoded = content.get(Gt6DataComponents.MATERIAL_ID.get());
-        if (encoded == null) return false;
         MaterialId material;
-        try { material = MaterialId.parse(encoded); }
+        try { material = org.gt6modern.neoforge.item.MaterialFormStacks.material(content); }
         catch (IllegalArgumentException invalidMaterial) { return false; }
         if (!CompleteContentCatalog.loadDefault().supports(material, form.form().path())) return false;
         ItemStack output = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
@@ -121,10 +118,8 @@ public final class ToolCoinageBlockEntity extends BlockEntity {
         if (!(stack.getItem() instanceof MaterialFormItem form) || !form.form().legacyId().equals("plateTiny")) {
             return false;
         }
-        String encoded = stack.get(Gt6DataComponents.MATERIAL_ID.get());
-        if (encoded == null) return false;
         try {
-            MaterialId material = MaterialId.parse(encoded);
+            MaterialId material = org.gt6modern.neoforge.item.MaterialFormStacks.material(stack);
             return CompleteContentCatalog.loadDefault().supports(material, form.form().path());
         } catch (IllegalArgumentException invalidMaterial) {
             return false;

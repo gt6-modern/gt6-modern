@@ -1,0 +1,100 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :migration-tools:processResources NO-SOURCE
+> Task :migration-tools:processTestResources UP-TO-DATE
+> Task :localization-tools:compileJava UP-TO-DATE
+> Task :localization-tools:processResources NO-SOURCE
+> Task :localization-tools:classes UP-TO-DATE
+> Task :localization-tools:jar UP-TO-DATE
+> Task :localization-tools:compileTestJava UP-TO-DATE
+> Task :localization-tools:processTestResources UP-TO-DATE
+> Task :localization-tools:testClasses UP-TO-DATE
+> Task :localization-tools:test UP-TO-DATE
+> Task :localization-tools:startScripts UP-TO-DATE
+> Task :localization-tools:distTar UP-TO-DATE
+> Task :localization-tools:distZip UP-TO-DATE
+> Task :localization-tools:assemble UP-TO-DATE
+> Task :localization-tools:check UP-TO-DATE
+> Task :localization-tools:build UP-TO-DATE
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :core:sourcesJar UP-TO-DATE
+> Task :migration-tools:compileJava UP-TO-DATE
+> Task :migration-tools:classes UP-TO-DATE
+> Task :migration-tools:jar UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :migration-tools:compileTestJava UP-TO-DATE
+> Task :migration-tools:testClasses UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :migration-tools:test UP-TO-DATE
+> Task :core:processTestResources UP-TO-DATE
+> Task :core:testClasses UP-TO-DATE
+> Task :migration-tools:startScripts UP-TO-DATE
+> Task :migration-tools:distTar UP-TO-DATE
+> Task :migration-tools:distZip UP-TO-DATE
+> Task :migration-tools:assemble UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :core:assemble UP-TO-DATE
+> Task :core:verifyCoreArchitecture
+> Task :core:check
+> Task :core:build
+> Task :migration-tools:verifyAlloyRules UP-TO-DATE
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+
+> Task :migration-tools:verifyDrinkFluidCatalog
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+Drink fluid catalog verify; written: 0
+
+> Task :migration-tools:verifyEnergyTransportCoverCatalog UP-TO-DATE
+> Task :migration-tools:verifyFluidCatalog UP-TO-DATE
+> Task :migration-tools:verifyFormContentCatalog UP-TO-DATE
+> Task :migration-tools:verifyHandlerRecipeRuleAudit UP-TO-DATE
+> Task :migration-tools:verifyLegacyInventory UP-TO-DATE
+> Task :migration-tools:verifyMachineCatalog UP-TO-DATE
+> Task :migration-tools:verifyMaterialCatalog UP-TO-DATE
+> Task :migration-tools:verifyOreDictRecipeRuleAudit UP-TO-DATE
+> Task :migration-tools:verifyProgressionReport UP-TO-DATE
+> Task :migration-tools:verifyRecipeCatalog UP-TO-DATE
+> Task :migration-tools:verifyReviewedContent UP-TO-DATE
+> Task :migration-tools:verifyRuleMaterialSource UP-TO-DATE
+> Task :migration-tools:verifySemanticCoverage UP-TO-DATE
+> Task :migration-tools:verifyT128Triage UP-TO-DATE
+> Task :migration-tools:verifyVanillaRecipeChanges UP-TO-DATE
+> Task :migration-tools:check
+> Task :migration-tools:build
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+> Task :neoforge:jarJar UP-TO-DATE
+> Task :neoforge:jar UP-TO-DATE
+> Task :neoforge:sourcesJar UP-TO-DATE
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+
+> Task :neoforge:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :neoforge:assemble UP-TO-DATE
+> Task :test
+> Task :assemble UP-TO-DATE
+> Task :check
+> Task :build
+
+> Task :neoforge:validateLocales
+Validated 3 locale catalogs and 30351 translations.
+
+> Task :neoforge:verifyMachineUiExtractionGate
+T113 UI extraction gate verified four reviewed real machine screens without a shared widget contract.
+
+> Task :neoforge:check
+> Task :neoforge:build
+
+BUILD SUCCESSFUL in 5m 27s
+56 actionable tasks: 5 executed, 51 up-to-date

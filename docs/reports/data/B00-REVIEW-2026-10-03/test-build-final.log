@@ -1,0 +1,97 @@
+Starting a Gradle Daemon, 1 busy and 1 incompatible and 2 stopped Daemons could not be reused, use --status for details
+Reusing configuration cache.
+> Task :localization-tools:processTestResources UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :migration-tools:processResources NO-SOURCE
+> Task :migration-tools:processTestResources UP-TO-DATE
+> Task :localization-tools:compileJava UP-TO-DATE
+> Task :core:processTestResources UP-TO-DATE
+> Task :localization-tools:processResources NO-SOURCE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :localization-tools:classes UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :core:sourcesJar UP-TO-DATE
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+
+> Task :neoforge:verifyMachineUiExtractionGate
+T113 UI extraction gate verified four reviewed real machine screens without a shared widget contract.
+
+> Task :core:jar UP-TO-DATE
+> Task :core:assemble UP-TO-DATE
+> Task :neoforge:jarJar UP-TO-DATE
+> Task :migration-tools:compileJava UP-TO-DATE
+> Task :migration-tools:classes UP-TO-DATE
+> Task :migration-tools:jar UP-TO-DATE
+> Task :migration-tools:startScripts UP-TO-DATE
+
+> Task :migration-tools:verifyDrinkFluidCatalog
+Drink fluid catalog verify; written: 0
+
+> Task :core:verifyCoreArchitecture
+
+> Task :neoforge:validateLocales
+Validated 3 locale catalogs and 30351 translations.
+
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :localization-tools:jar UP-TO-DATE
+> Task :core:compileTestJava UP-TO-DATE
+> Task :migration-tools:compileTestJava UP-TO-DATE
+> Task :localization-tools:compileTestJava UP-TO-DATE
+> Task :localization-tools:testClasses UP-TO-DATE
+> Task :localization-tools:startScripts UP-TO-DATE
+> Task :migration-tools:testClasses UP-TO-DATE
+> Task :core:testClasses UP-TO-DATE
+> Task :localization-tools:distTar UP-TO-DATE
+> Task :localization-tools:distZip UP-TO-DATE
+> Task :localization-tools:assemble UP-TO-DATE
+> Task :localization-tools:test UP-TO-DATE
+> Task :localization-tools:check UP-TO-DATE
+> Task :localization-tools:build UP-TO-DATE
+> Task :migration-tools:test UP-TO-DATE
+> Task :core:test UP-TO-DATE
+> Task :core:check
+> Task :core:build
+> Task :migration-tools:distZip UP-TO-DATE
+> Task :migration-tools:distTar UP-TO-DATE
+> Task :migration-tools:assemble UP-TO-DATE
+> Task :migration-tools:verifyFormContentCatalog UP-TO-DATE
+> Task :migration-tools:verifyEnergyTransportCoverCatalog UP-TO-DATE
+> Task :migration-tools:verifyOreDictRecipeRuleAudit UP-TO-DATE
+> Task :migration-tools:verifyAlloyRules UP-TO-DATE
+> Task :migration-tools:verifyMachineCatalog UP-TO-DATE
+> Task :migration-tools:verifyFluidCatalog UP-TO-DATE
+> Task :migration-tools:verifyLegacyInventory UP-TO-DATE
+> Task :migration-tools:verifyMaterialCatalog UP-TO-DATE
+> Task :migration-tools:verifyRecipeCatalog UP-TO-DATE
+> Task :migration-tools:verifyHandlerRecipeRuleAudit UP-TO-DATE
+> Task :migration-tools:verifyProgressionReport UP-TO-DATE
+> Task :migration-tools:verifyReviewedContent UP-TO-DATE
+> Task :migration-tools:verifyRuleMaterialSource UP-TO-DATE
+> Task :migration-tools:verifySemanticCoverage UP-TO-DATE
+> Task :migration-tools:verifyT128Triage UP-TO-DATE
+> Task :migration-tools:verifyVanillaRecipeChanges UP-TO-DATE
+> Task :migration-tools:check
+> Task :migration-tools:build
+> Task :neoforge:sourcesJar UP-TO-DATE
+> Task :neoforge:compileJava UP-TO-DATE
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes UP-TO-DATE
+> Task :neoforge:jar UP-TO-DATE
+> Task :neoforge:assemble UP-TO-DATE
+> Task :assemble UP-TO-DATE
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+> Task :neoforge:test
+> Task :test
+> Task :check
+> Task :build
+> Task :neoforge:check
+> Task :neoforge:build
+
+BUILD SUCCESSFUL in 5m 17s
+56 actionable tasks: 5 executed, 51 up-to-date
+Configuration cache entry reused.

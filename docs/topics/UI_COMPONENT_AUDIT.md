@@ -6,6 +6,8 @@
 |---|---|---|
 | Kinetic Crusher | `CrusherMenu` / `CrusherScreen` | No: furnace-textured two-slot progress and energy display |
 | Tool Crafting Table / Storage | `ToolCraftingTableMenu` / `ToolCraftingTableScreen` | No: variable source/storage slot grid with no progress, tank or energy widget |
+| Bumbliary | `BumbliaryMenu` / `BumbliaryScreen` | Existing G08 bee inventory and status; no new shared widget contract |
+| Bumblelyzer | `BumblelyzerMenu` / `BumblelyzerScreen` | Existing G08 bee analysis output; no new shared widget contract |
 | Bronze Steam Engine | No menu; server-authoritative world interaction | No: a menu would be invented scope |
 
 The pinned legacy reference supplies generic client/container classes and a
@@ -26,7 +28,9 @@ following separately when that happens:
 - selectors, filters, tooltips and accessibility narration.
 
 The `verifyMachineUiExtractionGate` Gradle task is wired into `check`. It expects
-the current reviewed two-screen inventory and deliberately fails when that
-inventory changes. Comparing the two real screens found only the container
+the current reviewed four-screen inventory and deliberately fails when that
+inventory changes. The original two-screen comparison found only the container
 screen lifecycle boilerplate supplied by Minecraft; their machine-specific
 layout and state presentation do not establish a shared GT6 widget contract.
+
+B00 (2026-10-03) reconciles this inventory with the already-merged G08 screens and their existing `Gt6Client.registerScreens` bindings. The strict gate now checks all four real screens and all four bindings; no shared widget framework is introduced.

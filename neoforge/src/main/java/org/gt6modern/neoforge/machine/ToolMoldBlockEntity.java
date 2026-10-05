@@ -66,7 +66,7 @@ public class ToolMoldBlockEntity extends BlockEntity implements ToolMoltenReceiv
     private boolean outputAvailable(MaterialId solid) {
         String form = outputForm(solid);
         return form != null && FORMS.supports(solid, form)
-            && BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse("gt6modern:form_" + form));
+            && BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(org.gt6modern.core.content.MaterialFormKeys.formItemId(form).toString()));
     }
     public long fillMold(MoltenMaterialState material, long kelvin, Direction side, boolean simulate) {
         if (level == null || level.isClientSide || !isMoldInputSide(side) || material == null || kelvin < 1) return 0;
@@ -114,7 +114,7 @@ public class ToolMoldBlockEntity extends BlockEntity implements ToolMoltenReceiv
         long unit = RuleMaterialProfiles.formAmount(form).units();
         int count = Math.toIntExact(output.get().amount().units() / unit);
         if (count == 0) return ItemStack.EMPTY;
-        var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:form_" + form)), count);
+        var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(org.gt6modern.core.content.MaterialFormKeys.formItemId(form).toString())), count);
         stack.set(Gt6DataComponents.MATERIAL_ID.get(), output.get().materialId().toString());
         return stack;
     }

@@ -1,0 +1,52 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :neoforge:test --tests org.gt6modern.neoforge.attachment.PolicyGatedFluidHandlerTest
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :core:compileJava UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge:compileJava
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+
+> Task :neoforge:test
+
+PolicyGatedFluidHandlerTest > emptyHandlerAndNonpositiveMaxDrainYieldNothing() FAILED
+    org.opentest4j.AssertionFailedError at PolicyGatedFluidHandlerTest.java:221
+
+PolicyGatedFluidHandlerTest > emptyOutputDespiteVisibleInputYieldsNothing() FAILED
+    org.opentest4j.AssertionFailedError at PolicyGatedFluidHandlerTest.java:193
+
+PolicyGatedFluidHandlerTest > allowedDrainRequestExceedingOutputPinsActualSimulatedAmount() FAILED
+    org.opentest4j.AssertionFailedError at PolicyGatedFluidHandlerTest.java:249
+
+PolicyGatedFluidHandlerTest > allowedOutputWithDisallowedFirstVisibleTankSimulateThenExecute() FAILED
+    org.opentest4j.AssertionFailedError at PolicyGatedFluidHandlerTest.java:160
+
+PolicyGatedFluidHandlerTest > blockedOutputDeniedBothActionsOnFirstVisibleTankMismatch() FAILED
+    org.opentest4j.AssertionFailedError at PolicyGatedFluidHandlerTest.java:137
+
+5 tests completed, 5 failed
+
+> Task :neoforge:test FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':neoforge:test'.
+> There were failing tests. See the report at: file:///workspace/shared/gt6-b00-repo/neoforge/build/reports/tests/test/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 26s
+13 actionable tasks: 2 executed, 11 up-to-date
+Configuration cache entry stored.

@@ -1,0 +1,135 @@
+{
+  "source_commit": "304659723188e75a321d8dc8ac14f3769bd3a22e",
+  "source_tree": "6228f1774241465bfe01fa72efad32e3e89a6678",
+  "base_commit": "0b9be484c0cd9089d622bb0648761c146a64cc96",
+  "command": "./gradlew test build --no-daemon --console=plain",
+  "build_result": "PASS",
+  "tests": {
+    "tests": 2883,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "modules": {
+    "core": {
+      "tests": 1501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "neoforge": {
+      "tests": 1056,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/migration": {
+      "tests": 323,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/localization": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "python_gate_tests": {
+    "tests": 53,
+    "result": "PASS"
+  },
+  "source_files": [
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/BatteryBoxGameTests.java",
+      "sha": "19082e47bc43fac56249a61a1da5fb1d6d4e12cd",
+      "bytes": 18935
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/EnergyConverterGameTests.java",
+      "sha": "16c2f307f974864a9075475d10119c742672f6af",
+      "bytes": 13341
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/PassiveBatteryGameTests.java",
+      "sha": "6acb9b566da4a2935ebbf4ef66ee20d8ef65c35b",
+      "bytes": 8425
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/SolarPanelGameTests.java",
+      "sha": "603d4a459c9cfaf9a1b8b248fefb76cb9f195e34",
+      "bytes": 10553
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlockEntity.java",
+      "sha": "3cba7d22d96c0057920a7b983656316897a63366",
+      "bytes": 25845
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryItemEnergy.java",
+      "sha": "143b0a77cdd46d61bcb36ec020beb73ef7e3b937",
+      "bytes": 1896
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverGameTests.java",
+      "sha": "facbda5aeb508821266743cb3aeb0d81c32a2341",
+      "bytes": 21771
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverWorldGameTests.java",
+      "sha": "bc4482d03eed8ef95a92dc493381703ea898f24f",
+      "bytes": 22195
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointPersistenceGameTests.java",
+      "sha": "a4970f641940b80295ac75b63bfbf3131a6ca45e",
+      "bytes": 13962
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java",
+      "sha": "9cdd20f19e7a2ea185481e743aa6fd6f67496196",
+      "bytes": 63610
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortableBatteryFamilyGameTests.java",
+      "sha": "9fcf423c147f0a9f95b0504ea2fcafe7937cde53",
+      "bytes": 18052
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortableBatteryItem.java",
+      "sha": "4e81f41ad99bd6fe75d8a9e17bf3b32b41561f9d",
+      "bytes": 8267
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortalCoverGameTests.java",
+      "sha": "d85d4b6fbe64c695fd6fe72a8c8d9ba15a677354",
+      "bytes": 20151
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/B00EnergyEndpointRestorationTest.java",
+      "sha": "16095e1a470f7c1437e9896848bfb8bfe184e4c5",
+      "bytes": 12971
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/EnergyEndpointPersistenceTest.java",
+      "sha": "d2d612cde6a15ca09c64ec455030013a283bed62",
+      "bytes": 26276
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityPortalTest.java",
+      "sha": "89e8ee45611b416206304d17272a37b844be0b18",
+      "bytes": 5813
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/PortableBatteryItemTest.java",
+      "sha": "a394dd0d4b54d110688e8dfbdc3d70a6b6d19adf",
+      "bytes": 22740
+    }
+  ],
+  "jar": {
+    "path": "neoforge/build/libs/gt6modern-neoforge-0.0.1-dev.jar",
+    "bytes": 36844663,
+    "sha256": "89c002aa1cd385308de0673390cf9cc1d1b4611370fc5efab65d9020ea5409ec"
+  }
+}

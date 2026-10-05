@@ -109,10 +109,10 @@ public final class OreDictionaryFurnaceNativeDomain {
         String encodedMaterial = stack.components().get(
             NamespacedId.parse("gt6modern:material_id"));
         if (stack.itemId().namespace().equals("gt6modern")
-                && path.startsWith("form_") && encodedMaterial != null) {
+                && org.gt6modern.core.content.MaterialFormKeys.isFormPath(path) && encodedMaterial != null) {
             String material = JsonParser.parseString(encodedMaterial).getAsString();
             return MaterialFormStacks.create(MaterialId.parse(material),
-                path.substring("form_".length()), Math.toIntExact(stack.itemCount()));
+                org.gt6modern.core.content.MaterialFormKeys.formPathOf(path), Math.toIntExact(stack.itemCount()));
         }
         ResourceLocation id = ResourceLocation.parse(stack.itemId().toString());
         if (!BuiltInRegistries.ITEM.containsKey(id)) {
