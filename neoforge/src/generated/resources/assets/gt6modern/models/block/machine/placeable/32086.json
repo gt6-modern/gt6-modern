@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "bottom": "gt6modern:block/machine/placeables/plateGem/sides",
-    "particle": "gt6modern:block/machine/placeables/plateGem/sides",
-    "side": "gt6modern:block/machine/placeables/plateGem/sides",
-    "top": "gt6modern:block/machine/placeables/plateGem/top"
+    "bottom": "gt6modern:block/machine/placeables/plate_gem/sides",
+    "particle": "gt6modern:block/machine/placeables/plate_gem/sides",
+    "side": "gt6modern:block/machine/placeables/plate_gem/sides",
+    "top": "gt6modern:block/machine/placeables/plate_gem/top"
   }
 }
