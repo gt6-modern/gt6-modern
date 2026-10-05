@@ -26,7 +26,9 @@ import org.gt6modern.neoforge.item.MaterialFormStacks;
 
 /** The 16 metadata colors of the source Glass, GlowGlass and Asphalt blocks. */
 public class LegacyColoredMaterialBlock extends Block {
-    private static final Set<String> PATHS = Set.of("glass", "glass_glow", "asphalt");
+    private static final Set<String> PATHS = Set.of(
+        "glass", "glass_glow", "asphalt", "cfoam", "concrete", "concrete_reinforced"
+    );
 
     enum Family { GLASS, GLOW_GLASS, ASPHALT, CFOAM, CONCRETE, REINFORCED_CONCRETE }
 

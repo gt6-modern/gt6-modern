@@ -35,7 +35,9 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class LegacyColoredMaterialGameTests {
-    private static final String[] FULL_FAMILIES = {"glass", "glass_glow", "asphalt"};
+    private static final String[] FULL_FAMILIES = {
+        "glass", "glass_glow", "asphalt", "cfoam", "concrete", "concrete_reinforced"
+    };
     private static final String[] SLAB_FAMILIES = {
         "glass", "glass_glow", "asphalt", "cfoam", "concrete", "concrete_reinforced"
     };

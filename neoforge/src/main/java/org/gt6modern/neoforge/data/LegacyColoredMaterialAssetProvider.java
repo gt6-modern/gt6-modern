@@ -27,11 +27,11 @@ public final class LegacyColoredMaterialAssetProvider extends BlockStateProvider
     ) {
         super(output, Gt6ModernCore.MOD_ID, existingFileHelper);
         this.blocks = Map.copyOf(blocks);
-        if (this.blocks.size() != 9 || this.blocks.keySet().stream().anyMatch(id ->
+        if (this.blocks.size() != 12 || this.blocks.keySet().stream().anyMatch(id ->
             !id.getNamespace().equals(Gt6ModernCore.MOD_ID)
                 || !(LegacyColoredMaterialBlock.handles(id.getPath())
                     || LegacyColoredMaterialSlabBlock.handles(id.getPath())))) {
-            throw new IllegalArgumentException("Expected exactly the nine legacy colored material carriers");
+            throw new IllegalArgumentException("Expected exactly the twelve legacy colored material carriers");
         }
     }
 

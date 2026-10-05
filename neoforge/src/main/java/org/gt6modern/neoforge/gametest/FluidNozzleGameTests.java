@@ -35,8 +35,8 @@ public final class FluidNozzleGameTests {
         "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final ResourceLocation PLASTIC_NOZZLE =
         ResourceLocation.parse("gt6modern:machine/placeable/32747");
-    private static final ResourceLocation MEASURING_POT =
-        ResourceLocation.parse("gt6modern:machine/fluid_tank/32738");
+    private static final ResourceLocation INFINITY_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32067");
     private static final ResourceLocation ENDER_GARBAGE_BIN =
         ResourceLocation.parse("gt6modern:machine/storage_item/32709");
     private static final BlockPos SOURCE = new BlockPos(2, 2, 3);
@@ -44,7 +44,7 @@ public final class FluidNozzleGameTests {
 
     @GameTest(template = TEMPLATE)
     public void realPlacementFacesHostFillsGasAndExposesNoCapability(GameTestHelper helper) {
-        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(MEASURING_POT).get().defaultBlockState());
+        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(INFINITY_DRUM).get().defaultBlockState());
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ItemStack nozzleItem = new ItemStack(Gt6Blocks.machineBlocks().get(PLASTIC_NOZZLE).get());
         player.setItemInHand(InteractionHand.MAIN_HAND, nozzleItem);
@@ -153,7 +153,7 @@ public final class FluidNozzleGameTests {
     }
 
     private static void setupSourceAndNozzle(GameTestHelper helper) {
-        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(MEASURING_POT).get().defaultBlockState());
+        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(INFINITY_DRUM).get().defaultBlockState());
         helper.setBlock(NOZZLE, Gt6Blocks.machineBlocks().get(PLASTIC_NOZZLE).get().defaultBlockState()
             .setValue(FluidNozzleBlock.FACING, Direction.WEST));
     }
@@ -162,7 +162,7 @@ public final class FluidNozzleGameTests {
         IFluidHandler handler = helper.getLevel().getCapability(
             Capabilities.FluidHandler.BLOCK, helper.absolutePos(SOURCE), Direction.UP
         );
-        if (handler == null) throw new GameTestAssertException("missing measuring-pot fluid handler");
+        if (handler == null) throw new GameTestAssertException("missing infinity-drum fluid handler");
         return handler;
     }
 

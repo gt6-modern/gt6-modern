@@ -28,7 +28,7 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class G02OreVeinGameTests {
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", batch = "g02_ore_vein_full_chunk")
     public void largeVeinPlacesDiscoverableIndicatorOnAcceptedRockGround(GameTestHelper helper) {
         var level = helper.getLevel();
         ChunkPos chunk = new ChunkPos(helper.absolutePos(BlockPos.ZERO));

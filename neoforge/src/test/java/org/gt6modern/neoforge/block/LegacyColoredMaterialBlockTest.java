@@ -11,7 +11,10 @@ import com.google.gson.JsonParser;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.component.BlockItemStateProperties;
@@ -20,21 +23,19 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.junit.jupiter.api.Test;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
-/** Locks the six source BlockMetaType color carriers before registry integration. */
+/** Locks the twelve registered source BlockMetaType color carriers (six families, full plus slab). */
 class LegacyColoredMaterialBlockTest {
     private static final Map<String, Physical> FULL = Map.of(
         "glass", new Physical(0.75F, 3.0F, 0.375F, 1.5F, 0, false),
         "glass_glow", new Physical(0.75F, 3.0F, 0.375F, 1.5F, 15, false),
-        "asphalt", new Physical(1.5F, 6.0F, 0.75F, 3.0F, 0, true)
-    );
-    private static final Map<String, Physical> ADDITIONAL_PRIMARY_SLABS = Map.of(
-        "cfoam_slab", new Physical(0.0F, 0.0F, 1.125F, 12.0F, 0, true),
-        "concrete_slab", new Physical(0.0F, 0.0F, 0.75F, 6.0F, 0, true),
-        "concrete_reinforced_slab", new Physical(0.0F, 0.0F, 3.0F, 24.0F, 0, true)
+        "asphalt", new Physical(1.5F, 6.0F, 0.75F, 3.0F, 0, true),
+        "cfoam", new Physical(2.25F, 24.0F, 1.125F, 12.0F, 0, true),
+        "concrete", new Physical(1.5F, 12.0F, 0.75F, 6.0F, 0, true),
+        "concrete_reinforced", new Physical(6.0F, 48.0F, 3.0F, 24.0F, 0, true)
     );
 
     @Test
-    void exactSixIdsCarryAllSixteenSourceColors() throws Exception {
+    void exactTwelveIdsCarryAllSixteenSourceColors() throws Exception {
         Class<?> fullType = Class.forName("org.gt6modern.neoforge.block.LegacyColoredMaterialBlock");
         Class<?> slabType = Class.forName("org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock");
         Method fullHandles = fullType.getMethod("handles", String.class);
@@ -51,16 +52,35 @@ class LegacyColoredMaterialBlockTest {
             assertTrue((boolean) slabHandles.invoke(null, slabPath), slabPath);
             assertBlock(registered(slabPath), entry.getValue(), true);
         }
-        for (var entry : ADDITIONAL_PRIMARY_SLABS.entrySet()) {
-            String slabPath = entry.getKey();
-            assertFalse((boolean) fullHandles.invoke(null, slabPath), slabPath);
-            assertTrue((boolean) slabHandles.invoke(null, slabPath), slabPath);
-            assertBlock(registered(slabPath), entry.getValue(), true);
-        }
         for (String rejected : new String[] {"", "glass_2", "asphalt_red", "planks", "rail_road"}) {
             assertFalse((boolean) fullHandles.invoke(null, rejected), rejected);
             assertFalse((boolean) slabHandles.invoke(null, rejected), rejected);
         }
+    }
+
+    @Test
+    void exactTwelveCarriersAreRegistered() throws Exception {
+        Class<?> fullType = Class.forName("org.gt6modern.neoforge.block.LegacyColoredMaterialBlock");
+        Class<?> slabType = Class.forName("org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock");
+        Method fullHandles = fullType.getMethod("handles", String.class);
+        Method slabHandles = slabType.getMethod("handles", String.class);
+
+        Set<ResourceLocation> expected = new HashSet<>();
+        for (var entry : FULL.entrySet()) {
+            expected.add(ResourceLocation.fromNamespaceAndPath("gt6modern", entry.getKey()));
+            expected.add(ResourceLocation.fromNamespaceAndPath("gt6modern", entry.getKey() + "_slab"));
+        }
+        Set<ResourceLocation> handled = Gt6Blocks.catalogStandaloneBlocks().keySet().stream()
+            .filter(id -> {
+                try {
+                    return (boolean) fullHandles.invoke(null, id.getPath())
+                        || (boolean) slabHandles.invoke(null, id.getPath());
+                } catch (ReflectiveOperationException failure) {
+                    throw new AssertionError(failure);
+                }
+            })
+            .collect(Collectors.toSet());
+        assertEquals(expected, handled);
     }
 
     @Test
@@ -104,6 +124,55 @@ class LegacyColoredMaterialBlockTest {
             }
             assertNull(faces.getAsJsonObject("up").get("cullface"),
                 entry.getKey() + " y=8 inner face must remain visible beside an upper neighbour");
+        }
+    }
+
+    @Test
+    void generatedFullBlocksRetainAllSixteenColorVariants() throws Exception {
+        Map<String, String> textures = Map.of(
+            "glass", "gt6modern:block/legacy/standalone/iconsets/glass_clear",
+            "glass_glow", "gt6modern:block/legacy/standalone/iconsets/glass_clear",
+            "asphalt", "gt6modern:block/legacy/standalone/iconsets/asphalt",
+            "cfoam", "gt6modern:block/legacy/standalone/iconsets/cfoam_hardened",
+            "concrete", "gt6modern:block/legacy/standalone/iconsets/concrete",
+            "concrete_reinforced", "gt6modern:block/legacy/standalone/iconsets/concrete_reinforced"
+        );
+        for (var entry : textures.entrySet()) {
+            String family = entry.getKey();
+            String texture = entry.getValue();
+            Path blockstatePath = generatedModel(
+                "src/generated/resources/assets/gt6modern/blockstates/" + family + ".json"
+            );
+            var blockstate = JsonParser.parseString(Files.readString(blockstatePath)).getAsJsonObject();
+            var variants = blockstate.getAsJsonObject("variants");
+            assertEquals(16, variants.size(), family);
+            for (int variant = 0; variant < 16; variant++) {
+                var variantJson = variants.getAsJsonObject("color=" + variant);
+                assertNotNull(variantJson, family + ":" + variant);
+                assertEquals("gt6modern:block/" + family + "_variant_" + variant,
+                    variantJson.get("model").getAsString(), family + ":" + variant);
+            }
+            for (int variant = 0; variant < 16; variant++) {
+                Path modelPath = generatedModel(
+                    "src/generated/resources/assets/gt6modern/models/block/" + family + "_variant_"
+                        + variant + ".json"
+                );
+                var model = JsonParser.parseString(Files.readString(modelPath)).getAsJsonObject();
+                assertEquals(texture, model.getAsJsonObject("textures").get("all").getAsString(),
+                    family + ":" + variant);
+                var faces = model.getAsJsonArray("elements").get(0).getAsJsonObject().getAsJsonObject("faces");
+                assertEquals(6, faces.size(), family + ":" + variant);
+                for (String face : new String[] {"down", "up", "north", "south", "west", "east"}) {
+                    assertEquals(0, faces.getAsJsonObject(face).get("tintindex").getAsInt(),
+                        family + ":" + variant + ":" + face);
+                }
+            }
+            Path itemPath = generatedModel(
+                "src/generated/resources/assets/gt6modern/models/item/" + family + ".json"
+            );
+            var item = JsonParser.parseString(Files.readString(itemPath)).getAsJsonObject();
+            assertEquals("gt6modern:block/" + family + "_variant_0", item.get("parent").getAsString(),
+                family);
         }
     }
 

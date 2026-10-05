@@ -8,7 +8,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -18,8 +20,10 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.energy.EnergyReception;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.multiblock.BedrockDrillDeposit;
+import org.gt6modern.core.multiblock.BedrockDrillRunState;
 import org.gt6modern.core.worldgen.BedrockOreDefinition;
 import org.gt6modern.core.worldgen.OverworldBedrockOres;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
@@ -147,6 +151,15 @@ public final class BedrockDrillGameTests {
         BlockPos chestPos = controller.above();
         level.setBlockAndUpdate(chestPos, Blocks.CHEST.defaultBlockState());
 
+        // the nine large floor cells weigh two each: 18 weighted entries back the selector
+        BedrockDrillDeposit.Result deposit = BedrockDrillDeposit.evaluate(
+            controller.getY(), BedrockDrillRuntime.worldSamples(level, controller));
+        helper.assertTrue(deposit.valid(), "the built tower deposit is valid");
+        helper.assertTrue(deposit.materials().size() == 18,
+            "nine large cells weigh two each: " + deposit.materials().size());
+        MaterialId sampled = DEPOSIT.primaryMaterial();
+        ResourceLocation oreForm = ResourceLocation.fromNamespaceAndPath("gt6modern", "form_ore");
+
         // Legacy unformed multiblocks accept nothing (P12-E09 S4), so the energy and
         // lubricant are offered once the tower has formed.
         helper.runAfterDelay(4, () -> {
@@ -156,71 +169,107 @@ public final class BedrockDrillGameTests {
             var energy = level.getCapability(
                 Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, controller, Direction.UP);
             helper.assertTrue(energy != null, "the drill exposes its RU input");
-            long injected = 4096L * 1024L;
-            energy.receive(new EnergyPacket(energy.energyType(), 4096, 1024), false);
+
+            // Exactly one run of RU (32768), offered as eight accepted 4096 packets:
+            // a single 32768 packet exceeds MAX_PACKET_SIZE 4096 and would explode.
+            EnergyReception reception = energy.receive(
+                new EnergyPacket(energy.energyType(), BedrockDrillRuntime.MAX_PACKET_SIZE, 8), false);
+            helper.assertTrue(reception.acceptedPackets() == 8,
+                "eight packets accepted: " + reception.acceptedPackets());
+            helper.assertTrue(reception.storedUnits() == BedrockDrillRunState.ENERGY_PER_RUN,
+                "one run of RU stored: " + reception.storedUnits());
+            helper.assertTrue(!reception.overcharged(), "no overcharge on a single run");
 
             var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, controller, Direction.UP);
             helper.assertTrue(tank != null, "the drill exposes its lubricant tank");
             int filled = tank.fill(new FluidStack(
-                BuiltInRegistries.FLUID.get(BedrockDrillRuntime.LUBRICANT), 1000),
+                BuiltInRegistries.FLUID.get(BedrockDrillRuntime.LUBRICANT),
+                BedrockDrillRunState.LUBRICANT_PER_RUN),
                 IFluidHandler.FluidAction.EXECUTE);
-            helper.assertTrue(filled == 1000, "the tank accepts lubricant: " + filled);
+            helper.assertTrue(filled == BedrockDrillRunState.LUBRICANT_PER_RUN,
+                "the tank accepts the one run of lubricant: " + filled);
 
-            // The rng(128) ore selector only hits on a minority of runs, so the
-            // assertions cover the invariant pair (energy + lubricant) and require the
-            // sampled material to appear at least once across many runs. The gametest
-            // timeout is 100 ticks, hence 4 + 80.
-            helper.runAfterDelay(80, () -> {
-                BedrockDrillRuntime drill = machine.bedrockDrill();
-                helper.assertTrue(drill != null, "the drill runtime must exist");
-                long spent = injected - drill.state().energy();
-                helper.assertTrue(spent % org.gt6modern.core.multiblock.BedrockDrillRunState
-                    .ENERGY_PER_RUN == 0, "energy is spent in whole 32768 runs, spent " + spent);
-                int runs = (int) (spent
-                    / org.gt6modern.core.multiblock.BedrockDrillRunState.ENERGY_PER_RUN);
-                helper.assertTrue(runs >= 1, "at least one extraction must have run");
-                helper.assertTrue(drill.state().lubricant() == 1000 - 100 * runs,
-                    "each run pays 100 mB: runs=" + runs + " lubricant=" + drill.state().lubricant());
+            // Fixed seed 42 verified against the exact production order: the first
+            // nextInt(1000) must skip the stone reroll, nextInt(128) must land inside
+            // 18 weighted entries (selecting an ore, not stone), and the byproduct
+            // roll nextInt(32) must be non-zero.
+            long seed = 42L;
+            RandomSource verify = RandomSource.create(seed);
+            helper.assertTrue(verify.nextInt(BedrockDrillRunState.STONE_REROLL_DENOMINATOR) != 0,
+                "seed 42 skips the stone reroll");
+            int selector = verify.nextInt(BedrockDrillRunState.SELECTOR_BOUND);
+            helper.assertTrue(selector < deposit.materials().size(),
+                "seed 42 selects a sampled ore cell: selector=" + selector);
+            helper.assertTrue(verify.nextInt(BedrockDrillRunState.BYPRODUCT_DENOMINATOR) != 0,
+                "seed 42 does not substitute a byproduct");
 
-                var content = level.getCapability(
-                    Capabilities.ItemHandler.BLOCK, chestPos, Direction.DOWN);
-                helper.assertTrue(content != null, "the chest above exposes an item handler");
-                int oreItems = 0;
-                int stoneItems = 0;
-                int dustItems = 0;
-                int foreign = 0;
-                for (int slot = 0; slot < content.getSlots(); slot++) {
-                    ItemStack stack = content.getStackInSlot(slot);
-                    if (stack.isEmpty()) {
-                        continue;
-                    }
-                    if (stack.is(Blocks.COBBLESTONE.asItem())
-                        || stack.is(Blocks.COBBLED_DEEPSLATE.asItem())
-                        || stack.is(Blocks.NETHERRACK.asItem())) {
-                        stoneItems += stack.getCount();
-                        continue;
-                    }
-                    MaterialId material = MaterialFormStacks.material(stack);
-                    if (DEPOSIT.primaryMaterial().equals(material)) {
-                        oreItems += stack.getCount();
-                    } else if (MaterialId.gt6Modern("bedrock").equals(material)) {
-                        dustItems += stack.getCount();
-                    } else {
-                        foreign += stack.getCount();
-                    }
+            BedrockDrillRuntime drill = machine.bedrockDrill();
+            helper.assertTrue(drill != null, "the drill runtime must exist");
+
+            // Seed the actual level RNG and run the real production tick synchronously.
+            level.random.setSeed(seed);
+            MachineBlockEntity.serverTick(level, controller,
+                level.getBlockState(controller), machine);
+
+            helper.assertTrue(drill.state().energy() == 0,
+                "one run consumed the full RU: " + drill.state().energy());
+            helper.assertTrue(drill.state().lubricant() == 0,
+                "one run consumed the full lubricant: " + drill.state().lubricant());
+
+            ItemStack produced = drill.outputStack().copy();
+            helper.assertTrue(!produced.isEmpty(), "the drill produced one item");
+            helper.assertTrue(produced.getCount() == 1,
+                "exactly one item is produced: " + produced.getCount());
+            helper.assertTrue(BuiltInRegistries.ITEM.getKey(produced.getItem()).equals(oreForm),
+                "the produced item is the ore form: "
+                    + BuiltInRegistries.ITEM.getKey(produced.getItem()));
+            helper.assertTrue(sampled.equals(MaterialFormStacks.material(produced)),
+                "the produced item is the sampled material");
+
+            // Next production tick moves it into the chest without spending more.
+            MachineBlockEntity.serverTick(level, controller,
+                level.getBlockState(controller), machine);
+            helper.assertTrue(drill.outputStack().isEmpty(),
+                "the runtime output is empty after the move");
+            helper.assertTrue(drill.state().energy() == 0, "the move tick does not spend RU");
+            helper.assertTrue(drill.state().lubricant() == 0, "the move tick does not spend lubricant");
+
+            var content = level.getCapability(
+                Capabilities.ItemHandler.BLOCK, chestPos, Direction.DOWN);
+            helper.assertTrue(content != null, "the chest above exposes an item handler");
+            int oreItems = 0;
+            boolean exactMatch = false;
+            for (int slot = 0; slot < content.getSlots(); slot++) {
+                ItemStack stack = content.getStackInSlot(slot);
+                if (stack.isEmpty()) {
+                    continue;
                 }
-                helper.assertTrue(stoneItems + oreItems > 0,
-                    "the drill must have produced something");
-                helper.assertTrue(oreItems > 0,
-                    "over " + runs + " runs the sampled material must appear");
-                helper.assertTrue(foreign == 0,
-                    "no unrelated materials may be produced, got " + foreign);
-                LOGGER.info(
-                    "BEDROCK-DRILL-EXTRACT-GAMETEST-OK runs={} energy={} lubricant={} ore={} stone={} dust={}",
-                    runs, drill.state().energy(), drill.state().lubricant(),
-                    oreItems, stoneItems, dustItems);
-                helper.succeed();
-            });
+                oreItems += stack.getCount();
+                if (ItemStack.isSameItemSameComponents(stack, produced)) {
+                    exactMatch = true;
+                }
+            }
+            helper.assertTrue(oreItems == 1, "exactly one item in the chest: " + oreItems);
+            helper.assertTrue(exactMatch,
+                "the moved item matches the produced item exactly");
+
+            // A further production tick must not duplicate the output.
+            MachineBlockEntity.serverTick(level, controller,
+                level.getBlockState(controller), machine);
+            helper.assertTrue(drill.outputStack().isEmpty(),
+                "no duplicate output after an extra tick");
+            helper.assertTrue(drill.state().energy() == 0
+                && drill.state().lubricant() == 0, "resources stay spent");
+            int oreAfter = 0;
+            for (int slot = 0; slot < content.getSlots(); slot++) {
+                oreAfter += content.getStackInSlot(slot).getCount();
+            }
+            helper.assertTrue(oreAfter == 1, "the chest still holds exactly one item: " + oreAfter);
+
+            LOGGER.info(
+                "BEDROCK-DRILL-EXTRACT-GAMETEST-OK seed={} energy={} lubricant={} controller={}",
+                seed, drill.state().energy(), drill.state().lubricant(), controller);
+            helper.succeed();
         });
     }
 
