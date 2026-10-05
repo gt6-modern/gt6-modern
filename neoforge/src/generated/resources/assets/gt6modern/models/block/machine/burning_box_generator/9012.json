@@ -83,8 +83,8 @@
     "front": "gt6modern:block/machine/generators/burning_fluidbed/colored/front",
     "overlay_back": "gt6modern:block/machine/generators/burning_fluidbed/overlay/back",
     "overlay_front": "gt6modern:block/machine/generators/burning_fluidbed/overlay/front",
-    "overlay_side": "gt6modern:block/machine/generators/burning_fluidbed/overlay/side",
+    "overlay_side": "gt6modern:block/machine/generators/burning_fluidbed/overlay/left",
     "particle": "gt6modern:block/machine/generators/burning_fluidbed/colored/front",
-    "side": "gt6modern:block/machine/generators/burning_fluidbed/colored/side"
+    "side": "gt6modern:block/machine/generators/burning_fluidbed/colored/left"
   }
 }

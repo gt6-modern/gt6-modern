@@ -83,8 +83,8 @@
     "front": "gt6modern:block/machine/generators/burning_liquid/colored/front",
     "overlay_back": "gt6modern:block/machine/generators/burning_liquid/overlay_active/back",
     "overlay_front": "gt6modern:block/machine/generators/burning_liquid/overlay_active/front",
-    "overlay_side": "gt6modern:block/machine/generators/burning_liquid/overlay_active/side",
+    "overlay_side": "gt6modern:block/machine/generators/burning_liquid/overlay_active/left",
     "particle": "gt6modern:block/machine/generators/burning_liquid/colored/front",
-    "side": "gt6modern:block/machine/generators/burning_liquid/colored/side"
+    "side": "gt6modern:block/machine/generators/burning_liquid/colored/left"
   }
 }

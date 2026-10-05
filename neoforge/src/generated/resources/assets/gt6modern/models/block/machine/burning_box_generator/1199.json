@@ -83,8 +83,8 @@
     "front": "gt6modern:block/machine/generators/burning_brick/colored/front",
     "overlay_back": "gt6modern:block/machine/generators/burning_brick/overlay/back",
     "overlay_front": "gt6modern:block/machine/generators/burning_brick/overlay/front",
-    "overlay_side": "gt6modern:block/machine/generators/burning_brick/overlay/side",
+    "overlay_side": "gt6modern:block/machine/generators/burning_brick/overlay/left",
     "particle": "gt6modern:block/machine/generators/burning_brick/colored/front",
-    "side": "gt6modern:block/machine/generators/burning_brick/colored/side"
+    "side": "gt6modern:block/machine/generators/burning_brick/colored/left"
   }
 }

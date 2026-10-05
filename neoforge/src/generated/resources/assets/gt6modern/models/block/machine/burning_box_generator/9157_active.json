@@ -83,8 +83,8 @@
     "front": "gt6modern:block/machine/generators/hot_fluid/colored/front",
     "overlay_back": "gt6modern:block/machine/generators/hot_fluid/overlay_active/back",
     "overlay_front": "gt6modern:block/machine/generators/hot_fluid/overlay_active/front",
-    "overlay_side": "gt6modern:block/machine/generators/hot_fluid/overlay_active/side",
+    "overlay_side": "gt6modern:block/machine/generators/hot_fluid/overlay_active/left",
     "particle": "gt6modern:block/machine/generators/hot_fluid/colored/front",
-    "side": "gt6modern:block/machine/generators/hot_fluid/colored/side"
+    "side": "gt6modern:block/machine/generators/hot_fluid/colored/left"
   }
 }
