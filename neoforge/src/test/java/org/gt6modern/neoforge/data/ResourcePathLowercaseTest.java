@@ -28,13 +28,18 @@ import org.junit.jupiter.api.Test;
  * paths RELATIVE to the resource root; matching the absolute path would be
  * polluted by the drive letter and the user name.
  *
- * <p>The check is fail-closed. A declared root that is missing fails the test
- * instead of being silently skipped, and a scan that found no files at all also
- * fails, so a green result cannot be vacuous: it certifies that every declared
- * root was present and non-empty. (A silently skipped root was how this check
- * could previously pass while inspecting nothing.)
+ * <p>The check is fail-closed per declared root. A root that is missing fails
+ * the test instead of being silently skipped, and a root that exists but holds
+ * no files also fails, so a green result cannot be vacuous: it certifies that
+ * every declared root was present and non-empty. (A silently skipped root, and
+ * a global "scanned something" count that let one empty root hide behind three
+ * populated ones, were how this check could previously pass while covering less
+ * than it claimed.)
  */
 class ResourcePathLowercaseTest {
+    /** Build-provided absolute repository root; see neoforge/build.gradle. */
+    private static final String REPO_ROOT_PROPERTY = "gt6modern.repoRoot";
+
     /** Resource roots whose relative paths become ResourceLocation paths. */
     private static final List<String> RESOURCE_ROOTS = List.of(
         "neoforge/src/main/resources/assets",
@@ -47,16 +52,17 @@ class ResourcePathLowercaseTest {
         Path repoRoot = repoRoot();
         List<String> offenders = new ArrayList<>();
         List<String> missingRoots = new ArrayList<>();
-        int scanned = 0;
+        List<String> emptyRoots = new ArrayList<>();
         for (String root : RESOURCE_ROOTS) {
             Path base = repoRoot.resolve(root);
             if (!Files.isDirectory(base)) {
                 missingRoots.add(root);
                 continue;
             }
+            int scannedInRoot = 0;
             try (Stream<Path> walk = Files.walk(base)) {
                 for (Path file : walk.filter(Files::isRegularFile).toList()) {
-                    scanned++;
+                    scannedInRoot++;
                     String relative = base.relativize(file).toString().replace('\\', '/');
                     String lowered = relative.toLowerCase(Locale.ROOT);
                     if (!relative.equals(lowered)) {
@@ -64,31 +70,56 @@ class ResourcePathLowercaseTest {
                     }
                 }
             }
+            if (scannedInRoot == 0) {
+                emptyRoots.add(root);
+            }
         }
         assertTrue(missingRoots.isEmpty(),
             "declared resource roots are missing, so the lowercase check would silently "
                 + "cover less than it claims (issue #367): " + missingRoots);
-        assertTrue(scanned > 0,
-            "the lowercase check scanned no files, so a passing result would be vacuous; "
-                + "resource roots were: " + RESOURCE_ROOTS);
+        assertTrue(emptyRoots.isEmpty(),
+            "declared resource roots hold no files, so their coverage would be vacuous "
+                + "(issue #367): " + emptyRoots);
         assertTrue(offenders.isEmpty(),
             "resource paths must be lowercase (issue #367); uppercase breaks ResourceLocation "
                 + "resolution on case-sensitive filesystems. Offenders: " + offenders);
     }
 
     /**
-     * Walks up from the working directory until the repository root is found.
-     * Tests may run from the module directory, so the root is located by the
-     * presence of both module directories rather than assumed.
+     * Resolves the repository root. The build already hands the absolute root to
+     * every NeoForge test as {@value #REPO_ROOT_PROPERTY} (see
+     * {@code neoforge/build.gradle}), which is the convention the other
+     * resource-reading tests use, so prefer it and fail closed if it is wrong.
+     * When the property is absent (an IDE run outside Gradle), fall back to
+     * walking up from the working directory; the walk-up result is accepted only
+     * when it really looks like this repository, so a shadow directory holding
+     * bare {@code core}/ + {@code neoforge}/ directories cannot be mistaken for
+     * the root while the declared roots are missing from it.
      */
     private static Path repoRoot() {
+        String provided = System.getProperty(REPO_ROOT_PROPERTY);
+        if (provided != null && !provided.isBlank()) {
+            Path root = Path.of(provided).toAbsolutePath();
+            if (!isRepositoryRoot(root)) {
+                throw new IllegalStateException(
+                    REPO_ROOT_PROPERTY + " does not point at the repository root: " + provided);
+            }
+            return root;
+        }
         Path dir = Path.of("").toAbsolutePath();
         for (int i = 0; i < 6 && dir != null; i++) {
-            if (Files.isDirectory(dir.resolve("core")) && Files.isDirectory(dir.resolve("neoforge"))) {
+            if (isRepositoryRoot(dir)) {
                 return dir;
             }
             dir = dir.getParent();
         }
         throw new IllegalStateException("repository root not found from the working directory");
+    }
+
+    /** True when the directory is this repository: both modules and a declared root present. */
+    private static boolean isRepositoryRoot(Path dir) {
+        return Files.isDirectory(dir.resolve("core"))
+            && Files.isDirectory(dir.resolve("neoforge"))
+            && Files.isDirectory(dir.resolve(RESOURCE_ROOTS.get(0)));
     }
 }

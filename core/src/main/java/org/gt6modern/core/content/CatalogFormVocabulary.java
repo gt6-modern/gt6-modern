@@ -9,6 +9,13 @@ import org.gt6modern.core.form.MaterialFormRegistry;
  * the codebase ({@code small_dust}/{@code dust_small} and
  * {@code tiny_dust}/{@code dust_tiny}). All other form paths pass through
  * unchanged, in both directions. Restores the #335 catalogPath API.
+ *
+ * <p>These constants and the switches below are the registry-dialect to catalog
+ * alias table for form paths. Like every other resource path, the catalog side
+ * must be lowercase {@code snake_case} and must name a form that really exists
+ * in {@code form-item-block-catalog.tsv} (the form vocabulary authority); an
+ * alias whose target is absent silently resolves to nothing. See AGENTS.md
+ * "Resource paths and form names".
  */
 public final class CatalogFormVocabulary {
     public static final String SMALL_DUST = "small_dust";
