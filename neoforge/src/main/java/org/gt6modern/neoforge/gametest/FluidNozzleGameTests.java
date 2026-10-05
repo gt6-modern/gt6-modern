@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -24,7 +25,10 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
+import org.gt6modern.neoforge.machine.BronzeDrumBlockEntity;
+import org.gt6modern.neoforge.machine.FluidNozzleHost;
 import org.gt6modern.neoforge.machine.FluidNozzleBlock;
+import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /** Registered-world regression coverage for fluid-nozzle dispatch and player transactions. */
@@ -37,6 +41,7 @@ public final class FluidNozzleGameTests {
         ResourceLocation.parse("gt6modern:machine/placeable/32747");
     private static final ResourceLocation INFINITY_DRUM =
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32067");
+    private static final int[] METAL_DRUMS = {32102, 32064, 32716};
     private static final ResourceLocation ENDER_GARBAGE_BIN =
         ResourceLocation.parse("gt6modern:machine/storage_item/32709");
     private static final BlockPos SOURCE = new BlockPos(2, 2, 3);
@@ -149,6 +154,107 @@ public final class FluidNozzleGameTests {
         assertStack(creative.getMainHandItem(), Items.BUCKET, 2, "creative input was consumed");
         assertInventoryItemId(creative, "gt6modern:heliumplasma_bucket", 1);
         assertEmpty(source, "creative fill did not drain source");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void dedicatedMetalDrumsRealNozzlePlacementFillsNitrogen(GameTestHelper helper) {
+        for (int drumId : METAL_DRUMS) {
+            helper.setBlock(NOZZLE, Blocks.AIR.defaultBlockState());
+            helper.setBlock(SOURCE, Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse("gt6modern:machine/fluid_tank/" + drumId)).get().defaultBlockState());
+
+            var entity = helper.getBlockEntity(SOURCE);
+            if (!(entity instanceof BronzeDrumBlockEntity drum)) {
+                throw new GameTestAssertException("drum " + drumId + " did not create a dedicated drum entity: " + entity);
+            }
+            if (drum.getType() != Gt6BlockEntities.BRONZE_DRUM.get()) {
+                throw new GameTestAssertException("drum " + drumId + " registered the wrong type: " + drum.getType());
+            }
+            if (!(entity instanceof FluidNozzleHost)) {
+                throw new GameTestAssertException("drum " + drumId + " lacks FluidNozzleHost");
+            }
+
+            Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+            ItemStack nozzleItem = new ItemStack(Gt6Blocks.machineBlocks().get(PLASTIC_NOZZLE).get());
+            player.setItemInHand(InteractionHand.MAIN_HAND, nozzleItem);
+            BlockPos absoluteSource = helper.absolutePos(SOURCE);
+            var placement = nozzleItem.useOn(new UseOnContext(
+                player,
+                InteractionHand.MAIN_HAND,
+                new BlockHitResult(Vec3.atCenterOf(absoluteSource), Direction.EAST, absoluteSource, false)
+            ));
+            if (!placement.consumesAction()) {
+                throw new GameTestAssertException("drum " + drumId + " real nozzle placement was not accepted: " + placement);
+            }
+            var state = helper.getBlockState(NOZZLE);
+            if (!state.is(Gt6Blocks.machineBlocks().get(PLASTIC_NOZZLE).get())
+                || state.getValue(FluidNozzleBlock.FACING) != Direction.WEST) {
+                throw new GameTestAssertException("drum " + drumId + " real nozzle placement did not face its host: " + state);
+            }
+
+            IFluidHandler source = source(helper);
+            reset(source, fluid("gt6modern:nitrogen", 1_000));
+            player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
+            helper.useBlock(NOZZLE, player);
+            assertItemId(player.getMainHandItem(), "gt6modern:nitrogen_bucket",
+                "drum " + drumId + " did not fill a nitrogen bucket");
+            assertEmpty(source, "drum " + drumId + " did not drain exactly one bucket");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void dedicatedMetalDrumsRespectFullInventoryAndSealedMode(GameTestHelper helper) {
+        for (int drumId : METAL_DRUMS) {
+            helper.setBlock(SOURCE, Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse("gt6modern:machine/fluid_tank/" + drumId)).get().defaultBlockState());
+            helper.setBlock(NOZZLE, Gt6Blocks.machineBlocks().get(PLASTIC_NOZZLE).get().defaultBlockState()
+                .setValue(FluidNozzleBlock.FACING, Direction.WEST));
+
+            var entity = helper.getBlockEntity(SOURCE);
+            if (!(entity instanceof BronzeDrumBlockEntity drum)) {
+                throw new GameTestAssertException("drum " + drumId + " lost its dedicated entity: " + entity);
+            }
+            if (drum.getType() != Gt6BlockEntities.BRONZE_DRUM.get()) {
+                throw new GameTestAssertException("drum " + drumId + " registered the wrong type: " + drum.getType());
+            }
+            IFluidHandler source = source(helper);
+
+            reset(source, fluid("gt6modern:nitrogen", 1_000));
+            Player full = fullInventoryPlayer(helper, GameType.SURVIVAL, 2);
+            helper.useBlock(NOZZLE, full);
+            assertStack(full.getMainHandItem(), Items.BUCKET, 2,
+                "drum " + drumId + " consumed input with a full inventory");
+            assertAmount(source, 1_000, "drum " + drumId + " drained with a full inventory");
+
+            var registries = helper.getLevel().registryAccess();
+            var saved = drum.saveWithFullMetadata(registries);
+            var barrel = new net.minecraft.nbt.CompoundTag();
+            barrel.putInt("mode", 2);
+            barrel.putLong("sealed_ticks", 0);
+            saved.put("gt6modern_barrel", barrel);
+            drum.loadWithComponents(saved, registries);
+
+            Player sealedPlayer = bucketPlayer(helper, GameType.SURVIVAL, 1);
+            helper.useBlock(NOZZLE, sealedPlayer);
+            assertStack(sealedPlayer.getMainHandItem(), Items.BUCKET, 1,
+                "sealed drum " + drumId + " allowed a nozzle transfer");
+            assertAmount(source, 1_000, "sealed drum " + drumId + " lost its contents");
+
+            var unsealed = drum.saveWithFullMetadata(registries);
+            var openBarrel = new net.minecraft.nbt.CompoundTag();
+            openBarrel.putInt("mode", 0);
+            openBarrel.putLong("sealed_ticks", 0);
+            unsealed.put("gt6modern_barrel", openBarrel);
+            drum.loadWithComponents(unsealed, registries);
+            reset(source, fluid("gt6modern:nitrogen", 1_000));
+            Player restored = bucketPlayer(helper, GameType.SURVIVAL, 1);
+            helper.useBlock(NOZZLE, restored);
+            assertItemId(restored.getMainHandItem(), "gt6modern:nitrogen_bucket",
+                "unsealed drum " + drumId + " did not resume nozzle access");
+            assertEmpty(source, "unsealed drum " + drumId + " did not drain on resumed access");
+        }
         helper.succeed();
     }
 

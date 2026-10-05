@@ -17,7 +17,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Server-authoritative tank and cap-nozzle target for the first metal-drum family. */
-public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCapNozzleHost, FluidFunnelHost, FluidTapHost {
+public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCapNozzleHost, FluidFunnelHost, FluidTapHost, FluidNozzleHost {
     private static final String DATA = "gt6modern_bronze_drum", MACHINE_ID = "machine_id";
     private final NamespacedId machineId;
     private final BronzeDrumState state;
@@ -103,6 +103,9 @@ public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCap
         return side == null ? null : attachments.funnel();
     }
     @Override public FluidTapTransactionalSource openFluidTapSource(Direction side) {
+        return side == null ? null : attachments.tap();
+    }
+    @Override public FluidTapTransactionalSource openFluidNozzleSource(Direction side) {
         return side == null ? null : attachments.tap();
     }
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
