@@ -428,13 +428,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(17108, "largecrusher"), Map.entry(17109, "largeshredder"), Map.entry(17110, "implosioncompressor"),
         Map.entry(17111, "cryodistillationtower"), Map.entry(17112, "largeautoclave"), Map.entry(17113, "largefermenter"),
         Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab")
-        // H03 S9 batch 4/5 flux_compat converters and dynamite are NOT listed here: each
-        // class registers its icons through Textures.BlockIcons.CustomIcon("machines/..."),
+        // H03 S9 batch 4/5 flux_compat converters and dynamite (38 ids) are NOT listed here:
+        // each class registers its icons through Textures.BlockIcons.CustomIcon("machines/..."),
         // so the per-class directory is the authority and the rows live in S4_TEXTURES
         // (heaters/heat_flux, cooler/cryo_flux, dynamos/flux_rotation, magnets/magnet_flux,
         // lasers/laser_flux, engines/kinetic_flux, motors/rotation_flux, tools/dynamite).
-        // Their legacy dirs do not carry the basic-machine bottom/top/left/right faces, so
-        // the basicMachineJson shape would not resolve either.
+        // Their legacy dirs have no bottom/top/left/right faces (some add cage/engine/
+        // engine_hull or the overlay_active_{ls,lf,rs,rf} sets, and dynamite adds
+        // colored_active), so the basicMachineJson face set would not resolve either.
     );
 
     /**
@@ -1493,10 +1494,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(10114, "electric_rotation"), Map.entry(10115, "electric_rotation"),
         Map.entry(10161, "cryo_electric"), Map.entry(10162, "cryo_electric"), Map.entry(10163, "cryo_electric"),
         Map.entry(10164, "cryo_electric"), Map.entry(10165, "cryo_electric"),
-        // H03 S9 batch 4/5 flux_compat converters and dynamite. These register their icons
-        // through Textures.BlockIcons.CustomIcon, so (like the *_electric rows above) the
-        // per-class directory is the authority and they must NOT go through the
-        // basicmachines/ basicMachineJson shape: their legacy dirs hold front/back/side only.
+        // H03 S9 batch 4/5 flux_compat converters and dynamite (38 ids). These register their
+        // icons through Textures.BlockIcons.CustomIcon, so (like the *_electric rows above)
+        // the per-class directory is the authority and they must NOT go through the
+        // basicmachines/ basicMachineJson shape, whose face set needs bottom/top/left/right.
+        // (Their dirs carry front/back/side; kinetic_flux adds cage/engine/engine_hull,
+        // rotation_flux the overlay_active_{ls,lf,rs,rf} sets, dynamite colored_active.)
         // Families (S4_FAMILIES): heat_flux heaters/heat_flux, cryo_flux cooler/cryo_flux,
         // flux_rotation dynamos/flux_rotation, magnet_flux magnets/magnet_flux,
         // laser_flux lasers/laser_flux, kinetic_flux engines/kinetic_flux,
@@ -1529,7 +1532,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         }
     }
 
-    private static String basicProcessingTexture(ResourceLocation id) {
+    static String basicProcessingTexture(ResourceLocation id) {
         Integer tail = machineTail(id);
         return tail == null ? null : BASIC_PROCESSING_TEXTURES.get(tail);
     }
