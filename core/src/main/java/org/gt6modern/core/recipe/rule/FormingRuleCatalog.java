@@ -322,7 +322,7 @@ public final class FormingRuleCatalog {
     }
 
     private static NamespacedId formItem(String form) {
-        return new NamespacedId("gt6modern", "form_" + form);
+        return org.gt6modern.core.content.MaterialFormKeys.formItemId(form);
     }
 
     private static Map<NamespacedId, String> materialComponent(MaterialId material) {

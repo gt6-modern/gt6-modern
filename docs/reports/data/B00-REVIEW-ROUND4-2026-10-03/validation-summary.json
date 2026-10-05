@@ -1,0 +1,509 @@
+{
+  "source_tree": "38fc19dbf527099b0c0937404282994e77dced70",
+  "tests": {
+    "tests": 2907,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "modules": {
+    "core": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "neoforge": {
+      "tests": 1077,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/migration": {
+      "tests": 323,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/localization": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "jar": {
+    "bytes": 36863249,
+    "sha256": "9bd54bf149c3b6006102700bdf1abf5ce5e24c71014ff8828752eec0f4311bfd"
+  },
+  "python_tests": 53,
+  "focused_red": {
+    "tests": 22,
+    "failures": 8
+  },
+  "focused_green": {
+    "tests": 22,
+    "failures": 0
+  },
+  "generated_blockstates": 39,
+  "source_files": [
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14000.json",
+      "mode": "100644",
+      "sha": "2bde82eb24f8dc03dedfb1847aad1eb1f37578e8",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14001.json",
+      "mode": "100644",
+      "sha": "5610d6c3072a2b7ad1c8f472e4f87e68b2f413a1",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14002.json",
+      "mode": "100644",
+      "sha": "b5b46a544dced3c5c0fa0d33598ee0179d7de581",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14003.json",
+      "mode": "100644",
+      "sha": "fac61ff66f2caf263ddc8ba15a1dc0cc28d1e54e",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14004.json",
+      "mode": "100644",
+      "sha": "0de3f86f9d014f09de8b85f7bc986f5c0b22864e",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14010.json",
+      "mode": "100644",
+      "sha": "b88552d2988326ca474ed968c172b6d6bc7fb9a2",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14011.json",
+      "mode": "100644",
+      "sha": "30944ad276450a0c139ceba5ff45b2e46afe8a06",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14012.json",
+      "mode": "100644",
+      "sha": "b71b5fc773e94834222d2b369c2ecf367a9edb8c",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14013.json",
+      "mode": "100644",
+      "sha": "9e0a22ec2c5c34afbd4594bdd5c9d71b091ea786",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14014.json",
+      "mode": "100644",
+      "sha": "c08d392bfb1d2236344c321c735ed1b17d601507",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14020.json",
+      "mode": "100644",
+      "sha": "750fe749278eb7bcdf18837b4d4acd6faf1a979e",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14021.json",
+      "mode": "100644",
+      "sha": "ee8789ab5dae452610c33750aa43c464db74d73d",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14022.json",
+      "mode": "100644",
+      "sha": "a31860661a998bdef3bfdcc6e87bcedc60e6cece",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14023.json",
+      "mode": "100644",
+      "sha": "f312c02ed64a1741cc93cf2d530069c591056cd8",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14024.json",
+      "mode": "100644",
+      "sha": "781f146c3791dd78d0330efa6a9458697b1c84e3",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14030.json",
+      "mode": "100644",
+      "sha": "062af87be73e98f5e0751c640409ba7563b5c863",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14031.json",
+      "mode": "100644",
+      "sha": "d72de41ea8b07523bc368cbf0dd08d5ef1dad786",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14032.json",
+      "mode": "100644",
+      "sha": "b1c62afcdd0f68e8da082c385c9911e665e7d796",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14033.json",
+      "mode": "100644",
+      "sha": "3379e0d36b96db81de470825e292d814b955ea49",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14034.json",
+      "mode": "100644",
+      "sha": "e6d966bb78442dd4d54df50efe06825fd2ed2a7f",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14040.json",
+      "mode": "100644",
+      "sha": "a15d5c51f1392ca706796d71ca29959e6ee4bd9e",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14041.json",
+      "mode": "100644",
+      "sha": "e3ef34ded2b260b099fa4cbbe79f2fd964923293",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14042.json",
+      "mode": "100644",
+      "sha": "753b01b3d9c3c23081a26da1b27a0186e07ca002",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14043.json",
+      "mode": "100644",
+      "sha": "46f933a0f1b1ce11f2ec92ea3dcfb3275d76ba6f",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14044.json",
+      "mode": "100644",
+      "sha": "d22257b6f15ed1f4871ee66a374fa05e039eb30d",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14500.json",
+      "mode": "100644",
+      "sha": "4bbdb03075a8e0ca7f1e693864675afa062e3cec",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14501.json",
+      "mode": "100644",
+      "sha": "02724bd57b812b4532cbf4164ff174d406aaba5f",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14502.json",
+      "mode": "100644",
+      "sha": "2ea75a258a487392485b06bfb132accdfaed9596",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14503.json",
+      "mode": "100644",
+      "sha": "f662f0e5588b67c6387aeba90debe6cf3a7b24ac",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14504.json",
+      "mode": "100644",
+      "sha": "0436d27357a711dcdda251e37c4425c797f898b8",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14505.json",
+      "mode": "100644",
+      "sha": "5b772f128644808ccadf356e9846290f16b9cef1",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14510.json",
+      "mode": "100644",
+      "sha": "d8b3935c4af139273abf5629384d7c86ce7fc080",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14511.json",
+      "mode": "100644",
+      "sha": "7e409cb3bc8f206f5269e0f8f44bbb84f30676c7",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14512.json",
+      "mode": "100644",
+      "sha": "c41597a10556275683ff7de1133f4c308f2f29c5",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14513.json",
+      "mode": "100644",
+      "sha": "6c1ccdca1ebb96401a52915674b46067c2d7cda6",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14514.json",
+      "mode": "100644",
+      "sha": "c48207887c80cd378084994c97711bfe58b1293e",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14515.json",
+      "mode": "100644",
+      "sha": "3bf3baceaafb65e0bfcd87a74873a37853483091",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14700.json",
+      "mode": "100644",
+      "sha": "3ff6ecb5fc4192178c8f6569cd32d2562d916a6c",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/battery_box/14701.json",
+      "mode": "100644",
+      "sha": "138dcb7badb07d8098988254498d9d0a8e58e633",
+      "bytes": 98
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/data/MachineBlockAssetsProvider.java",
+      "mode": "100644",
+      "sha": "474e47888f6405825267642df16131758e532387",
+      "bytes": 110824
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageAliasGameTests.java",
+      "mode": "100644",
+      "sha": "1914f9b7c955adc3acd472ff444940e49d5bb395",
+      "bytes": 5239
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSmelteryAliasGameTests.java",
+      "mode": "100644",
+      "sha": "a12f53e0c3d24d98878ad71383fae53566a257be",
+      "bytes": 5699
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/item/MaterialFormBlockItem.java",
+      "mode": "100644",
+      "sha": "1a8cc8fba804f69708cb5bae6f98805eef744645",
+      "bytes": 1962
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/item/MaterialFormItem.java",
+      "mode": "100644",
+      "sha": "e2d8ca389e7331e8a283c6c68be72cdfdcb73f82",
+      "bytes": 2054
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/item/MaterialFormStacks.java",
+      "mode": "100644",
+      "sha": "888559fe8c9d6a7aae5dbb9a0e466fce55c59a0f",
+      "bytes": 2411
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java",
+      "mode": "100644",
+      "sha": "b6796e18bd432acfa8e099499b0983cdbbad901e",
+      "bytes": 65034
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolCoinageBlockEntity.java",
+      "mode": "100644",
+      "sha": "edbd207af7e23e9eecc517b7846e82f10ac24a55",
+      "bytes": 9193
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolSmelteryBlockEntity.java",
+      "mode": "100644",
+      "sha": "aa4abe296b4dd3ed1424c6e37387a7864cdc8a4b",
+      "bytes": 29185
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/recipe/ItemStackRecipeAdapter.java",
+      "mode": "100644",
+      "sha": "42dc008868100d0759441dee6bd33b7d36893967",
+      "bytes": 11569
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/data/DedicatedEnergyBlockAssetsTest.java",
+      "mode": "100644",
+      "sha": "f35d92af2635f7e56166b136665981965c2edbaf",
+      "bytes": 11052
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/item/MaterialFormAliasDisplayTest.java",
+      "mode": "100644",
+      "sha": "0c4444d765ce5dbd6d5d679e18c41baa2afdb105",
+      "bytes": 7973
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineAttachmentPlatformTest.java",
+      "mode": "100644",
+      "sha": "2176a2d52bfc963954f78d493f49f324c56a7dd9",
+      "bytes": 20145
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/recipe/AliasAdapterRoundTripTest.java",
+      "mode": "100644",
+      "sha": "44ec62d93b9f8d10d1c3756cfe70cae7c6fa52a0",
+      "bytes": 5707
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/recipe/HandlerAliasDustPackingTest.java",
+      "mode": "100644",
+      "sha": "9608b85663dd1c736b3c3b83448c980c89b4fd54",
+      "bytes": 7273
+    },
+    {
+      "path": "docs/reports/screenshots/visual-families-manifest.json",
+      "mode": "100644",
+      "sha": "579e96db3ba93aefff1904fd7830107bf54726d8",
+      "bytes": 3381
+    }
+  ],
+  "source_commit": "15272556eb23d40a399f0d97141a7a8ac6495fa7",
+  "base_commit": "95be9e2958a1052f5099ef822d220ece41c2b42c",
+  "reviewed_commit": "4f02ad4cc90c00b3f0a3094457516ecf0f2bba52",
+  "review_id": 5402661670,
+  "full_build_result": "PASS",
+  "first_full_build_result": "failed only stale derived visual-family census; original failure log/XML retained",
+  "final_build_duration": "5m27s",
+  "actual_gradle_command": "gt6-tools/gradle.sh test build --no-daemon --console=plain (Gradle9.2.1, JDK21; no configuration cache, Gradle3GiB/max-workers4)",
+  "result_reuse": "Final NeoForge1077 tests re-executed; unchanged core/migration/localization results from the same runtime candidate were legitimately up-to-date. Manifest-only regeneration changed no Java/resource bytes.",
+  "generated_follow_through": "node qa/derive-visual-families.js: machine-oriented704\u2192665, top-bottom-side18\u219257; 9176 total entries unchanged",
+  "native_captures": {
+    "runA": {
+      "captured_at": "2026-10-03T21:36:44Z",
+      "command": [
+        "/workspace/scratch/9ad553bb37a6/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/scratch/9ad553bb37a6/b00-review-round4/runA"
+      ],
+      "duration_seconds": 288.053,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "15272556eb23d40a399f0d97141a7a8ac6495fa7",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runA",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 501,
+      "required_failures": 14,
+      "java_tool_options_append": "-Xmx4g",
+      "gradle_heap": "-Xmx3G",
+      "gradle_max_workers": 4,
+      "runner_timeout_seconds": 600
+    },
+    "runB": {
+      "captured_at": "2026-10-03T21:42:13Z",
+      "command": [
+        "/workspace/scratch/9ad553bb37a6/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/scratch/9ad553bb37a6/b00-review-round4/runB"
+      ],
+      "duration_seconds": 256.687,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "15272556eb23d40a399f0d97141a7a8ac6495fa7",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runB",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 501,
+      "required_failures": 13,
+      "java_tool_options_append": "-Xmx4g",
+      "gradle_heap": "-Xmx3G",
+      "gradle_max_workers": 4,
+      "runner_timeout_seconds": 600
+    }
+  },
+  "comparators": {
+    "compare-A-vs-prior.json": {
+      "actual": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runA/summary.json",
+      "added_passing": [
+        "savedcalciumcarbonateconvertstocalcite",
+        "savedmanganesedioxideconvertstopyrolusite",
+        "savedosmiumaliastinyplatehammerstoelementalcoin",
+        "savedosmiumconvertstoosmiumelemental"
+      ],
+      "baseline": "docs/reports/data/B00-REVIEW-ROUND3-2026-10-03/runB/summary.json",
+      "changed_failures": [
+        {
+          "actual_message": "(-1955535, -60, 2794533) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+          "baseline_message": "(2174831, -60, -4343251) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+          "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+        }
+      ],
+      "fixed_failures": [],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": false,
+      "required_changes": [],
+      "unexpected_failures": [
+        {
+          "id": "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain",
+          "message": "(-1955571, -60, 2795131) automatic tool block entity missing at BlockPos{x=-1955568, y=-58, z=2795134}"
+        },
+        {
+          "id": "solidcoveractivatesandpersistsevenwhenproductionfails",
+          "message": "(-1955571, -60, 2794741) Activation did not mark the containing chunk dirty"
+        }
+      ]
+    },
+    "compare-B-vs-A.json": {
+      "actual": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runB/summary.json",
+      "added_passing": [],
+      "baseline": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runA/summary.json",
+      "changed_failures": [
+        {
+          "actual_message": "(3239879, -60, -13264899) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+          "baseline_message": "(-1955535, -60, 2794533) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+          "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+        },
+        {
+          "actual_message": "(3239843, -60, -13264301) automatic tool block entity missing at BlockPos{x=3239846, y=-58, z=-13264298}",
+          "baseline_message": "(-1955571, -60, 2795131) automatic tool block entity missing at BlockPos{x=-1955568, y=-58, z=2795134}",
+          "id": "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain"
+        }
+      ],
+      "fixed_failures": [
+        "solidcoveractivatesandpersistsevenwhenproductionfails"
+      ],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": false,
+      "required_changes": [],
+      "unexpected_failures": []
+    }
+  },
+  "new_native_ids": [
+    "savedcalciumcarbonateconvertstocalcite",
+    "savedmanganesedioxideconvertstopyrolusite",
+    "savedosmiumaliastinyplatehammerstoelementalcoin",
+    "savedosmiumconvertstoosmiumelemental"
+  ],
+  "all_four_added_native_pass_both_final_captures": true
+}

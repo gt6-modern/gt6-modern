@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-10-03T21:15:00.167Z" hostname="fa66d18b434f" time="0.487">
+  <properties/>
+  <testcase name="genericAndBasicOutputsUnchanged()" classname="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" time="0.248"/>
+  <testcase name="batteryBoxesAndConvertersUseSixRotatedFacingVariants()" classname="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" time="0.135"/>
+  <testcase name="passiveBatteriesUseUnrotatedDefaultVariant()" classname="org.gt6modern.neoforge.data.DedicatedEnergyBlockAssetsTest" time="0.103"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

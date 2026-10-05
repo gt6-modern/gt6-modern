@@ -322,8 +322,16 @@ public final class OtherMiscMixerRuleDefinitions {
             return Optional.of(new RecipeIngredient(
                 new RecipeItemSelector.Item(stack.itemId(), stack.components()), stack.itemCount()));
         }
-        return dustForm(material, units).map(form ->
-            new RecipeIngredient(new RecipeItemSelector.CatalogMaterial(material, form.path()), form.count()));
+        return dustForm(material, units).map(form -> {
+            var provider = org.gt6modern.core.content.CatalogMaterialBindings.vanillaItem(material, form.path());
+            if (provider.isPresent()) {
+                var itemId = provider.orElseThrow();
+                return new RecipeIngredient(
+                    new RecipeItemSelector.Item(itemId, Map.of()), form.count());
+            }
+            return new RecipeIngredient(
+                new RecipeItemSelector.CatalogMaterial(material, form.path()), form.count());
+        });
     }
 
     private static Optional<RecipeItemStack> dustOutput(String legacySymbol, long units) {

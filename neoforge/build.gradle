@@ -234,6 +234,11 @@ neoForge {
             server()
             gameDirectory.set(layout.buildDirectory.dir('gameTestRuntime').get().asFile)
             jvmArgument '-Dneoforge.gameTestServer=true'
+            // Opt-in native GameTest report dir; no report when the property is absent.
+            String gameTestReportDir = providers.gradleProperty('gt6GameTestReportDir').getOrNull()
+            if (gameTestReportDir != null && !gameTestReportDir.isBlank()) {
+                jvmArgument "-Dgt6modern.gameTestReportDir=${new File(gameTestReportDir).absolutePath}"
+            }
             programArgument '--nogui'
         }
     }
@@ -312,8 +317,10 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
             moduleRoot.toPath().relativize(source.toPath()).toString().replace('\\', '/')
         }.sort()
         List<String> expected = [
-            // P12-G08 S4: BumbliaryScreen is a third real machine screen; still no
-            // shared widget contract (T113/D061 inventory updated).
+            // P12-G08 S4: BumblelyzerScreen sorts before BumbliaryScreen
+            // ('e' < 'i'), so keep entries in ascending path order for the
+            // .sort() comparison (T113/D061 inventory updated).
+            'src/main/java/org/gt6modern/neoforge/block/BumblelyzerScreen.java',
             'src/main/java/org/gt6modern/neoforge/block/BumbliaryScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/ToolCraftingTableScreen.java'
@@ -330,7 +337,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
         def clientSource = moduleRoot.toPath()
             .resolve('src/main/java/org/gt6modern/neoforge/client/Gt6Client.java')
             .getText('UTF-8')
-        ['BumbliaryScreen', 'CrusherScreen', 'ToolCraftingTableScreen'].each { String screen ->
+        ['BumbliaryScreen', 'BumblelyzerScreen', 'CrusherScreen', 'ToolCraftingTableScreen'].each { String screen ->
             if (!(clientSource =~ /event\.register\([\w.]+\.get\(\), ${screen}::new\)/)) {
                 throw new GradleException(
                     "Menu-screen pairing broken: ${screen} is not registered in " +
@@ -338,7 +345,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
                 )
             }
         }
-        logger.lifecycle('T113 UI extraction gate verified two reviewed real machine screens without a shared widget contract.')
+        logger.lifecycle('T113 UI extraction gate verified four reviewed real machine screens without a shared widget contract.')
     }
 }
 

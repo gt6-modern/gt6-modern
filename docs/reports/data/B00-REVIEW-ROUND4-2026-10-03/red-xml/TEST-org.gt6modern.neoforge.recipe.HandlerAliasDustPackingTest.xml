@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest" tests="3" skipped="0" failures="2" errors="0" timestamp="2026-10-03T21:12:40.413Z" hostname="fa66d18b434f" time="0.012">
+  <properties/>
+  <testcase name="mixedSavedAliasAndCanonicalSmallDustPacksForAllThree()" classname="org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest" time="0.011">
+    <failure message="java.util.NoSuchElementException: No value present" type="java.util.NoSuchElementException">java.util.NoSuchElementException: No value present
+	at java.base/java.util.Optional.orElseThrow(Optional.java:377)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest.assertMixed(HandlerAliasDustPackingTest.java:83)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest.mixedSavedAliasAndCanonicalSmallDustPacksForAllThree(HandlerAliasDustPackingTest.java:35)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="malformedMissingUnknownUnsupportedSmallDustDoNotPack()" classname="org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest" time="0.0"/>
+  <testcase name="fourSavedAliasSmallDustPacksForAllThree()" classname="org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest" time="0.001">
+    <failure message="java.util.NoSuchElementException: No value present" type="java.util.NoSuchElementException">java.util.NoSuchElementException: No value present
+	at java.base/java.util.Optional.orElseThrow(Optional.java:377)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest.assertPack(HandlerAliasDustPackingTest.java:56)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.recipe.HandlerAliasDustPackingTest.fourSavedAliasSmallDustPacksForAllThree(HandlerAliasDustPackingTest.java:28)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -335,14 +335,16 @@ class SensorPlatformIntegrationTest {
     }
 
     @Test
-    void nonSensorMachineBlockIsNotASignalSource() {
+    void nonSensorCatalogMachineBlockIsStillASignalSource() {
         MachineCatalogEntry entry = MachineCatalog.loadDefault()
                 .ofFamily(MachineFamily.STORAGE_ITEM).stream().findFirst().orElseThrow();
         net.minecraft.world.level.block.Block stored = org.gt6modern.neoforge.registration.Gt6Blocks
                 .machineBlocks().get(net.minecraft.resources.ResourceLocation
                         .fromNamespaceAndPath(entry.id().namespace(), entry.id().path())).get();
         assertTrue(stored instanceof MachineBlock, "the storage block must be a MachineBlock");
-        assertFalse(((MachineBlock) stored).isSignalSource(stored.defaultBlockState()),
-                "a non-sensor machine block must not be a signal source");
+        assertTrue(((MachineBlock) stored).isSignalSource(stored.defaultBlockState()),
+                "every catalog-identity machine block must be a constant signal source, because "
+                + "a redstone emitter cover can be installed on it and its presence is not part of "
+                + "the block state");
     }
 }

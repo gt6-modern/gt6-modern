@@ -21,7 +21,7 @@
 
 | ID / 交付包 | 状态 | Owner | 分支 / base SHA | 当前允许写入范围与共享入口占用 | 解锁条件 / 交付证据 | 更新（UTC+8） |
 | --- | --- | --- | --- | --- | --- | --- |
-| B00 恢复主线和统一基础契约 | ACTIVE | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-foundation-restoration` / `ceba3b4bea013010b40008dadba0778177b209fc` | 正式计划 §3 全包；独占本包增量：Gt6Blocks/Gt6Items/Gt6BlockEntities/Gt6DataComponents、MachineBlockEntity、公共 form/recipe/provider、机器/材料及审计生成器、对应生成产物与聚合 ledger/summary/triage、测试基线/运行入口；保留 #360 G08，B10 限定资源修复须协调共享生成器 | 无包前置；2026-10-03 08:42 UTC+8 核对当前无开放 PR，E02 #331/#335/#343/#345/#346/#347/#349/#352/#356/#358、E06 #341、#354→#359、#355→#361 均已合并且对应残留分支 head 与 PR head 一致，无新在途写入证据；待本候选真实 test/build/GameTest 与逐项恢复验证 | 2026-10-03 08:42 |
+| B00 恢复主线和统一基础契约 | DELIVERED_PR | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-foundation-restoration` / `ceba3b4bea013010b40008dadba0778177b209fc` | 第四轮复审修复候选：通用 form 材料读取、通用机覆盖板事务式加载、39 被动电池非朝向模型；必要调用/测试/生成物；保留 G08/B10/#371 | [草稿 PR #370](https://github.com/gt6-modern/gt6-modern/pull/370)，source `1527255`；2,907 Java +53 Python/test/build/datagen 通过；两次501例14/13红，4新例双通过；精确比较保持红，20-ID历史及间歇性igniter/solid-cover仍披露；待复审/人工审查/合并 | 2026-10-04 05:46 |
 | B01 世界资源与勘探开采 | GATED | — | — | 尚未认领 | B00 相关注册/资源/保存合同合入；继承已有世界生成成果 | 2026-10-03 |
 | B02 基础工业与工具制造 | GATED | — | — | 尚未认领；流体端口归 B04、动力曲柄归 B03 | B00 基础与资源/零件 ID、B03 供能接口证据；不要求 B03 整包先完成 | 2026-10-03 |
 | B03 完整动力与储能 | GATED | — | — | 尚未认领；已交付端点的恢复先归 B00 | B00 基础、B02 零件和 B04 流体端口合同；不等待对方整包关闭 | 2026-10-03 |

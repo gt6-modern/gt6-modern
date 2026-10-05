@@ -1,5 +1,39 @@
 # GT6 Modern Parity Matrix
 
+
+## B00 third-review candidate — 2026-10-03
+
+Source `ba6b7f40d66713cd46657f607158f3e566ffe2b4` returns installed covers on true removal, filters the actually selected drain resource, and recognizes existing saved material aliases in both recipe paths. Full test/build:2,892 Java and53 Python tests pass. Two explicit4 GiB native captures complete497 cases with12 required failures each, and all4 new world regressions pass twice. The A comparison passes; B comparison stays red for the ore diagnostic change. Two default-heap timeouts and their memory evidence remain invalid/disclosed;20-ID history preserves the newly logged raw-iron water-contamination assertion. Standalone cover returns reset configuration, a documented difference from legacy host-item NBT. [Current report](reports/B00-CODEX-REVIEW-ROUND3-2026-10-03.md). Draft/unmerged, not whole-product acceptance.
+
+## B00 second-review candidate — 2026-10-03
+
+Source `7b05fc732a84dd489af2a785fb908f6a1c99cdcf` binds portable cells to actual item energy contracts, restores portal cover eligibility and bounds box emission by available buffer. Test/build passes2,883 Java tests;53 Python tests pass. Two complete493-case native captures pass all4 new world regressions but retain14/12 required failures and red exact comparisons. One interrupted attempt is preserved as incomplete. The19-ID triage includes a newly observed, provisionally fixture-classified thermal failure. [Current report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md). This remains a draft restoration candidate, not whole-product acceptance or COMPLETE_ON_MAIN.
+
+## B00 review-fix candidate — 2026-10-03
+
+Source `89847a6b3ed81f5ab49f4b456ad06fbe5347afb6` addresses the reviewed endpoint charge/inventory/save, cover, model and provenance gaps. 2,873 Java and 53 Python tests pass; both 489-case native captures pass all 10 new world regressions but retain 13/14 required residual failures and red exact comparisons. [Current report](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md). Draft PR #370 remains unmerged; this does not unlock dependent packages or establish whole-product acceptance.
+
+## B00 candidate restoration — 2026-10-03
+
+**Draft PR #370 awaiting human review; not COMPLETE_ON_MAIN.** Compared with
+claim commit `8ee71ec23a19d7d2668d702bf823a1ae2e50884f`, the working candidate restores
+the foundation described below. The following historical baseline correction remains
+an audit of `241aecc6…`, not a description of this candidate.
+
+| Area | Candidate evidence / boundary |
+| --- | --- |
+| Catalog / registration | 1,390 definitions; 36 battery-box/crystal-charger tiers and their resources/en/zh names restored. 52 axles (48 metal + four wood) and 13 custom gearboxes have pinned source-class metadata and unchanged modern IDs. |
+| Energy endpoints | Eight #341 platform classes and block/BE/component/capability dispatch restored, with the stacked BatteryBox simulation-remainder correction. Remaining complete-energy work is B03. |
+| Covers | #331 host, resource-policy wrappers, interactions and persisted/synchronized cover state restored. #340/#344 new cover semantics remain B04. |
+| Forms / providers / recipes | Shared dust vocabulary, exact calcite/pyrolusite/osmium_elemental aliases, eight vanilla-provider pairs, actual ItemStack adapter round trips and production bootstrap guards. Native universal zero chance is preserved; legacy defaults are resolved only at adaptation. |
+| Retained maintenance / G08 | Applicable #343/#345/#346/#347/#349/#352/#361 restored; #356/#358 package moves adjudicated without treating existing implementation/tests as deleted. #360 bee/exploration/entity/loot/dungeon additions and existing #336 client installer wiring retained. |
+| Verification tooling | #339 historical 14-row TSV restored as provenance only. Current runner requires complete unique-ID discovery/results and compares actual failures/messages, with manual execution documented in `qa/README.md`. |
+| Observed validation |2,843 Java tests, zero failures/errors/skips (1,501 core /1,020 NeoForge /319 migration /3 localization) ; 50 Python gate tests pass; full test/build and datagen/generator contracts pass. Full GameTests:479 IDs,17 → 15 → 14 required reds. Powered cooler passes; final comparison is red for newly observed cold-iron assertion. Exact evidence and18-ID union triage are in the report; full gameplay is not all green. |
+
+Detailed candidate evidence and remaining review boundary:
+[B00 restoration report](reports/B00-FOUNDATION-RESTORATION-2026-10-03.md).
+This candidate does not unlock dependent packages or establish B11/B13 acceptance.
+
 ## Current baseline correction — 2026-10-03
 
 Current task scope and acceptance come from the [delivery plan](PLANS/PROJECT-DELIVERY-2026-10-03.md)
@@ -117,3 +151,8 @@ Statuses:
 | P12-E05 Survival M1 Bronze 1102/1202 | `PARTIAL` | M6 | D141: coal/charcoal burning box, actual HU/water boiler, pressure/cooling/calcification/world hazards, player fuel/ignition/buckets and versioned save runtime. Focused unit and accelerated real-level chain tests supplied; final remote gates, process restart and player acceptance remain separate. Other fuels/tools/variants and reviewed visual art remain open. |
 | P12-G03 extraction interaction (small-ore drops + Prospector) | `PARTIAL` | M6 | D147/D148: small-ore carriers (stone/deepslate/gravel/sand/netherrack/endstone families) drop `crushed_<material>` plus the legacy-seeded secondary host dust via the `gt6modern:small_ore_drop` global loot modifier, replacing the D092 temporary self-drop for those carriers (stone-layer small carriers keep D139 self-drop). The legacy gem-tier/`gemLegendary`/`rockGt` selector stays deferred until those forms exist. The Prospector tool ports `ToolCompat.prospectOre/prospectStone` (front scan + seeded trace cube, 10 damage/use) on a standalone item with en/zh messages and a placeholder icon. |
 
+
+
+### B00 fourth-review candidate (2026-10-03)
+
+Source1527255 closes generic-form saved-alias consumers, transactional generic cover restoration and39 passive-cell blockstate rotations. Focused22 tests reproduce8 failures then pass22/22; actual datagen and full test/build pass with2,907 Java and53 Python tests after required visual-census regeneration. Two complete501-case captures have14/13 required failures; all4 new alias world cases pass twice. Exact comparisons stay red; the20-ID history retains reappearing igniter/solid-cover observations without asserting inherited immunity or repaired gameplay. [Current evidence](reports/B00-CODEX-REVIEW-ROUND4-2026-10-03.md). Candidate only, not COMPLETE_ON_MAIN.

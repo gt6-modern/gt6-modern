@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-10-03T21:15:00.660Z" hostname="fa66d18b434f" time="0.031">
+  <properties/>
+  <testcase name="allThreeSavedAliasItemsAndBlockItemsTranslateCanonical()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.026"/>
+  <testcase name="materialReadRejectsAbsentAndMalformedComponent()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.002"/>
+  <testcase name="allThreeSavedAliasDustItemsSurviveReloadAndReadCanonical()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.001"/>
+  <testcase name="onlyPinnedRuntimeAliasesBindAndCopperStaysIdentity()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.001"/>
+  <testcase name="absentComponentKeepsExistingDisplayFallback()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.0"/>
+  <testcase name="malformedUnknownUnsupportedItemsAndBlocksAreInvalid()" classname="org.gt6modern.neoforge.item.MaterialFormAliasDisplayTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

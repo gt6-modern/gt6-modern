@@ -1,0 +1,222 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :core:compileJava UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :core:classes UP-TO-DATE
+> Task :core:jar UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+
+> Task :neoforge:compileJava
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolAnvilChanceReviewGameTests.java:136: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolAnvilPotionGameTests.java:114: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolAnvilBendSideGameTests.java:269: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolAnvilSourceReviewGameTests.java:109: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCrucibleReloadGameTests.java:30: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolBasinGameTests.java:56: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolJuicerRecipeGameTests.java:158: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolAnvilGameTests.java:33: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolAnvilSplitGameTests.java:30: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageInputGameTests.java:36: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSiftingLifecycleGameTests.java:137: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSiftingBehaviorGameTests.java:56: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageConfigurationGameTests.java:47: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageConfigurationGameTests.java:80: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+            restored.getBlockState(), helper.makeMockServerPlayerInLevel(), portable);
+                                            ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageAutomationGameTests.java:56: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageAutomationGameTests.java:81: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageAliasGameTests.java:74: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolMixingBowlRecipeGameTests.java:64: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolMortarFamilyGameTests.java:230: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                                    ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolAnvilHammerGameTests.java:42: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolMixingBowlLifecycleGameTests.java:165: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolGrindstoneSharpeningGameTests.java:45: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSiftingInputGameTests.java:36: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolCoinageHammerGameTests.java:32: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSiftingPotionGameTests.java:72: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolColdCrucibleGameTests.java:31: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSiftingLastInteractionGameTests.java:56: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolMixingBowlRemainderGameTests.java:32: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel(); player.setGameMode(GameType.SURVIVAL);
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolAutomaticAnvilGameTests.java:40: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolMoldTransferGameTests.java:108: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+32 warnings
+
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+
+> Task :neoforge:test
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+
+> Task :neoforge:writeDataLegacyClasspath UP-TO-DATE
+> Task :neoforge:prepareDataRun UP-TO-DATE
+
+> Task :neoforge:runData
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[15:15:02] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgedatadev, --assetIndex, 17, --assetsDir, /workspace/scratch/9ad553bb37a6/gt6-tools/gradle-home/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.42, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.230, --fml.neoFormVersion, 20240808.144430, --mod, gt6modern, --all, --output, /workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/generated/resources, --existing, /workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/resources]
+[15:15:02] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.12.1+1-LTS
+[15:15:02] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.12.1 by Eclipse Adoptium; OS Linux arch amd64 version 6.18.44
+[15:15:02] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgedatadev
+[15:15:02] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/workspace/scratch/9ad553bb37a6/gt6-tools/gradle-home/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23128!/ Service=ModLauncher Env=CLIENT
+[15:15:02] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[15:15:02] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		GT6 Modern 0.0.1-dev (gt6modern)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.230 (neoforge)
+[15:15:03] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[15:15:03] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgedatadev' with arguments [--gameDir, ., --assetsDir, /workspace/scratch/9ad553bb37a6/gt6-tools/gradle-home/caches/neoformruntime/assets, --assetIndex, 17, --mod, gt6modern, --all, --output, /workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/generated/resources, --existing, /workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/src/main/resources]
+[15:15:03] [main/INFO] [ne.ne.ne.da.lo.DatagenModLoader/]: Initializing Data Gatherer for mods [gt6modern]
+[15:15:03] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[15:15:07] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.230, for MC 1.21.1
+[15:15:10] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/build/moddev/artifacts/neoforge-21.1.230.jar%23179!/assets/.mcassetsroot' uses unexpected schema
+[15:15:10] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/workspace/scratch/9ad553bb37a6/gt6-b00-repo/neoforge/build/moddev/artifacts/neoforge-21.1.230.jar%23179!/data/.mcassetsroot' uses unexpected schema
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Starting provider: Source basalt BRICK3 assets and loot
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Source basalt BRICK3 assets and loot finished after 3 ms
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Starting provider: Languages: en_us for mod: gt6modern
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Languages: en_us for mod: gt6modern finished after 150 ms
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Starting provider: Languages: zh_cn for mod: gt6modern
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Languages: zh_cn for mod: gt6modern finished after 107 ms
+[15:15:10] [main/INFO] [minecraft/DataGenerator]: Starting provider: Localization coverage: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Localization coverage: gt6modern finished after 125 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Static material models: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Static material models: gt6modern finished after 212 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Form icon assets: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Form icon assets: gt6modern finished after 37 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Fluid container icons: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Fluid container icons: gt6modern finished after 8 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Form ore host models: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Form ore host models: gt6modern finished after 1 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Static machine state models: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Static machine state models: gt6modern finished after 2 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Surface-rock block assets: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Surface-rock block assets: gt6modern finished after 2 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: GT6 tree and plant assets
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: GT6 tree and plant assets finished after 112 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Nether-rack block assets: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Nether-rack block assets: gt6modern finished after 0 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Bumble-hive block assets: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Bumble-hive block assets: gt6modern finished after 0 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Bumbliary block assets: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Bumbliary block assets: gt6modern finished after 0 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Block States: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Block States: gt6modern finished after 402 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Legacy colored material block states
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Legacy colored material block states finished after 57 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned legacy grass variant assets
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Pinned legacy grass variant assets finished after 1 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Machine block assets: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Machine block assets: gt6modern finished after 52 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Transport connection models: gt6modern
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Transport connection models: gt6modern finished after 1 ms
+[15:15:11] [main/INFO] [minecraft/DataGenerator]: Starting provider: Item Models: gt6modern
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Item Models: gt6modern finished after 142 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Tags for minecraft:item mod id gt6modern
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Tags for minecraft:item mod id gt6modern finished after 113 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Tags for minecraft:block mod id gt6modern
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Tags for minecraft:block mod id gt6modern finished after 18 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Tags for minecraft:fluid mod id gt6modern
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Tags for minecraft:fluid mod id gt6modern finished after 3 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Starter self-drop loot: gt6modern
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starter self-drop loot: gt6modern finished after 41 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: P12-G08 S3 GT6 dungeon loot tables
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: P12-G08 S3 GT6 dungeon loot tables finished after 12 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Starter GT6 Modern processing recipes
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starter GT6 Modern processing recipes finished after 69 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Starter GT6 Modern fluid processing recipes
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starter GT6 Modern fluid processing recipes finished after 18 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: GT6 material-component furnace mirrors
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: GT6 material-component furnace mirrors finished after 44 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned GT6 vanilla recipe replacements
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Pinned GT6 vanilla recipe replacements finished after 0 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned GT6 native wood hand recipes
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Pinned GT6 native wood hand recipes finished after 1 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Pinned source forming crafting recipes
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Pinned source forming crafting recipes finished after 1 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: P12-G08 S2 bee machine crafting recipes
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: P12-G08 S2 bee machine crafting recipes finished after 1 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Starting provider: Reviewed GT6 Modern universal processing recipes
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: Reviewed GT6 Modern universal processing recipes finished after 21 ms
+[15:15:12] [main/INFO] [minecraft/DataGenerator]: All providers took: 1795 ms
+[15:15:12] [main/INFO] [minecraft/HashCache]: Caching: total files: 47243, old count: 47243, new count: 47244, removed stale: 0, written: 39
+
+[Incubating] Problems report is available at: file:///workspace/scratch/9ad553bb37a6/gt6-b00-repo/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 58s
+16 actionable tasks: 3 executed, 13 up-to-date

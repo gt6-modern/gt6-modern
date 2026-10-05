@@ -1,0 +1,20 @@
+{
+  "actual": "/workspace/shared/b00-gametest-run3/summary.json",
+  "added_passing": [],
+  "baseline": "/workspace/shared/b00-gametest-run2/summary.json",
+  "changed_failures": [],
+  "fixed_failures": [
+    "existingcoolerworldemissionreachesthemultifamilycrucible",
+    "formeddrillextractsthesampledmaterialandmovesitup"
+  ],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": [
+    {
+      "id": "coldironmaterialreturnsninescrapsandcannotduplicate",
+      "message": "(-9521720, -60, 9063018) cold crucible did not conserve one iron ingot as nine sequential iron scraps"
+    }
+  ]
+}

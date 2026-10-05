@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" tests="6" skipped="0" failures="1" errors="0" timestamp="2026-10-03T15:47:22.234Z" hostname="fa66d18b434f" time="0.076">
+  <properties/>
+  <testcase name="catalogFormStackRoundTripsThroughAdapterWithComponentsPreserved()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.043"/>
+  <testcase name="tinyDustAliasesAlsoResolveThroughAdapter()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.002"/>
+  <testcase name="unrelatedItemsStillHaveNoMaterialForm()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.01"/>
+  <testcase name="catalogMaterialSelectorRoundTripsThroughRecipeJsonAndMatchesParsedStack()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.01"/>
+  <testcase name="chemicalRuntimeIdsResolveThroughCanonicalCatalogMapping()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.002"/>
+  <testcase name="savedOldMaterialAliasesResolveThroughAdapter()" classname="org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest" time="0.007">
+    <failure message="java.util.NoSuchElementException: No value present" type="java.util.NoSuchElementException">java.util.NoSuchElementException: No value present
+	at java.base/java.util.Optional.orElseThrow(Optional.java:377)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.recipe.MaterialRecipeAdapterTestSupport.assertSavedOldAliasResolution(MaterialRecipeAdapterTestSupport.java:66)
+	at TRANSFORMER/gt6modern@0.0.1-dev/org.gt6modern.neoforge.recipe.CatalogFormRecipeAdapterTest.savedOldMaterialAliasesResolveThroughAdapter(CatalogFormRecipeAdapterTest.java:113)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

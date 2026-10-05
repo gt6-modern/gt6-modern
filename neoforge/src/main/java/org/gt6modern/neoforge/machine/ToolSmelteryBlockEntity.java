@@ -307,9 +307,11 @@ public final class ToolSmelteryBlockEntity extends BlockEntity {
         var form = pendingInput.getItem() instanceof MaterialFormItem itemForm ? itemForm.form()
             : pendingInput.getItem() instanceof org.gt6modern.neoforge.item.MaterialFormBlockItem blockForm ? blockForm.form() : null;
         if (form != null) {
-            String encoded = pendingInput.get(Gt6DataComponents.MATERIAL_ID.get());
-            if (encoded == null) return;
-            materialId = MaterialId.parse(encoded);
+            try {
+                materialId = org.gt6modern.neoforge.item.MaterialFormStacks.material(pendingInput);
+            } catch (IllegalArgumentException invalidMaterial) {
+                return;
+            }
             formPath = form.path();
             if (!CONTENT_CATALOG.supports(materialId, formPath)) return;
         } else {

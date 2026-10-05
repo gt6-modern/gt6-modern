@@ -132,7 +132,7 @@ public final class FluidTapGameTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public void heldContainersRespectStackInventoryFullAndCreativeTransactions(GameTestHelper helper) {
+    public void tapHeldContainersRespectStackInventoryFullAndCreativeTransactions(GameTestHelper helper) {
         setupSourceAndTap(helper, Direction.WEST);
         IFluidHandler source = source(helper);
 

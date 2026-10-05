@@ -19,19 +19,29 @@ public final class MaterialFormStacks {
 
     public static ItemStack create(MaterialId materialId, String formPath, int count) {
         Objects.requireNonNull(materialId, "materialId");
-        if (!CATALOG.supports(materialId, formPath)) {
+        Objects.requireNonNull(formPath, "formPath");
+        MaterialId catalogMaterial = org.gt6modern.core.content.CatalogMaterialBindings.catalogId(materialId);
+        String catalogForm = org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(formPath);
+        if (!CATALOG.supports(catalogMaterial, catalogForm)) {
             throw new IllegalArgumentException("Unsupported material/form variant: " + materialId + "/" + formPath);
         }
-        ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath("gt6modern", "form_" + formPath);
+        ResourceLocation itemId = ResourceLocation.parse(org.gt6modern.core.content.MaterialFormKeys.formItemId(catalogForm).toString());
         Item item = Gt6Items.catalogFormItems().get(itemId).get();
         ItemStack stack = new ItemStack(item, count);
-        stack.set(Gt6DataComponents.MATERIAL_ID.get(), materialId.toString());
+        stack.set(Gt6DataComponents.MATERIAL_ID.get(), catalogMaterial.toString());
         return stack;
     }
 
+    /**
+     * Semantic read of the stored material identity: parses the namespaced
+     * component and maps it to the canonical catalog material through
+     * {@link org.gt6modern.core.content.CatalogMaterialBindings}. Does not
+     * mutate the source component; raw access remains
+     * {@code stack.get(Gt6DataComponents.MATERIAL_ID.get())}.
+     */
     public static MaterialId material(ItemStack stack) {
         String value = stack.get(Gt6DataComponents.MATERIAL_ID.get());
         if (value == null) throw new IllegalArgumentException("Material-form stack has no material identity");
-        return MaterialId.parse(value);
+        return org.gt6modern.core.content.CatalogMaterialBindings.catalogId(MaterialId.parse(value));
     }
 }

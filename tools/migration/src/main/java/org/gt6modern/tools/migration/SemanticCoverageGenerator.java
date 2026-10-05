@@ -44,6 +44,10 @@ public final class SemanticCoverageGenerator {
         .disableHtmlEscaping()
         .create();
 
+    private static final Gson COMPACT_GSON = new GsonBuilder()
+        .disableHtmlEscaping()
+        .create();
+
     private SemanticCoverageGenerator() {
     }
 
@@ -213,7 +217,7 @@ public final class SemanticCoverageGenerator {
         );
 
         LinkedHashMap<String, String> files = new LinkedHashMap<>();
-        files.put("migration/generated/semantic-coverage-ledger.json", json(ledger));
+        files.put("migration/generated/semantic-coverage-ledger.json", compactJson(ledger));
         files.put("migration/generated/semantic-coverage-summary.json", json(summary));
         return new GeneratedFiles(files, terminalCount, partialCount, unreviewedCount);
     }
@@ -382,6 +386,10 @@ public final class SemanticCoverageGenerator {
 
     private static String json(JsonObject object) {
         return GSON.toJson(object) + "\n";
+    }
+
+    private static String compactJson(JsonObject object) {
+        return COMPACT_GSON.toJson(object) + "\n";
     }
 
     private static String digest(Map<String, String> files) {

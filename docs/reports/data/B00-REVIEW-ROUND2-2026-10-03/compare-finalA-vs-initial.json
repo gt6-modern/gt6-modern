@@ -1,0 +1,31 @@
+{
+  "actual": "/workspace/shared/b00-review-round2/run3/summary.json",
+  "added_passing": [
+    "availablebufferboundsmulticellemission"
+  ],
+  "baseline": "/workspace/shared/b00-review-round2/run1/summary.json",
+  "changed_failures": [
+    {
+      "actual_message": "(10358576, -60, -7563391) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+      "baseline_message": "(11134433, -60, 10653531) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+      "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+    }
+  ],
+  "fixed_failures": [
+    "formeddrillextractsthesampledmaterialandmovesitup"
+  ],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": [
+    {
+      "id": "quietthermaltickhasnodamagefireorblockmutation",
+      "message": "(10358504, -60, -7562975) event-free tick damaged an entity or replaced the crucible"
+    },
+    {
+      "id": "solidcoveractivatesandpersistsevenwhenproductionfails",
+      "message": "(10358528, -60, -7563183) Activation did not mark the containing chunk dirty"
+    }
+  ]
+}

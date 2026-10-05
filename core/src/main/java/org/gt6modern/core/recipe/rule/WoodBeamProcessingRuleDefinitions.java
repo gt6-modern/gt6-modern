@@ -97,7 +97,7 @@ public final class WoodBeamProcessingRuleDefinitions {
 
     private static RecipeItemStack form(String form, String material, long count) {
         var components = Map.of(MATERIAL, "\"gt6modern:" + material + "\"");
-        return new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + form), count, Set.of(), components,
+        return new RecipeItemStack(org.gt6modern.core.content.MaterialFormKeys.formItemId(form), count, Set.of(), components,
             new RecipeComponentPatch(components, Set.of()), Optional.empty());
     }
 
@@ -173,4 +173,3 @@ public final class WoodBeamProcessingRuleDefinitions {
                             int stickCountLathe, int charcoalCount, int creosoteAmount) {}
     private record SawFluid(FluidId id, long amount, long duration) {}
 }
-

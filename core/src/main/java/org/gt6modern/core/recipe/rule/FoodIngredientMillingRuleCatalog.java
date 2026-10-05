@@ -61,8 +61,8 @@ final class FoodIngredientMillingRuleCatalog {
 
     private static boolean dustBased(RecipeItemStack input) {
         if (NATIVE_DUSTS.contains(input.itemId())) return true;
-        if (input.itemId().namespace().equals("gt6modern") && input.itemId().path().startsWith("form_")
-                && DUST_FORMS.contains(input.itemId().path().substring(5))) return true;
+        if (input.itemId().namespace().equals("gt6modern") && org.gt6modern.core.content.MaterialFormKeys.isFormPath(input.itemId().path())
+                && DUST_FORMS.contains(org.gt6modern.core.content.MaterialFormKeys.formPathOf(input.itemId().path()))) return true;
         if (input.materialForm().map(form -> DUST_FORMS.contains(form.form().id().value().path())).orElse(false)) return true;
         return DUST_FORMS.stream().anyMatch(form -> input.tags().contains(NamespacedId.parse("gt6modern:forms/" + form)));
     }

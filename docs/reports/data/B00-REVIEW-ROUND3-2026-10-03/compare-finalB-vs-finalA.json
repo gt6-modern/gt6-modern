@@ -1,0 +1,18 @@
+{
+  "actual": "/workspace/shared/b00-review-round3/run4/summary.json",
+  "added_passing": [],
+  "baseline": "/workspace/shared/b00-review-round3/run3/summary.json",
+  "changed_failures": [
+    {
+      "actual_message": "(2174831, -60, -4343251) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+      "baseline_message": "(-8886996, -60, 2411868) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+      "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+    }
+  ],
+  "fixed_failures": [],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": []
+}

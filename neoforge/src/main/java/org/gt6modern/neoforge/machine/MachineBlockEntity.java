@@ -15,9 +15,14 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentSide;
-import org.gt6modern.core.attachment.AttachmentRegistry;
-import org.gt6modern.core.attachment.SideAttachmentSet;
+import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.attachment.PolicyGatedFluidHandler;
+import org.gt6modern.neoforge.attachment.PolicyGatedItemHandler;
+import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.energy.CompleteEnergyCatalog;
@@ -46,7 +51,7 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
-public final class MachineBlockEntity extends BlockEntity {
+public final class MachineBlockEntity extends BlockEntity implements SideAttachmentHost {
     private static final String MACHINE_DATA = "gt6modern_machine";
     private static final String SCHEMA = "schema_version";
     private static final String MACHINE_ID = "machine_id";
@@ -68,8 +73,14 @@ public final class MachineBlockEntity extends BlockEntity {
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
-    /** ISSUE-178 S1b: per-face cover attachment set gating sided handler access. */
-    private final SideAttachmentSet sideAttachments = new SideAttachmentSet();
+    /**
+     * P12-E02 S2: the six-side attachment component. It uses the shared behavior registry so
+     * the reviewed cover behaviors (filters, shutter, controller) resolve exactly as they do on
+     * transports; that plus {@link SideAttachmentHost} is what makes the machine a real cover
+     * host for the interaction, policy and rendering paths.
+     */
+    private final SideAttachmentComponent attachments =
+        new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::attachmentChanged);
     /**
      * H03 S2: last visual state this server shell computed. Client shells mirror the
      * synced value in {@link #clientVisualState} instead.
@@ -79,18 +90,58 @@ public final class MachineBlockEntity extends BlockEntity {
     /** H03 S2: per-machine declaration hook; set by the runtime that owns "running". */
     private java.util.function.Supplier<MachineVisualState> visualStateSource;
 
-    private static volatile AttachmentRegistry sharedAttachmentRegistry;
+    @Override
+    public SideAttachmentComponent attachments() {
+        return attachments;
+    }
 
-    private static AttachmentRegistry attachmentRegistry() {
-        if (sharedAttachmentRegistry == null) {
-            synchronized (MachineBlockEntity.class) {
-                if (sharedAttachmentRegistry == null) {
-                    sharedAttachmentRegistry = org.gt6modern.core.attachment.CompleteAttachmentCatalog
-                        .loadDefault().createBehaviorRegistry();
-                }
-            }
+    /** True while at least one face carries a cover; keeps the unwrapped fast path honest. */
+    boolean hasCovers() {
+        for (AttachmentSide candidate : AttachmentSide.values()) {
+            if (attachments.attachment(candidate).isPresent()) return true;
         }
-        return sharedAttachmentRegistry;
+        return false;
+    }
+
+    /**
+     * P12-E02 S2: advertises the capabilities this shell really exposes, so a catalog cover whose
+     * requirement is ITEM/FLUID is accepted instead of being dropped as an incompatible host.
+     * The machine's own runtimes decide availability; every other requirement keeps the inherited
+     * ANY_TICKING/RUNNING_STATE answer.
+     */
+    @Override
+    public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        return switch (requirement) {
+            case ITEM -> itemCapable();
+            case FLUID -> fluidCapable();
+            default -> SideAttachmentHost.super.supportsAttachment(requirement);
+        };
+    }
+
+    private boolean itemCapable() {
+        return basicProcessing != null || bedrockDrill != null
+            || (survivalSteam != null && survivalSteam.box != null)
+            || multiblockInventory != null || portal != null;
+    }
+
+    private boolean fluidCapable() {
+        return basicProcessing != null || bedrockDrill != null
+            || (survivalSteam != null && survivalSteam.boiler != null)
+            || portal != null;
+    }
+
+    /**
+     * P12-E02 S2: a cover change dirties the shell, drops the cached capability lookups (otherwise
+     * automation keeps the raw handler it resolved before the cover existed), pushes the new visual
+     * state and notifies the neighbours (a redstone emitter cover must reach them).
+     */
+    private void attachmentChanged() {
+        setChanged();
+        if (level == null || level.isClientSide) return;
+        level.invalidateCapabilities(getBlockPos());
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(getBlockPos(), state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        level.updateNeighborsAt(getBlockPos(), state.getBlock());
     }
 
     private static AttachmentSide toAttachmentSide(Direction direction) {
@@ -208,6 +259,17 @@ public final class MachineBlockEntity extends BlockEntity {
             solar = isElectricSolarPanel(entry)
                 ? new SolarPanelState(expectedSolarOutput(entry)) : null;
         }
+        // P12-E02 S2: wire the shared visual state to the non-processing families, so their
+        // `active` (overlay_active) variants are reachable; processing machines keep the phase
+        // projection in computeVisualState(). A solar panel is active while its runtime reports
+        // generation, an energy machine while it holds produced energy.
+        if (solar != null) {
+            setVisualStateSource(() -> solar.snapshot().active()
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
+        } else if (basicProcessing == null) {
+            setVisualStateSource(() -> buffer.storedUnits() > 0
+                ? MachineVisualState.ACTIVE : MachineVisualState.IDLE);
+        }
         // P12-E09 S3: machines with a mapped structure (coke oven first) run periodic rechecks.
         this.multiblockController = MultiblockMachineStructures.forEntry(entry)
             .map(definition -> new MultiblockControllerRuntime(definition, this::setChanged))
@@ -302,6 +364,20 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     public IItemHandler itemHandler(Direction side) {
+        IItemHandler raw = rawItemHandler(side);
+        if (raw == null || side == null) return raw;
+        var attachmentSide = toAttachmentSide(side);
+        var policy = attachments.accessPolicy(attachmentSide);
+        if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
+        // P12-E02 S2: a configured cover enforces its resource-level list per operation;
+        // with no cover the raw view is returned unchanged.
+        if (attachments.attachment(attachmentSide).isPresent()) {
+            return new PolicyGatedItemHandler(raw, attachments, attachmentSide);
+        }
+        return raw;
+    }
+
+    private IItemHandler rawItemHandler(Direction side) {
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -324,18 +400,26 @@ public final class MachineBlockEntity extends BlockEntity {
             }
             return null;
         }
-        // ISSUE-184: null side = context-free probe, skips the cover filter.
-        if (side != null) {
-            var policy = sideAttachments.accessPolicy(
-                toAttachmentSide(side), attachmentRegistry());
-            if (!policy.allowsItemInsert() && !policy.allowsItemExtract()) return null;
-        }
         return side == Direction.DOWN
             ? basicProcessing.inventory().outputView()
             : basicProcessing.inventory().inputView();
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        IFluidHandler raw = rawFluidHandler(side);
+        if (raw == null || side == null) return raw;
+        var attachmentSide = toAttachmentSide(side);
+        var policy = attachments.accessPolicy(attachmentSide);
+        if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
+        // P12-E02 S2: a configured cover enforces its resource-level list per operation;
+        // with no cover the raw view is returned unchanged.
+        if (attachments.attachment(attachmentSide).isPresent()) {
+            return new PolicyGatedFluidHandler(raw, attachments, attachmentSide);
+        }
+        return raw;
+    }
+
+    private IFluidHandler rawFluidHandler(Direction side) {
         // P12-E08 S3: legacy portals relay sided fluid access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -352,12 +436,6 @@ public final class MachineBlockEntity extends BlockEntity {
         if (basicProcessing == null) {
             return null;
         }
-        // ISSUE-184: null side = context-free probe, skips the cover filter.
-        if (side != null) {
-            var policy = sideAttachments.accessPolicy(
-                toAttachmentSide(side), attachmentRegistry());
-            if (!policy.allowsFluidFill() && !policy.allowsFluidDrain()) return null;
-        }
         return side == Direction.DOWN
             ? basicProcessing.fluids().outputView()
             : basicProcessing.fluids().inputView();
@@ -368,6 +446,14 @@ public final class MachineBlockEntity extends BlockEntity {
      * family-wide receive handler; solar panels are active emitters and expose none.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        // P12-E02 S2: the cover connection policy gates every energy route this shell exposes, so
+        // it is evaluated before any family-specific early return (portal relay, survival steam,
+        // drill, multiblock controller, basic processing).
+        // Null side = context-free probe, skips the cover filter.
+        if (side != null) {
+            var policy = attachments.accessPolicy(toAttachmentSide(side));
+            if (!policy.allowsConnection()) return null;
+        }
         // P12-E08 S3: legacy portals relay sided GT energy access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -390,16 +476,10 @@ public final class MachineBlockEntity extends BlockEntity {
         if (multiblockController != null && basicProcessing == null) {
             return multiblockEnergy == null ? null : multiblockEnergy.handler();
         }
+        // ISSUE-178 S1c: the cover connection policy already gated this method at its entry
+        // (P12-E02 S2 moved it before every family-specific early return).
         if (basicProcessing != null) return nativeHandler;
         if (!isEnergyFamily(entry.family())) return null;
-        // ISSUE-178 S1c: cover access policy gates the native energy handler
-        // (allowsConnection flag); solar panels still never expose a receiver.
-        // Null side = context-free probe, skips the cover filter.
-        if (side != null) {
-            var policy = sideAttachments.accessPolicy(
-                toAttachmentSide(side), attachmentRegistry());
-            if (!policy.allowsConnection()) return null;
-        }
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.
         if (solar != null) return null;
@@ -414,16 +494,14 @@ public final class MachineBlockEntity extends BlockEntity {
         return true;
     }
 
-    /** ISSUE-178 S1b: installs a cover attachment on the given face. */
+    /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
-        sideAttachments.install(toAttachmentSide(side), attachment, attachmentRegistry());
-        setChanged();
+        attachments.install(toAttachmentSide(side), attachment);
     }
 
-    /** ISSUE-178 S1b: removes the cover attachment on the given face. */
+    /** ISSUE-178 S1b / P12-E02 S2: removes the cover attachment on the given face. */
     public void removeCover(Direction side) {
-        sideAttachments.remove(toAttachmentSide(side));
-        setChanged();
+        attachments.remove(toAttachmentSide(side));
     }
 
     /** Invalidates the legacy top-sky cache after a neighbouring block changes. */
@@ -717,6 +795,14 @@ public final class MachineBlockEntity extends BlockEntity {
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
+        // every family before any family-specific early return below.
+        if (level instanceof ServerLevel serverLevel) {
+            attachments.refreshHostState(side -> {
+                Direction direction = AttachmentDirections.direction(side);
+                return serverLevel.getSignal(getBlockPos().relative(direction), direction);
+            });
+        }
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).
@@ -965,24 +1051,109 @@ public final class MachineBlockEntity extends BlockEntity {
     }
 
     private static final String VISUAL_STATE_NBT = "gt6modern_visual_state";
+    private static final String ATTACHMENT_VISUALS_NBT = "gt6modern_attachment_visuals";
 
-    /** H03 S2: chunk-sync/initial payload carries the generic visual state. */
+    /** H03 S2 / P12-E02 S2: chunk-sync payload carries the visual state and the cover visuals. */
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
+        tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
         return tag;
     }
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+        if (tag.contains(ATTACHMENT_VISUALS_NBT, Tag.TAG_COMPOUND)) {
+            try {
+                attachments.applyVisualUpdateTag(tag.getCompound(ATTACHMENT_VISUALS_NBT));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed attachment visuals: {}", exception.getMessage());
+            }
+        }
     }
 
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /** P12-E02 S2: writes the complete cover payload for every machine family. */
+    private void writeCovers(CompoundTag machine) {
+        if (hasCovers()) {
+            machine.put("covers", attachments.savePersistent());
+        }
+    }
+
+    /**
+     * P12-E02 S2: restores the complete cover payload from the versioned codec, and still accepts
+     * the legacy side+id list (identity only) so an old save loads instead of failing. Callers run
+     * this only after the machine's own identity/schema validation, so a malformed or foreign save
+     * never mutates the live cover state.
+     */
+    private void readCovers(CompoundTag machine) {
+        if (machine.contains("covers", Tag.TAG_COMPOUND)) {
+            SideAttachmentComponent staged =
+                new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+            try {
+                staged.loadPersistent(machine.getCompound("covers"));
+            } catch (Exception exception) {
+                LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
+                    entry.id(), exception.getMessage());
+                return;
+            }
+            commitStagedCovers(staged);
+        } else if (machine.contains("covers", Tag.TAG_LIST)) {
+            // Legacy payload carries identity only: restore the default attachment per face so
+            // the machine still loads, and say that its configuration could not be recovered.
+            net.minecraft.nbt.ListTag coverList = (net.minecraft.nbt.ListTag) machine.get("covers");
+            if (!coverList.isEmpty() && coverList.getElementType() != Tag.TAG_COMPOUND) {
+                LOGGER.warn("Skipping legacy cover list with non-compound entries for {}",
+                    entry.id());
+                return;
+            }
+            SideAttachmentComponent staged =
+                new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+            try {
+                for (int i = 0; i < coverList.size(); i++) {
+                    CompoundTag coverEntry = coverList.getCompound(i);
+                    if (!coverEntry.contains("side", Tag.TAG_STRING)
+                        || !coverEntry.contains("id", Tag.TAG_STRING)) {
+                        throw new IllegalArgumentException("Malformed legacy cover entry " + i);
+                    }
+                    AttachmentSide attachmentSide =
+                        AttachmentSide.parse(coverEntry.getString("side"));
+                    var attachmentId = org.gt6modern.core.attachment.AttachmentId.parse(
+                        coverEntry.getString("id")
+                    );
+                    staged.install(
+                        attachmentSide,
+                        Gt6Attachments.REGISTRY.require(attachmentId).defaultAttachment()
+                    );
+                }
+            } catch (Exception exception) {
+                LOGGER.warn("Skipping legacy cover attachments for {}: {}",
+                    entry.id(), exception.getMessage());
+                return;
+            }
+            commitStagedCovers(staged);
+            if (!coverList.isEmpty()) {
+                LOGGER.warn("Upgraded legacy side+id cover payload for {}; the old format did "
+                    + "not persist cover configuration", entry.id());
+            }
+        }
+    }
+
+    /**
+     * Replaces the whole live cover set atomically from a fully staged component. The staged
+     * component re-serializes through the same codec, so the host-state carried by a save is
+     * preserved, and the whole swap produces exactly one change notification.
+     */
+    private void commitStagedCovers(SideAttachmentComponent staged) {
+        attachments.loadPersistent(staged.savePersistent());
+        attachmentChanged();
     }
 
     @Override
@@ -991,6 +1162,9 @@ public final class MachineBlockEntity extends BlockEntity {
         CompoundTag machine = new CompoundTag();
         machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         machine.putString(MACHINE_ID, entry.id().toString());
+        // P12-E02 S2: covers are written before every family-specific early return, so the
+        // survival-steam shells (whose payload returns just below) keep their cover state.
+        writeCovers(machine);
         if (survivalSteam != null) {
             machine.put("survival_steam", survivalSteam.save());
             tag.put(MACHINE_DATA, machine);
@@ -1013,17 +1187,8 @@ public final class MachineBlockEntity extends BlockEntity {
             solarTag.putBoolean("sky_visible", state.skyVisible());
             machine.put(SOLAR, solarTag);
         }
-        // ISSUE-178 S1c: persist cover attachment side assignments.
-        if (!sideAttachments.attachments().isEmpty()) {
-            net.minecraft.nbt.ListTag coverList = new net.minecraft.nbt.ListTag();
-            sideAttachments.attachments().forEach((attachmentSide, sideAttachment) -> {
-                CompoundTag entry = new CompoundTag();
-                entry.putString("side", attachmentSide.serializedName());
-                entry.putString("id", sideAttachment.id().toString());
-                coverList.add(entry);
-            });
-            machine.put("covers", coverList);
-        }
+        // P12-E02 S2: persist the complete cover state (identity, configuration, state) through
+        // the versioned codec; the old side+id list silently dropped filter/shutter settings.
         // P12-E08 S3: persist the portal activation flag; pairing is rebuilt at runtime.
         if (portal != null) {
             machine.put("portal", portal.save());
@@ -1068,7 +1233,11 @@ public final class MachineBlockEntity extends BlockEntity {
                 survivalSteam.load(machine.getCompound("survival_steam"));
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Skipping corrupt survival steam state for {}: {}", entry.id(), exception.getMessage());
+                return;
             }
+            // Cover state is applied only once the versioned payload passed its validation, so an
+            // invalid save leaves the live attachments untouched (fail-closed).
+            readCovers(machine);
             return;
         }
         int schemaVersion = machine.getInt(SCHEMA);
@@ -1079,6 +1248,20 @@ public final class MachineBlockEntity extends BlockEntity {
             );
             return;
         }
+        // The envelope must prove it belongs to this machine before the first mutation: a
+        // missing, non-string or foreign machine_id must not replace live covers/host state or
+        // apply energy/basic-processing.
+        if (!machine.contains(MACHINE_ID, Tag.TAG_STRING)
+            || !machine.getString(MACHINE_ID).equals(entry.id().toString())) {
+            LOGGER.warn(
+                "Skipping machine {} save data: missing or foreign machine_id",
+                entry.id()
+            );
+            return;
+        }
+        // The outer schema and identity are valid, so the cover payload (versioned compound or
+        // legacy list) may now be applied.
+        readCovers(machine);
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             try {
                 PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
@@ -1118,29 +1301,6 @@ public final class MachineBlockEntity extends BlockEntity {
                 solar = new SolarPanelState(expectedSolarOutput(entry));
                 solar.setStopped(true);
                 LOGGER.warn("Skipping corrupt solar state for {}: {}", entry.id(), exception.getMessage());
-            }
-        }
-        // ISSUE-178 S1c: restore cover attachment side assignments.
-        if (machine.contains("covers", Tag.TAG_LIST)) {
-            try {
-                net.minecraft.nbt.ListTag coverList = machine.getList("covers", Tag.TAG_COMPOUND);
-                var registry = attachmentRegistry();
-                for (int i = 0; i < coverList.size(); i++) {
-                    CompoundTag coverEntry = coverList.getCompound(i);
-                    var attachmentSide = AttachmentSide.parse(coverEntry.getString("side"));
-                    var attachmentId = org.gt6modern.core.attachment.AttachmentId.parse(
-                        coverEntry.getString("id")
-                    );
-                    var behavior = registry.require(attachmentId);
-                    sideAttachments.install(
-                        attachmentSide,
-                        org.gt6modern.core.attachment.SideAttachment.emptyState(attachmentId),
-                        registry
-                    );
-                }
-            } catch (Exception exception) {
-                LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
-                    entry.id(), exception.getMessage());
             }
         }
         // P12-G03 S4 gap 5: restore the drill's energy/lubricant/stone type/output.

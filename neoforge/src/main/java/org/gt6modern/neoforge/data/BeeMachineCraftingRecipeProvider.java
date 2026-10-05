@@ -129,7 +129,7 @@ public final class BeeMachineCraftingRecipeProvider implements DataProvider {
     private static JsonObject material(String form, String material) {
         var value = new JsonObject();
         value.addProperty("type", "neoforge:components");
-        value.addProperty("items", "gt6modern:form_" + form);
+        value.addProperty("items", org.gt6modern.core.content.MaterialFormKeys.formItemId(form).toString());
         var components = new JsonObject();
         components.addProperty("gt6modern:material_id", "gt6modern:" + material);
         value.add("components", components);

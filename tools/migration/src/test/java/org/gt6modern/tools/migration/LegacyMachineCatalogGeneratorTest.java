@@ -30,7 +30,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_354, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_390, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -88,6 +88,97 @@ class LegacyMachineCatalogGeneratorTest {
             assertTrue(allowed.contains(machine.get("family").getAsString()),
                 () -> "Unexpected family " + machine.get("family").getAsString()
                     + " for " + machine.get("legacyClass").getAsString());
+        });
+    }
+
+    /**
+     * Issue #359: the pinned BatteryBox/CrystalCharger registration loops are
+     * expanded so every voltage tier 0..9 has its own identity, while the tier-0
+     * representative rows stay byte-identical and no unrelated loop is unrolled.
+     */
+    @Test
+    void unrolledLoopRowsCoverEveryBatteryBoxAndChargerTier() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        JsonObject catalog = JsonParser.parseString(generated.files().get(
+            "migration/generated/machine-catalog.json"
+        )).getAsJsonObject();
+        java.util.Map<Integer, String> expected = new java.util.TreeMap<>();
+        for (int i = 0; i < 10; i++) {
+            expected.put(10080 + i, "MultiTileEntityBatteryBox");
+            expected.put(10090 + i, "MultiTileEntityBatteryBoxLarge");
+            expected.put(10130 + i, "MultiTileEntityCrystalCharger");
+            expected.put(10140 + i, "MultiTileEntityCrystalChargerLarge");
+        }
+        java.util.Map<Integer, String> seen = new java.util.HashMap<>();
+        catalog.getAsJsonArray("machineDefinitions").forEach(element -> {
+            JsonObject machine = element.getAsJsonObject();
+            int legacyId = machine.get("legacyId").getAsInt();
+            String legacyClass = machine.get("legacyClass").getAsString();
+            if (expected.containsKey(legacyId)) {
+                assertEquals(expected.get(legacyId), legacyClass,
+                    () -> "unexpected class for legacy id " + legacyId);
+                seen.putIfAbsent(legacyId, legacyClass);
+            }
+        });
+        java.util.Map<Integer, String> missing = new java.util.TreeMap<>();
+        expected.forEach((id, cls) -> {
+            if (!seen.containsKey(id)) missing.put(id, cls);
+        });
+        assertTrue(missing.isEmpty(),
+            () -> "missing unrolled battery box / charger identities: " + missing);
+    }
+
+    @Test
+    void batteryAndChargerFamiliesAndRepresentativesAreStable() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        JsonObject catalog = JsonParser.parseString(generated.files().get(
+            "migration/generated/machine-catalog.json"
+        )).getAsJsonObject();
+        java.util.Map<Integer, String> expectedFamilies = new java.util.TreeMap<>();
+        for (int i = 0; i < 10; i++) {
+            expectedFamilies.put(10080 + i, "battery_box");
+            expectedFamilies.put(10090 + i, "battery_box");
+            expectedFamilies.put(10130 + i, "crystal_charger");
+            expectedFamilies.put(10140 + i, "crystal_charger");
+        }
+        java.util.Map<Integer, String> representatives = java.util.Map.of(
+            10080, "gt6modern:machine/battery_box/10080939",
+            10090, "gt6modern:machine/battery_box/10090940",
+            10130, "gt6modern:machine/crystal_charger/101301015",
+            10140, "gt6modern:machine/crystal_charger/101401016"
+        );
+        java.util.Map<Integer, String> battery = new java.util.TreeMap<>();
+        java.util.Map<Integer, String> charger = new java.util.TreeMap<>();
+        catalog.getAsJsonArray("machineDefinitions").forEach(element -> {
+            JsonObject machine = element.getAsJsonObject();
+            int legacyId = machine.get("legacyId").getAsInt();
+            String family = machine.get("family").getAsString();
+            if (legacyId >= 10080 && legacyId <= 10099) {
+                assertEquals("battery_box", family, () -> "battery id " + legacyId);
+                battery.merge(legacyId, machine.get("modernBlockId").getAsString(),
+                    (first, second) -> first);
+            }
+            if (legacyId >= 10130 && legacyId <= 10149) {
+                assertEquals("crystal_charger", family, () -> "charger id " + legacyId);
+                charger.merge(legacyId, machine.get("modernBlockId").getAsString(),
+                    (first, second) -> first);
+            }
+        });
+        assertEquals(20, battery.size(), "battery box tiers 0..9 x small/large");
+        assertEquals(20, charger.size(), "crystal charger tiers 0..9 x small/large");
+        expectedFamilies.forEach((id, family) -> {
+            if (id >= 10080 && id <= 10099) {
+                assertTrue(battery.containsKey(id), () -> "missing battery id " + id);
+            } else {
+                assertTrue(charger.containsKey(id), () -> "missing charger id " + id);
+            }
+        });
+        representatives.forEach((id, blockId) -> {
+            java.util.Map<Integer, String> pool = id <= 10099 ? battery : charger;
+            assertEquals(blockId, pool.get(id),
+                () -> "representative modern id changed for legacy id " + id);
         });
     }
 }

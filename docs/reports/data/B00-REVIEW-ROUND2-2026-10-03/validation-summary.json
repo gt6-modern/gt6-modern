@@ -1,0 +1,291 @@
+{
+  "source_commit": "7b05fc732a84dd489af2a785fb908f6a1c99cdcf",
+  "source_tree": "52e810f8fb680a13903d8c9f13237a51b8f25855",
+  "base_commit": "0b9be484c0cd9089d622bb0648761c146a64cc96",
+  "command": "./gradlew test build --no-daemon --console=plain",
+  "build_result": "PASS",
+  "tests": {
+    "tests": 2883,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "modules": {
+    "core": {
+      "tests": 1501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "neoforge": {
+      "tests": 1056,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/migration": {
+      "tests": 323,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/localization": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "python_gate_tests": {
+    "tests": 53,
+    "result": "PASS"
+  },
+  "source_files": [
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/BatteryBoxGameTests.java",
+      "sha": "19082e47bc43fac56249a61a1da5fb1d6d4e12cd",
+      "bytes": 18935
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/EnergyConverterGameTests.java",
+      "sha": "16c2f307f974864a9075475d10119c742672f6af",
+      "bytes": 13341
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/PassiveBatteryGameTests.java",
+      "sha": "6acb9b566da4a2935ebbf4ef66ee20d8ef65c35b",
+      "bytes": 8425
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/gametest/SolarPanelGameTests.java",
+      "sha": "603d4a459c9cfaf9a1b8b248fefb76cb9f195e34",
+      "bytes": 10553
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlockEntity.java",
+      "sha": "617e886676f2f5f0c0c94b50436c49bf72307dd7",
+      "bytes": 25911
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryItemEnergy.java",
+      "sha": "143b0a77cdd46d61bcb36ec020beb73ef7e3b937",
+      "bytes": 1896
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverGameTests.java",
+      "sha": "facbda5aeb508821266743cb3aeb0d81c32a2341",
+      "bytes": 21771
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverWorldGameTests.java",
+      "sha": "bc4482d03eed8ef95a92dc493381703ea898f24f",
+      "bytes": 22195
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointPersistenceGameTests.java",
+      "sha": "a4970f641940b80295ac75b63bfbf3131a6ca45e",
+      "bytes": 13962
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java",
+      "sha": "9cdd20f19e7a2ea185481e743aa6fd6f67496196",
+      "bytes": 63610
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortableBatteryFamilyGameTests.java",
+      "sha": "cffbb4f9a985bdc1b77ea2c00b3de7a74c5d3f56",
+      "bytes": 21661
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortableBatteryItem.java",
+      "sha": "4e81f41ad99bd6fe75d8a9e17bf3b32b41561f9d",
+      "bytes": 8267
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortalCoverGameTests.java",
+      "sha": "d85d4b6fbe64c695fd6fe72a8c8d9ba15a677354",
+      "bytes": 20151
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/B00EnergyEndpointRestorationTest.java",
+      "sha": "16095e1a470f7c1437e9896848bfb8bfe184e4c5",
+      "bytes": 12971
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/EnergyEndpointPersistenceTest.java",
+      "sha": "d2d612cde6a15ca09c64ec455030013a283bed62",
+      "bytes": 26276
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityPortalTest.java",
+      "sha": "89e8ee45611b416206304d17272a37b844be0b18",
+      "bytes": 5813
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/machine/PortableBatteryItemTest.java",
+      "sha": "a394dd0d4b54d110688e8dfbdc3d70a6b6d19adf",
+      "bytes": 22740
+    }
+  ],
+  "jar": {
+    "path": "neoforge/build/libs/gt6modern-neoforge-0.0.1-dev.jar",
+    "bytes": 36845876,
+    "sha256": "22ee5b498b6b2de810f199439aac57080e424e1ca610d053c80b11686b6b64ba"
+  },
+  "native_captures": {
+    "initial": {
+      "captured_at": "2026-10-03T14:48:22Z",
+      "command": [
+        "/workspace/shared/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/shared/b00-review-round2/run1"
+      ],
+      "duration_seconds": 277.923,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "304659723188e75a321d8dc8ac14f3769bd3a22e",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/shared/b00-review-round2/run1",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 492,
+      "required_failures": 13
+    },
+    "finalA": {
+      "captured_at": "2026-10-03T15:09:59Z",
+      "command": [
+        "/workspace/shared/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/shared/b00-review-round2/run3"
+      ],
+      "duration_seconds": 276.466,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "7b05fc732a84dd489af2a785fb908f6a1c99cdcf",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/shared/b00-review-round2/run3",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 493,
+      "required_failures": 14
+    },
+    "finalB": {
+      "captured_at": "2026-10-03T15:15:28Z",
+      "command": [
+        "/workspace/shared/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/shared/b00-review-round2/run4"
+      ],
+      "duration_seconds": 275.128,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "7b05fc732a84dd489af2a785fb908f6a1c99cdcf",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/shared/b00-review-round2/run4",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 493,
+      "required_failures": 12
+    }
+  },
+  "interrupted_attempt": {
+    "kind": "interrupted-native-attempt",
+    "source_commit": "7b05fc732a84dd489af2a785fb908f6a1c99cdcf",
+    "discovered_count": 493,
+    "last_server_progress_utc": "2026-10-03T14:59:56Z",
+    "interrupted_at_utc": "2026-10-03T15:04:11Z",
+    "launcher_exit_code": 130,
+    "complete_marker_present": false,
+    "results_xml_present": false,
+    "valid_capture": false,
+    "reason": "Server progress stopped mid-batch while capture command stayed active. Interrupted once; no complete result is claimed. Authlib background fetch continued logging. Child process diagnostics cannot be read from another command PID namespace; next attempt collects thread diagnostics inside its own execution context if still running after five minutes."
+  },
+  "comparators": {
+    "compare-initial-vs-prior.json": {
+      "actual": "/workspace/shared/b00-review-round2/run1/summary.json",
+      "added_passing": [
+        "persistedincompatiblecellscannotchargedrainorgrantbudget",
+        "portalcoverinstallandrelaywhitelist",
+        "realpassivedropskeepfamilyandtransfer"
+      ],
+      "baseline": "/workspace/shared/b00-review-gametest-run2/summary.json",
+      "changed_failures": [],
+      "fixed_failures": [
+        "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain"
+      ],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": true,
+      "required_changes": [],
+      "unexpected_failures": []
+    },
+    "compare-finalA-vs-initial.json": {
+      "actual": "/workspace/shared/b00-review-round2/run3/summary.json",
+      "added_passing": [
+        "availablebufferboundsmulticellemission"
+      ],
+      "baseline": "/workspace/shared/b00-review-round2/run1/summary.json",
+      "changed_failures": [
+        {
+          "actual_message": "(10358576, -60, -7563391) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+          "baseline_message": "(11134433, -60, 10653531) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+          "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+        }
+      ],
+      "fixed_failures": [
+        "formeddrillextractsthesampledmaterialandmovesitup"
+      ],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": false,
+      "required_changes": [],
+      "unexpected_failures": [
+        {
+          "id": "quietthermaltickhasnodamagefireorblockmutation",
+          "message": "(10358504, -60, -7562975) event-free tick damaged an entity or replaced the crucible"
+        },
+        {
+          "id": "solidcoveractivatesandpersistsevenwhenproductionfails",
+          "message": "(10358528, -60, -7563183) Activation did not mark the containing chunk dirty"
+        }
+      ]
+    },
+    "compare-finalB-vs-finalA.json": {
+      "actual": "/workspace/shared/b00-review-round2/run4/summary.json",
+      "added_passing": [],
+      "baseline": "/workspace/shared/b00-review-round2/run3/summary.json",
+      "changed_failures": [
+        {
+          "actual_message": "(-7251980, -60, -8870482) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+          "baseline_message": "(10358576, -60, -7563391) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+          "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+        }
+      ],
+      "fixed_failures": [
+        "quietthermaltickhasnodamagefireorblockmutation",
+        "solidcoveractivatesandpersistsevenwhenproductionfails"
+      ],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": false,
+      "required_changes": [],
+      "unexpected_failures": []
+    }
+  },
+  "new_native_ids": [
+    "availablebufferboundsmulticellemission",
+    "persistedincompatiblecellscannotchargedrainorgrantbudget",
+    "portalcoverinstallandrelaywhitelist",
+    "realpassivedropskeepfamilyandtransfer"
+  ],
+  "all_four_added_native_pass_both_final_captures": true
+}

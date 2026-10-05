@@ -768,12 +768,10 @@ public final class OreProcessingRuleCatalog {
         MaterialId materialId,
         String formPath
     ) {
-        String catalogPath = switch (formPath) {
-            case "small_dust" -> "dust_small";
-            case "tiny_dust" -> "dust_tiny";
-            default -> formPath;
-        };
-        if (!content.supports(materialId, catalogPath)) {
+        MaterialId catalogMaterial =
+            org.gt6modern.core.content.CatalogMaterialBindings.catalogId(materialId);
+        String catalogPath = org.gt6modern.core.content.CatalogFormVocabulary.catalogPath(formPath);
+        if (!content.supports(catalogMaterial, catalogPath)) {
             throw new IllegalArgumentException(
                 "Content catalog does not support " + materialId + '/' + formPath
             );

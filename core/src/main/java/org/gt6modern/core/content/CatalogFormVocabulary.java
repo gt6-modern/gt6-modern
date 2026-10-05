@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.content;
+
+import java.util.Objects;
+import org.gt6modern.core.form.MaterialFormRegistry;
+
+/**
+ * Sole authority translating between the two dust dialect spellings used across
+ * the codebase ({@code small_dust}/{@code dust_small} and
+ * {@code tiny_dust}/{@code dust_tiny}). All other form paths pass through
+ * unchanged, in both directions. Restores the #335 catalogPath API.
+ */
+public final class CatalogFormVocabulary {
+    public static final String SMALL_DUST = "small_dust";
+    public static final String DUST_SMALL = "dust_small";
+    public static final String TINY_DUST = "tiny_dust";
+    public static final String DUST_TINY = "dust_tiny";
+
+    private CatalogFormVocabulary() {}
+
+    /** Translate any known dialect spelling to the canonical catalog path. */
+    public static String catalogPath(String formPath) {
+        Objects.requireNonNull(formPath, "formPath");
+        return switch (formPath) {
+            case SMALL_DUST -> DUST_SMALL;
+            case TINY_DUST -> DUST_TINY;
+            default -> formPath;
+        };
+    }
+
+    /** Translate a canonical catalog path back to the registry dialect spelling. */
+    public static String registryPath(String catalogFormPath) {
+        Objects.requireNonNull(catalogFormPath, "catalogFormPath");
+        return switch (catalogFormPath) {
+            case DUST_SMALL -> SMALL_DUST;
+            case DUST_TINY -> TINY_DUST;
+            default -> catalogFormPath;
+        };
+    }
+
+    /**
+     * Verify that every form declared by the registry resolves to an existing
+     * catalog form after dialect translation, naming each failing form.
+     */
+    public static void requireCatalogCoversRegistryForms(
+            MaterialFormRegistry forms, CompleteContentCatalog content) {
+        Objects.requireNonNull(forms, "forms");
+        Objects.requireNonNull(content, "content");
+        for (var form : forms.values()) {
+            String declared = form.id().value().path();
+            String catalogForm = catalogPath(declared);
+            if (content.form(catalogForm).isEmpty()) {
+                throw new IllegalStateException(
+                    "Content catalog lacks declared form: " + declared + " (catalog: " + catalogForm + ")");
+            }
+        }
+    }
+}

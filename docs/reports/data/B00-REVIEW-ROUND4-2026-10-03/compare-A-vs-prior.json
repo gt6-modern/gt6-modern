@@ -1,0 +1,32 @@
+{
+  "actual": "/workspace/scratch/9ad553bb37a6/b00-review-round4/runA/summary.json",
+  "added_passing": [
+    "savedcalciumcarbonateconvertstocalcite",
+    "savedmanganesedioxideconvertstopyrolusite",
+    "savedosmiumaliastinyplatehammerstoelementalcoin",
+    "savedosmiumconvertstoosmiumelemental"
+  ],
+  "baseline": "docs/reports/data/B00-REVIEW-ROUND3-2026-10-03/runB/summary.json",
+  "changed_failures": [
+    {
+      "actual_message": "(-1955535, -60, 2794533) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+      "baseline_message": "(2174831, -60, -4343251) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+      "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+    }
+  ],
+  "fixed_failures": [],
+  "missing_baseline_ids": [],
+  "missing_failed_ids": [],
+  "ok": false,
+  "required_changes": [],
+  "unexpected_failures": [
+    {
+      "id": "igniterrejectsstorageduringitstenstepcooldownthenacceptsagain",
+      "message": "(-1955571, -60, 2795131) automatic tool block entity missing at BlockPos{x=-1955568, y=-58, z=2795134}"
+    },
+    {
+      "id": "solidcoveractivatesandpersistsevenwhenproductionfails",
+      "message": "(-1955571, -60, 2794741) Activation did not mark the containing chunk dirty"
+    }
+  ]
+}

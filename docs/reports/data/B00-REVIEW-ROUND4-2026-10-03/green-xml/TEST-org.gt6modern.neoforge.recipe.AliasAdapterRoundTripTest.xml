@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="org.gt6modern.neoforge.recipe.AliasAdapterRoundTripTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-10-03T21:15:00.775Z" hostname="fa66d18b434f" time="0.027">
+  <properties/>
+  <testcase name="exactItemAndTagSelectorsTreatAliasLiteral()" classname="org.gt6modern.neoforge.recipe.AliasAdapterRoundTripTest" time="0.013"/>
+  <testcase name="adapterRoundTripRetainsRawAliasAndUnrelatedComponents()" classname="org.gt6modern.neoforge.recipe.AliasAdapterRoundTripTest" time="0.014"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

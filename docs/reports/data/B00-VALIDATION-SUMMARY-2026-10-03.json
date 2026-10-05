@@ -1,0 +1,66 @@
+{
+  "code_commit": "30d703334d4c2fbe9e94426c018f65739fbed53f",
+  "code_tree": "95e9c0eab1974ef3d9498697f74999060ecb0b98",
+  "java_tests": {
+    "core": {
+      "tests": 1501,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "neoforge": {
+      "tests": 1020,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/migration": {
+      "tests": 319,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/localization": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "test_build": "PASS",
+  "command": "./gradlew test build --no-daemon --no-parallel --max-workers=2 -Dorg.gradle.jvmargs=\"-Xmx2g -Dfile.encoding=UTF-8\" --console=plain --stacktrace",
+  "java_toolchain": "Eclipse Adoptium 21.0.12.1+1-LTS",
+  "gradle": "9.2.1",
+  "neoforge": "21.1.230",
+  "python_gate_tests": {
+    "tests": 50,
+    "result": "PASS"
+  },
+  "datagen": "PASS; final run wrote 0 of 47,243 tracked provider files",
+  "reviewed_universal_resources_byte_parity": 1073,
+  "jar": {
+    "path": "neoforge/build/libs/gt6modern-neoforge-0.0.1-dev.jar",
+    "bytes": 36773304,
+    "sha256": "31ae5970720d1dd91aa59500743c0b840952bddf2eb8fb312e58f6d5807cc283"
+  },
+  "cache_note": "Gradle reused unaffected tasks; final NeoForge full unit suite reran. XML totals are current valid module reports, not a claim all tests reran in one invocation.",
+  "gametest": {
+    "candidate_code_commit": "30d703334d4c2fbe9e94426c018f65739fbed53f",
+    "discovered_tests_each_run": 479,
+    "required_failures": [
+      17,
+      15,
+      14
+    ],
+    "all_complete": true,
+    "raw_exit_codes": [
+      1,
+      1,
+      1
+    ],
+    "comparison_run2_vs_run1": "PASS for unchanged current failure set only",
+    "comparison_run3_vs_run2": "FAIL: new observed coldIronMaterialReturnsNineScrapsAndCannotDuplicate assertion; fully recorded, not suppressed",
+    "cooler_fixture": "PASS after realEUinput+facing correction",
+    "whole_gameplay": "NOT ALL GREEN; residual classified domain work remains"
+  }
+}

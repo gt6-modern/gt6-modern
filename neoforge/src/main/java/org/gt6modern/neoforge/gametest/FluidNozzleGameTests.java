@@ -119,7 +119,7 @@ public final class FluidNozzleGameTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public void heldContainersRespectStackInventoryFullAndCreativeTransactions(GameTestHelper helper) {
+    public void nozzleHeldContainersRespectStackInventoryFullAndCreativeTransactions(GameTestHelper helper) {
         setupSourceAndNozzle(helper);
         IFluidHandler source = source(helper);
 

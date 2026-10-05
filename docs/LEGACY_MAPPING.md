@@ -1,6 +1,39 @@
 # Legacy Mapping
 
+## B00 third-review corrections — 2026-10-03
+
+`TileEntityBase06Covers.writeItemNBT`/`onToolClick` cover-material retention maps to clear-before-drop standalone returns on true machine removal (`REWRITE_PLATFORM`; configuration-reset representation difference recorded in DECISIONS). `CoverFilterFluid.interceptFluidDrain` and MiniPortal/MixingBowl output selection map to simulated actual-fluid policy checks (`REWRITE_PLATFORM`). The three existing MT-backed material aliases normalize at saved-stack validation and catalog recipe matching without rewriting component patches (`TRANSLATE_MODEL`). [Third-review report](reports/B00-CODEX-REVIEW-ROUND3-2026-10-03.md).
+
+## B00 second-review corrections — 2026-10-03
+
+`TileEntityBase08Battery` item family/voltage/count eligibility and `TileEntityBase09PowerCell` one-way/collapse behavior map to `PortableBatteryItem` and the box slot adapter (`TRANSLATE_MODEL` / `REWRITE_PLATFORM`). `TileEntityBase10EnergyBatBox` capability counts are independent of stored charge; incompatible persisted items remain recoverable but inert. `MultiTileEntityMiniPortal` item/fluid relays now advertise the matching cover-host requirements (`REWRITE_PLATFORM`); inactive/unpaired handlers remain absent. [Second-review report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md).
+
+## B00 review corrections — 2026-10-03
+
+`TileEntityBase08Battery.writeItemNBT2` maps to charge-bearing real loot and BlockItem placement (`TRANSLATE_MODEL`); its explicit `allowCovers=false` is preserved. `TileEntityBase10EnergyBatBox` inventory removal and battery/converter cover hosts map to their dedicated NeoForge blocks and `CoveredEnergyBlockEntity` (`REWRITE_PLATFORM`). Earlier modern generic-family saves migrate to dedicated semantic schemas without converting incompatible energy families. Inventory evidence and digests now both read the pinned Git source. [Verification and per-finding adjudication](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md).
+
 This file is a living migration index.
+
+
+## B00 restoration candidate — 2026-10-03
+
+Status: **draft PR #370 awaiting human review; not COMPLETE_ON_MAIN**.
+This section describes the B00 working candidate against claim commit
+`8ee71ec23a19d7d2668d702bf823a1ae2e50884f`; it does not rewrite historical audit facts.
+All upstream references use pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`.
+
+| Pinned source / existing contract | Classification | Candidate mapping |
+| --- | --- | --- |
+| `gregtech/loaders/b/Loader_MultiTileEntities.java`, battery-box/crystal-charger loops L893/L969 and axle/gearbox registrations | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | #359 restoration produces 1,390 machine definitions including 36 restored tiers. Issue #350 is adjudicated as 52 axles (48 metal + four wood) and 13 custom gearboxes; source-class metadata is corrected while shipped modern IDs remain fixed. Resources and bilingual names accompany the recovered tiers. |
+| `gregapi/tileentity/energy/TileEntityBase10EnergyBatBox.java`, `TileEntityBase10EnergyConverter.java`, `TileEntityBase08Battery.java`, `TileEntityBase09PowerCell.java`; `gregapi/tileentity/behavior/TE_Behavior_Energy_Stats.java` / `TE_Behavior_Energy_Converter.java` | `KEEP_LOGIC` / `REWRITE_PLATFORM` | #341's eight dedicated energy platform classes, registry dispatch, native capabilities and battery data component are restored. The stacked-insertion simulation remainder is corrected. Full remaining energy behavior stays B03. |
+| Previously delivered #331 machine cover host and resource-policy adapters | `REWRITE_PLATFORM` | `MachineBlockEntity` again implements `SideAttachmentHost`; PolicyGated item/fluid wrappers, configured cover save/load, interactions and visual sync are restored. Later #340/#344 semantics remain B04. |
+| `gregapi/data/OP.java`, `gregapi/data/MT.java` (`CaCO3`, `MnO2`, `Os`) and `gregapi/load/LoaderUnificationTargets.java` L1298–1310 | `TRANSLATE_MODEL` / `REWRITE_PLATFORM` | #335 and issues #312/#363/#348 are closed at concrete vocabulary/provider/ItemStack boundaries: small/tiny dust dialects, three exact material aliases, eight vanilla provider pairs and production bootstrap validation. MnO₂ maps to pyrolusite, never manganese. No whole-catalog equality or removed availability guard. |
+| `gregapi/recipes/Recipe.java` default chance contract; modern `ProcessingRecipe` and `UniversalProcessingRecipe` | `KEEP_LOGIC` / `TRANSLATE_MODEL` | #343 / issue #277 retain model coexistence. Legacy unset chance is resolved at `UniversalProcessingRecipeManager`; native universal zero remains a never-produce chance. |
+| D157/D158/D160; existing transport and multiblock persistence contracts | `KEEP_LOGIC` / `TRANSLATE_MODEL` | Applicable #345/#346/#347/#349/#352/#361 behavior and regressions are restored. #356/#358 package movements are adjudicated separately from behavior: current structure/test implementations remain present without an unnecessary package migration. Pinned source fingerprints use committed blob-content bytes, not checkout text. |
+
+Full checkpoint/reference accounting, preserved G08 scope, intentional differences and
+current validation: [B00 restoration report](reports/B00-FOUNDATION-RESTORATION-2026-10-03.md).
+Current Java evidence is 2,843 tests with zero failures/errors/skips and a successful full build ; 50 Python gate tests pass. Full GameTest observations are479 tests/17 → 15 → 14 reds, with exact per-ID triage rather than an all-green claim. Powered cooler passes; final comparison remains red for a newly observed cold-iron assertion. The draft-PR review boundary is recorded in that report.
 
 ## P12-G04 current stone-layer mapping (D139)
 
@@ -537,3 +570,8 @@ For important migrations, include:
 | `gregapi/block/behaviors/Drops_SmallOre.java` L39-L104, `Loader_Ores.java` L69-L75, `gregapi/block/ToolCompat.java` L367-L437, `gregtech/items/tools/early/GT_Tool_HardHammer.java` L134, `gregapi/data/CS.java` L1074/L1116/L1154 | P12-G03 extraction interaction slice (small-ore drops + Prospector)
 | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | G03/D147+D148: core `SmallOreDrops` ports the exact legacy random contract (seed `x^y^z`, 16 warmups, count `max(1, m*p + nextInt((1+fortune)*m*p)/2)`, secondary host dust `nextInt(3+fortune)>1`) with the gem-tier/`gemLegendary`/`rockGt` selector collapsed to the material's crushed form (deferred until those forms exist); wired via the NeoForge global loot modifier `gt6modern:small_ore_drop` + `SmallOreCarriers` (stone-family carriers use a Stone secondary, sand Sand, netherrack Netherrack, endstone Endstone; hosts without a registered dust item are skipped), leaving D008 self-drop loot tables and D139 stone-layer carriers untouched. `ProspectorProbe` ports `prospectStone` exactly (quality `bind(1,20,q+4)` front scan, seeded `Random(x^y^z^side)` trace cube) and `ProspectorItem` announces ores per `prospectOre`, with 10-damage-per-use `Behavior_Tool` semantics on a standalone 256-durability item and a vanilla-icon placeholder. |
 | `gregtech/items/behaviors/Behavior_Builderwand.java` (whole file), `gregtech/items/tools/machine/GT_Tool_Builderwand.java`, `gregapi/tileentity/multiblocks/ITileEntityMultiBlockController.java` `Util.checkAndSetTarget` L47-L77 | P12-E09 S6 builder wand multiblock repair | `KEEP_LOGIC` / `TRANSLATE_MODEL` / `REWRITE_PLATFORM` / `INTENTIONAL_CHANGE` | E09 S6/D153: core `BuilderWandPlan` ports the `(2q+1)^3` face-flattened same-block scan, hot-end-backwards inventory selection, both `canPlayerEdit` gates and the `checkAndSetTarget` inventory branch (AIR cells within `|d|<2` of the click funded one exact item each); neoforge `BuilderWandItem` (registered as `standalone_tool_builderwand`) + `BuilderWandRepair` execute placements via `BlockItem.place` with creative-exempt consumption and survival `hurtAndBreak(1)` (legacy `doDamage(1)`), plus per-cell `Placement` plan objects replacing the legacy boolean (D153b). Legacy `BlockMetaType` slab/wall/stair same-family matching maps onto `gt6modern:<material>_slab|_wall|_stair` form families (D153c). The Thaumcraft `INode` glass/slab branch is intentionally not ported (external mod, D153a). |
+
+
+### B00 fourth-review closure of shared read boundaries (2026-10-03)
+
+KEEP_LOGIC: pinned MT.java aliases Os/CaCO3/MnO2 and Loader_Recipes_Handlers.java:602 four-small-dust packing; canonical semantic reads now cover display, handlers, adapters, smeltery and coinage without rewriting raw components. TRANSLATE_MODEL: CoverData six-side ownership and mStopped persist through staged modern/legacy generic-host cover loading. REWRITE_PLATFORM: BatteryEU8/AdvEU8/LU8/PowerCell getTexture2 world-side top/bottom/side selection maps to unrotated cube_bottom_top artwork while runtime FACING stays six-way. [Source references and actual regressions](reports/B00-CODEX-REVIEW-ROUND4-2026-10-03.md).

@@ -1,0 +1,78 @@
+Starting a Gradle Daemon, 2 busy and 1 incompatible and 2 stopped Daemons could not be reused, use --status for details
+Reusing configuration cache.
+> Task :neoforge:writeNeoForgeTestClasspath UP-TO-DATE
+> Task :neoforge:processTestResources UP-TO-DATE
+> Task :core:processTestResources UP-TO-DATE
+> Task :neoforge:generateModMetadata UP-TO-DATE
+> Task :neoforge:downloadAssets UP-TO-DATE
+> Task :core:processResources UP-TO-DATE
+> Task :neoforge:createMinecraftArtifacts UP-TO-DATE
+> Task :neoforge:prepareNeoForgeTestFiles UP-TO-DATE
+> Task :core:compileJava
+> Task :core:classes
+> Task :core:compileTestJava UP-TO-DATE
+> Task :core:testClasses UP-TO-DATE
+> Task :core:jar
+> Task :core:test
+
+> Task :neoforge:compileJava
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FormingRecipeBootstrap.java:31: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FormingRecipeBootstrap.java:31: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaSelectorNativeDomain.java:17: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaSelectorNativeDomain.java:17: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FoodProcessingRecipeBootstrap.java:9: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/FoodProcessingRecipeBootstrap.java:9: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] bus() in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                         ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/recipe/VanillaNativeRecipeDomain.java:35: warning: [removal] Bus in EventBusSubscriber has been deprecated and marked for removal
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+                                                                 ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolAnvilChanceReviewGameTests.java:136: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/machine/ToolAnvilPotionGameTests.java:114: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolJuicerRecipeGameTests.java:158: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolMortarFamilyGameTests.java:230: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                                    ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolAnvilHammerGameTests.java:42: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolGrindstoneSharpeningGameTests.java:45: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+/workspace/shared/gt6-b00-repo/neoforge/src/main/java/org/gt6modern/neoforge/gametest/ToolSiftingInputGameTests.java:36: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var player = helper.makeMockServerPlayerInLevel();
+                           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+15 warnings
+
+> Task :neoforge:processResources UP-TO-DATE
+> Task :neoforge:classes
+> Task :neoforge:compileTestJava UP-TO-DATE
+> Task :neoforge:testClasses UP-TO-DATE
+> Task :neoforge:test
+
+[Incubating] Problems report is available at: file:///workspace/shared/gt6-b00-repo/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 24s
+16 actionable tasks: 5 executed, 11 up-to-date
+Configuration cache entry reused.

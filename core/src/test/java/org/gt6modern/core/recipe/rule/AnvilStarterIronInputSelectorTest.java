@@ -4,6 +4,7 @@ package org.gt6modern.core.recipe.rule;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -30,12 +31,18 @@ final class AnvilStarterIronInputSelectorTest {
         new MaterialFormVariant(StarterMaterials.IRON, StarterMaterialForms.INGOT);
 
     @Test
-    void unsupportedCatalogInputDoesNotAuthorizeAnOutputButAnvilUsesTheStarterMaterialSelector() {
+    void nativeProviderOutputKeepsCatalogBoundaryAndAnvilUsesStarterMaterialSelector() {
         var catalog = CompleteContentCatalog.loadDefault();
         assertFalse(catalog.supports(StarterMaterials.IRON_ID, "ingot"));
-        assertTrue(CatalogRecipeFormResolver.resolve(
+        var nativeIron = CatalogRecipeFormResolver.resolve(
             StarterMaterials.IRON_ID, "ingot", 1
-        ).isEmpty());
+        ).orElseThrow();
+        assertEquals(NamespacedId.parse("minecraft:iron_ingot"), nativeIron.itemId());
+        assertEquals(1, nativeIron.itemCount());
+        assertTrue(nativeIron.components().isEmpty());
+        assertTrue(nativeIron.materialForm().isEmpty());
+        assertThrows(IllegalArgumentException.class,
+            () -> new RecipeItemSelector.CatalogMaterial(StarterMaterials.IRON_ID, "ingot"));
 
         UniversalProcessingRecipe recipe = ironAnvilRecipe();
         assertEquals(RecipeMapId.gt6Modern("anvil"), recipe.recipeMapId());

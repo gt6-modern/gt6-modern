@@ -20,7 +20,7 @@ public final class ToolSmelteryRainGameTests {
     private static final BlockPos RELATIVE = new BlockPos(3, 1, 3);
 
     @GameTest(template = TEMPLATE, timeoutTicks = 650)
-    public void openWarmRainAddsSourceScaledWaterOnItsSixHundredTickPhase(GameTestHelper helper) {
+    public void smelteryOpenWarmRainAddsSourceScaledWaterOnItsSixHundredTickPhase(GameTestHelper helper) {
         helper.setBlock(RELATIVE, BuiltInRegistries.BLOCK.get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/1024")));
         var smeltery = (ToolSmelteryBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(RELATIVE));

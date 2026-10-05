@@ -122,6 +122,42 @@ public final class LegacyMachineCatalogGenerator {
     private static final Pattern NBT_HIDDEN = Pattern.compile(
         "NBT_HIDDEN\\s*,\\s*([TF])"
     );
+    private static final Pattern LOOP_HEADER = Pattern.compile(
+        "for\\s*\\(int\\s+(\\w+)\\s*=\\s*(-?\\d+)\\s*;\\s*\\1\\s*<\\s*(\\d+)\\s*;\\s*\\1\\+\\+\\)\\s*\\{"
+    );
+    private static final Pattern NUMERIC_SUM = Pattern.compile("(\\d+)\\+(\\d+)");
+    private static final Pattern NUMERIC_DIFFERENCE = Pattern.compile("(\\d+)-(\\d+)");
+
+    /**
+     * Issue #354: registration loops whose NBT values are arithmetic expressions over
+     * the loop variable collapsed to one representative row per call site. The scan
+     * now evaluates the loop variable, but only for the loops pinned here, because
+     * every other collapsed loop in the pinned Loader is intentionally represented by
+     * a single row whose modern runtime derives the per-iteration variants from block
+     * states rather than distinct block identities.
+     *
+     * <p>Key = 1-based loop header line in the pinned Loader_MultiTileEntities; value
+     * = legacy class that must appear in the loop body (drift guard). Each pinned
+     * loop keeps its representative (iteration 0) row byte-identical - the modern
+     * side already registers blocks, assets and translations under the historical
+     * id-path tails and existing worlds reference them - and adds one evaluated row
+     * per remaining iteration.</p>
+     */
+    private static final Map<Integer, String> PINNED_LOOP_EXPANSIONS = Map.of(
+        893, "MultiTileEntityBatteryBox",
+        969, "MultiTileEntityCrystalCharger"
+    );
+
+    private static boolean isPinnedAxleId(int legacyId) {
+        return legacyId >= 24770 && legacyId <= 24893 && legacyId % 10 <= 3;
+    }
+
+    private record LoopExpansion(String variable, int first, int limit) {
+        /** Substitutes the loop variable with a concrete iteration index. */
+        String unroll(String line, int value) {
+            return line.replaceAll("\\b" + variable + "\\b", Integer.toString(value));
+        }
+    }
     private static final Gson GSON = new GsonBuilder()
         .setPrettyPrinting()
         .disableHtmlEscaping()
@@ -151,16 +187,19 @@ public final class LegacyMachineCatalogGenerator {
             || !legacyCommit.equals(text(energyCatalog, "legacyCommit"))) {
             throw new IllegalArgumentException("T120/T127A/T127D legacy commits differ");
         }
-        verifyPinnedMachineVocabulary(root);
+        Path legacyRoot = root.resolve("legacy-reference");
+        String loaderSource;
+        try (LegacyGitBlobDigests blobDigests = LegacyGitBlobDigests.open(legacyRoot)) {
+            loaderSource = new String(
+                blobDigests.content(legacyCommit, LEGACY_LOADER), StandardCharsets.UTF_8);
+        }
+        verifyPinnedMachineVocabulary(root, loaderSource);
 
         Map<String, String> materialIds = materialIds(materialCatalog);
-        List<String> loaderLines = Files.readAllLines(
-            root.resolve("legacy-reference").resolve(LEGACY_LOADER),
-            StandardCharsets.UTF_8
-        );
+        List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds);
-        if (machines.size() != 1354) {
-            throw new IllegalArgumentException("Expected 1354 machine variants, found " + machines.size());
+        if (machines.size() != 1390) {
+            throw new IllegalArgumentException("Expected 1390 machine variants, found " + machines.size());
         }
         verifyFamiliesComplete(machines);
 
@@ -175,11 +214,7 @@ public final class LegacyMachineCatalogGenerator {
         return new GeneratedFiles(files);
     }
 
-    private static void verifyPinnedMachineVocabulary(Path root) throws IOException {
-        String headline = Files.readString(
-            root.resolve("legacy-reference/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java"),
-            StandardCharsets.UTF_8
-        );
+    private static void verifyPinnedMachineVocabulary(Path root, String headline) throws IOException {
         List<String> required = List.of(
             "MultiTileEntityBasicMachine.class",
             "MultiTileEntityGeneratorBrick.class",
@@ -223,6 +258,7 @@ public final class LegacyMachineCatalogGenerator {
         Map<String, String> materialIds
     ) {
         List<MachineInfo> result = new ArrayList<>();
+        Map<Integer, LoopExpansion> loopBodies = pinnedLoopBodies(lines);
         String aClass = "";
         String materialSymbol = "";
         for (int index = 0; index < lines.size(); index++) {
@@ -234,88 +270,103 @@ public final class LegacyMachineCatalogGenerator {
             if (mat.find()) materialSymbol = mat.group(1);
             Matcher add = A_REGISTRY_ADD.matcher(line);
             if (!add.find()) continue;
-            List<String> args = arguments(line, add.start());
-            if (args.size() < 9) {
-                throw new IllegalArgumentException(
-                    "Malformed aRegistry.add at line " + (index + 1)
-                        + " (only " + args.size() + " args)"
-                );
-            }
-            String localisedName = stripQuotes(args.get(0));
-            String categoryName = args.get(1);
-            IdParse idParse = parseId(args.get(2), index + 1);
-            int legacyId = idParse.base();
-            boolean dynamicId = idParse.dynamic();
-            int creativeTabId = integer(args.get(3), "creative tab id", index + 1);
-            String actualClassArg = args.get(4);
-            if (actualClassArg.equals("aClass")) {
-                // pass-through; use the aClass state kept above.
-            } else {
-                String compact = actualClassArg.replaceAll("\\s+", "");
-                if (compact.endsWith(".class")) {
-                    aClass = compact.substring(0, compact.length() - ".class".length());
+            LoopExpansion expansion = loopBodies.get(index);
+            int unrollCount = expansion == null ? 0 : expansion.limit() - expansion.first() - 1;
+            for (int unrollIndex = 0; unrollIndex <= unrollCount; unrollIndex++) {
+                String effectiveLine = unrollIndex == 0 ? line
+                    : expansion.unroll(line, expansion.first() + unrollIndex);
+                Matcher effectiveAdd = A_REGISTRY_ADD.matcher(effectiveLine);
+                if (!effectiveAdd.find()) {
+                    throw new IllegalArgumentException(
+                        "Unrolled registration lost its aRegistry.add marker at line " + (index + 1)
+                    );
                 }
-            }
-            String legacyClass = aClass;
-            String family = familyOf(legacyClass, categoryName, localisedName, line, materialSymbol, index + 1);
-            String materialExpression = "";
-            String materialId = "";
-            if (line.contains("NBT_MATERIAL")) {
-                Matcher mm = NBT_MATERIAL.matcher(line);
-                if (mm.find()) {
-                    String token = mm.group(1);
-                    String symbol = token.startsWith("aMat") ? materialSymbol : token;
-                    materialId = resolveMaterial(materialIds, symbol);
-                    materialExpression = symbol;
+                List<String> args = arguments(effectiveLine, effectiveAdd.start());
+                if (args.size() < 9) {
+                    throw new IllegalArgumentException(
+                        "Malformed aRegistry.add at line " + (index + 1)
+                            + " (only " + args.size() + " args)"
+                    );
                 }
-            } else if (!materialSymbol.isEmpty()) {
-                materialExpression = materialSymbol;
-                materialId = resolveMaterial(materialIds, materialSymbol);
-            }
-            String texture = matchString(line, NBT_TOUCH_STRING, "");
-            String recipeMap = matchString(line, NBT_RECIPEMAP, "");
-            String energyAccepted = matchGroup(line, NBT_ENERGY_ACCEPTED, 1, "");
-            String energyEmitted = matchGroup(line, NBT_ENERGY_EMITTED, 1, "");
-            String energyAcceptedSides = matchRaw(line, NBT_ENERGY_ACCEPTED_SIDES, "").replaceAll("\\\s", "");
-            long input = matchLong(line, NBT_INPUT, 0L);
-            String output = matchString(line, NBT_OUTPUT, "");
-            long capacity = matchLong(line, NBT_CAPACITY, 0L);
-            long efficiency = matchLong(line, NBT_EFFICIENCY, 0L);
-            String invSideIn = matchRaw(line, invSidePattern(0), "");
-            String invSideOut = matchRaw(line, invSidePattern(1), "");
-            String invSideAutoIn = matchRaw(line, invSidePattern(2), "");
-            String invSideAutoOut = matchRaw(line, invSidePattern(3), "");
-            String tankSideIn = matchRaw(line, tankSidePattern(0), "");
-            String tankSideOut = matchRaw(line, tankSidePattern(1), "");
-            String tankSideAutoIn = matchRaw(line, tankSidePattern(2), "");
-            String tankSideAutoOut = matchRaw(line, tankSidePattern(3), "");
-            long tankCapacity = matchLong(line, NBT_TANK_CAPACITY, 0L);
-            long parallel = matchLong(line, NBT_PARALLEL, 0L);
-            String parallelDuration = firstChar(line, NBT_PARALLEL_DURATION, "");
-            boolean hidden = firstChar(line, NBT_HIDDEN, "").equals("T");
-            String hardness = matchRaw(line, NBT_HARDNESS, "").replace("F", "");
-            String resistance = matchRaw(line, NBT_RESISTANCE, "").replace("F", "");
-            String fuelmap = matchString(line, NBT_FUELMAP, "");
-            String designs = matchRaw(line, NBT_DESIGNS, "");
-            String flammability = matchRaw(line, NBT_FLAMMABILITY, "");
-            String outputSu = matchRaw(line, NBT_OUTPUT_SU, "");
-            String resolution = resolutionOf(legacyClass);
-            String modernBlockId = "gt6modern:machine/" + family + '/' + legacyId
-                + (dynamicId ? '-' + (index + 1) : "");
-            String recipeMapId = recipeMap.isEmpty() ? "" : "gt6modern:recipe_map/" + recipeMap.toLowerCase(Locale.ROOT);
+                String localisedName = stripQuotes(args.get(0));
+                String categoryName = args.get(1);
+                IdParse idParse = parseId(args.get(2), index + 1);
+                int legacyId = idParse.base();
+                boolean dynamicId = idParse.dynamic();
+                int creativeTabId = integer(args.get(3), "creative tab id", index + 1);
+                String actualClassArg = args.get(4);
+                if (actualClassArg.equals("aClass")) {
+                    // pass-through; use the aClass state kept above.
+                } else {
+                    String compact = actualClassArg.replaceAll("\\s+", "");
+                    if (compact.endsWith(".class")) {
+                        aClass = compact.substring(0, compact.length() - ".class".length());
+                    }
+                }
+                String legacyClass = aClass;
+                String family = familyOf(legacyClass, categoryName, localisedName, effectiveLine, materialSymbol, index + 1);
+                if (isPinnedAxleId(legacyId)) {
+                    legacyClass = "MultiTileEntityAxle";
+                }
+                String materialExpression = "";
+                String materialId = "";
+                if (effectiveLine.contains("NBT_MATERIAL")) {
+                    Matcher mm = NBT_MATERIAL.matcher(effectiveLine);
+                    if (mm.find()) {
+                        String token = mm.group(1);
+                        String symbol = token.startsWith("aMat") ? materialSymbol : token;
+                        materialId = resolveMaterial(materialIds, symbol);
+                        materialExpression = symbol;
+                    }
+                } else if (!materialSymbol.isEmpty()) {
+                    materialExpression = materialSymbol;
+                    materialId = resolveMaterial(materialIds, materialSymbol);
+                }
+                String texture = matchString(effectiveLine, NBT_TOUCH_STRING, "");
+                String recipeMap = matchString(effectiveLine, NBT_RECIPEMAP, "");
+                String energyAccepted = matchGroup(effectiveLine, NBT_ENERGY_ACCEPTED, 1, "");
+                String energyEmitted = matchGroup(effectiveLine, NBT_ENERGY_EMITTED, 1, "");
+                String energyAcceptedSides = matchRaw(effectiveLine, NBT_ENERGY_ACCEPTED_SIDES, "").replaceAll("\\\s", "");
+                long input = matchLong(effectiveLine, NBT_INPUT, 0L);
+                String output = matchString(effectiveLine, NBT_OUTPUT, "");
+                long capacity = matchLong(effectiveLine, NBT_CAPACITY, 0L);
+                long efficiency = matchLong(effectiveLine, NBT_EFFICIENCY, 0L);
+                String invSideIn = matchRaw(effectiveLine, invSidePattern(0), "");
+                String invSideOut = matchRaw(effectiveLine, invSidePattern(1), "");
+                String invSideAutoIn = matchRaw(effectiveLine, invSidePattern(2), "");
+                String invSideAutoOut = matchRaw(effectiveLine, invSidePattern(3), "");
+                String tankSideIn = matchRaw(effectiveLine, tankSidePattern(0), "");
+                String tankSideOut = matchRaw(effectiveLine, tankSidePattern(1), "");
+                String tankSideAutoIn = matchRaw(effectiveLine, tankSidePattern(2), "");
+                String tankSideAutoOut = matchRaw(effectiveLine, tankSidePattern(3), "");
+                long tankCapacity = matchLong(effectiveLine, NBT_TANK_CAPACITY, 0L);
+                long parallel = matchLong(effectiveLine, NBT_PARALLEL, 0L);
+                String parallelDuration = firstChar(effectiveLine, NBT_PARALLEL_DURATION, "");
+                boolean hidden = firstChar(effectiveLine, NBT_HIDDEN, "").equals("T");
+                String hardness = matchRaw(effectiveLine, NBT_HARDNESS, "").replace("F", "");
+                String resistance = matchRaw(effectiveLine, NBT_RESISTANCE, "").replace("F", "");
+                String fuelmap = matchString(effectiveLine, NBT_FUELMAP, "");
+                String designs = matchRaw(effectiveLine, NBT_DESIGNS, "");
+                String flammability = matchRaw(effectiveLine, NBT_FLAMMABILITY, "");
+                String outputSu = matchRaw(effectiveLine, NBT_OUTPUT_SU, "");
+                String resolution = resolutionOf(legacyClass);
+                String modernBlockId = "gt6modern:machine/" + family + '/' + legacyId
+                    + (dynamicId ? '-' + (index + 1) : "");
+                String recipeMapId = recipeMap.isEmpty() ? "" : "gt6modern:recipe_map/" + recipeMap.toLowerCase(Locale.ROOT);
 
-            result.add(new MachineInfo(
-                modernBlockId, family, legacyClass, legacyId, creativeTabId,
-                localisedName, categoryName, materialExpression, materialId,
-                texture, recipeMap, recipeMapId,
-                energyAccepted, energyEmitted, energyAcceptedSides,
-                input, output, capacity, efficiency,
-                invSideIn, invSideOut, invSideAutoIn, invSideAutoOut,
-                tankSideIn, tankSideOut, tankSideAutoIn, tankSideAutoOut,
-                tankCapacity, parallel, parallelDuration, hidden,
-                hardness, resistance, fuelmap, designs, flammability, outputSu,
-                resolution, LEGACY_LOADER, index + 1
-            ));
+                result.add(new MachineInfo(
+                    modernBlockId, family, legacyClass, legacyId, creativeTabId,
+                    localisedName, categoryName, materialExpression, materialId,
+                    texture, recipeMap, recipeMapId,
+                    energyAccepted, energyEmitted, energyAcceptedSides,
+                    input, output, capacity, efficiency,
+                    invSideIn, invSideOut, invSideAutoIn, invSideAutoOut,
+                    tankSideIn, tankSideOut, tankSideAutoIn, tankSideAutoOut,
+                    tankCapacity, parallel, parallelDuration, hidden,
+                    hardness, resistance, fuelmap, designs, flammability, outputSu,
+                    resolution, LEGACY_LOADER, index + 1
+                ));
+            }
         }
         Map<String, Integer> idCounts = new java.util.HashMap<>();
         for (MachineInfo machine : result) {
@@ -330,6 +381,61 @@ public final class LegacyMachineCatalogGenerator {
             }
         }
         return List.copyOf(disambiguated);
+    }
+
+    /**
+     * Resolves the pinned loop-expansion table (issue #354) against the pinned Loader
+     * source. Returns a map from 0-based body-line index to the loop context. Fails
+     * loudly when a pinned loop header has drifted, so a legacy-reference repin can
+     * never silently drop the expanded identities.
+     */
+    private static Map<Integer, LoopExpansion> pinnedLoopBodies(List<String> lines) {
+        Map<Integer, LoopExpansion> result = new java.util.HashMap<>();
+        for (int index = 0; index < lines.size(); index++) {
+            String expectedClass = PINNED_LOOP_EXPANSIONS.get(index + 1);
+            if (expectedClass == null) continue;
+            Matcher header = LOOP_HEADER.matcher(lines.get(index));
+            if (!header.find()) {
+                throw new IllegalArgumentException(
+                    "Pinned expansion loop drifted at Loader line " + (index + 1)
+                        + ": expected 'for (int i = 0; i < N; i++) {', found: "
+                        + lines.get(index).trim()
+                );
+            }
+            int depth = 0;
+            int close = -1;
+            for (int scan = index; scan < lines.size() && close < 0; scan++) {
+                String scanned = lines.get(scan);
+                for (int cursor = 0; cursor < scanned.length(); cursor++) {
+                    char value = scanned.charAt(cursor);
+                    if (value == '{') depth++;
+                    else if (value == '}') depth--;
+                }
+                if (scan > index && depth <= 0) close = scan;
+            }
+            if (close < 0) {
+                throw new IllegalArgumentException(
+                    "Pinned expansion loop at Loader line " + (index + 1) + " is unterminated"
+                );
+            }
+            StringBuilder body = new StringBuilder();
+            for (int bodyIndex = index + 1; bodyIndex < close; bodyIndex++) {
+                body.append(lines.get(bodyIndex)).append('\n');
+            }
+            if (!body.toString().contains(expectedClass)) {
+                throw new IllegalArgumentException(
+                    "Pinned expansion loop at Loader line " + (index + 1)
+                        + " no longer registers " + expectedClass
+                );
+            }
+            for (int bodyIndex = index + 1; bodyIndex < close; bodyIndex++) {
+                result.put(bodyIndex, new LoopExpansion(
+                    header.group(1), Integer.parseInt(header.group(2)),
+                    Integer.parseInt(header.group(3))
+                ));
+            }
+        }
+        return result;
     }
 
     /** Maps a legacy machine class to its modern behavior family. */
@@ -572,6 +678,14 @@ public final class LegacyMachineCatalogGenerator {
     private static IdParse parseId(String value, int sourceLine) {
         String cleaned = value.replace(" ", "").replace("_", "");
         if (cleaned.matches("[0-9]+")) return new IdParse(Integer.parseInt(cleaned), false);
+        Matcher sum = NUMERIC_SUM.matcher(cleaned);
+        if (sum.matches()) return new IdParse(
+            Integer.parseInt(sum.group(1)) + Integer.parseInt(sum.group(2)), false
+        );
+        Matcher difference = NUMERIC_DIFFERENCE.matcher(cleaned);
+        if (difference.matches()) return new IdParse(
+            Integer.parseInt(difference.group(1)) - Integer.parseInt(difference.group(2)), false
+        );
         Matcher baseFirst = Pattern.compile("(\\d+)\\+[A-Za-z_]+").matcher(cleaned);
         if (baseFirst.matches()) return new IdParse(Integer.parseInt(baseFirst.group(1)), true);
         Matcher baseLast = Pattern.compile("[A-Za-z_]+\\+(\\d+)").matcher(cleaned);
@@ -800,7 +914,10 @@ public final class LegacyMachineCatalogGenerator {
         Map<Integer, MachineInfo> byLine = new java.util.HashMap<>();
         Map<String, MachineInfo> byClass = new java.util.HashMap<>();
         for (MachineInfo machine : machines) {
-            byLine.put(machine.sourceLine(), machine);
+            // First row per source line wins: for the issue #354 unrolled loops the
+            // representative (iteration 0) row keeps representing the registration,
+            // exactly as before the unrolling.
+            byLine.putIfAbsent(machine.sourceLine(), machine);
             byClass.putIfAbsent(machine.legacyClass(), machine);
         }
         JsonArray entries = new JsonArray();

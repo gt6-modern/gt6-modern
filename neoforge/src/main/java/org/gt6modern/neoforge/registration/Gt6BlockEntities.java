@@ -6,6 +6,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -134,6 +135,24 @@ public final class Gt6BlockEntities {
             org.gt6modern.neoforge.machine.ToolCoinBlockEntity::new,
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof org.gt6modern.neoforge.machine.ToolCoinBlock).toList()), null
+        ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.BatteryBoxBlockEntity>> BATTERY_BOX =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("battery_box", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.BatteryBoxBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.BatteryBoxBlock).toList()), null
+        ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.EnergyConverterBlockEntity>> ENERGY_CONVERTER =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("energy_converter", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.EnergyConverterBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock).toList()), null
+        ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity>> PASSIVE_BATTERY =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("passive_battery", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.PassiveBatteryBlock).toList()), null
         ));
     public static final Supplier<BlockEntityType<ToolSmelteryBlockEntity>> TOOL_SMELTERY =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("tool_smeltery", () -> new BlockEntityType<>(
@@ -287,32 +306,49 @@ public final class Gt6BlockEntities {
             org.gt6modern.neoforge.block.BumblelyzerBlockEntity::new,
             Set.copyOf(Gt6Blocks.BUMBLELYZERS.stream().map(Supplier::get).toList()), null));
 
-    private static final Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
+    private static final Map<MachineFamily, Supplier<BlockEntityType<BlockEntity>>>
         FAMILY_TYPES = registerFamilyTypes();
 
-    public static BlockEntityType<MachineBlockEntity> familyType(MachineFamily family) {
-        Supplier<BlockEntityType<MachineBlockEntity>> supplier = FAMILY_TYPES.get(family);
+    public static BlockEntityType<BlockEntity> familyType(MachineFamily family) {
+        Supplier<BlockEntityType<BlockEntity>> supplier = FAMILY_TYPES.get(family);
         return supplier == null ? null : supplier.get();
     }
 
-    private static Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>>
+    private static Map<MachineFamily, Supplier<BlockEntityType<BlockEntity>>>
         registerFamilyTypes() {
-        Map<MachineFamily, Supplier<BlockEntityType<MachineBlockEntity>>> result =
+        Map<MachineFamily, Supplier<BlockEntityType<BlockEntity>>> result =
             new java.util.LinkedHashMap<>();
         for (MachineFamily family : MachineFamily.values()) {
             java.util.List<net.minecraft.resources.ResourceLocation> ids =
                 Gt6Blocks.machineBlockIdsByFamily().get(family);
             if (ids == null || ids.isEmpty()) continue;
             String path = "machine_" + family.name().toLowerCase(java.util.Locale.ROOT);
-            Supplier<BlockEntityType<MachineBlockEntity>> type = Gt6Registries.BLOCK_ENTITY_TYPES
+            Supplier<BlockEntityType<BlockEntity>> type = Gt6Registries.BLOCK_ENTITY_TYPES
                 .register(path, () -> new BlockEntityType<>(
-                    MachineBlockEntity::new,
+                    Gt6BlockEntities::machineFactory,
                     familyBlocks(ids),
                     null
                 ));
             result.put(family, type);
         }
         return java.util.Collections.unmodifiableMap(result);
+    }
+
+    private static net.minecraft.world.level.block.entity.BlockEntity machineFactory(
+        net.minecraft.core.BlockPos pos,
+        net.minecraft.world.level.block.state.BlockState state
+    ) {
+        Block block = state.getBlock();
+        if (block instanceof org.gt6modern.neoforge.machine.BatteryBoxBlock) {
+            return new org.gt6modern.neoforge.machine.BatteryBoxBlockEntity(pos, state);
+        }
+        if (block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock) {
+            return new org.gt6modern.neoforge.machine.EnergyConverterBlockEntity(pos, state);
+        }
+        if (block instanceof org.gt6modern.neoforge.machine.PassiveBatteryBlock) {
+            return new org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity(pos, state);
+        }
+        return new MachineBlockEntity(pos, state);
     }
 
     private static Set<Block> familyBlocks(

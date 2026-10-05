@@ -217,7 +217,9 @@ public final class UniversalProcessingRecipeManager {
             var outputs = legacy.outputs().stream().map(output -> adapter.toRecipeInput(
                 adapter.toMinecraftOutput(output), registries).orElseThrow()).toList();
             combined.add(new UniversalProcessingRecipe(legacy.id(), legacy.recipeMapId(), inputs,
-                outputs, legacy.outputChances(), legacy.fluidInputs(), legacy.fluidOutputs(),
+                outputs, java.util.stream.IntStream.range(0, legacy.outputs().size())
+                    .map(legacy::outputChanceBasisPoints).boxed().toList(),
+                legacy.fluidInputs(), legacy.fluidOutputs(),
                 legacy.durationTicks(), legacy.energy(), legacy.specialValue(), legacy.flags()));
         }
         for (var legacy : fluids) {

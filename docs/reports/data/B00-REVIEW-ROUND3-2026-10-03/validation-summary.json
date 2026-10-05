@@ -1,0 +1,248 @@
+{
+  "source_commit": "ba6b7f40d66713cd46657f607158f3e566ffe2b4",
+  "source_tree": "5070b9a234584752bb85d2df660926f63cbe2a98",
+  "base_commit": "e2219a7b90ba413eae1839ba1aef14f1917615e4",
+  "command": "./gradlew test build --no-daemon --console=plain",
+  "build_result": "PASS",
+  "tests": {
+    "tests": 2892,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "modules": {
+    "core": {
+      "tests": 1504,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "neoforge": {
+      "tests": 1062,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/migration": {
+      "tests": 323,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "tools/localization": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "python_gate_tests": {
+    "tests": 53,
+    "result": "PASS"
+  },
+  "source_files": [
+    {
+      "path": "core/src/main/java/org/gt6modern/core/recipe/RecipeItemSelector.java",
+      "sha": "e07af02be8e527cba8312cba968c7cdf79d5ef1e",
+      "bytes": 4736
+    },
+    {
+      "path": "core/src/test/java/org/gt6modern/core/recipe/UniversalCatalogMaterialTest.java",
+      "sha": "40cfc0f649a71ec78c9ba07083af10dadf9cb847",
+      "bytes": 5675
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/attachment/PolicyGatedFluidHandler.java",
+      "sha": "3af2ae43597ff226de8796f5abdfda002e54e858",
+      "bytes": 2995
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java",
+      "sha": "7e041f3632a26091b25da268365282440bfcd555",
+      "bytes": 19257
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlock.java",
+      "sha": "860abc8c42b5939ea9f8c64c3a3b4af248ab2e6c",
+      "bytes": 6950
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyConverterBlock.java",
+      "sha": "ea6e9ceca4a8bef1fab8cd5ba0cb800aa04d331d",
+      "bytes": 6233
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverRemovalGameTests.java",
+      "sha": "b0136bb0d0449a6fa64383c543e6c6e993d57b57",
+      "bytes": 16238
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlock.java",
+      "sha": "870a9d9baaaaf372fc24e3db2351f438359fa37f",
+      "bytes": 19176
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/machine/PortalCoverGameTests.java",
+      "sha": "857569b2df835eecd60e068525b4f9e8215c0fbb",
+      "bytes": 29735
+    },
+    {
+      "path": "neoforge/src/main/java/org/gt6modern/neoforge/recipe/ItemStackRecipeAdapter.java",
+      "sha": "92131bd85ddc2261141e541062006b47a170f251",
+      "bytes": 11858
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/attachment/PolicyGatedFluidHandlerTest.java",
+      "sha": "7780ce03310de9a7df474fb67362315f38d73a31",
+      "bytes": 15498
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/recipe/CatalogFormRecipeAdapterTest.java",
+      "sha": "04afbc5648bc2c4da72b43ac613aa1e81ea27d55",
+      "bytes": 6724
+    },
+    {
+      "path": "neoforge/src/test/java/org/gt6modern/neoforge/recipe/MaterialRecipeAdapterTestSupport.java",
+      "sha": "fb1aea3487d6fd966d0387c7a3e1d8a1a867be25",
+      "bytes": 4819
+    }
+  ],
+  "jar": {
+    "path": "neoforge/build/libs/gt6modern-neoforge-0.0.1-dev.jar",
+    "bytes": 36857812,
+    "sha256": "84c8d97bda1bcbef275c3138113d8b1eaeeafd7688123f4e4dc1d0a0587fde6f"
+  },
+  "native_captures": {
+    "finalA": {
+      "captured_at": "2026-10-03T16:31:23Z",
+      "command": [
+        "/workspace/shared/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/shared/b00-review-round3/run3"
+      ],
+      "duration_seconds": 270.671,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "ba6b7f40d66713cd46657f607158f3e566ffe2b4",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/shared/b00-review-round3/run3",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 497,
+      "required_failures": 12,
+      "java_tool_options_append": "-Xmx4g",
+      "runner_timeout_seconds": 600
+    },
+    "finalB": {
+      "captured_at": "2026-10-03T16:38:02Z",
+      "command": [
+        "/workspace/shared/gt6-b00-repo/gradlew",
+        ":neoforge:runGameTest",
+        "--no-daemon",
+        "--console=plain",
+        "-Pgt6GameTestReportDir=/workspace/shared/b00-review-round3/run4"
+      ],
+      "duration_seconds": 270.012,
+      "errors": [],
+      "exit_code": 1,
+      "git_revision": "ba6b7f40d66713cd46657f607158f3e566ffe2b4",
+      "kind": "gametest-summary",
+      "report_dir": "/workspace/shared/b00-review-round3/run4",
+      "schema_version": 1,
+      "status": "complete",
+      "timed_out": false,
+      "test_count": 497,
+      "required_failures": 12,
+      "java_tool_options_append": "-Xmx4g",
+      "runner_timeout_seconds": 600
+    }
+  },
+  "invalid_attempts": {
+    "1": {
+      "status": "invalid",
+      "exit_code": -9,
+      "timed_out": true,
+      "duration_seconds": 600.11,
+      "error_count": 4,
+      "primary_errors": [
+        "run timed out after 600.11s (child group killed)",
+        "missing completion marker (native reporter finish() not confirmed)",
+        "missing native results.xml"
+      ],
+      "native_xml_test_count": 0,
+      "source_commit": "ba6b7f40d66713cd46657f607158f3e566ffe2b4",
+      "raw_summary": "invalid1/summary.json"
+    },
+    "2": {
+      "status": "invalid",
+      "exit_code": -9,
+      "timed_out": true,
+      "duration_seconds": 600.11,
+      "error_count": 4,
+      "primary_errors": [
+        "run timed out after 600.11s (child group killed)",
+        "missing completion marker (native reporter finish() not confirmed)",
+        "missing native results.xml"
+      ],
+      "native_xml_test_count": 0,
+      "source_commit": "ba6b7f40d66713cd46657f607158f3e566ffe2b4",
+      "raw_summary": "invalid2/summary.json"
+    }
+  },
+  "heap_recovery": {
+    "default_max_heap_bytes": 2613051392,
+    "dump_heap_total_kib": 2551808,
+    "dump_heap_used_kib": 2503714,
+    "recorded_frame": "UniversalProcessingRecipeJson.encode:195 -> UniversalProcessingRecipeManager.normalizeShared/build -> NativeReloadLifecycleGameTests:58",
+    "tested_heap_option": "-Xmx4g",
+    "runtime_source_changed_for_recovery": false,
+    "diagnostic": "invalid2/thread-dump.txt"
+  },
+  "comparators": {
+    "compare-finalA-vs-prior.json": {
+      "actual": "/workspace/shared/b00-review-round3/run3/summary.json",
+      "added_passing": [
+        "batteryboxconservesinstalledcoversandcontentsonce",
+        "converterconservesinstalledcoversonce",
+        "genericmachineconservescoversandrespectsmanualremoval",
+        "portalcoverrelaysrealmixingbowldraingate"
+      ],
+      "baseline": "/workspace/shared/b00-review-round2/run4/summary.json",
+      "changed_failures": [],
+      "fixed_failures": [],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": true,
+      "required_changes": [],
+      "unexpected_failures": []
+    },
+    "compare-finalB-vs-finalA.json": {
+      "actual": "/workspace/shared/b00-review-round3/run4/summary.json",
+      "added_passing": [],
+      "baseline": "/workspace/shared/b00-review-round3/run3/summary.json",
+      "changed_failures": [
+        {
+          "actual_message": "(2174831, -60, -4343251) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=2",
+          "baseline_message": "(-8886996, -60, 2411868) Expected one D092/self-drop carrier for gt6modern:deepslate_small_almandine_ore, count=1",
+          "id": "everycatalogcarriercanbeminedwithoutlossorduplication"
+        }
+      ],
+      "fixed_failures": [],
+      "missing_baseline_ids": [],
+      "missing_failed_ids": [],
+      "ok": false,
+      "required_changes": [],
+      "unexpected_failures": []
+    }
+  },
+  "new_native_ids": [
+    "batteryboxconservesinstalledcoversandcontentsonce",
+    "converterconservesinstalledcoversonce",
+    "genericmachineconservescoversandrespectsmanualremoval",
+    "portalcoverrelaysrealmixingbowldraingate"
+  ],
+  "all_four_added_native_pass_both_final_captures": true
+}

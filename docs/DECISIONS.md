@@ -626,7 +626,7 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 
 **Verified as holding (pinned by `MaterialCatalogCrossCheckTest`).** `forms/ore ⇒ ore` (191/191) and `forms/gem ⇒ gem` (1/1). Two further candidates were measured and deliberately **not** pinned because they are tautological rather than data invariants: legacy-symbol round-tripping is guaranteed by the constructor (`putSymbol` throws `Ambiguous legacy material symbol`), and `supports(m,f) ⇒ m ∈ variants()` compares the same expression to itself.
 
-**Known divergences, recorded not fixed.** `registry ⊆ MaterialCatalog` does **not** hold, by design: three registry materials use modern chemical or element names while the catalog keeps the legacy identity — `calcium_carbonate` (catalog: `calcite`, see `CalciumSilicaMaterials:48-50`), `manganese_dioxide` (catalog: `manganese`), and `osmium` (catalog: `osmium_elemental`). Nothing currently records that mapping. Separately, `forms/dust` (3 of 229), `forms/ingot` (2 of 35) and the `forms/ore_processing` tag (28 of 28 — the tag does not denote a single same-named form path, this slice's own reading was wrong) were measured as unsupported; they are **not** asserted, not allow-listed, and not fixed here, because changing catalog content is a content decision outside a cross-check slice. They are tracked in a follow-up issue.
+**Known divergences and B00 reconciliation (2026-10-03 candidate).** `registry ⊆ MaterialCatalog` does not hold as literal IDs: explicit runtime-to-catalog aliases now record `calcium_carbonate` → `calcite`, `manganese_dioxide` → `pyrolusite`, and `osmium` → `osmium_elemental`. The earlier `manganese_dioxide` → `manganese` example was incorrect: pinned `MT.java` identifies MnO2 as Pyrolusite, separately from elemental Mn. `CatalogMaterialBindings` and the platform provider/resolver use these directional aliases; startup validates the actual starter forms against catalog support or a named registered provider. This does not force the complete catalogs to equal the starter registry. Special vanilla providers retain their actual shapes, including blaze powder as tiny dust, and adapter round trips preserve concrete item identity. See the B00 restoration report and tests for candidate evidence.
 
 **Links.** Issue #283; slice spec `docs/reports/P12-E02-S7-CATALOG-CROSSCHECK-2026-09-30.md`; branch `agent/captain/e02-catalog-crosscheck`.
 
@@ -744,3 +744,50 @@ Acting on that, `MultiblockMachineStructures` moved from `neoforge.machine` to `
 **Result of the permitted subset.** Eleven classes moved to `org.gt6modern.neoforge.gametest` with a diff containing **only** `package` and `import` lines (zero content lines); holder count 206 → 206 with in-package 184 → 195, exceptions 22 → 11. Acceptance was the same-idiom before/after `runGameTest` comparison rather than green, because main already carries known-red gametests: the **test count stayed 456 → 456** (nothing lost), the only failure-set difference was one test turning green, and no failure was added. That run also showed the known-red set is itself unstable between runs (16 then 15, against a reported 13–14), which is evidence for issue #325 and was deliberately not encoded into any baseline here.
 
 **Links.** Issue #295; slice spec `docs/reports/P12-E02-S12-GAMETEST-SOURCESET-2026-10-01.md`; issue #325 (known-red set and CI gate, untouched).
+
+### D164 — P12-G08 scope rulings (owner, 2026-10-01): PHASE_13 data retention with conditional disable, chest-replacement parity, full drop-overwrite parity behind a kill switch, full-fidelity entities
+
+**Context.** The P12-G08 S1 audit (`docs/reports/P12-G08-S1-AUDIT-2026-10-01.md` §7) surfaced six scope decisions gating slices S3–S8. The owner ruled on four on 2026-10-01; D-3 (DungeonGT generation scope) and D-5 (key/coin-pile domain ownership) remain open and gate S7/S8.
+
+**Decisions.**
+1. **PHASE_13 loot entries (D-6):** data retention with conditional disable — generated loot data keeps the full legacy content set including external-mod entries; they are guarded at load time by mod presence and skipped. Generation never strips them, consistent with D072 bookkeeping.
+2. **Chest replacement semantics (D-4):** keep the legacy semantics — at worldgen, vanilla structure chests are replaced by the GT6 waxed trap chest carrying `gt.dungeonloot` NBT, 1:1 parity of appearance and trap interaction.
+3. **Mob drop overwrite range (D-2):** full port of `Override_Drops` (781 lines) including vanilla mob drop replacement (iron ingot → material parts), default-enabled with a data-driven kill switch.
+4. **Entity fidelity (D-1):** full fidelity — three custom EntityTypes (material arrow, potion arrow, prefix falling block) with client renderers; material damage and NBT restoration semantics intact.
+
+**Links.** P12-G08 S1 audit report §7; slices S3–S6 unblocked and sequenced; S7/S8 gated on D-3/D-5.
+
+### D165 — Issue #355 fingerprint contract (owner, 2026-10-01): hashes are computed over the pinned git blob, not the working-tree checkout
+
+**Context.** Issue #355: three migration-tools generators hash legacy text files as raw working-tree bytes and record the result in committed ledgers. The committed `legacy-inventory.json` pins CRLF workspace bytes for the measured site (pinned-blob SHA 0 rows vs workspace-CRLF SHA 64 rows), and on an LF checkout the `require` gates fail outright. The full-impact measurement across all three named sites is in progress by the impact audit; its numbers land with the implementation PR.
+
+**Decision.** Adopt the pinned Git blob-content byte basis (hash the content bytes returned by `git show <pinned-commit>:<path>`, not the Git object header) for all three production sites (HandlerRecipeAuditGenerator, LegacyInventoryGenerator, LegacyLocalizationImporter), matching the contract already chosen for #205-F1. The decisive arguments are basis consistency with #205-F1 and cross-checkout reproducibility; a LF-normalization basis was rejected because the upstream GT6 blobs are themselves predominantly CRLF-stored, which would add a third coexisting hash basis. The affected ledgers are regenerated once, with the diff fully explained in the implementation PR; the gates must pass identically on LF and CRLF checkouts; weakening or skipping the comparison gates is not an acceptable remedy.
+
+**Links.** Issue #355 (impact audit + implementation PR); #205-F1; D160 (five SHA-256 input contracts).
+
+### D166 — P12-G08 scope rulings II (owner, 2026-10-01): DungeonGT proceeds skeleton-first with three representative rooms; keys and coin piles stay in G08
+
+**Context.** The remaining two decisions from the P12-G08 S1 audit (§7, D-3 and D-5), gating slices S7/S8. The first four rulings are D164.
+
+**Decisions.**
+1. **D-3 DungeonGT generation scope:** skeleton first — the structure frame (Entrance/Barracks/Corridor×3/Pillar/DoorPiston, ≈2,000 legacy lines of layout logic) plus three representative rooms (Storage/FarmCrop/Workshop) validate the framework in S7; the remaining owned rooms (MiningBedrock/LibraryNormal/FarmMobs/FarmFish), the PortalNether/PortalEnd dead-ends, the placeable coin-pile TE and the loot-table integration close in S8. PHASE_13 rooms (PortalTwilight/Aether/Myst, LibraryThaumcraft/Mystcraft) stay out, but their TagData switches keep their data shape (consistent with D-6 in D164).
+2. **D-5 key/coin-pile domain ownership:** both stay in G08 — the keys (KEYS_CHEAP five materials; door NBT locks shared with the drop overwrites) land with the S7 door half, the placeable coin-pile TE (id 32700) with S8.
+
+**Links.** P12-G08 S1 audit report §7; D164 (first four rulings); slices S2–S8 sequenced on the rolling branch.
+
+
+B00 restoration note (2026-10-03): D164–D166 above are restored prior owner decisions, not new scope expansion. D165 clarifies the implemented SHA-256 input: pinned blob content bytes without the Git object header. Under the current delivery plan, remaining bee work belongs to B06 and exploration/DungeonGT work to B09. The candidate preserves existing G08 code; these historical rulings do not declare those packages complete.
+
+
+B00 review implementation clarification (2026-10-03): the three dedicated energy payloads use schema version 1 and actual namespaced catalog ids; their previously unversioned dedicated payload is an explicit v0 input. Earlier modern generic machine schema 1/2 migrates only matching packet-family charge and validated cover state, then saves under the dedicated BE id. A failed persisted Power Cell load never restores the fresh-item full-charge default. This is not 1.7.10 save compatibility. Passive cells keep the pinned legacy no-cover contract. Dedicated endpoint resources follow the actual six-facing block properties; unrelated active-overlay work is not added. D165 now pairs pinned digest bytes with the same pinned parsing/enumeration source. See [review-fix report](reports/B00-CODEX-REVIEW-FIXES-2026-10-03.md).
+
+B00 second-review clarification (2026-10-03): `BATTERY_ENERGY` is charge data, not authority to exchange an energy family. The actual registered passive-cell item supplies immutable family/voltage/capacity and Power Cell directionality; legacy box admission remains family-only, while counts and transfers enforce single-item and voltage eligibility. Persisted foreign/component-only carriers remain recoverable but inert. Portal ITEM/FLUID host eligibility describes the runtime’s possible relay capability, not whether it is currently active or paired. No new schema or core dependency is introduced. See [second-review report](reports/B00-CODEX-REVIEW-ROUND2-2026-10-03.md).
+
+B00 battery conservation correction (2026-10-03): after restoring capability-only battery counts, a box with several empty compatible cells and only one packet buffered could offer one packet per cell, overspend and persist a negative buffer. `serverTick` now limits the requested count to `energy / output`, in addition to the existing mode/count limit. Pinned legacy has the same over-request pattern; this is a deliberate rejection of that bug under the no-duplication/persistence rules, not a change to supported energy families or tier behavior. The native regression checks the one-packet and full multi-packet cases.
+
+B00 third-review clarification (2026-10-03): block removal clears all installed attachments before returning their items through the existing manual-removal mapping, including dedicated energy endpoints and the restored generic machine host. Pinned legacy carries cover configuration inside the dropped host item’s NBT; this modern representation deliberately returns standalone cover items with reset configuration, matching current manual removal. No configured-host-item parity or new item schema is claimed. Untyped fluid drains are selected by the delegate’s simulation and constrained to the policy-approved typed resource on execution. Saved aliases normalize before catalog validation; CatalogMaterial accepts only the canonical ID or its exact existing registry alias, while Item/Tag selectors and raw component patches stay unchanged. See [third-review report](reports/B00-CODEX-REVIEW-ROUND3-2026-10-03.md).
+
+
+### B00 fourth-review shared material reads and cover-load atomicity (2026-10-03)
+
+The same PR now canonicalizes supported saved aliases at the shared generic-form semantic read boundary, while preserving raw components for serialization, placement/drop and exact selectors. Generic-machine cover payloads are fully staged before replacement; passive-cell artwork is world-aligned without changing six-way energy dispatch. These repair existing contracts rather than introducing a new schema or gameplay difference. Actual generated visual-family counts follow the39 unrotated passive blockstates. See [fourth-review evidence](reports/B00-CODEX-REVIEW-ROUND4-2026-10-03.md). The earlier configured-cover drop difference remains explicit.

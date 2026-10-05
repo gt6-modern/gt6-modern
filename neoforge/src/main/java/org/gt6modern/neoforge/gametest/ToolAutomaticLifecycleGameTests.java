@@ -25,6 +25,9 @@ public final class ToolAutomaticLifecycleGameTests {
     public void stoppedIgniterRejectsActualPacketsAndRetainsTheStateAcrossReload(GameTestHelper helper) {
         BlockPos pos = place(helper, 15011);
         var entity = helper.getLevel().getBlockEntity(pos);
+        if (entity == null) {
+            throw new GameTestAssertException("automatic tool block entity missing at " + pos);
+        }
         var saved = entity.saveWithoutMetadata(helper.getLevel().registryAccess());
         var data = saved.getCompound("gt6modern_auto_tool");
         data.putBoolean("stopped", true);
@@ -86,7 +89,11 @@ public final class ToolAutomaticLifecycleGameTests {
     }
 
     private static net.minecraft.nbt.CompoundTag saved(GameTestHelper helper, BlockPos pos) {
-        return helper.getLevel().getBlockEntity(pos).saveWithoutMetadata(helper.getLevel().registryAccess())
+        var blockEntity = helper.getLevel().getBlockEntity(pos);
+        if (blockEntity == null) {
+            throw new GameTestAssertException("automatic tool block entity missing at " + pos);
+        }
+        return blockEntity.saveWithoutMetadata(helper.getLevel().registryAccess())
             .getCompound("gt6modern_auto_tool");
     }
 
