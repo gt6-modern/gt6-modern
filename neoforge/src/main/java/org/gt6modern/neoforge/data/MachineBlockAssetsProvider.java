@@ -428,31 +428,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(17108, "largecrusher"), Map.entry(17109, "largeshredder"), Map.entry(17110, "implosioncompressor"),
         Map.entry(17111, "cryodistillationtower"), Map.entry(17112, "largeautoclave"), Map.entry(17113, "largefermenter"),
         Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab"),
-        // H03 S9 batch 4: flux_compat converters, CustomIcon authority in each class:
-        // heaters 11001-11005 (MultiTileEntityHeaterFlux, heaters/heat_flux),
-        // engines 11011-11015 (MultiTileEntityEngineFlux, engines/kinetic_flux - no
-        // overlay_active set, matching the S4 kinetic_electric precedent),
-        // motors 11021-11025 (MultiTileEntityMotorFlux, motors/rotation_flux, default rs set),
-        // magnets 11031-11035 (MultiTileEntityMagnetFlux, magnets/magnet_flux),
-        // lasers 11101-11105 (MultiTileEntityLaserFlux, lasers/laser_flux),
-        // dynamos 11111-11115 (MultiTileEntityDynamoFlux, dynamos/flux_rotation),
-        // coolers 11161-11165 (MultiTileEntityCoolerFlux, cooler/cryo_flux).
-        Map.entry(11001, "heat_flux"), Map.entry(11002, "heat_flux"), Map.entry(11003, "heat_flux"),
-        Map.entry(11004, "heat_flux"), Map.entry(11005, "heat_flux"),
-        Map.entry(11011, "kinetic_flux"), Map.entry(11012, "kinetic_flux"), Map.entry(11013, "kinetic_flux"),
-        Map.entry(11014, "kinetic_flux"), Map.entry(11015, "kinetic_flux"),
-        Map.entry(11021, "rotation_flux"), Map.entry(11022, "rotation_flux"), Map.entry(11023, "rotation_flux"),
-        Map.entry(11024, "rotation_flux"), Map.entry(11025, "rotation_flux"),
-        Map.entry(11031, "magnet_flux"), Map.entry(11032, "magnet_flux"), Map.entry(11033, "magnet_flux"),
-        Map.entry(11034, "magnet_flux"), Map.entry(11035, "magnet_flux"),
-        Map.entry(11101, "laser_flux"), Map.entry(11102, "laser_flux"), Map.entry(11103, "laser_flux"),
-        Map.entry(11104, "laser_flux"), Map.entry(11105, "laser_flux"),
-        Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
-        Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
-        Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
-        Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux"),
-        // H03 S9 batch 5: dynamite 32104/32712/32713.
-        Map.entry(32104, "dynamite"), Map.entry(32712, "dynamite"), Map.entry(32713, "dynamite")
+        // H03 S9 batch 4/5 flux_compat converters and dynamite are NOT listed here: each
+        // class registers its icons through Textures.BlockIcons.CustomIcon("machines/..."),
+        // so the per-class directory is the authority and the rows live in S4_TEXTURES
+        // (heaters/heat_flux, cooler/cryo_flux, dynamos/flux_rotation, magnets/magnet_flux,
+        // lasers/laser_flux, engines/kinetic_flux, motors/rotation_flux, tools/dynamite).
+        // Their legacy dirs do not carry the basic-machine bottom/top/left/right faces, so
+        // the basicMachineJson shape would not resolve either.
     );
 
     /**
@@ -1510,7 +1492,30 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(10111, "electric_rotation"), Map.entry(10112, "electric_rotation"), Map.entry(10113, "electric_rotation"),
         Map.entry(10114, "electric_rotation"), Map.entry(10115, "electric_rotation"),
         Map.entry(10161, "cryo_electric"), Map.entry(10162, "cryo_electric"), Map.entry(10163, "cryo_electric"),
-        Map.entry(10164, "cryo_electric"), Map.entry(10165, "cryo_electric")
+        Map.entry(10164, "cryo_electric"), Map.entry(10165, "cryo_electric"),
+        // H03 S9 batch 4/5 flux_compat converters and dynamite. These register their icons
+        // through Textures.BlockIcons.CustomIcon, so (like the *_electric rows above) the
+        // per-class directory is the authority and they must NOT go through the
+        // basicmachines/ basicMachineJson shape: their legacy dirs hold front/back/side only.
+        // Families (S4_FAMILIES): heat_flux heaters/heat_flux, cryo_flux cooler/cryo_flux,
+        // flux_rotation dynamos/flux_rotation, magnet_flux magnets/magnet_flux,
+        // laser_flux lasers/laser_flux, kinetic_flux engines/kinetic_flux,
+        // rotation_flux motors/rotation_flux, dynamite tools/dynamite.
+        Map.entry(11001, "heat_flux"), Map.entry(11002, "heat_flux"), Map.entry(11003, "heat_flux"),
+        Map.entry(11004, "heat_flux"), Map.entry(11005, "heat_flux"),
+        Map.entry(11011, "kinetic_flux"), Map.entry(11012, "kinetic_flux"), Map.entry(11013, "kinetic_flux"),
+        Map.entry(11014, "kinetic_flux"), Map.entry(11015, "kinetic_flux"),
+        Map.entry(11021, "rotation_flux"), Map.entry(11022, "rotation_flux"), Map.entry(11023, "rotation_flux"),
+        Map.entry(11024, "rotation_flux"), Map.entry(11025, "rotation_flux"),
+        Map.entry(11031, "magnet_flux"), Map.entry(11032, "magnet_flux"), Map.entry(11033, "magnet_flux"),
+        Map.entry(11034, "magnet_flux"), Map.entry(11035, "magnet_flux"),
+        Map.entry(11101, "laser_flux"), Map.entry(11102, "laser_flux"), Map.entry(11103, "laser_flux"),
+        Map.entry(11104, "laser_flux"), Map.entry(11105, "laser_flux"),
+        Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
+        Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
+        Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
+        Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux"),
+        Map.entry(32104, "dynamite"), Map.entry(32712, "dynamite"), Map.entry(32713, "dynamite")
     );
 
     /** Legacy catalog id tail of a machine id path, or null when not numeric. */
