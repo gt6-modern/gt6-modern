@@ -89,17 +89,28 @@ class ResourcePathLowercaseTest {
      * Resolves the repository root. The build already hands the absolute root to
      * every NeoForge test as {@value #REPO_ROOT_PROPERTY} (see
      * {@code neoforge/build.gradle}), which is the convention the other
-     * resource-reading tests use, so prefer it and fail closed if it is wrong.
-     * When the property is absent (an IDE run outside Gradle), fall back to
-     * walking up from the working directory; the walk-up result is accepted only
-     * when it really looks like this repository, so a shadow directory holding
+     * resource-reading tests use, so prefer it and fail closed if it is set but
+     * wrong: a set-but-blank or unreadable value is treated as an error, not as
+     * "unset", so a CI that exports an empty variable cannot silently fall back.
+     * Only a genuinely absent property (an IDE run outside Gradle) falls back to
+     * walking up from the working directory, and that result is accepted only
+     * when it also holds a declared resource root, so a shadow directory with
      * bare {@code core}/ + {@code neoforge}/ directories cannot be mistaken for
      * the root while the declared roots are missing from it.
      */
     private static Path repoRoot() {
         String provided = System.getProperty(REPO_ROOT_PROPERTY);
-        if (provided != null && !provided.isBlank()) {
-            Path root = Path.of(provided).toAbsolutePath();
+        if (provided != null) {
+            if (provided.isBlank()) {
+                throw new IllegalStateException(REPO_ROOT_PROPERTY + " is set but blank");
+            }
+            Path root;
+            try {
+                root = Path.of(provided).toAbsolutePath();
+            } catch (java.nio.file.InvalidPathException exception) {
+                throw new IllegalStateException(
+                    REPO_ROOT_PROPERTY + " is not a usable path: " + provided, exception);
+            }
             if (!isRepositoryRoot(root)) {
                 throw new IllegalStateException(
                     REPO_ROOT_PROPERTY + " does not point at the repository root: " + provided);

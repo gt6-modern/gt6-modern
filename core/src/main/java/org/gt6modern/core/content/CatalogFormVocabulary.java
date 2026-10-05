@@ -13,9 +13,12 @@ import org.gt6modern.core.form.MaterialFormRegistry;
  * <p>These constants and the switches below are the registry-dialect to catalog
  * alias table for form paths. Like every other resource path, the catalog side
  * must be lowercase {@code snake_case} and must name a form that really exists
- * in {@code form-item-block-catalog.tsv} (the form vocabulary authority); an
- * alias whose target is absent silently resolves to nothing. See AGENTS.md
- * "Resource paths and form names".
+ * in {@code form-item-block-catalog.tsv} (the form vocabulary authority): an
+ * alias pointing at an absent catalog form resolves to nothing for callers that
+ * do not validate it. {@link #requireCatalogCoversRegistryForms} is the startup
+ * check that turns that silent miss into a failure on the registration path;
+ * every other consumer of {@link #catalogPath} must be assumed unchecked. See
+ * AGENTS.md "Resource paths and form names".
  */
 public final class CatalogFormVocabulary {
     public static final String SMALL_DUST = "small_dust";
