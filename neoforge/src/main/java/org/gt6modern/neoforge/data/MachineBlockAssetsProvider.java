@@ -427,7 +427,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(17105, "largecoagulator"), Map.entry(17106, "largeoven"), Map.entry(17107, "largesluice"),
         Map.entry(17108, "largecrusher"), Map.entry(17109, "largeshredder"), Map.entry(17110, "implosioncompressor"),
         Map.entry(17111, "cryodistillationtower"), Map.entry(17112, "largeautoclave"), Map.entry(17113, "largefermenter"),
-        Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab"),
+        Map.entry(17114, "largesqueezer"), Map.entry(17198, "fusionreactor"), Map.entry(17199, "largemassfab")
         // H03 S9 batch 4/5 flux_compat converters and dynamite are NOT listed here: each
         // class registers its icons through Textures.BlockIcons.CustomIcon("machines/..."),
         // so the per-class directory is the authority and the rows live in S4_TEXTURES
