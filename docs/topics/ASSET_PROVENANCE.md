@@ -2541,7 +2541,7 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
 
 ### P12-H03 S9 batch 5: placeable textures (2026-09-17)
 
-Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). CustomIcon authority per class; 111 PNGs imported bytes-unchanged (animated dynamite overlay_active front keeps its legacy .mcmeta). Covered (74 placeable rows off the iron_block placeholder): fluid taps 32080/32728-32731 (tools/tap), funnels 32081/32723-32727 (tools/funnel), nozzles 32079/32746-32750 (tools/nozzle), cap nozzles 32058-32062/32082 (tools/capnozzle), ropes 32011-32014/32108/32112 (tools/rope colored), crank 32111 (tools/crank; frontspin animation not ported), bathing pots 32707/32708/32720/32721 (tools/bathing_pot(_wood), table variants use tableside/tablebottom; inner insides pass not ported), plant pot 32065 (machines/plantpot), dust funnel 32704 (tools/dust_funnel; hole face not referenced by the cube shell), displays 32084/32085/32086/32103 (machines/placeables/{ingot,plate,plateGem,scrap} top/sides), bush 32759 (plants/bush colored/bush; berry render passes not ported), CFoam 32765 (iconsets CFOAM_HARDENED; fresh/owned variants not ported), coin 32700 (iconsets COIN_TOP/SIDE/BOTTOM cube bottom/top/sides; per-material tint not ported), fluid spring 32763 (iconsets FLUID_SPRING; fluid overlay pass not ported), Greg-O-Lantern 32758 (iconsets GREG_O_LANTERN on all faces; legacy copies vanilla lit_pumpkin onto the non-front faces), certificate 32764 (certificate/BACK; silver/gold front variants not ported), dynamite 32104/32712/32713 (tools/dynamite, lit state swaps to colored_active via the facing x machine_state channel), extenders 30000/30001/30002/30255 (machines/extenders/{inv,tank,inv_tank,universal}), bridges 30500-30502/30755 (machines/extenders/bridge_* side sets). Material-tinted rows on the D136 placeholder (12): scaffold 8400192, panels 32252/32352/32452/32468/32484/32500, sticks 32756/32073, rocks 32757/32074, sandwich 32105. Deferred on purpose (keep placeholder, 40): pipe crossings 1850-1899 (legacy renders the crossing pipes themselves, transport visuals batch) and the advanced button 32711 (dynamic button type/index texture selection). Already covered by dedicated providers (4): tree holes 32760-32762 and sap bag 32736. Visual inspection: tap side, dynamite front - machine surfaces only, no logo. Total S9 batch 5: 74 rows off the iron_block placeholder, 12 to the material placeholder, 4 dedicated, 40 deferred.
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). CustomIcon authority per class; 111 PNGs imported bytes-unchanged (animated dynamite overlay_active front keeps its legacy .mcmeta). Covered (74 placeable rows off the iron_block placeholder): fluid taps 32080/32728-32731 (tools/tap), funnels 32081/32723-32727 (tools/funnel), nozzles 32079/32746-32750 (tools/nozzle), cap nozzles 32058-32062/32082 (tools/capnozzle), ropes 32011-32014/32108/32112 (tools/rope colored), crank 32111 (tools/crank; frontspin animation not ported), bathing pots 32707/32708/32720/32721 (tools/bathing_pot(_wood), table variants use tableside/tablebottom; inner insides pass not ported), plant pot 32065 (machines/plantpot), dust funnel 32704 (tools/dust_funnel; hole face not referenced by the cube shell), displays 32084/32085/32086/32103 (machines/placeables/{ingot,plate,plateGem,scrap} top/sides), bush 32759 (plants/bush colored/bush; berry render passes not ported), CFoam 32765 (iconsets CFOAM_HARDENED; fresh/owned variants not ported), coin 32700 (iconsets COIN_TOP/SIDE/BOTTOM cube bottom/top/sides; per-material tint not ported), fluid spring 32763 (iconsets FLUID_SPRING; fluid overlay pass not ported), Greg-O-Lantern 32758 (iconsets GREG_O_LANTERN on all faces; legacy copies vanilla lit_pumpkin onto the non-front faces), certificate 32764 (certificate/BACK; silver/gold front variants not ported), dynamite 32104/32712/32713 (tools/dynamite, lit state swaps to colored_active via the facing x machine_state channel), extenders 30000/30001/30002/30255 (machines/extenders/{inv,tank,inv_tank,universal}), bridges 30500-30502/30755 (machines/extenders/bridge_* side sets). **Correction (issue #377): contrary to the sentence above, those nine extender/bridge directories and machines/endergarbage/bin were NOT imported with this batch - the PNGs were absent from the tree and from the P12-H02 SHA ledger, so the model rows for 30000/30001/30002/30255, 30500-30502/30755 and 32709 resolved to nothing and rendered as missing textures. They are imported and registered per file under "S9 extenders and endergarbage bin (issue #377)" below; the "111 PNGs" total above never included them.** Material-tinted rows on the D136 placeholder (12): scaffold 8400192, panels 32252/32352/32452/32468/32484/32500, sticks 32756/32073, rocks 32757/32074, sandwich 32105. Deferred on purpose (keep placeholder, 40): pipe crossings 1850-1899 (legacy renders the crossing pipes themselves, transport visuals batch) and the advanced button 32711 (dynamic button type/index texture selection). Already covered by dedicated providers (4): tree holes 32760-32762 and sap bag 32736. Visual inspection: tap side, dynamite front - machine surfaces only, no logo. Total S9 batch 5: 74 rows off the iron_block placeholder, 12 to the material placeholder, 4 dedicated, 40 deferred.
 - **tools\tap**
   - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
   - `E:/src/gt6-modern/.wt/f02/colored/bottom.png` SHA-256 `13A2831D5A1D3AB9F24CB5EFBBEF373808A7205979F0CE8409CF657C55181E24`
@@ -2636,3 +2636,50 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `E:/src/gt6-modern/.wt/f02/fluid_spring.png` SHA-256 `FEDF3D54241BD047BCD8E81A87D6271A92DF2C7B7799C98C96E20431066458B2`
 - **certificate**
   - `E:/src/gt6-modern/.wt/f02/back.png` SHA-256 `9A374C8A50FE6BDB535F9F5275BD215434F66466523DAB985F8564D0FF1B656A`
+
+### S9 extenders and endergarbage bin (issue #377)
+
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). These nine directories were listed as imported by the "P12-H03 S9 batch 5" paragraph above but were in fact absent from the tree and from the P12-H02 SHA ledger, which left the models for 30000/30001/30002/30255 (extenders), 30500-30502/30755 (bridges) and 32709 (endergarbage bin) referencing textures that resolved to nothing. The 38 PNGs are imported here bytes-unchanged; CustomIcon authority per class (`MultiTileEntityExtender`, `MultiTileEntityBridge`).
+
+- **extenders\inv**
+  - `E:/src/gt6-modern/.wt/f02/colored/in.png/E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/in.png` SHA-256 `F6911D18B3E5A99F452B2A8536454D11D1152BC5C3398EAE50F1941BA577964D`
+  - `E:/src/gt6-modern/.wt/f02/overlay/out.png` SHA-256 `C42D7A2324F8823FBEA4313920D84E2A44B1C5DF54FD629F26954F1872EFC91C`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+- **extenders\inv_tank**
+  - `E:/src/gt6-modern/.wt/f02/colored/in.png/E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/in.png` SHA-256 `AB7F03C6AB23D2CB0D69F154819951610A3F28590C6D48815DE2826D42597A88`
+  - `E:/src/gt6-modern/.wt/f02/overlay/out.png` SHA-256 `7E503685962E2A3EEA175E463AE35A98158C87BC312E556C365498A25AF32968`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+- **extenders\tank**
+  - `E:/src/gt6-modern/.wt/f02/colored/in.png` SHA-256 `57B21413C7B60CF72A4A11B3DA8E0CD8A3E2A03ADA46F6C71EDEB13D7ECFAB99`
+  - `E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `3A915A2539B73ED7A769E537107A266919FF4EC50C208630A0441549C2634255`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/in.png` SHA-256 `87D8E2632AAC9B27F937040A801B0ADF17A21CDB5C74011615FA472FFE72865D`
+  - `E:/src/gt6-modern/.wt/f02/overlay/out.png` SHA-256 `AF4F216AAD074B097A8E476A5C7C6E88EFEA217E9634984B579A0A1FDC647BAB`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `02FC1D92864F19600BD1ABD5BD455BB2EA8932F340050C913A198736E1ECA27D`
+- **extenders\universal**
+  - `E:/src/gt6-modern/.wt/f02/colored/in.png/E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/in.png` SHA-256 `C31DFFE0469B0244B738D7FEF9C67F1FB278309BE3C5E654FFDB8AC10431325E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/out.png` SHA-256 `FEF300B8F8CC0B5579EF47FE34909DF03C4CC5F7E2E025378E2A1AD6B9C343D6`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `032030DD99011610B83D691941C21ACEBF773111057A93415B5525108BAFD2E8`
+- **extenders\bridge_inv**
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `F6911D18B3E5A99F452B2A8536454D11D1152BC5C3398EAE50F1941BA577964D`
+- **extenders\bridge_inv_tank**
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `F6911D18B3E5A99F452B2A8536454D11D1152BC5C3398EAE50F1941BA577964D`
+- **extenders\bridge_tank**
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `F6911D18B3E5A99F452B2A8536454D11D1152BC5C3398EAE50F1941BA577964D`
+- **extenders\bridge_universal**
+  - `E:/src/gt6-modern/.wt/f02/colored/side.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `F6911D18B3E5A99F452B2A8536454D11D1152BC5C3398EAE50F1941BA577964D`
+- **endergarbage\bin**
+  - `E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png` SHA-256 `DB9560D38648FEE70A0C8618E793D5C262CB269A408AF0FDBA99518343E4372E`
+  - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `E8CD54840D80BE4666AD4206FEDEC84054136518171A68E93E1F63ED4D6B6040`
+  - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `3078282A2680D2BDFE2B57A5A582CE928D3AC2B9B9AF41D8EDE9A8FB1C9056D2`
+  - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `3978EA9AFE6BFC3E2DE5C52BA70133B78FD51FF849C3461890B6C630DAAB777C`

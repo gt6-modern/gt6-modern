@@ -4,6 +4,10 @@
 out/
 **/build/
 **/bin/
+# Build output "bin/" stays ignored, but the legacy asset directory machines/endergarbage/bin
+# is real tracked content (issue #377): the bare **/bin/ rule silently swallowed all six of
+# its PNGs, which is why that set could be listed as imported while absent from the tree.
+!neoforge/src/main/resources/assets/gt6modern/textures/block/machine/endergarbage/bin/
 **/run/
 **/run-*/
 **/src/generated/resources/.cache/
