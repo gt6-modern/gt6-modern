@@ -2639,7 +2639,7 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
 
 ### S9 extenders and endergarbage bin (issue #377)
 
-Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). These nine directories were listed as imported by the "P12-H03 S9 batch 5" paragraph above but were in fact absent from the tree and from the P12-H02 SHA ledger, which left the models for 30000/30001/30002/30255 (extenders), 30500-30502/30755 (bridges) and 32709 (endergarbage bin) referencing textures that resolved to nothing. The 38 PNGs are imported here bytes-unchanged; CustomIcon authority per class (`MultiTileEntityExtender`, `MultiTileEntityBridge`).
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). These nine directories were listed as imported by the "P12-H03 S9 batch 5" paragraph above but were in fact absent from the tree. They are also unrecorded in `docs/reports/data/P12-H02-ASSET-SHA256.tsv`; note that ledger only covers the material/legacy/fluid/armor texture groups (13854 rows, zero `block/machine` entries), so its silence is corroboration rather than proof - the absence from the tree is the direct evidence. The missing directories left the models for 30000/30001/30002/30255 (extenders), 30500-30502/30755 (bridges) and 32709 (endergarbage bin) referencing textures that resolved to nothing. The 38 PNGs are imported here bytes-unchanged; CustomIcon authority per class (`MultiTileEntityExtender`, `MultiTileEntityBridge`):
 
 - **extenders\inv**
   - `E:/src/gt6-modern/.wt/f02/colored/in.png/E:/src/gt6-modern/.wt/f02/colored/out.png` SHA-256 `03E6CE130F51F9FE6EB3408315523A1678A15B2626FB9E69807F744BB794AF67`
