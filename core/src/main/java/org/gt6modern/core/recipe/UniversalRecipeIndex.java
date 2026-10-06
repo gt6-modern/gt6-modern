@@ -66,7 +66,24 @@ public final class UniversalRecipeIndex {
                 throw new IllegalArgumentException("Duplicate recipe ID: " + recipe.id());
             }
         }
-        this.recipes = List.copyOf(byId.values());
+        // Source Recipe.RecipeMap.findRecipeInternal searches item-hash candidate maps before
+        // the fluid map. Within each class RecipeId order is retained. A recipe is item-bearing
+        // when at least one required ingredient has a non-EmptySlot selector (a zero-count
+        // catalyst still requires a physical item; EmptySlot-only is not a physical item).
+        var itemBearing = new java.util.ArrayList<UniversalProcessingRecipe>(byId.size());
+        var itemless = new java.util.ArrayList<UniversalProcessingRecipe>();
+        for (var recipe : byId.values()) {
+            boolean actualItem = false;
+            for (var ingredient : recipe.itemInputs()) {
+                if (!(ingredient.selector() instanceof RecipeItemSelector.EmptySlot)) {
+                    actualItem = true;
+                    break;
+                }
+            }
+            (actualItem ? itemBearing : itemless).add(recipe);
+        }
+        itemBearing.addAll(itemless);
+        this.recipes = List.copyOf(itemBearing);
     }
 
     public Optional<UniversalRecipeMatch> find(RecipeMapId map,

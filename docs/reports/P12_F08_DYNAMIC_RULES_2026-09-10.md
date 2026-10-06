@@ -42,7 +42,7 @@ The frozen F08 publication remainder is 65 source/resource/test/derived-manifest
 
 ## Intentional differences
 
-- Undefined completed-map replay order is stabilized while defined listener order and recipe-ID priority are retained.
+- Undefined completed-map replay order is stabilized while defined listener order and ID determinism within a candidate class are retained. This report's earlier shorthand "recipe-ID priority" must not be read as a blanket global rank: pinned `Recipe.RecipeMap.findRecipeInternal` (nested method in `Recipe.java`, around lines 497–522) searches item candidates before fluid candidates, and the shared index applies that class precedence first, then `RecipeId` order inside the class. Evidence below belongs to the then-current F08 head. Source-attributed evidence and current validation of the B00 candidate-class follow-up are recorded in the [current parity entry](../PARITY_MATRIX.md#b00-normal-world-repair-follow-up-open-2026-10-05).
 - Legacy metadata/NBT is represented by exact modern components; display or lore equivalence is not guessed.
 - Modern GT species use distinct items. Legacy log metadata 0/4/8/12 represented orientation, so no fictitious species variants are generated.
 - GT9 changes the shared log-loop event-ID prefix. Behavioral compatibility is tested; byte-identical legacy recipe IDs are not claimed.

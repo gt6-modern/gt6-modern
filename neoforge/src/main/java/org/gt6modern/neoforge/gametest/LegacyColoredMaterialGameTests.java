@@ -2,6 +2,8 @@
 package org.gt6modern.neoforge.gametest;
 
 import com.mojang.serialization.JavaOps;
+import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -12,6 +14,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,6 +26,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.levelgen.LegacyRandomSource;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -35,7 +43,9 @@ import org.gt6modern.neoforge.registration.Gt6DataComponents;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class LegacyColoredMaterialGameTests {
-    private static final String[] FULL_FAMILIES = {"glass", "glass_glow", "asphalt"};
+    private static final String[] FULL_FAMILIES = {
+        "glass", "glass_glow", "asphalt", "cfoam", "concrete", "concrete_reinforced"
+    };
     private static final String[] SLAB_FAMILIES = {
         "glass", "glass_glow", "asphalt", "cfoam", "concrete", "concrete_reinforced"
     };
@@ -45,6 +55,162 @@ public final class LegacyColoredMaterialGameTests {
         for (String family : FULL_FAMILIES) {
             for (int variant = 0; variant < 16; variant++) {
                 exercisePlacement(helper, family, variant, Direction.UP, false);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+    public void lootConditionsStayAuthoritativeThroughProductionHelper(GameTestHelper helper) {
+        for (String family : FULL_FAMILIES) {
+            for (boolean slab : new boolean[] {false, true}) {
+                String path = slab ? family + "_slab" : family;
+                Block block = block(path);
+                var color = (IntegerProperty) block.getStateDefinition().getProperty("color");
+                BlockState state = block.defaultBlockState().setValue(color, 4);
+                boolean glassFamily = family.startsWith("glass");
+                for (boolean silk : glassFamily ? new boolean[] {false, true} : new boolean[] {true}) {
+                    assertScenario(helper, path, block, state, silk, true, null);
+                    assertScenario(helper, path, block, state, silk, true, 0.25F);
+                    assertScenario(helper, path, block, state, silk, false, 0.75F);
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    private static void assertScenario(
+        GameTestHelper helper, String path, Block block, BlockState state, boolean silk,
+        boolean expectedSurvival, Float roll
+    ) {
+        List<ItemStack> rolled = rollActualTable(helper, block, state, roll == null ? null : 2.0F,
+            roll == null ? 0.0F : roll);
+        List<ItemStack> result = invokePostProcess(path, block, state, rolled, silk);
+        boolean glassNoSilk = path.startsWith("glass") && !silk;
+        if (expectedSurvival) {
+            check(rolled.size() == 1, "Surviving table roll must have one entry for " + path);
+            check(rolled.getFirst().getCount() == 1, "Surviving table roll must have count one for " + path);
+        }
+        if (glassNoSilk) {
+            if (expectedSurvival) {
+                int count = path.endsWith("_slab") ? 40 : 80;
+                check(result.size() == 1, "Glass survivor must yield one stack for " + path);
+                check(result.getFirst().is(item("form_scrap_gt")),
+                    "Glass survivor must be form_scrap_gt for " + path);
+                check(result.getFirst().getCount() == count,
+                    "Glass survivor count must be " + count + " for " + path);
+                check("gt6modern:glass".equals(result.getFirst().get(Gt6DataComponents.MATERIAL_ID.get())),
+                    "Glass survivor material must be gt6modern:glass for " + path);
+            } else {
+                check(rolled.isEmpty(), "Rejected glass table roll must be empty for " + path);
+                check(result.isEmpty(), "Rejected glass result must stay empty for " + path);
+            }
+            return;
+        }
+        if (expectedSurvival) {
+            check(result.size() == 1, "Surviving result must have one entry for " + path);
+            check(result.getFirst().getCount() == 1, "Surviving self item count must be one for " + path);
+            ItemStack first = result.getFirst();
+            check(first.is(block.asItem()), "Self item identity lost for " + path);
+            check(ItemStack.isSameItemSameComponents(coloredStack(block, 4), first),
+                "Self item components lost for " + path);
+        } else {
+            check(rolled.isEmpty(), "Rejected table roll must be empty for " + path);
+            check(result.isEmpty(), "Rejected result must stay empty for " + path);
+        }
+    }
+
+    private static List<ItemStack> rollActualTable(
+        GameTestHelper helper, Block block, BlockState state, Float explosionRadius, float roll
+    ) {
+        LootTable table = helper.getLevel().getServer().reloadableRegistries()
+            .getLootTable(block.getLootTable());
+        Vec3 origin = Vec3.ZERO;
+        LootParams.Builder paramsBuilder = new LootParams.Builder(helper.getLevel())
+            .withParameter(LootContextParams.ORIGIN, origin)
+            .withParameter(LootContextParams.BLOCK_STATE, state)
+            .withParameter(LootContextParams.TOOL, ItemStack.EMPTY);
+        if (explosionRadius != null) {
+            paramsBuilder = paramsBuilder.withParameter(LootContextParams.EXPLOSION_RADIUS, explosionRadius);
+        }
+        LootParams params = paramsBuilder.create(LootContextParamSets.BLOCK);
+        RandomSource rng = new LegacyRandomSource(0) {
+            @Override
+            public float nextFloat() {
+                return roll;
+            }
+        };
+        return table.getRandomItems(params, rng);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<ItemStack> invokePostProcess(
+        String path, Block block, BlockState state, List<ItemStack> rolled, boolean silk
+    ) {
+        try {
+            Class<?> blockType = Class.forName("org.gt6modern.neoforge.block.LegacyColoredMaterialBlock");
+            Method post = blockType.getDeclaredMethod(
+                "postProcessDrops", BlockState.class, List.class, boolean.class
+            );
+            post.setAccessible(true);
+            return (List<ItemStack>) post.invoke(block, state, rolled, silk);
+        } catch (ReflectiveOperationException failure) {
+            throw new GameTestAssertException("Production drop helper missing for " + path + ": " + failure);
+        }
+    }
+
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+    public void realRegisteredGetDropsEntrypointReturnsCorrectStacks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
+        ItemStack silkTool = new ItemStack(Items.DIAMOND_PICKAXE);
+        var silk = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(Enchantments.SILK_TOUCH);
+        EnchantmentHelper.updateEnchantments(silkTool, mutable -> mutable.set(silk, 1));
+
+        for (String family : FULL_FAMILIES) {
+            boolean glassFamily = family.startsWith("glass");
+            for (boolean slab : new boolean[] {false, true}) {
+                String path = slab ? family + "_slab" : family;
+                Block block = block(path);
+                var color = (IntegerProperty) block.getStateDefinition().getProperty("color");
+                BlockState state = block.defaultBlockState().setValue(color, 6);
+                ItemStack expected = coloredStack(block, 6);
+
+                for (boolean silked : glassFamily
+                        ? new boolean[] {false, true}
+                        : new boolean[] {false}) {
+                    ItemStack tool = silked ? silkTool : ItemStack.EMPTY;
+                    for (boolean radius : new boolean[] {false, true}) {
+                        LootParams.Builder builder = new LootParams.Builder(level)
+                            .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+                            .withParameter(LootContextParams.TOOL, tool);
+                        if (radius) {
+                            builder = builder.withParameter(LootContextParams.EXPLOSION_RADIUS, 1.0F);
+                        }
+                        List<ItemStack> drops = state.getDrops(builder);
+                        check(drops.size() == 1,
+                            "Registered drop must be one stack for " + path
+                                + (silked ? " silk" : "") + (radius ? " radius1" : ""));
+                        ItemStack first = drops.getFirst();
+                        if (glassFamily && !silked) {
+                            int count = slab ? 40 : 80;
+                            check(first.is(item("form_scrap_gt"))
+                                    && first.getCount() == count
+                                    && "gt6modern:glass".equals(first.get(Gt6DataComponents.MATERIAL_ID.get())),
+                                "Registered glass drop must yield " + count + " scraps for " + path
+                                    + (radius ? " radius1" : ""));
+                        } else if (glassFamily) {
+                            check(ItemStack.matches(expected, first),
+                                "Registered Silk Touch glass drop must keep colored self for " + path
+                                    + (radius ? " radius1" : ""));
+                        } else {
+                            check(ItemStack.matches(expected, first),
+                                "Registered solid drop lost colored self for " + path
+                                    + (radius ? " radius1" : ""));
+                        }
+                    }
+                }
             }
         }
         helper.succeed();

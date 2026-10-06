@@ -69,21 +69,33 @@ public final class FluidSpringGameTests {
         BlockPos source = new BlockPos(2, 1, 2);
         helper.setBlock(source, Gt6Blocks.FLUID_SPRING.get());
         var spring = (FluidSpringBlockEntity) helper.getBlockEntity(source);
-        spring.initialize(OverworldFluidSprings.springs().get(5));
         helper.setBlock(source.above(), Blocks.STONE);
-        helper.getLevel().getChunkAt(helper.absolutePos(source)).setUnsaved(false);
-        helper.startSequence().thenIdle(21).thenExecute(() -> {
-            if (!spring.state().active()) throw new GameTestAssertException("Solid cover did not activate source");
-            if (!helper.getLevel().getChunkAt(helper.absolutePos(source)).isUnsaved()) {
-                throw new GameTestAssertException("Activation did not mark the containing chunk dirty");
-            }
-            var tag = spring.savePersistentData(helper.getLevel().registryAccess());
-            var restored = new FluidSpringBlockEntity(helper.absolutePos(source),
-                helper.getLevel().getBlockState(helper.absolutePos(source)));
-            restored.loadPersistentData(tag, helper.getLevel().registryAccess());
-            if (!restored.initialized() || !restored.state().active()) {
-                throw new GameTestAssertException("Failed production lost dirty active state");
-            }
-        }).thenSucceed();
+        helper.startSequence()
+            .thenWaitUntil(() -> {
+                if (helper.getLevel().getGameTime() % 20 != 1) {
+                    throw new GameTestAssertException("Waiting for activation tick");
+                }
+            })
+            .thenExecute(() -> {
+                spring.initialize(OverworldFluidSprings.springs().get(5));
+                helper.getLevel().getChunkAt(helper.absolutePos(source)).setUnsaved(false);
+                FluidSpringBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(source),
+                    helper.getLevel().getBlockState(helper.absolutePos(source)), spring, () -> 0);
+                if (!spring.state().active()) throw new GameTestAssertException("Solid cover did not activate source");
+                if (!helper.getLevel().getChunkAt(helper.absolutePos(source)).isUnsaved()) {
+                    throw new GameTestAssertException("Activation did not mark the containing chunk dirty");
+                }
+                if (!helper.getLevel().getBlockState(helper.absolutePos(source.above())).is(Blocks.STONE)) {
+                    throw new GameTestAssertException("Failed production altered solid stone cover");
+                }
+                var tag = spring.savePersistentData(helper.getLevel().registryAccess());
+                var restored = new FluidSpringBlockEntity(helper.absolutePos(source),
+                    helper.getLevel().getBlockState(helper.absolutePos(source)));
+                restored.loadPersistentData(tag, helper.getLevel().registryAccess());
+                if (!restored.initialized() || !restored.state().active()) {
+                    throw new GameTestAssertException("Failed production lost dirty active state");
+                }
+            })
+            .thenSucceed();
     }
 }

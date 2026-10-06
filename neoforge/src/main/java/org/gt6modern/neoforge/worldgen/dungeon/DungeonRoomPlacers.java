@@ -22,8 +22,11 @@ public final class DungeonRoomPlacers {
         void coins(DungeonPalette p, int lx, int ly, int lz);
     }
 
-    /** Vanilla chest carrying a vanilla loot table (the S8 loot integration). */
+    /** Vanilla chest carrying a vanilla loot table (the S8 loot integration).
+     *  The loot seed is drawn up front so a missing block entity cannot shift
+     *  the room RNG stream for later placements. */
     static void lootChest(DungeonPalette p, int lx, int ly, int lz, String lootTable) {
+        long lootSeed = p.random.nextLong();
         p.level.setBlock(p.pos(lx, ly, lz), Blocks.CHEST.defaultBlockState(), 2);
         if (p.level.getBlockEntity(p.pos(lx, ly, lz))
             instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest) {
@@ -31,7 +34,7 @@ public final class DungeonRoomPlacers {
                 net.minecraft.resources.ResourceKey.create(
                     net.minecraft.core.registries.Registries.LOOT_TABLE,
                     net.minecraft.resources.ResourceLocation.parse(lootTable)),
-                p.random.nextLong());
+                lootSeed);
         }
     }
 

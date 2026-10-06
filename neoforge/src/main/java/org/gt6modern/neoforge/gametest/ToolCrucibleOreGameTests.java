@@ -10,6 +10,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
@@ -22,6 +23,9 @@ public final class ToolCrucibleOreGameTests {
         BlockPos relative = new BlockPos(3, 1, 3);
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/1000")));
+        // Local solid shelter two blocks above the crucible blocks rain sky access while
+        // leaving the crucible mouth at relative.above() open.
+        helper.setBlock(relative.above(2), Blocks.STONE);
         BlockPos pos = helper.absolutePos(relative);
         ItemStack raw = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:form_ore_raw")));
         raw.set(Gt6DataComponents.MATERIAL_ID.get(), "gt6modern:iron");
