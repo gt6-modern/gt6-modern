@@ -18,7 +18,13 @@ public final class CatalogFormVocabulary {
 
     private CatalogFormVocabulary() {}
 
-    /** Translate any known dialect spelling to the canonical catalog path. */
+    /**
+     * Translate any known dialect spelling to the canonical catalog path.
+     *
+     * <p>Every value a case returns must EXIST in the catalog form vocabulary; a target
+     * with no catalog row makes the mapping silently miss (see #365). Verified by
+     * {@link #requireCatalogCoversRegistryForms} and its tests.
+     */
     public static String catalogPath(String formPath) {
         Objects.requireNonNull(formPath, "formPath");
         return switch (formPath) {
