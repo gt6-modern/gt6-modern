@@ -47,21 +47,71 @@ public final class OreDictionaryEarlyWoodGameTests {
             StarterEnergyTypes.KINETIC_ROTATION, 16).orElseThrow(() ->
                 new GameTestAssertException("source treeSapling Cutter callback was not published"))
             .recipe();
+        var stickOutput = adapter.toRecipeInput(new ItemStack(Items.STICK), registries)
+            .orElseThrow();
         if (cutter.durationTicks() != 64
-                || !cutter.itemOutputs().getFirst().equals(adapter.toRecipeInput(
-                    new ItemStack(Items.STICK), registries).orElseThrow())) {
-            throw new GameTestAssertException("source treeSapling Cutter route changed");
+                || !cutter.itemOutputs().equals(List.of(stickOutput))) {
+            throw new GameTestAssertException(
+                "source treeSapling Cutter route changed: id=" + cutter.id()
+                    + " outputs=" + cutter.itemOutputs() + " expected=" + List.of(stickOutput)
+                    + " duration=" + cutter.durationTicks());
         }
 
         var log = adapter.toRecipeInput(new ItemStack(Items.OAK_LOG), registries).orElseThrow();
+        var frozenLog = expected("gt6modern:log_frozen", adapter, registries);
+        var logWater1000 = List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1000));
         var freezer = index.find(RecipeMapId.gt6Modern("freezer"), List.of(log),
-            List.of(new FluidVolume(FluidId.parse("minecraft:water"), 1000)),
+            logWater1000, StarterEnergyTypes.CRYO, 16).orElseThrow(() ->
+                new GameTestAssertException(
+                    "source logWood Freezer callback was not published: log=" + log
+                        + " water=" + logWater1000)).recipe();
+        if (!freezer.id().toString().startsWith("gt6modern:oredict/wood/189/")
+                || freezer.durationTicks() != 16
+                || freezer.energy().unitsPerTick() != 16
+                || !freezer.energy().energyType().equals(StarterEnergyTypes.CRYO)
+                || !freezer.fluidInputs().equals(logWater1000)
+                || !freezer.itemOutputs().equals(List.of(frozenLog))) {
+            throw new GameTestAssertException(
+                "source logWood Freezer route changed: id=" + freezer.id()
+                    + " outputs=" + freezer.itemOutputs() + " expected=" + List.of(frozenLog)
+                    + " fluids=" + freezer.fluidInputs() + " expected=" + logWater1000
+                    + " duration=" + freezer.durationTicks()
+                    + " rate=" + freezer.energy().unitsPerTick());
+        }
+
+        var water250 = List.of(new FluidVolume(FluidId.parse("minecraft:water"), 250));
+        var iceRecipe = index.find(RecipeMapId.gt6Modern("freezer"), 0, List.of(), water250,
             StarterEnergyTypes.CRYO, 16).orElseThrow(() ->
-                new GameTestAssertException("source logWood Freezer callback was not published"))
+                new GameTestAssertException(
+                    "source0662 selector0 water->ice route was not published: water=" + water250))
             .recipe();
-        if (!freezer.itemOutputs().getFirst().equals(expected(
-                "gt6modern:log_frozen", adapter, registries))) {
-            throw new GameTestAssertException("source logWood Freezer output changed");
+        if (!iceRecipe.id().toString().equals(
+                    "gt6modern:f04/vanilla_fixed/source_0662/freezer/water")
+                || !iceRecipe.itemInputs().isEmpty()
+                || !iceRecipe.fluidInputs().equals(water250)
+                || !iceRecipe.itemOutputs().isEmpty()
+                || !iceRecipe.fluidOutputs().equals(List.of(new FluidVolume(FluidId.parse(
+                    "gt6modern:ice"), 250)))) {
+            throw new GameTestAssertException(
+                "source0662 water->ice route changed: id=" + iceRecipe.id()
+                    + " items=" + iceRecipe.itemOutputs()
+                    + " fluids=" + iceRecipe.fluidOutputs()
+                    + " expected fluid=gt6modern:ice 250");
+        }
+        var snowball = expected("minecraft:snowball", adapter, registries);
+        var snowballRecipe = index.find(RecipeMapId.gt6Modern("freezer"), 1, List.of(),
+                water250, StarterEnergyTypes.CRYO, 16).orElseThrow(() ->
+                new GameTestAssertException(
+                    "source0663 selector1 water->snowball route was not published"))
+            .recipe();
+        if (!snowballRecipe.id().toString().equals(
+                    "gt6modern:f04/vanilla_fixed/source_0663/freezer/water")
+                || !snowballRecipe.fluidInputs().equals(water250)
+                || !snowballRecipe.itemOutputs().equals(List.of(snowball))) {
+            throw new GameTestAssertException(
+                "source0663 water->snowball route changed: id=" + snowballRecipe.id()
+                    + " outputs=" + snowballRecipe.itemOutputs() + " expected=" + List.of(snowball)
+                    + " fluids=" + snowballRecipe.fluidInputs() + " expected=" + water250);
         }
 
         if (index.find(RecipeMapId.gt6Modern("pressure_washer"), List.of(log),
@@ -83,10 +133,15 @@ public final class OreDictionaryEarlyWoodGameTests {
             ResourceLocation.parse("gt6modern:beam_2")));
         beam.set(DataComponents.BLOCK_STATE,
             new BlockItemStateProperties(Map.of("variant", "3")));
-        if (!pressure.itemOutputs().getFirst().equals(
-                adapter.toRecipeInput(beam, registries).orElseThrow())) {
+        var expectedPressure = List.of(
+            adapter.toRecipeInput(beam, registries).orElseThrow(),
+            adapter.toRecipeInput(org.gt6modern.neoforge.item.MaterialFormStacks.create(
+                org.gt6modern.core.material.MaterialId.gt6Modern("bark"), "dust", 1),
+                registries).orElseThrow());
+        if (!pressure.itemOutputs().equals(expectedPressure)) {
             throw new GameTestAssertException(
-                "source logWood Pressure Washer Beam2 variant changed");
+                "source logWood Pressure Washer outputs changed: id=" + pressure.id()
+                    + " outputs=" + pressure.itemOutputs() + " expected=" + expectedPressure);
         }
 
         assertLateWoodBathCallbacks(helper, adapter);
@@ -224,12 +279,23 @@ public final class OreDictionaryEarlyWoodGameTests {
                 throw new GameTestAssertException("missing GT tree source " + itemId);
             }
             var input = adapter.toRecipeInput(new ItemStack(item), registries).orElseThrow();
+            var treeFrozenLog = expected("gt6modern:log_frozen", adapter, registries);
             for (var fluid : fluids) {
-                if (index.find(RecipeMapId.gt6Modern("freezer"), List.of(input),
-                        List.of(new FluidVolume(fluid, 1000)), StarterEnergyTypes.CRYO, 16)
-                        .isEmpty()) {
+                var treeWater1000 = List.of(new FluidVolume(fluid, 1000));
+                var treeFreezer = index.find(RecipeMapId.gt6Modern("freezer"), List.of(input),
+                        treeWater1000, StarterEnergyTypes.CRYO, 16)
+                    .orElseThrow(() -> new GameTestAssertException(
+                        itemId + " missed source189 freezer route " + fluid));
+                if (!treeFreezer.recipe().id().toString()
+                            .startsWith("gt6modern:oredict/wood/189/")
+                        || !treeFreezer.recipe().fluidInputs().equals(treeWater1000)
+                        || !treeFreezer.recipe().itemOutputs().equals(List.of(treeFrozenLog))) {
                     throw new GameTestAssertException(
-                        itemId + " missed source189 freezer route " + fluid);
+                        itemId + " source189 freezer route changed for " + fluid + ": id="
+                            + treeFreezer.recipe().id() + " outputs="
+                            + treeFreezer.recipe().itemOutputs() + " expected="
+                            + List.of(treeFrozenLog) + " fluids="
+                            + treeFreezer.recipe().fluidInputs() + " expected=" + treeWater1000);
                 }
             }
             if (index.find(RecipeMapId.gt6Modern("drying"), List.of(input), List.of(),
