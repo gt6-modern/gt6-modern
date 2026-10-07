@@ -48,7 +48,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             boolean s7Facing = s7 != null && s7.facing();
             boolean s7Material = s7 == null && isToolMaterialMachine(entry);
             S5Texture s5 = isS5Fluid(entry) ? s5Texture(id) : null;
-            S4Family s6Gen = isS6Power(entry) ? s6GeneratorFamily(id) : null;
+            String s6Gen = isS6Power(entry) ? s6GeneratorDir(id) : null;
             S6Solar s6Solar = isS6Power(entry) ? s6Solar(id) : null;
             S9Model s9 = s9Model(entry, id);
             boolean s6Steam = isS6Power(entry) && entry.legacyClass().equals("MultiTileEntityEngineSteam");
@@ -465,22 +465,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * render-pass engine-color tint); its active model reuses the static overlay.
      * Legacy {@code overlay_blinking} / {@code overlay_unloaded} middle states are not
      * ported: D145 exposes exactly two presentation states (idle/active).
-     *
-     * <p>{@code sideName} is the legacy file name that the four non-front/back faces use. It
-     * is "side" everywhere except the burning_* / hot_fluid generators, whose legacy icon
-     * arrays (MultiTileEntityGeneratorMetal.sColoreds/sOverlays/sOverlaysActive) name the
-     * four non-vertical faces left/right/front/back and carry no side file. Those families
-     * pass "left": in the colored layer left and right are identical, so nothing is lost
-     * there, but in the overlay and overlay_active layers they differ (the overlay is a
-     * directional highlight), so this single-face shape shows the left overlay on both
-     * sides and leaves the right overlay unrepresented. That is a known limit of the S4
-     * shell for these six families, not a resolved equivalence.
      */
-    record S4Family(String dir, String baseActive, String overlayActive, boolean hasBack, String sideName) {
-        S4Family(String dir, String baseActive, String overlayActive, boolean hasBack) {
-            this(dir, baseActive, overlayActive, hasBack, "side");
-        }
-    }
+    record S4Family(String dir, String baseActive, String overlayActive, boolean hasBack) {}
 
     private static final Map<String, S4Family> S4_FAMILIES = Map.ofEntries(
         Map.entry("transformer_electric", new S4Family("transformers/transformer_electric", "colored", "overlay_active", true)),
@@ -1359,16 +1345,19 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return entry.family() == MachineFamily.STEAM_ENGINE || entry.family() == MachineFamily.BURNING_BOX_GENERATOR;
     }
 
-    /** Generator burning_* / hot_fluid families. Their legacy icon sets have no side file
-     * (MultiTileEntityGeneratorMetal names the four non-vertical faces left/right/front/back,
-     * with left.png and right.png byte-identical), so they reference "left" as the side. */
-    private static final Map<String, S4Family> S6_GENERATOR_FAMILIES = Map.ofEntries(
-        Map.entry("burning_brick", new S4Family("generators/burning_brick", "colored", "overlay_active", true, "left")),
-        Map.entry("burning_solid", new S4Family("generators/burning_solid", "colored", "overlay_active", true, "left")),
-        Map.entry("burning_liquid", new S4Family("generators/burning_liquid", "colored", "overlay_active", true, "left")),
-        Map.entry("burning_gas", new S4Family("generators/burning_gas", "colored", "overlay_active", true, "left")),
-        Map.entry("burning_fluidbed", new S4Family("generators/burning_fluidbed", "colored", "overlay_active", true, "left")),
-        Map.entry("hot_fluid", new S4Family("generators/hot_fluid", "colored", "overlay_active", true, "left"))
+    /**
+     * Generator burning_* / hot_fluid families. MultiTileEntityGeneratorMetal's
+     * sColoreds/sOverlays/sOverlaysActive name all six faces (bottom, top, left, front,
+     * right, back) and the legacy dirs carry all six files, so unlike the other S4
+     * families these use a full six-face shell rather than the front/back/side shape.
+     */
+    private static final Map<String, String> S6_GENERATOR_FAMILIES = Map.ofEntries(
+        Map.entry("burning_brick", "generators/burning_brick"),
+        Map.entry("burning_solid", "generators/burning_solid"),
+        Map.entry("burning_liquid", "generators/burning_liquid"),
+        Map.entry("burning_gas", "generators/burning_gas"),
+        Map.entry("burning_fluidbed", "generators/burning_fluidbed"),
+        Map.entry("hot_fluid", "generators/hot_fluid")
     );
 
     private static final Map<Integer, String> S6_GENERATOR_TEXTURES = buildS6Generators();
@@ -1389,20 +1378,63 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /**
-     * The S4 family for a burning_* / hot_fluid tail, or null when the id is not one of
-     * them. Callers must use this rather than rebuilding an S4Family from the directory
-     * name: the generator families carry the legacy sideName ("left"), which a fresh
-     * four-argument S4Family would silently default back to "side".
+     * The generator texture directory for a burning_* / hot_fluid tail, or null for any
+     * other id. The null check on the family name is required: S6_GENERATOR_FAMILIES is an
+     * immutable map, whose get(null) throws rather than returning null, so every other
+     * S6 power id (the steam engines) depends on it.
      */
-    private static S4Family s6GeneratorFamily(ResourceLocation id) {
+    static String s6GeneratorDir(ResourceLocation id) {
         Integer tail = machineTail(id);
         if (tail == null) return null;
         String family = S6_GENERATOR_TEXTURES.get(tail);
         return family == null ? null : S6_GENERATOR_FAMILIES.get(family);
     }
 
-    private static JsonObject s6GeneratorJson(S4Family family, boolean active) {
-        return s4MachineJson(family, active);
+    private static JsonObject s6GeneratorJson(String dir, boolean active) {
+        return sixFaceMachineJson(dir, active);
+    }
+
+    /**
+     * Six-face machine shell for the legacy generator families whose icon sets name every
+     * face, so the side pair is left/right rather than a single shared side.
+     *
+     * <p>Up and down are stable: the blockstate only carries the four horizontal facings,
+     * so the model is never rotated onto a vertical axis, and legacy's CS.FACING_ROTATIONS
+     * maps bottom/top to index 0/1 for every horizontal facing. Left is the east face and
+     * right the west face, matching {@link #basicMachineJson}.
+     */
+    static JsonObject sixFaceMachineJson(String dir, boolean active) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        String overSet = active ? "overlay_active" : "overlay";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/front");
+        for (String face : List.of("bottom", "top", "front", "back", "left", "right")) {
+            textures.addProperty(face, base + "colored/" + face);
+            textures.addProperty("overlay_" + face, base + overSet + "/" + face);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String face : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = face.equals("north") ? "front" : face.equals("south") ? "back"
+                    : face.equals("up") ? "top" : face.equals("down") ? "bottom"
+                    : face.equals("east") ? "left" : "right";
+                JsonObject faceObject = new JsonObject();
+                faceObject.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                faceObject.addProperty("cullface", face);
+                faces.add(face, faceObject);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
     }
 
     record S6Solar(String dir) {}
@@ -1630,14 +1662,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
-        String side = family.sideName();
         textures.addProperty("particle", base + baseSet + "/front");
         textures.addProperty("front", base + baseSet + "/front");
-        textures.addProperty("back", base + (family.hasBack() ? baseSet + "/back" : baseSet + "/" + side));
-        textures.addProperty("side", base + baseSet + "/" + side);
+        textures.addProperty("back", base + (family.hasBack() ? baseSet + "/back" : baseSet + "/side"));
+        textures.addProperty("side", base + baseSet + "/side");
         textures.addProperty("overlay_front", base + overSet + "/front");
-        textures.addProperty("overlay_back", base + (family.hasBack() ? overSet + "/back" : overSet + "/" + side));
-        textures.addProperty("overlay_side", base + overSet + "/" + side);
+        textures.addProperty("overlay_back", base + (family.hasBack() ? overSet + "/back" : overSet + "/side"));
+        textures.addProperty("overlay_side", base + overSet + "/side");
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
         for (boolean overlay : new boolean[]{false, true}) {
