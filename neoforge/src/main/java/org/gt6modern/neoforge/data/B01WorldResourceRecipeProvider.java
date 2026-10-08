@@ -44,8 +44,8 @@ public final class B01WorldResourceRecipeProvider implements DataProvider {
             .add("Y", itemBinding("gt6modern:standalone_multi_item_technological_12045"))
             .add("C", tagBinding("gt6modern:circuit6"))
             .add("M", materialBinding(MaterialId.gt6Modern("titanium"), "casing_machine_dense"))
-            .add("G", materialBinding(MaterialId.gt6Modern("tungsten_steel"), "gear_gt"))
-            .add("I", materialBinding(MaterialId.gt6Modern("tungsten_steel"), "tool_head_drill"))
+            .add("G", materialBinding(MaterialId.gt6Modern("tungstensteel"), "gear_gt"))
+            .add("I", materialBinding(MaterialId.gt6Modern("tungstensteel"), "tool_head_drill"))
             .build("gt6modern:machine/multiblock_processor/17999", 1);
 
         // L1178: "DID", "GMG", "DID" — bedrock drill head.
@@ -54,9 +54,9 @@ public final class B01WorldResourceRecipeProvider implements DataProvider {
             .addAlternative("D", List.of(
                 materialBinding(MaterialId.gt6Modern("diamond"), "gem"),
                 materialBinding(MaterialId.gt6Modern("diamantine"), "gem")))
-            .add("I", materialBinding(MaterialId.gt6Modern("tungsten_steel"), "tool_head_drill"))
-            .add("G", materialBinding(MaterialId.gt6Modern("tungsten_steel"), "gear_gt"))
-            .add("M", materialBinding(MaterialId.gt6Modern("tungsten_steel"), "casing_machine_dense"))
+            .add("I", materialBinding(MaterialId.gt6Modern("tungstensteel"), "tool_head_drill"))
+            .add("G", materialBinding(MaterialId.gt6Modern("tungstensteel"), "gear_gt"))
+            .add("M", materialBinding(MaterialId.gt6Modern("tungstensteel"), "casing_machine_dense"))
             .build("gt6modern:machine/multiblock_part/18103", 1);
 
         List<CompletableFuture<?>> writes = List.of(

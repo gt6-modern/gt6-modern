@@ -68,7 +68,7 @@ public final class B01NaturalBedrockLifecycleGameTests {
     /** Nether verification hint: controller at 1204,5,1204, material quartz. */
     private static final BlockPos NETHER_CONTROLLER = new BlockPos(1204, 5, 1204);
     private static final MaterialId NETHER_EXPECTED_MATERIAL =
-        MaterialId.gt6Modern("quartz");
+        MaterialId.gt6Modern("nether_quartz");
 
     @GameTest(template = TEMPLATE, batch = "b01_natural", timeoutTicks = 600)
     public void naturalOverworldDepositLifecycle(GameTestHelper helper) {

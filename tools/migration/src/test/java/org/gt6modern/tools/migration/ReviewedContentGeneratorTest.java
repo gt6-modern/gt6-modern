@@ -51,6 +51,28 @@ class ReviewedContentGeneratorTest {
             manifest.getAsJsonArray("recipeBatchIds").get(0).getAsString()
         );
         assertEquals(7, manifest.getAsJsonArray("fluidRecipeBatchIds").size());
+        var universalRecipeBatchIds = manifest.getAsJsonArray("batchIds");
+        assertTrue(universalRecipeBatchIds.asList().stream()
+            .map(JsonElement::getAsString).toList().contains("batch-022-b01-bedrock-wall"));
+        int expectedUniversalRecipeCount = 0;
+        Path reviewedDir = root.resolve("migration/reviewed");
+        try (var paths = Files.list(reviewedDir)) {
+            for (Path batchFile : paths.filter(path -> path.toString().endsWith(".json")).toList()) {
+                JsonObject reviewedBatch = JsonParser.parseString(
+                    Files.readString(batchFile, StandardCharsets.UTF_8)
+                ).getAsJsonObject();
+                if (reviewedBatch.has("universalRecipes")) {
+                    expectedUniversalRecipeCount +=
+                        reviewedBatch.getAsJsonArray("universalRecipes").size();
+                }
+            }
+        }
+        assertEquals(manifest.get("universalRecipeCount").getAsInt(),
+            expectedUniversalRecipeCount);
+        JsonObject b01WallBatch = JsonParser.parseString(Files.readString(
+            reviewedDir.resolve("batch-022-b01-bedrock-wall.json"), StandardCharsets.UTF_8
+        )).getAsJsonObject();
+        assertEquals(1, b01WallBatch.getAsJsonArray("universalRecipes").size());
         assertEquals(
             "batch-003-chem-fluids",
             manifest.getAsJsonArray("fluidRecipeBatchIds").get(0).getAsString()
@@ -73,7 +95,7 @@ class ReviewedContentGeneratorTest {
         // P12-F03 batch-013: the sixteen Mixer Si/Mn hydration + Ca/Mg
         // carbonation recipes;
         // P12-F06 batch-021: the reviewed fuel-entries batch.
-        assertEquals(25, manifest.get("batchCount").getAsInt());
+        assertEquals(26, manifest.get("batchCount").getAsInt());
         assertEquals(83, manifest.get("generalizedRecipeCount").getAsInt());
         assertEquals(120, manifest.get("fuelEntryCount").getAsInt());
         assertEquals(1, manifest.getAsJsonArray("fuelEntryBatchIds").size());

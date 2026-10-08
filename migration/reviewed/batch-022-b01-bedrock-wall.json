@@ -7,7 +7,7 @@
   "reviewStatus": "APPROVED_FOR_GENERATION",
   "universalRecipes": [
     {
-      "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1161#RM.Welder.addRecipe2@3703e40308c8c030763fd6297dea8b210d2a77b1",
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1161-c409-addrecipe2-0218546792f89930",
       "modernId": "gt6modern:welder/b01_dense_titanium_wall",
       "recipeMap": "gt6modern:welder",
       "itemInputs": [
@@ -33,7 +33,7 @@
       "fluidInputs": [],
       "fluidOutputs": [],
       "durationTicks": 512,
-      "energyType": "gt6modern:laser",
+      "energyType": "gt6modern:light",
       "energyUnitsPerTick": 64,
       "specialValue": 0,
       "selector": 10,

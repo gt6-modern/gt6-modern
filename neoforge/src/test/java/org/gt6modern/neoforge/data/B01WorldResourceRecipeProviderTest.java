@@ -86,8 +86,8 @@ class B01WorldResourceRecipeProviderTest {
             itemOf(key, "Y"));
         assertEquals("gt6modern:circuit6", tagOf(key, "C"));
         assertMaterial(key, "M", "gt6modern:titanium", "casing_machine_dense");
-        assertMaterial(key, "G", "gt6modern:tungsten_steel", "gear_gt");
-        assertMaterial(key, "I", "gt6modern:tungsten_steel", "tool_head_drill");
+        assertMaterial(key, "G", "gt6modern:tungstensteel", "gear_gt");
+        assertMaterial(key, "I", "gt6modern:tungstensteel", "tool_head_drill");
     }
 
     @Test
@@ -108,9 +108,9 @@ class B01WorldResourceRecipeProviderTest {
         assertEquals("gt6modern:form_gem", gem.get("items").getAsString());
         assertEquals("gt6modern:diamantine",
             gem.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
-        assertMaterial(key, "I", "gt6modern:tungsten_steel", "tool_head_drill");
-        assertMaterial(key, "G", "gt6modern:tungsten_steel", "gear_gt");
-        assertMaterial(key, "M", "gt6modern:tungsten_steel", "casing_machine_dense");
+        assertMaterial(key, "I", "gt6modern:tungstensteel", "tool_head_drill");
+        assertMaterial(key, "G", "gt6modern:tungstensteel", "gear_gt");
+        assertMaterial(key, "M", "gt6modern:tungstensteel", "casing_machine_dense");
     }
 
     @Test
