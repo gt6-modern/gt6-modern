@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import org.gt6modern.core.content.CatalogMaterialBindings;
+import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.form.MaterialFormId;
 import org.gt6modern.core.material.MaterialId;
 
@@ -13,26 +15,33 @@ import org.gt6modern.core.material.MaterialId;
  * (legacy-reference 3703e403,
  * {@code gregapi/block/behaviors/Drops_SmallOre.java} L48-L104).
  *
- * <p>A destroyed Small Ore block yields {@code oreMultiplier *
- * oreProcessingMultiplier} primary drops plus a Fortune bonus, and
- * optionally the host material's dust via the legacy secondary roll
- * {@code new Random(x ^ y ^ z).nextInt(3 + fortune) > 1}.</p>
+ * <p>Legacy first replaces the block material with
+ * {@code aMaterial.mTargetCrushing.mMaterial} and only then evaluates the rock
+ * branch, the legendary roll, every gem form selector and the multiplier
+ * expression. This port resolves the canonical crushing target exactly once up
+ * front and uses it everywhere as the effective material. Only forms actually
+ * supported by the content catalog or by a canonical vanilla provider
+ * participate; unsupported tier forms fall back to the plain gem form, and the
+ * plain gem branch folds into the crushed fallback when no gem is supported.</p>
  *
- * <p>Intentional simplification (recorded in the task report): the legacy
- * weighted gem-tier / crushed selector collapses to the material's crushed
- * form, which is the dominant legacy outcome and the only representable ore
- * form in the modern form catalog. The {@code gemLegendary} rare roll and the
- * Gneiss / Petrified Wood {@code rockGt} branch have no modern form and stay
- * deferred. The {@code mTargetCrushing} indirection is not modeled: callers
- * pass the material whose crushed item is dropped.</p>
+ * <p>Callers are responsible for supplying multipliers of the resolved
+ * crushing target: {@link Spec#oreMultiplier()} and
+ * {@link Spec#oreProcessingMultiplier()} are the target material's numbers, not
+ * the original block material's numbers.</p>
  */
 public final class SmallOreDrops {
-    /** Primary drop form: the material's crushed item. */
     public static final MaterialFormId CRUSHED_FORM = MaterialFormId.gt6Modern("crushed");
-    /** Secondary drop form: the host material's dust item. */
     public static final MaterialFormId DUST_FORM = MaterialFormId.gt6Modern("dust");
+    public static final MaterialFormId GEM_FORM = MaterialFormId.gt6Modern("gem");
+    public static final MaterialFormId GEM_EXQUISITE_FORM = MaterialFormId.gt6Modern("gem_exquisite");
+    public static final MaterialFormId GEM_FLAWLESS_FORM = MaterialFormId.gt6Modern("gem_flawless");
+    public static final MaterialFormId GEM_FLAWED_FORM = MaterialFormId.gt6Modern("gem_flawed");
+    public static final MaterialFormId GEM_CHIPPED_FORM = MaterialFormId.gt6Modern("gem_chipped");
+    public static final MaterialFormId GEM_LEGENDARY_FORM = MaterialFormId.gt6Modern("gem_legendary");
+    public static final MaterialFormId ROCK_GT_FORM = MaterialFormId.gt6Modern("rock_gt");
 
-    /** Static drop parameters of one small-ore carrier. */
+    private static final CompleteContentCatalog CATALOG = CompleteContentCatalog.loadDefault();
+
     public record Spec(
         int oreMultiplier,
         int oreProcessingMultiplier,
@@ -55,23 +64,12 @@ public final class SmallOreDrops {
         }
     }
 
-    /** One resolved drop entry: form item of a material with a stack count. */
     public record Drop(MaterialId material, MaterialFormId form, int count) {
     }
 
     private SmallOreDrops() {
     }
 
-    /**
-     * Deterministically computes the drops of one small-ore block.
-     *
-     * <p>Exact legacy random contract: {@code new Random(x ^ y ^ z)} warmed up
-     * with sixteen {@code nextInt(10000)} draws, then one
-     * {@code nextInt((1 + fortune) * multiplier)} draw for the Fortune bonus
-     * and one {@code nextInt(3 + fortune)} draw for the secondary host dust.
-     * Fortune bonus uses the legacy integer halving
-     * {@code nextInt((1 + fortune) * m * p) / 2}.</p>
-     */
     public static List<Drop> compute(
         Spec spec,
         MaterialId primaryMaterial,
@@ -81,19 +79,126 @@ public final class SmallOreDrops {
         int fortune,
         boolean silkTouch
     ) {
+        MaterialId source = CatalogMaterialBindings.catalogId(primaryMaterial);
+        MaterialId material = resolveCrushingTarget(source);
         Random random = new Random(x ^ y ^ z);
         for (int i = 0; i < 16; i++) {
             random.nextInt(10000);
         }
         int multiplier = spec.oreMultiplier() * spec.oreProcessingMultiplier();
-        int count = Math.max(1, multiplier
-            + (fortune > 0 ? random.nextInt((1 + fortune) * multiplier) / 2 : 0));
         List<Drop> drops = new ArrayList<>();
-        drops.add(new Drop(primaryMaterial, CRUSHED_FORM, count));
-        if (spec.secondaryHostMaterial().isPresent()
-            && random.nextInt(3 + Math.max(0, fortune)) > 1) {
-            drops.add(new Drop(spec.secondaryHostMaterial().get(), DUST_FORM, 1));
+
+        if (isRockMaterial(material)) {
+            int count = Math.max(1, multiplier
+                + (fortune > 0 ? random.nextInt((1 + fortune) * multiplier) / 2 : 0)
+                + random.nextInt(2));
+            for (int i = 0; i < count; i++) {
+                drops.add(new Drop(material, ROCK_GT_FORM, 1));
+            }
+        } else {
+            if (supports(material, GEM_LEGENDARY_FORM)
+                && random.nextInt(silkTouch ? 5000 : 10000) <= fortune) {
+                drops.add(new Drop(material, GEM_LEGENDARY_FORM, 1));
+            } else {
+                List<Weighted> selector = buildSelector(material, silkTouch);
+                if (!selector.isEmpty()) {
+                    int count = Math.max(1, multiplier
+                        + (fortune > 0 ? random.nextInt((1 + fortune) * multiplier) / 2 : 0));
+                    int total = 0;
+                    for (Weighted w : selector) {
+                        total += w.weight;
+                    }
+                    for (int i = 0; i < count; i++) {
+                        int roll = random.nextInt(total);
+                        for (Weighted w : selector) {
+                            roll -= w.weight;
+                            if (roll < 0) {
+                                drops.add(new Drop(w.material, w.form, w.count));
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (spec.secondaryHostMaterial().isPresent()) {
+            MaterialId host = resolveCrushingTarget(
+                CatalogMaterialBindings.catalogId(spec.secondaryHostMaterial().get()));
+            boolean secondaryRoll = random.nextInt(3 + Math.max(0, fortune)) > 1;
+            if (secondaryRoll && supports(host, DUST_FORM)) {
+                drops.add(new Drop(host, DUST_FORM, 1));
+            }
         }
         return List.copyOf(drops);
+    }
+
+    private static boolean isRockMaterial(MaterialId material) {
+        return material.equals(MaterialId.gt6Modern("gneiss"))
+            || material.equals(MaterialId.gt6Modern("petrified_wood"));
+    }
+
+    private static MaterialId resolveCrushingTarget(MaterialId material) {
+        return CatalogMaterialBindings.catalogId(
+            org.gt6modern.core.recipe.rule.RuleMaterialProfiles.require(material)
+                .crushing().materialId());
+    }
+
+    private static boolean supports(MaterialId material, MaterialFormId form) {
+        return CATALOG.supports(material, form.value().path())
+            || CatalogMaterialBindings.vanillaItem(material, form.value().path()).isPresent();
+    }
+
+    private static List<Weighted> buildSelector(MaterialId material, boolean silkTouch) {
+        List<Weighted> selector = new ArrayList<>();
+
+        boolean plainGem = supports(material, GEM_FORM);
+        boolean flawed = supports(material, GEM_FLAWED_FORM);
+        boolean chipped = supports(material, GEM_CHIPPED_FORM);
+        boolean crushed = supports(material, CRUSHED_FORM);
+        boolean dust = supports(material, DUST_FORM);
+
+        if (supports(material, GEM_EXQUISITE_FORM)) {
+            add(selector, material, GEM_EXQUISITE_FORM, 1, silkTouch ? 3 : 1);
+        } else if (plainGem) {
+            add(selector, material, GEM_FORM, 4, silkTouch ? 3 : 1);
+        }
+        if (supports(material, GEM_FLAWLESS_FORM)) {
+            add(selector, material, GEM_FLAWLESS_FORM, 1, silkTouch ? 6 : 2);
+        } else if (plainGem) {
+            add(selector, material, GEM_FORM, 2, silkTouch ? 6 : 2);
+        }
+        if (plainGem) {
+            add(selector, material, GEM_FORM, 1, silkTouch ? 6 : 12);
+        }
+
+        if (flawed) {
+            add(selector, material, GEM_FLAWED_FORM, 2, silkTouch ? 10 : 5);
+            if (crushed) {
+                add(selector, material, CRUSHED_FORM, 1, silkTouch ? 5 : 10);
+            }
+        } else if (crushed) {
+            add(selector, material, CRUSHED_FORM, 1, 15);
+        }
+
+        if (chipped) {
+            add(selector, material, GEM_CHIPPED_FORM, 4, silkTouch ? 10 : 5);
+            if (crushed) {
+                add(selector, material, CRUSHED_FORM, 1, silkTouch ? 5 : 10);
+            } else if (dust) {
+                add(selector, material, DUST_FORM, 1, silkTouch ? 5 : 10);
+            }
+        } else if (crushed) {
+            add(selector, material, CRUSHED_FORM, 1, 15);
+        }
+        return selector;
+    }
+
+    private static void add(
+            List<Weighted> selector, MaterialId material, MaterialFormId form, int count, int weight) {
+        selector.add(new Weighted(material, form, count, weight));
+    }
+
+    private record Weighted(MaterialId material, MaterialFormId form, int count, int weight) {
     }
 }
