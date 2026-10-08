@@ -46,6 +46,9 @@ if (-not $PSBoundParameters.ContainsKey('MinimumChunk')) {
 if (-not $PSBoundParameters.ContainsKey('MaximumChunk')) {
     $MaximumChunk = if ($AuditDimension -eq 'minecraft:the_end') { 6 } else { 76 }
 }
+if ($AuditMode -eq 'gt6_replacement' -and $AuditDimension -eq 'minecraft:the_end' -and -not $PSBoundParameters.ContainsKey('AuditCatalog')) {
+    $AuditCatalog = 'gt6modern:end_large_veins'
+}
 
 function Write-Log([string]$Message) {
     Write-Host "[GT6 worldgen audit] $Message"

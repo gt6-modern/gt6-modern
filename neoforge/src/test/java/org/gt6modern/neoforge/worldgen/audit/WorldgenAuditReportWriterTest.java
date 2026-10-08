@@ -126,6 +126,57 @@ class WorldgenAuditReportWriterTest {
     }
 
     @Test
+    void sameCoordinatePreparationAndBoundedTimingsAreAddedNotDoubleCounted()
+        throws Exception {
+        WorldgenAuditReportWriter.write(
+            temporaryDirectory,
+            baselineSnapshot(),
+            List.of(new WorldgenChunkTiming(0, 0, 19_000_000_000L, 1_000_000_000L)),
+            List.of(new WorldgenChunkTiming(0, 0, 20_000_000_000L, 0)),
+            "1.21.1",
+            "0.0.1-dev"
+        );
+
+        JsonObject summary = JsonParser.parseString(Files.readString(
+            temporaryDirectory.resolve(WorldgenAuditReportWriter.SUMMARY_FILE)
+        )).getAsJsonObject();
+        JsonObject performance = summary.getAsJsonObject("performance");
+        assertEquals(
+            39_000.0,
+            performance.get("generation_elapsed_ms").getAsDouble()
+        );
+        assertEquals(1_000.0, performance.get("scan_elapsed_ms").getAsDouble());
+        assertEquals(
+            40_000.0,
+            performance.get("maximum_chunk_elapsed_ms").getAsDouble()
+        );
+    }
+
+    @Test
+    void independentHaloPreparationIsNotSummedIntoMaximum() throws Exception {
+        WorldgenAuditReportWriter.write(
+            temporaryDirectory,
+            baselineSnapshot(),
+            List.of(new WorldgenChunkTiming(0, 0, 19_000_000_000L, 1_000_000_000L)),
+            List.of(
+                new WorldgenChunkTiming(0, 0, 20_000_000_000L, 0),
+                new WorldgenChunkTiming(-1, -1, 25_000_000_000L, 0)
+            ),
+            "1.21.1",
+            "0.0.1-dev"
+        );
+
+        JsonObject summary = JsonParser.parseString(Files.readString(
+            temporaryDirectory.resolve(WorldgenAuditReportWriter.SUMMARY_FILE)
+        )).getAsJsonObject();
+        JsonObject performance = summary.getAsJsonObject("performance");
+        assertEquals(
+            40_000.0,
+            performance.get("maximum_chunk_elapsed_ms").getAsDouble()
+        );
+    }
+
+    @Test
     void invalidBoundedTimingIsStillRejectedWithPreparationPresent() {
         assertThrows(
             IllegalArgumentException.class,

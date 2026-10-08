@@ -9,8 +9,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
@@ -142,12 +144,27 @@ public final class WorldgenAuditReportWriter {
                 .mapToLong(WorldgenChunkTiming::generationNanos)
                 .sum();
         long scanNanos = timings.stream().mapToLong(WorldgenChunkTiming::scanNanos).sum();
-        long maximumChunkNanos = java.util.stream.Stream.concat(
-            timings.stream().mapToLong(WorldgenChunkTiming::totalNanos).boxed(),
-            preparationTimings.stream()
-                .mapToLong(WorldgenChunkTiming::totalNanos)
-                .boxed()
-        ).mapToLong(Long::longValue).max().orElse(0);
+        Map<Long, Long> maximumByCoordinate = new HashMap<>();
+        for (WorldgenChunkTiming timing : timings) {
+            long key = packCoordinate(timing.chunkX(), timing.chunkZ());
+            maximumByCoordinate.merge(
+                key,
+                timing.totalNanos(),
+                Math::addExact
+            );
+        }
+        for (WorldgenChunkTiming timing : preparationTimings) {
+            long key = packCoordinate(timing.chunkX(), timing.chunkZ());
+            maximumByCoordinate.merge(
+                key,
+                Math.addExact(timing.generationNanos(), timing.scanNanos()),
+                Math::addExact
+            );
+        }
+        long maximumChunkNanos = maximumByCoordinate.values().stream()
+            .mapToLong(Long::longValue)
+            .max()
+            .orElse(0);
         JsonObject performance = new JsonObject();
         performance.addProperty("generation_elapsed_ms", nanosToMillis(generationNanos));
         performance.addProperty("scan_elapsed_ms", nanosToMillis(scanNanos));
@@ -278,12 +295,15 @@ public final class WorldgenAuditReportWriter {
                     "Worldgen chunk timing is outside declared bounds"
                 );
             }
-            long key = (long) timing.chunkX() << 32
-                ^ Integer.toUnsignedLong(timing.chunkZ());
+            long key = packCoordinate(timing.chunkX(), timing.chunkZ());
             if (!coordinates.add(key)) {
                 throw new IllegalArgumentException("Duplicate worldgen chunk timing");
             }
         }
+    }
+
+    private static long packCoordinate(int chunkX, int chunkZ) {
+        return (long) chunkX << 32 ^ Integer.toUnsignedLong(chunkZ);
     }
 
     private static void requireVersion(String value, String name) {

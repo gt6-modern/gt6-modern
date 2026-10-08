@@ -28,6 +28,7 @@ configuration_text() {
     local dimension="$2"
     local minimum_chunk="${3:-}"
     local maximum_chunk="${4:-}"
+    local catalog_override="${5:-}"
     if [[ -z $minimum_chunk || -z $maximum_chunk ]]; then
         if [[ $dimension == 'minecraft:the_end' ]]; then
             minimum_chunk="${minimum_chunk:--6}"
@@ -42,7 +43,11 @@ configuration_text() {
         text+=";dimension=$dimension"
     fi
     if [[ $mode == 'gt6_replacement' ]]; then
-        text+=';catalog=gt6modern:starter_overworld;grid_spacing=3;generation_schedule=features-halo1-xz-v1'
+        local catalog="${catalog_override:-gt6modern:starter_overworld}"
+        if [[ -z $catalog_override && $dimension == 'minecraft:the_end' ]]; then
+            catalog='gt6modern:end_large_veins'
+        fi
+        text+=";catalog=$catalog;grid_spacing=3;generation_schedule=features-halo1-xz-v1"
     fi
     printf '%s' "$text"
 }
@@ -241,6 +246,7 @@ write_fake_gradle() {
         'if [[ -n ${GT6_TEST_EXPECTED_MAX_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MAX_CHUNK_X:-} != "$GT6_TEST_EXPECTED_MAX_CHUNK" ]]; then printf "unexpected max chunk X: %s\n" "${GT6_WORLDGEN_AUDIT_MAX_CHUNK_X:-}" >&2; exit 7; fi' \
         'if [[ -n ${GT6_TEST_EXPECTED_MIN_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z:-} != "$GT6_TEST_EXPECTED_MIN_CHUNK" ]]; then printf "unexpected min chunk Z: %s\n" "${GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z:-}" >&2; exit 7; fi' \
         'if [[ -n ${GT6_TEST_EXPECTED_MAX_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z:-} != "$GT6_TEST_EXPECTED_MAX_CHUNK" ]]; then printf "unexpected max chunk Z: %s\n" "${GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z:-}" >&2; exit 7; fi' \
+        'if [[ -n ${GT6_TEST_EXPECTED_CATALOG:-} && ${GT6_WORLDGEN_AUDIT_CATALOG:-} != "$GT6_TEST_EXPECTED_CATALOG" ]]; then printf "unexpected catalog: %s\n" "${GT6_WORLDGEN_AUDIT_CATALOG:-}" >&2; exit 7; fi' \
         'run=a; [[ $GT6_WORLDGEN_AUDIT_OUTPUT == *-b ]] && run=b' \
         'mkdir -p "$GT6_WORLDGEN_AUDIT_OUTPUT"' \
         'cp "$GT6_TEST_FIXTURE_DIRECTORY/summary-$run.json" "$GT6_WORLDGEN_AUDIT_OUTPUT/summary.json"' \
@@ -261,6 +267,14 @@ run_driver() {
     local maximum_chunk_override="${6:-}"
     local expected_min_chunk="${7:-}"
     local expected_max_chunk="${8:-}"
+    local catalog_override="${9:-}"
+    local expected_catalog=""
+    if [[ $mode == 'gt6_replacement' ]]; then
+        expected_catalog="${catalog_override:-gt6modern:starter_overworld}"
+        if [[ -z $catalog_override && $dimension == 'minecraft:the_end' ]]; then
+            expected_catalog='gt6modern:end_large_veins'
+        fi
+    fi
     local sandbox="$temporary_root/$driver-$(basename "$scenario_directory")"
     # PowerShell resolves the exact audit root before its normal cleanup.
     mkdir -p "$sandbox/qa" "$sandbox/neoforge/build/worldgen-audit"
@@ -279,8 +293,10 @@ run_driver() {
             )
             [[ -n $minimum_chunk_override ]] && bash_env+=(GT6_WORLDGEN_AUDIT_MIN_CHUNK="$minimum_chunk_override")
             [[ -n $maximum_chunk_override ]] && bash_env+=(GT6_WORLDGEN_AUDIT_MAX_CHUNK="$maximum_chunk_override")
+            [[ -n $catalog_override ]] && bash_env+=(GT6_WORLDGEN_AUDIT_CATALOG="$catalog_override")
             [[ -n $expected_min_chunk ]] && bash_env+=(GT6_TEST_EXPECTED_MIN_CHUNK="$expected_min_chunk")
             [[ -n $expected_max_chunk ]] && bash_env+=(GT6_TEST_EXPECTED_MAX_CHUNK="$expected_max_chunk")
+            [[ -n $expected_catalog ]] && bash_env+=(GT6_TEST_EXPECTED_CATALOG="$expected_catalog")
             env "${bash_env[@]}" bash qa/run-worldgen-audit.sh
         ) >"$sandbox/stdout.log" 2>"$sandbox/stderr.log"
     else
@@ -294,10 +310,12 @@ run_driver() {
             )
             [[ -n $minimum_chunk_override ]] && ps_flags+=(-MinimumChunk "$minimum_chunk_override")
             [[ -n $maximum_chunk_override ]] && ps_flags+=(-MaximumChunk "$maximum_chunk_override")
+            [[ -n $catalog_override ]] && ps_flags+=(-AuditCatalog "$catalog_override")
             env \
                 GT6_TEST_FIXTURE_DIRECTORY="$scenario_directory" \
                 ${expected_min_chunk:+GT6_TEST_EXPECTED_MIN_CHUNK="$expected_min_chunk"} \
                 ${expected_max_chunk:+GT6_TEST_EXPECTED_MAX_CHUNK="$expected_max_chunk"} \
+                ${expected_catalog:+GT6_TEST_EXPECTED_CATALOG="$expected_catalog"} \
                 pwsh "${ps_flags[@]}"
         ) >"$sandbox/stdout.log" 2>"$sandbox/stderr.log"
     fi
@@ -411,14 +429,22 @@ done
 assert_configuration() {
     local mode="$1"
     local dimension="$2"
+    local catalog_override="${3:-}"
     local text digest scenario_directory driver sandbox output
-    text="$(configuration_text "$mode" "$dimension")"
+    if [[ -n $catalog_override ]]; then
+        text="$(configuration_text "$mode" "$dimension" '' '' "$catalog_override")"
+    else
+        text="$(configuration_text "$mode" "$dimension")"
+    fi
     digest="$(printf '%s' "$text" | sha256sum | awk '{print $1}')"
     scenario_directory="$temporary_root/fixture-configuration-${mode}-${dimension//:/_}"
+    if [[ -n $catalog_override ]]; then
+        scenario_directory="$scenario_directory-$(printf '%s' "$catalog_override" | sha256sum | awk '{print substr($1,1,8)}')"
+    fi
     prepare_scenario "$scenario_directory" configuration "$mode" "$dimension" "$digest"
     for driver in sh ps1; do
         sandbox="$temporary_root/$driver-$(basename "$scenario_directory")"
-        if ! run_driver "$driver" "$scenario_directory" "$mode" "$dimension"; then
+        if ! run_driver "$driver" "$scenario_directory" "$mode" "$dimension" '' '' '' '' "$catalog_override"; then
             fail "$driver $mode $dimension configuration control exited nonzero"
             keep_temporary=1
             sed -n '1,120p' "$sandbox/stderr.log" >&2
@@ -474,6 +500,7 @@ assert_configuration vanilla_baseline minecraft:overworld
 assert_configuration gt6_replacement minecraft:overworld
 assert_configuration gt6_replacement minecraft:the_nether
 assert_configuration gt6_replacement minecraft:the_end
+assert_configuration gt6_replacement minecraft:the_end gt6modern:starter_overworld
 assert_invalid_dimension
 
 # B01: the End main-island audit declares its own central-island window

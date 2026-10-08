@@ -46,7 +46,11 @@ run_prefix='baseline'
 case "$audit_mode" in
     vanilla_baseline) ;;
     gt6_replacement)
-        audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:starter_overworld}"
+        if [[ $audit_dimension == 'minecraft:the_end' ]]; then
+            audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:end_large_veins}"
+        else
+            audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:starter_overworld}"
+        fi
         run_prefix='replacement'
         ;;
     *)

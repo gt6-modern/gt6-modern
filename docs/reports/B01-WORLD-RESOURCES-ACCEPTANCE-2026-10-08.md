@@ -56,6 +56,14 @@
 
 此前 solar/roof 失败保留为未确证根因的历史失败；缓存 skylight/600 tick 刷新只是假说，本轮 A/B 未复现，仍不能宣称已修复或证实根因。未修改 solar 生产规则或削弱断言。progression checker 尚不能以忽略 universal item outputs 的聚合图代表完整墙制造路径；B02 制造依赖、完整候选独立审查、授权合并及当前 main 复验仍开放，B11 不解锁。
 
+## PR #380 审查修正（2026-10-08）
+
+- D156 已明确现代 adapter 向 core 五格门传入 `worldY - minBuildHeight`，并引用 D091 的底层锚定决定。旧版绝对 `yCoord < 5` 来源和旧 adapter 行为保留为历史；这会让主世界 -59 的高度门通过，而 -60 仍失败。
+- 审查指出审计最大 chunk 耗时须按同一坐标累加 FEATURES 准备及后续 FULL/扫描，而不能只取两阶段分别的最大值；修正正在进行。上文三维度通过结果来自修正前度量实现，不能冒称已通过修正后性能门。
+- 审查指出仅指定 End 维度时默认 catalog 仍指向 Overworld；Bash/PowerShell 默认入口修正正在进行，显式 catalog 覆盖须保留。上文三维度六世界审计中的两份 End 世界使用明确的正确 catalog，不是默认入口的验证。
+
+上述审查修正后的 focused、驱动及必要完整复验等待实际结果；上文构建/JAR/manifest 和历史原文均保留各自候选范围。
+
 ## B01 视觉来源与派生
 
 This B01-owned presentation reuses existing imports from the pinned legacy tree
