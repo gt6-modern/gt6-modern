@@ -24,6 +24,7 @@ import org.gt6modern.core.attachment.AttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentCatalogEntry;
 import org.gt6modern.core.attachment.CatalogAttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentId;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.attachment.SideAttachment;
@@ -92,8 +93,7 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.SUCCESS;
         }
         if (ItemFilterCoverBehavior.ID.equals(behavior.id())
-            && level.getBlockEntity(pos.relative(direction))
-                instanceof BrassItemPipeBlockEntity) {
+            && bothSidesAreItemPipeHosts(host, level, pos, direction)) {
             if (!level.isClientSide) {
                 message(player, "message.gt6modern.cover.item_filter.pipe_face_blocked");
             }
@@ -556,6 +556,20 @@ public final class SideAttachmentInteractions {
     private static SideAttachmentHost host(Level level, BlockPos pos) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         return blockEntity instanceof SideAttachmentHost host ? host : null;
+    }
+
+    private static boolean bothSidesAreItemPipeHosts(
+        SideAttachmentHost host,
+        Level level,
+        BlockPos pos,
+        Direction direction
+    ) {
+        if (!host.supportsAttachment(AttachmentHostRequirement.ITEM_PIPE)) {
+            return false;
+        }
+        BlockEntity neighbor = level.getBlockEntity(pos.relative(direction));
+        return neighbor instanceof SideAttachmentHost neighborHost
+            && neighborHost.supportsAttachment(AttachmentHostRequirement.ITEM_PIPE);
     }
 
     private static void message(Player player, String key, Object... arguments) {

@@ -93,8 +93,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     @Override
     public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
-        return side != null
-            && attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
+        if (side == null) {
+            return false;
+        }
+        if (definition.kind() == TransportKind.ITEM_PIPE
+            && !(neighbor instanceof CatalogTransportBlockEntity)) {
+            return false;
+        }
+        return attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
                 .allowsConnection()
             && TypedTransportNodeHost.super.canConnectTransport(side, neighbor);
     }

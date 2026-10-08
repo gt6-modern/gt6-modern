@@ -25,7 +25,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import org.gt6modern.core.transport.StarterTransportTypes;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
@@ -231,17 +230,20 @@ public final class BrassItemPipeBlock extends BaseEntityBlock {
             BlockEntity neighbor = level.getBlockEntity(neighborPos);
             boolean faceOpen = allowsConnection(self, side)
                 && allowsConnection(neighbor, side.getOpposite());
-            boolean sameFamily = neighbor instanceof TypedTransportNodeHost typed
-                && StarterTransportTypes.ITEM_PIPE_FAMILY.equals(
-                    typed.transportType().familyId()
-                );
-            boolean connected = faceOpen && sameFamily;
-            if (faceOpen && !sameFamily) {
-                connected = level.getCapability(
-                    Capabilities.ItemHandler.BLOCK,
-                    neighborPos,
-                    side.getOpposite()
-                ) != null;
+            boolean connected;
+            if (self instanceof TransportNodeHost own
+                && neighbor instanceof TransportNodeHost other) {
+                connected = faceOpen
+                    && own.canConnectTransport(side, other)
+                    && other.canConnectTransport(side.getOpposite(), own);
+            } else {
+                connected = faceOpen
+                    && !(neighbor instanceof TransportNodeHost)
+                    && level.getCapability(
+                        Capabilities.ItemHandler.BLOCK,
+                        neighborPos,
+                        side.getOpposite()
+                    ) != null;
             }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);
         }
