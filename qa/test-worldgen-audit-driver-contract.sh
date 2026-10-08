@@ -26,12 +26,23 @@ fail() {
 configuration_text() {
     local mode="$1"
     local dimension="$2"
-    local text="minecraft=1.21.1;neoforge=21.1.230;gt6modern=0.0.1-dev;mode=$mode;seed=602214076000;chunks=64..76;y_band=32;structures=false;max_bg_threads=1"
+    local minimum_chunk="${3:-}"
+    local maximum_chunk="${4:-}"
+    if [[ -z $minimum_chunk || -z $maximum_chunk ]]; then
+        if [[ $dimension == 'minecraft:the_end' ]]; then
+            minimum_chunk="${minimum_chunk:--6}"
+            maximum_chunk="${maximum_chunk:-6}"
+        else
+            minimum_chunk="${minimum_chunk:-64}"
+            maximum_chunk="${maximum_chunk:-76}"
+        fi
+    fi
+    local text="minecraft=1.21.1;neoforge=21.1.230;gt6modern=0.0.1-dev;mode=$mode;seed=602214076000;chunks=$minimum_chunk..$maximum_chunk;y_band=32;structures=false;max_bg_threads=1"
     if [[ $dimension != 'minecraft:overworld' ]]; then
         text+=";dimension=$dimension"
     fi
     if [[ $mode == 'gt6_replacement' ]]; then
-        text+=';catalog=gt6modern:starter_overworld;grid_spacing=3'
+        text+=';catalog=gt6modern:starter_overworld;grid_spacing=3;generation_schedule=features-halo1-xz-v1'
     fi
     printf '%s' "$text"
 }
@@ -70,6 +81,8 @@ for my $report ($a, $b) {
     $report->{mode} = $mode;
     $report->{dimension} = $dimension;
     $report->{configuration_digest} = $expected_digest;
+    $report->{generation_schedule} = 'features-halo1-xz-v1'
+        if $mode eq 'gt6_replacement';
 }
 for my $surface ($surface_a, $surface_b) {
     $surface->{mode} = $mode;
@@ -184,6 +197,26 @@ if ($scenario eq 'replacement-zero') {
     $b->{block_totals}->[0]->{count} = 99;
 } elsif ($scenario eq 'configuration') {
     # Valid report used to observe the production configuration text/digest.
+} elsif ($scenario eq 'replacement-schedule-wrong') {
+    for my $report ($a, $b) {
+        $report->{generation_schedule} = 'full-xz-v1';
+    }
+} elsif ($scenario eq 'replacement-schedule-missing') {
+    for my $report ($a, $b) {
+        delete $report->{generation_schedule};
+    }
+} elsif ($scenario eq 'replacement-digest-mismatch') {
+    $b->{deterministic_digest} = 'c' x 64;
+} elsif ($scenario eq 'performance-over-chunk') {
+    for my $report ($a, $b) {
+        $report->{performance}->{maximum_chunk_elapsed_ms} = 30000.5;
+    }
+} elsif ($scenario eq 'performance-over-total') {
+    for my $report ($a, $b) {
+        $report->{performance}->{generation_elapsed_ms} = 180000.25;
+        $report->{performance}->{scan_elapsed_ms} = 0;
+        $report->{performance}->{maximum_chunk_elapsed_ms} = 1;
+    }
 } else {
     die "Unknown scenario $scenario\n";
 }
@@ -204,6 +237,10 @@ write_fake_gradle() {
         '#!/usr/bin/env bash' \
         'set -Eeuo pipefail' \
         'if [[ -z ${GT6_WORLDGEN_AUDIT_OUTPUT:-} ]]; then exit 0; fi' \
+        'if [[ -n ${GT6_TEST_EXPECTED_MIN_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MIN_CHUNK_X:-} != "$GT6_TEST_EXPECTED_MIN_CHUNK" ]]; then printf "unexpected min chunk X: %s\n" "${GT6_WORLDGEN_AUDIT_MIN_CHUNK_X:-}" >&2; exit 7; fi' \
+        'if [[ -n ${GT6_TEST_EXPECTED_MAX_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MAX_CHUNK_X:-} != "$GT6_TEST_EXPECTED_MAX_CHUNK" ]]; then printf "unexpected max chunk X: %s\n" "${GT6_WORLDGEN_AUDIT_MAX_CHUNK_X:-}" >&2; exit 7; fi' \
+        'if [[ -n ${GT6_TEST_EXPECTED_MIN_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z:-} != "$GT6_TEST_EXPECTED_MIN_CHUNK" ]]; then printf "unexpected min chunk Z: %s\n" "${GT6_WORLDGEN_AUDIT_MIN_CHUNK_Z:-}" >&2; exit 7; fi' \
+        'if [[ -n ${GT6_TEST_EXPECTED_MAX_CHUNK:-} && ${GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z:-} != "$GT6_TEST_EXPECTED_MAX_CHUNK" ]]; then printf "unexpected max chunk Z: %s\n" "${GT6_WORLDGEN_AUDIT_MAX_CHUNK_Z:-}" >&2; exit 7; fi' \
         'run=a; [[ $GT6_WORLDGEN_AUDIT_OUTPUT == *-b ]] && run=b' \
         'mkdir -p "$GT6_WORLDGEN_AUDIT_OUTPUT"' \
         'cp "$GT6_TEST_FIXTURE_DIRECTORY/summary-$run.json" "$GT6_WORLDGEN_AUDIT_OUTPUT/summary.json"' \
@@ -220,6 +257,10 @@ run_driver() {
     local scenario_directory="$2"
     local mode="$3"
     local dimension="$4"
+    local minimum_chunk_override="${5:-}"
+    local maximum_chunk_override="${6:-}"
+    local expected_min_chunk="${7:-}"
+    local expected_max_chunk="${8:-}"
     local sandbox="$temporary_root/$driver-$(basename "$scenario_directory")"
     # PowerShell resolves the exact audit root before its normal cleanup.
     mkdir -p "$sandbox/qa" "$sandbox/neoforge/build/worldgen-audit"
@@ -231,19 +272,33 @@ run_driver() {
     if [[ $driver == sh ]]; then
         (
             cd "$sandbox"
-            GT6_TEST_FIXTURE_DIRECTORY="$scenario_directory" \
-            GT6_WORLDGEN_AUDIT_MODE="$mode" \
-            GT6_WORLDGEN_AUDIT_DIMENSION="$dimension" \
-                bash qa/run-worldgen-audit.sh
+            local -a bash_env=(
+                GT6_TEST_FIXTURE_DIRECTORY="$scenario_directory"
+                GT6_WORLDGEN_AUDIT_MODE="$mode"
+                GT6_WORLDGEN_AUDIT_DIMENSION="$dimension"
+            )
+            [[ -n $minimum_chunk_override ]] && bash_env+=(GT6_WORLDGEN_AUDIT_MIN_CHUNK="$minimum_chunk_override")
+            [[ -n $maximum_chunk_override ]] && bash_env+=(GT6_WORLDGEN_AUDIT_MAX_CHUNK="$maximum_chunk_override")
+            [[ -n $expected_min_chunk ]] && bash_env+=(GT6_TEST_EXPECTED_MIN_CHUNK="$expected_min_chunk")
+            [[ -n $expected_max_chunk ]] && bash_env+=(GT6_TEST_EXPECTED_MAX_CHUNK="$expected_max_chunk")
+            env "${bash_env[@]}" bash qa/run-worldgen-audit.sh
         ) >"$sandbox/stdout.log" 2>"$sandbox/stderr.log"
     else
         (
             cd "$sandbox"
-            GT6_TEST_FIXTURE_DIRECTORY="$scenario_directory" \
-                pwsh -NoLogo -NoProfile -File qa/run-worldgen-audit.ps1 \
-                    -AuditMode "$mode" \
-                    -AuditDimension "$dimension" \
-                    -GradleCommand "$sandbox/gradlew"
+            local -a ps_flags=(
+                -NoLogo -NoProfile -File qa/run-worldgen-audit.ps1
+                -AuditMode "$mode"
+                -AuditDimension "$dimension"
+                -GradleCommand "$sandbox/gradlew"
+            )
+            [[ -n $minimum_chunk_override ]] && ps_flags+=(-MinimumChunk "$minimum_chunk_override")
+            [[ -n $maximum_chunk_override ]] && ps_flags+=(-MaximumChunk "$maximum_chunk_override")
+            env \
+                GT6_TEST_FIXTURE_DIRECTORY="$scenario_directory" \
+                ${expected_min_chunk:+GT6_TEST_EXPECTED_MIN_CHUNK="$expected_min_chunk"} \
+                ${expected_max_chunk:+GT6_TEST_EXPECTED_MAX_CHUNK="$expected_max_chunk"} \
+                pwsh "${ps_flags[@]}"
         ) >"$sandbox/stdout.log" 2>"$sandbox/stderr.log"
     fi
 }
@@ -280,14 +335,30 @@ assert_accepted() {
     local scenario="$1"
     local mode="$2"
     local dimension="$3"
+    local minimum_chunk_override="${4:-}"
+    local maximum_chunk_override="${5:-}"
     local text digest scenario_directory driver sandbox
-    text="$(configuration_text "$mode" "$dimension")"
+    if [[ -n $minimum_chunk_override || -n $maximum_chunk_override ]]; then
+        text="$(configuration_text "$mode" "$dimension" "$minimum_chunk_override" "$maximum_chunk_override")"
+    else
+        text="$(configuration_text "$mode" "$dimension")"
+    fi
     digest="$(printf '%s' "$text" | sha256sum | awk '{print $1}')"
+    local expected_min_chunk expected_max_chunk
+    if [[ -n $minimum_chunk_override || -n $maximum_chunk_override ]]; then
+        expected_min_chunk="$minimum_chunk_override"
+        expected_max_chunk="$maximum_chunk_override"
+    else
+        local expected_chunks="${text#*;chunks=}"
+        expected_min_chunk="${expected_chunks%%..*}"
+        local after_min="${expected_chunks#*..}"
+        expected_max_chunk="${after_min%%;*}"
+    fi
     scenario_directory="$temporary_root/fixture-$scenario"
     prepare_scenario "$scenario_directory" "$scenario" "$mode" "$dimension" "$digest"
     for driver in sh ps1; do
         sandbox="$temporary_root/$driver-$(basename "$scenario_directory")"
-        if run_driver "$driver" "$scenario_directory" "$mode" "$dimension"; then
+        if run_driver "$driver" "$scenario_directory" "$mode" "$dimension" "$minimum_chunk_override" "$maximum_chunk_override" "$expected_min_chunk" "$expected_max_chunk"; then
             printf 'PASS: %s %s accepted\n' "$driver" "$scenario"
         else
             fail "$driver $scenario expected acceptance but exited nonzero"
@@ -317,6 +388,11 @@ assert_accepted baseline-block-relative-exact vanilla_baseline minecraft:overwor
 assert_rejected baseline-block-relative-over vanilla_baseline minecraft:overworld 'block[- ]total drift'
 assert_rejected replacement-bucket-delta gt6_replacement minecraft:overworld 'replacement bucket differs'
 assert_rejected replacement-block-delta gt6_replacement minecraft:overworld 'replacement block[- ]total drift'
+assert_rejected replacement-schedule-wrong gt6_replacement minecraft:overworld 'generation_schedule'
+assert_rejected replacement-schedule-missing gt6_replacement minecraft:overworld 'generation_schedule'
+assert_rejected replacement-digest-mismatch gt6_replacement minecraft:overworld 'deterministic digests differ'
+assert_rejected performance-over-chunk gt6_replacement minecraft:overworld 'maximum chunk time'
+assert_rejected performance-over-total gt6_replacement minecraft:overworld 'total time'
 
 # D139: only exact source-declared ordinary iron/gold among the tracked IDs
 # may occur in the Overworld replacement. No copper, deep, or raw-metal waiver.
@@ -399,6 +475,16 @@ assert_configuration gt6_replacement minecraft:overworld
 assert_configuration gt6_replacement minecraft:the_nether
 assert_configuration gt6_replacement minecraft:the_end
 assert_invalid_dimension
+
+# B01: the End main-island audit declares its own central-island window
+# (-6..6 by default, both modes); explicit bounds still win. Other
+# dimensions keep the fixed 64..76 replacement window.
+assert_accepted replacement-zero gt6_replacement minecraft:the_end
+assert_accepted baseline-bucket-within vanilla_baseline minecraft:the_end
+assert_accepted replacement-zero gt6_replacement minecraft:the_end 0 31
+assert_accepted replacement-zero gt6_replacement minecraft:overworld
+assert_accepted replacement-zero vanilla_baseline minecraft:overworld
+assert_accepted replacement-zero gt6_replacement minecraft:the_nether
 
 if ((failures > 0)); then
     printf '%d contract assertion(s) failed\n' "$failures" >&2
