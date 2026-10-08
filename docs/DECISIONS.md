@@ -510,8 +510,10 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 
 ---
 
-### D147 — G03 small-ore drops port the Drops_SmallOre count/secondary contract with the gem-tier selector collapsed to crushed
-- **Status:** Accepted
+### D147 — G03 small-ore drops: historical collapsed selector, superseded by B01
+- **Status:** Historical collapsed-selector deferral superseded for supported registered forms by the B01 reconstruction (2026-10-08); package acceptance pending.
+- **B01 current decision:** `SmallOreDrops` restores the pinned `Drops_SmallOre` random-call order: canonical `targetCrushing` material and its multipliers, `x^y^z` seed, sixteen warmups, Fortune-only count roll, Silk Touch selector weights, supported legendary roll, Gneiss/Petrified Wood rock branch and secondary-host crushing target. Catalog-supported forms and canonical vanilla providers determine availability; unsupported forms follow legacy fallbacks, with no invented aliases. `CatalogMaterialBindings` supplies plain gems for lapis, diamond, emerald, coal and nether_quartz using their vanilla items. The platform resolves the same provider identity for actual loot. See the [reconstructed-candidate report](reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md) for evidence and open gates.
+- **Historical decision (retained below):**
 - **Date:** 2026-09-09
 - **Task:** P12-G03 extraction interaction slice (small-ore drops + Prospector)
 - **Context:** The small-ore carriers shipped with D092's temporary self-drop. The legacy `Drops_SmallOre` selector (Drops_SmallOre.java L48-L104) references gem tiers (exquisite/flawless/flawed/chipped), `gemLegendary` and `rockGt` forms that do not exist in the modern form catalog, so the full selector is not representable yet.
@@ -523,7 +525,9 @@ neoforge:add_features biome modifiers. Intentional differences: (a) the legacy p
 ---
 
 ### D148 — G03 Prospector is a standalone tool with the ToolCompat probe semantics
-- **Status:** Accepted
+- **Status:** Accepted; B01 acquisition/presentation update (2026-10-08), candidate acceptance pending.
+- **B01 current decision:** The user-approved modern standalone recipe is an iron `tool_head_hammer` plus `minecraft:stick`, shapeless. Durability remains 256, quality 0 and wear 10 per use. These fixed tool stats/recipe are an intentional modern choice, not full legacy material-tool parity. Four model layers use the existing verified CC0 wood stick and metallic hammer-head assets in handle/overlay/head/overlay order, with fixed Wood `643200` and Iron `c8c8c8` tints. B02 retains hammer-head manufacturing. The old pickaxe placeholder and provenance deferral below are historical, superseded by this update; the real-client visual gate remains open. Provenance and validation are in the [B01 report](reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md).
+- **Historical decision (retained below):**
 - **Date:** 2026-09-09
 - **Task:** P12-G03 extraction interaction slice
 - **Context:** Legacy prospector behavior lives on the hard hammer (`GT_Tool_HardHammer.java` L134) and `ToolCompat.prospectOre/prospectStone`; the modern tool set has no MultiItemTool equivalent yet, so the behavior needs a standalone item.

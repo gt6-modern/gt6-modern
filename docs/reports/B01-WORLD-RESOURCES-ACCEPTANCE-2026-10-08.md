@@ -1,3 +1,111 @@
+# B01 世界资源与勘探开采：重建候选与历史验收
+
+## 当前重建候选（2026-10-08 UTC）
+
+状态：ACTIVE；自动化复验进行中，真实客户端视觉阻塞，尚未独立审查/合并或完成当前 main 验收。
+重建基于 main `8a2adaa0`，任务分支 `agent/dot/b01-world-resources`；源码/文档 WIP 的持久化提交由发布者记录。下方历史正文完整保留，不把旧候选的 3,064 Java、526 native 或历史 JAR 摘要当作重建树结果。
+
+### 行为与边界
+
+- D147 的压缩为 crushed 的历史暂缓已由支持的已注册形式取代：先取 canonical `targetCrushing` 和目标倍数，再按旧版 RNG 调用顺序执行 16 次 warmup、Fortune 数量、Silk Touch 权重、legendary/rock 分支及 secondary host。五个普通 gem 提供方统一在 `CatalogMaterialBindings`：lapis→lapis_lazuli、diamond→diamond、emerald→emerald、coal→coal、nether_quartz→quartz（右侧均为 `minecraft` 物品）；无新增别名或本地重复生产映射。
+- D148 保持 ToolCompat 探矿语义；用户批准现代铁锤头 + `minecraft:stick` 无序配方，耐久 256、质量 0、每次损耗 10。实际 CC0 图层使用固定 Wood/Iron 色；完整材料工具体系不在此次声明中。
+- 基岩钻按本维度最低建造高度转换相对 Y，保留 `<5` 拒绝；未初始化地板无效，生成切换大小地板时同步缓存 BE 的真实 blockstate 后初始化获胜材料。不能据此宣称已证实 #372 的 signed-section/out-of-world 根因。
+- 控制器/钻头端点分别来自 pinned `Loader_MultiTileEntities.java` L1283/L1178；钻头仅接受 Diamond/Diamantine 的实际身份。钛致密墙来自 L1161：4 致密钛板、非消耗 selector 10、512 tick、64 LU/tick。B02 继续拥有高级零件和锤头制造；没有廉价旁路或完整生存链完成声明。
+- 泉渲染从已有持久化流体身份派生为七种视觉及 uninitialized；blockstate 是可修正的渲染缓存，不新增另一权威保存身份、BlockItem、loot 或 FluidHandler。现代共享 fluid sprite tint backing 是明确接受的呈现适配。
+
+### B02 端点接口
+
+控制器使用现代 tags `gt6modern:circuit6` / `circuit7` / `circuit8`：tier 6 直接包含 `gt6modern:standalone_multi_item_technological_30306`，并嵌套更高 tier tags；tier 7/8 当前没有原生制造提供方，由 B02 对接这些 ID。恢复的通用 ingredient codec 不会自动把旧版字面 `gt:circuit` 映射为这些现代 tags；food 的 `legacy_oredict` 转换是另一路径。丢失前候选的 `gt` 命名不是唯一接口合同，本轮不改运行时命名空间。
+
+### 验收口径
+
+用户选择固定 seed/config/声明生成顺序的 exact 零差异，未要求任意探索顺序无关。`features-halo1-xz-v1` 先按 X 外层/Z 内层递增顺序对采样窗口外扩一圈准备 FEATURES，然后 FULL/最终采样；顺序进入配置 hash，准备时间及最大准备 chunk 纳入性能。seed `602214076000`；主世界/下界 chunks 64..76，末地 -6..6 是新接受窗口。生产生成规则不变。
+
+### 重建树新证据（滚动更新）
+
+| 检查 | 已知结果 / 状态 |
+| --- | --- |
+| 基线重建 | 19,728 源文件与 47,288 生成文件精确恢复；这是基线恢复证据，不是最终 datagen 结果 |
+| focused core | 24 例通过 |
+| focused NeoForge | 62 例中 61 通过；1 个 fixture 问题修复中，待复验 |
+| spring / pixel / audit focused | 分别 10 / 4 / 9 例通过；不等于实际客户端门 |
+| Bash/PowerShell 驱动合同 | 88 项检查通过；不替代真实世界采样 |
+| 重建 native flat A/B 与逐 ID compare | 各 527 IDs、521 通过、6 项明确环境前置失败：G02/G04/G06 正常地形、两项自然钻 seed 0 与要求的 seed 不符、G06 同 JVM 无法满足真实重启；原 `qa/gametest_gate.py` 精确逐 ID compare 通过，变化列表全部为空。七项取得、泉生命周期、全 catalog carrier survival/Fortune/Silk sweep 与 solar roof 均双通过；A/B 耗时 324.692s / 306.856s |
+| 正常世界 seed `602214076000` | G02/G04 真实卸载重载与开采通过；G06 自然树/木棍通过。两项自然基岩钻首轮在实际地板断言通过后形成失败；仅修正 fixture 就绪等待后，两项在全新世界通过真实卸载/新 BE 重载、精确消耗/产出和无重复断言 |
+| 真实跨进程重启 | save-all flush、旧 JVM 正常退出 0、新 JVM 读取同世界并正常退出 0；bagResin=1、mapleCup=250、blueberry=1、repeatNoDuplicate=true，通过 |
+| 重建三维度固定顺序 A/B 审计 | 六份真实全新世界通过；每维度 169 scan / 225 preparation chunks；exact 摘要、bucket 与 total 零差异，原有性能门全通过 |
+| 重建完整 test/build 首轮 | 3,068 Java：core 1,580 通过，NeoForge 1,159/1,160 通过，migration 325 通过，localization 3 通过；唯一失败为旧 count 锁 expected 1,073 / actual 1,074。待修正并完整重跑，当前不能记为全绿 |
+| Python QA | 53 例通过 |
+| repeat datagen | 28 秒，通过；written=0、removed=0；47,310 个生成产物前后 SHA-256 字节一致，无新增/删除（排除 34 个 `.cache` 文件） |
+| 实际客户端视觉 | 阻塞：执行器拒绝 X socket；未绕过，也未用 JSON/像素测试替代截图 |
+
+本轮三维度实际相同摘要（seed/schedule/window 同上）：
+
+- Overworld：`24e0198fc619181e68d7d93fdae3e4bdaad1ba5414d652383540b8e6fa461f2f`
+- Nether：`97d57094fcbdfb1ef38b62e98ec4db1c540abdef95fa76455f3706c06dd6a256`
+- End：`196071055720f04d58081394049f591ed74265397bac6c3333cf592891f92978`
+
+这些是重建树六份新世界的实测结果，数值与历史一致；测试 fixture 的后续修正不改变对应生产生成/资源源码。自然基岩钻 fixture 就绪等待修正后的复验已通过；首轮失败保留为测试时序问题证据：远端真实 BE 尚未就绪；修正等待实际存在且已观察到 tick 的 BE，形成/天然地板/卸载重载/新身份/精确资源和产出断言均保留。
+
+自然抽取新世界实际 seed 为 `602214076000`：主世界 `(1188,-59,1029)` powellite、下界 `(1204,5,1204)` nether_quartz。日志 marker 的 seed=101 是抽取 RNG 选择种子，并非世界种子。仅 fixture 就绪等待修正后的 runtime manifest 为 `160ce89b6174760f8ec516773463e08f315fda098417501bd063b0ef9f314065`；该轮专门验证两项自然钻，不冒称完整 flat A/B 已重跑。
+
+此次 native A/B 对应 runtime manifest SHA-256 `4fd73973a7232129cb4e7df89a5e2340a88e7e3982657f15c3dbddf744e14c21`；本地重建树无 Git HEAD，不能以发布分支 head 冒称运行提交。
+
+此前 solar/roof 失败保留为未确证根因的历史失败；缓存 skylight/600 tick 刷新只是假说，本轮 A/B 未复现，仍不能宣称已修复或证实根因。未修改 solar 生产规则或削弱断言。progression checker 尚不能以忽略 universal item outputs 的聚合图代表完整墙制造路径；B02 制造依赖、完整候选独立审查、授权合并及当前 main 复验仍开放，B11 不解锁。
+
+## B01 视觉来源与派生
+
+This B01-owned presentation reuses existing imports from the pinned legacy tree
+`3703e40308c8c030763fd6297dea8b210d2a77b1`; no new legacy asset is imported.
+The following source/modern pairs were verified byte-identical. They are covered
+by `LICENSE.assets` (CC0 1.0), contain no GregTech logo, and retain their existing
+provenance entries in [the shared asset ledger](../topics/ASSET_PROVENANCE.md): its material-family import mapping and S9 batch 5/placeablesets spring entry. This B01 record does not modify that B10-owned ledger.
+
+- `assets/gregtech/textures/items/materialicons/WOOD/stick.png` →
+  `textures/item/material_family/wood/stick.png`, SHA-256
+  `ee2306110d3da12e5340607760cbefaf8d17b047a84d6202780c735dc74dc85d`.
+- `assets/gregtech/textures/items/materialicons/WOOD/stick_OVERLAY.png` →
+  `textures/item/material_family/wood/stick_overlay.png`, SHA-256
+  `6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510`.
+- `assets/gregtech/textures/items/materialicons/METALLIC/toolHeadHammer.png` →
+  `textures/item/material_family/metallic/toolheadhammer.png`, SHA-256
+  `94da2a0305f36b5bcad45b9662739a3e98884196d335362e29bc56598fe5a2f7`.
+- `assets/gregtech/textures/items/materialicons/METALLIC/toolHeadHammer_OVERLAY.png`
+  → `textures/item/material_family/metallic/toolheadhammer_overlay.png`, SHA-256
+  `6c34b65e82b634baf68ee538e487fbf0753e6f7642963bbe28afc2af589cb510`.
+- `assets/gregtech/textures/blocks/iconsets/FLUID_SPRING.png` →
+  `textures/block/machine/placeablesets/fluid_spring.png`, SHA-256
+  `fedf3d54241bd047bcd8e81a87d6271a92df2c7b7799c98c96e20431066458b2`.
+
+`StarterItemModelProvider` and the B01-owned `B01VisualTextures` helper derive
+`textures/item/b01/prospector_handle.png` and `prospector_head.png` by multiplying
+each source RGB channel by the fixed Wood `643200` / Iron `c8c8c8` channel and
+dividing by 255; alpha is preserved. The model orders handle, handle overlay,
+head, head overlay, matching `GT_Tool_HardHammer.getIcon/getRGBa`'s material
+roles. This standalone modern Prospector uses the approved fixed iron-head and
+wood-stick identity, rather than claiming all legacy tool-material variants.
+
+`StarterBlockStateProvider` derives the six
+`textures/block/b01/spring_<fluid>.png` backings from the existing project-original
+`textures/block/fluid/still.png`, tinted with the corresponding modern catalog
+fluid RGB. These are **not** copies of the archived legacy fluid sprites. The
+supported names are `liquid_extra_heavy_oil`, `liquid_heavy_oil`,
+`liquid_medium_oil`, `liquid_light_oil`, `gas_natural_gas`, and `watergeothermal`.
+Lava uses Minecraft's `block/lava_still`. Each initialized spring model layers
+that backing with the verified CC0 spring overlay, preserving the fluid/overlay
+roles of `MultiTileEntityFluidSpring.getTexture`; the modern shared fluid sprite
+is an explicit presentation adaptation. Uninitialized sources retain diagnostic
+bedrock. No BlockItem, loot, fluid capability, or shared fluid renderer is added.
+
+Resource and native lifecycle checks are separate from client visual acceptance.
+A real-client screenshot remains blocked by the denied Xvfb socket; this entry
+does not claim screenshot acceptance or pixel identity to legacy fluid rendering.
+
+
+## 丢失前候选：原始历史记录（全文保留）
+
+以下含原恢复检查点说明。所有“当前/最终/恢复后”限定为该历史候选；以本文顶部重建树新证据为本轮状态。
+
 # B01 世界资源与勘探开采：候选验收记录
 
 ## 恢复检查点说明（2026-10-08 09:06 UTC）
@@ -76,3 +184,4 @@
 此前 solar/roof 失败在最终 A/B 中均未复现，不能据此删除或宣称已修复。只读检查发现一个有源码依据的候选路径：邻居改变后缓存立即重新读取异步更新的 skylight，而后可保留到 600 tick 周期刷新；加速 GameTest 不等待正常 tick 间隔。历史日志未记录当时缓存/光照值，尚不能证明该路径就是该次失败的原因。未在 B01 改动 solar 生产代码或弱化断言。
 
 实际客户端视觉门仍受已记录的执行环境限制而未运行；高级部件制造的 B02 依赖、独立审查及合并/main 复验仍未闭合。以上自动化结果不构成 B01 COMPLETE_ON_MAIN。
+
