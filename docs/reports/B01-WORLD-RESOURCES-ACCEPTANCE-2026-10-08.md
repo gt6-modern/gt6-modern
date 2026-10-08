@@ -21,7 +21,9 @@
 
 用户选择固定 seed/config/声明生成顺序的 exact 零差异，未要求任意探索顺序无关。`features-halo1-xz-v1` 先按 X 外层/Z 内层递增顺序对采样窗口外扩一圈准备 FEATURES，然后 FULL/最终采样；顺序进入配置 hash，准备时间及最大准备 chunk 纳入性能。seed `602214076000`；主世界/下界 chunks 64..76，末地 -6..6 是新接受窗口。生产生成规则不变。
 
-### 重建树新证据（滚动更新）
+### 重建树首轮完整证据（PR #380 审查修正前）
+
+最新修正候选身份和复验见下方「PR #380 审查修正」；本节结果保留在对应首轮候选范围。
 
 | 检查 | 已知结果 / 状态 |
 | --- | --- |
@@ -56,13 +58,24 @@
 
 此前 solar/roof 失败保留为未确证根因的历史失败；缓存 skylight/600 tick 刷新只是假说，本轮 A/B 未复现，仍不能宣称已修复或证实根因。未修改 solar 生产规则或削弱断言。progression checker 尚不能以忽略 universal item outputs 的聚合图代表完整墙制造路径；B02 制造依赖、完整候选独立审查、授权合并及当前 main 复验仍开放，B11 不解锁。
 
-## PR #380 审查修正（2026-10-08）
+## PR #380 审查修正与最终复验（2026-10-08）
 
-- D156 已明确现代 adapter 向 core 五格门传入 `worldY - minBuildHeight`，并引用 D091 的底层锚定决定。旧版绝对 `yCoord < 5` 来源和旧 adapter 行为保留为历史；这会让主世界 -59 的高度门通过，而 -60 仍失败。
-- 审查指出审计最大 chunk 耗时须按同一坐标累加 FEATURES 准备及后续 FULL/扫描，而不能只取两阶段分别的最大值；修正正在进行。上文三维度通过结果来自修正前度量实现，不能冒称已通过修正后性能门。
-- 审查指出仅指定 End 维度时默认 catalog 仍指向 Overworld；Bash/PowerShell 默认入口修正正在进行，显式 catalog 覆盖须保留。上文三维度六世界审计中的两份 End 世界使用明确的正确 catalog，不是默认入口的验证。
+- D156 已明确现代 adapter 向 core 五格门传入 `worldY - minBuildHeight`，并引用 D091 的底层锚定决定；core 参数 Javadoc 同步。旧版绝对 `yCoord < 5` 来源和旧 adapter 行为保留为历史；主世界 -59 的高度门通过，-60 仍失败。
+- 最大 chunk 耗时现按 `(chunkX, chunkZ)` 累加 FEATURES 准备及 FULL/扫描，再取最大值；仅 halo 坐标保留准备耗时。上文三维度数值来自旧度量，以下 End A/B 是修正后真实重跑的性能证据。
+- Bash/PowerShell 在 End replacement 未指定 catalog 时选择 `gt6modern:end_large_veins`，保留显式覆盖。上文使用显式正确 catalog 的 End 结果保留；下面专门验证环境变量确实缺省的入口。
 
-上述审查修正后的 focused、驱动及必要完整复验等待实际结果；上文构建/JAR/manifest 和历史原文均保留各自候选范围。
+| 检查 | 修正候选实际结果 |
+| --- | --- |
+| 最终 `test build` | 6分36秒通过；3,070 Java：core 1,580、NeoForge 1,162、migration 325、localization 3，零 failure/error/skip |
+| Python QA | 53 例有效通过证据保留；未声称本轮另跑相同 Python suite |
+| 生成产物 | 全部 47,310 个当前产物复核仍字节一致；所有 datagen-provider 输入未变，复用此前 repeat-datagen 证据，没有声称再次执行生成 |
+| 缺省 catalog 的真实 End A/B | 两份新世界通过；有效 catalog `end_large_veins`，seed `602214076000`、chunks -6..6、`features-halo1-xz-v1`；每份 169 scan + 225 preparation chunks，摘要/桶/总数零差异 |
+| 修正后 End 性能 | A/B generation 1549.033 / 1670.949 ms；scan 245.321 / 176.490 ms；同坐标聚合 maximum chunk 156.935 / 272.297 ms；原有上限全部通过 |
+
+End 两轮摘要均为 `196071055720f04d58081394049f591ed74265397bac6c3333cf592891f92978`。
+最新 source/test/resource/build 与三个审计脚本 manifest（66,540 文件）为 `07a0a2cd56e795da06bd99ba331e26f0c2d85dcd07438d6f6ff8feeaa1ecde71`，运行前后稳定。最新 JAR 37,008,858 bytes，SHA-256 `4a9284e38a14bbdc330ef49472f895236400256efe75dcf73b89fac4aa2b22cf`。
+
+此次重新运行完整构建门及缺省 End A/B；未改生产生成或钻机行为，因此上文自然抽取、native A/B、正常世界和跨进程重启证据按其未变行为范围保留，未冒称全部另跑。上文旧性能结果不替代修正后性能验证。真实客户端视觉仍阻塞；B02 制造依赖、独立复审、合并及当前 main 验收仍须闭合，B01 不标 COMPLETE_ON_MAIN。
 
 ## B01 视觉来源与派生
 

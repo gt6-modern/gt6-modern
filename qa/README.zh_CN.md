@@ -201,8 +201,9 @@ T102 会执行两次原版基线，要求零 GT6 自有矿石，并把原版矿�
 小范围并行差异作为显式测量值保存。B01 替代审计不使用这个宽容边界：
 固定 seed、配置与声明生成顺序下，摘要、数量桶和矿脉身份必须零差异。
 `features-halo1-xz-v1` 先以 X 外层、Z 内层递增顺序准备采样窗口外扩一圈的
-FEATURES，再请求 FULL 并采样；顺序绑定配置摘要，准备开销计入总耗时及最大
-chunk 耗时。这是用户批准的受控顺序门，不声称任意实际探索顺序不变，
+FEATURES，再请求 FULL 并采样；顺序绑定配置摘要，准备开销计入总耗时；最大 chunk 耗时先按同一
+`(chunkX, chunkZ)` 累加 FEATURES 准备与 FULL/扫描，再取最大值，仅 halo
+坐标计准备耗时。这是用户批准的受控顺序门，不声称任意实际探索顺序不变，
 也不修改生产生成规则。当前接受窗口为主世界/下界 64..76，末地 -6..6，
 seed `602214076000`；末地窗口是明确的新接受窗口。
 
@@ -220,6 +221,12 @@ T127G-W-F1 另要求地表岩石非零，且两次运行的坐标、载荷和独
 `GT6_WORLDGEN_AUDIT_CATALOG=gt6modern:nether_bedrock_ores` 审计下界；W-I3b
 把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 48
 个装饰 ID 由跨驱动精确集合测试锁定。
+
+End replacement 可仅指定 `GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_end`：
+Bash/PowerShell 缺省 catalog 为 `gt6modern:end_large_veins`，窗口为 -6..6；
+显式 `GT6_WORLDGEN_AUDIT_CATALOG` 仍优先。PR #380 修正后已用 catalog
+环境变量确实缺省的两份真实 End 世界验证该入口和同坐标聚合性能门，结果见
+[B01 报告](../docs/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
 
 两个驱动的比较与配置契约另由同一组完整夹具实际执行：
 
