@@ -37,6 +37,10 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private static final String REDSTONE_SIGNAL = "redstone_signal";
     private static final String ATTACHMENTS = "gt6modern_attachments";
     private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
+    private static final String ITEM_PIPE_DATA = "gt6modern_catalog_item_pipe";
+    private static final String ITEM_PIPE_SIDES = "gt6modern_catalog_item_sides";
+    private static final String DISABLED_INPUTS = "disabled_inputs";
+    private static final String DISABLED_OUTPUTS = "disabled_outputs";
 
     private final TransportCatalogEntry definition;
     private final NativeTransportRuntime runtime;
@@ -44,6 +48,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private final SideAttachmentComponent attachments = new SideAttachmentComponent(
         Gt6Attachments.REGISTRY, this::attachmentChanged
     );
+    private final CatalogItemPipeRuntime itemPipe;
 
     public CatalogTransportBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.CATALOG_TRANSPORT.get(), pos, state);
@@ -55,12 +60,23 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         transportType = new TransportType(
             definition.id(), family(definition.kind()), definition.materialId()
         );
+        itemPipe = definition.kind() == TransportKind.ITEM_PIPE
+            ? new CatalogItemPipeRuntime(
+                definition, attachments, this::setChanged, this::isRemoved
+            )
+            : null;
     }
 
     @Override public TransportCatalogEntry definition() { return definition; }
     @Override public TransportType transportType() { return transportType; }
     @Override public SideAttachmentComponent attachments() { return attachments; }
     public Gt6TransportHandler transportHandler(Direction side) { return this; }
+
+    public net.neoforged.neoforge.items.IItemHandler itemHandler(Direction side) {
+        return itemPipe == null ? null : itemPipe.itemHandler(side);
+    }
+
+    CatalogItemPipeRuntime itemPipeRuntime() { return itemPipe; }
 
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
@@ -102,11 +118,85 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public static void serverTick(
         Level level, BlockPos pos, BlockState state, CatalogTransportBlockEntity entity
     ) {
+        // beginTick() resets the compatibility reserve/energy layer only; it is not real
+        // item accounting for the item pipe runtime.
         entity.runtime.beginTick();
-        entity.attachments.refreshHostState(side -> {
+        entity.refreshAttachmentControl(level);
+        if (entity.itemPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
+            entity.itemPipe.tickServer(server, entity);
+        }
+    }
+
+    void refreshAttachmentControl(Level actualLevel) {
+        if (actualLevel == null) return;
+        LoadedSignalView view = new LoadedSignalView(actualLevel);
+        attachments.refreshHostState(side -> {
             Direction direction = AttachmentDirections.direction(side);
-            return level.getSignal(pos.relative(direction), direction);
+            return view.getSignal(getBlockPos().relative(direction), direction);
         });
+    }
+
+    /**
+     * Bounded vanilla + existing GT6 host scope: guards reads of unloaded chunks while
+     * delegating loaded-host state reads back to the source level for GT6 host-sensitive
+     * cover/sensor/portal/native field outputs. Not a guarantee for arbitrary mod callbacks.
+     */
+    private static final class LoadedSignalView implements net.minecraft.world.level.SignalGetter {
+        private final Level sourceLevel;
+
+        private LoadedSignalView(Level sourceLevel) {
+            this.sourceLevel = sourceLevel;
+        }
+
+        private boolean loaded(BlockPos pos) {
+            return sourceLevel.hasChunk(pos.getX() >> 4, pos.getZ() >> 4);
+        }
+
+        @Override
+        public BlockState getBlockState(BlockPos pos) {
+            return loaded(pos) ? sourceLevel.getBlockState(pos) : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        }
+
+        @Override
+        public BlockEntity getBlockEntity(BlockPos pos) {
+            if (!loaded(pos)) return null;
+            BlockEntity be = sourceLevel.getBlockEntity(pos);
+            return be != null && be.isRemoved() ? null : be;
+        }
+
+        @Override
+        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
+            return getBlockState(pos).getFluidState();
+        }
+
+        @Override
+        public int getHeight() {
+            return sourceLevel.getHeight();
+        }
+
+        @Override
+        public int getMinBuildHeight() {
+            return sourceLevel.getMinBuildHeight();
+        }
+
+        private net.minecraft.world.level.BlockGetter lookupForSource(BlockPos pos) {
+            return getBlockEntity(pos) instanceof SideAttachmentHost ? sourceLevel : this;
+        }
+
+        @Override
+        public int getDirectSignal(BlockPos pos, Direction direction) {
+            if (!loaded(pos)) return 0;
+            BlockState state = getBlockState(pos);
+            return state.getDirectSignal(lookupForSource(pos), pos, direction);
+        }
+
+        @Override
+        public int getSignal(BlockPos pos, Direction direction) {
+            if (!loaded(pos)) return 0;
+            BlockState state = getBlockState(pos);
+            int weak = state.getSignal(lookupForSource(pos), pos, direction);
+            return state.shouldCheckWeakPower(this, pos, direction) ? Math.max(weak, getDirectSignalTo(pos)) : weak;
+        }
     }
 
     @Override
@@ -118,6 +208,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         data.putInt(REDSTONE_SIGNAL, runtime.redstoneSignal());
         tag.put(TRANSPORT_DATA, data);
         tag.put(ATTACHMENTS, attachments.savePersistent());
+        if (itemPipe != null) {
+            tag.put(ITEM_PIPE_DATA, itemPipe.save(registries));
+        }
     }
 
     @Override
@@ -141,6 +234,13 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
             attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
         }
+        if (itemPipe != null && tag.contains(ITEM_PIPE_DATA)) {
+            if (!tag.contains(ITEM_PIPE_DATA, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException(
+                    "Item pipe data must be a compound tag");
+            }
+            itemPipe.load(tag.getCompound(ITEM_PIPE_DATA), registries);
+        }
         applyAttachmentVisuals(tag);
     }
 
@@ -148,11 +248,41 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        if (itemPipe != null) {
+            org.gt6modern.core.transport.CatalogItemPipeState.Snapshot snapshot =
+                itemPipe.state().snapshot();
+            CompoundTag sides = new CompoundTag();
+            sides.putInt(DISABLED_INPUTS, snapshot.disabledInputs());
+            sides.putInt(DISABLED_OUTPUTS, snapshot.disabledOutputs());
+            tag.put(ITEM_PIPE_SIDES, sides);
+        }
         return tag;
     }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         applyAttachmentVisuals(tag);
+        applyItemPipeSides(tag);
+    }
+
+    private void applyItemPipeSides(CompoundTag tag) {
+        if (itemPipe == null) return;
+        if (!tag.contains(ITEM_PIPE_SIDES, Tag.TAG_COMPOUND)) return;
+        CompoundTag sides = tag.getCompound(ITEM_PIPE_SIDES);
+        if (!sides.contains(DISABLED_INPUTS, Tag.TAG_INT)
+                || !sides.contains(DISABLED_OUTPUTS, Tag.TAG_INT)) {
+            return;
+        }
+        org.gt6modern.core.transport.CatalogItemPipeState.Snapshot current =
+            itemPipe.state().snapshot();
+        try {
+            itemPipe.state().restore(new org.gt6modern.core.transport.CatalogItemPipeState.Snapshot(
+                current.counterWindow(), current.transfers(),
+                current.receivedFrom(), current.previousReceivedFrom(),
+                sides.getInt(DISABLED_INPUTS), sides.getInt(DISABLED_OUTPUTS)
+            ));
+        } catch (IllegalArgumentException malformed) {
+            // ignore malformed visual update
+        }
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
@@ -162,6 +292,15 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         if (!tag.contains(ATTACHMENT_VISUALS, Tag.TAG_COMPOUND)) return;
         if (attachments.applyVisualUpdateTag(tag.getCompound(ATTACHMENT_VISUALS))
                 && level != null) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    void cycleItemPipeSideConfiguration(Direction side) {
+        if (itemPipe == null) return;
+        itemPipe.cycleSideConfiguration(side);
+        if (level != null && !level.isClientSide) {
             BlockState state = getBlockState();
             level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
         }

@@ -8,6 +8,7 @@ import java.util.function.BooleanSupplier;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -83,6 +84,234 @@ final class CatalogItemPipeRuntime {
 
     private boolean isUnavailable() {
         return unavailable.getAsBoolean();
+    }
+
+    void tickServer(ServerLevel level, CatalogTransportBlockEntity source) {
+        long gameTime = level.getGameTime();
+        if (isUnavailable() || !state.isAttemptTick(gameTime)) {
+            return;
+        }
+        CatalogItemPipeState.Snapshot before = state.snapshot();
+        try {
+            if (state.mayAttempt(gameTime)) {
+                while (!isEmpty() && state.capacityAvailable(gameTime)) {
+                    if (!attemptOneStack(level, source, gameTime)) {
+                        break;
+                    }
+                }
+            }
+        } finally {
+            state.finishAttempt(isEmpty());
+            if (!before.equals(state.snapshot())) {
+                changed.run();
+            }
+        }
+    }
+
+    private boolean attemptOneStack(ServerLevel level, CatalogTransportBlockEntity source, long gameTime) {
+        TransportLevelGraph graph = Gt6TransportNetworks.networkIfPresent(level).orElse(null);
+        if (graph == null) {
+            return false;
+        }
+
+        org.gt6modern.core.transport.TransportComponent component = graph.componentAt(source.getBlockPos()).orElse(null);
+        if (component == null) {
+            return false;
+        }
+
+        java.util.Map<org.gt6modern.core.transport.TransportNodeId, CatalogTransportBlockEntity> candidates =
+            collectEligiblePipes(level, component.nodes(), gameTime);
+        org.gt6modern.core.transport.TransportNodeId sourceId = graph.nodeIdAt(source.getBlockPos());
+
+        if (candidates.get(sourceId) != source || source.itemPipeRuntime() != this) {
+            return false;
+        }
+
+        java.util.Map<org.gt6modern.core.transport.TransportNodeId, java.lang.Long> costs =
+            new java.util.HashMap<>();
+        for (java.util.Map.Entry<org.gt6modern.core.transport.TransportNodeId, CatalogTransportBlockEntity> e : candidates.entrySet()) {
+            costs.put(e.getKey(), e.getValue().definition().routingCost());
+        }
+
+        java.util.List<org.gt6modern.core.transport.ItemPipeRoute> routes =
+            org.gt6modern.core.transport.ItemPipeRouting.routes(
+                sourceId,
+                component.nodes(),
+                eligibleEdges(graph, candidates),
+                costs);
+
+        for (org.gt6modern.core.transport.ItemPipeRoute route : routes) {
+            if (!pathStillUsable(level, candidates, route.path(), gameTime)) {
+                continue;
+            }
+
+            CatalogTransportBlockEntity outlet = candidates.get(route.destination());
+            for (Direction side : Direction.values()) {
+                IItemHandler destination = endpointHandler(level, outlet, side);
+                if (destination == null) {
+                    continue;
+                }
+
+                for (int slot = 0; slot < slots(); slot++) {
+                    int moved = moveStackTo(slot, outlet.itemPipeRuntime(), side, destination);
+                    if (moved > 0) {
+                        java.util.Set<org.gt6modern.core.transport.TransportNodeId> pathNodes =
+                            new java.util.LinkedHashSet<>(route.path());
+                        for (org.gt6modern.core.transport.TransportNodeId nodeId : pathNodes) {
+                            CatalogTransportBlockEntity node = candidates.get(nodeId);
+                            if (!node.itemPipeRuntime().recordTransfer(gameTime)) {
+                                throw new IllegalStateException("recordTransfer failed for " + nodeId);
+                            }
+                        }
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> collectEligiblePipes(ServerLevel level,java.util.NavigableSet<org.gt6modern.core.transport.TransportNodeId> nodes,long gameTime) {
+        java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> result = new java.util.HashMap<>();
+        for (org.gt6modern.core.transport.TransportNodeId node : nodes) {
+            CatalogTransportBlockEntity pipe = loadedItemPipe(level, blockPos(node));
+            if (pipe == null) {
+                continue;
+            }
+            pipe.refreshAttachmentControl(level);
+            if (pipe.itemPipeRuntime().state().capacityAvailable(gameTime)) {
+                result.put(node, pipe);
+            }
+        }
+        return result;
+    }
+
+    private java.util.NavigableSet<org.gt6modern.core.transport.TransportEdge> eligibleEdges(TransportLevelGraph graph,java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> candidates) {
+        java.util.NavigableSet<org.gt6modern.core.transport.TransportEdge> result = new java.util.TreeSet<>();
+        for (org.gt6modern.core.transport.TransportEdge edge : graph.edges()) {
+            CatalogTransportBlockEntity first = candidates.get(edge.first());
+            CatalogTransportBlockEntity second = candidates.get(edge.second());
+            if (first == null || second == null) {
+                continue;
+            }
+            Direction direction = directionBetween(blockPos(edge.first()), blockPos(edge.second()));
+            if (direction == null) {
+                continue;
+            }
+            Direction opposite = direction.getOpposite();
+            if (first.canConnectTransport(direction, second) && second.canConnectTransport(opposite, first)) {
+                result.add(edge);
+            }
+        }
+        return result;
+    }
+
+    private boolean pathStillUsable(ServerLevel level,java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> candidates,java.util.List<org.gt6modern.core.transport.TransportNodeId> path,long gameTime) {
+        CatalogTransportBlockEntity previous = null;
+        for (org.gt6modern.core.transport.TransportNodeId node : path) {
+            CatalogTransportBlockEntity candidate = candidates.get(node);
+            if (candidate == null) {
+                return false;
+            }
+            if (loadedItemPipe(level, blockPos(node)) != candidate) {
+                return false;
+            }
+            if (!candidate.itemPipeRuntime().state().capacityAvailable(gameTime)) {
+                return false;
+            }
+            if (previous != null) {
+                Direction direction = directionBetween(previous.getBlockPos(), candidate.getBlockPos());
+                if (direction == null) {
+                    return false;
+                }
+                Direction opposite = direction.getOpposite();
+                if (!previous.canConnectTransport(direction, candidate) || !candidate.canConnectTransport(opposite, previous)) {
+                    return false;
+                }
+            }
+            previous = candidate;
+        }
+        return true;
+    }
+
+    private IItemHandler endpointHandler(ServerLevel level,CatalogTransportBlockEntity outlet,Direction side) {
+        if (outlet == null || outlet.isRemoved()) {
+            return null;
+        }
+        net.minecraft.core.BlockPos outletPos = outlet.getBlockPos();
+        if (!level.hasChunk(outletPos.getX() >> 4, outletPos.getZ() >> 4)) {
+            return null;
+        }
+        net.minecraft.core.BlockPos target = outletPos.relative(side);
+        if (!level.hasChunk(target.getX() >> 4, target.getZ() >> 4)) {
+            return null;
+        }
+        net.minecraft.world.level.block.entity.BlockEntity targetBE = level.getBlockEntity(target);
+        if (targetBE instanceof TransportNodeHost) {
+            return null;
+        }
+        if (targetBE != null && targetBE.isRemoved()) {
+            return null;
+        }
+        net.minecraft.world.level.block.state.BlockState targetState = level.getBlockState(target);
+        net.minecraft.world.level.block.Block targetBlock = targetState.getBlock();
+        if (targetBlock instanceof net.minecraft.world.level.block.HopperBlock) {
+            if (targetState.getValue(net.minecraft.world.level.block.HopperBlock.FACING) == side.getOpposite()) {
+                return null;
+            }
+        }
+        if (targetBlock instanceof net.minecraft.world.level.block.DispenserBlock) {
+            if (targetState.getValue(net.minecraft.world.level.block.DispenserBlock.FACING) == side.getOpposite()) {
+                return null;
+            }
+        }
+        if (!itemEndpointChunksLoaded(level, target)) return null;
+        return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, target, side.getOpposite());
+    }
+
+    static boolean itemEndpointChunksLoaded(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos target) {
+        if (!level.hasChunk(target.getX() >> 4, target.getZ() >> 4)) return false;
+        net.minecraft.world.level.block.state.BlockState state = level.getBlockState(target);
+        if (state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock
+                && state.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
+            net.minecraft.core.BlockPos partner = target.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
+            return level.hasChunk(partner.getX() >> 4, partner.getZ() >> 4);
+        }
+        return true;
+    }
+
+    private CatalogTransportBlockEntity loadedItemPipe(ServerLevel level,net.minecraft.core.BlockPos pos) {
+        if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
+            return null;
+        }
+        net.minecraft.world.level.block.entity.BlockEntity blockEntity = level.getBlockEntity(pos);
+        if (!(blockEntity instanceof CatalogTransportBlockEntity pipe)) {
+            return null;
+        }
+        if (pipe.isRemoved()) {
+            return null;
+        }
+        if (pipe.definition() == null || pipe.definition().kind() != TransportKind.ITEM_PIPE) {
+            return null;
+        }
+        if (pipe.itemPipeRuntime() == null) {
+            return null;
+        }
+        return pipe;
+    }
+
+    private static net.minecraft.core.BlockPos blockPos(org.gt6modern.core.transport.TransportNodeId node) {
+        return new net.minecraft.core.BlockPos(node.x(), node.y(), node.z());
+    }
+
+    private static Direction directionBetween(net.minecraft.core.BlockPos from,net.minecraft.core.BlockPos to) {
+        for (Direction direction : Direction.values()) {
+            if (from.relative(direction).equals(to)) {
+                return direction;
+            }
+        }
+        return null;
     }
 
     // ---- package-visible API -------------------------------------------------

@@ -78,11 +78,31 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         return SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
     }
 
-    @Override
+@Override
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit
     ) {
-        return SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
+        InteractionResult attachmentResult =
+            SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
+        if (attachmentResult != InteractionResult.PASS) return attachmentResult;
+        if (definition.kind() != org.gt6modern.core.transport.TransportKind.ITEM_PIPE) {
+            return InteractionResult.PASS;
+        }
+        if (!(level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport)) {
+            return InteractionResult.PASS;
+        }
+        if (transport.itemPipeRuntime() == null) return InteractionResult.PASS;
+        Direction side = hit.getDirection();
+        BlockPos neighborPos = pos.relative(side);
+        if (level.hasChunk(neighborPos.getX() >> 4, neighborPos.getZ() >> 4)
+            && level.getBlockEntity(neighborPos) instanceof TypedTransportNodeHost host
+            && org.gt6modern.core.transport.StarterTransportTypes.ITEM_PIPE_FAMILY.equals(host.transportType().familyId())) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide) {
+            transport.cycleItemPipeSideConfiguration(side);
+        }
+        return InteractionResult.SUCCESS;
     }
 
     @Override protected boolean isSignalSource(BlockState state) { return true; }
@@ -103,6 +123,23 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return level instanceof Level actual
             ? SideAttachmentInteractions.strongSignal(actual, pos, direction) : 0;
+    }
+
+    @Override
+    protected void onRemove(
+        BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston
+    ) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide
+            && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport) {
+            CatalogItemPipeRuntime runtime = transport.itemPipeRuntime();
+            if (runtime != null) {
+                for (ItemStack stack : runtime.drainContents()) {
+                    net.minecraft.world.Containers.dropItemStack(
+                        level, pos.getX(), pos.getY(), pos.getZ(), stack);
+                }
+            }
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -129,21 +166,49 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         refreshConnections(level, pos, state);
     }
 
-    static void refreshConnections(Level level, BlockPos pos, BlockState state) {
+static void refreshConnections(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) return;
         BlockEntity self = level.getBlockEntity(pos);
         BlockState updated = state;
         for (Direction side : Direction.values()) {
-            BlockEntity neighbor = level.getBlockEntity(pos.relative(side));
-            boolean open = allowsConnection(self, side)
-                && allowsConnection(neighbor, side.getOpposite());
-            boolean connected = open && self instanceof TransportNodeHost own
-                && neighbor instanceof TransportNodeHost other
-                && own.canConnectTransport(side, other)
-                && other.canConnectTransport(side.getOpposite(), own);
+            BlockPos neighborPos = pos.relative(side);
+            Direction opposite = side.getOpposite();
+            boolean connected = false;
+            if (self != null && !self.isRemoved()
+                && level.hasChunk(neighborPos.getX() >> 4, neighborPos.getZ() >> 4)) {
+                BlockEntity neighbor = level.getBlockEntity(neighborPos);
+                if (neighbor != null && neighbor.isRemoved()) {
+                    connected = false;
+                } else if (neighbor instanceof TransportNodeHost other
+                    && self instanceof TransportNodeHost own) {
+                    connected = allowsConnection(self, side)
+                        && allowsConnection(neighbor, opposite)
+                        && own.canConnectTransport(side, other)
+                        && other.canConnectTransport(opposite, own);
+                } else if (!(neighbor instanceof TransportNodeHost)
+                    && self instanceof CatalogTransportBlockEntity catalog
+                    && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.ITEM_PIPE) {
+                    boolean endpoint = allowsItemEndpoint(self, side)
+                        && allowsItemEndpoint(neighbor, opposite);
+                    connected = endpoint
+                        && CatalogItemPipeRuntime.itemEndpointChunksLoaded(level, neighborPos)
+                        && level.getCapability(
+                            net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                            neighborPos, opposite) != null;
+                }
+            }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);
         }
         if (!updated.equals(state)) level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+    }
+
+    private static boolean allowsItemEndpoint(BlockEntity entity, Direction side) {
+        if (entity instanceof SideAttachmentHost host) {
+            var policy = host.attachments().accessPolicy(
+                AttachmentDirections.attachmentSide(side));
+            return policy.allowsItemInsert() || policy.allowsItemExtract();
+        }
+        return true;
     }
 
     private static boolean allowsConnection(BlockEntity entity, Direction side) {

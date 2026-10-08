@@ -31,5 +31,10 @@ public final class Gt6TransportCapabilities {
             CatalogTransportBlockEntity::transportHandler
         );
         event.setNonProxyable(NATIVE_TRANSPORT);
+        event.registerBlockEntity(
+            net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.CATALOG_TRANSPORT.get(),
+            CatalogTransportBlockEntity::itemHandler
+        );
     }
 }
