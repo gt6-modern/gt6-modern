@@ -268,8 +268,10 @@ class B04SensorContainerMeasurementsTest {
         assertEquals(0, fluids.reads.get(), "a null item source must not fall back to fluids");
         assertEquals(0, items.reads.get(), "a null fluid source must not fall back to items");
 
-        // No handlers at all:
+        // No handlers at all (container families only; non-container kinds are
+        // rejected with IllegalArgumentException and covered in B04WorldSensorRuntimeTest):
         for (SensorMeasurementKind kind : SensorMeasurementKind.values()) {
+            if (!kind.isContainerFamily()) continue;
             assertEquals(SensorReading.ZERO, SensorContainerMeasurements.measure(kind, null, null));
         }
     }

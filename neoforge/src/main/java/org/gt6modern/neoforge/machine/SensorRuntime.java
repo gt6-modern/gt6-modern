@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.machine;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -12,6 +13,7 @@ import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
 import org.gt6modern.core.machine.sensor.SensorMode;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.machine.sensor.SensorState;
+import org.gt6modern.core.machine.sensor.TpsMeasurementWindow;
 
 /**
  * Platform glue between a SENSOR-family catalog machine and the pure-core
@@ -21,38 +23,59 @@ import org.gt6modern.core.machine.sensor.SensorState;
  * connection side and derives {@code (value, max)} from it. The catalog stores
  * the sensor family's legacy class as a simple name, so the kind is resolved
  * exactly once from {@code MachineCatalogEntry.legacyClass()} at construction
- * time instead of being guessed per tick. Only the five container-backed
- * families listed in {@link SensorMeasurementKind} are measurable; every other
- * legacy class is unsupported, which means {@link #supportsMeasurement()} is
- * false and the tick path never samples any capability and never manufactures
- * a source-derived {@code (0, 0)} signal. An unsupported sensor therefore
- * emits no redstone because the shell gates unsupported sources.
+ * time instead of being guessed per tick. Only the eight supported families
+ * listed in {@link SensorMeasurementKind} are measurable; every other legacy
+ * class is unsupported, which means {@link #supportsMeasurement()} is false and
+ * the tick path never samples any capability and never manufactures a
+ * source-derived {@code (0, 0)} signal. An unsupported sensor therefore emits
+ * no redstone because the shell gates unsupported sources.</p>
+ *
+ * <p>The five container-backed families sample a block-entity capability every
+ * loaded tick. The three world-backed families read level/server state:
+ * {@link SensorMeasurementKind#CHRONOMETER} reads {@code level.getDayTime()}
+ * (NOT {@code getGameTime}, wall clock or {@code floorMod});
+ * {@link SensorMeasurementKind#PLAYER_COUNTER} reads the actual server player
+ * count/max; {@link SensorMeasurementKind#TPS_METER} is driven by a per-instance
+ * {@link TpsMeasurementWindow}.</p>
+ *
+ * <p>TPS cadence: the pinned legacy meter samples once per 20 ticks in a shared
+ * server-post phase. This codebase has no such global post handler, and the
+ * current block-entity representation only has a per-position server tick. So
+ * the closest available match is: this runtime invokes the TPS window once per
+ * loaded server tick, but <em>only writes the reading and state</em> on loaded
+ * ticks where {@code MinecraftServer.getTickCount() % 20 == 0}. This is a
+ * per-instance approximation bounded to the entity's own tick; no event
+ * listener, no global post phase and no shared mutable state are added, and no
+ * global post handler is claimed.</p>
  *
  * <p>The connection side is the block's horizontal facing in this slice;
- * legacy wrench re-routing of the second facing is deferred. Source-world
- * fluid blocks (legacy {@code IFluidBlock}/{@code Blocks.water} fallback) are
- * NOT implemented in this container-only phase.
+ * legacy wrench re-routing of the second facing is deferred.</p>
  */
 final class SensorRuntime {
     private final SensorMeasurementKind kind;
     private SensorState state = new SensorState();
     private SensorReading lastReading;
+    private final TpsMeasurementWindow tpsWindow;
 
     /**
      * Resolves the measurement kind from the catalog legacy class exactly once.
      * An unsupported class name (including fully-qualified names, other sensor
      * families and partial matches) resolves to {@code null} and leaves the
-     * runtime permanently unsupported.
+     * runtime permanently unsupported. A fresh TPS window is created only for
+     * the TPS meter, anchored at the current wall clock.
      */
     SensorRuntime(String legacyClass) {
         this.kind = SensorMeasurementKind.ofLegacyClass(legacyClass).orElse(null);
+        this.tpsWindow = this.kind == SensorMeasurementKind.TPS_METER
+            ? new TpsMeasurementWindow(System.currentTimeMillis())
+            : null;
     }
 
     SensorState state() {
         return state;
     }
 
-    /** True only for the five container-backed families this phase actually measures. */
+    /** True only for the eight families this phase actually measures. */
     boolean supportsMeasurement() {
         return kind != null;
     }
@@ -62,27 +85,55 @@ final class SensorRuntime {
      * measurement and for unsupported sources. Empty is deliberately distinct
      * from a measured {@code (0, 0)}: a supported kind reading a genuinely
      * absent relevant container produces a real {@code (0, 0)} reading, while an
-     * unsupported source never samples anything at all.
+     * unsupported source never samples anything at all. For the TPS meter the
+     * reading stays empty until the first permitted 20-tick sample.
      */
     Optional<SensorReading> lastReading() {
         return Optional.ofNullable(lastReading);
     }
 
     /**
-     * Normal server tick: sample the neighbour with the resolved kind and
-     * recompute. Unsupported sources do not touch any capability and keep the
-     * ephemeral reading empty, so they cannot affect redstone through a fake
-     * source-derived sample.
+     * Normal server tick. Unsupported sources do not touch any capability and
+     * keep the ephemeral reading empty, so they cannot affect redstone through
+     * a fake source-derived sample. Container families sample every tick; world
+     * families sample as described on the class documentation.
      */
     boolean tick(Level level, BlockPos pos, Direction connectionSide) {
         if (kind == null) return false;
-        SensorReading reading = measure(level, pos.relative(connectionSide), connectionSide.getOpposite(), kind);
-        lastReading = reading;
-        return state.tick(reading.value(), reading.max());
+        if (kind.isContainerFamily()) {
+            SensorReading reading = measureContainer(level, pos.relative(connectionSide),
+                connectionSide.getOpposite());
+            lastReading = reading;
+            return state.tick(reading.value(), reading.max());
+        }
+        if (kind == SensorMeasurementKind.CHRONOMETER) {
+            SensorReading reading = SensorMeasurementKind.chronometerReading(level.getDayTime());
+            lastReading = reading;
+            return state.tick(reading.value(), reading.max());
+        }
+        if (kind == SensorMeasurementKind.PLAYER_COUNTER) {
+            MinecraftServer server = level.getServer();
+            if (server == null) return false;
+            SensorReading reading = SensorMeasurementKind.playerCounterReading(
+                server.getPlayerCount(), server.getMaxPlayers());
+            lastReading = reading;
+            return state.tick(reading.value(), reading.max());
+        }
+        if (kind == SensorMeasurementKind.TPS_METER) {
+            // Invoke the window once per loaded server tick, but only surface a
+            // sample on the legacy 20-tick cadence boundary.
+            tpsWindow.onLoadedTick(System.currentTimeMillis());
+            MinecraftServer server = level.getServer();
+            if (server == null) return false;
+            if (server.getTickCount() % TpsMeasurementWindow.TICK_RATE != 0) return false;
+            SensorReading reading = tpsWindow.reading();
+            lastReading = reading;
+            return state.tick(reading.value(), reading.max());
+        }
+        return false;
     }
 
-    private static SensorReading measure(Level level, BlockPos neighborPos,
-                                         Direction from, SensorMeasurementKind kind) {
+    private SensorReading measureContainer(Level level, BlockPos neighborPos, Direction from) {
         IItemHandler items = null;
         IFluidHandler fluids = null;
         if (kind.isItemFamily()) {
@@ -96,7 +147,10 @@ final class SensorRuntime {
     /**
      * Restores persisted mode/set point; the redstone level is re-derived on the
      * next tick. The ephemeral reading is cleared so {@link #lastReading()} is
-     * empty until the next real measurement.
+     * empty until the next real measurement. The TPS window is intentionally
+     * NOT reset here: the pinned {@code readNBT} never touches the TPS clock
+     * fields, and the window is not persisted. A fresh block entity constructs a
+     * fresh window in the constructor.
      */
     void load(SensorMode mode, int setPoint) {
         state = new SensorState(mode, setPoint);

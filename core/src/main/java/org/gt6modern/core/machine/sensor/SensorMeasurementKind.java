@@ -7,8 +7,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Container-backed sensor source families ported from the pinned legacy
- * sensor tile entities (legacy commit 3703e403).
+ * Sensor source families ported from the pinned legacy sensor tile entities
+ * (legacy commit 3703e403).
  *
  * <p>Each constant owns the exact legacy class name as it appears in the
  * machine catalog ({@code MachineCatalogEntry.legacyClass()}) and the unit
@@ -17,27 +17,49 @@ import java.util.Optional;
  * {@code MultiTileEntityItemometer}), not the fully-qualified source path, so
  * that simple name is what {@link #ofLegacyClass(String)} matches.</p>
  *
- * <p>The divisor is the whole point of the distinct families:</p>
+ * <p>Two families of source exist:</p>
  * <ul>
- *   <li>{@code MultiTileEntityItemometer}: raw item count, divisor 1;</li>
- *   <li>{@code MultiTileEntityStackometer}: nonempty stacks, divisor 1;</li>
- *   <li>{@code MultiTileEntityFluidometer}: total mB, divisor 1;</li>
- *   <li>{@code MultiTileEntityBucketometer}: total mB / 1000;</li>
- *   <li>{@code MultiTileEntityKiloBucketometer}: total mB / 1_000_000.</li>
+ *   <li>Container-backed families, which read a block-entity capability and
+ *       own a {@link #unitDivisor()}:
+ *       <ul>
+ *         <li>{@code MultiTileEntityItemometer}: raw item count, divisor 1;</li>
+ *         <li>{@code MultiTileEntityStackometer}: nonempty stacks, divisor 1;</li>
+ *         <li>{@code MultiTileEntityFluidometer}: total mB, divisor 1;</li>
+ *         <li>{@code MultiTileEntityBucketometer}: total mB / 1000;</li>
+ *         <li>{@code MultiTileEntityKiloBucketometer}: total mB / 1_000_000.</li>
+ *       </ul>
+ *   </li>
+ *   <li>World-backed families, which read the level or server and never a
+ *       container capability:
+ *       <ul>
+ *         <li>{@code MultiTileEntityChronometer}: time of day in legacy
+ *             "minutes", max 1440;</li>
+ *         <li>{@code MultiTileEntityPlayerCounter}: connected player count / max;
+ *         </li>
+ *         <li>{@code MultiTileEntityTPSmeter}: legacy wall-clock TPS, max 2000.
+ *         </li>
+ *       </ul>
+ *   </li>
  * </ul>
  *
- * <p>Only the five legacy class names below resolve. Unknown names (including
- * fully-qualified names, other sensor families and partial matches) must fail
- * the lookup: {@link #ofLegacyClass(String)} returns {@link Optional#empty()}
- * rather than falling back to any default, so an unsupported sensor is never
- * silently measured as an item or fluid source.</p>
+ * <p>Only the eight legacy class names below resolve. Unknown names (including
+ * fully-qualified names, other sensor families such as the Thermometer and
+ * partial matches) must fail the lookup: {@link #ofLegacyClass(String)} returns
+ * {@link Optional#empty()} rather than falling back to any default, so an
+ * unsupported sensor is never silently measured as an item or fluid source.</p>
  */
 public enum SensorMeasurementKind {
     ITEMOMETER("MultiTileEntityItemometer", 1L),
     STACKOMETER("MultiTileEntityStackometer", 1L),
     FLUIDOMETER("MultiTileEntityFluidometer", 1L),
     BUCKETOMETER("MultiTileEntityBucketometer", 1000L),
-    KILO_BUCKETOMETER("MultiTileEntityKiloBucketometer", 1_000_000L);
+    KILO_BUCKETOMETER("MultiTileEntityKiloBucketometer", 1_000_000L),
+    CHRONOMETER("MultiTileEntityChronometer", 1L),
+    PLAYER_COUNTER("MultiTileEntityPlayerCounter", 1L),
+    TPS_METER("MultiTileEntityTPSmeter", 1L);
+
+    /** Fixed legacy chronometer max, from the pinned source. */
+    public static final long CHRONOMETER_MAX = 1440L;
 
     private static final Map<String, SensorMeasurementKind> BY_LEGACY_CLASS = indexByLegacyClass();
 
@@ -60,14 +82,26 @@ public enum SensorMeasurementKind {
         return legacyClass;
     }
 
-    /** Raw-unit divisor applied to the summed total (1, 1000 or 1_000_000). */
+    /** Raw-unit divisor applied to the summed total (only meaningful for container families). */
     public long unitDivisor() {
         return unitDivisor;
     }
 
-    /** True for the two item-container sources, false for the three fluid sources. */
+    /** True for the two item-container sources, false for every other family. */
     public boolean isItemFamily() {
         return this == ITEMOMETER || this == STACKOMETER;
+    }
+
+    /**
+     * True only for the five families that read a block-entity container
+     * capability ({@link #isItemFamily() items} or fluids). World-backed
+     * families ({@link #CHRONOMETER}, {@link #PLAYER_COUNTER},
+     * {@link #TPS_METER}) deliberately return false so that container sampling
+     * can reject them instead of guessing an item or fluid source.
+     */
+    public boolean isContainerFamily() {
+        return this == ITEMOMETER || this == STACKOMETER || this == FLUIDOMETER
+            || this == BUCKETOMETER || this == KILO_BUCKETOMETER;
     }
 
     /**
@@ -78,6 +112,28 @@ public enum SensorMeasurementKind {
     public static Optional<SensorMeasurementKind> ofLegacyClass(String legacyClass) {
         if (legacyClass == null) return Optional.empty();
         return Optional.ofNullable(BY_LEGACY_CLASS.get(legacyClass));
+    }
+
+    /**
+     * Exact legacy chronometer conversion used by the world-backed runtime:
+     * {@code (((dayTime + 6000) % 24000) * 60) / 1000}. The input is the
+     * level's day time ({@code ServerLevel#getDayTime()}), NOT the game time
+     * and NOT a wall clock. Both {@code %} and {@code /} are the source's exact
+     * integer operations, so callers must not substitute {@code floorMod} or
+     * any averaging. Fixed legacy max is {@link #CHRONOMETER_MAX}.
+     */
+    public static SensorReading chronometerReading(long dayTime) {
+        long value = (((dayTime + 6000L) % 24000L) * 60L) / 1000L;
+        return new SensorReading(value, CHRONOMETER_MAX);
+    }
+
+    /**
+     * Legacy player counter: the server's actual connected player count against
+     * the server's configured max, passed through verbatim. NOT a nearby-entity
+     * or current-dimension count.
+     */
+    public static SensorReading playerCounterReading(int playerCount, int maxPlayers) {
+        return new SensorReading(playerCount, maxPlayers);
     }
 
     private static Map<String, SensorMeasurementKind> indexByLegacyClass() {

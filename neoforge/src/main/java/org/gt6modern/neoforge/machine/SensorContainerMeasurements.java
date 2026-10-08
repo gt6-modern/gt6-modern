@@ -15,6 +15,11 @@ import org.gt6modern.core.machine.sensor.SensorReading;
  * fill/drain is invoked, and the source that does not belong to the kind is
  * never touched (not even read). All accumulation uses {@code long} so two or
  * more int-max tanks cannot overflow.</p>
+ *
+ * <p>Non-container kinds (the world-backed Chronometer, PlayerCounter and
+ * TPSmeter) are rejected here rather than being guessed as item or fluid
+ * sources; this method only accepts the families for which
+ * {@link SensorMeasurementKind#isContainerFamily()} is true.</p>
  */
 final class SensorContainerMeasurements {
     private SensorContainerMeasurements() {
@@ -23,17 +28,26 @@ final class SensorContainerMeasurements {
     /**
      * Samples one container-backed family.
      *
-     * @param kind   the resolved family; selects the single source used
+     * @param kind   the resolved family; must return true from
+     *               {@link SensorMeasurementKind#isContainerFamily()}
      * @param items  item source, consulted only for ITEMOMETER/STACKOMETER
      * @param fluids fluid source, consulted only for the fluid families
      * @return value/max in the family's own unit; {@code (0, 0)} when the
      *         source relevant to {@code kind} is absent
+     * @throws IllegalArgumentException when {@code kind} is not a container
+     *         family, so a non-container source is never measured as a guess
      */
     static SensorReading measure(SensorMeasurementKind kind, IItemHandler items, IFluidHandler fluids) {
+        if (!kind.isContainerFamily()) {
+            throw new IllegalArgumentException(
+                "not a container family: " + kind + " (" + kind.legacyClass() + ")");
+        }
         return switch (kind) {
             case ITEMOMETER -> measureItems(items, false);
             case STACKOMETER -> measureItems(items, true);
             case FLUIDOMETER, BUCKETOMETER, KILO_BUCKETOMETER -> measureFluids(fluids, kind.unitDivisor());
+            default -> throw new IllegalArgumentException(
+                "not a container family: " + kind + " (" + kind.legacyClass() + ")");
         };
     }
 
