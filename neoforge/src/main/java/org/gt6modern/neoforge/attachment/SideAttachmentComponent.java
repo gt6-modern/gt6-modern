@@ -4,6 +4,7 @@ package org.gt6modern.neoforge.attachment;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.ToIntFunction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -38,6 +39,16 @@ public final class SideAttachmentComponent {
     private AttachmentHostState receivedHostState = AttachmentHostState.RUNNING;
     private long hostStateRevision;
     private long receivedHostStateRevision = -1;
+    // Transient presence tracking for a Redstone Machine Switch machine-on request. Not
+    // persisted and not part of the save/visual format. Reset on successful load so a
+    // saved manual stop is never overwritten by a load that installs no controller.
+    private boolean machineControlPresent;
+    // Transient one-shot force-ON armed by removing an actual Redstone Machine Switch.
+    // Legacy AbstractCoverAttachmentController.onCoverRemove forces the host ON on removal
+    // of ANY controller, even while another controller remains; the surviving controllers
+    // only reapply on the next pre-tick refresh. Consumed exactly once by the next refresh
+    // so duplicate absent removals and non-controller removals never arm it. Not persisted.
+    private boolean machineControlRemovalPending;
 
     public SideAttachmentComponent(AttachmentRegistry registry, Runnable changed) {
         this.registry = Objects.requireNonNull(registry, "registry");
@@ -114,6 +125,17 @@ public final class SideAttachmentComponent {
 
     public Optional<SideAttachment> remove(AttachmentSide side) {
         Optional<SideAttachment> removed = attachments.remove(side);
+        // Arm the forced-ON removal only for a real removal of a Redstone Machine Switch,
+        // identified through the registry behavior's optional controlledMachineOn request
+        // (no invented id/type). Flags are set before callbacks.
+        if (removed.isPresent()) {
+            SideAttachment attachment = removed.get();
+            Optional<Boolean> request = registry.require(attachment.id())
+                .controlledMachineOn(side, attachment, 0);
+            if (request.isPresent()) {
+                machineControlRemovalPending = true;
+            }
+        }
         removed.ifPresent(ignored -> changed.run());
         return removed;
     }
@@ -142,6 +164,53 @@ public final class SideAttachmentComponent {
             ? readHostState(tag.getCompound(HOST_STATE), false).state()
             : AttachmentHostState.RUNNING;
         hostStateRevision = 0;
+        machineControlPresent = false;
+        machineControlRemovalPending = false;
+    }
+
+    /**
+     * The independent machine-on request contributed by the last installed Redstone
+     * Machine Switch in stable six-side order, or empty when no switch contributes.
+     * Backed directly by the core resolver; no persisted or visual state is involved.
+     */
+    public Optional<Boolean> machineOnRequest(ToIntFunction<AttachmentSide> incomingSignal) {
+        return attachments.resolveMachineOn(
+            registry,
+            Objects.requireNonNull(incomingSignal, "incomingSignal")
+        );
+    }
+
+    /**
+     * Applies the independent machine-on request contributed by installed Redstone Machine
+     * Switches. When no switch contributes (Optional.empty) nothing is commanded, and the
+     * consumer runs only on a real present-to-absent transition to restore ON. Tracking is
+     * updated before the consumer is invoked to avoid reentry issues.
+     */
+    public void refreshMachineControl(
+        ToIntFunction<AttachmentSide> incomingSignal,
+        Consumer<Boolean> consumer
+    ) {
+        Objects.requireNonNull(incomingSignal, "incomingSignal");
+        Objects.requireNonNull(consumer, "consumer");
+        // A pending removal forces ON once, before any surviving switch command is
+        // evaluated, matching the legacy removal event. The next refresh then applies
+        // whatever the remaining controllers actually request.
+        if (machineControlRemovalPending) {
+            machineControlRemovalPending = false;
+            machineControlPresent = false;
+            consumer.accept(true);
+            return;
+        }
+        Optional<Boolean> command = attachments.resolveMachineOn(registry, incomingSignal);
+        if (command.isPresent()) {
+            machineControlPresent = true;
+            consumer.accept(command.get());
+            return;
+        }
+        if (machineControlPresent) {
+            machineControlPresent = false;
+            consumer.accept(true);
+        }
     }
 
     public CompoundTag createVisualUpdateTag() {

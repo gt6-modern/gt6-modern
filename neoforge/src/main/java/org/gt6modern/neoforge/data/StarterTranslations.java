@@ -4038,6 +4038,14 @@ public final class StarterTranslations {
                     "Shutter mode: inverted."
                 );
                 translations.put(
+                    "message.gt6modern.cover.machine_controller.on",
+                    "Machine runs when redstone input is ON."
+                );
+                translations.put(
+                    "message.gt6modern.cover.machine_controller.off",
+                    "Machine runs when redstone input is OFF."
+                );
+                translations.put(
                     "message.gt6modern.cover.item_filter.pipe_face_blocked",
                     "An Item Filter cannot be installed between two item pipes."
                 );
@@ -4256,6 +4264,14 @@ public final class StarterTranslations {
                 translations.put(
                     "message.gt6modern.cover.shutter.mode_inverted",
                     "百叶阀模式：反转。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.machine_controller.on",
+                    "红石输入开启时机器运行。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.machine_controller.off",
+                    "红石输入关闭时机器运行。"
                 );
                 translations.put(
                     "message.gt6modern.cover.item_filter.pipe_face_blocked",

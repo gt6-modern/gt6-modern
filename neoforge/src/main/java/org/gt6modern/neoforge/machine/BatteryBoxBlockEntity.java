@@ -77,6 +77,14 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
     private long receivableBudget;
     private long totalEmittedUnits;
 
+    @Override
+    public void setMachineOn(boolean on) {
+        if (stopped != !on) {
+            stopped = !on;
+            setChanged();
+        }
+    }
+
     public BatteryBoxBlockEntity(BlockPos pos, BlockState blockState) {
         super(Gt6BlockEntities.BATTERY_BOX.get(), pos, blockState);
         entry = ((BatteryBoxBlock) blockState.getBlock()).entry();
@@ -192,6 +200,7 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState blockState, BatteryBoxBlockEntity box) {
         if (level.isClientSide) return;
         box.refreshAttachmentHostState(level, pos);
+        box.refreshMachineControl();
         // Do only once per second because the Item Callback can be slightly laggy (legacy comment).
         if (level.getGameTime() % 20 == 1) {
             scanBatteries(box);
@@ -470,50 +479,65 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (!tag.contains(DATA)) {
-            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
-                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
-                    tag, machineId(), packetType, bufferMax);
-                if (legacy.machine() != null) {
-                    loadLegacyCovers(legacy.machine());
+        // Machine control must not fire while the payload is still unvalidated: the whole
+        // subtype load (including super's cover deserialization) is suppressed, and a
+        // successful atomic commit re-applies the installed switch once, inside finally so
+        // the legacy-valid branch's return cannot skip it. Invalid paths stay uncommitted.
+        boolean committed = false;
+        suppressMachineControlLoad = true;
+        try {
+            super.loadAdditional(tag, registries);
+            if (!tag.contains(DATA)) {
+                if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                    LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                        tag, machineId(), packetType, bufferMax);
+                    if (legacy.machine() != null) {
+                        loadLegacyCovers(legacy.machine());
+                    }
+                    if (legacy.valid()) {
+                        // Legacy carry has no inventory (generic shell had none); the
+                        // dedicated box's own payload is authoritative when present.
+                        energy = legacy.energy();
+                        mode = 0;
+                        stopped = false;
+                        totalEmittedUnits = 0;
+                        Arrays.fill(slots, ItemStack.EMPTY);
+                        setChanged();
+                        committed = true;
+                    } else if (legacy.present()) {
+                        LOGGER.warn("Discarding unrecognised legacy battery box payload at {} for {}",
+                            worldPosition, machineId());
+                    }
                 }
-                if (legacy.valid()) {
-                    // Legacy carry has no inventory (generic shell had none); the
-                    // dedicated box's own payload is authoritative when present.
-                    energy = legacy.energy();
-                    mode = 0;
-                    stopped = false;
-                    totalEmittedUnits = 0;
-                    Arrays.fill(slots, ItemStack.EMPTY);
-                    setChanged();
-                } else if (legacy.present()) {
-                    LOGGER.warn("Discarding unrecognised legacy battery box payload at {} for {}",
-                        worldPosition, machineId());
-                }
+                return;
             }
-            return;
-        }
-        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
-            // Wrongtype at the persisted load boundary: keep current state, warn.
-            LOGGER.warn("Discarding incorrectly typed battery box payload at {} for {}", worldPosition, machineId());
-            return;
-        }
-        CompoundTag raw = tag.getCompound(DATA);
-        Parsed parsed = parse(raw, registries);
-        if (parsed == null) {
-            // Corrupt/unknown payload: fail closed, keep current state.
-            LOGGER.warn("Discarding unrecognised battery box payload at {} for {}", worldPosition, machineId());
-            return;
-        }
-        // Stage validated locals, then commit atomically (no partial mutation).
-        energy = parsed.energy;
-        mode = parsed.mode;
-        stopped = parsed.stopped;
-        totalEmittedUnits = parsed.totalEmitted;
-        Arrays.fill(slots, ItemStack.EMPTY);
-        for (int i = 0; i < parsed.slots.length; i++) {
-            slots[i] = parsed.slots[i];
+            if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+                // Wrongtype at the persisted load boundary: keep current state, warn.
+                LOGGER.warn("Discarding incorrectly typed battery box payload at {} for {}", worldPosition, machineId());
+                return;
+            }
+            CompoundTag raw = tag.getCompound(DATA);
+            Parsed parsed = parse(raw, registries);
+            if (parsed == null) {
+                // Corrupt/unknown payload: fail closed, keep current state.
+                LOGGER.warn("Discarding unrecognised battery box payload at {} for {}", worldPosition, machineId());
+                return;
+            }
+            // Stage validated locals, then commit atomically (no partial mutation).
+            energy = parsed.energy;
+            mode = parsed.mode;
+            stopped = parsed.stopped;
+            totalEmittedUnits = parsed.totalEmitted;
+            Arrays.fill(slots, ItemStack.EMPTY);
+            for (int i = 0; i < parsed.slots.length; i++) {
+                slots[i] = parsed.slots[i];
+            }
+            committed = true;
+        } finally {
+            suppressMachineControlLoad = false;
+            // Only after a complete, validated commit: reapply an installed switch. A load
+            // with no controller or an invalid payload leaves the stopped value untouched.
+            if (committed) refreshMachineControl();
         }
     }
 

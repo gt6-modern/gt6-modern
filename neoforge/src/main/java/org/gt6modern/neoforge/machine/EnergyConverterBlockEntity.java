@@ -58,6 +58,14 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     private int overloadStrikes;
     private long totalEmittedUnits;
 
+    @Override
+    public void setMachineOn(boolean on) {
+        if (stopped != !on) {
+            stopped = !on;
+            setChanged();
+        }
+    }
+
     public EnergyConverterBlockEntity(BlockPos pos, BlockState blockState) {
         super(Gt6BlockEntities.ENERGY_CONVERTER.get(), pos, blockState);
         MachineCatalogEntry entry = ((EnergyConverterBlock) blockState.getBlock()).entry();
@@ -246,6 +254,7 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState blockState, EnergyConverterBlockEntity converter) {
         if (level.isClientSide) return;
         converter.refreshAttachmentHostState(level, pos);
+        converter.refreshMachineControl();
         long before = converter.storage;
         EnergyConverterLogic.ConversionResult result =
             converter.logic.convert(converter.storage, converter.mode, level.getGameTime());
@@ -305,46 +314,61 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        if (!tag.contains(DATA)) {
-            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
-                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
-                    tag, machineId(), params.inType(), storageCapacity());
-                if (legacy.machine() != null) {
-                    loadLegacyCovers(legacy.machine());
+        // Machine control must not fire while the payload is still unvalidated: the whole
+        // subtype load (including super's cover deserialization) is suppressed, and a
+        // successful atomic commit re-applies the installed switch once, inside finally so
+        // the legacy-valid branch's return cannot skip it. Invalid paths stay uncommitted.
+        boolean committed = false;
+        suppressMachineControlLoad = true;
+        try {
+            super.loadAdditional(tag, registries);
+            if (!tag.contains(DATA)) {
+                if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                    LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                        tag, machineId(), params.inType(), storageCapacity());
+                    if (legacy.machine() != null) {
+                        loadLegacyCovers(legacy.machine());
+                    }
+                    if (legacy.valid()) {
+                        storage = legacy.energy();
+                        mode = 0;
+                        stopped = false;
+                        overloadStrikes = 0;
+                        totalEmittedUnits = 0;
+                        setChanged();
+                        committed = true;
+                    } else if (legacy.present()) {
+                        LOGGER.warn("Discarding unrecognised legacy energy converter payload at {} for {}",
+                            worldPosition, machineId());
+                    }
                 }
-                if (legacy.valid()) {
-                    storage = legacy.energy();
-                    mode = 0;
-                    stopped = false;
-                    overloadStrikes = 0;
-                    totalEmittedUnits = 0;
-                    setChanged();
-                } else if (legacy.present()) {
-                    LOGGER.warn("Discarding unrecognised legacy energy converter payload at {} for {}",
-                        worldPosition, machineId());
-                }
+                return;
             }
-            return;
+            if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+                // Wrongtype at the persisted load boundary: keep current state, warn.
+                LOGGER.warn("Discarding incorrectly typed energy converter payload at {} for {}", worldPosition, machineId());
+                return;
+            }
+            CompoundTag raw = tag.getCompound(DATA);
+            Parsed parsed = parse(raw);
+            if (parsed == null) {
+                // Corrupt/unknown payload: keep current state.
+                LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
+                return;
+            }
+            // Stage validated locals, then commit atomically.
+            storage = Math.min(parsed.storage, storageCapacity());
+            mode = parsed.mode;
+            stopped = parsed.stopped;
+            overloadStrikes = parsed.overloadStrikes;
+            totalEmittedUnits = parsed.totalEmitted;
+            committed = true;
+        } finally {
+            suppressMachineControlLoad = false;
+            // Only after a complete, validated commit: reapply an installed switch. A load
+            // with no controller or an invalid payload leaves the stopped value untouched.
+            if (committed) refreshMachineControl();
         }
-        if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
-            // Wrongtype at the persisted load boundary: keep current state, warn.
-            LOGGER.warn("Discarding incorrectly typed energy converter payload at {} for {}", worldPosition, machineId());
-            return;
-        }
-        CompoundTag raw = tag.getCompound(DATA);
-        Parsed parsed = parse(raw);
-        if (parsed == null) {
-            // Corrupt/unknown payload: keep current state.
-            LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
-            return;
-        }
-        // Stage validated locals, then commit atomically.
-        storage = Math.min(parsed.storage, storageCapacity());
-        mode = parsed.mode;
-        stopped = parsed.stopped;
-        overloadStrikes = parsed.overloadStrikes;
-        totalEmittedUnits = parsed.totalEmitted;
     }
 
     private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted) {

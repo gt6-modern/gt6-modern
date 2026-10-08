@@ -37,6 +37,7 @@ import org.gt6modern.core.attachment.covers.ResourceFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ResourceFilterMode;
 import org.gt6modern.core.attachment.covers.ShutterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ShutterMode;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
@@ -71,6 +72,7 @@ public final class SideAttachmentInteractions {
             return interactWithInstalled(
                 stack,
                 level,
+                pos,
                 player,
                 side,
                 cell,
@@ -116,6 +118,7 @@ public final class SideAttachmentInteractions {
     private static ItemInteractionResult interactWithInstalled(
         ItemStack stack,
         Level level,
+        BlockPos pos,
         Player player,
         AttachmentSide side,
         AttachmentFaceCoordinates.Cell cell,
@@ -124,6 +127,19 @@ public final class SideAttachmentInteractions {
     ) {
         if (stack.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (isMachineController(installed)) {
+            return interactWithMachineController(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed
+            );
         }
 
         if (stack.is(Items.SHEARS)
@@ -217,6 +233,75 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    /**
+     * True only for the genuine Redstone Machine Switch, identified by its catalog
+     * legacy class. The Cover Controller ({@code CoverControllerBehavior.ID}) must never
+     * be routed through the screwdriver tool path.
+     */
+    private static boolean isMachineController(SideAttachment installed) {
+        return Gt6Attachments.CATALOG.get(installed.id())
+            .filter(definition -> "CoverControllerRedstone".equals(definition.legacyClass()))
+            .isPresent();
+    }
+
+    private static ItemInteractionResult interactWithMachineController(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed
+    ) {
+        if (!ToolItemStateAdapter.supportsAction(
+                stack,
+                CatalogAttachmentBehavior.SCREWDRIVER_TOOL.path()
+            )) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (player.isSpectator()
+            || !level.mayInteract(player, pos)
+            || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        var prepared = ToolItemStateAdapter.prepareUse(
+            stack,
+            CatalogAttachmentBehavior.SCREWDRIVER_TOOL.path(),
+            1000L,
+            level.random
+        );
+        if (prepared.isEmpty()) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        var result = component.interact(
+            side,
+            AttachmentInteraction.tool(
+                CatalogAttachmentBehavior.SCREWDRIVER_TOOL,
+                cell.u(),
+                cell.v(),
+                player.isShiftKeyDown()
+            )
+        );
+        if (result.handled()) {
+            ToolItemStateAdapter.write(stack, prepared.get());
+            player.getInventory().setChanged();
+            boolean inverted = ((CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(
+                result.attachment().id()
+            )).inverted(result.attachment());
+            message(
+                player,
+                inverted
+                    ? "message.gt6modern.cover.machine_controller.off"
+                    : "message.gt6modern.cover.machine_controller.on"
+            );
+        }
+        return ItemInteractionResult.SUCCESS;
     }
 
     public static InteractionResult useWithoutItem(
@@ -394,7 +479,9 @@ public final class SideAttachmentInteractions {
     private static boolean compatibleHost(AttachmentId id, BlockEntity blockEntity) {
         if (!(blockEntity instanceof SideAttachmentHost host)) return false;
         return Gt6Attachments.CATALOG.get(id)
-            .map(definition -> host.supportsAttachment(definition.hostRequirement()))
+            .map(definition -> host.supportsAttachment(definition.hostRequirement())
+                && (!"CoverControllerRedstone".equals(definition.legacyClass())
+                    || host.supportsMachineControl()))
             .orElse(false);
     }
 
