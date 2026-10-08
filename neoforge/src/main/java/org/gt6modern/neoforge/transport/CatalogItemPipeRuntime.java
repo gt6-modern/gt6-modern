@@ -27,9 +27,9 @@ import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
  * Platform inventory adapter for one catalog {@code ITEM_PIPE}.
  *
  * <p>The reviewed core {@link CatalogItemPipeState} is the sole source of transfer
- * accounting and source-side origin state. This adapter owns only the raw stacks, a
- * changed callback and the capability-facing handlers. It performs no world routing;
- * routing and the block-entity/capability wiring are added by a later integration batch.
+ * accounting and source-side origin state. This adapter also hosts the tick-local routing
+ * batch, which computes routes once per live topology and drains source slots through
+ * them.
  *
  * <p>Input admission is empty-slot-only: an existing occupied slot is never merged
  * into. Extraction relies on the established item-extract attachments and the legacy
@@ -87,18 +87,18 @@ final class CatalogItemPipeRuntime {
     }
 
     void tickServer(ServerLevel level, CatalogTransportBlockEntity source) {
+        tickServer(level, source, null);
+    }
+
+    void tickServer(ServerLevel level, CatalogTransportBlockEntity source, TickProbe probe) {
         long gameTime = level.getGameTime();
         if (isUnavailable() || !state.isAttemptTick(gameTime)) {
             return;
         }
         CatalogItemPipeState.Snapshot before = state.snapshot();
         try {
-            if (state.mayAttempt(gameTime)) {
-                while (!isEmpty() && state.capacityAvailable(gameTime)) {
-                    if (!attemptOneStack(level, source, gameTime)) {
-                        break;
-                    }
-                }
+            if (state.mayAttempt(gameTime) && !isEmpty()) {
+                attemptBatch(level, source, gameTime, probe);
             }
         } finally {
             state.finishAttempt(isEmpty());
@@ -108,23 +108,102 @@ final class CatalogItemPipeRuntime {
         }
     }
 
-    private boolean attemptOneStack(ServerLevel level, CatalogTransportBlockEntity source, long gameTime) {
-        TransportLevelGraph graph = Gt6TransportNetworks.networkIfPresent(level).orElse(null);
-        if (graph == null) {
-            return false;
+    /**
+     * Optional per-call counters for deterministic tests; never retained on the runtime.
+     * {@code sourceSlotInspections} counts raw inventory reads performed by the
+     * {@link SourceCursor} scan: once per slot at construction and once per occupied slot
+     * actually advanced past during draining, i.e. at most 2N per batch.
+     */
+    static final class TickProbe {
+        int routeBuilds;
+        int coverRefreshes;
+        int sourceSlotInspections;
+        int successfulTransfers;
+    }
+
+    /**
+     * Batch-local source cursor over the raw slots. One raw inventory scan at
+     * construction records occupied slots; empty slots are never rescanned. A rejected
+     * slot is only skipped for the current endpoint (not removed from {@code occupied}),
+     * so the next face/outlet begins scanning from the first occupied slot again and can
+     * still consume it. A partial move keeps the same slot current.
+     */
+    final class SourceCursor {
+        private final java.util.BitSet occupied = new java.util.BitSet();
+        private final TickProbe probe;
+        private int current = -1;
+
+        SourceCursor(TickProbe probe) {
+            this.probe = probe;
+            for (int i = 0; i < slots(); i++) {
+                if (probe != null) {
+                    probe.sourceSlotInspections++;
+                }
+                if (!inventory.getStackInSlot(i).isEmpty()) {
+                    occupied.set(i);
+                }
+            }
         }
 
+        /** Restart the scan at the first occupied slot for a new endpoint. */
+        void beginEndpoint() {
+            current = occupied.nextSetBit(0);
+        }
+
+        /** Current slot, or -1 when this endpoint has no eligible slot left. */
+        int current() {
+            return current;
+        }
+
+        /** Reject the current slot for this endpoint only and advance. */
+        void reject() {
+            current = occupied.nextSetBit(current + 1);
+        }
+
+        /** Inspect the raw current slot; advance only if it became empty (partial stays). */
+        void moved() {
+            if (current < 0) {
+                return;
+            }
+            if (probe != null) {
+                probe.sourceSlotInspections++;
+            }
+            if (inventory.getStackInSlot(current).isEmpty()) {
+                occupied.clear(current);
+                current = occupied.nextSetBit(current + 1);
+            }
+        }
+
+        boolean isEmpty() {
+            return occupied.isEmpty();
+        }
+    }
+
+    /**
+     * One tick-local routing batch. Candidates/covers/costs/edges are computed once per
+     * live topology, routes are reused and drained until the source saturates or a node
+     * on a live path unloads/saturates. A genuine invalidation prunes stale candidates,
+     * rebuilds edges and routes ONCE so an alternate (possibly longer) path to the same
+     * outlet can be used. No state is retained beyond this tick.
+     */
+    private void attemptBatch(ServerLevel level, CatalogTransportBlockEntity source, long gameTime, TickProbe probe) {
+        TransportLevelGraph graph = Gt6TransportNetworks.networkIfPresent(level).orElse(null);
+        if (graph == null) {
+            return;
+        }
         org.gt6modern.core.transport.TransportComponent component = graph.componentAt(source.getBlockPos()).orElse(null);
         if (component == null) {
-            return false;
+            return;
+        }
+        org.gt6modern.core.transport.TransportNodeId sourceId = graph.nodeIdAt(source.getBlockPos());
+        if (sourceId == null) {
+            return;
         }
 
         java.util.Map<org.gt6modern.core.transport.TransportNodeId, CatalogTransportBlockEntity> candidates =
-            collectEligiblePipes(level, component.nodes(), gameTime);
-        org.gt6modern.core.transport.TransportNodeId sourceId = graph.nodeIdAt(source.getBlockPos());
-
+            collectEligiblePipes(level, component.nodes(), gameTime, probe);
         if (candidates.get(sourceId) != source || source.itemPipeRuntime() != this) {
-            return false;
+            return;
         }
 
         java.util.Map<org.gt6modern.core.transport.TransportNodeId, java.lang.Long> costs =
@@ -133,51 +212,123 @@ final class CatalogItemPipeRuntime {
             costs.put(e.getKey(), e.getValue().definition().routingCost());
         }
 
-        java.util.List<org.gt6modern.core.transport.ItemPipeRoute> routes =
-            org.gt6modern.core.transport.ItemPipeRouting.routes(
-                sourceId,
-                component.nodes(),
-                eligibleEdges(graph, candidates),
-                costs);
+        SourceCursor cursor = new SourceCursor(probe);
+        if (cursor.isEmpty()) {
+            return;
+        }
 
-        for (org.gt6modern.core.transport.ItemPipeRoute route : routes) {
-            if (!pathStillUsable(level, candidates, route.path(), gameTime)) {
-                continue;
+        java.util.List<org.gt6modern.core.transport.ItemPipeRoute> routes = null;
+
+        batch:
+        while (!cursor.isEmpty() && state.capacityAvailable(gameTime)) {
+            if (routes == null) {
+                if (candidates.get(sourceId) != source || source.itemPipeRuntime() != this
+                        || !state.capacityAvailable(gameTime)) {
+                    return;
+                }
+                if (probe != null) {
+                    probe.routeBuilds++;
+                }
+                routes = org.gt6modern.core.transport.ItemPipeRouting.routes(
+                    sourceId,
+                    component.nodes(),
+                    eligibleEdges(graph, candidates),
+                    costs);
             }
 
-            CatalogTransportBlockEntity outlet = candidates.get(route.destination());
-            for (Direction side : Direction.values()) {
-                IItemHandler destination = endpointHandler(level, outlet, side);
-                if (destination == null) {
-                    continue;
+            boolean invalidated = false;
+            routesLoop:
+            for (org.gt6modern.core.transport.ItemPipeRoute route : routes) {
+                if (cursor.isEmpty() || !state.capacityAvailable(gameTime)) {
+                    break batch;
+                }
+                if (!pathStillUsable(level, candidates, route.path(), gameTime)) {
+                    invalidated = true;
+                    break routesLoop;
                 }
 
-                for (int slot = 0; slot < slots(); slot++) {
-                    int moved = moveStackTo(slot, outlet.itemPipeRuntime(), side, destination);
-                    if (moved > 0) {
-                        java.util.Set<org.gt6modern.core.transport.TransportNodeId> pathNodes =
-                            new java.util.LinkedHashSet<>(route.path());
-                        for (org.gt6modern.core.transport.TransportNodeId nodeId : pathNodes) {
-                            CatalogTransportBlockEntity node = candidates.get(nodeId);
-                            if (!node.itemPipeRuntime().recordTransfer(gameTime)) {
-                                throw new IllegalStateException("recordTransfer failed for " + nodeId);
-                            }
+                CatalogTransportBlockEntity outlet = candidates.get(route.destination());
+                for (Direction side : Direction.values()) {
+                    if (cursor.isEmpty() || !state.capacityAvailable(gameTime)) {
+                        break batch;
+                    }
+                    cursor.beginEndpoint();
+                    while (cursor.current() >= 0) {
+                        if (!state.capacityAvailable(gameTime)) {
+                            break batch;
                         }
-                        return true;
+                        if (!pathStillUsable(level, candidates, route.path(), gameTime)) {
+                            invalidated = true;
+                            break routesLoop;
+                        }
+                        IItemHandler destination = endpointHandler(level, outlet, side);
+                        if (destination == null) {
+                            break;
+                        }
+                        int slot = cursor.current();
+                        int moved = moveStackTo(slot, outlet.itemPipeRuntime(), side, destination);
+                        if (moved > 0) {
+                            recordPathTransfer(candidates, route.path(), gameTime);
+                            if (probe != null) {
+                                probe.successfulTransfers++;
+                            }
+                            cursor.moved();
+                        } else {
+                            cursor.reject();
+                        }
                     }
                 }
             }
-        }
 
-        return false;
+            if (!invalidated) {
+                // No route/endpoint accepted anything this pass; nothing more to do.
+                return;
+            }
+
+            // Prune stale/saturated nodes and rebuild edges + routes exactly once.
+            java.util.Iterator<java.util.Map.Entry<org.gt6modern.core.transport.TransportNodeId, CatalogTransportBlockEntity>> it =
+                candidates.entrySet().iterator();
+            while (it.hasNext()) {
+                java.util.Map.Entry<org.gt6modern.core.transport.TransportNodeId, CatalogTransportBlockEntity> e = it.next();
+                CatalogTransportBlockEntity pipe = e.getValue();
+                if (loadedItemPipe(level, pipe.getBlockPos()) != pipe
+                        || !pipe.itemPipeRuntime().state().capacityAvailable(gameTime)) {
+                    it.remove();
+                    costs.remove(e.getKey());
+                }
+            }
+            if (candidates.get(sourceId) != source || source.itemPipeRuntime() != this
+                    || !state.capacityAvailable(gameTime) || cursor.isEmpty()) {
+                return;
+            }
+            routes = null;
+        }
     }
 
-    private java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> collectEligiblePipes(ServerLevel level,java.util.NavigableSet<org.gt6modern.core.transport.TransportNodeId> nodes,long gameTime) {
+    private void recordPathTransfer(
+        java.util.Map<org.gt6modern.core.transport.TransportNodeId, CatalogTransportBlockEntity> candidates,
+        java.util.List<org.gt6modern.core.transport.TransportNodeId> path,
+        long gameTime
+    ) {
+        java.util.Set<org.gt6modern.core.transport.TransportNodeId> pathNodes =
+            new java.util.LinkedHashSet<>(path);
+        for (org.gt6modern.core.transport.TransportNodeId nodeId : pathNodes) {
+            CatalogTransportBlockEntity node = candidates.get(nodeId);
+            if (node == null || !node.itemPipeRuntime().recordTransfer(gameTime)) {
+                throw new IllegalStateException("recordTransfer failed for " + nodeId);
+            }
+        }
+    }
+
+    private java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> collectEligiblePipes(ServerLevel level,java.util.NavigableSet<org.gt6modern.core.transport.TransportNodeId> nodes,long gameTime,TickProbe probe) {
         java.util.Map<org.gt6modern.core.transport.TransportNodeId,CatalogTransportBlockEntity> result = new java.util.HashMap<>();
         for (org.gt6modern.core.transport.TransportNodeId node : nodes) {
             CatalogTransportBlockEntity pipe = loadedItemPipe(level, blockPos(node));
             if (pipe == null) {
                 continue;
+            }
+            if (probe != null) {
+                probe.coverRefreshes++;
             }
             pipe.refreshAttachmentControl(level);
             if (pipe.itemPipeRuntime().state().capacityAvailable(gameTime)) {
@@ -419,9 +570,9 @@ final class CatalogItemPipeRuntime {
 
     /**
      * Moves one stack from the given raw source slot to {@code destination} through the
-     * shared transactional helper. This method never charges transfer budget: the future
-     * route coordinator commits one {@code state.recordTransfer} per real path node only
-     * after a positive moved count.
+     * shared transactional helper. This method never charges transfer budget: the routing
+     * batch commits one {@code state.recordTransfer} per real path node only after a
+     * positive moved count.
      */
     int moveStackTo(
         int sourceSlot,
