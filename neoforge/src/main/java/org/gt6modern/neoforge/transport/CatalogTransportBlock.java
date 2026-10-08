@@ -100,6 +100,12 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        return level instanceof Level actual
+            ? SideAttachmentInteractions.strongSignal(actual, pos, direction) : 0;
+    }
+
+    @Override
     protected void onPlace(
         BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston
     ) {
