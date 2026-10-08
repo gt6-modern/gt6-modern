@@ -33,6 +33,44 @@ import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.gt6modern.neoforge.registration.Gt6Items;
 
+import org.gt6modern.neoforge.machine.BatteryBoxBlockEntity;
+
+import org.gt6modern.neoforge.machine.EnergyConverterBlockEntity;
+
+import org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity;
+
+import org.gt6modern.core.energy.EnergyPacket;
+
+import org.gt6modern.core.energy.EnergyReception;
+
+import org.gt6modern.core.energy.StarterEnergyTypes;
+
+import java.util.List;
+
+import org.gt6modern.core.machine.BasicProcessingConfig;
+
+import org.gt6modern.neoforge.machine.BasicProcessingInventory;
+
+import org.gt6modern.core.machine.ProcessingTickEvent;
+
+import org.gt6modern.core.recipe.EnergyRequirement;
+
+import org.gt6modern.core.recipe.RecipeFlags;
+
+import org.gt6modern.core.recipe.RecipeId;
+
+import org.gt6modern.core.recipe.RecipeIngredient;
+
+import org.gt6modern.core.recipe.RecipeItemSelector;
+
+import org.gt6modern.core.recipe.UniversalProcessingRecipe;
+
+import org.gt6modern.core.recipe.UniversalRecipeIndex;
+
+import org.gt6modern.core.registry.NamespacedId;
+
+import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
+
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class B04MachineSwitchGameTests {
@@ -492,6 +530,290 @@ public final class B04MachineSwitchGameTests {
                 "removing the redstone signal must switch the ordinary machine OFF");
 
         helper.succeed();
+    }
+
+
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 100)
+    public static void machineSwitchPreservesDistinctEnergyEndpointSemantics(GameTestHelper helper) {
+        BlockPos boxRel = new BlockPos(2, 1, 3);
+        BlockPos converterRel = new BlockPos(4, 1, 3);
+
+        helper.setBlock(boxRel, Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/battery_box/10080939")).get().defaultBlockState());
+        helper.setBlock(converterRel, Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/energy_converter/10040")).get().defaultBlockState());
+        helper.setBlock(boxRel.north(), Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/battery_box/14000")).get().defaultBlockState());
+        helper.setBlock(converterRel.north(), Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/battery_box/14000")).get().defaultBlockState());
+
+        BatteryBoxBlockEntity box = (BatteryBoxBlockEntity) helper.getBlockEntity(boxRel);
+        PassiveBatteryBlockEntity boxSink = (PassiveBatteryBlockEntity) helper.getBlockEntity(boxRel.north());
+        EnergyConverterBlockEntity converter = (EnergyConverterBlockEntity) helper.getBlockEntity(converterRel);
+        PassiveBatteryBlockEntity converterSink = (PassiveBatteryBlockEntity) helper.getBlockEntity(converterRel.north());
+
+        ItemStack battery = new ItemStack(Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/battery_box/14010")).get());
+        ItemStack remainder = box.itemHandler(null).insertItem(0, battery, false);
+        helper.assertTrue(remainder.isEmpty(), "the EU battery did not fit the box slot");
+
+        // Capture cached SOUTH receiving handlers BEFORE 1005 installation.
+        var boxInput = box.nativeEnergyHandler(Direction.SOUTH);
+        helper.assertTrue(boxInput != null, "the box exposed no cached SOUTH handler");
+        var rear = converter.nativeEnergyHandler(Direction.SOUTH);
+        helper.assertTrue(rear != null, "the converter exposed no cached rear handler");
+
+        // Seed box 4096 energy / converter 32 storage via own saved NBT roundtrip
+        // preserving all other fields (stopped stays false).
+        CompoundTag boxSaved = box.saveWithFullMetadata(helper.getLevel().registryAccess());
+        CompoundTag boxRoot = boxSaved.getCompound("gt6modern_battery_box");
+        helper.assertTrue(!boxRoot.isEmpty(), "the battery box saved payload was empty");
+        boxRoot.putLong("energy", 4096L);
+        box.loadWithComponents(boxSaved, helper.getLevel().registryAccess());
+
+        CompoundTag converterSaved = converter.saveWithFullMetadata(helper.getLevel().registryAccess());
+        CompoundTag converterRoot = converterSaved.getCompound("gt6modern_energy_converter");
+        helper.assertTrue(!converterRoot.isEmpty(), "the converter saved payload was empty");
+        converterRoot.putLong("storage", 32L);
+        converter.loadWithComponents(converterSaved, helper.getLevel().registryAccess());
+
+        // Both physical UP neighbors must start AIR, then install real 1005 attachments.
+        helper.setBlock(boxRel.above(), Blocks.AIR.defaultBlockState());
+        helper.setBlock(converterRel.above(), Blocks.AIR.defaultBlockState());
+        box.attachments().install(AttachmentSide.UP,
+            Gt6Attachments.REGISTRY.require(COVER_ID).defaultAttachment());
+        converter.attachments().install(AttachmentSide.UP,
+            Gt6Attachments.REGISTRY.require(COVER_ID).defaultAttachment());
+
+        // OFF: box tick must not emit; sink and totalEmitted unchanged.
+        long boxSinkBeforeOff = boxSink.energyStored();
+        long boxEmittedBeforeOff = box.totalEmittedUnits();
+        BatteryBoxBlockEntity.serverTick(helper.getLevel(), box.getBlockPos(), box.getBlockState(), box);
+        helper.assertTrue(boxSink.energyStored() == boxSinkBeforeOff,
+            "box emitted while stopped");
+        helper.assertTrue(box.totalEmittedUnits() == boxEmittedBeforeOff,
+            "box totalEmitted changed while stopped");
+
+        // Cached box input simulate 8 EU accepted=1, no mutation.
+        CompoundTag boxBeforeProbe = box.saveWithFullMetadata(helper.getLevel().registryAccess())
+            .getCompound("gt6modern_battery_box").copy();
+        EnergyReception boxProbe = boxInput.receive(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8L, 1), true);
+        helper.assertTrue(boxProbe.acceptedPackets() == 1, "the box rejected a simulated intake");
+        helper.assertTrue(box.saveWithFullMetadata(helper.getLevel().registryAccess())
+                .getCompound("gt6modern_battery_box").equals(boxBeforeProbe),
+            "a simulated box intake mutated the box payload");
+
+        // Cached box input execute 8 EU accepted=1; box energy +8 while OFF (tick-initialized budget).
+        long boxEnergyBeforeExecute = box.energyStored();
+        EnergyReception boxExec = boxInput.receive(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8L, 1), false);
+        helper.assertTrue(boxExec.acceptedPackets() == 1, "the box rejected a live intake");
+        helper.assertTrue(box.energyStored() == boxEnergyBeforeExecute + 8L,
+            "the box stored " + box.energyStored() + " after a live intake");
+
+        // Converter while OFF rejects cached rear simulate/execute 32 EU; storage 32 unchanged.
+        CompoundTag converterBeforeProbe = converter.saveWithFullMetadata(helper.getLevel().registryAccess())
+            .getCompound("gt6modern_energy_converter").copy();
+        long converterStorageBeforeProbe = converter.storageEnergy();
+        EnergyReception rearProbe = rear.receive(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32L, 1), true);
+        helper.assertTrue(rearProbe.acceptedPackets() == 0,
+            "the converter accepted a simulated intake while stopped");
+        helper.assertTrue(converter.saveWithFullMetadata(helper.getLevel().registryAccess())
+                .getCompound("gt6modern_energy_converter").equals(converterBeforeProbe),
+            "a simulated converter intake mutated the converter payload");
+        EnergyReception rearExec = rear.receive(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32L, 1), false);
+        helper.assertTrue(rearExec.acceptedPackets() == 0,
+            "the converter accepted a live intake while stopped");
+        helper.assertTrue(converter.storageEnergy() == converterStorageBeforeProbe,
+            "the converter storage changed after a rejected intake while stopped");
+
+        // Converter while OFF tick still emits 32 into actual sink and storage 0, totalEmitted +32.
+        long converterSinkBeforeOff = converterSink.energyStored();
+        long converterEmittedBeforeOff = converter.totalEmittedUnits();
+        EnergyConverterBlockEntity.serverTick(helper.getLevel(), converter.getBlockPos(), converter.getBlockState(), converter);
+        helper.assertTrue(converterSink.energyStored() - converterSinkBeforeOff == 32L,
+            "the converter emitted "
+                + (converterSink.energyStored() - converterSinkBeforeOff) + " instead of 32 while stopped");
+        helper.assertTrue(converter.totalEmittedUnits() - converterEmittedBeforeOff == 32L,
+            "the converter totalEmitted delta was "
+                + (converter.totalEmittedUnits() - converterEmittedBeforeOff) + " while stopped");
+        helper.assertTrue(converter.storageEnergy() == 0L,
+            "the converter kept " + converter.storageEnergy() + " while stopped");
+
+        // REDSTONE_BLOCK above both -> actual neighbor callbacks ON.
+        helper.setBlock(boxRel.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+        helper.setBlock(converterRel.above(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+
+        // One box tick moves one 8 EU packet from box to actual sink and totalEmitted +8.
+        long boxSinkBeforeOn = boxSink.energyStored();
+        long boxEnergyBeforeOn = box.energyStored();
+        long boxEmittedBeforeOn = box.totalEmittedUnits();
+        BatteryBoxBlockEntity.serverTick(helper.getLevel(), box.getBlockPos(), box.getBlockState(), box);
+        helper.assertTrue(boxEnergyBeforeOn - box.energyStored() == 8L,
+            "the box deducted " + (boxEnergyBeforeOn - box.energyStored()) + " instead of 8");
+        helper.assertTrue(boxSink.energyStored() - boxSinkBeforeOn == 8L,
+            "the box emitted " + (boxSink.energyStored() - boxSinkBeforeOn) + " instead of 8");
+        helper.assertTrue(box.totalEmittedUnits() - boxEmittedBeforeOn == 8L,
+            "the box totalEmitted delta was " + (box.totalEmittedUnits() - boxEmittedBeforeOn));
+
+        // Converter cached receive 32 succeeds once ON.
+        long converterStorageBeforeOn = converter.storageEnergy();
+        EnergyReception rearOn = rear.receive(
+            new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32L, 1), false);
+        helper.assertTrue(rearOn.acceptedPackets() == 1,
+            "the converter rejected a live intake while running");
+        helper.assertTrue(converter.storageEnergy() == converterStorageBeforeOn + 32L,
+            "the converter stored " + converter.storageEnergy() + " after a live intake while running");
+
+        // Clear UP power -> OFF, then tick still flushes the 32 stored to sink despite OFF.
+        helper.setBlock(converterRel.above(), Blocks.AIR.defaultBlockState());
+        long converterSinkBeforeFlush = converterSink.energyStored();
+        long converterEmittedBeforeFlush = converter.totalEmittedUnits();
+        EnergyConverterBlockEntity.serverTick(helper.getLevel(), converter.getBlockPos(), converter.getBlockState(), converter);
+        helper.assertTrue(converterSink.energyStored() - converterSinkBeforeFlush == 32L,
+            "the converter emitted "
+                + (converterSink.energyStored() - converterSinkBeforeFlush) + " instead of 32 after power off");
+        helper.assertTrue(converter.totalEmittedUnits() - converterEmittedBeforeFlush == 32L,
+            "the converter totalEmitted delta was "
+                + (converter.totalEmittedUnits() - converterEmittedBeforeFlush) + " after power off");
+        helper.assertTrue(converter.storageEnergy() == 0L,
+            "the converter kept " + converter.storageEnergy() + " after power off");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 100)
+    public static void machineSwitchControlsRealProcessingRuntime(GameTestHelper helper) {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(20021).getFirst();
+        Block block = Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path()))
+                .get();
+        BlockPos pos = new BlockPos(3, 3, 3);
+        helper.setBlock(pos, block);
+        helper.setBlock(pos.above(), Blocks.AIR);
+
+        MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+        helper.assertTrue(machine != null, "expected MachineBlockEntity at test position");
+
+        var runtime = machine.basicProcessing();
+        helper.assertTrue(runtime != null, "expected basic processing runtime");
+
+        var cached = machine.nativeEnergyHandler(Direction.SOUTH);
+        helper.assertTrue(cached.receive(
+                        new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -36L, 1), false).storedUnits() == 36L,
+                "expected cached native handler to store 36 units after seed execution");
+        helper.assertTrue(cached.receive(
+                        new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -36L, 1), true).acceptedPackets() == 1L,
+                "expected cached native handler to accept 1 KU before controller install");
+
+        runtime.inventory().setStackInSlot(0, new ItemStack(Items.STICK, 1));
+
+        BasicProcessingConfig config = BasicProcessingConfig.fromCatalog(entry);
+        ItemStackRecipeAdapter adapter = new ItemStackRecipeAdapter();
+        UniversalProcessingRecipe recipe = new UniversalProcessingRecipe(
+                RecipeId.gt6Modern("b04/machine_switch_runtime"), config.recipeMapId(),
+                List.of(new RecipeIngredient(new RecipeItemSelector.Item(
+                        NamespacedId.parse(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                .getKey(Items.STICK).toString()), java.util.Map.of()), 1, false)),
+                List.of(adapter.toRecipeInput(new ItemStack(Items.PAPER), helper.getLevel().registryAccess())
+                        .orElseThrow()),
+                List.of(10000), List.of(), List.of(), 2,
+                new EnergyRequirement(config.acceptedEnergyType(), 4L), 0,
+                new RecipeFlags(false, true, true));
+        UniversalRecipeIndex index = new UniversalRecipeIndex(List.of(recipe));
+
+        machine.attachments().install(AttachmentSide.UP,
+                Gt6Attachments.REGISTRY.require(COVER_ID).defaultAttachment());
+
+        helper.assertTrue(!runtime.machineOn(), "machine must be OFF after installing 1005 controller with no redstone signal");
+
+        helper.assertTrue(cached.receive(
+                        new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -36L, 1), true).acceptedPackets() == 0L,
+                "cached native handler must reject KU simulate while 1005 controller blocks processing");
+        helper.assertTrue(cached.receive(
+                        new EnergyPacket(StarterEnergyTypes.KINETIC_PUSH, -36L, 1), false).acceptedPackets() == 0L,
+                "cached native handler must reject KU execution while 1005 controller blocks processing");
+        helper.assertTrue(runtime.energyBuffer().storedUnits() == 36L,
+                "stored energy must remain 36 while 1005 controller blocks processing");
+
+        ProcessingTickEvent offTick = runtime.tick(index, helper.getLevel().registryAccess()).event();
+        helper.assertTrue(offTick == ProcessingTickEvent.IDLE,
+                "runtime must stay IDLE while 1005 controller keeps machine OFF");
+        helper.assertTrue(runtime.inventory().getStackInSlot(0).getCount() == 1
+                        && runtime.inventory().getStackInSlot(0).is(Items.STICK),
+                "input STICK must remain untouched while machine is OFF");
+
+        helper.setBlock(pos.above(), Blocks.REDSTONE_BLOCK);
+        helper.assertTrue(runtime.machineOn(), "machine must be ON when REDSTONE_BLOCK powers the 1005 controller");
+
+        ProcessingTickEvent progressedTick = runtime.tick(index, helper.getLevel().registryAccess()).event();
+        helper.assertTrue(progressedTick == ProcessingTickEvent.PROGRESSED,
+                "runtime must PROGRESS when 1005 controller powers machine ON");
+        helper.assertTrue(runtime.energyBuffer().storedUnits() == 32L,
+                "stored energy must drop to 32 after first powered progress");
+        helper.assertTrue(runtime.inventory().getStackInSlot(0).isEmpty(),
+                "input slot must be empty after consuming the STICK");
+
+        helper.setBlock(pos.above(), Blocks.AIR);
+        helper.assertTrue(!runtime.machineOn(), "machine must return OFF once redstone power removed");
+
+        ProcessingTickEvent completedTick = runtime.tick(index, helper.getLevel().registryAccess()).event();
+        helper.assertTrue(completedTick == ProcessingTickEvent.COMPLETED,
+                "in-flight recipe must COMPLETE while OFF because residual stored energy finishes prior work");
+        helper.assertTrue(runtime.energyBuffer().storedUnits() == 28L,
+                "stored energy must drop to 28 after completion");
+        ItemStack produced = runtime.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START);
+        helper.assertTrue(produced.is(Items.PAPER) && produced.getCount() == 1,
+                "output slot must hold exactly one PAPER after completion");
+
+        runtime.inventory().setStackInSlot(0, new ItemStack(Items.STICK, 1));
+        ProcessingTickEvent idleTick = runtime.tick(index, helper.getLevel().registryAccess()).event();
+        helper.assertTrue(idleTick == ProcessingTickEvent.IDLE,
+                "runtime must stay IDLE while OFF even with fresh input available");
+        helper.assertTrue(runtime.inventory().getStackInSlot(0).getCount() == 1
+                        && runtime.inventory().getStackInSlot(0).is(Items.STICK),
+                "new input STICK must not be consumed while 1005 controller keeps machine OFF");
+        ItemStack stillProduced = runtime.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START);
+        helper.assertTrue(stillProduced.is(Items.PAPER) && stillProduced.getCount() == 1,
+                "existing output PAPER must be preserved while machine is OFF");
+        helper.assertTrue(runtime.energyBuffer().storedUnits() == 28L,
+                "stored energy must remain 28 while machine stays OFF");
+
+        helper.succeed();
+    }
+
+
+    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 200)
+    public static void machineSwitchRemovalOrdersAgainstSurvivorAndCoverController(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(3, 3, 3);
+        helper.setBlock(pos, Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse("gt6modern:machine/basic_processing/20021"))
+                .get());
+        helper.setBlock(pos.west(), Blocks.AIR);
+        helper.setBlock(pos.east(), Blocks.REDSTONE_BLOCK);
+
+        MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+        machine.attachments().install(AttachmentSide.WEST,
+                Gt6Attachments.REGISTRY.require(COVER_ID).defaultAttachment());
+        machine.attachments().install(AttachmentSide.EAST,
+                Gt6Attachments.REGISTRY.require(COVER_ID).defaultAttachment());
+        helper.assertTrue(machine.basicProcessing().machineOn(), "EAST switch installed last must command ON");
+
+        machine.attachments().remove(AttachmentSide.EAST);
+        helper.assertTrue(machine.basicProcessing().machineOn(), "removal must force ON immediately");
+
+        helper.startSequence()
+            .thenIdle(1)
+            .thenExecute(() -> helper.assertTrue(!machine.basicProcessing().machineOn(), "surviving WEST (signal 0) must command OFF"))
+            .thenExecute(() -> machine.attachments().remove(AttachmentSide.WEST))
+            .thenExecute(() -> helper.assertTrue(machine.basicProcessing().machineOn(), "removing last switch must force ON immediately"))
+            .thenIdle(1)
+            .thenExecute(() -> helper.assertTrue(machine.basicProcessing().machineOn(), "no switch left, must stay ON"))
+            .thenExecute(() -> machine.basicProcessing().setMachineOn(false))
+            .thenExecute(() -> machine.attachments().install(AttachmentSide.UP, Gt6Attachments.COVER_CONTROLLER.defaultAttachment()))
+            .thenExecute(() -> machine.attachments().remove(AttachmentSide.UP))
+            .thenExecute(() -> helper.assertTrue(!machine.basicProcessing().machineOn(), "cover controller must not force ON immediately"))
+            .thenIdle(1)
+            .thenExecute(() -> helper.assertTrue(!machine.basicProcessing().machineOn(), "cover controller must still not force ON after idle"))
+            .thenSucceed();
     }
 
 }

@@ -372,4 +372,36 @@ void legacyTickGuardPreservesInputsWhileStoppedAndStartsWhenOn() {
     assertEquals(1, runtime.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START).getCount());
 }
 
+
+    @Test void machineControlRemovalCallbackReentryForcesOnOnlyOnce() {
+        var commands = new ArrayList<Boolean>();
+        var holder = new SideAttachmentComponent[1];
+        var component = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {
+            holder[0].refreshMachineControl(side -> 0, command -> {
+                commands.add(command);
+                if (command) {
+                    holder[0].refreshMachineControl(side -> 0, commands::add);
+                }
+            });
+        });
+        holder[0] = component;
+
+        component.install(AttachmentSide.NORTH, switchAttachment());
+        component.install(AttachmentSide.SOUTH, switchAttachment());
+
+        commands.clear();
+        component.remove(AttachmentSide.NORTH);
+        assertEquals(List.of(true, false), commands,
+            "removal forces ON then reentrant refresh commands current surviving OFF");
+
+        commands.clear();
+        component.remove(AttachmentSide.SOUTH);
+        assertEquals(List.of(true), commands,
+            "final removal forces ON once and reentry with no switch emits nothing");
+
+        commands.clear();
+        component.remove(AttachmentSide.SOUTH);
+        assertTrue(commands.isEmpty(), "removing absent side must not change machine control");
+    }
+
 }
