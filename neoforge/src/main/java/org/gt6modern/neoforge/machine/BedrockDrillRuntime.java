@@ -202,7 +202,7 @@ public final class BedrockDrillRuntime {
             return;
         }
         BedrockDrillDeposit.Result deposit = BedrockDrillDeposit.evaluate(
-            pos.getY(), depositSampler.sample(pos));
+            pos.getY() - level.getMinBuildHeight(), depositSampler.sample(pos));
         if (!deposit.valid()) {
             return;
         }
@@ -256,7 +256,7 @@ public final class BedrockDrillRuntime {
             return BedrockDrillDeposit.Sample.foreign();
         }
         MaterialId material = level.getBlockEntity(pos) instanceof BedrockOreFloorBlockEntity floor
-            ? floor.state().material() : null;
+            && floor.state() != null ? floor.state().material() : null;
         if (material == null) {
             return BedrockDrillDeposit.Sample.foreign();
         }

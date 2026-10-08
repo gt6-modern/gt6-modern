@@ -94,6 +94,73 @@ class BedrockOreFloorBlockEntityTest {
     }
 
     @Test
+    void cachedBlockEntityIsResynchronizedAcrossSiblingKindReplacement() {
+        BedrockOreDefinition first = OverworldBedrockOres.catalog().definitions().getFirst();
+        BedrockOreDefinition second = NetherBedrockOres.catalog().definitions().getLast();
+        CachingFloorAccess access = new CachingFloorAccess(Blocks.BEDROCK.defaultBlockState());
+
+        assertTrue(Gt6BedrockOreFeature.placeFloorBlock(
+            access,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            first
+        ));
+        BedrockOreFloorBlockEntity cached = access.blockEntity();
+        assertNotNull(cached);
+        assertEquals(first.primaryMaterial(), cached.state().material());
+        assertSame(access.blockState(), cached.getBlockState());
+
+        assertTrue(Gt6BedrockOreFeature.placeFloorBlock(
+            access,
+            Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR.get().defaultBlockState(),
+            second
+        ));
+        assertSame(cached, access.blockEntity());
+        assertTrue(access.blockState().is(Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR.get()));
+        assertSame(access.blockState(), cached.getBlockState());
+        assertEquals(second.primaryMaterial(), cached.state().material());
+
+        assertTrue(Gt6BedrockOreFeature.placeFloorBlock(
+            access,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            first
+        ));
+        assertSame(cached, access.blockEntity());
+        assertSame(access.blockState(), cached.getBlockState());
+        assertEquals(first.primaryMaterial(), cached.state().material());
+    }
+
+    @Test
+    void cachedBlockEntitySameKindOverwriteAndMissingEntityRollbackRemainAtomic() {
+        BedrockOreDefinition first = OverworldBedrockOres.catalog().definitions().getFirst();
+        BedrockOreDefinition second = NetherBedrockOres.catalog().definitions().getLast();
+
+        CachingFloorAccess overwrite = new CachingFloorAccess(Blocks.BEDROCK.defaultBlockState());
+        assertTrue(Gt6BedrockOreFeature.placeFloorBlock(
+            overwrite,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            first
+        ));
+        BedrockOreFloorBlockEntity cached = overwrite.blockEntity();
+        assertTrue(Gt6BedrockOreFeature.placeFloorBlock(
+            overwrite,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            second
+        ));
+        assertSame(cached, overwrite.blockEntity());
+        assertSame(overwrite.blockState(), cached.getBlockState());
+        assertEquals(second.primaryMaterial(), cached.state().material());
+        assertTrue(overwrite.blockState().is(Gt6Blocks.BEDROCK_ORE_FLOOR.get()));
+
+        FloorAccess missing = new FloorAccess(Blocks.BEDROCK.defaultBlockState(), false);
+        assertFalse(Gt6BedrockOreFeature.placeFloorBlock(
+            missing,
+            Gt6Blocks.BEDROCK_ORE_FLOOR.get().defaultBlockState(),
+            first
+        ));
+        assertTrue(missing.blockState().is(Blocks.BEDROCK));
+    }
+
+    @Test
     void persistedMaterialRoundTripsAndCannotBeRetargetedByUntrustedData() {
         BedrockOreDefinition own = OverworldBedrockOres.catalog().definitions().getFirst();
         BedrockOreDefinition other = NetherBedrockOres.catalog().definitions().getLast();
@@ -161,6 +228,49 @@ class BedrockOreFloorBlockEntityTest {
         CompoundTag root = new CompoundTag();
         root.put("gt6modern_bedrock_ore_floor", data);
         return root;
+    }
+
+    /**
+     * Models WorldGenRegion / ProtoChunk behaviour: the BlockEntity instance
+     * survives a sibling floor-kind replacement, so its recorded block state
+     * goes stale until the feature resynchronizes it against the actual state.
+     */
+    private static final class CachingFloorAccess
+        implements Gt6BedrockOreFeature.FloorWorldAccess {
+        private BlockState state;
+        private BedrockOreFloorBlockEntity entity;
+
+        private CachingFloorAccess(BlockState state) {
+            this.state = state;
+            refresh();
+        }
+
+        @Override
+        public BlockState blockState() {
+            return state;
+        }
+
+        @Override
+        public boolean setBlock(BlockState state) {
+            this.state = state;
+            refresh();
+            return true;
+        }
+
+        @Override
+        public BedrockOreFloorBlockEntity blockEntity() {
+            return entity;
+        }
+
+        private void refresh() {
+            if (!Gt6Blocks.isBedrockOreFloor(state.getBlock())) {
+                entity = null;
+                return;
+            }
+            if (entity == null) {
+                entity = new BedrockOreFloorBlockEntity(BlockPos.ZERO, state);
+            }
+        }
     }
 
     private static final class FloorAccess implements Gt6BedrockOreFeature.FloorWorldAccess {
