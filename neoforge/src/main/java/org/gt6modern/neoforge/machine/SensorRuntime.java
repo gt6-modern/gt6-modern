@@ -6,7 +6,9 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
+import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
 import org.gt6modern.core.machine.sensor.SensorMode;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.machine.sensor.SensorState;
 
 /**
@@ -15,18 +17,17 @@ import org.gt6modern.core.machine.sensor.SensorState;
  *
  * <p>Measurement semantics (pinned legacy 3703e403): the sensor samples the
  * tile entity adjacent to its connection side and derives {@code (value, max)}
- * from it. This slice ports the two container-backed families:</p>
- * <ul>
- *   <li>item-family (Item-/Stack-/Weight-O-Meter, legacy
- *       {@code MultiTileEntityItemometer}): value = total stored item count,
- *       max = sum of per-slot stack limits;</li>
- *   <li>fluid-family (Fluid-/Bucket-/Kilo-Bucket-/Gibbl-/Kilo-Gibbl-O-Meter):
- *       value = total contained mB, max = total tank capacity.</li>
- * </ul>
+ * from it. This slice ports the five container-backed families; the TYPED
+ * {@link #tick(Level, net.minecraft.core.BlockPos, Direction,
+ * SensorMeasurementKind)} overload selects the exact source for the supplied
+ * kind and never falls back between item and fluid. That typed overload is NOT
+ * yet wired to catalog dispatch by this batch — it exists for the integration
+ * writer to call once the resolved kind reaches the runtime.</p>
  *
- * <p>The connection side is the block's horizontal facing in this slice;
- * legacy wrench re-routing of the second facing is deferred. Non-container
- * measurement sources (light, time, temperature, …) report (0, 0) for now.</p>
+ * <p>The connection side is the block's horizontal facing in this slice; legacy
+ * wrench re-routing of the second facing is deferred. Source-world fluid blocks
+ * (legacy {@code IFluidBlock}/{@code Blocks.water} fallback) are NOT
+ * implemented in this container-only phase.</p>
  */
 final class SensorRuntime {
     private SensorState state = new SensorState();
@@ -35,32 +36,54 @@ final class SensorRuntime {
         return state;
     }
 
-    /** Server tick: sample the neighbour at {@code connectionSide} and recompute. */
+    /**
+     * Typed server tick: sample the neighbour with the given container-backed
+     * kind and recompute. The caller must pass a kind resolved from the
+     * catalog entry so unsupported sensors are never routed here with a
+     * guessed kind.
+     */
+    boolean tick(Level level, net.minecraft.core.BlockPos pos, Direction connectionSide,
+                 SensorMeasurementKind kind) {
+        SensorReading reading = measure(level, pos.relative(connectionSide), connectionSide.getOpposite(), kind);
+        return state.tick(reading.value(), reading.max());
+    }
+
+    private static SensorReading measure(Level level, net.minecraft.core.BlockPos neighborPos,
+                                         Direction from, SensorMeasurementKind kind) {
+        IItemHandler items = null;
+        IFluidHandler fluids = null;
+        if (kind.isItemFamily()) {
+            items = level.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, from);
+        } else {
+            fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, from);
+        }
+        return SensorContainerMeasurements.measure(kind, items, fluids);
+    }
+
+    /**
+     * TEMPORARY unintegrated entryless path: this three-argument signature is
+     * retained only so {@code MachineBlockEntity} (owned by the integration
+     * writer) still compiles. It probes fluid then item and reports
+     * {@code (0, 0)} when neither is present; it is NOT correct catalog
+     * dispatch and must not be treated as the production path for these
+     * families. It must be removed once the integration writer passes the
+     * resolved kind into the typed overload above.
+     */
     boolean tick(Level level, net.minecraft.core.BlockPos pos, Direction connectionSide) {
-        long[] sample = measure(level, pos.relative(connectionSide), connectionSide.getOpposite());
+        long[] sample = legacyMeasure(level, pos.relative(connectionSide), connectionSide.getOpposite());
         return state.tick(sample[0], sample[1]);
     }
 
-    private static long[] measure(Level level, net.minecraft.core.BlockPos neighborPos, Direction from) {
+    private static long[] legacyMeasure(Level level, net.minecraft.core.BlockPos neighborPos, Direction from) {
         IFluidHandler fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, from);
         if (fluids != null) {
-            long value = 0;
-            long max = 0;
-            for (int tank = 0; tank < fluids.getTanks(); tank++) {
-                value += fluids.getFluidInTank(tank).getAmount();
-                max += fluids.getTankCapacity(tank);
-            }
-            return new long[] {value, max};
+            SensorReading reading = SensorContainerMeasurements.measure(SensorMeasurementKind.FLUIDOMETER, null, fluids);
+            return new long[] {reading.value(), reading.max()};
         }
         IItemHandler items = level.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, from);
         if (items != null) {
-            long value = 0;
-            long max = 0;
-            for (int slot = 0; slot < items.getSlots(); slot++) {
-                value += items.getStackInSlot(slot).getCount();
-                max += items.getSlotLimit(slot);
-            }
-            return new long[] {value, max};
+            SensorReading reading = SensorContainerMeasurements.measure(SensorMeasurementKind.ITEMOMETER, items, null);
+            return new long[] {reading.value(), reading.max()};
         }
         return new long[] {0, 0};
     }
