@@ -15,17 +15,19 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
+import org.gt6modern.core.machine.MachineCatalogEntry;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /**
- * Internal adapter stage runtime for the ordinary GT6 Modern Chest.
+ * Shared inventory runtime for the ordinary GT6 Modern Chest.
  *
  * <p>Single 54-slot backing storage shared by the vanilla {@link Container} view,
- * the NeoForge {@link IItemHandler} view and the vanilla {@link ChestMenu}.
- * Not game-ready: no world interaction, drops, loot or registry mutation. The
- * future server-only {@code Block.onRemove} takes remaining stacks via
- * {@link #takeContentsForRemoval()}.</p>
+ * the NeoForge {@link IItemHandler} view and the vanilla {@link ChestMenu}. This runtime
+ * is the storage half of the ordinary Chest world host: the block opens the real menu, the
+ * server {@code onRemove} drops the remaining stacks via {@link #takeContentsForRemoval()},
+ * and the comparator reads through {@code getRedstoneSignalFromContainer}. No loot table,
+ * lid, owner system or registry mutation happens here.</p>
  *
  * <p>Slot limit is {@code min(64, ItemStack.getMaxStackSize())} including dynamic
  * {@code MAX_STACK_SIZE} data components. Legacy BlockItem stack size 16 belongs
@@ -129,6 +131,17 @@ public final class CatalogChestRuntime implements Container {
     /** Builds the real vanilla six-row chest menu over this runtime. */
     public ChestMenu createMenu(int menuId, Inventory playerInventory) {
         return ChestMenu.sixRows(menuId, playerInventory, this);
+    }
+
+    /**
+     * Null-safe selector for the ordinary Chest host. Returns true only for a non-null
+     * catalog entry whose exact {@code legacyClass} is {@code MultiTileEntityChest}, which
+     * matches the current storage_item rows 0 / 500 / 32745 and nothing else. This is the
+     * sole selector reused by the block, the block entity, the capability registration and
+     * the block item.
+     */
+    public static boolean handles(MachineCatalogEntry entry) {
+        return entry != null && "MultiTileEntityChest".equals(entry.legacyClass());
     }
 
     // ------------------------------------------------------------------

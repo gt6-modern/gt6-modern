@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -73,6 +74,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private long lastEmittedUnits;
     private SolarPanelState solar;
     private final SurvivalSteamRuntime survivalSteam;
+    /** Ordinary Chest world-host runtime, or null for every non-chest machine. */
+    private final CatalogChestRuntime chest;
+
     /**
      * P12-E02 S2: the six-side attachment component. It uses the shared behavior registry so
      * the reviewed cover behaviors (filters, shutter, controller) resolve exactly as they do on
@@ -125,7 +129,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return basicProcessing != null || bedrockDrill != null
+        return chest != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null;
     }
@@ -210,6 +214,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.chest = CatalogChestRuntime.handles(entry)
+            ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
@@ -405,6 +411,43 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return bedrockDrill;
     }
 
+    /** Ordinary Chest storage runtime, or null for every non-chest machine. */
+    public CatalogChestRuntime chest() {
+        return chest;
+    }
+
+    public boolean chestStillValid(Player player) {
+        if (chest == null || level == null || player == null) return false;
+        if (level.isClientSide || isRemoved()) return false;
+        if (getLevel().getBlockEntity(getBlockPos()) != this) return false;
+        if (player.level() != getLevel()) return false;
+        if (player.isSpectator()) return false;
+        if (!player.mayBuild()) return false;
+        if (!level.mayInteract(player, getBlockPos())) return false;
+        double dx = player.getX() - (getBlockPos().getX() + 0.5);
+        double dy = player.getY() - (getBlockPos().getY() + 0.5);
+        double dz = player.getZ() - (getBlockPos().getZ() + 0.5);
+        return dx * dx + dy * dy + dz * dz <= 64.0;
+    }
+
+    public boolean canOpenChest(Player player) {
+        if (!chestStillValid(player)) return false;
+        BlockPos above = getBlockPos().above();
+        return !level.getBlockState(above).isFaceSturdy(level, above, Direction.DOWN);
+    }
+
+    public net.minecraft.world.MenuProvider chestMenuProvider() {
+        if (chest == null) {
+            return null;
+        }
+        net.minecraft.world.item.Item item = getBlockState().getBlock().asItem();
+        net.minecraft.network.chat.Component title = item.getName(item.getDefaultInstance());
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> canOpenChest(player) ? chest.createMenu(id, inventory) : null,
+            title
+        );
+    }
+
     public IItemHandler itemHandler(Direction side) {
         IItemHandler raw = rawItemHandler(side);
         if (raw == null || side == null) return raw;
@@ -420,6 +463,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IItemHandler rawItemHandler(Direction side) {
+        if (chest != null) return chest.itemHandler();
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -1267,6 +1311,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E02 S2: covers are written before every family-specific early return, so the
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
+        if (chest != null) {
+            machine.put("catalog_chest", chest.save(registries));
+        }
         if (survivalSteam != null) {
             machine.put("survival_steam", survivalSteam.save());
             tag.put(MACHINE_DATA, machine);
@@ -1377,6 +1424,24 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (chest != null) {
+            if (!machine.contains("catalog_chest")) {
+                readCovers(machine);
+                return;
+            }
+            if (!machine.contains("catalog_chest", Tag.TAG_COMPOUND)) {
+                LOGGER.warn("Ignoring malformed catalog_chest payload for {}", entry.id());
+                return;
+            }
+            try {
+                chest.load(machine.getCompound("catalog_chest"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring corrupted catalog_chest payload for {}: {}", entry.id(), exception.getMessage());
+                return;
+            }
+            readCovers(machine);
             return;
         }
         // The outer schema and identity are valid.  For a supported basic-processing host whose

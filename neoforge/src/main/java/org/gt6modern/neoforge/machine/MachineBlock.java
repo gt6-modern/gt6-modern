@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import java.util.Objects;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -119,6 +121,16 @@ public class MachineBlock extends BaseEntityBlock {
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
         }
+        if (isChest()) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.canOpenChest(player)) {
+                var provider = machine.chestMenuProvider();
+                if (provider != null) {
+                    player.openMenu(provider);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (isSurvivalSteam()) {
             if (!level.isClientSide && player.mayBuild() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.survivalSteam() != null) {
@@ -187,11 +199,15 @@ public class MachineBlock extends BaseEntityBlock {
      */
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return isPortal() || super.hasAnalogOutputSignal(state);
+        return isPortal() || isChest() || super.hasAnalogOutputSignal(state);
     }
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (isChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.chest() != null) {
+            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.chest());
+        }
         if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.portal() != null) {
             return machine.portal().comparatorOutput();
@@ -312,6 +328,11 @@ public class MachineBlock extends BaseEntityBlock {
         if (!state.is(replacement.getBlock()) && !level.isClientSide
             && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
+            if (machine.chest() != null) {
+                for (ItemStack stack : machine.chest().takeContentsForRemoval()) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
             if (machine.survivalSteam() != null && machine.survivalSteam().box != null) {
                 var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);
                 Block.popResource(level, pos, items.getStackInSlot(0));
@@ -323,6 +344,10 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
+
+    private boolean isChest() {
+        return CatalogChestRuntime.handles(entry);
+    }
 
     private boolean isPortal() {
         return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.PORTAL;

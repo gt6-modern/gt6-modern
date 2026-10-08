@@ -32,6 +32,13 @@ public final class Gt6MachineCapabilities {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && CatalogChestRuntime.handles(machine.entry())
+                ? machine.itemHandler(side) : null
+        );
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.LONG_DISTANCE_FLUID_PIPELINE.get(), LongDistanceFluidPipelineBlockEntity::fluidHandler);
         // P12-E08 S3: portal machines relay every sided access to the paired portal's
