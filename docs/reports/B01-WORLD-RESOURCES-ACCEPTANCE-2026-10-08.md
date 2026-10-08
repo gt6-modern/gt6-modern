@@ -2,7 +2,7 @@
 
 ## 当前重建候选（2026-10-08 UTC）
 
-状态：ACTIVE；自动化复验进行中，真实客户端视觉阻塞，尚未独立审查/合并或完成当前 main 验收。
+状态：ACTIVE；本轮自动化复验通过，真实客户端视觉阻塞，尚未独立审查/合并或完成当前 main 验收。
 重建基于 main `8a2adaa0`，任务分支 `agent/dot/b01-world-resources`；源码/文档 WIP 的持久化提交由发布者记录。下方历史正文完整保留，不把旧候选的 3,064 Java、526 native 或历史 JAR 摘要当作重建树结果。
 
 ### 行为与边界
@@ -27,17 +27,20 @@
 | --- | --- |
 | 基线重建 | 19,728 源文件与 47,288 生成文件精确恢复；这是基线恢复证据，不是最终 datagen 结果 |
 | focused core | 24 例通过 |
-| focused NeoForge | 62 例中 61 通过；1 个 fixture 问题修复中，待复验 |
+| focused NeoForge 早期结果 | 62 例中 61 通过、1 个 fixture 问题；当前完整 NeoForge 1,160 例已全部通过，保留早期结果作为过程证据 |
 | spring / pixel / audit focused | 分别 10 / 4 / 9 例通过；不等于实际客户端门 |
 | Bash/PowerShell 驱动合同 | 88 项检查通过；不替代真实世界采样 |
 | 重建 native flat A/B 与逐 ID compare | 各 527 IDs、521 通过、6 项明确环境前置失败：G02/G04/G06 正常地形、两项自然钻 seed 0 与要求的 seed 不符、G06 同 JVM 无法满足真实重启；原 `qa/gametest_gate.py` 精确逐 ID compare 通过，变化列表全部为空。七项取得、泉生命周期、全 catalog carrier survival/Fortune/Silk sweep 与 solar roof 均双通过；A/B 耗时 324.692s / 306.856s |
 | 正常世界 seed `602214076000` | G02/G04 真实卸载重载与开采通过；G06 自然树/木棍通过。两项自然基岩钻首轮在实际地板断言通过后形成失败；仅修正 fixture 就绪等待后，两项在全新世界通过真实卸载/新 BE 重载、精确消耗/产出和无重复断言 |
 | 真实跨进程重启 | save-all flush、旧 JVM 正常退出 0、新 JVM 读取同世界并正常退出 0；bagResin=1、mapleCup=250、blueberry=1、repeatNoDuplicate=true，通过 |
 | 重建三维度固定顺序 A/B 审计 | 六份真实全新世界通过；每维度 169 scan / 225 preparation chunks；exact 摘要、bucket 与 total 零差异，原有性能门全通过 |
-| 重建完整 test/build 首轮 | 3,068 Java：core 1,580 通过，NeoForge 1,159/1,160 通过，migration 325 通过，localization 3 通过；唯一失败为旧 count 锁 expected 1,073 / actual 1,074。待修正并完整重跑，当前不能记为全绿 |
+| 重建完整 test/build 首轮 | 3,068 Java：core 1,580 通过，NeoForge 1,159/1,160 通过，migration 325 通过，localization 3 通过；唯一失败为旧 count 锁 expected 1,073 / actual 1,074。旧计数 fixture 修正后见下一行最终结果，首轮失败仍保留 |
+| 最终 `test build` | 5分55秒，BUILD SUCCESSFUL；3,068 Java 全通过（core 1,580、NeoForge 1,160、migration 325、localization 3），零 failure/error/skip。NeoForge 全套重跑；其余未变套件保留首轮完整运行的有效证据 |
 | Python QA | 53 例通过 |
 | repeat datagen | 28 秒，通过；written=0、removed=0；47,310 个生成产物前后 SHA-256 字节一致，无新增/删除（排除 34 个 `.cache` 文件） |
 | 实际客户端视觉 | 阻塞：执行器拒绝 X socket；未绕过，也未用 JSON/像素测试替代截图 |
+
+最终源码/测试/资源/配置 manifest SHA-256：`daf3fa7f777e2c7713327985b19ee5a6800e8cf071a0a953858c0f5b79342e45`，验证前后稳定。构建 JAR 为 37,008,486 bytes，SHA-256 `c1a18b0e8938407ddc90432f12063573ad59d8388f7a88e79d84bc2e868513cf`。这是重建候选身份，不冒称 Git HEAD 或 main 验收。完整运行曾有的六项 flat 前置红仍保留，并由对应正常世界/真实重启门补齐。
 
 本轮三维度实际相同摘要（seed/schedule/window 同上）：
 
