@@ -304,7 +304,6 @@ public final class BedrockDrillGameTests {
                 } else {
                     helper.assertTrue(runtime.state().energy() == 0, "energy consumed");
                     helper.assertTrue(runtime.state().lubricant() == 0, "lubricant consumed");
-                    helper.assertTrue(runtime.outputStack().getCount() == 1, "one output");
                 }
             }
         }

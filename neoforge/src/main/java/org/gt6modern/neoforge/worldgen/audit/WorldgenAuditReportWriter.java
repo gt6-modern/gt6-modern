@@ -38,12 +38,33 @@ public final class WorldgenAuditReportWriter {
         String minecraftVersion,
         String gt6ModernVersion
     ) throws IOException {
+        return write(
+            outputDirectory,
+            snapshot,
+            timings,
+            List.of(),
+            minecraftVersion,
+            gt6ModernVersion
+        );
+    }
+
+    public static List<String> write(
+        Path outputDirectory,
+        WorldgenDistributionSnapshot snapshot,
+        List<WorldgenChunkTiming> timings,
+        List<WorldgenChunkTiming> preparationTimings,
+        String minecraftVersion,
+        String gt6ModernVersion
+    ) throws IOException {
         Objects.requireNonNull(outputDirectory, "outputDirectory");
         Objects.requireNonNull(snapshot, "snapshot");
         Objects.requireNonNull(timings, "timings");
+        Objects.requireNonNull(preparationTimings, "preparationTimings");
         requireVersion(minecraftVersion, "minecraftVersion");
         requireVersion(gt6ModernVersion, "gt6ModernVersion");
         List<WorldgenChunkTiming> orderedTimings = timings.stream().sorted().toList();
+        List<WorldgenChunkTiming> orderedPreparationTimings =
+            preparationTimings.stream().sorted().toList();
         validateTimings(snapshot, orderedTimings);
         List<String> violations = WorldgenAuditPolicy.violations(snapshot);
 
@@ -53,6 +74,7 @@ public final class WorldgenAuditReportWriter {
             GSON.toJson(summary(
                 snapshot,
                 orderedTimings,
+                orderedPreparationTimings,
                 minecraftVersion,
                 gt6ModernVersion,
                 violations
@@ -75,6 +97,7 @@ public final class WorldgenAuditReportWriter {
     private static JsonObject summary(
         WorldgenDistributionSnapshot snapshot,
         List<WorldgenChunkTiming> timings,
+        List<WorldgenChunkTiming> preparationTimings,
         String minecraftVersion,
         String gt6ModernVersion,
         List<String> violations
@@ -85,6 +108,13 @@ public final class WorldgenAuditReportWriter {
         root.addProperty("mode", snapshot.mode().serializedName());
         root.addProperty("minecraft_version", minecraftVersion);
         root.addProperty("gt6modern_version", gt6ModernVersion);
+        root.addProperty(
+            "generation_schedule",
+            snapshot.mode()
+                == org.gt6modern.core.worldgen.audit.WorldgenAuditMode.GT6_REPLACEMENT
+                ? "features-halo1-xz-v1"
+                : "full-xz-v1"
+        );
         root.addProperty("seed", snapshot.seed());
         root.addProperty("dimension", snapshot.dimensionId().toString());
         root.addProperty("configuration_digest", snapshot.configurationDigest());
@@ -107,12 +137,17 @@ public final class WorldgenAuditReportWriter {
 
         long generationNanos = timings.stream()
             .mapToLong(WorldgenChunkTiming::generationNanos)
-            .sum();
+            .sum()
+            + preparationTimings.stream()
+                .mapToLong(WorldgenChunkTiming::generationNanos)
+                .sum();
         long scanNanos = timings.stream().mapToLong(WorldgenChunkTiming::scanNanos).sum();
-        long maximumChunkNanos = timings.stream()
-            .mapToLong(WorldgenChunkTiming::totalNanos)
-            .max()
-            .orElse(0);
+        long maximumChunkNanos = java.util.stream.Stream.concat(
+            timings.stream().mapToLong(WorldgenChunkTiming::totalNanos).boxed(),
+            preparationTimings.stream()
+                .mapToLong(WorldgenChunkTiming::totalNanos)
+                .boxed()
+        ).mapToLong(Long::longValue).max().orElse(0);
         JsonObject performance = new JsonObject();
         performance.addProperty("generation_elapsed_ms", nanosToMillis(generationNanos));
         performance.addProperty("scan_elapsed_ms", nanosToMillis(scanNanos));
@@ -156,6 +191,19 @@ public final class WorldgenAuditReportWriter {
             timingSamples.add(sample);
         });
         root.add("chunk_timings", timingSamples);
+
+        JsonArray preparationSamples = new JsonArray();
+        preparationTimings.forEach(timing -> {
+            JsonObject sample = new JsonObject();
+            sample.addProperty("chunk_x", timing.chunkX());
+            sample.addProperty("chunk_z", timing.chunkZ());
+            sample.addProperty(
+                "preparation_elapsed_ms",
+                nanosToMillis(timing.generationNanos())
+            );
+            preparationSamples.add(sample);
+        });
+        root.add("preparation_chunk_timings", preparationSamples);
         return root;
     }
 
