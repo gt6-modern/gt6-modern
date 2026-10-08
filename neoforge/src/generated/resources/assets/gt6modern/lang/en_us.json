@@ -15132,6 +15132,8 @@
   "message.gt6modern.cover.item_filter.configured": "Item filter set to %1$s.",
   "message.gt6modern.cover.item_filter.pipe_face_blocked": "An Item Filter cannot be installed between two item pipes.",
   "message.gt6modern.cover.item_filter.removed": "Item Filter Cover removed.",
+  "message.gt6modern.cover.machine_controller.off": "Machine runs when redstone input is OFF.",
+  "message.gt6modern.cover.machine_controller.on": "Machine runs when redstone input is ON.",
   "message.gt6modern.cover.redstone_emitter.attached": "Redstone Emitter Cover attached.",
   "message.gt6modern.cover.redstone_emitter.output_strong": "Redstone Emitter uses strong output.",
   "message.gt6modern.cover.redstone_emitter.output_weak": "Redstone Emitter uses weak output.",

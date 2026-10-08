@@ -15132,6 +15132,8 @@
   "message.gt6modern.cover.item_filter.configured": "物品过滤目标已设为：%1$s。",
   "message.gt6modern.cover.item_filter.pipe_face_blocked": "物品过滤器不能安装在两根物品管道之间。",
   "message.gt6modern.cover.item_filter.removed": "已拆下物品过滤器覆板。",
+  "message.gt6modern.cover.machine_controller.off": "红石输入关闭时机器运行。",
+  "message.gt6modern.cover.machine_controller.on": "红石输入开启时机器运行。",
   "message.gt6modern.cover.redstone_emitter.attached": "已安装红石信号发射器覆板。",
   "message.gt6modern.cover.redstone_emitter.output_strong": "红石信号发射器当前使用强充能输出。",
   "message.gt6modern.cover.redstone_emitter.output_weak": "红石信号发射器当前使用弱充能输出。",
