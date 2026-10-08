@@ -1,0 +1,405 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
+import java.util.function.Supplier;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.items.IItemHandler;
+
+import org.gt6modern.core.attachment.AttachmentInteraction;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.attachment.SideAttachment;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.core.registry.NamespacedId;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+import org.junit.jupiter.api.Test;
+
+class CatalogChestWorldHostTest {
+
+    private static final RegistryAccess REGISTRIES =
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+
+    private static final Set<String> EXPECTED_IDS = Set.of(
+            "gt6modern:machine/storage_item/0177",
+            "gt6modern:machine/storage_item/500178",
+            "gt6modern:machine/storage_item/32745");
+
+    private MachineBlock blockFor(String id) {
+        Supplier<Block> supplier = Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse(id));
+        assertNotNull(supplier, "no registered block for " + id);
+        return (MachineBlock) supplier.get();
+    }
+
+    private MachineBlockEntity newHost(String id) {
+        MachineBlock block = blockFor(id);
+        return (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+    }
+
+    private static SideAttachment filter(String itemId) {
+        return Gt6Attachments.ITEM_FILTER
+                .interact(AttachmentSide.NORTH, Gt6Attachments.ITEM_FILTER.defaultAttachment(),
+                        AttachmentInteraction.configure(
+                                NamespacedId.parse(itemId), 0, 0, false))
+                .attachment();
+    }
+
+    @Test
+    void exactClassSelectsExactlyThreeCurrentIds() {
+        List<MachineCatalogEntry> chests = MachineCatalog.loadDefault()
+                .ofFamily(MachineFamily.STORAGE_ITEM)
+                .stream()
+                .filter(CatalogChestRuntime::handles)
+                .toList();
+        assertEquals(3, chests.size());
+        Set<String> ids = new HashSet<>();
+        for (MachineCatalogEntry e : chests) {
+            ids.add(e.id().toString());
+            assertEquals("gt6modern", e.id().namespace());
+            assertEquals("MultiTileEntityChest", e.legacyClass());
+            assertTrue(CatalogChestRuntime.handles(e));
+        }
+        assertEquals(EXPECTED_IDS, ids);
+        assertFalse(CatalogChestRuntime.handles(null));
+    }
+
+    @Test
+    void allThreeWorldBlocksConstructActual54InventoryHost() {
+        for (String id : EXPECTED_IDS) {
+            MachineBlockEntity be = newHost(id);
+            assertNotNull(be.chest());
+            CatalogChestRuntime runtime = be.chest();
+            assertEquals(54, runtime.itemHandler().getSlots());
+            IItemHandler raw = be.itemHandler(null);
+            assertNotNull(raw);
+            for (Direction side : Direction.values()) {
+                IItemHandler sideHandler = be.itemHandler(side);
+                assertNotNull(sideHandler);
+                assertSame(raw, sideHandler);
+            }
+            assertSame(raw, be.itemHandler(null));
+        }
+    }
+
+    @Test
+    void nonChestStorageHostYieldsNullRuntimeHandlerProvider() {
+        List<MachineCatalogEntry> others = MachineCatalog.loadDefault()
+                .ofFamily(MachineFamily.STORAGE_ITEM)
+                .stream()
+                .filter(e -> !CatalogChestRuntime.handles(e))
+                .toList();
+        MachineCatalogEntry nonChest = others.get(0);
+        MachineBlock block = blockFor(nonChest.id().toString());
+        MachineBlockEntity be = (MachineBlockEntity) block.newBlockEntity(
+                BlockPos.ZERO, block.defaultBlockState());
+        assertNull(be.chest());
+        assertNull(be.itemHandler(null));
+        assertNull(be.itemHandler(Direction.NORTH));
+        assertNull(be.chestMenuProvider());
+        assertFalse(block.hasAnalogOutputSignal(block.defaultBlockState()));
+    }
+
+    @Test
+    void chestItemsStackTo16OthersTo64() {
+        for (String id : EXPECTED_IDS) {
+            MachineBlock block = blockFor(id);
+            assertEquals(16, block.asItem().getDefaultInstance().getMaxStackSize());
+        }
+        List<MachineCatalogEntry> others = MachineCatalog.loadDefault()
+                .ofFamily(MachineFamily.STORAGE_ITEM)
+                .stream()
+                .filter(e -> !CatalogChestRuntime.handles(e))
+                .toList();
+        assertFalse(others.isEmpty());
+        for (MachineCatalogEntry e : others) {
+            MachineBlock block = blockFor(e.id().toString());
+            assertEquals(64, block.asItem().getDefaultInstance().getMaxStackSize());
+        }
+    }
+
+    @Test
+    void unattachedChestHandlerRejectsAutomationWithoutChangingRuntime() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/32745");
+        be.chest().setItem(0, new ItemStack(Items.DIAMOND, 19));
+
+        IItemHandler raw = be.itemHandler(null);
+        be.attachments().install(AttachmentSide.NORTH, filter("minecraft:diamond"));
+        IItemHandler covered = be.itemHandler(Direction.NORTH);
+
+        for (IItemHandler handler : List.of(raw, covered)) {
+            assertEquals(54, handler.getSlots());
+            for (int i = 0; i < 54; i++) {
+                assertEquals(64, handler.getSlotLimit(i));
+            }
+            assertTrue(handler.getStackInSlot(0).isEmpty());
+            assertFalse(handler.isItemValid(0, new ItemStack(Items.DIAMOND, 1)));
+
+            for (boolean sim : List.of(true, false)) {
+                assertTrue(handler.extractItem(0, 19, sim).isEmpty());
+
+                ItemStack input = new ItemStack(Items.DIAMOND, 5);
+                ItemStack remainder = handler.insertItem(1, input, sim);
+                assertEquals(5, remainder.getCount());
+                assertEquals(5, input.getCount());
+            }
+        }
+
+        assertEquals(19, be.chest().getItem(0).getCount());
+        assertTrue(be.chest().getItem(1).isEmpty());
+    }
+
+    @Test
+    void saveRoundtripPreservesSparseCustomNameAndCustomData() {
+        MachineBlockEntity source = newHost("gt6modern:machine/storage_item/500178");
+        CatalogChestRuntime rt = source.chest();
+        ItemStack edge0 = new ItemStack(Items.EMERALD, 3);
+        edge0.set(DataComponents.CUSTOM_NAME, Component.literal("edge-zero"));
+        CompoundTag custom = new CompoundTag();
+        custom.putString("note", "hello");
+        edge0.set(DataComponents.CUSTOM_DATA, CustomData.of(custom));
+
+        ItemStack edge53 = new ItemStack(Items.GOLD_INGOT, 11);
+        edge53.set(DataComponents.CUSTOM_NAME, Component.literal("edge-53"));
+
+        rt.setItem(0, edge0);
+        rt.setItem(53, edge53);
+
+        CompoundTag saved = new CompoundTag();
+        source.saveAdditional(saved, REGISTRIES);
+
+        MachineBlockEntity restored = newHost("gt6modern:machine/storage_item/500178");
+        restored.loadAdditional(saved, REGISTRIES);
+
+        CatalogChestRuntime rt2 = restored.chest();
+        ItemStack r0 = rt2.getItem(0);
+        assertEquals(3, r0.getCount());
+        assertEquals(Items.EMERALD, r0.getItem());
+        assertEquals(Component.literal("edge-zero"), r0.get(DataComponents.CUSTOM_NAME));
+        assertEquals("hello", r0.get(DataComponents.CUSTOM_DATA).copyTag().getString("note"));
+
+        ItemStack r53 = rt2.getItem(53);
+        assertEquals(11, r53.getCount());
+        assertEquals(Items.GOLD_INGOT, r53.getItem());
+        assertEquals(Component.literal("edge-53"), r53.get(DataComponents.CUSTOM_NAME));
+        assertTrue(rt2.getItem(1).isEmpty());
+    }
+
+    @Test
+    void unsupportedOuterSchemaPreservesLiveItems() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/0177");
+        CatalogChestRuntime rt = be.chest();
+        rt.setItem(5, new ItemStack(Items.DIAMOND, 9));
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/0177");
+        donor.chest().setItem(5, new ItemStack(Items.COAL, 3));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        machine.putInt("schema_version", 99);
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(9, be.chest().getItem(5).getCount());
+        assertEquals(Items.DIAMOND, be.chest().getItem(5).getItem());
+    }
+
+    @Test
+    void foreignMachineIdPreservesLiveItems() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/500178");
+        be.chest().setItem(10, new ItemStack(Items.IRON_INGOT, 4));
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/32745");
+        donor.chest().setItem(10, new ItemStack(Items.GOLD_INGOT, 7));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        machine.putString("machine_id", "gt6modern:machine/storage_item/999999");
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(4, be.chest().getItem(10).getCount());
+        assertEquals(Items.IRON_INGOT, be.chest().getItem(10).getItem());
+    }
+
+    @Test
+    void missingMachineIdPreservesLiveItems() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/32745");
+        be.chest().setItem(20, new ItemStack(Items.REDSTONE, 13));
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/32745");
+        donor.chest().setItem(20, new ItemStack(Items.LAPIS_LAZULI, 5));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        machine.remove("machine_id");
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(13, be.chest().getItem(20).getCount());
+        assertEquals(Items.REDSTONE, be.chest().getItem(20).getItem());
+    }
+
+    @Test
+    void wrongTypedMachineIdPreservesLiveItems() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/0177");
+        be.chest().setItem(21, new ItemStack(Items.REDSTONE, 11));
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/0177");
+        donor.chest().setItem(21, new ItemStack(Items.LAPIS_LAZULI, 2));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        machine.putInt("machine_id", 42);
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(11, be.chest().getItem(21).getCount());
+        assertEquals(Items.REDSTONE, be.chest().getItem(21).getItem());
+    }
+
+    @Test
+    void corruptNestedInvalidSchemaPreservesItemsAndCovers() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/0177");
+        be.chest().setItem(7, new ItemStack(Items.COAL, 6));
+        be.attachments().install(AttachmentSide.NORTH, filter("minecraft:gold_ingot"));
+        Optional<SideAttachment> before = be.attachments().attachment(AttachmentSide.NORTH);
+        assertTrue(before.isPresent());
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/0177");
+        donor.chest().setItem(7, new ItemStack(Items.DIAMOND, 2));
+        donor.attachments().install(AttachmentSide.NORTH, filter("minecraft:iron_ingot"));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        CompoundTag nested = new CompoundTag();
+        nested.putInt("schema_version", 7);
+        nested.putInt("size", 999);
+        machine.put("catalog_chest", nested);
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(6, be.chest().getItem(7).getCount());
+        assertEquals(Items.COAL, be.chest().getItem(7).getItem());
+        Optional<SideAttachment> after = be.attachments().attachment(AttachmentSide.NORTH);
+        assertTrue(after.isPresent());
+        assertEquals(before.get(), after.get());
+        assertSame(before.get(), after.get());
+    }
+
+    @Test
+    void corruptNestedWrongTypedPayloadPreservesItemsAndCovers() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/500178");
+        be.chest().setItem(11, new ItemStack(Items.EMERALD, 4));
+        be.attachments().install(AttachmentSide.NORTH, filter("minecraft:gold_ingot"));
+        Optional<SideAttachment> before = be.attachments().attachment(AttachmentSide.NORTH);
+        assertTrue(before.isPresent());
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/500178");
+        donor.chest().setItem(11, new ItemStack(Items.DIAMOND, 9));
+        donor.attachments().install(AttachmentSide.NORTH, filter("minecraft:iron_ingot"));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        machine.putString("catalog_chest", "nope");
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(4, be.chest().getItem(11).getCount());
+        assertEquals(Items.EMERALD, be.chest().getItem(11).getItem());
+        Optional<SideAttachment> after = be.attachments().attachment(AttachmentSide.NORTH);
+        assertTrue(after.isPresent());
+        assertEquals(before.get(), after.get());
+        assertSame(before.get(), after.get());
+    }
+
+    @Test
+    void absentNestedLegacyRestoresIncomingCoversAndRetainsLiveItems() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/32745");
+        be.chest().setItem(30, new ItemStack(Items.LAPIS_LAZULI, 8));
+        be.attachments().install(AttachmentSide.NORTH, filter("minecraft:gold_ingot"));
+        Optional<SideAttachment> beforeTarget = be.attachments().attachment(AttachmentSide.NORTH);
+        assertTrue(beforeTarget.isPresent());
+
+        MachineBlockEntity donor = newHost("gt6modern:machine/storage_item/32745");
+        donor.chest().setItem(30, new ItemStack(Items.COAL, 1));
+        donor.attachments().install(AttachmentSide.NORTH, filter("minecraft:iron_ingot"));
+        CompoundTag root = new CompoundTag();
+        donor.saveAdditional(root, REGISTRIES);
+        CompoundTag machine = root.getCompound("gt6modern_machine");
+        machine.remove("catalog_chest");
+        root.put("gt6modern_machine", machine);
+
+        be.loadAdditional(root, REGISTRIES);
+
+        assertEquals(8, be.chest().getItem(30).getCount());
+        assertEquals(Items.LAPIS_LAZULI, be.chest().getItem(30).getItem());
+        Optional<SideAttachment> after = be.attachments().attachment(AttachmentSide.NORTH);
+        assertTrue(after.isPresent());
+        SideAttachment donorAttachment = filter("minecraft:iron_ingot");
+        assertEquals(donorAttachment, after.get());
+    }
+
+    @Test
+    void noLevelProviderCannotCreateMenuAndStillValidFalse() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/0177");
+        CatalogChestRuntime rt = be.chest();
+        assertNotNull(be.chestMenuProvider());
+        assertNull(be.chestMenuProvider().createMenu(0, new Inventory(null), null));
+        assertFalse(rt.stillValid(null));
+        assertFalse(be.chestStillValid(null));
+        assertFalse(be.canOpenChest(null));
+    }
+
+    @Test
+    void comparatorSignalArithmetic() {
+        MachineBlockEntity be = newHost("gt6modern:machine/storage_item/0177");
+        CatalogChestRuntime rt = be.chest();
+        assertEquals(0, AbstractContainerMenu.getRedstoneSignalFromContainer(rt));
+
+        rt.setItem(0, new ItemStack(Items.DIAMOND, 1));
+        assertEquals(1, AbstractContainerMenu.getRedstoneSignalFromContainer(rt));
+
+        for (int i = 0; i < 54; i++) {
+            rt.setItem(i, new ItemStack(Items.DIAMOND, 64));
+        }
+        assertEquals(15, AbstractContainerMenu.getRedstoneSignalFromContainer(rt));
+
+        BlockState state = blockFor("gt6modern:machine/storage_item/0177").defaultBlockState();
+        assertTrue(blockFor("gt6modern:machine/storage_item/0177").hasAnalogOutputSignal(state));
+    }
+
+}

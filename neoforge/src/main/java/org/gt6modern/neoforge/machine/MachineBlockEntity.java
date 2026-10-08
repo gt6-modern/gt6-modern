@@ -11,6 +11,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -76,6 +77,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final SurvivalSteamRuntime survivalSteam;
     /** Ordinary Chest world-host runtime, or null for every non-chest machine. */
     private final CatalogChestRuntime chest;
+    private final IItemHandler chestItems;
 
     /**
      * P12-E02 S2: the six-side attachment component. It uses the shared behavior registry so
@@ -216,6 +218,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.entry = entry;
         this.chest = CatalogChestRuntime.handles(entry)
             ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
+        this.chestItems = chest == null ? null : createChestItemHandler();
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
@@ -448,6 +451,37 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         );
     }
 
+    private IItemHandler createChestItemHandler() {
+        final IItemHandler delegate = chest.itemHandler();
+        return new IItemHandler() {
+            @Override public int getSlots() { return delegate.getSlots(); }
+            @Override public ItemStack getStackInSlot(int slot) {
+                if (!chestAutomationAllowed()) return ItemStack.EMPTY;
+                return delegate.getStackInSlot(slot);
+            }
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                if (!chestAutomationAllowed()) return stack;
+                return delegate.insertItem(slot, stack, simulate);
+            }
+            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (!chestAutomationAllowed()) return ItemStack.EMPTY;
+                return delegate.extractItem(slot, amount, simulate);
+            }
+            @Override public int getSlotLimit(int slot) { return delegate.getSlotLimit(slot); }
+            @Override public boolean isItemValid(int slot, ItemStack stack) {
+                if (!chestAutomationAllowed()) return false;
+                return delegate.isItemValid(slot, stack);
+            }
+        };
+    }
+
+    private boolean chestAutomationAllowed() {
+        if (chest == null || isRemoved() || chunkUnloaded) return false;
+        if (!(level instanceof ServerLevel serverLevel)) return false;
+        var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
+        return chunk != null && chunk.getBlockEntities().get(getBlockPos()) == this;
+    }
+
     public IItemHandler itemHandler(Direction side) {
         IItemHandler raw = rawItemHandler(side);
         if (raw == null || side == null) return raw;
@@ -463,7 +497,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IItemHandler rawItemHandler(Direction side) {
-        if (chest != null) return chest.itemHandler();
+        if (chest != null) return chestItems;
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);

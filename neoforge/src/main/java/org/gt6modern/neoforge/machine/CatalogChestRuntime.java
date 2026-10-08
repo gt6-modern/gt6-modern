@@ -136,9 +136,9 @@ public final class CatalogChestRuntime implements Container {
     /**
      * Null-safe selector for the ordinary Chest host. Returns true only for a non-null
      * catalog entry whose exact {@code legacyClass} is {@code MultiTileEntityChest}, which
-     * matches the current storage_item rows 0 / 500 / 32745 and nothing else. This is the
-     * sole selector reused by the block, the block entity, the capability registration and
-     * the block item.
+     * currently matches storage_item/0177, storage_item/500178 and storage_item/32745.
+     * The first two remain unexpanded material templates (legacy source IDs 0 and 500).
+     * This is the sole selector reused by the block, block entity, capability and item.
      */
     public static boolean handles(MachineCatalogEntry entry) {
         return entry != null && "MultiTileEntityChest".equals(entry.legacyClass());
