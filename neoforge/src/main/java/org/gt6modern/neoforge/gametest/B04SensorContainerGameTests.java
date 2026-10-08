@@ -68,10 +68,16 @@ public final class B04SensorContainerGameTests {
     // ------------------------------------------------------------------
 
     /**
-     * Itemometer sums stack counts and slot limits. A chest with a max stack in
-     * slot 0, a max stack in slot 1 and a single item in slot 2 must read
-     * {@code value=64+63+1=128} against {@code max=27*64=1728}, and the real
-     * chest counts must remain unchanged after sampling.
+     * Itemometer sums stack counts and exposed per-slot handler limits. A chest
+     * with a max stack in slot 0, a max stack in slot 1 and a single item in
+     * slot 2 must read {@code value=64+63+1=128}. The expected maximum is not
+     * 27*64: NeoForge's {@code InvWrapper#getSlotLimit(int)} delegates to
+     * {@code getInv().getMaxStackSize()}, which for the modern
+     * {@link Container} default (1.21.1) is 99, so the summed slot limits are
+     * 27*99=2673. The expected max is derived independently from the real bottom
+     * container's own {@code getContainerSize()*getMaxStackSize()} (long
+     * arithmetic) after asserting the fixture has 27 slots. The real chest counts
+     * must remain unchanged after sampling.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 80)
     public void itemometerSumsChestCountsAgainstSlotLimits(GameTestHelper helper) {
@@ -84,8 +90,15 @@ public final class B04SensorContainerGameTests {
         SensorReading reading = requireReading(be);
         require(reading.value() == 128L,
             "Itemometer must sum 64+63+1=128, saw " + reading.value());
-        require(reading.max() == 27L * 64L,
-            "Itemometer max must be the summed slot limits 27*64=1728, saw " + reading.max());
+        Container chest = (Container) helper.getBlockEntity(CONTAINER);
+        require(chest.getContainerSize() == 27,
+            "fixture chest must expose 27 slots, saw " + chest.getContainerSize());
+        long expectedMax = (long) chest.getContainerSize() * (long) chest.getMaxStackSize();
+        require(reading.max() == expectedMax,
+            "Itemometer max must equal the summed exposed slot limits "
+                + chest.getContainerSize() + "*" + chest.getMaxStackSize() + "=" + expectedMax
+                + " (InvWrapper delegates to Container#getMaxStackSize, 99 here), saw "
+                + reading.max());
         assertChestCounts(helper, 64, 63, 1);
         helper.succeed();
     }
