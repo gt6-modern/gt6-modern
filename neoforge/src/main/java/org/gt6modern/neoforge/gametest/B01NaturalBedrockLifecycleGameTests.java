@@ -157,7 +157,18 @@ public final class B01NaturalBedrockLifecycleGameTests {
         final MachineBlockEntity[] oldMachine = new MachineBlockEntity[1];
 
         helper.startSequence()
-            .thenIdle(6)
+            .thenWaitUntil(() -> {
+                // The remote forced chunk ticks independently; global idle ticks do not
+                // prove this controller's BE ticker has run. Require 5 observed ticks,
+                // which covers the legacy recheck at observedServerTicks==1 and %600==5.
+                MachineBlockEntity machine = requireController(level, controller);
+                if (machine.observedServerTicks() < 5L) {
+                    throw new GameTestAssertException(
+                        "waiting for remote drill ticks: dimension="
+                            + dimension.location() + " controller=" + controller
+                            + " observedServerTicks=" + machine.observedServerTicks());
+                }
+            })
             .thenExecute(() -> {
                 MachineBlockEntity machine = requireController(level, controller);
                 if (!machine.multiblockFormedState().formed()) {
@@ -181,6 +192,22 @@ public final class B01NaturalBedrockLifecycleGameTests {
                 level.setChunkForced(chunk.x, chunk.z, true);
             })
             .thenIdle(40)
+            .thenWaitUntil(() -> {
+                // The reloaded controller is a new BE in the remote forced chunk;
+                // require a distinct instance that has itself ticked at least 5 times.
+                MachineBlockEntity reloaded = requireController(level, controller);
+                if (reloaded == oldMachine[0]) {
+                    throw new GameTestAssertException(
+                        "waiting for reloaded drill: same instance as before, dimension="
+                            + dimension.location() + " controller=" + controller);
+                }
+                if (reloaded.observedServerTicks() < 5L) {
+                    throw new GameTestAssertException(
+                        "waiting for reloaded drill ticks: dimension="
+                            + dimension.location() + " controller=" + controller
+                            + " observedServerTicks=" + reloaded.observedServerTicks());
+                }
+            })
             .thenExecute(() -> {
                 if (!level.hasChunkAt(controller)) {
                     throw new GameTestAssertException("forced chunk did not reload");

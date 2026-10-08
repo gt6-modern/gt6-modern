@@ -966,7 +966,7 @@ class GeneratedStarterResourcesTest {
         var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         var reviewed = GeneratedReviewedUniversalRecipes.all();
         var adapter = new ItemStackRecipeAdapter();
-        assertEquals(1073, reviewed.size(), "The reviewed universal snapshot must be complete");
+        assertEquals(1074, reviewed.size(), "The reviewed universal snapshot must be complete");
         for (var expected : reviewed) {
             String resourcePath = "/data/" + expected.id().value().namespace()
                 + "/gt6modern/universal_recipes/" + expected.id().value().path() + ".json";
