@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -14,16 +16,64 @@ import org.gt6modern.neoforge.machine.BronzeSteamEngineBlock;
 
 /** Generates starter ore blockstates plus block and matching inventory models. */
 public final class StarterBlockStateProvider extends BlockStateProvider {
+    private final PackOutput packOutput;
+    private final ExistingFileHelper files;
+
     public StarterBlockStateProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, Gt6ModernCore.MOD_ID, existingFileHelper);
+        this.packOutput = output;
+        this.files = existingFileHelper;
+    }
+
+    @Override
+    public CompletableFuture<?> run(net.minecraft.data.CachedOutput cache) {
+        // B01: bake one tinted spring backing sprite per catalogued fluid.
+        // UNINITIALIZED (no fluid) and LAVA (vanilla sprite) are skipped.
+        try {
+            for (org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual visual
+                    : org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.values()) {
+                if (visual == org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.UNINITIALIZED
+                        || visual == org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.LAVA) {
+                    continue;
+                }
+                String serialized = visual.getSerializedName();
+                var entry = org.gt6modern.core.fluid.CompleteFluidCatalog.loadDefault()
+                    .get(org.gt6modern.core.fluid.FluidId.gt6Modern(serialized))
+                    .orElseThrow(() -> new IllegalStateException(
+                        "Missing catalog fluid for spring visual: " + serialized
+                    ));
+                var color = entry.definition().color();
+                int rgb = (color.red() << 16) | (color.green() << 8) | color.blue();
+                B01VisualTextures.tint(
+                    packOutput, cache,
+                    "/assets/gt6modern/textures/block/fluid/still.png",
+                    "block/b01/spring_" + serialized,
+                    rgb
+                );
+                files.trackGenerated(
+                    ResourceLocation.fromNamespaceAndPath(
+                        Gt6ModernCore.MOD_ID, "block/b01/spring_" + serialized
+                    ),
+                    net.minecraft.server.packs.PackType.CLIENT_RESOURCES, ".png", "textures"
+                );
+            }
+        } catch (java.io.IOException exception) {
+            return CompletableFuture.failedFuture(exception);
+        }
+        return super.run(cache);
     }
 
     @Override
     protected void registerStatesAndModels() {
-        // Generated-only spring source: D106's temporary full-cube visual
-        // deliberately has no item model because the block has no BlockItem.
-        simpleBlock(Gt6Blocks.FLUID_SPRING.get(),
-            models().cubeAll("fluid_spring", mcLoc("block/bedrock")));
+        // B01: one state variant + one block model per FluidSpringBlock.Visual
+        // serialized name. No inventory model (the block has no BlockItem).
+        var spring = Gt6Blocks.FLUID_SPRING.get();
+        getVariantBuilder(spring).forAllStates(state -> {
+            var visual = state.getValue(org.gt6modern.neoforge.worldgen.FluidSpringBlock.VISUAL);
+            ModelFile model = springModel(visual);
+            return net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+                .modelFile(model).build();
+        });
         // D091 floor carriers are generated-only, so they deliberately have
         // blockstates/models but no inventory model.
         Gt6Blocks.bedrockOreFloorBlocks().forEach((id, block) -> simpleBlock(
@@ -287,5 +337,29 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
         return new ModelFile.UncheckedModelFile(
             modLoc("block/" + blockName + "_" + stateName)
         );
+    }
+
+    private ModelFile springModel(org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual visual) {
+        String serialized = visual.getSerializedName();
+        String name = "fluid_spring_" + serialized;
+        if (visual == org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.UNINITIALIZED) {
+            return models().cubeAll(name, mcLoc("block/bedrock"));
+        }
+        ResourceLocation fluidSprite = visual == org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.LAVA
+            ? mcLoc("block/lava_still")
+            : modLoc("block/b01/spring_" + serialized);
+        return models().getBuilder(name)
+            .texture("fluid", fluidSprite)
+            .texture("overlay", modLoc("block/machine/placeablesets/fluid_spring"))
+            .texture("particle", "#fluid")
+            .element()
+                .from(0, 0, 0).to(16, 16, 16)
+                .allFaces((direction, face) -> face.texture("#fluid").cullface(direction))
+                .end()
+            .element()
+                .from(0, 0, 0).to(16, 16, 16)
+                .allFaces((direction, face) -> face.texture("#overlay").cullface(direction))
+                .end()
+            .renderType("cutout");
     }
 }

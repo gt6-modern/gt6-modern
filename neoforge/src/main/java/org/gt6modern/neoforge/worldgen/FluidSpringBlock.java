@@ -2,7 +2,6 @@
 package org.gt6modern.neoforge.worldgen;
 
 import com.mojang.serialization.MapCodec;
-import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -46,9 +45,11 @@ public final class FluidSpringBlock extends BaseEntityBlock {
     static boolean serverAuthority(boolean clientSide) { return !clientSide; }
 
     /**
-     * Render-only derived blockstate variant. It mirrors the canonical
-     * {@code FluidSpringBlockEntity#state()} identity and is never persisted;
-     * the serialized names match the blockstate/model variant names.
+     * Render cache derived from the canonical
+     * {@code FluidSpringBlockEntity#state()} identity. The blockstate is
+     * saved as a render cache, while the canonical BlockEntity state remains
+     * authoritative; no duplicate BE NBT identity field is stored. The
+     * serialized names match the blockstate/model variant names.
      */
     public enum Visual implements StringRepresentable {
         UNINITIALIZED("uninitialized"),
@@ -78,14 +79,6 @@ public final class FluidSpringBlock extends BaseEntityBlock {
                 case "minecraft:lava" -> LAVA;
                 default -> throw new IllegalArgumentException("Unsupported spring fluid: " + id);
             };
-        }
-
-        static Visual of(String serialized) {
-            String key = serialized.toLowerCase(Locale.ROOT);
-            for (Visual visual : values()) {
-                if (visual.serialized.equals(key)) return visual;
-            }
-            return UNINITIALIZED;
         }
     }
 }

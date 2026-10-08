@@ -40,7 +40,7 @@ public final class FluidSpringBlockEntity extends BlockEntity {
     public void initialize(FluidSpringDefinition definition) {
         // Validation precedes any state mutation so an unsupported fluid can
         // never replace an existing canonical identity.
-        FluidSpringBlock.Visual visual = FluidSpringBlock.Visual.forFluid(definition.springFluid());
+        FluidSpringBlock.Visual.forFluid(definition.springFluid());
         state = new FluidSpringState(definition);
         setChanged();
         if (level != null && !level.isClientSide) reconcileVisual();
@@ -90,7 +90,8 @@ public final class FluidSpringBlockEntity extends BlockEntity {
     /**
      * Server-only world mutation of the render-only derived blockstate. The
      * canonical identity stays {@link #state}; the same BlockEntity instance
-     * is preserved and the visual is never persisted on its own.
+     * is preserved. The visual has no duplicate BE NBT field; blockstate
+     * cache reconstructed from saved identity.
      */
     public void reconcileVisual() {
         if (level == null || level.isClientSide) return;
