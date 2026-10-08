@@ -244,17 +244,11 @@ final class CatalogItemPipeRuntime {
             return null;
         }
         net.minecraft.core.BlockPos target = outletPos.relative(side);
-        if (!level.hasChunk(target.getX() >> 4, target.getZ() >> 4)) {
+        net.minecraft.world.level.chunk.LevelChunk chunk = loadedChunk(level, target);
+        if (chunk == null) {
             return null;
         }
-        net.minecraft.world.level.block.entity.BlockEntity targetBE = level.getBlockEntity(target);
-        if (targetBE instanceof TransportNodeHost) {
-            return null;
-        }
-        if (targetBE != null && targetBE.isRemoved()) {
-            return null;
-        }
-        net.minecraft.world.level.block.state.BlockState targetState = level.getBlockState(target);
+        net.minecraft.world.level.block.state.BlockState targetState = chunk.getBlockState(target);
         net.minecraft.world.level.block.Block targetBlock = targetState.getBlock();
         if (targetBlock instanceof net.minecraft.world.level.block.HopperBlock) {
             if (targetState.getValue(net.minecraft.world.level.block.HopperBlock.FACING) == side.getOpposite()) {
@@ -266,26 +260,91 @@ final class CatalogItemPipeRuntime {
                 return null;
             }
         }
-        if (!itemEndpointChunksLoaded(level, target)) return null;
-        return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, target, side.getOpposite());
+        return loadedItemEndpoint(level, target, side.getOpposite());
     }
 
-    static boolean itemEndpointChunksLoaded(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos target) {
-        if (!level.hasChunk(target.getX() >> 4, target.getZ() >> 4)) return false;
-        net.minecraft.world.level.block.state.BlockState state = level.getBlockState(target);
-        if (state.getBlock() instanceof net.minecraft.world.level.block.ChestBlock
-                && state.getValue(net.minecraft.world.level.block.ChestBlock.TYPE) != net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
-            net.minecraft.core.BlockPos partner = target.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
-            return level.hasChunk(partner.getX() >> 4, partner.getZ() >> 4);
-        }
-        return true;
-    }
-
-    private CatalogTransportBlockEntity loadedItemPipe(ServerLevel level,net.minecraft.core.BlockPos pos) {
-        if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
+    static net.minecraft.world.level.chunk.LevelChunk loadedChunk(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos pos) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
             return null;
         }
-        net.minecraft.world.level.block.entity.BlockEntity blockEntity = level.getBlockEntity(pos);
+        return serverLevel.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+    }
+
+    static IItemHandler loadedItemEndpoint(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos target,Direction side) {
+        net.minecraft.world.level.chunk.LevelChunk chunk = loadedChunk(level, target);
+        if (chunk == null) {
+            return null;
+        }
+        net.minecraft.world.level.block.state.BlockState state = chunk.getBlockState(target);
+        net.minecraft.world.level.block.Block block = state.getBlock();
+        net.minecraft.world.level.block.entity.BlockEntity be = chunk.getBlockEntities().get(target);
+        if (be instanceof TransportNodeHost) {
+            return null;
+        }
+        if (be != null && be.isRemoved()) {
+            return null;
+        }
+        if (state.hasBlockEntity() && be == null) {
+            return null;
+        }
+        if (block == net.minecraft.world.level.block.Blocks.CHEST || block == net.minecraft.world.level.block.Blocks.TRAPPED_CHEST) {
+            return chestEndpoint(level, target, state, be, side);
+        }
+        if (block == net.minecraft.world.level.block.Blocks.COMPOSTER) {
+            net.minecraft.world.level.block.ComposterBlock composterBlock = (net.minecraft.world.level.block.ComposterBlock) net.minecraft.world.level.block.Blocks.COMPOSTER;
+            net.minecraft.world.WorldlyContainer container = composterBlock.getContainer(state, level, target);
+            return new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(container, side);
+        }
+        return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, target, state, be, side);
+    }
+
+    private static IItemHandler chestEndpoint(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos target,net.minecraft.world.level.block.state.BlockState state,net.minecraft.world.level.block.entity.BlockEntity be,Direction side) {
+        if (!(be instanceof net.minecraft.world.level.block.entity.ChestBlockEntity self)) {
+            return null;
+        }
+        net.minecraft.world.level.block.entity.BlockEntityType<?> expected = state.getBlock() == net.minecraft.world.level.block.Blocks.TRAPPED_CHEST
+            ? net.minecraft.world.level.block.entity.BlockEntityType.TRAPPED_CHEST
+            : net.minecraft.world.level.block.entity.BlockEntityType.CHEST;
+        if (self.getType() != expected) {
+            return null;
+        }
+        net.minecraft.world.level.block.state.properties.ChestType type = state.getValue(net.minecraft.world.level.block.ChestBlock.TYPE);
+        if (type == net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
+            return new net.neoforged.neoforge.items.wrapper.InvWrapper(self);
+        }
+        net.minecraft.core.BlockPos partnerPos = target.relative(net.minecraft.world.level.block.ChestBlock.getConnectedDirection(state));
+        net.minecraft.world.level.chunk.LevelChunk partnerChunk = loadedChunk(level, partnerPos);
+        if (partnerChunk == null) {
+            return null;
+        }
+        net.minecraft.world.level.block.state.BlockState partnerState = partnerChunk.getBlockState(partnerPos);
+        if (partnerState.getBlock() != state.getBlock()) {
+            return new net.neoforged.neoforge.items.wrapper.InvWrapper(self);
+        }
+        net.minecraft.world.level.block.state.properties.ChestType partnerType = partnerState.getValue(net.minecraft.world.level.block.ChestBlock.TYPE);
+        if (partnerType == net.minecraft.world.level.block.state.properties.ChestType.SINGLE || partnerType == type) {
+            return new net.neoforged.neoforge.items.wrapper.InvWrapper(self);
+        }
+        if (partnerState.getValue(net.minecraft.world.level.block.ChestBlock.FACING) != state.getValue(net.minecraft.world.level.block.ChestBlock.FACING)) {
+            return new net.neoforged.neoforge.items.wrapper.InvWrapper(self);
+        }
+        net.minecraft.world.level.block.entity.BlockEntity partnerBE = partnerChunk.getBlockEntities().get(partnerPos);
+        if (self.getType() != expected || !(partnerBE instanceof net.minecraft.world.level.block.entity.ChestBlockEntity partner) || partner.isRemoved() || partner.getType() != expected) {
+            return null;
+        }
+        if (type == net.minecraft.world.level.block.state.properties.ChestType.RIGHT) {
+            return new net.neoforged.neoforge.items.wrapper.InvWrapper(new net.minecraft.world.CompoundContainer(self, partner));
+        }
+        return new net.neoforged.neoforge.items.wrapper.InvWrapper(new net.minecraft.world.CompoundContainer(partner, self));
+    }
+
+
+    private CatalogTransportBlockEntity loadedItemPipe(ServerLevel level,net.minecraft.core.BlockPos pos) {
+        net.minecraft.world.level.chunk.LevelChunk chunk = loadedChunk(level, pos);
+        if (chunk == null) {
+            return null;
+        }
+        net.minecraft.world.level.block.entity.BlockEntity blockEntity = chunk.getBlockEntities().get(pos);
         if (!(blockEntity instanceof CatalogTransportBlockEntity pipe)) {
             return null;
         }

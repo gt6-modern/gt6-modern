@@ -147,6 +147,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston
     ) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide) level.getBlockEntity(pos);
         refreshConnections(level, pos, state);
         if (!level.isClientSide) {
             // refreshConnections mutates this block's state through setBlock(UPDATE_CLIENTS), which
@@ -168,15 +169,16 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
 
 static void refreshConnections(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) return;
-        BlockEntity self = level.getBlockEntity(pos);
+        net.minecraft.world.level.chunk.LevelChunk selfChunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+        BlockEntity self = selfChunk == null ? null : selfChunk.getBlockEntities().get(pos);
         BlockState updated = state;
         for (Direction side : Direction.values()) {
             BlockPos neighborPos = pos.relative(side);
             Direction opposite = side.getOpposite();
             boolean connected = false;
-            if (self != null && !self.isRemoved()
-                && level.hasChunk(neighborPos.getX() >> 4, neighborPos.getZ() >> 4)) {
-                BlockEntity neighbor = level.getBlockEntity(neighborPos);
+            net.minecraft.world.level.chunk.LevelChunk neighborChunk = CatalogItemPipeRuntime.loadedChunk(level, neighborPos);
+            if (self != null && !self.isRemoved() && neighborChunk != null) {
+                BlockEntity neighbor = neighborChunk.getBlockEntities().get(neighborPos);
                 if (neighbor != null && neighbor.isRemoved()) {
                     connected = false;
                 } else if (neighbor instanceof TransportNodeHost other
@@ -191,10 +193,7 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
                     boolean endpoint = allowsItemEndpoint(self, side)
                         && allowsItemEndpoint(neighbor, opposite);
                     connected = endpoint
-                        && CatalogItemPipeRuntime.itemEndpointChunksLoaded(level, neighborPos)
-                        && level.getCapability(
-                            net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
-                            neighborPos, opposite) != null;
+                        && CatalogItemPipeRuntime.loadedItemEndpoint(level, neighborPos, opposite) != null;
                 }
             }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);

@@ -137,9 +137,10 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     /**
-     * Bounded vanilla + existing GT6 host scope: guards reads of unloaded chunks while
-     * delegating loaded-host state reads back to the source level for GT6 host-sensitive
-     * cover/sensor/portal/native field outputs. Not a guarantee for arbitrary mod callbacks.
+     * Bounded vanilla + built-in GT6 host scope: reads only already-loaded chunks via
+     * {@link CatalogItemPipeRuntime#loadedChunk} so observation cannot retain chunks. All
+     * BlockGetter reads are served from the bounded view; built-in GT6 host signal callbacks
+     * read committed fields through that view. Not a guarantee for arbitrary mod callbacks.
      */
     private static final class LoadedSignalView implements net.minecraft.world.level.SignalGetter {
         private final Level sourceLevel;
@@ -148,19 +149,21 @@ public final class CatalogTransportBlockEntity extends BlockEntity
             this.sourceLevel = sourceLevel;
         }
 
-        private boolean loaded(BlockPos pos) {
-            return sourceLevel.hasChunk(pos.getX() >> 4, pos.getZ() >> 4);
+        private net.minecraft.world.level.chunk.LevelChunk chunk(BlockPos pos) {
+            return CatalogItemPipeRuntime.loadedChunk(sourceLevel, pos);
         }
 
         @Override
         public BlockState getBlockState(BlockPos pos) {
-            return loaded(pos) ? sourceLevel.getBlockState(pos) : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+            net.minecraft.world.level.chunk.LevelChunk chunk = chunk(pos);
+            return chunk != null ? chunk.getBlockState(pos) : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
         }
 
         @Override
         public BlockEntity getBlockEntity(BlockPos pos) {
-            if (!loaded(pos)) return null;
-            BlockEntity be = sourceLevel.getBlockEntity(pos);
+            net.minecraft.world.level.chunk.LevelChunk chunk = chunk(pos);
+            if (chunk == null) return null;
+            BlockEntity be = chunk.getBlockEntities().get(pos);
             return be != null && be.isRemoved() ? null : be;
         }
 
@@ -179,22 +182,51 @@ public final class CatalogTransportBlockEntity extends BlockEntity
             return sourceLevel.getMinBuildHeight();
         }
 
-        private net.minecraft.world.level.BlockGetter lookupForSource(BlockPos pos) {
-            return getBlockEntity(pos) instanceof SideAttachmentHost ? sourceLevel : this;
+        private int coverWeakSignal(BlockPos pos, Direction direction, SideAttachmentHost host) {
+            org.gt6modern.core.attachment.SideAttachment attachment = host.attachments()
+                .attachment(AttachmentDirections.attachmentSide(direction.getOpposite()))
+                .orElse(null);
+            return attachment != null
+                && org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
+                ? Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment) : 0;
+        }
+
+        private int coverStrongSignal(BlockPos pos, Direction direction, SideAttachmentHost host) {
+            org.gt6modern.core.attachment.SideAttachment attachment = host.attachments()
+                .attachment(AttachmentDirections.attachmentSide(direction.getOpposite()))
+                .orElse(null);
+            return attachment != null
+                && org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
+                ? Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment) : 0;
         }
 
         @Override
         public int getDirectSignal(BlockPos pos, Direction direction) {
-            if (!loaded(pos)) return 0;
+            if (chunk(pos) == null) return 0;
             BlockState state = getBlockState(pos);
-            return state.getDirectSignal(lookupForSource(pos), pos, direction);
+            BlockEntity be = getBlockEntity(pos);
+            int cover = be instanceof SideAttachmentHost host ? coverStrongSignal(pos, direction, host) : 0;
+            if (cover > 0) return cover;
+            return state.getDirectSignal(this, pos, direction);
         }
 
         @Override
         public int getSignal(BlockPos pos, Direction direction) {
-            if (!loaded(pos)) return 0;
+            if (chunk(pos) == null) return 0;
             BlockState state = getBlockState(pos);
-            int weak = state.getSignal(lookupForSource(pos), pos, direction);
+            BlockEntity be = getBlockEntity(pos);
+            int weak;
+            if (be instanceof CatalogTransportBlockEntity catalog) {
+                weak = Math.max(
+                    state.getSignal(this, pos, direction),
+                    coverWeakSignal(pos, direction, catalog)
+                );
+            } else if (be instanceof SideAttachmentHost host) {
+                int cover = coverWeakSignal(pos, direction, host);
+                weak = cover > 0 ? cover : state.getSignal(this, pos, direction);
+            } else {
+                weak = state.getSignal(this, pos, direction);
+            }
             return state.shouldCheckWeakPower(this, pos, direction) ? Math.max(weak, getDirectSignalTo(pos)) : weak;
         }
     }

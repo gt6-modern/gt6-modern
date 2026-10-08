@@ -35,6 +35,8 @@ public class B04CatalogItemPipeGameTests {
 
         helper.setBlock(chestPos, Blocks.CHEST.defaultBlockState());
         helper.setBlock(pipeA, pipe(25003));
+        CatalogTransportBlockEntity nodeA = node(helper, pipeA);
+        require(helper.getBlockState(pipeA).getValue(TransportConnectionGeometry.property(Direction.EAST)), "pipe 25003 EAST connection property must be true");
         helper.setBlock(pipeB, pipe(25002));
         helper.setBlock(hopperPos, Blocks.HOPPER.defaultBlockState().setValue(HopperBlock.FACING, Direction.EAST));
 
@@ -46,7 +48,6 @@ public class B04CatalogItemPipeGameTests {
         require(capA != null, "sided ItemHandler capability missing on catalog pipe 25003");
         require(capB != null, "sided ItemHandler capability missing on catalog pipe 25002");
 
-        CatalogTransportBlockEntity nodeA = node(helper, pipeA);
         CatalogTransportBlockEntity nodeB = node(helper, pipeB);
 
         helper.startSequence()
@@ -69,7 +70,6 @@ public class B04CatalogItemPipeGameTests {
                                     + (hopperCount + pipeACount + pipeBCount + chestCount));
 
                     require(nodeA.getBlockState().getValue(TransportConnectionGeometry.property(Direction.WEST)), "pipe 25003 WEST connection property must be true");
-                    require(nodeA.getBlockState().getValue(TransportConnectionGeometry.property(Direction.EAST)), "pipe 25003 EAST connection property must be true");
                     require(nodeB.getBlockState().getValue(TransportConnectionGeometry.property(Direction.WEST)), "pipe 25002 WEST connection property must be true");
                     require(nodeB.getBlockState().getValue(TransportConnectionGeometry.property(Direction.EAST)), "pipe 25002 EAST connection property must be true");
                 })
