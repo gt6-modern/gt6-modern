@@ -39,6 +39,14 @@
       "status": "pending-real-client"
     },
     {
+      "family": "multi-variant",
+      "representative": "fluid_spring",
+      "blockstate": "assets/gt6modern/blockstates/fluid_spring.json",
+      "members": 1,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
       "family": "multipart-connection",
       "representative": "brass_item_pipe",
       "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
@@ -50,7 +58,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1711,
+      "members": 1710,
       "screenshot": null,
       "status": "pending-real-client"
     },

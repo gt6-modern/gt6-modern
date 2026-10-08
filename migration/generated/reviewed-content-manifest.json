@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-017-potions-distillery-fermented-conversions+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost+batch-021-fuels",
-  "batchCount": 25,
+  "batchId": "batch-001-metals+batch-002-ore-processing+batch-003-chem-fluids+batch-004-autoclave-bauxite+batch-005-coke-oven+batch-006-potions-fluids+batch-007-food-fluids+batch-008-electrolyzer-water+batch-009-sluice-juice-processing+batch-010-mixer-hydration+batch-011-distillery-distilled-water+batch-012-alkali-hydration+batch-013-si-mn-hydration-ca-mg-carbonation+batch-014-handler-rules+batch-015-potions-distillery-basics+batch-016-potions-distillery-ingredient-dusts+batch-017-forming-thermal-wood-vanilla+batch-017-potions-distillery-fermented-conversions+batch-018-food-crops-potions-materials+batch-018-food-fluids+batch-018-potions-distillery-glowstone-empower+batch-018-potions-universal+batch-019-potions-distillery-redstone-extend+batch-020-potions-distillery-gunpowder-boost+batch-021-fuels+batch-022-b01-bedrock-wall",
+  "batchCount": 26,
   "batchIds": [
     "batch-001-metals",
     "batch-002-ore-processing",
@@ -27,7 +27,8 @@
     "batch-018-potions-universal",
     "batch-019-potions-distillery-redstone-extend",
     "batch-020-potions-distillery-gunpowder-boost",
-    "batch-021-fuels"
+    "batch-021-fuels",
+    "batch-022-b01-bedrock-wall"
   ],
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "materialCount": 20,
@@ -37,10 +38,10 @@
   "fluidRecipeCount": 259,
   "generalizedRecipeCount": 83,
   "fuelEntryCount": 120,
-  "universalRecipeCount": 1073,
+  "universalRecipeCount": 1074,
   "handlerRuleCount": 45,
   "translationKeyCount": 100,
-  "payloadDigest": "d748361a37de9ae1eb6cb024de558c82ae16be796a0222c193560603c7ed044a",
+  "payloadDigest": "b70546d40eb855b8dab6f422d090aee8c0bbeb03f3a3c27b3d98733df0985c91",
   "recipeBatchIds": [
     "batch-002-ore-processing"
   ],

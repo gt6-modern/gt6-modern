@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "components": {
+        "gt6modern:material_id": "gt6modern:iron"
+      },
+      "items": "gt6modern:form_tool_head_hammer"
+    },
+    {
+      "item": "minecraft:stick"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:prospector"
+  }
+}
