@@ -38,15 +38,17 @@ import org.gt6modern.core.machine.sensor.TpsMeasurementWindow;
  * count/max; {@link SensorMeasurementKind#TPS_METER} is driven by a per-instance
  * {@link TpsMeasurementWindow}.</p>
  *
- * <p>TPS cadence: the pinned legacy meter samples once per 20 ticks in a shared
- * server-post phase. This codebase has no such global post handler, and the
- * current block-entity representation only has a per-position server tick. So
- * the closest available match is: this runtime invokes the TPS window once per
- * loaded server tick, but <em>only writes the reading and state</em> on loaded
- * ticks where {@code MinecraftServer.getTickCount() % 20 == 0}. This is a
- * per-instance approximation bounded to the entity's own tick; no event
- * listener, no global post phase and no shared mutable state are added, and no
- * global post handler is claimed.</p>
+ * <p>TPS cadence: the pinned legacy meter keeps a local {@code aTimer%20}
+ * wall-clock sample in its own tick ({@code MultiTileEntityTPSmeter.onTick2}),
+ * separate from the global {@code SERVER_TIME%20} signal/display commit that
+ * {@code MultiTileEntitySensorTE} performs in the server-tick post phase
+ * ({@code GT_API_Proxy.SERVER_TICK_PO2T}, Phase.END, {@code onServerTickPost}).
+ * Here the local sample is performed by {@link #tick} — the window is advanced
+ * only and no reading/state is surfaced from the normal tick. The global commit
+ * is performed once per 20-tick boundary by {@link #commitTpsPost()} via the
+ * {@code SensorPostTickEvents} post handler, which is the port of that shared
+ * server-post phase. The normal tick therefore never manufactures a
+ * source-derived TPS reading.</p>
  *
  * <p>The connection side is the block's horizontal facing in this slice;
  * legacy wrench re-routing of the second facing is deferred.</p>
@@ -80,6 +82,11 @@ final class SensorRuntime {
         return kind != null;
     }
 
+    /** True only for the TPS meter; the post-commit shell is gated on this. */
+    boolean isTpsMeter() {
+        return kind == SensorMeasurementKind.TPS_METER;
+    }
+
     /**
      * Last source-derived reading, or {@link Optional#empty()} before the first
      * measurement and for unsupported sources. Empty is deliberately distinct
@@ -95,8 +102,15 @@ final class SensorRuntime {
     /**
      * Normal server tick. Unsupported sources do not touch any capability and
      * keep the ephemeral reading empty, so they cannot affect redstone through
-     * a fake source-derived sample. Container families sample every tick; world
-     * families sample as described on the class documentation.
+     * a fake source-derived sample. Container families sample every tick; the
+     * chronometer and player counter sample as described on the class
+     * documentation.
+     *
+     * <p>For the TPS meter this is the local legacy {@code aTimer%20} sample
+     * only: the window is advanced once per loaded server tick and no reading or
+     * state is surfaced here. The reading/state commit happens on the shared
+     * server-post phase via {@link #commitTpsPost()}. This method therefore
+     * returns {@code false} for the TPS meter.</p>
      */
     boolean tick(Level level, BlockPos pos, Direction connectionSide) {
         if (kind == null) return false;
@@ -120,17 +134,27 @@ final class SensorRuntime {
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.TPS_METER) {
-            // Invoke the window once per loaded server tick, but only surface a
-            // sample on the legacy 20-tick cadence boundary.
+            // Local legacy aTimer%20 sample: advance the window once per loaded
+            // server tick. The global SERVER_TIME%20 commit is done in the
+            // server-post phase, not here.
             tpsWindow.onLoadedTick(System.currentTimeMillis());
-            MinecraftServer server = level.getServer();
-            if (server == null) return false;
-            if (server.getTickCount() % TpsMeasurementWindow.TICK_RATE != 0) return false;
-            SensorReading reading = tpsWindow.reading();
-            lastReading = reading;
-            return state.tick(reading.value(), reading.max());
+            return false;
         }
         return false;
+    }
+
+    /**
+     * Server-post commit for the TPS meter (legacy {@code onServerTickPost},
+     * global {@code SERVER_TIME%20}). Called from the shared post phase only on
+     * the 20-tick boundary. Surfaces the current window reading into the state
+     * and reports whether the derived redstone level changed, so the shell can
+     * fire block updates exactly as the legacy {@code causeBlockUpdate} does.
+     */
+    boolean commitTpsPost() {
+        if (kind != SensorMeasurementKind.TPS_METER) return false;
+        SensorReading reading = tpsWindow.reading();
+        lastReading = reading;
+        return state.tick(reading.value(), reading.max());
     }
 
     private SensorReading measureContainer(Level level, BlockPos neighborPos, Direction from) {

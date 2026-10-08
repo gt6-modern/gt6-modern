@@ -622,7 +622,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return side == facing() ? 0 : sensor.state().redstone();
     }
 
-    /** B04 S2: true only when this sensor samples one of the five container-backed families. */
+    /** B04 S2: true when this sensor samples any of the eight supported measurement families. */
     public boolean sensorMeasurementSupported() {
         return sensor != null && sensor.supportsMeasurement();
     }
@@ -639,6 +639,41 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** P12-E08 S2: current sensor runtime state, or null for non-sensor machines. */
     public org.gt6modern.core.machine.sensor.SensorState sensorState() {
         return sensor == null ? null : sensor.state();
+    }
+
+    /** B04: true only for the TPS meter shell; gates the server-post registration. */
+    boolean sensorIsTpsMeter() {
+        return sensor != null && sensor.isTpsMeter();
+    }
+
+    /**
+     * B04: fast, load-safe validity check for the server-post phase. The host
+     * must be a live TPS meter that is not removed, whose chunk has not
+     * unloaded, whose level still belongs to the given server, and whose block
+     * entity at this position is still this instance. Never loads a chunk.
+     */
+    boolean sensorPostStillValid(net.minecraft.server.MinecraftServer server) {
+        if (!sensorIsTpsMeter()) return false;
+        if (isRemoved() || chunkUnloaded) return false;
+        if (!(getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel)) return false;
+        if (serverLevel.getServer() != server) return false;
+        BlockPos pos = getBlockPos();
+        if (!serverLevel.hasChunkAt(pos)) return false;
+        return serverLevel.getBlockEntity(pos) == this;
+    }
+
+    /**
+     * B04: TPS server-post commit (legacy onServerTickPost, SERVER_TIME%20).
+     * Surfaces the committed reading and fires block/comparator updates only
+     * when the derived redstone level actually changed.
+     */
+    void commitSensorTpsPost() {
+        if (sensor == null) return;
+        if (sensor.commitTpsPost()) {
+            setChanged();
+            getLevel().updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
     }
 
     /** P12-E08 S2: server-authoritative empty-hand interaction: cycle the sensor mode. */
@@ -884,6 +919,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 setChanged();
                 level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
                 level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            }
+            // B04: the TPS meter registers for the shared server-post phase
+            // after its normal tick; the reading/state commit happens there on
+            // the SERVER_TIME%20 boundary, not in this tick.
+            if (sensor.isTpsMeter()) {
+                SensorPostTickEvents.register(this);
             }
             return;
         }
