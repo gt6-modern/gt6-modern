@@ -3,6 +3,9 @@ package org.gt6modern.neoforge.gametest;
 
 import com.mojang.logging.LogUtils;
 import java.util.List;
+import java.util.Collections;
+import java.util.Set;
+import org.gt6modern.core.energy.EnergyTypeId;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -271,6 +274,67 @@ public final class BedrockDrillGameTests {
                 seed, drill.state().energy(), drill.state().lubricant(), controller);
             helper.succeed();
         });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void bedrockDrillInsufficientClearanceStopsExtraction(GameTestHelper helper) {
+        for (var key : List.of(Level.OVERWORLD, Level.NETHER, Level.END)) {
+            var level = helper.getLevel().getServer().getLevel(key);
+            helper.assertTrue(level != null, "level must exist: " + key);
+            for (int clearance : List.of(4, 5)) {
+                BedrockDrillRuntime runtime = new BedrockDrillRuntime(
+                        EnergyTypeId.gt6Modern("rotation"),
+                        Set.of(BedrockDrillRuntime.LUBRICANT),
+                        pos -> Collections.nCopies(9, BedrockDrillDeposit.Sample.plainBedrock()),
+                        (pos, stack) -> stack,
+                        () -> { throw new AssertionError("explosion"); },
+                        () -> {});
+                var reception = runtime.energyHandler().receive(
+                        new EnergyPacket(runtime.energyHandler().energyType(), 4096, 8), false);
+                helper.assertTrue(reception.acceptedPackets() == 8, "accepted packets");
+                helper.assertTrue(runtime.fluidHandler().fill(
+                        new FluidStack(BuiltInRegistries.FLUID.get(BedrockDrillRuntime.LUBRICANT), 100),
+                        IFluidHandler.FluidAction.EXECUTE) == 100, "lubricant filled");
+                runtime.tickServer(level,
+                        new BlockPos(1, level.getMinBuildHeight() + clearance, 1), true);
+                if (clearance == 4) {
+                    helper.assertTrue(runtime.state().energy() == 32768, "energy retained");
+                    helper.assertTrue(runtime.state().lubricant() == 100, "lubricant retained");
+                    helper.assertTrue(runtime.outputStack().isEmpty(), "output empty");
+                } else {
+                    helper.assertTrue(runtime.state().energy() == 0, "energy consumed");
+                    helper.assertTrue(runtime.state().lubricant() == 0, "lubricant consumed");
+                    helper.assertTrue(runtime.outputStack().getCount() == 1, "one output");
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public void bedrockOreFloorBlockEntityStateReset(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var pos = helper.absolutePos(new BlockPos(1, 70, 1));
+        var original = level.getBlockState(pos);
+        try {
+            for (var floorKind : List.of(
+                    Gt6Blocks.BEDROCK_ORE_FLOOR,
+                    Gt6Blocks.BEDROCK_SMALL_ORE_FLOOR)) {
+                level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+                helper.assertTrue(level.getBlockState(pos).isAir(), "air placed");
+                level.setBlockAndUpdate(pos, floorKind.get().defaultBlockState());
+                var be = level.getBlockEntity(pos);
+                helper.assertTrue(be instanceof BedrockOreFloorBlockEntity, "floor block entity");
+                helper.assertTrue(((BedrockOreFloorBlockEntity) be).state() == null, "state null");
+                helper.assertTrue(
+                        BedrockDrillRuntime.sampleAt(level, pos).cell()
+                                == BedrockDrillDeposit.Cell.FOREIGN,
+                        "foreign cell");
+            }
+        } finally {
+            level.setBlockAndUpdate(pos, original);
+        }
+        helper.succeed();
     }
 
     private static BedrockDrillDeposit.Cell cell(
