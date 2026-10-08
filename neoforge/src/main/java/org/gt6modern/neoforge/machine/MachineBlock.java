@@ -357,6 +357,7 @@ public class MachineBlock extends BaseEntityBlock {
         super.neighborChanged(state, level, pos, changedBlock, changedPos, moving);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
             machine.invalidateSolarSkyCache();
+            machine.refreshMachineControl();
             // G08/E09 review: a casing change invalidates a formed multiblock
             // immediately (legacy re-checks structure integrity on neighbor
             // changes, not only on the 600-tick timer).

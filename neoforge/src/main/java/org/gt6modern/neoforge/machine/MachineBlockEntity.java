@@ -89,6 +89,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private MachineVisualState clientVisualState = MachineVisualState.IDLE;
     /** H03 S2: per-machine declaration hook; set by the runtime that owns "running". */
     private java.util.function.Supplier<MachineVisualState> visualStateSource;
+    /**
+     * B04: true while this shell is restoring its saved machine data.  Cover callbacks triggered
+     * during the load body must not resolve/apply a fresh machine-control command before the
+     * validated processing state (including its stopped flag) has committed.
+     */
+    private boolean suppressMachineControl;
 
     @Override
     public SideAttachmentComponent attachments() {
@@ -138,6 +144,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private void attachmentChanged() {
         setChanged();
         if (level == null || level.isClientSide) return;
+        if (!suppressMachineControl) {
+            refreshMachineControl();
+        }
         level.invalidateCapabilities(getBlockPos());
         BlockState state = getBlockState();
         level.sendBlockUpdated(getBlockPos(), state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
@@ -357,6 +366,38 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public BasicProcessingMachineRuntime basicProcessing() {
         return basicProcessing;
+    }
+
+    /** B04: true only when this is an ordinary single-block basic-processing machine. */
+    @Override
+    public boolean supportsMachineControl() {
+        return entry.family() == MachineFamily.BASIC_PROCESSING
+            && basicProcessing != null && multiblockController == null;
+    }
+
+    /** B04: applies an on/off command only for a supported host. */
+    @Override
+    public void setMachineOn(boolean on) {
+        if (!supportsMachineControl()) {
+            throw new UnsupportedOperationException(
+                "Machine " + entry.id() + " does not support machine control"
+            );
+        }
+        basicProcessing.setMachineOn(on);
+    }
+
+    /** B04: server-only refresh of an installed Redstone Machine Switch command. */
+    public void refreshMachineControl() {
+        if (level == null || level.isClientSide) return;
+        if (suppressMachineControl) return;
+        if (!supportsMachineControl()) return;
+        attachments.refreshMachineControl(
+            side -> level.getSignal(
+                getBlockPos().relative(AttachmentDirections.direction(side)),
+                AttachmentDirections.direction(side)
+            ),
+            this::setMachineOn
+        );
     }
 
     /** P12-G03 S4 gap 5: the drill runtime, or null for other machines. */
@@ -821,6 +862,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 Direction direction = AttachmentDirections.direction(side);
                 return serverLevel.getSignal(getBlockPos().relative(direction), direction);
             });
+            refreshMachineControl();
         }
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
@@ -1236,8 +1278,26 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide) {
+            refreshMachineControl();
+        }
+    }
+
+    @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        suppressMachineControl = true;
+        try {
+            loadMachineData(tag, registries);
+        } finally {
+            suppressMachineControl = false;
+        }
+        refreshMachineControl();
+    }
+
+    private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = tag.getCompound(MACHINE_DATA);
         if (survivalSteam != null) {
@@ -1278,9 +1338,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             );
             return;
         }
-        // The outer schema and identity are valid, so the cover payload (versioned compound or
-        // legacy list) may now be applied.
-        readCovers(machine);
+        // The outer schema and identity are valid.  For a supported basic-processing host whose
+        // schema-2 nested processing payload still has to be validated, stage the cover payload so
+        // a missing/corrupt nested state cannot install a fresh 1005 command via readCovers.
+        boolean stageCoversForBasic = supportsMachineControl() && schemaVersion >= 2;
+        if (!stageCoversForBasic) {
+            readCovers(machine);
+        }
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             try {
                 PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
@@ -1300,16 +1364,25 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 );
             }
         }
+        boolean basicValidated = false;
         if (basicProcessing != null && schemaVersion >= 2
             && machine.contains(BASIC_PROCESSING, Tag.TAG_COMPOUND)) {
             try {
                 basicProcessing.load(machine.getCompound(BASIC_PROCESSING), registries);
+                basicValidated = true;
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn(
                     "Skipping corrupt basic-processing state for {}: {}",
                     entry.id(), exception.getMessage()
                 );
             }
+        }
+        if (stageCoversForBasic) {
+            if (basicValidated) {
+                readCovers(machine);
+            }
+            // A schema-2 basic host with a missing/corrupt nested payload keeps its existing
+            // covers (fail-closed); no new 1005 command is adopted.
         }
         if (solar != null && machine.contains(SOLAR, Tag.TAG_COMPOUND)) {
             try {

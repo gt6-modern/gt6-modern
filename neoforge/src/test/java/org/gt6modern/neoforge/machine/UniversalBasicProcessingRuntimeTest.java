@@ -35,7 +35,7 @@ class UniversalBasicProcessingRuntimeTest {
         assertTrue(runtime.inventory().getStackInSlot(BasicProcessingInventory.OUTPUT_START).is(Items.PAPER));
     }
 
-    @Test void componentBearingPendingSurvivesBlockedOutputAndSchemaThreeRestartExactlyOnce() {
+    @Test void componentBearingPendingSurvivesBlockedOutputAndSchemaFourRestartExactlyOnce() {
         var output=new ItemStack(Items.APPLE);
         output.set(DataComponents.CUSTOM_NAME,Component.literal("Saved result"));
         output.remove(DataComponents.FOOD);
@@ -46,7 +46,7 @@ class UniversalBasicProcessingRuntimeTest {
         fillOutputs(runtime);
         assertEquals(ProcessingTickEvent.OUTPUT_BLOCKED,runtime.tick(index,REGISTRIES).event());
         var saved=runtime.save(REGISTRIES);
-        assertEquals(3,saved.getInt("schema_version"));
+        assertEquals(4,saved.getInt("schema_version"));
         var restored=runtime();
         restored.load(saved,REGISTRIES);
         restored.inventory().outputView().extractItem(0,64,false);
