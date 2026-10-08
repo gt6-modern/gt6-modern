@@ -334,11 +334,15 @@ public final class SideAttachmentInteractions {
         }
     }
 
-    public static int weakSignal(Level level, BlockPos pos, Direction coverSide) {
+    // Minecraft redstone neighbour queries pass the consumer-to-source direction (the direction
+    // from the querying block toward this emitter), which is the opposite of the physical cover
+    // output face. Reverse it exactly once here to resolve the cover's physical attachment side.
+    public static int weakSignal(Level level, BlockPos pos, Direction queryDirection) {
         SideAttachmentHost host = host(level, pos);
         if (host == null) {
             return 0;
         }
+        Direction coverSide = queryDirection.getOpposite();
         SideAttachment attachment = host.attachments()
             .attachment(AttachmentDirections.attachmentSide(coverSide))
             .orElse(null);
@@ -347,11 +351,15 @@ public final class SideAttachmentInteractions {
             : 0;
     }
 
-    public static int strongSignal(Level level, BlockPos pos, Direction coverSide) {
+    // Minecraft redstone neighbour queries pass the consumer-to-source direction (the direction
+    // from the querying block toward this emitter), which is the opposite of the physical cover
+    // output face. Reverse it exactly once here to resolve the cover's physical attachment side.
+    public static int strongSignal(Level level, BlockPos pos, Direction queryDirection) {
         SideAttachmentHost host = host(level, pos);
         if (host == null) {
             return 0;
         }
+        Direction coverSide = queryDirection.getOpposite();
         SideAttachment attachment = host.attachments()
             .attachment(AttachmentDirections.attachmentSide(coverSide))
             .orElse(null);
