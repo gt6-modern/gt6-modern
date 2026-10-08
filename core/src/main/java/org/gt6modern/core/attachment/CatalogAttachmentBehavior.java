@@ -11,6 +11,11 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     private static final NamespacedId MODE_CHANGED = new NamespacedId(
         "gt6modern", "cover/catalog_mode_changed"
     );
+    /** Stable tool identity for the real screwdriver used by the Redstone Machine Switch. */
+    public static final NamespacedId SCREWDRIVER_TOOL = new NamespacedId(
+        "gt6modern", "screwdriver"
+    );
+    private static final String REDSTONE_MACHINE_SWITCH_CLASS = "CoverControllerRedstone";
     private static final String INVERTED = "inverted";
     private static final String OUTWARD = "outward";
     private static final String SIGNAL = "signal";
@@ -89,6 +94,19 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         AttachmentInteraction interaction
     ) {
         validate(attachment);
+        if (definition.legacyClass().equals(REDSTONE_MACHINE_SWITCH_CLASS)) {
+            if (interaction.action() == AttachmentInteractionAction.TOOL
+                    && interaction.toolId().orElseThrow().equals(SCREWDRIVER_TOOL)) {
+                boolean next = !binary(attachment.configuration().require(INVERTED));
+                return AttachmentInteractionResult.handled(
+                    attachment.withConfiguration(attachment.configuration().with(
+                        INVERTED, next ? "1" : "0"
+                    )),
+                    MODE_CHANGED
+                );
+            }
+            return AttachmentInteractionResult.ignored(attachment);
+        }
         if (interaction.action() != AttachmentInteractionAction.USE) {
             return AttachmentInteractionResult.ignored(attachment);
         }
@@ -154,19 +172,22 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     }
 
     @Override
-    public Optional<Boolean> controlledHostStopped(
+    public Optional<Boolean> controlledMachineOn(
         AttachmentSide side,
         SideAttachment attachment,
         int incomingSignal
     ) {
         validate(attachment);
-        if (definition.kind() != AttachmentKind.CONTROLLER) return Optional.empty();
-        if (!definition.legacyClass().equals("CoverControllerRedstone")) {
+        if (!definition.legacyClass().equals(REDSTONE_MACHINE_SWITCH_CLASS)) {
             return Optional.empty();
         }
-        boolean powered = incomingSignal > 0;
-        boolean runsWhenInputOff = binary(attachment.configuration().require(INVERTED));
-        return Optional.of(powered == runsWhenInputOff);
+        if (incomingSignal < 0 || incomingSignal > 15) {
+            throw new IllegalArgumentException(
+                "Incoming Redstone Machine Switch signal outside 0..15: " + incomingSignal
+            );
+        }
+        boolean inverted = binary(attachment.configuration().require(INVERTED));
+        return Optional.of((incomingSignal > 0) != inverted);
     }
 
     @Override

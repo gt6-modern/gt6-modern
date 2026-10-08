@@ -122,6 +122,19 @@ public interface AttachmentBehavior {
         return Optional.empty();
     }
 
+    /**
+     * A Redstone Machine Switch may request its controlled machine be turned on from its own
+     * face input. This is a pure optional machine-on request, independent of the shared host
+     * stopped flag used by legacy covers such as the Cover Controller.
+     */
+    default Optional<Boolean> controlledMachineOn(
+        AttachmentSide side,
+        SideAttachment attachment,
+        int incomingSignal
+    ) {
+        return Optional.empty();
+    }
+
     /** Only this projection is eligible for T091 client synchronization. */
     default AttachmentFields visualState(SideAttachment attachment) {
         return AttachmentFields.empty();
