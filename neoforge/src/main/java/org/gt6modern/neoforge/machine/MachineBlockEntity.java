@@ -658,8 +658,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (!(getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel)) return false;
         if (serverLevel.getServer() != server) return false;
         BlockPos pos = getBlockPos();
-        if (!serverLevel.hasChunkAt(pos)) return false;
-        return serverLevel.getBlockEntity(pos) == this;
+        var chunk = serverLevel.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        return chunk != null && chunk.getBlockEntities().get(pos) == this;
     }
 
     /**
