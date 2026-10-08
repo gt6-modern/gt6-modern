@@ -128,7 +128,7 @@ public final class SensorRedstoneNeighbourGameTests {
     }
 
     private static MachineBlock sensorBlock() {
-        MachineCatalogEntry entry = MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR).stream()
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(31004).stream()
             .findFirst().orElseThrow();
         Block block = Gt6Blocks.machineBlocks()
             .get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path()))

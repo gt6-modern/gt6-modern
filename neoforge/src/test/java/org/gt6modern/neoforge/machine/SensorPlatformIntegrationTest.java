@@ -56,7 +56,7 @@ class SensorPlatformIntegrationTest {
     private static final BlockPos POS = new BlockPos(7, 64, -3);
 
     private static MachineCatalogEntry sensorEntry() {
-        return MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR).stream()
+        return MachineCatalog.loadDefault().getByLegacyId(31004).stream()
                 .findFirst().orElseThrow();
     }
 

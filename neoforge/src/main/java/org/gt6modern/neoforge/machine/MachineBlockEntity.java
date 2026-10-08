@@ -202,7 +202,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
-        this.sensor = entry.family() == MachineFamily.SENSOR ? new SensorRuntime() : null;
+        this.sensor = entry.family() == MachineFamily.SENSOR
+            ? new SensorRuntime(entry.legacyClass()) : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
@@ -572,8 +573,26 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
     public int sensorRedstoneOn(Direction side) {
         if (sensor == null) return 0;
+        // An unsupported source never derives a measured level, so it must not
+        // fabricate a FULL-mode signal; the connection-face rule still applies
+        // to supported families.
+        if (!sensor.supportsMeasurement()) return 0;
         // Legacy isProvidingWeakPower2: no output toward the connected neighbour.
         return side == facing() ? 0 : sensor.state().redstone();
+    }
+
+    /** B04 S2: true only when this sensor samples one of the five container-backed families. */
+    public boolean sensorMeasurementSupported() {
+        return sensor != null && sensor.supportsMeasurement();
+    }
+
+    /**
+     * B04 S2: last source-derived reading; empty before the first real sample
+     * and for unsupported sources (which are deliberately distinct from a
+     * faithful measured {@code (0, 0)} of an absent relevant container).
+     */
+    public java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> sensorReading() {
+        return sensor == null ? java.util.Optional.empty() : sensor.lastReading();
     }
 
     /** P12-E08 S2: current sensor runtime state, or null for non-sensor machines. */
