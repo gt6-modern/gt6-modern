@@ -434,10 +434,15 @@ public final class B04MachineSwitchGameTests {
         CompoundTag withSwitch = box.saveWithFullMetadata(helper.getLevel().registryAccess());
 
         for (boolean missing : new boolean[] {false, true}) {
+            box.attachments().remove(AttachmentSide.UP);
             box.loadWithComponents(clean.copy(), helper.getLevel().registryAccess());
             box.onLoad();
             org.gt6modern.neoforge.machine.MachineBlockEntity.serverTick(helper.getLevel(),
                     helper.absolutePos(pos), box.getBlockState(), box);
+            helper.assertTrue(box.attachments().attachment(AttachmentSide.UP).isEmpty(),
+                    "clean reset must leave no cover 1005 before bad payload (missing=" + missing + ")");
+            helper.assertTrue(machineOn(helper, pos, false, null),
+                    "ordinary machine must be ON after clean reset (missing=" + missing + ")");
 
             CompoundTag bad = withSwitch.copy();
             if (missing) {

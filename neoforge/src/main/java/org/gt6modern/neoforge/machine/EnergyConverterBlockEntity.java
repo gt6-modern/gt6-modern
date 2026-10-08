@@ -314,55 +314,60 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        // Machine control must not fire while the payload is still unvalidated: the whole
-        // subtype load (including super's cover deserialization) is suppressed, and a
-        // successful atomic commit re-applies the installed switch once, inside finally so
-        // the legacy-valid branch's return cannot skip it. Invalid paths stay uncommitted.
+        // Machine control must not fire while the payload is still unvalidated. The own
+        // current payload is parsed and validated BEFORE super's cover deserialization
+        // runs, so an invalid own payload can never let a foreign/missing control payload
+        // commit covers or install a switch: only a successful own parse (or a valid
+        // legacy migration) permits the cover load to commit, still under the existing
+        // suppression guard, alongside the existing valid field commits.
         boolean committed = false;
         suppressMachineControlLoad = true;
         try {
-            super.loadAdditional(tag, registries);
-            if (!tag.contains(DATA)) {
-                if (tag.contains(LegacyMachineEnergyData.ROOT)) {
-                    LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
-                        tag, machineId(), params.inType(), storageCapacity());
+            if (tag.contains(DATA)) {
+                if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
+                    // Wrongtype at the persisted load boundary: keep current state, warn.
+                    LOGGER.warn("Discarding incorrectly typed energy converter payload at {} for {}", worldPosition, machineId());
+                    return;
+                }
+                CompoundTag raw = tag.getCompound(DATA);
+                Parsed parsed = parse(raw);
+                if (parsed == null) {
+                    // Corrupt/unknown payload: keep current state.
+                    LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
+                    return;
+                }
+                // Validated own payload: only now may super's cover load commit.
+                super.loadAdditional(tag, registries);
+                // Stage validated locals, then commit atomically.
+                storage = Math.min(parsed.storage, storageCapacity());
+                mode = parsed.mode;
+                stopped = parsed.stopped;
+                overloadStrikes = parsed.overloadStrikes;
+                totalEmittedUnits = parsed.totalEmitted;
+                committed = true;
+                return;
+            }
+            if (tag.contains(LegacyMachineEnergyData.ROOT)) {
+                LegacyMachineEnergyData legacy = LegacyMachineEnergyData.parse(
+                    tag, machineId(), params.inType(), storageCapacity());
+                if (legacy.valid()) {
+                    super.loadAdditional(tag, registries);
                     if (legacy.machine() != null) {
                         loadLegacyCovers(legacy.machine());
                     }
-                    if (legacy.valid()) {
-                        storage = legacy.energy();
-                        mode = 0;
-                        stopped = false;
-                        overloadStrikes = 0;
-                        totalEmittedUnits = 0;
-                        setChanged();
-                        committed = true;
-                    } else if (legacy.present()) {
-                        LOGGER.warn("Discarding unrecognised legacy energy converter payload at {} for {}",
-                            worldPosition, machineId());
-                    }
+                    storage = legacy.energy();
+                    mode = 0;
+                    stopped = false;
+                    overloadStrikes = 0;
+                    totalEmittedUnits = 0;
+                    setChanged();
+                    committed = true;
+                } else if (legacy.present()) {
+                    LOGGER.warn("Discarding unrecognised legacy energy converter payload at {} for {}",
+                        worldPosition, machineId());
                 }
-                return;
             }
-            if (!tag.contains(DATA, Tag.TAG_COMPOUND)) {
-                // Wrongtype at the persisted load boundary: keep current state, warn.
-                LOGGER.warn("Discarding incorrectly typed energy converter payload at {} for {}", worldPosition, machineId());
-                return;
-            }
-            CompoundTag raw = tag.getCompound(DATA);
-            Parsed parsed = parse(raw);
-            if (parsed == null) {
-                // Corrupt/unknown payload: keep current state.
-                LOGGER.warn("Discarding unrecognised energy converter payload at {} for {}", worldPosition, machineId());
-                return;
-            }
-            // Stage validated locals, then commit atomically.
-            storage = Math.min(parsed.storage, storageCapacity());
-            mode = parsed.mode;
-            stopped = parsed.stopped;
-            overloadStrikes = parsed.overloadStrikes;
-            totalEmittedUnits = parsed.totalEmitted;
-            committed = true;
+            return;
         } finally {
             suppressMachineControlLoad = false;
             // Only after a complete, validated commit: reapply an installed switch. A load
@@ -370,7 +375,6 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
             if (committed) refreshMachineControl();
         }
     }
-
     private record Parsed(long storage, int mode, boolean stopped, int overloadStrikes, long totalEmitted) {
     }
 
