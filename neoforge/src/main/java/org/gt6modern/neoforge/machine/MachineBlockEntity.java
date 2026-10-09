@@ -1422,6 +1422,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection connection, ClientboundBlockEntityDataPacket packet,
+            HolderLookup.Provider registries) {
+        if (!packet.getTag().isEmpty()) handleUpdateTag(packet.getTag(), registries);
+    }
+
     /** P12-E02 S2: writes the complete cover payload for every machine family. */
     private void writeCovers(CompoundTag machine) {
         if (hasCovers()) {
