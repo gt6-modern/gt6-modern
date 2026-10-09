@@ -285,18 +285,28 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
                 } else if (!(neighbor instanceof TransportNodeHost)
                     && self instanceof CatalogTransportBlockEntity catalog
                     && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.FLUID_PIPE) {
-                    boolean endpoint = allowsConnection(self, side)
-                        && allowsConnection(neighbor, opposite);
-                    boolean cauldron = neighborChunk.getBlockState(neighborPos).is(net.minecraft.world.level.block.Blocks.CAULDRON)
-                        || neighborChunk.getBlockState(neighborPos).is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON);
-                    endpoint = endpoint && (!cauldron || catalog.definition().capacity() >= 334);
-                    connected = endpoint
-                        && CatalogFluidPipeRuntime.loadedFluidEndpoint(level, neighborPos, opposite) != null;
+                    BlockState neighborState = neighborChunk.getBlockState(neighborPos);
+                    boolean cauldron = neighborState.is(net.minecraft.world.level.block.Blocks.CAULDRON) || neighborState.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON);
+                    boolean endpoint = allowsConnection(self, side) && allowsConnection(neighbor, opposite);
+                    connected = endpoint && fluidCauldronEndpoint(neighborState, catalog.definition().capacity(), !cauldron && CatalogFluidPipeRuntime.loadedFluidEndpoint(level, neighborPos, opposite) != null);
                 }
             }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);
         }
         if (!updated.equals(state)) level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * Pure endpoint predicate for the fluid-pipe/cauldron special case.
+     *
+     * <p>Vanilla cauldrons (empty or water, any level) may connect only when
+     * each channel capacity is 334 mB or more, with or without a fluid-handler
+     * capability. Non-cauldron blocks are only endpoints via capability.</p>
+     */
+    static boolean fluidCauldronEndpoint(BlockState neighborState, long channelCapacity, boolean hasCapability) {
+        boolean cauldron = neighborState.is(net.minecraft.world.level.block.Blocks.CAULDRON)
+            || neighborState.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON);
+        return cauldron ? channelCapacity >= 334L : hasCapability;
     }
 
     private static boolean allowsItemEndpoint(BlockEntity entity, Direction side) {

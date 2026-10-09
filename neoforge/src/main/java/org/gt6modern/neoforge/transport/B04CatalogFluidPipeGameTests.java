@@ -220,6 +220,7 @@ public final class B04CatalogFluidPipeGameTests {
             IFluidHandler source = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, sourceAbs, Direction.UP);
             require(source != null, "missing source fluid handler");
             require(source.getTankCapacity(0) == 1800, "expected source capacity 1800 but was " + source.getTankCapacity(0));
+            require(connection(helper, sourceRel, Direction.SOUTH), "pipe must connect SOUTH to empty cauldron");
 
             require(source.fill(new FluidStack(Fluids.WATER, amount), IFluidHandler.FluidAction.EXECUTE) == amount,
                     "expected exact fill " + amount);
