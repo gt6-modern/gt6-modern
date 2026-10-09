@@ -96,12 +96,43 @@ final class HopperWorldRuntime {
         return false;
     }
 
-static int pickup(ServerLevel level, BlockPos above, CatalogHopperRuntime runtime) {
+static int pickup(ServerLevel level, BlockPos above, CatalogHopperRuntime runtime,
+        java.util.function.Predicate<net.minecraft.world.item.ItemStack> allowed) {
     net.minecraft.world.level.chunk.LevelChunk chunk = loadedChunk(level, above);
     if (chunk == null) {
         return 0;
     }
     if (chunk.getBlockState(above).isSolidRender(CatalogTransportBlockEntity.loadedSignalView(level), above)) {
+        return 0;
+    }
+    net.minecraft.world.entity.item.ItemEntity first = null;
+    for (net.minecraft.world.entity.item.ItemEntity candidate : level.getEntitiesOfClass(
+            net.minecraft.world.entity.item.ItemEntity.class,
+            new AABB(above),
+            entity -> entity.isAlive() && !entity.getItem().isEmpty())) {
+        first = candidate;
+        break;
+    }
+    if (first == null) {
+        return 0;
+    }
+    net.minecraft.world.item.ItemStack entityStack = first.getItem();
+    int accepted = acceptLooseStack(runtime, entityStack, allowed);
+    if (accepted <= 0) {
+        return 0;
+    }
+    int remainder = entityStack.getCount() - accepted;
+    if (remainder <= 0) {
+        first.discard();
+    } else {
+        first.setItem(entityStack.copyWithCount(remainder));
+    }
+    return accepted;
+}
+
+static int acceptLooseStack(CatalogHopperRuntime runtime, net.minecraft.world.item.ItemStack stack,
+        java.util.function.Predicate<net.minecraft.world.item.ItemStack> allowed) {
+    if (stack.isEmpty() || !allowed.test(stack)) {
         return 0;
     }
     int size = runtime.getContainerSize();
@@ -125,34 +156,12 @@ static int pickup(ServerLevel level, BlockPos above, CatalogHopperRuntime runtim
     if (slot < 0) {
         return 0;
     }
-    net.minecraft.world.entity.item.ItemEntity first = null;
-    for (net.minecraft.world.entity.item.ItemEntity candidate : level.getEntitiesOfClass(
-            net.minecraft.world.entity.item.ItemEntity.class,
-            new AABB(above),
-            entity -> entity.isAlive() && !entity.getItem().isEmpty())) {
-        first = candidate;
-        break;
-    }
-    if (first == null) {
+    int count = Math.min(stack.getCount(), Math.min(64, stack.getMaxStackSize()));
+    if (count <= 0) {
         return 0;
     }
-    net.minecraft.world.item.ItemStack entityStack = first.getItem();
-    int entityCount = entityStack.getCount();
-    if (entityCount <= 0) {
-        return 0;
-    }
-    int offered = Math.min(entityCount, Math.min(64, entityStack.getMaxStackSize()));
-    if (offered <= 0) {
-        return 0;
-    }
-    runtime.setItem(slot, entityStack.copyWithCount(offered));
-    int remainder = entityCount - offered;
-    if (remainder <= 0) {
-        first.discard();
-    } else {
-        first.setItem(entityStack.copyWithCount(remainder));
-    }
-    return offered;
+    runtime.setItem(slot, stack.copyWithCount(count));
+    return count;
 }
 
 static final class EjectionTarget implements IItemHandler {
@@ -279,7 +288,9 @@ static final class EjectionTarget implements IItemHandler {
         if (source != null) {
             moved += HopperItemTransfer.pullFrom(source, owner.itemHandler(net.minecraft.core.Direction.UP));
         } else if (be == null || anvil) {
-            moved += pickup(level, above, runtime);
+            moved += pickup(level, above, runtime,
+        stack -> attachments.accessPolicy(org.gt6modern.core.attachment.AttachmentSide.UP).allowsItemInsert()
+                && attachments.allowsItemInsert(org.gt6modern.core.attachment.AttachmentSide.UP, stack));
         }
         return moved;
     }

@@ -1129,15 +1129,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (sensor != null) {
-            // P12-E08 S2/B04: sample the neighbour on the input side. The ring
-            // is persisted on every sample, so the block entity is always dirty;
-            // neighbour notifications fire only when the derived redstone level
-            // changes and the compact client payload only when the displayed
-            // value changes (legacy causeBlockUpdate semantics).
+            // P12-E08 S2/B04: sample the neighbour on the input side. Only a
+            // tick that actually executes a persisted sample dirties the block
+            // entity (the ring is persisted on every real sample, so the host is
+            // dirty on each real sample); the TPS local window sample is
+            // non-persistent and must not dirty. Notifications fire only when the
+            // derived redstone level changes and the compact client payload only
+            // when the displayed value changes (legacy causeBlockUpdate
+            // semantics).
             int previousDisplayed = sensor.state().displayed();
             boolean redstoneChanged = sensor.tick(level, getBlockPos(), sensorInputFacing());
             boolean displayedChanged = sensor.state().displayed() != previousDisplayed;
-            setChanged();
+            if (sensor.sampledThisTick()) {
+                setChanged();
+            }
             if (displayedChanged) {
                 level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
                     net.minecraft.world.level.block.Block.UPDATE_CLIENTS);

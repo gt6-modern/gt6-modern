@@ -51,6 +51,11 @@ import org.gt6modern.core.machine.sensor.TpsMeasurementWindow;
  * server-post phase. The normal tick therefore never manufactures a
  * source-derived TPS reading.</p>
  *
+ * <p>Dirty marking: only a tick that actually executes a persisted
+ * {@link SensorState#tick} sample marks this runtime's host dirty. The TPS local
+ * sample advances a non-persisted window and is therefore not dirty; the TPS
+ * post commit always marks dirty. See {@link #sampledThisTick()}.</p>
+ *
  * <p>The connection side is supplied by the shell as the sensor input facing;
  * the legacy wrench re-routing of both facings is handled by the panel
  * interactions layer, not by this runtime.</p>
@@ -60,6 +65,7 @@ final class SensorRuntime {
     private SensorState state = new SensorState();
     private SensorReading lastReading;
     private final TpsMeasurementWindow tpsWindow;
+    private boolean sampledThisTick;
 
     /**
      * Resolves the measurement kind from the catalog legacy class exactly once.
@@ -90,6 +96,18 @@ final class SensorRuntime {
     }
 
     /**
+     * True when the last {@link #tick} actually executed a persisted
+     * {@link SensorState#tick} sample for this instance. The host shell uses it
+     * to decide whether the block entity must be marked dirty (and therefore
+     * included in the next autosave). Cleared at the start of every normal tick
+     * and set only on the branch that reaches {@code state.tick(...)}; the TPS
+     * local sample and the unsupported/rejected early returns leave it false.
+     */
+    boolean sampledThisTick() {
+        return sampledThisTick;
+    }
+
+    /**
      * Last source-derived reading, or {@link Optional#empty()} before the first
      * measurement and for unsupported sources. Empty is deliberately distinct
      * from a measured {@code (0, 0)}: a supported kind reading a genuinely
@@ -115,16 +133,19 @@ final class SensorRuntime {
      * returns {@code false} for the TPS meter.</p>
      */
     boolean tick(Level level, BlockPos pos, Direction connectionSide) {
+        sampledThisTick = false;
         if (kind == null) return false;
         if (kind.isContainerFamily()) {
             SensorReading reading = measureContainer(level, pos.relative(connectionSide),
                 connectionSide.getOpposite());
             lastReading = reading;
+            sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.CHRONOMETER) {
             SensorReading reading = SensorMeasurementKind.chronometerReading(level.getDayTime());
             lastReading = reading;
+            sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.PLAYER_COUNTER) {
@@ -133,11 +154,13 @@ final class SensorRuntime {
             SensorReading reading = SensorMeasurementKind.playerCounterReading(
                 server.getPlayerCount(), server.getMaxPlayers());
             lastReading = reading;
+            sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.LUMINOMETER) {
             SensorReading reading = new SensorReading(level.getMaxLocalRawBrightness(pos.relative(connectionSide)), 15L);
             lastReading = reading;
+            sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.THERMOMETER) {
@@ -147,12 +170,14 @@ final class SensorRuntime {
             if (targetChunk == null) return false;
             SensorReading reading = SensorEnvironmentMeasurements.temperature(serverLevel, target, targetChunk);
             lastReading = reading;
+            sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.TPS_METER) {
             // Local legacy aTimer%20 sample: advance the window once per loaded
             // server tick. The global SERVER_TIME%20 commit is done in the
-            // server-post phase, not here.
+            // server-post phase, not here. The window is not persisted, so this
+            // branch must not dirty the host.
             tpsWindow.onLoadedTick(System.currentTimeMillis());
             return false;
         }

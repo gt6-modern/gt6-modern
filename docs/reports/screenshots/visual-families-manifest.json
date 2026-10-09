@@ -39,6 +39,14 @@
       "status": "pending-real-client"
     },
     {
+      "family": "multi-variant",
+      "representative": "machine/storage_item/8000190",
+      "blockstate": "assets/gt6modern/blockstates/machine/storage_item/8000190.json",
+      "members": 2,
+      "screenshot": null,
+      "status": "pending-real-client"
+    },
+    {
       "family": "multipart-connection",
       "representative": "brass_item_pipe",
       "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
@@ -66,7 +74,7 @@
       "family": "single-variant",
       "representative": "machine/boiler_tank/1200",
       "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
-      "members": 255,
+      "members": 253,
       "screenshot": null,
       "status": "pending-real-client"
     },

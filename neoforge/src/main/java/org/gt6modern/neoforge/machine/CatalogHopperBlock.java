@@ -202,14 +202,27 @@ protected boolean isSignalSource(BlockState state) {
 }
 
     @Override
-    protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
-        BlockEntity be = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
-        ItemStack stack = new ItemStack(this);
-        if (be instanceof MachineBlockEntity mbe && mbe.hopper() != null) {
-            mbe.writeHopperSettingsToItem(stack, builder.getLevel().registryAccess());
+protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+    return postProcessHopperDrops(
+            super.getDrops(state, builder),
+            builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY),
+            builder.getLevel().registryAccess());
+}
+
+List<ItemStack> postProcessHopperDrops(
+        List<ItemStack> drops,
+        BlockEntity be,
+        net.minecraft.core.HolderLookup.Provider registries) {
+    if (be instanceof MachineBlockEntity mbe && mbe.hopper() != null) {
+        for (ItemStack stack : drops) {
+            if (stack.is(this.asItem())) {
+                mbe.writeHopperSettingsToItem(stack, registries);
+            }
         }
-        return List.of(stack);
     }
+    return drops;
+}
+
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
         ItemStack stack = new ItemStack(this);
