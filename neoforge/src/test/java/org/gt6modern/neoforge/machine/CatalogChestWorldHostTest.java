@@ -128,10 +128,10 @@ class CatalogChestWorldHostTest {
     }
 
     @Test
-    void chestItemsStackTo16OthersTo64() {
+    void chestItemsKeepPreviousStack64UntilSafeLegacyMigrationIsAvailable() {
         for (String id : EXPECTED_IDS) {
             MachineBlock block = blockFor(id);
-            assertEquals(16, block.asItem().getDefaultInstance().getMaxStackSize());
+            assertEquals(64, block.asItem().getDefaultInstance().getMaxStackSize());
         }
         List<MachineCatalogEntry> others = MachineCatalog.loadDefault()
                 .ofFamily(MachineFamily.STORAGE_ITEM)

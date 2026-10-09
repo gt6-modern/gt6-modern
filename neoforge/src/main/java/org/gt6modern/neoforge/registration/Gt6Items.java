@@ -34,7 +34,6 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.item.MaterialFormBlockItem;
 import org.gt6modern.neoforge.item.MaterialFormItem;
 import org.gt6modern.neoforge.machine.MachineBlock;
-import org.gt6modern.neoforge.machine.CatalogChestRuntime;
 import org.gt6modern.neoforge.machine.MachineBlockItem;
 import org.gt6modern.neoforge.machine.PortableFluidMachineBlockItem;
 import org.gt6modern.neoforge.machine.PorcelainCupItemFluidHandler;
@@ -424,9 +423,7 @@ public final class Gt6Items {
                     : entry.legacyClass().equals("MultiTileEntityCoin")
                     ? new org.gt6modern.neoforge.machine.ToolCoinBlockItem(block.get(), entry, new Item.Properties())
                     : new MachineBlockItem(block.get(), entry,
-                        CatalogChestRuntime.handles(entry)
-                            ? new Item.Properties().stacksTo(16)
-                            : org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.handles(entry)
+                        org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.handles(entry)
                             ? new Item.Properties().component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
                                 org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.defaultItemState())
                             : new Item.Properties())
