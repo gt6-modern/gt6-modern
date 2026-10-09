@@ -92,3 +92,14 @@ Final test/build exits 0: **3676 Java tests PASS**, zero failures/errors/skips, 
 
 Pinned legacy 3703e40308c8c030763fd6297dea8b210d2a77b1 anchors: TileEntityBase05Inventories 153–170 (512-stack/surplus); MultiTileEntityMassStorage 560–565 (partial drops); CS 1374–1404/1460–1484 and UT 1564 (identity/persistence/saturation); MultiTileEntityEnderGarbageDump 69–76/100/105–134; ST 455–475/702–774 (inventory and air branches).
 
+
+## MassStorage T1 tools and decision-ledger checkpoint (2026-10-09 15:56 UTC)
+
+This stage adds the five Java T1 tool paths and three official locale outputs. The tool dispatcher runs after cover handling and before basic front interactions; any installed cover blocks MassStorage tool use. The routing event is limited to this host, the explicit T1 tools and sneaking with DEFAULT block use, changing routing only rather than performing an interaction or charging twice. T2 partial extraction, tape, GUI and dynamic display are not included.
+
+Official datagen changed only en_us, zh_cn and zh_cn coverage: nine keys were added to each locale, canonical/translated coverage 15190 to15199, missing/extra unchanged. Cache and runtime logs are excluded. Locale validation freshly passed with30401 translations; no other reviewed outputs changed. The full combined test/build exits0 with3676 Java PASS (NeoForge1523 fresh, other2153 cached/up-to-date), zero failures/errors/skips, and Python53 PASS. All89161 protected paths retained their hashes; all eight publication files match the exact final snapshot.
+
+All five new required native tool-interaction cases PASS. The complete678-case run is674 PASS/four old environment prerequisites FAIL; those prerequisite scenarios have the independent normal-terrain/real-restart proofs documented above. This does not relabel the flat XML or turn previous failed observations into passes.
+
+Review4231869366 is addressed by an append-only named entry in DECISIONS.md documenting the implemented Dump differences, source links, finite blacklist and persistence evidence boundaries. Existing decisions and other-package text are preserved. Review4231869377 (exhausted pool-slot scan cost) remains OPEN and its index candidate is not included. No formal reviewer resolution or complete B04 acceptance is claimed; USB and further MassStorage work remain outside this checkpoint.
+

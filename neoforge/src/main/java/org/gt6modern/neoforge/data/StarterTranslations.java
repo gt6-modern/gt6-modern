@@ -39,6 +39,7 @@ public final class StarterTranslations {
         addBumbleSpeciesTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
         addFluidPipelineSegmentTranslations(translations, locale);
+        addMassStorageToolTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
         translations.put("gui.gt6modern.sensor.averaging", locale.equals(ZH_CN)
@@ -112,6 +113,30 @@ public final class StarterTranslations {
         translations.put("item.gt6modern.dungeon_key_tin", locale.equals(ZH_CN)
             ? "锡钥匙" : "Tin Key");
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addMassStorageToolTranslations(Map<String, String> translations, String locale) {
+        if (locale.equals(EN_US)) {
+            translations.put("message.gt6modern.mass_storage.contains", "Contains: %1$s %2$s");
+            translations.put("message.gt6modern.mass_storage.empty", "Storage is empty");
+            translations.put("message.gt6modern.mass_storage.auto_output_on", "Will fill inventories below");
+            translations.put("message.gt6modern.mass_storage.auto_output_off", "Won't fill inventories below");
+            translations.put("message.gt6modern.mass_storage.reset_filter_on", "Filter resets when empty");
+            translations.put("message.gt6modern.mass_storage.reset_filter_off", "Filter stays when empty");
+            translations.put("message.gt6modern.mass_storage.overflow_on", "Will emit overflow to inventories below");
+            translations.put("message.gt6modern.mass_storage.overflow_off", "Won't emit overflow to inventories below");
+            translations.put("message.gt6modern.mass_storage.sealed", "Will keep content when harvested");
+        } else if (locale.equals(ZH_CN)) {
+            translations.put("message.gt6modern.mass_storage.contains", "存储：%1$s %2$s");
+            translations.put("message.gt6modern.mass_storage.empty", "存储为空");
+            translations.put("message.gt6modern.mass_storage.auto_output_on", "将填充下方容器");
+            translations.put("message.gt6modern.mass_storage.auto_output_off", "不会填充下方容器");
+            translations.put("message.gt6modern.mass_storage.reset_filter_on", "为空时重置过滤器");
+            translations.put("message.gt6modern.mass_storage.reset_filter_off", "为空时保留过滤器");
+            translations.put("message.gt6modern.mass_storage.overflow_on", "将向下方容器输出溢出");
+            translations.put("message.gt6modern.mass_storage.overflow_off", "不会向下方容器输出溢出");
+            translations.put("message.gt6modern.mass_storage.sealed", "收获时保留内容");
+        }
     }
 
     private static void addBuilderWandTranslations(Map<String, String> translations, String locale) {

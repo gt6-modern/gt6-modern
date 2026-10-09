@@ -350,6 +350,11 @@ public class MachineBlock extends BaseEntityBlock {
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
         }
+        net.minecraft.world.ItemInteractionResult massStorageResult = MassStorageToolInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (massStorageResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            return massStorageResult;
+        }
+
         // B04: mass storage basic click owns item interaction before the sensor panel.
         net.minecraft.world.ItemInteractionResult massStorageItemResult =
             MassStorageInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
