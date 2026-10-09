@@ -13,6 +13,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ChestBlock;
@@ -38,10 +39,10 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
  *   <li>Known catalog and brass pipe inventories are exposed through the extender
  *       RUNTIME facade obtained from the actual placed MachineBlockEntity (front EAST,
  *       access SOUTH), using real registered blocks and real capabilities.</li>
- *   <li>A real cross-chunk double chest whose partner half is physically unloaded
- *       rejects the held facade, stays quiescent for at least 45 ticks with no
- *       UNKNOWN reload, then an explicit force reload yields a DIFFERENT
- *       ChestBlockEntity with both named inventories intact.</li>
+ *   <li>A cross-chunk double chest first loses its partner's FULL visibility for
+ *       at least 45 ticks while the held facade rejects access without reloading it.
+ *       Releasing the remaining anchor then fully unloads both chunks; a later
+ *       explicit reload rebuilds the host and partner while preserving contents.</li>
  * </ul>
  */
 @GameTestHolder("gt6modern")
@@ -296,6 +297,9 @@ public class B04ExtenderBoundaryGameTests {
         });
 
         ChestBlockEntity[] oldPartnerBe = new ChestBlockEntity[1];
+        MachineBlockEntity[] oldHostBe = new MachineBlockEntity[1];
+        LevelChunk[] oldFirstChunk = new LevelChunk[1];
+        LevelChunk[] oldPartnerChunk = new LevelChunk[1];
         IItemHandler[] facadeHolder = new IItemHandler[1];
 
         try {
@@ -388,17 +392,28 @@ public class B04ExtenderBoundaryGameTests {
             }
 
             oldPartnerBe[0] = chestBlockEntity(level, partner);
+            oldHostBe[0] = extenderBe;
+            LevelChunk firstChunkNow = level.getChunkSource().getChunkNow(firstChunkX, firstChunkZ);
+            LevelChunk partnerChunkNow = level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ);
+            if (firstChunkNow == null || partnerChunkNow == null) {
+                throw new GameTestAssertException("setup chunks unexpectedly not loaded");
+            }
+            oldFirstChunk[0] = firstChunkNow;
+            oldPartnerChunk[0] = partnerChunkNow;
 
             // Remove the partner's own force ticket so the partner chunk can
-            // truly unload; the anchor two chunks west keeps the first half and
-            // its neighbours resident.
+            // stop being FULL-loaded; the anchor two chunks west keeps the
+            // first half and its neighbours resident.
             level.getChunkSource().save(true);
             level.setChunkForced(partnerChunkX, partnerChunkZ, false);
 
             helper.startSequence()
+                    // PHASE 1: partner FULL-loaded boundary is gone, but the
+                    // anchor's generation halo does not promise physical removal
+                    // of the old partner BE.
                     .thenWaitUntil(() -> {
                         if (level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ) != null) {
-                            throw new GameTestAssertException("partner chunk still loaded");
+                            throw new GameTestAssertException("partner chunk still FULL-loaded");
                         }
                         if (level.getChunkSource().getChunkNow(firstChunkX, firstChunkZ) == null) {
                             throw new GameTestAssertException("first-half chunk unexpectedly unloaded");
@@ -406,34 +421,38 @@ public class B04ExtenderBoundaryGameTests {
                     })
                     .thenExecute(() -> {
                         try {
-                            if (!oldPartnerBe[0].isRemoved()) {
-                                throw new GameTestAssertException("old partner BE is not removed after unload");
-                            }
                             if (facadeHolder[0] == null) {
                                 throw new GameTestAssertException("facade missing");
                             }
+                            if (facadeHolder[0].getSlots() != 0) {
+                                throw new GameTestAssertException("facade exposed slots with partner not FULL-loaded");
+                            }
                             if (count(facadeHolder[0]) != 0) {
-                                throw new GameTestAssertException("facade exposed slots with partner absent");
+                                throw new GameTestAssertException("facade exposed items with partner not FULL-loaded");
                             }
                             ItemStack extracted = facadeHolder[0].extractItem(0, 1, false);
                             if (!extracted.isEmpty()) {
-                                throw new GameTestAssertException("facade extracted with partner absent: " + extracted);
+                                throw new GameTestAssertException("facade extracted with partner not FULL-loaded: " + extracted);
                             }
                             ItemStack rejected = facadeHolder[0].insertItem(0, named(ALPHA_NAME, 1), false);
                             if (rejected.getCount() != 1 || !ItemStack.isSameItemSameComponents(rejected, named(ALPHA_NAME, 1))) {
-                                throw new GameTestAssertException("facade accepted/partial insert with partner absent: " + rejected);
+                                throw new GameTestAssertException("facade accepted/partial insert with partner not FULL-loaded: " + rejected);
                             }
                         } catch (RuntimeException e) {
                             cleanup.run();
                             throw e;
                         }
                     })
-                    // At least 45 ticks of absence.
+                    // At least 45 ticks of absence: still FULL-absent, still no
+                    // facade exposure; physical removal is checked separately below.
                     .thenIdle(45)
                     .thenExecute(() -> {
                         try {
                             if (level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ) != null) {
                                 throw new GameTestAssertException("partner chunk reloaded during absence window");
+                            }
+                            if (level.getChunkSource().getChunkNow(firstChunkX, firstChunkZ) == null) {
+                                throw new GameTestAssertException("first-half chunk unexpectedly unloaded");
                             }
                             if (count(facadeHolder[0]) != 0) {
                                 throw new GameTestAssertException("facade exposed slots after absence window");
@@ -443,10 +462,40 @@ public class B04ExtenderBoundaryGameTests {
                             throw e;
                         }
                     })
+                    // PHASE 2 begins before any explicit reload: also drop the
+                    // anchor ticket so the whole fixture may truly unload, then
+                    // wait until both chunks are FULL-absent AND both old BEs
+                    // have been physically removed. Only getChunkNow and the
+                    // captured isRemoved are consulted during this wait.
                     .thenExecute(() -> {
                         try {
-                            // Explicit force reload; only now may we touch the partner.
+                            level.setChunkForced(anchorChunkX, firstChunkZ, false);
+                        } catch (RuntimeException e) {
+                            cleanup.run();
+                            throw e;
+                        }
+                    })
+                    .thenWaitUntil(() -> {
+                        if (level.getChunkSource().getChunkNow(firstChunkX, firstChunkZ) != null) {
+                            throw new GameTestAssertException("first-half chunk still FULL-loaded in phase 2");
+                        }
+                        if (level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ) != null) {
+                            throw new GameTestAssertException("partner chunk still FULL-loaded in phase 2");
+                        }
+                        if (!oldHostBe[0].isRemoved()) {
+                            throw new GameTestAssertException("old host BE not physically removed yet");
+                        }
+                        if (!oldPartnerBe[0].isRemoved()) {
+                            throw new GameTestAssertException("old partner BE not physically removed yet");
+                        }
+                    })
+                    .thenExecute(() -> {
+                        try {
+                            // Explicit force reload; only now may we touch the
+                            // fixture positions again.
+                            level.setChunkForced(anchorChunkX, firstChunkZ, true);
                             level.setChunkForced(partnerChunkX, partnerChunkZ, true);
+                            level.getChunk(firstChunkX, firstChunkZ);
                             level.getChunk(partnerChunkX, partnerChunkZ);
                         } catch (RuntimeException e) {
                             cleanup.run();
@@ -454,19 +503,38 @@ public class B04ExtenderBoundaryGameTests {
                         }
                     })
                     .thenWaitUntil(() -> {
-                        var chunkNow = level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ);
-                        if (chunkNow == null) {
+                        LevelChunk firstNow = level.getChunkSource().getChunkNow(firstChunkX, firstChunkZ);
+                        LevelChunk partnerNow = level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ);
+                        if (firstNow == null) {
+                            throw new GameTestAssertException("first-half chunk not reloaded yet");
+                        }
+                        if (partnerNow == null) {
                             throw new GameTestAssertException("partner chunk not reloaded yet");
                         }
-                        if (!(chunkNow.getBlockEntities().get(partner) instanceof ChestBlockEntity)) {
+                        if (!(firstNow.getBlockEntities().get(extenderPos) instanceof MachineBlockEntity)) {
+                            throw new GameTestAssertException("host MachineBlockEntity not rebuilt yet");
+                        }
+                        if (!(partnerNow.getBlockEntities().get(partner) instanceof ChestBlockEntity)) {
                             throw new GameTestAssertException("partner chest BE not rebuilt yet");
                         }
                     })
                     .thenExecute(() -> {
                         try {
-                            var chunkNow = level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ);
-                            ChestBlockEntity fresh = chestBlockEntityFromChunk(chunkNow, partner);
-                            if (fresh == oldPartnerBe[0]) {
+                            LevelChunk firstNow = level.getChunkSource().getChunkNow(firstChunkX, firstChunkZ);
+                            LevelChunk partnerNow = level.getChunkSource().getChunkNow(partnerChunkX, partnerChunkZ);
+                            if (firstNow == oldFirstChunk[0]) {
+                                throw new GameTestAssertException("first-half chunk identity retained after reload");
+                            }
+                            if (partnerNow == oldPartnerChunk[0]) {
+                                throw new GameTestAssertException("partner chunk identity retained after reload");
+                            }
+
+                            MachineBlockEntity freshHost = (MachineBlockEntity) firstNow.getBlockEntities().get(extenderPos);
+                            ChestBlockEntity freshPartner = chestBlockEntityFromChunk(partnerNow, partner);
+                            if (freshHost == oldHostBe[0]) {
+                                throw new GameTestAssertException("host BE identity retained after reload");
+                            }
+                            if (freshPartner == oldPartnerBe[0]) {
                                 throw new GameTestAssertException("partner BE identity retained after reload");
                             }
 
@@ -474,13 +542,36 @@ public class B04ExtenderBoundaryGameTests {
                             Container chestPartnerNow = chestContainer(level, partner);
 
                             if (physicalCount(chestFirstNow, ALPHA_NAME) != 9) {
-                                throw new GameTestAssertException("first physical inventory lost alpha across partner unload");
+                                throw new GameTestAssertException("first physical inventory lost alpha across unload");
                             }
                             if (physicalCount(chestPartnerNow, BETA_NAME) != 4) {
-                                throw new GameTestAssertException("partner physical inventory lost beta across partner unload");
+                                throw new GameTestAssertException("partner physical inventory lost beta across unload");
                             }
-                            if (count(facadeHolder[0]) != 13) {
-                                throw new GameTestAssertException("facade did not recover after partner reload");
+
+                            // The old held facade belongs to the destroyed old
+                            // host BE, so it must remain rejected forever.
+                            if (facadeHolder[0].getSlots() != 0) {
+                                throw new GameTestAssertException("old facade exposed slots after reload");
+                            }
+                            if (count(facadeHolder[0]) != 0) {
+                                throw new GameTestAssertException("old facade exposed items after reload");
+                            }
+                            ItemStack oldExtracted = facadeHolder[0].extractItem(0, 1, false);
+                            if (!oldExtracted.isEmpty()) {
+                                throw new GameTestAssertException("old facade extracted after reload: " + oldExtracted);
+                            }
+
+                            // The freshly rebuilt host must expose the double
+                            // chest again.
+                            IItemHandler freshFacade = freshHost.itemHandler(Direction.SOUTH);
+                            if (freshFacade == null) {
+                                throw new GameTestAssertException("fresh facade resolved null for double chest");
+                            }
+                            if (freshFacade.getSlots() != 54) {
+                                throw new GameTestAssertException("fresh facade must expose 54 slots");
+                            }
+                            if (count(freshFacade) != 13) {
+                                throw new GameTestAssertException("fresh facade must see 13 items after reload");
                             }
                         } catch (RuntimeException e) {
                             cleanup.run();

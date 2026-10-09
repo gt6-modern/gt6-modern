@@ -252,12 +252,14 @@ public final class B04ExtenderGameTests {
         require(count(side, Items.STONE) == 7 && count(side, Items.IRON_INGOT) == 0,
             "non-front access must relay to the north/stone chest");
         // null access through the real level capability (not extender().items(null))
-        // resolves to the front side (south chest) -> IRON x11
+        // resolves to the physical front (north chest) -> STONE x7.
+        // Pinned MultiTileEntityExtender.getExtenderTargetSide: only access == front
+        // maps to second; null/invalid is a non-front access and maps to front.
         IItemHandler nullAccess = helper.getLevel().getCapability(
             Capabilities.ItemHandler.BLOCK, helper.absolutePos(EXTENDER), null);
         require(nullAccess != null, "null access must resolve to the front side, not reject");
-        require(count(nullAccess, Items.IRON_INGOT) == 11 && count(nullAccess, Items.STONE) == 0,
-            "null access must resolve to the front (south/iron) chest");
+        require(count(nullAccess, Items.STONE) == 7 && count(nullAccess, Items.IRON_INGOT) == 0,
+            "null access must resolve to the front (north/stone) chest");
         helper.succeed();
     }
 
