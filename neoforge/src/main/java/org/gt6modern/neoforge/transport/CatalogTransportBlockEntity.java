@@ -40,6 +40,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
     private static final String ITEM_PIPE_DATA = "gt6modern_catalog_item_pipe";
     private static final String ITEM_PIPE_SIDES = "gt6modern_catalog_item_sides";
+    private static final String FLUID_PIPE_DATA = "gt6modern_catalog_fluid_pipe";
     private static final String DISABLED_INPUTS = "disabled_inputs";
     private static final String DISABLED_OUTPUTS = "disabled_outputs";
 
@@ -50,7 +51,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         Gt6Attachments.REGISTRY, this::attachmentChanged
     );
     private final CatalogItemPipeRuntime itemPipe;
+    private final CatalogFluidPipeRuntime fluidPipe;
     private final CatalogEnergyWireRuntime energyWire;
+    private final CatalogLaserWireRuntime laserWire;
 
     public CatalogTransportBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.CATALOG_TRANSPORT.get(), pos, state);
@@ -67,8 +70,16 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                 definition, attachments, this::setChanged, this::isRemoved
             )
             : null;
+        fluidPipe = definition.kind() == TransportKind.FLUID_PIPE
+            ? new CatalogFluidPipeRuntime(
+                definition, attachments, this::setChanged, this::isRemoved
+            )
+            : null;
         energyWire = CatalogEnergyWireRuntime.supports(definition.kind())
             ? new CatalogEnergyWireRuntime(this)
+            : null;
+        laserWire = definition.kind() == TransportKind.LASER_WIRE
+            ? new CatalogLaserWireRuntime(this)
             : null;
     }
 
@@ -83,10 +94,20 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     CatalogItemPipeRuntime itemPipeRuntime() { return itemPipe; }
 
+    public net.neoforged.neoforge.fluids.capability.IFluidHandler fluidHandler(Direction side) {
+        return fluidPipe == null ? null : fluidPipe.fluidHandler(side);
+    }
+
+    CatalogFluidPipeRuntime fluidPipeRuntime() { return fluidPipe; }
+
     public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
 
+    public CatalogLaserWireRuntime laserRuntime() { return laserWire; }
+
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
-        return energyWire == null ? null : energyWire.handler(side);
+        if (energyWire != null) return energyWire.handler(side);
+        if (laserWire != null) return laserWire.handler(side);
+        return null;
     }
 
     @Override
@@ -142,8 +163,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         if (entity.energyWire != null) {
             entity.energyWire.tickServer(level);
         }
+        if (entity.laserWire != null) {
+            entity.laserWire.tickServer(level);
+        }
         if (entity.itemPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
             entity.itemPipe.tickServer(server, entity);
+        }
+        if (entity.fluidPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
+            entity.fluidPipe.tickServer(server, entity);
         }
     }
 
@@ -263,6 +290,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         if (itemPipe != null) {
             tag.put(ITEM_PIPE_DATA, itemPipe.save(registries));
         }
+        if (fluidPipe != null) {
+            tag.put(FLUID_PIPE_DATA, fluidPipe.save(registries));
+        }
     }
 
     @Override
@@ -292,6 +322,13 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                     "Item pipe data must be a compound tag");
             }
             itemPipe.load(tag.getCompound(ITEM_PIPE_DATA), registries);
+        }
+        if (fluidPipe != null && tag.contains(FLUID_PIPE_DATA)) {
+            if (!tag.contains(FLUID_PIPE_DATA, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException(
+                    "Fluid pipe data must be a compound tag");
+            }
+            fluidPipe.load(tag.getCompound(FLUID_PIPE_DATA), registries);
         }
         applyAttachmentVisuals(tag);
     }

@@ -177,6 +177,13 @@ public final class EnergyConverterBlockEntity extends CoveredEnergyBlockEntity {
         return storage;
     }
 
+    public boolean emitsEnergyTo(EnergyTypeId type, Direction side) {
+        return side != null
+            && params.outType().equals(type)
+            && side == getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)
+            && connectionAllowed(side);
+    }
+
     public long totalEmittedUnits() {
         return totalEmittedUnits;
     }

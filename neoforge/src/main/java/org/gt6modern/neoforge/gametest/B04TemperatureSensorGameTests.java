@@ -78,7 +78,9 @@ public class B04TemperatureSensorGameTests {
         require(onLava.max() == 0.0f, "lava max " + onLava.max());
 
         helper.setBlock(TARGET.north(), Blocks.AIR);
+        helper.setBlock(TARGET, Blocks.NETHERRACK);
         helper.setBlock(TARGET.above(), Blocks.FIRE);
+        require(helper.getBlockState(TARGET.above()).is(Blocks.FIRE), "fire did not place above target");
         SensorReading aboveFire = sample(helper, SENSOR);
         require(Math.abs(aboveFire.value() - 473.0f) <= 0.01f, "above fire value " + aboveFire.value());
         helper.succeed();

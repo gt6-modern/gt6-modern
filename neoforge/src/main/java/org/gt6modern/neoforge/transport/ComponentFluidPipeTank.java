@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.transport;
 
 import java.util.Objects;
+import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -290,15 +291,36 @@ final class ComponentFluidPipeTank implements IFluidHandler {
     // ---- transfer session ----
 
     TransferSession openTransfer() {
+        return openTransfer(() -> true);
+    }
+
+    TransferSession openTransfer(BooleanSupplier drainAllowed) {
         if (activeSession != null) {
             throw new IllegalStateException("Transfer session already active");
         }
-        TransferSession session = new TransferSession();
+        TransferSession session = new TransferSession(drainAllowed);
         activeSession = session;
         return session;
     }
 
-    final class TransferSession implements IFluidHandler, AutoCloseable {
+    final class TransferSession implements IFluidHandler, org.gt6modern.neoforge.machine.FluidTapTransactionalSource {
+
+        private final BooleanSupplier drainAllowed;
+
+        private TransferSession(BooleanSupplier drainAllowed) {
+            this.drainAllowed = Objects.requireNonNull(drainAllowed, "drainAllowed");
+        }
+
+        @Override
+        public void restoreExactly(FluidStack stack) {
+            int n = fill(stack, FluidAction.EXECUTE);
+            if (n != stack.getAmount()) {
+                throw new IllegalStateException(
+                    "Fluid tap rollback could not restore exact amount: expected "
+                        + stack.getAmount() + " but filled " + n
+                );
+            }
+        }
         private boolean open = true;
         private FluidStack outstandingIdentity = FluidStack.EMPTY;
         private long outstandingAmount = 0L;
@@ -361,6 +383,9 @@ final class ComponentFluidPipeTank implements IFluidHandler {
             if (!isActive() || resource.isEmpty()) {
                 return FluidStack.EMPTY;
             }
+            if (!drainAllowed.getAsBoolean()) {
+                return FluidStack.EMPTY;
+            }
             FluidStack drained = internalDrain(resource, resource.getAmount(), action);
             if (!drained.isEmpty() && !action.simulate()) {
                 trackOutstanding(drained, resource);
@@ -371,6 +396,9 @@ final class ComponentFluidPipeTank implements IFluidHandler {
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             if (!isActive() || maxDrain <= 0 || identity.isEmpty()) {
+                return FluidStack.EMPTY;
+            }
+            if (!drainAllowed.getAsBoolean()) {
                 return FluidStack.EMPTY;
             }
             FluidStack drained = internalDrain(identity, maxDrain, action);

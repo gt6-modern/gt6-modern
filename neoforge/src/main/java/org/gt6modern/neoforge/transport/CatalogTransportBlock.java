@@ -151,6 +151,11 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
                         level, pos.getX(), pos.getY(), pos.getZ(), stack);
                 }
             }
+            CatalogFluidPipeRuntime fluidRuntime = transport.fluidPipeRuntime();
+            if (fluidRuntime != null
+                && level instanceof net.minecraft.server.level.ServerLevel server) {
+                fluidRuntime.flushOnRemoval(server, transport);
+            }
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
@@ -207,12 +212,28 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
                         && allowsConnection(neighbor, opposite)
                         && CatalogEnergyWireRuntime.connectsTo(level, pos, side);
                 } else if (!(neighbor instanceof TransportNodeHost)
+                        && self instanceof CatalogTransportBlockEntity catalog
+                        && catalog.laserRuntime() != null) {
+                    connected = allowsConnection(self, side)
+                            && allowsConnection(neighbor, opposite)
+                            && CatalogLaserWireRuntime.connectsTo(level, pos, side);
+                } else if (!(neighbor instanceof TransportNodeHost)
                     && self instanceof CatalogTransportBlockEntity catalog
                     && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.ITEM_PIPE) {
                     boolean endpoint = allowsItemEndpoint(self, side)
                         && allowsItemEndpoint(neighbor, opposite);
                     connected = endpoint
                         && CatalogItemPipeRuntime.loadedItemEndpoint(level, neighborPos, opposite) != null;
+                } else if (!(neighbor instanceof TransportNodeHost)
+                    && self instanceof CatalogTransportBlockEntity catalog
+                    && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.FLUID_PIPE) {
+                    boolean endpoint = allowsConnection(self, side)
+                        && allowsConnection(neighbor, opposite);
+                    boolean cauldron = neighborChunk.getBlockState(neighborPos).is(net.minecraft.world.level.block.Blocks.CAULDRON)
+                        || neighborChunk.getBlockState(neighborPos).is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON);
+                    endpoint = endpoint && (!cauldron || catalog.definition().capacity() >= 334);
+                    connected = endpoint
+                        && CatalogFluidPipeRuntime.loadedFluidEndpoint(level, neighborPos, opposite) != null;
                 }
             }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);

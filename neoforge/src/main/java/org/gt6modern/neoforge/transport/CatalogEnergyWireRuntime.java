@@ -131,6 +131,8 @@ public final class CatalogEnergyWireRuntime {
             return runtime.owner.canConnectTransport(side, next.owner)
                 && next.owner.canConnectTransport(intoTarget, runtime.owner);
         }
+        BlockEntity targetEntity = loadedBlockEntity(level, target);
+        if (targetEntity instanceof org.gt6modern.neoforge.machine.EnergyConverterBlockEntity converter && intoTarget == converter.getBlockState().getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.FACING)) return converter.emitsEnergyTo(StarterEnergyTypes.ELECTRICITY, intoTarget);
         return loadedEnergyEndpoint(level, target, intoTarget) != null;
     }
 

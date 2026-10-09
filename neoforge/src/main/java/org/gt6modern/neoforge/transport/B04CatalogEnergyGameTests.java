@@ -150,6 +150,7 @@ public static void simulateThenCommitSixFaces(GameTestHelper helper) {
 public static void overloadAcceptedPacketsBurnWire(GameTestHelper helper) {
     net.minecraft.core.BlockPos center = new net.minecraft.core.BlockPos(3, 3, 3);
     net.minecraft.core.BlockPos sinkPos = center.east();
+    helper.setBlock(center.below(), net.minecraft.world.level.block.Blocks.NETHERRACK);
     helper.setBlock(center, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
         net.minecraft.resources.ResourceLocation.parse("gt6modern:transport/electric_cable/28066"))
         .defaultBlockState());

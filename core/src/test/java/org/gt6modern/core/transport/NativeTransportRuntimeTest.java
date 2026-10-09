@@ -20,7 +20,8 @@ class NativeTransportRuntimeTest {
             assertEquals(
                 entry.kind() == TransportKind.ROTATIONAL_AXLE
                     || entry.kind() == TransportKind.ELECTRIC_WIRE
-                    || entry.kind() == TransportKind.ELECTRIC_CABLE,
+                    || entry.kind() == TransportKind.ELECTRIC_CABLE
+                    || entry.kind() == TransportKind.LASER_WIRE,
                 NativeTransportRuntime.energyFamily(entry.kind()).isPresent()
             );
         });
@@ -71,5 +72,35 @@ class NativeTransportRuntimeTest {
         assertThrows(IllegalStateException.class, () -> wood.transferEnergy(
             new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false
         ));
+    }
+    @Test
+    void laserAdapterPreservesPacketWithoutLoss() {
+        CompleteTransportCatalog catalog = CompleteTransportCatalog.loadDefault();
+        NativeTransportRuntime runtime = new NativeTransportRuntime(
+                catalog.byLegacyId(24_900).orElseThrow());
+
+        assertEquals(java.util.Optional.of(StarterEnergyTypes.LIGHT),
+                NativeTransportRuntime.energyFamily(TransportKind.LASER_WIRE));
+
+        EnergyPacket offer = new EnergyPacket(StarterEnergyTypes.LIGHT, -16, 3);
+
+        var sim = runtime.transferEnergy(offer, true);
+        assertEquals(3, sim.transferredPackets());
+        assertEquals(java.util.Optional.of(new EnergyPacket(StarterEnergyTypes.LIGHT, -16, 3)), sim.output());
+        assertFalse(sim.overloaded());
+        assertEquals(0, sim.packetsThisTick());
+
+        var real = runtime.transferEnergy(offer, false);
+        assertEquals(3, real.transferredPackets());
+        assertEquals(3, real.packetsThisTick());
+
+        var wrong = runtime.transferEnergy(
+                new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 3, 3), false);
+        assertEquals(0, wrong.transferredPackets());
+        assertEquals(java.util.Optional.empty(), wrong.output());
+        assertEquals(3, wrong.packetsThisTick());
+
+        runtime.beginTick();
+        assertEquals(0, runtime.transferEnergy(offer, true).packetsThisTick());
     }
 }

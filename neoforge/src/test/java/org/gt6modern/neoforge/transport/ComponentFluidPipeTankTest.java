@@ -258,6 +258,70 @@ final class ComponentFluidPipeTankTest {
         assertNotNull(second);
         second.close();
     }
+    @Test
+    void finalSimulationGateClosurePreventsExecuteDrain() {
+        boolean[] gate = {true};
+        ComponentFluidPipeTank source = tank(1000);
+        source.fill(water("water", 500), FluidAction.EXECUTE);
+
+        FluidTank target = new FluidTank(1000) {
+            @Override
+            public int fill(FluidStack resource, FluidAction action) {
+                if (action.simulate()) {
+                    gate[0] = false;
+                    return resource.getAmount();
+                }
+                return super.fill(resource, action);
+            }
+        };
+
+        ComponentFluidPipeTank.TransferSession session = source.openTransfer(() -> gate[0]);
+
+        assertEquals(0, TransactionalFluidTransfer.move(session, target, 300));
+        assertEquals(0, target.getFluidAmount());
+
+        assertEquals(500, source.storedAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(source.getFluidInTank(0),
+            water("water", 500)));
+
+        session.close();
+        assertFalse(session.isActive());
+        assertEquals(1, source.fill(water("water", 1), FluidAction.EXECUTE));
+    }
+
+    @Test
+    void executeGateClosureStillRestoresShortfall() {
+        ComponentFluidPipeTank source = tank(1000);
+        source.fill(water("water", 500), FluidAction.EXECUTE);
+        boolean[] gate = {true};
+
+        FluidTank target = new FluidTank(1000) {
+            @Override
+            public int fill(FluidStack resource, FluidAction action) {
+                if (action.simulate()) {
+                    return resource.getAmount();
+                }
+                gate[0] = false;
+                return super.fill(
+                    resource.copyWithAmount(Math.min(100, resource.getAmount())),
+                    action);
+            }
+        };
+
+        ComponentFluidPipeTank.TransferSession session = source.openTransfer(() -> gate[0]);
+
+        assertEquals(100, TransactionalFluidTransfer.move(session, target, 300));
+
+        assertEquals(400, source.storedAmount());
+        assertEquals(100, target.getFluidAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(source.getFluidInTank(0),
+            water("water", 400)));
+        assertTrue(FluidStack.isSameFluidSameComponents(target.getFluid(),
+            water("water", 100)));
+
+        session.close();
+        assertFalse(session.isActive());
+        assertEquals(1, source.fill(water("water", 1), FluidAction.EXECUTE));
+    }
+
 }
-
-

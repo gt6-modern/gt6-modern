@@ -38,18 +38,32 @@ public final class FluidPipeTransferController {
             long stored = 0;
             long targetCapacity = accepted;
             if (candidate.pipe()) {
-                FluidStack targetStack = handler.getFluidInTank(0);
-                if (!targetStack.isEmpty() && !FluidStack.isSameFluidSameComponents(
-                    sourceStack,
-                    targetStack
-                )) {
+                int matchedTank = -1;
+                int emptyTank = -1;
+                for (int tank = 0; tank < handler.getTanks(); tank++) {
+                    FluidStack targetStack = handler.getFluidInTank(tank);
+                    if (targetStack.isEmpty()) {
+                        if (emptyTank < 0 && handler.getTankCapacity(tank) > 0) {
+                            emptyTank = tank;
+                        }
+                    } else if (FluidStack.isSameFluidSameComponents(
+                        sourceStack,
+                        targetStack
+                    ) && targetStack.getAmount() < handler.getTankCapacity(tank)) {
+                        matchedTank = tank;
+                        break;
+                    }
+                }
+                int selectedTank = matchedTank >= 0 ? matchedTank : emptyTank;
+                if (selectedTank < 0) {
                     continue;
                 }
+                FluidStack targetStack = handler.getFluidInTank(selectedTank);
                 stored = targetStack.getAmount();
                 if (stored >= sourceStack.getAmount()) {
                     continue;
                 }
-                targetCapacity = handler.getTankCapacity(0);
+                targetCapacity = handler.getTankCapacity(selectedTank);
             }
             int index = eligible.size();
             eligible.add(candidate);
