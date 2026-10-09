@@ -451,13 +451,45 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         }
     }
 
+    @Override
+    public void setChanged() {
+        CatalogRedstoneRuntime redstone = this.redstoneWire;
+        if (redstone == null) {
+            super.setChanged();
+            return;
+        }
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        net.minecraft.world.level.chunk.LevelChunk chunk = CatalogItemPipeRuntime.loadedChunk(level, getBlockPos());
+        if (chunk == null) {
+            return;
+        }
+        if (chunk.getBlockEntities().get(getBlockPos()) != this) {
+            return;
+        }
+        if (isRemoved()) {
+            return;
+        }
+        chunk.setUnsaved(true);
+    }
+
     private void attachmentChanged() {
-        setChanged();
-        if (level == null || level.isClientSide) return;
+        CatalogRedstoneRuntime redstone = this.redstoneWire;
+        if (redstone != null) {
+            redstone.markDirty();
+        } else {
+            setChanged();
+        }
+        if (level == null || level.isClientSide) {
+            return;
+        }
         CatalogTransportBlock.refreshConnections(level, getBlockPos(), getBlockState());
         BlockState state = getBlockState();
         level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
-        level.updateNeighborsAt(getBlockPos(), state.getBlock());
+        if (redstone == null) {
+            level.updateNeighborsAt(getBlockPos(), state.getBlock());
+        }
     }
 
     private static TransportFamilyId family(TransportKind kind) {

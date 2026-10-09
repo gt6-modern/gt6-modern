@@ -39,6 +39,8 @@ public class CatalogRedstoneRuntime {
     private int receivedSide = -1;
     private int mode = 0;
     private boolean dirty = true;
+    private boolean notificationsRequested;
+    private int pendingDustFaces;
     private Probe lastProbe = null;
 
     public CatalogRedstoneRuntime(CatalogTransportBlockEntity owner) {
@@ -82,12 +84,12 @@ public class CatalogRedstoneRuntime {
             return;
         }
         this.mode = mode;
-        this.dirty = true;
-        this.owner.setChanged();
+        markDirty();
     }
 
     public void markDirty() {
         this.dirty = true;
+        this.notificationsRequested = true;
         this.owner.setChanged();
     }
 
@@ -125,6 +127,7 @@ public class CatalogRedstoneRuntime {
         if (this.dirty || this.lastProbe == null || !this.lastProbe.same(now)) {
             rebuild(level, now);
         }
+        retryPendingDust(level);
     }
 
     // ------------------------------------------------------------------
@@ -260,11 +263,13 @@ public class CatalogRedstoneRuntime {
             CatalogRedstoneRuntime runtime = runtimes.get(i);
             Probe probe = probes.get(i);
             RedstoneWireLogic.Result result = results.get(i);
-            boolean changedFlag = runtime.raw != result.value() || runtime.receivedSide != result.receivedSide();
+            boolean changedFlag = runtime.notificationsRequested
+                    || runtime.raw != result.value() || runtime.receivedSide != result.receivedSide();
             runtime.raw = result.value();
             runtime.receivedSide = result.receivedSide();
             runtime.lastProbe = probe;
             runtime.dirty = false;
+            runtime.notificationsRequested = false;
             if (changedFlag) {
                 changed.add(runtime);
             }
@@ -277,7 +282,7 @@ public class CatalogRedstoneRuntime {
             BlockPos pos = owner.getBlockPos();
             BlockState state = owner.getBlockState();
             level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
-            notifyLoadedNeighbours(level, pos, state);
+            runtime.pendingDustFaces = notifyLoadedNeighbours(level, pos, state, runtime.pendingDustFaces);
             if (owner.definition().legacyId() == 27500) {
                 level.getChunkSource().getLightEngine().checkBlock(pos);
             }
@@ -295,9 +300,9 @@ public class CatalogRedstoneRuntime {
      * 等第三方回调仍在真实 {@code Level} 上执行，这些回调可能进行自身查找、加载或其他副作用，
      * 因此本方法不保证任意第三方回调不会加载区块。
      */
-    private static void notifyLoadedNeighbours(net.minecraft.world.level.Level level,
+    private static int notifyLoadedNeighbours(net.minecraft.world.level.Level level,
                                                net.minecraft.core.BlockPos sourcePos,
-                                               net.minecraft.world.level.block.state.BlockState sourceState) {
+                                               net.minecraft.world.level.block.state.BlockState sourceState, int pendingDustFaces) {
         net.minecraft.server.level.ServerLevel serverLevel =
                 level instanceof net.minecraft.server.level.ServerLevel sl ? sl : null;
         if (serverLevel != null) {
@@ -309,17 +314,20 @@ public class CatalogRedstoneRuntime {
                     false);
         }
 
-        net.minecraft.core.BlockPos.MutableBlockPos cursor = new net.minecraft.core.BlockPos.MutableBlockPos();
-        for (net.minecraft.core.Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
-            cursor.setWithOffset(sourcePos, direction);
-            net.minecraft.world.level.chunk.LevelChunk chunk =
-                    CatalogItemPipeRuntime.loadedChunk(level, cursor);
-            if (chunk == null) {
+        for (Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
+            BlockPos target = sourcePos.relative(direction);
+            int bit = 1 << direction.ordinal();
+            net.minecraft.world.level.chunk.LevelChunk loadedChunk = CatalogItemPipeRuntime.loadedChunk(level, target);
+            if (loadedChunk == null) {
                 continue;
             }
-            net.minecraft.core.BlockPos neighbourPos = cursor.immutable();
-            net.minecraft.world.level.block.state.BlockState neighbourState = chunk.getBlockState(neighbourPos);
-            level.neighborChanged(neighbourState, neighbourPos, sourceState.getBlock(), sourcePos, false);
+            BlockState targetState = loadedChunk.getBlockState(target);
+            if (targetState.is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE) && !vanillaDustDependenciesLoaded(level, target)) {
+                pendingDustFaces |= bit;
+                continue;
+            }
+            pendingDustFaces &= ~bit;
+            level.neighborChanged(targetState, target, sourceState.getBlock(), sourcePos, false);
         }
 
         net.minecraft.world.level.block.Block sourceBlock = sourceState.getBlock();
@@ -349,6 +357,104 @@ public class CatalogRedstoneRuntime {
                 level.neighborChanged(secondState, secondPos, sourceBlock, sourcePos, false);
             }
         }
+        return pendingDustFaces;
+    }
+
+
+    private void retryPendingDust(Level level) {
+        if (this.pendingDustFaces == 0) {
+            return;
+        }
+        for (Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
+            int bit = 1 << direction.ordinal();
+            if ((this.pendingDustFaces & bit) == 0) {
+                continue;
+            }
+            BlockPos target = owner.getBlockPos().relative(direction);
+            net.minecraft.world.level.chunk.LevelChunk loadedChunk = CatalogItemPipeRuntime.loadedChunk(level, target);
+            if (loadedChunk == null) {
+                continue;
+            }
+            BlockState targetState = loadedChunk.getBlockState(target);
+            if (!targetState.is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
+                this.pendingDustFaces &= ~bit;
+                continue;
+            }
+            if (!vanillaDustDependenciesLoaded(level, target)) {
+                continue;
+            }
+            this.pendingDustFaces &= ~bit;
+            level.neighborChanged(targetState, target, owner.getBlockState().getBlock(), owner.getBlockPos(), false);
+        }
+    }
+
+    /**
+     * Read-only prerequisite check performed before deferring invocation of the original
+     * vanilla redstone-dust callback.
+     *
+     * <p>The vanilla dust update path is a conservative local closure: an initial dust
+     * cell can cause neighbouring (and stepped/diagonal neighbouring) dust cells to be
+     * notified, and those may recursively notify further actual dust cells. This helper
+     * walks the iterative closure of <em>actual</em> vanilla {@link net.minecraft.world.level.block.Blocks#REDSTONE_WIRE}
+     * cells reachable within Manhattan distance 2 of each preceding actual dust cell,
+     * verifying that every dependency position is resident in a currently loaded chunk
+     * (via {@code CatalogItemPipeRuntime.loadedChunk}). It never computes or substitutes
+     * power values; it only guarantees that the existing callback can be invoked against
+     * loaded state.
+     *
+     * <p>Cells that hold something other than vanilla redstone wire are treated as
+     * outside this guarantee: arbitrary third-party blocks may implement their own,
+     * unbounded callback behaviour, which this conservative loaded-closure check does
+     * not model.
+     *
+     * @param level     the level to query, read-only
+     * @param firstDust the initial dust position whose deferred callback is being guarded
+     * @return {@code false} if any examined dependency position lies in an unloaded
+     *         chunk; {@code true} otherwise (including when {@code firstDust} does not
+     *         actually hold vanilla redstone wire, in which case the caller handles the
+     *         changed target)
+     */
+    private static boolean vanillaDustDependenciesLoaded(Level level, BlockPos firstDust) {
+        net.minecraft.world.level.chunk.LevelChunk firstChunk =
+                CatalogItemPipeRuntime.loadedChunk(level, firstDust);
+        if (firstChunk == null) {
+            return false;
+        }
+        if (!firstChunk.getBlockState(firstDust).is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
+            return true;
+        }
+
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        java.util.HashSet<BlockPos> visited = new java.util.HashSet<>();
+        BlockPos firstImmutable = firstDust.immutable();
+        queue.addLast(firstImmutable);
+        visited.add(firstImmutable);
+
+        while (!queue.isEmpty()) {
+            BlockPos current = queue.pollFirst();
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dy = -2; dy <= 2; dy++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 2) {
+                            continue;
+                        }
+                        BlockPos dependency = current.offset(dx, dy, dz).immutable();
+                        net.minecraft.world.level.chunk.LevelChunk chunk =
+                                CatalogItemPipeRuntime.loadedChunk(level, dependency);
+                        if (chunk == null) {
+                            return false;
+                        }
+                        if (!chunk.getBlockState(dependency).is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
+                            continue;
+                        }
+                        if (visited.add(dependency)) {
+                            queue.addLast(dependency);
+                        }
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     public Probe probe(Level level) {
