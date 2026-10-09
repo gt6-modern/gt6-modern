@@ -24,7 +24,7 @@ public final class ToolMixingBowlRainDisplayGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final BlockPos RELATIVE = new BlockPos(3, 1, 3);
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 650)
+    @GameTest(template = TEMPLATE, timeoutTicks = 650, skyAccess = true)
     public void mixingBowlOpenWarmRainAddsSourceScaledWaterOnItsSixHundredTickPhase(GameTestHelper helper) {
         ToolMixingBowlBlockEntity bowl = place(helper);
         helper.getLevel().setWeatherParameters(0, 1000, true, false);

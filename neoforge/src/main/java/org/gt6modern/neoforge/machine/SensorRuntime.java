@@ -50,8 +50,9 @@ import org.gt6modern.core.machine.sensor.TpsMeasurementWindow;
  * server-post phase. The normal tick therefore never manufactures a
  * source-derived TPS reading.</p>
  *
- * <p>The connection side is the block's horizontal facing in this slice;
- * legacy wrench re-routing of the second facing is deferred.</p>
+ * <p>The connection side is supplied by the shell as the sensor input facing;
+ * the legacy wrench re-routing of both facings is handled by the panel
+ * interactions layer, not by this runtime.</p>
  */
 final class SensorRuntime {
     private final SensorMeasurementKind kind;
@@ -192,6 +193,17 @@ final class SensorRuntime {
      */
     void load(SensorMode mode, int setPoint) {
         state = new SensorState(mode, setPoint);
+        lastReading = null;
+    }
+
+    /**
+     * Restores the full persisted sensor snapshot (ring, readings, hex flag).
+     * The ephemeral reading is cleared. The TPS window is intentionally NOT
+     * reset here; a fresh block entity constructs a fresh window in the
+     * constructor.
+     */
+    void load(SensorState.Snapshot snapshot) {
+        state = SensorState.restore(snapshot);
         lastReading = null;
     }
 }

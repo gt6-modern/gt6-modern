@@ -129,6 +129,11 @@ public class MachineBlock extends BaseEntityBlock {
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
         }
+        InteractionResult drawerLockerResult =
+            DrawerLockerInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        if (drawerLockerResult != InteractionResult.PASS) {
+            return drawerLockerResult;
+        }
         if (isChest()) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.canOpenChest(player)) {
@@ -161,11 +166,10 @@ public class MachineBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (isSensor()) {
-            if (!level.isClientSide && player.mayBuild()
-                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-                machine.cycleSensorModeByPlayer();
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+                return SensorPanelInteractions.useWithoutItem(level, pos, player, hitResult, machine);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.PASS;
         }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
@@ -207,7 +211,7 @@ public class MachineBlock extends BaseEntityBlock {
      */
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return isPortal() || isChest() || super.hasAnalogOutputSignal(state);
+        return isPortal() || isChest() || isDrawer() || isLocker() || super.hasAnalogOutputSignal(state);
     }
 
     @Override
@@ -215,6 +219,14 @@ public class MachineBlock extends BaseEntityBlock {
         if (isChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.chest() != null) {
             return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.chest());
+        }
+        if (isDrawer() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.drawer() != null) {
+            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.drawer());
+        }
+        if (isLocker() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.locker() != null) {
+            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.locker());
         }
         if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.portal() != null) {
@@ -259,6 +271,19 @@ public class MachineBlock extends BaseEntityBlock {
             SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
+        }
+        // B04: the sensor panel owns tool clicks (screwdriver/wrench/monkeywrench/softhammer).
+        if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            net.minecraft.world.ItemInteractionResult sensorResult =
+                SensorPanelInteractions.useItemOn(stack, level, pos, player, hit, machine);
+            if (sensorResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+                return sensorResult;
+            }
+        }
+        net.minecraft.world.ItemInteractionResult drawerLockerResult =
+            DrawerLockerInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (drawerLockerResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            return drawerLockerResult;
         }
         // P12-E08 S3: legacy onBlockActivated2 — any diamond activates the portal.
         if (isPortal() && !stack.isEmpty() && stack.is(net.minecraft.world.item.Items.DIAMOND)) {
@@ -341,6 +366,16 @@ public class MachineBlock extends BaseEntityBlock {
                     Block.popResource(level, pos, stack);
                 }
             }
+            if (machine.drawer() != null) {
+                for (ItemStack stack : machine.drawer().takeContentsForRemoval()) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
+            if (machine.locker() != null) {
+                for (ItemStack stack : machine.locker().takeContentsForRemoval()) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
             if (machine.survivalSteam() != null && machine.survivalSteam().box != null) {
                 var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);
                 Block.popResource(level, pos, items.getStackInSlot(0));
@@ -355,6 +390,14 @@ public class MachineBlock extends BaseEntityBlock {
 
     private boolean isChest() {
         return CatalogChestRuntime.handles(entry);
+    }
+
+    private boolean isDrawer() {
+        return CatalogDrawerRuntime.handles(entry);
+    }
+
+    private boolean isLocker() {
+        return CatalogLockerRuntime.handles(entry);
     }
 
     private boolean isPortal() {

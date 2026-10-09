@@ -233,7 +233,7 @@ class SensorPlatformIntegrationTest {
         assertTrue(machine.contains("sensor", Tag.TAG_COMPOUND),
                 "the sensor state must be persisted under the machine payload");
         CompoundTag sensorTag = machine.getCompound("sensor");
-        assertEquals(1, sensorTag.getInt("schema_version"), "sensor sub-tag schema is 1");
+        assertEquals(2, sensorTag.getInt("schema_version"), "sensor sub-tag schema is 2");
         assertEquals(SensorMode.GREATER.legacyByte(), sensorTag.getInt("mode"));
         assertEquals(1234, sensorTag.getInt("set_point"));
 
@@ -242,7 +242,7 @@ class SensorPlatformIntegrationTest {
         assertEquals(SensorMode.GREATER, restored.sensorState().mode());
         assertEquals(1234, restored.sensorState().setPoint());
         assertEquals(0, restored.sensorState().redstone(),
-                "the redstone level is re-derived from the next measurement, not trusted from disk");
+                "the redstone level is restored from disk but no measurement has run yet");
     }
 
     @Test

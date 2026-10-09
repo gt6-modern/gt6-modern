@@ -421,7 +421,7 @@ final class CatalogItemPipeRuntime {
         return serverLevel.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
     }
 
-    static IItemHandler loadedItemEndpoint(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos target,Direction side) {
+    public static IItemHandler loadedItemEndpoint(net.minecraft.world.level.Level level,net.minecraft.core.BlockPos target,Direction side) {
         net.minecraft.world.level.chunk.LevelChunk chunk = loadedChunk(level, target);
         if (chunk == null) {
             return null;

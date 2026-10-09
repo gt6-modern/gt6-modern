@@ -86,7 +86,7 @@ public final class SideAttachmentInteractions {
         if (behavior == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (!compatibleHost(behavior.id(), blockEntity)) {
+        if (!compatibleHost(behavior.id(), blockEntity) || !host.canInstallAttachment(side)) {
             if (!level.isClientSide) {
                 message(player, "message.gt6modern.cover.incompatible_host");
             }

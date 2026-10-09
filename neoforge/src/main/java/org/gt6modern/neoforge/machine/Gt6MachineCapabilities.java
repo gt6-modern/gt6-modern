@@ -36,7 +36,9 @@ public final class Gt6MachineCapabilities {
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM),
             (entity, side) -> entity instanceof MachineBlockEntity machine
-                && CatalogChestRuntime.handles(machine.entry())
+                && (CatalogChestRuntime.handles(machine.entry())
+                    || CatalogDrawerRuntime.handles(machine.entry())
+                    || CatalogLockerRuntime.handles(machine.entry()))
                 ? machine.itemHandler(side) : null
         );
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,

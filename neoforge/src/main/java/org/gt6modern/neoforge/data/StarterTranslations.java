@@ -40,6 +40,12 @@ public final class StarterTranslations {
         addFluidContainerTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
+        translations.put("gui.gt6modern.sensor.averaging", locale.equals(ZH_CN)
+            ? "平均窗口：%1$s 个采样" : "Average: %1$s samples");
+        translations.put("message.gt6modern.drawer.access_sided", locale.equals(ZH_CN)
+            ? "自动化访问：分面" : "Automation access: Sided");
+        translations.put("message.gt6modern.drawer.access_anywhere", locale.equals(ZH_CN)
+            ? "自动化访问：任意面" : "Automation access: Anywhere");
         addMoldTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(

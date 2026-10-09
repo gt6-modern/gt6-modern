@@ -78,6 +78,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** Ordinary Chest world-host runtime, or null for every non-chest machine. */
     private final CatalogChestRuntime chest;
     private final IItemHandler chestItems;
+    private final CatalogDrawerRuntime drawer;
+    private final CatalogLockerRuntime locker;
 
     /**
      * P12-E02 S2: the six-side attachment component. It uses the shared behavior registry so
@@ -131,7 +133,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || basicProcessing != null || bedrockDrill != null
+        return chest != null || drawer != null || locker != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null;
     }
@@ -177,6 +179,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private PortalRuntime portal;
     /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
     private SensorRuntime sensor;
+    /** B04: sensor panel front/input facings; null until explicitly set or legacy-migrated. */
+    private Direction sensorFront;
+    private Direction sensorInput;
+    /** B04: compact client-only visual snapshot received from the update tag; never authoritative. */
+    private SensorPanelCodec.Visual clientSensorVisual;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -219,6 +226,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.chest = CatalogChestRuntime.handles(entry)
             ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
         this.chestItems = chest == null ? null : createChestItemHandler();
+        this.drawer = CatalogDrawerRuntime.handles(entry)
+            ? new CatalogDrawerRuntime(this::setChanged, this::canUseStorage, this::facing, this::storageAutomationAllowed) : null;
+        this.locker = CatalogLockerRuntime.handles(entry)
+            ? new CatalogLockerRuntime(this::setChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
@@ -419,6 +430,44 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return chest;
     }
 
+    /** Catalog Drawer storage runtime, or null for every non-drawer machine. */
+    public CatalogDrawerRuntime drawer() {
+        return drawer;
+    }
+
+    /** Catalog Locker storage runtime, or null for every non-locker machine. */
+    public CatalogLockerRuntime locker() {
+        return locker;
+    }
+
+    @Override
+    public boolean canInstallAttachment(AttachmentSide side) {
+        return drawer == null || side != toAttachmentSide(facing());
+    }
+
+    public boolean canUseStorage(Player player) {
+        if (level == null || player == null) return false;
+        if (isRemoved() || chunkUnloaded) return false;
+        if (!(level instanceof ServerLevel serverLevel)) return false;
+        if (!(player.level() instanceof ServerLevel playerLevel) || playerLevel != serverLevel) return false;
+        if (player.isSpectator()) return false;
+        if (!player.mayBuild()) return false;
+        if (!level.mayInteract(player, getBlockPos())) return false;
+        var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
+        if (chunk == null || chunk.getBlockEntities().get(getBlockPos()) != this) return false;
+        double dx = player.getX() - (getBlockPos().getX() + 0.5);
+        double dy = player.getY() - (getBlockPos().getY() + 0.5);
+        double dz = player.getZ() - (getBlockPos().getZ() + 0.5);
+        return dx * dx + dy * dy + dz * dz <= 64.0;
+    }
+
+    private boolean storageAutomationAllowed() {
+        if (isRemoved() || chunkUnloaded) return false;
+        if (!(level instanceof ServerLevel serverLevel)) return false;
+        var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
+        return chunk != null && chunk.getBlockEntities().get(getBlockPos()) == this;
+    }
+
     public boolean chestStillValid(Player player) {
         if (chest == null || level == null || player == null) return false;
         if (level.isClientSide || isRemoved()) return false;
@@ -498,6 +547,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private IItemHandler rawItemHandler(Direction side) {
         if (chest != null) return chestItems;
+        if (drawer != null) return drawer.itemHandler(side);
+        if (locker != null) return locker.itemHandler();
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -698,7 +749,59 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
-    /** P12-E08 S2: exposed redstone level toward {@code side}; 0 on the connection side. */
+    /** B04: sensor panel front facing; falls back to the pre-panel sampling convention. */
+    public Direction sensorFrontFacing() {
+        if (getLevel() != null && getLevel().isClientSide && clientSensorVisual != null) {
+            return clientSensorVisual.front();
+        }
+        return sensorFront != null ? sensorFront : facing().getOpposite();
+    }
+
+    /** B04: sensor panel input facing; falls back to the pre-panel sampling convention. */
+    public Direction sensorInputFacing() {
+        if (getLevel() != null && getLevel().isClientSide && clientSensorVisual != null) {
+            return clientSensorVisual.input();
+        }
+        return sensorInput != null ? sensorInput : facing();
+    }
+
+    /** B04: sets the panel facings; only the sensor fields change, never the block state. */
+    public void setSensorFacings(Direction front, Direction input) {
+        java.util.Objects.requireNonNull(front, "front");
+        java.util.Objects.requireNonNull(input, "input");
+        if (front == input) {
+            throw new IllegalArgumentException("Sensor front and input must differ");
+        }
+        this.sensorFront = front;
+        this.sensorInput = input;
+    }
+
+    /** B04: compact client visual for the renderer, or null for non-sensor machines. */
+    public SensorPanelCodec.Visual sensorPanelVisual() {
+        if (clientSensorVisual != null) {
+            return clientSensorVisual;
+        }
+        if (sensor == null) return null;
+        return SensorPanelCodec.visual(sensor.state(), sensorFrontFacing(), sensorInputFacing());
+    }
+
+    /** B04: common post-mutation bookkeeping for sensor panel state changes. */
+    public void sensorPanelChanged(boolean notifyNeighbors) {
+        if (sensor == null) return;
+        setChanged();
+        Level level = getLevel();
+        if (level == null || level.isClientSide) return;
+        BlockPos pos = getBlockPos();
+        BlockState state = getBlockState();
+        net.minecraft.world.level.block.Block block = state.getBlock();
+        level.sendBlockUpdated(pos, state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        if (notifyNeighbors) {
+            level.updateNeighborsAt(pos, block);
+            level.updateNeighbourForOutputSignal(pos, block);
+        }
+    }
+
+    /** P12-E08 S2/B04: exposed redstone level toward {@code side}; 0 on the input side. */
     public int sensorRedstoneOn(Direction side) {
         if (sensor == null) return 0;
         // An unsupported source never derives a measured level, so it must not
@@ -706,7 +809,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // to supported families.
         if (!sensor.supportsMeasurement()) return 0;
         // Legacy isProvidingWeakPower2: no output toward the connected neighbour.
-        return side == facing() ? 0 : sensor.state().redstone();
+        return side == sensorInputFacing() ? 0 : sensor.state().redstone();
     }
 
     /** B04 S2: true when this sensor samples any of the eight supported measurement families. */
@@ -756,27 +859,30 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     void commitSensorTpsPost() {
         if (sensor == null) return;
-        if (sensor.commitTpsPost()) {
-            setChanged();
-            getLevel().updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
-            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        int previousDisplayed = sensor.state().displayed();
+        boolean redstoneChanged = sensor.commitTpsPost();
+        boolean displayedChanged = sensor.state().displayed() != previousDisplayed;
+        setChanged();
+        Level level = getLevel();
+        if (displayedChanged) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+        if (redstoneChanged) {
+            level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+            level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
         }
     }
 
-    /** P12-E08 S2: server-authoritative empty-hand interaction: cycle the sensor mode. */
+    /** B04: screwdriver mode seam; kept for existing tests. */
     public boolean cycleSensorModeByPlayer() {
         if (sensor == null) return false;
         int previousRedstone = sensor.state().redstone();
         sensor.state().cycleMode();
-        setChanged();
         // Legacy screwdriver cycling only calls causeBlockUpdate() when the
         // emitted level actually dropped (MultiTileEntitySensorTE L238); that
         // call is the full neighbour notification, not just the comparator one.
-        if (getLevel() != null && !getLevel().isClientSide
-            && sensor.state().redstone() != previousRedstone) {
-            getLevel().updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
-            getLevel().updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
-        }
+        sensorPanelChanged(sensor.state().redstone() != previousRedstone);
         return true;
     }
 
@@ -996,14 +1102,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (sensor != null) {
-            // P12-E08 S2: sample the neighbour on the connection side; block
-            // updates fire only when the derived redstone level changes
-            // (legacy MultiTileEntitySensorTE L154-157 calls causeBlockUpdate,
-            // i.e. notifyBlocksOfNeighborChange plus the comparator update, so
-            // consumers re-read the weak redstone instead of keeping the old
-            // level until an unrelated block update happens).
-            if (sensor.tick(level, getBlockPos(), facing())) {
-                setChanged();
+            // P12-E08 S2/B04: sample the neighbour on the input side. The ring
+            // is persisted on every sample, so the block entity is always dirty;
+            // neighbour notifications fire only when the derived redstone level
+            // changes and the compact client payload only when the displayed
+            // value changes (legacy causeBlockUpdate semantics).
+            int previousDisplayed = sensor.state().displayed();
+            boolean redstoneChanged = sensor.tick(level, getBlockPos(), sensorInputFacing());
+            boolean displayedChanged = sensor.state().displayed() != previousDisplayed;
+            setChanged();
+            if (displayedChanged) {
+                level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
+                    net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+            }
+            if (redstoneChanged) {
                 level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
                 level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
             }
@@ -1241,6 +1353,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private static final String VISUAL_STATE_NBT = "gt6modern_visual_state";
     private static final String ATTACHMENT_VISUALS_NBT = "gt6modern_attachment_visuals";
+    /** B04: compact client sensor panel payload key. */
+    private static final String SENSOR_VISUAL_NBT = "gt6modern_sensor_visual";
 
     /** H03 S2 / P12-E02 S2: chunk-sync payload carries the visual state and the cover visuals. */
     @Override
@@ -1249,6 +1363,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
         tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
+        // B04: compact sensor panel payload; deliberately omits the averaging ring.
+        SensorPanelCodec.Visual sensorVisual = sensor == null ? null : sensorPanelVisual();
+        if (sensorVisual != null) {
+            tag.put(SENSOR_VISUAL_NBT, SensorPanelCodec.saveVisual(sensorVisual));
+        }
         return tag;
     }
 
@@ -1260,6 +1379,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 attachments.applyVisualUpdateTag(tag.getCompound(ATTACHMENT_VISUALS_NBT));
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Ignoring malformed attachment visuals: {}", exception.getMessage());
+            }
+        }
+        // B04: apply the compact client-only sensor payload; never touches authoritative state.
+        clientSensorVisual = null;
+        if (tag.contains(SENSOR_VISUAL_NBT, Tag.TAG_COMPOUND)) {
+            try {
+                clientSensorVisual = SensorPanelCodec.loadVisual(tag.getCompound(SENSOR_VISUAL_NBT));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed sensor visual: {}", exception.getMessage());
             }
         }
     }
@@ -1357,6 +1485,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (chest != null) {
             machine.put("catalog_chest", chest.save(registries));
         }
+        if (drawer != null) {
+            machine.put("catalog_drawer", drawer.save(registries));
+        }
+        if (locker != null) {
+            machine.put("catalog_locker", locker.save(registries));
+        }
         if (survivalSteam != null) {
             machine.put("survival_steam", survivalSteam.save());
             tag.put(MACHINE_DATA, machine);
@@ -1385,13 +1519,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (portal != null) {
             machine.put("portal", portal.save());
         }
-        // P12-E08 S2: persist sensor mode/set point; redstone is re-derived on load.
+        // B04: persist the full sensor panel state (ring, readings, facings).
         if (sensor != null) {
-            CompoundTag sensorTag = new CompoundTag();
-            sensorTag.putInt(SCHEMA, 1);
-            sensorTag.putInt("mode", sensor.state().mode().legacyByte());
-            sensorTag.putInt("set_point", sensor.state().setPoint());
-            machine.put("sensor", sensorTag);
+            machine.put("sensor", SensorPanelCodec.save(
+                sensor.state(), sensorFrontFacing(), sensorInputFacing()));
         }
         // P12-E09 S3: persist the multiblock controller's formed state.
         if (multiblockController != null) {
@@ -1487,6 +1618,45 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             readCovers(machine);
             return;
         }
+
+
+        if (drawer != null) {
+            if (!machine.contains("catalog_drawer")) {
+                readCovers(machine);
+                return;
+            }
+            if (!machine.contains("catalog_drawer", Tag.TAG_COMPOUND)) {
+                LOGGER.warn("Ignoring malformed catalog_drawer payload for {}", entry.id());
+                return;
+            }
+            try {
+                drawer.load(machine.getCompound("catalog_drawer"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring corrupted catalog_drawer payload for {}: {}", entry.id(), exception.getMessage());
+                return;
+            }
+            readCovers(machine);
+            return;
+        }
+
+        if (locker != null) {
+            if (!machine.contains("catalog_locker")) {
+                readCovers(machine);
+                return;
+            }
+            if (!machine.contains("catalog_locker", Tag.TAG_COMPOUND)) {
+                LOGGER.warn("Ignoring malformed catalog_locker payload for {}", entry.id());
+                return;
+            }
+            try {
+                locker.load(machine.getCompound("catalog_locker"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring corrupted catalog_locker payload for {}: {}", entry.id(), exception.getMessage());
+                return;
+            }
+            readCovers(machine);
+            return;
+        }
         // The outer schema and identity are valid.  For a supported basic-processing host whose
         // schema-2 nested processing payload still has to be validated, stage the cover payload so
         // a missing/corrupt nested state cannot install a fresh 1005 command via readCovers.
@@ -1556,17 +1726,21 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 LOGGER.warn("Skipping corrupt portal state for {}: {}", entry.id(), exception.getMessage());
             }
         }
-        // P12-E08 S2: restore sensor mode/set point (fail closed like the solar state).
-        if (sensor != null && machine.contains("sensor", Tag.TAG_COMPOUND)) {
-            try {
-                CompoundTag sensorTag = machine.getCompound("sensor");
-                if (sensorTag.getInt(SCHEMA) != 1) throw new IllegalArgumentException("unsupported sensor schema");
-                sensor.load(
-                    org.gt6modern.core.machine.sensor.SensorMode.ofLegacyByte(sensorTag.getInt("mode")),
-                    sensorTag.getInt("set_point")
-                );
-            } catch (IllegalArgumentException exception) {
-                LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
+        // B04: reset sensor panel state and facings first so a reused block entity
+        // can never keep stale values from a corrupt or missing payload.
+        if (sensor != null) {
+            sensor.load(org.gt6modern.core.machine.sensor.SensorMode.DISPLAY, 0);
+            sensorFront = null;
+            sensorInput = null;
+            if (machine.contains("sensor", Tag.TAG_COMPOUND)) {
+                try {
+                    SensorPanelCodec.Loaded loaded = SensorPanelCodec.load(
+                        machine.getCompound("sensor"), facing());
+                    sensor.load(loaded.state().snapshot());
+                    setSensorFacings(loaded.front(), loaded.input());
+                } catch (IllegalArgumentException exception) {
+                    LOGGER.warn("Skipping corrupt sensor state for {}: {}", entry.id(), exception.getMessage());
+                }
             }
         }
         // P12-E09 S3: restore formed state; corrupt payloads fail closed to UNFORMED.

@@ -37,7 +37,7 @@ public final class SolarPanelGameTests {
     // the panel dispatches.
     private static final ResourceLocation RECEIVER = ResourceLocation.parse("gt6modern:machine/battery_box/10080939");
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 160)
+    @GameTest(template = TEMPLATE, timeoutTicks = 160, skyAccess = true)
     public void frontReceiverConsumesAndRoofNeighbourImmediatelyBlocksThenRestores(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos front = solarPos.north();
@@ -87,7 +87,7 @@ public final class SolarPanelGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 80)
+    @GameTest(template = TEMPLATE, timeoutTicks = 80, skyAccess = true)
     public void nonFrontReceiverNeverConsumesAndRejectedOfferStaysBuffered(GameTestHelper helper) {
         BlockPos solarPos = new BlockPos(3, 1, 3);
         BlockPos wrongSide = solarPos.south();

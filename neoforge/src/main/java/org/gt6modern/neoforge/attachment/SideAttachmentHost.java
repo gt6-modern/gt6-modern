@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.attachment;
 
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
+import org.gt6modern.core.attachment.AttachmentSide;
 
 /** A BlockEntity that owns the six-side attachment component. */
 public interface SideAttachmentHost {
@@ -19,6 +20,14 @@ public interface SideAttachmentHost {
      */
     default boolean supportsMachineControl() {
         return false;
+    }
+
+    /**
+     * Reports whether an attachment may be installed on the given side. Defaults to
+     * permitting every side so existing hosts keep their prior behavior.
+     */
+    default boolean canInstallAttachment(AttachmentSide side) {
+        return true;
     }
 
     /**

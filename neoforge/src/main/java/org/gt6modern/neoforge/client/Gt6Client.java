@@ -146,7 +146,11 @@ public final class Gt6Client {
                 <net.minecraft.world.level.block.entity.BlockEntity> type =
                 Gt6BlockEntities.familyType(family);
             if (type != null) {
-                event.registerBlockEntityRenderer(type, SideAttachmentRenderer::new);
+                if (family == org.gt6modern.core.machine.MachineFamily.SENSOR) {
+                    event.registerBlockEntityRenderer(type, SensorPanelRenderer::new);
+                } else {
+                    event.registerBlockEntityRenderer(type, SideAttachmentRenderer::new);
+                }
             }
         }
     }

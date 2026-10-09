@@ -19,7 +19,7 @@ public final class ToolSmelteryRainGameTests {
     private static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
     private static final BlockPos RELATIVE = new BlockPos(3, 1, 3);
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 650)
+    @GameTest(template = TEMPLATE, timeoutTicks = 650, skyAccess = true)
     public void smelteryOpenWarmRainAddsSourceScaledWaterOnItsSixHundredTickPhase(GameTestHelper helper) {
         helper.setBlock(RELATIVE, BuiltInRegistries.BLOCK.get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/1024")));
