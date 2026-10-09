@@ -38,6 +38,7 @@ public final class StarterTranslations {
         addBumbleTranslations(translations, locale);
         addBumbleSpeciesTranslations(translations, locale);
         addFluidContainerTranslations(translations, locale);
+        addFluidPipelineSegmentTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
         translations.put("gui.gt6modern.sensor.averaging", locale.equals(ZH_CN)
@@ -108,6 +109,27 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.builder_wand.tooltip", chinese
             ? "建造魔杖：对着方块点击即可用背包中的同种方块修补多方块结构"
             : "Builder's Wand: right-click a block to repair multiblock structures from matching blocks in your inventory");
+    }
+
+    private static void addFluidPipelineSegmentTranslations(Map<String, String> translations, String locale) {
+        boolean chinese = locale.equals(ZH_CN);
+        Object[][] materials = {
+            { "stainless_steel", "Stainless Steel", "不锈钢" },
+            { "tungsten", "Tungsten", "钨" },
+            { "adamantium", "Adamantium", "精金" },
+            { "draconium", "Draconium", "龙" }
+        };
+        for (Object[] material : materials) {
+            String id = (String) material[0];
+            long temperature = org.gt6modern.core.recipe.rule.RuleMaterialProfiles
+                .require(org.gt6modern.core.material.MaterialId.parse("gt6modern:" + id))
+                .meltingPointKelvin();
+            String name = chinese ? (String) material[2] : (String) material[1];
+            translations.put("block.gt6modern.long_distance_fluid_pipeline." + id,
+                chinese
+                    ? "长距离流体管线（" + name + "，" + temperature + " K）"
+                    : "Long-Distance Fluid Pipeline (" + name + ", " + temperature + " K)");
+        }
     }
 
     private static void addFluidContainerTranslations(Map<String, String> translations, String locale) {

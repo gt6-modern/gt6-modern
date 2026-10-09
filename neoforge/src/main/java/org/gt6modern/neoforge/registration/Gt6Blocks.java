@@ -505,6 +505,7 @@ public final class Gt6Blocks {
         ids.add(BRASS_ITEM_PIPE_ID);
         ids.addAll(CATALOG_STANDALONE_BLOCKS.keySet());
         ids.addAll(CATALOG_TRANSPORT_BLOCKS.keySet());
+        ids.addAll(LONG_DISTANCE_FLUID_SEGMENTS.keySet());
         ids.addAll(MACHINE_BLOCKS.keySet());
         ids.addAll(STONE_LAYER_BLOCKS.keySet());
         ids.addAll(STONE_LAYER_ORE_BLOCKS.keySet());
