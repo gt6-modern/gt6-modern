@@ -44,6 +44,14 @@ public class MachineBlock extends BaseEntityBlock {
     private final NamespacedId machineId;
     private final MachineCatalogEntry entry;
 
+    @Override
+    public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (entry != null && entry.legacyClass().equals("MultiTileEntityLuminometer")) {
+            return 0;
+        }
+        return super.getLightBlock(state, level, pos);
+    }
+
     /**
      * Properties-only constructor used by {@link #CODEC} (de)serialization. Codec-created
      * instances carry no machine identity ({@code machineId}/{@code entry} are null) and

@@ -45,7 +45,7 @@ class B04WorldSensorRuntimeTest {
 
     @Test
     void unknownAndNonContainerLookupsStayUnsupported() {
-        assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityThermometer").isEmpty());
+        assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityGeigerCounter").isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("gregtech.tileentity.sensors.MultiTileEntityChronometer").isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityChronomete").isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("").isEmpty());

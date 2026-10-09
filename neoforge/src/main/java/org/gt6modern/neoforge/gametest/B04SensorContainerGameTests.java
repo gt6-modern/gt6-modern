@@ -45,10 +45,10 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
  * {@code MachineBlockEntity.serverTick(...)} call on the actual level.</p>
  *
  * <p>Only the five supported families report {@code (value, max)} once a real
- * adjacent container is present. The real Thermometer (legacy id 31000) is an
+ * adjacent container is present. The real GeigerCounter (legacy id 31020) is an
  * unsupported source: it must report {@code supported=false} with an empty
  * {@code Optional} even next to a chest, and must not light a lamp, because
- * this phase does not implement temperature measurement.</p>
+ * this phase does not implement neutron measurement.</p>
  */
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
@@ -240,22 +240,22 @@ public final class B04SensorContainerGameTests {
     }
 
     // ------------------------------------------------------------------
-    // Unsupported real Thermometer 31000.
+    // Unsupported real GeigerCounter 31020.
     // ------------------------------------------------------------------
 
     /**
-     * The real Thermometer (legacy id 31000) is not one of the five
+     * The real GeigerCounter (legacy id 31020) is not one of the five
      * container-backed families. Even beside a chest in FULL mode it reports
      * {@code supported=false}, an empty Optional, and no lamp; this phase does
-     * not implement temperature measurement.
+     * not implement neutron measurement.
      */
     @GameTest(template = TEMPLATE, timeoutTicks = 80)
-    public void thermometerIsUnsupportedAndEmitsNoSourceSignal(GameTestHelper helper) {
+    public void geigerCounterIsUnsupportedAndEmitsNoSourceSignal(GameTestHelper helper) {
         helper.setBlock(LAMP, Blocks.REDSTONE_LAMP);
-        MachineBlockEntity be = placeSensor(helper, 31000, SensorMode.FULL);
+        MachineBlockEntity be = placeSensor(helper, 31020, SensorMode.FULL);
         helper.setBlock(CONTAINER, Blocks.CHEST);
         fillChest(helper, 64, 63, 1);
-        require(!be.sensorMeasurementSupported(), "the Thermometer is not a supported container source");
+        require(!be.sensorMeasurementSupported(), "the GeigerCounter is not a supported container source");
         tickSensor(helper, be);
         require(be.sensorReading().isEmpty(), "an unsupported source must never surface a reading");
         require(!lampLit(helper), "an unsupported source must not emit a source-derived signal");

@@ -23,7 +23,7 @@ import org.gt6modern.core.machine.sensor.TpsMeasurementWindow;
  * connection side and derives {@code (value, max)} from it. The catalog stores
  * the sensor family's legacy class as a simple name, so the kind is resolved
  * exactly once from {@code MachineCatalogEntry.legacyClass()} at construction
- * time instead of being guessed per tick. Only the eight supported families
+ * time instead of being guessed per tick. Only the ten supported families
  * listed in {@link SensorMeasurementKind} are measurable; every other legacy
  * class is unsupported, which means {@link #supportsMeasurement()} is false and
  * the tick path never samples any capability and never manufactures a
@@ -77,7 +77,7 @@ final class SensorRuntime {
         return state;
     }
 
-    /** True only for the eight families this phase actually measures. */
+    /** True only for the ten families this phase actually measures. */
     boolean supportsMeasurement() {
         return kind != null;
     }
@@ -130,6 +130,20 @@ final class SensorRuntime {
             if (server == null) return false;
             SensorReading reading = SensorMeasurementKind.playerCounterReading(
                 server.getPlayerCount(), server.getMaxPlayers());
+            lastReading = reading;
+            return state.tick(reading.value(), reading.max());
+        }
+        if (kind == SensorMeasurementKind.LUMINOMETER) {
+            SensorReading reading = new SensorReading(level.getMaxLocalRawBrightness(pos.relative(connectionSide)), 15L);
+            lastReading = reading;
+            return state.tick(reading.value(), reading.max());
+        }
+        if (kind == SensorMeasurementKind.THERMOMETER) {
+            BlockPos target = pos.relative(connectionSide);
+            if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return false;
+            var targetChunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
+            if (targetChunk == null) return false;
+            SensorReading reading = SensorEnvironmentMeasurements.temperature(serverLevel, target, targetChunk);
             lastReading = reading;
             return state.tick(reading.value(), reading.max());
         }

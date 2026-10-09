@@ -56,6 +56,11 @@ public final class ToolSmelteryBlockEntity extends BlockEntity {
     public ToolSmelteryBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.TOOL_SMELTERY.get(), pos, state);
     }
+    /** Actual thermal state exposed to the B04 thermometer. */
+    public long temperatureKelvin() {
+        return materials().temperatureKelvin();
+    }
+
     public ItemStack takePendingInput() {
         ItemStack result = pendingInput;
         pendingInput = ItemStack.EMPTY;

@@ -42,8 +42,8 @@ import java.util.Optional;
  *   </li>
  * </ul>
  *
- * <p>Only the eight legacy class names below resolve. Unknown names (including
- * fully-qualified names, other sensor families such as the Thermometer and
+ * <p>Only the ten legacy class names below resolve. Unknown names (including
+ * fully-qualified names, other sensor families such as the GeigerCounter and
  * partial matches) must fail the lookup: {@link #ofLegacyClass(String)} returns
  * {@link Optional#empty()} rather than falling back to any default, so an
  * unsupported sensor is never silently measured as an item or fluid source.</p>
@@ -56,7 +56,9 @@ public enum SensorMeasurementKind {
     KILO_BUCKETOMETER("MultiTileEntityKiloBucketometer", 1_000_000L),
     CHRONOMETER("MultiTileEntityChronometer", 1L),
     PLAYER_COUNTER("MultiTileEntityPlayerCounter", 1L),
-    TPS_METER("MultiTileEntityTPSmeter", 1L);
+    TPS_METER("MultiTileEntityTPSmeter", 1L),
+    LUMINOMETER("MultiTileEntityLuminometer", 1L),
+    THERMOMETER("MultiTileEntityThermometer", 1L);
 
     /** Fixed legacy chronometer max, from the pinned source. */
     public static final long CHRONOMETER_MAX = 1440L;

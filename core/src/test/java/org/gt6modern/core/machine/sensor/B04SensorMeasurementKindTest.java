@@ -72,17 +72,17 @@ class B04SensorMeasurementKindTest {
     void unsupportedRealSensorClassDoesNotResolve() {
         List<MachineCatalogEntry> sensors = MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR);
 
-        List<MachineCatalogEntry> thermometers = sensors.stream()
-                .filter(entry -> entry.legacyId() == 31000)
+        List<MachineCatalogEntry> geigerCounters = sensors.stream()
+                .filter(entry -> entry.legacyId() == 31020)
                 .collect(Collectors.toList());
-        assertEquals(1, thermometers.size(),
-                "expected a SENSOR catalog entry for legacyId 31000 (Thermometer)");
+        assertEquals(1, geigerCounters.size(),
+                "expected a SENSOR catalog entry for legacyId 31020 (GeigerCounter)");
 
-        MachineCatalogEntry thermometer = thermometers.get(0);
-        assertEquals(MachineFamily.SENSOR, thermometer.family(),
-                "legacyId 31000 must be a SENSOR family entry");
-        assertTrue(SensorMeasurementKind.ofLegacyClass(thermometer.legacyClass()).isEmpty(),
-                "unsupported SENSOR class " + thermometer.legacyClass()
+        MachineCatalogEntry geigerCounter = geigerCounters.get(0);
+        assertEquals(MachineFamily.SENSOR, geigerCounter.family(),
+                "legacyId 31020 must be a SENSOR family entry");
+        assertTrue(SensorMeasurementKind.ofLegacyClass(geigerCounter.legacyClass()).isEmpty(),
+                "unsupported SENSOR class " + geigerCounter.legacyClass()
                         + " must not resolve to a supported kind");
     }
 
