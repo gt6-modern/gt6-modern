@@ -122,20 +122,76 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport) {
-            return Math.max(
-                transport.transportHandler(direction).redstoneSignal(),
-                level instanceof Level actual
-                    ? SideAttachmentInteractions.weakSignal(actual, pos, direction) : 0
-            );
+        CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+        if (catalog == null) {
+            return 0;
+        }
+        int wire = catalog.redstoneRuntime() == null ? 0
+                : catalog.redstoneRuntime().outputSignal(level, direction.getOpposite());
+        int cover = level instanceof Level actual
+                ? SideAttachmentInteractions.weakSignal(actual, pos, direction)
+                : 0;
+        return Math.max(wire, cover);
+    }
+
+    @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+        if (catalog == null) {
+            return 0;
+        }
+        int wire = catalog.redstoneRuntime() == null ? 0
+                : catalog.redstoneRuntime().outputSignal(level, direction.getOpposite());
+        int cover = level instanceof Level actual
+                ? SideAttachmentInteractions.strongSignal(actual, pos, direction)
+                : 0;
+        return Math.max(wire, cover);
+    }
+
+    private static CatalogTransportBlockEntity loadedCatalog(BlockGetter view, BlockPos pos) {
+        net.minecraft.world.level.block.entity.BlockEntity be;
+        if (view instanceof Level actual && !actual.isClientSide) {
+            net.minecraft.world.level.chunk.LevelChunk chunk = CatalogItemPipeRuntime.loadedChunk(actual, pos);
+            if (chunk == null) {
+                return null;
+            }
+            be = chunk.getBlockEntities().get(pos);
+        } else {
+            be = view.getBlockEntity(pos);
+        }
+        return be instanceof CatalogTransportBlockEntity catalog && !catalog.isRemoved() ? catalog : null;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return definition != null
+            && definition.kind() == org.gt6modern.core.transport.TransportKind.REDSTONE_WIRE;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+        if (catalog != null && catalog.redstoneRuntime() != null) {
+            return catalog.redstoneRuntime().comparatorSignal();
         }
         return 0;
     }
 
     @Override
-    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        return level instanceof Level actual
-            ? SideAttachmentInteractions.strongSignal(actual, pos, direction) : 0;
+    public boolean hasDynamicLightEmission(BlockState state) {
+        return definition != null && definition.legacyId() == 27500;
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        if (definition != null && definition.legacyId() == 27500) {
+            CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+            if (catalog != null && catalog.redstoneRuntime() != null) {
+                return catalog.redstoneRuntime().visualSignal();
+            }
+            return 0;
+        }
+        return state.getLightEmission();
     }
 
     @Override
@@ -199,6 +255,8 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
                 BlockEntity neighbor = neighborChunk.getBlockEntities().get(neighborPos);
                 if (neighbor != null && neighbor.isRemoved()) {
                     connected = false;
+                } else if (self instanceof CatalogTransportBlockEntity catalog && catalog.redstoneRuntime() != null) {
+                    connected = CatalogRedstoneRuntime.connectsTo(level, pos, side);
                 } else if (neighbor instanceof TransportNodeHost other
                     && self instanceof TransportNodeHost own) {
                     connected = allowsConnection(self, side)
