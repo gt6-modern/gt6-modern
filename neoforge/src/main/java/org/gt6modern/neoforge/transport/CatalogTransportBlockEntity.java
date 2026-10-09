@@ -394,6 +394,18 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         return tag;
     }
 
+    @Override
+    public void onDataPacket(
+        net.minecraft.network.Connection connection,
+        ClientboundBlockEntityDataPacket packet,
+        HolderLookup.Provider registries
+    ) {
+        CompoundTag tag = packet.getTag();
+        if (!tag.isEmpty()) {
+            handleUpdateTag(tag, registries);
+        }
+    }
+
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         applyAttachmentVisuals(tag);
         applyItemPipeSides(tag);

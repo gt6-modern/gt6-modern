@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -173,12 +174,18 @@ final class SensorRuntime {
     }
 
     private SensorReading measureContainer(Level level, BlockPos neighborPos, Direction from) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return SensorReading.ZERO;
+        net.minecraft.world.level.chunk.LevelChunk chunk = serverLevel.getChunkSource()
+            .getChunkNow(neighborPos.getX() >> 4, neighborPos.getZ() >> 4);
+        if (chunk == null) return SensorReading.ZERO;
+        BlockState state = chunk.getBlockState(neighborPos);
+        net.minecraft.world.level.block.entity.BlockEntity be = chunk.getBlockEntities().get(neighborPos);
         IItemHandler items = null;
         IFluidHandler fluids = null;
         if (kind.isItemFamily()) {
-            items = level.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, from);
+            items = serverLevel.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, state, be, from);
         } else {
-            fluids = level.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, from);
+            fluids = serverLevel.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, state, be, from);
         }
         return SensorContainerMeasurements.measure(kind, items, fluids);
     }
