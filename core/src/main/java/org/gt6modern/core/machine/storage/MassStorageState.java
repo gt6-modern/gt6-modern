@@ -411,4 +411,51 @@ public final class MassStorageState<K> {
     public boolean canInsertFromBottom() {
         return (mode & (MODE_AUTO_OUTPUT | MODE_SEALED)) == 0;
     }
+    // Partial extraction / filter cleanup
+    // ------------------------------------------------------------------
+
+    /**
+     * Extracts retained pending partial units only.
+     *
+     * <p>Nonpositive {@code units} or {@link #MODE_SEALED} yields {@code 0} with no mutation.
+     * Simulate computes the bounded take and leaves all state unchanged.
+     *
+     * @param units    the requested partial units
+     * @param simulate if {@code true}, leaves all state unchanged
+     * @return the extracted partial units
+     */
+    public long extractPartial(long units, boolean simulate) {
+        if (units <= 0 || (mode & MODE_SEALED) != 0) {
+            return 0;
+        }
+        long taken = Math.min(units, partialUnits);
+        if (taken <= 0) {
+            return 0;
+        }
+        if (!simulate) {
+            partialUnits -= taken;
+            resetEmptyFilter();
+        }
+        return taken;
+    }
+
+    /**
+     * Clears the content filter when the storage is fully empty.
+     *
+     * <p>Independent of {@link #MODE_RESET_FILTER}; mode is unchanged. Returns {@code false}
+     * when sealed, when any whole or partial content remains, or when no filter is set.
+     *
+     * @return {@code true} if the filter was cleared
+     */
+    public boolean clearFilterIfEmpty() {
+        if ((mode & MODE_SEALED) != 0 || wholeCount != 0 || partialUnits != 0 || filter == null) {
+            return false;
+        }
+        filter = null;
+        unitsPerItem = 0;
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+
 }

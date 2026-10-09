@@ -122,4 +122,108 @@ final class MassStorageForms {
         return java.util.List.copyOf(result);
     }
 
+
+    static Optional<Candidate> toolPartialCandidate(ItemStack template, long amount) {
+        if (amount <= 0L) return Optional.empty();
+        var source = describe(template);
+        if (source.isEmpty()) return Optional.empty();
+        var src = source.get();
+        var family = src.family();
+        switch (family) {
+            case "dust" -> {
+                long un = MaterialAmount.UNITS_PER_WHOLE;
+                if (amount < un / 72L) return Optional.empty();
+                if (amount >= 72L * un) {
+                    var c = candidate(src.material(), "block_dust", amount);
+                    if (c.isPresent()) return c;
+                }
+                if (amount >= un && (amount >= 16L * un || amount % un == 0L)) {
+                    var c = candidate(src.material(), "dust", amount);
+                    if (c.isPresent()) return c;
+                }
+                if (amount >= un / 4L && (amount >= 8L * un || amount % (un / 4L) <= amount % (un / 9L))) {
+                    var c = candidate(src.material(), "dust_small", amount);
+                    if (c.isPresent()) return c;
+                }
+                if (amount >= un / 9L && (amount >= un || amount % (un / 9L) <= amount % (un / 72L))) {
+                    var c = candidate(src.material(), "dust_tiny", amount);
+                    if (c.isPresent()) return c;
+                }
+                return candidate(src.material(), "dust_div72", amount);
+            }
+            case "ingot" -> {
+                long un = MaterialAmount.UNITS_PER_WHOLE;
+                if (amount < un / 9L) return Optional.empty();
+                if (amount >= 72L * un) {
+                    var c = candidate(src.material(), "block_ingot", amount);
+                    if (c.isPresent()) return c;
+                }
+                if (amount >= un && (amount >= 16L * un || amount % un == 0L)) {
+                    var c = candidate(src.material(), "ingot", amount);
+                    if (c.isPresent()) return c;
+                }
+                if (amount >= un / 4L && (amount >= 8L * un || amount % (un / 4L) <= amount % (un / 9L))) {
+                    var c = candidate(src.material(), "chunk_gt", amount);
+                    if (c.isPresent()) return c;
+                }
+                return candidate(src.material(), "nugget", amount);
+            }
+            case "wire" -> {
+                return candidate(src.material(), "wire_gt01", amount);
+            }
+            case "gem" -> {
+                return candidate(src.material(), "gem", amount);
+            }
+            case "plate" -> {
+                return candidate(src.material(), "plate", amount);
+            }
+            case "plateGem" -> {
+                return candidate(src.material(), "plate_gem", amount);
+            }
+            case "crushed" -> {
+                return candidate(src.material(), "crushed_tiny", amount);
+            }
+            case "crushedPurified" -> {
+                return candidate(src.material(), "crushed_purified_tiny", amount);
+            }
+            case "crushedCentrifuged" -> {
+                return candidate(src.material(), "crushed_centrifuged_tiny", amount);
+            }
+            case "raw" -> {
+                return candidate(src.material(), "ore_raw", amount);
+            }
+            default -> {
+                return Optional.empty();
+            }
+        }
+    }
+
+    private static Optional<Candidate> candidate(MaterialId material, String formPath, long amount) {
+        var formOpt = CATALOG.form(formPath);
+        if (formOpt.isEmpty() || !formOpt.get().active()) return Optional.empty();
+        var form = formOpt.get();
+        var formUnits = units(form);
+        if (formUnits <= 0L) return Optional.empty();
+        long count = amount / formUnits;
+        if (count <= 0L) return Optional.empty();
+        try {
+            var provider = CatalogMaterialBindings.vanillaItem(material, form.path());
+            ItemStack stack;
+            if (provider.isPresent()) {
+                var id = net.minecraft.resources.ResourceLocation.parse(provider.get().toString());
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id);
+                if (item.isEmpty() || item.get() == net.minecraft.world.item.Items.AIR) return Optional.empty();
+                stack = new ItemStack(item.get(), 1);
+            } else {
+                if (!CATALOG.supports(material, form.path())) return Optional.empty();
+                stack = MaterialFormStacks.create(material, form.path(), 1);
+                if (stack.isEmpty()) return Optional.empty();
+            }
+            stack.setCount((int) Math.min(64L, count));
+            return Optional.of(new Candidate(stack, formUnits));
+        } catch (IllegalArgumentException e) {
+            return Optional.empty();
+        }
+    }
+
 }

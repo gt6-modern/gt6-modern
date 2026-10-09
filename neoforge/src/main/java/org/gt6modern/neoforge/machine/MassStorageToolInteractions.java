@@ -28,6 +28,8 @@ public final class MassStorageToolInteractions {
     private static final String MONKEYWRENCH = "monkeywrench";
     private static final String KNIFE = "knife";
     private static final String MAGNIFYINGGLASS = "magnifyingglass";
+    private static final String PINCERS = "pincers";
+    private static final String SOFTHAMMER = "softhammer";
 
     private MassStorageToolInteractions() { }
 
@@ -73,19 +75,37 @@ public final class MassStorageToolInteractions {
         }
 
         // 4. Server: permission and removal precondition before cost.
-        if (!machine.canUseStorage(player) || machine.massStorageRemoval() == null
+        if (!machine.canUseStorage(player) || !storage.canUseTools() || machine.massStorageRemoval() == null
             || machine.massStorageRemoval().removed()) {
             return ItemInteractionResult.FAIL;
         }
 
-        // 5. Knife: only acts while sealed.
+        // 5. Sealed-gated tools and preconditions.
         int mode = storage.mode();
-        if (tool.equals(KNIFE) && (mode & MassStorageState.MODE_SEALED) == 0) {
+        boolean sealed = (mode & MassStorageState.MODE_SEALED) != 0;
+        if (tool.equals(KNIFE) && !sealed) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if ((tool.equals(PINCERS) || tool.equals(SOFTHAMMER)) && sealed) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (tool.equals(SOFTHAMMER) && storage.filterStack().isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         // 6. Cost validation exactly once, before any mutation.
-        long work = tool.equals(KNIFE) ? 1000L : tool.equals(MAGNIFYINGGLASS) ? 1L : 10000L;
+        long work;
+        if (tool.equals(KNIFE)) {
+            work = 1000L;
+        } else if (tool.equals(MAGNIFYINGGLASS)) {
+            work = 1L;
+        } else if (tool.equals(PINCERS)) {
+            work = storage.partialUnits() > 0 ? 10L : 1L;
+        } else if (tool.equals(SOFTHAMMER)) {
+            work = 2000L;
+        } else {
+            work = 10000L;
+        }
         boolean creative = player.isCreative();
         var prepared = Optional.<org.gt6modern.core.machine.tool.ToolItemState>empty();
         if (!creative) {
@@ -126,6 +146,29 @@ public final class MassStorageToolInteractions {
                     : "message.gt6modern.mass_storage.auto_output_off"), true);
             }
             case MAGNIFYINGGLASS -> inspect(storage, player);
+            case PINCERS -> {
+                Direction front = state.getValue(HorizontalDirectionalBlock.FACING);
+                Vec3 drop = new Vec3(pos.getX() + front.getStepX(), pos.getY(), pos.getZ() + front.getStepZ());
+                storage.usePincers(remaining -> {
+                    ItemStack copy = remaining.copy();
+                    int offerCount = copy.getCount();
+                    copy = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(new net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper(player.getInventory()), copy, false);
+                    int accepted = offerCount - copy.getCount();
+                    if (!copy.isEmpty()) {
+                        accepted += spawnToolItems(level, drop, copy, false);
+                    }
+                    return accepted;
+                });
+            }
+            case SOFTHAMMER -> {
+                Direction front = state.getValue(HorizontalDirectionalBlock.FACING);
+                Vec3 wholeDrop = new Vec3(pos.getX() + front.getStepX() + 0.5, pos.getY() + 0.5,
+                    pos.getZ() + front.getStepZ() + 0.5);
+                Vec3 partialDrop = new Vec3(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+                storage.useSoftHammer(
+                    whole -> spawnToolItems(level, wholeDrop, whole, true),
+                    partial -> spawnToolItems(level, partialDrop, partial, false));
+            }
             default -> { }
         }
         machine.setChanged();
@@ -138,6 +181,19 @@ public final class MassStorageToolInteractions {
             player.inventoryMenu.broadcastChanges();
         }
         return ItemInteractionResult.SUCCESS;
+    }
+
+    private static int spawnToolItems(Level level, Vec3 drop, ItemStack stack, boolean stationary) {
+        if (stack.isEmpty()) {
+            return 0;
+        }
+        ItemStack copy = stack.copy();
+        net.minecraft.world.entity.item.ItemEntity entity = new net.minecraft.world.entity.item.ItemEntity(
+            level, drop.x, drop.y, drop.z, copy);
+        if (stationary) {
+            entity.setDeltaMovement(Vec3.ZERO);
+        }
+        return level.addFreshEntity(entity) ? copy.getCount() : 0;
     }
 
     private static void inspect(CatalogMassStorageRuntime storage, Player player) {
@@ -178,6 +234,8 @@ public final class MassStorageToolInteractions {
         if (ToolItemStateAdapter.supportsAction(stack, MONKEYWRENCH)) { count++; found = MONKEYWRENCH; }
         if (ToolItemStateAdapter.supportsAction(stack, KNIFE)) { count++; found = KNIFE; }
         if (ToolItemStateAdapter.supportsAction(stack, MAGNIFYINGGLASS)) { count++; found = MAGNIFYINGGLASS; }
+        if (ToolItemStateAdapter.supportsAction(stack, PINCERS)) { count++; found = PINCERS; }
+        if (ToolItemStateAdapter.supportsAction(stack, SOFTHAMMER)) { count++; found = SOFTHAMMER; }
         return count == 1 ? Optional.ofNullable(found) : Optional.empty();
     }
 }

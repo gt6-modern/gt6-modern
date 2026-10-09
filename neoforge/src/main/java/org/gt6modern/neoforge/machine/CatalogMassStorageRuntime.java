@@ -627,4 +627,171 @@ private static void requireType(CompoundTag tag, String name, int type) {
             this.markChanged();
         }
     }
+    public boolean canUseTools() {
+        return !busy && active.getAsBoolean();
+    }
+
+    public long usePincers(java.util.function.ToIntFunction<ItemStack> givePartial) {
+        if (!canUseTools() || (state.mode() & MassStorageState.MODE_SEALED) != 0) {
+            return 0;
+        }
+        busy = true;
+        var before = state.snapshot();
+        try {
+            long originalPartial = partialUnits();
+            long sourceWork = originalPartial > 0 ? 10L : 1L;
+            if (originalPartial > 0) {
+                java.util.Optional<org.gt6modern.neoforge.machine.MassStorageForms.Candidate> candidate =
+                        org.gt6modern.neoforge.machine.MassStorageForms.toolPartialCandidate(filterStack(), originalPartial);
+                if (candidate.isPresent()) {
+                    org.gt6modern.neoforge.machine.MassStorageForms.Candidate c = candidate.get();
+                    ItemStack offered = c.stack();
+                    long unitsPerItem = c.units();
+                    int offerCount = offered.getCount();
+                    if (unitsPerItem > 0 && offerCount >= 1 && offerCount <= 64) {
+                        long offeredUnits;
+                        try {
+                            offeredUnits = Math.multiplyExact((long) offerCount, unitsPerItem);
+                        } catch (ArithmeticException e) {
+                            throw new IllegalStateException("Pincer candidate units overflow", e);
+                        }
+                        if (offeredUnits > 0 && offeredUnits <= originalPartial) {
+                            java.util.function.ToIntFunction<ItemStack> cb =
+                                    Objects.requireNonNull(givePartial, "givePartial");
+                            int accepted = cb.applyAsInt(offered.copy());
+                            if (accepted < 0 || accepted > offerCount) {
+                                throw new IllegalStateException("Pincer callback returned invalid count: " + accepted);
+                            }
+                            if (accepted > 0) {
+                                long toExtract;
+                                try {
+                                    toExtract = Math.multiplyExact((long) accepted, unitsPerItem);
+                                } catch (ArithmeticException e) {
+                                    throw new IllegalStateException("Pincer extraction units overflow", e);
+                                }
+                                long actual = state.extractPartial(toExtract, false);
+                                if (actual != toExtract) {
+                                    throw new IllegalStateException("Partial extraction mismatch: expected " + toExtract + " but got " + actual);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return sourceWork;
+        } finally {
+            busy = false;
+            if (!state.snapshot().equals(before)) {
+                markChanged();
+            }
+        }
+    }
+public long useSoftHammer(java.util.function.ToIntFunction<ItemStack> placeWhole,
+                          java.util.function.ToIntFunction<ItemStack> dropPartial) {
+    if (!canUseTools() || (state.mode() & MassStorageState.MODE_SEALED) != 0) {
+        return 0;
+    }
+    ItemStack template = filterStack();
+    if (template.isEmpty()) {
+        return 0;
+    }
+    busy = true;
+    var before = state.snapshot();
+    try {
+        ItemStack filterTemplate = template.copy();
+        filterTemplate.setCount(1);
+        int nativeMax = Math.max(1, filterTemplate.getMaxStackSize());
+
+        int wholeOffers = 0;
+        while (state.wholeCount() > nativeMax && wholeOffers < 128) {
+            long whole = state.wholeCount();
+            if (whole <= nativeMax) {
+                break;
+            }
+            ItemStack offer = filterTemplate.copy();
+            offer.setCount(nativeMax);
+            java.util.function.ToIntFunction<ItemStack> cb =
+                    Objects.requireNonNull(placeWhole, "placeWhole");
+            int accepted = cb.applyAsInt(offer.copy());
+            if (accepted < 0 || accepted > offer.getCount()) {
+                throw new IllegalStateException("Soft hammer placeWhole callback returned invalid count: " + accepted);
+            }
+            if (accepted == 0) {
+                break;
+            }
+            long actual = state.extract(accepted, false);
+            if (actual != accepted) {
+                throw new IllegalStateException("Whole extraction mismatch: expected " + accepted + " but got " + actual);
+            }
+            wholeOffers++;
+        }
+
+        long originalPartial = partialUnits();
+        if (originalPartial > 0) {
+            java.util.Optional<org.gt6modern.neoforge.machine.MassStorageForms.Candidate> candidate =
+                    org.gt6modern.neoforge.machine.MassStorageForms.toolPartialCandidate(filterTemplate, originalPartial);
+            if (candidate.isPresent()) {
+                org.gt6modern.neoforge.machine.MassStorageForms.Candidate c = candidate.get();
+                ItemStack offered = c.stack();
+                long unitsPerItem = c.units();
+                int offerCount = offered.getCount();
+                if (unitsPerItem > 0 && offerCount >= 1 && offerCount <= 64) {
+                    long offeredUnits;
+                    try {
+                        offeredUnits = Math.multiplyExact((long) offerCount, unitsPerItem);
+                    } catch (ArithmeticException e) {
+                        throw new IllegalStateException("Soft hammer candidate units overflow", e);
+                    }
+                    if (offeredUnits > 0 && offeredUnits <= originalPartial) {
+                        java.util.function.ToIntFunction<ItemStack> cb =
+                                Objects.requireNonNull(dropPartial, "dropPartial");
+                        int accepted = cb.applyAsInt(offered.copy());
+                        if (accepted < 0 || accepted > offerCount) {
+                            throw new IllegalStateException("Soft hammer dropPartial callback returned invalid count: " + accepted);
+                        }
+                        if (accepted > 0) {
+                            long toExtract;
+                            try {
+                                toExtract = Math.multiplyExact((long) accepted, unitsPerItem);
+                            } catch (ArithmeticException e) {
+                                throw new IllegalStateException("Soft hammer partial extraction units overflow", e);
+                            }
+                            long actual = state.extractPartial(toExtract, false);
+                            if (actual != toExtract) {
+                                throw new IllegalStateException("Partial extraction mismatch: expected " + toExtract + " but got " + actual);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        long remainingWhole = state.wholeCount();
+        if (remainingWhole > 0 && remainingWhole <= nativeMax) {
+            ItemStack offer = filterTemplate.copy();
+            offer.setCount((int) remainingWhole);
+            java.util.function.ToIntFunction<ItemStack> cb =
+                    Objects.requireNonNull(placeWhole, "placeWhole");
+            int accepted = cb.applyAsInt(offer.copy());
+            if (accepted < 0 || accepted > offer.getCount()) {
+                throw new IllegalStateException("Soft hammer placeWhole callback returned invalid count: " + accepted);
+            }
+            if (accepted > 0) {
+                long actual = state.extract(accepted, false);
+                if (actual != accepted) {
+                    throw new IllegalStateException("Whole extraction mismatch: expected " + accepted + " but got " + actual);
+                }
+            }
+        }
+
+        state.clearFilterIfEmpty();
+        return 2000L;
+    } finally {
+        busy = false;
+        if (!state.snapshot().equals(before)) {
+            markChanged();
+        }
+    }
+}
+
 }

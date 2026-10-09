@@ -114,3 +114,12 @@ The final combined test/build exits0 with3679 Java PASS, all UP-TO-DATE in this 
 
 The scan and locale findings are submitted for independent re-review, not formally resolved by this report. Soft-hammer empty retained-filter reset/wear (4232132202) remains open in the separate T2a candidate and is not included. Magnifier capacity suggestion4232132208 was answered with pinned callback/parent-chain evidence in reply4232194683; current parameterized source magnifier chat is retained, while separate tooltip/progress work is not claimed complete. No T2a/USB or other untested source is included; B04 remains WIP.
 
+
+## T2a extraction tools and retained-filter reset (2026-10-09 16:49 UTC)
+
+This seven-file stage addresses soft-hammer review4232132202 and introduces the scoped pincers/partial extraction APIs and regressions. The existing router required no change. A real tool interaction beginning with whole0/partial0 and a retained filter now clears it with the source work2000 translated to wear20. Tools debit only actual accepted/spawned units; unrepresentable partial residues including U/36 remain. The new named DECISIONS entry records this intentional conservation difference, precise source clear timing and pincers slot0 boundary. Soft hammer clears filter only when both quantities are zero; pincers keep reset-filter mode semantics. The source hammer128-stack then partial then final≤one-stack order remains.
+
+Final test/build exits0:3688 Java PASS, zero failures/errors/skips,3685 fresh and localization3 cached. Python53 freshly PASS; verifyReviewedContent actually executes and PASSes this run. All89164 protected paths retain hashes and all seven publication files match the final frozen tested files.
+
+The complete native run contains681 cases,677 PASS/four old environment prerequisites FAIL. All three new required extraction-tool cases PASS, including the initial-empty-filter soft-hammer wear20 path. The old four scenarios have separate ordinary-world/actual-restart evidence, not relabeled flat XML. No separate RED result is claimed here. The review repair is submitted for independent review; no formal thread resolution or complete B04 declaration is made. T2b tape and USB candidates are excluded.
+
