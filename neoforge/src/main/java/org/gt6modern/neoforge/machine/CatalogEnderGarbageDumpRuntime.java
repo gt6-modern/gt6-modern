@@ -145,7 +145,7 @@ public final class CatalogEnderGarbageDumpRuntime {
         final IItemHandler targetView = HopperWorldRuntime.endpoint(level, below, net.minecraft.core.Direction.UP);
 
         final int sourceSlots = sourceView.getSlots();
-        for (int slot = 0; slot < sourceSlots; slot++) {
+        for (int slot = pool.nextNonEmptySlot(0); slot >= 0 && slot < sourceSlots; slot = pool.nextNonEmptySlot(slot + 1)) {
             final ItemStack simulated = sourceView.extractItem(slot, 1, true);
             if (simulated.isEmpty()) {
                 continue;

@@ -13,6 +13,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.List;
 import java.util.Objects;
 
@@ -57,11 +58,22 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
 
     private final List<Entry> entries = new ArrayList<>();
 
+    /** Bit i set iff entries.get(i).quantity > 0; runtime-only, never serialized. */
+    private final BitSet nonEmptySlots = new BitSet();
+
     /** Reentrancy guard for shared synchronous transfer; transient, never serialized. */
     private boolean transferring;
 
     /** Public constructor for FML / test instantiation. */
     public EnderGarbageItemPool() {
+    }
+
+    /**
+     * Returns the next slot index at or after {@code fromInclusive} whose entry has positive
+     * quantity, or -1 if none exists.
+     */
+    int nextNonEmptySlot(int fromInclusive) {
+        return nonEmptySlots.nextSetBit(fromInclusive);
     }
 
     /** Same overworld-backed instance for every dimension. */
@@ -94,7 +106,9 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
             if (isSourceDebugItem(parsed)) {
                 continue;
             }
+            int slot = pool.entries.size();
             pool.entries.add(new Entry(parsed.copyWithCount(1), quantity));
+            pool.nonEmptySlots.set(slot);
         }
         return pool;
     }
@@ -161,7 +175,9 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
         ItemStack template = stack.copyWithCount(1);
         int slot = findSlot(template);
         if (slot < 0) {
+            int newSlot = entries.size();
             entries.add(new Entry(template, count));
+            nonEmptySlots.set(newSlot);
             setDirty();
             return true;
         }
@@ -173,6 +189,9 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
             return false;
         }
         entry.quantity = clamped;
+        if (entry.quantity > 0) {
+            nonEmptySlots.set(slot);
+        }
         setDirty();
         return true;
     }
@@ -245,6 +264,11 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
                 entry.quantity -= accepted;
                 setDirty();
             }
+            if (entry.quantity > 0) {
+                nonEmptySlots.set(slot);
+            } else {
+                nonEmptySlots.clear(slot);
+            }
             return accepted;
         } finally {
             transferring = false;
@@ -270,6 +294,11 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
         }
         if (!simulate) {
             entry.quantity -= taken;
+            if (entry.quantity > 0) {
+                nonEmptySlots.set(slot);
+            } else {
+                nonEmptySlots.clear(slot);
+            }
             setDirty();
         }
         return entry.template.copyWithCount(taken);

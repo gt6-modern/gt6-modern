@@ -368,4 +368,167 @@ class EnderGarbageItemPoolTest {
             assertEquals(Component.literal(name), parsed.get(DataComponents.CUSTOM_NAME));
         }
     }
+    // (7) nextNonEmptySlot bit-tracking over 2048 zero-quantity retained slots:
+    // no false positives after drain, targeted revival restores exact ascending set,
+    // simulate/real/transfer rejection keep the bitmap consistent.
+    @Test
+    void nextNonEmptySlotTracksRevivedSlotsOverRetainedZeroEntries() {
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+
+        for (int i = 0; i < 2048; i++) {
+            ItemStack stone = new ItemStack(Items.STONE);
+            stone.set(DataComponents.CUSTOM_NAME, Component.literal("stk-" + i));
+            assertTrue(pool.deposit(stone.copy(), 1), "distinct identity deposit: " + i);
+            assertEquals(i, pool.getSlots() - 1);
+            ItemStack taken = pool.extractItem(i, 1, false);
+            assertEquals(1, taken.getCount());
+            assertEquals("stk-" + i, taken.get(DataComponents.CUSTOM_NAME).getString());
+        }
+        assertEquals(2048, pool.getSlots(), "zero-quantity slots are retained for stable indexes");
+        assertEquals(-1, pool.nextNonEmptySlot(0), "no positive quantity anywhere");
+
+        int[] revive = new int[] { 17, 1024, 2047 };
+        for (int idx : revive) {
+            ItemStack stone = new ItemStack(Items.STONE);
+            stone.set(DataComponents.CUSTOM_NAME, Component.literal("stk-" + idx));
+            assertTrue(pool.deposit(stone, 3), "revive slot " + idx);
+        }
+
+        java.util.List<Integer> visited = new java.util.ArrayList<>();
+        for (int s = pool.nextNonEmptySlot(0); s != -1; s = pool.nextNonEmptySlot(s + 1)) {
+            visited.add(s);
+        }
+        assertEquals(java.util.List.of(17, 1024, 2047), visited,
+                "ascending nextNonEmptySlot visits exactly the revived slots");
+
+        // simulated extract must not touch bit or quantity
+        assertEquals(3, pool.extractItem(17, 3, true).getCount());
+        assertEquals(3, pool.getQuantityInSlot(17));
+        assertEquals(17, pool.nextNonEmptySlot(0));
+
+        // real drain clears the first bit only
+        assertEquals(3, pool.extractItem(17, 3, false).getCount());
+        assertEquals(1024, pool.nextNonEmptySlot(0), "drained slot no longer reported");
+        assertEquals(0, pool.getQuantityInSlot(17));
+
+        // rejected transfer (accept 0) leaves next bit unchanged
+        assertEquals(0, pool.transfer(1024, 5, offered -> 0), "zero accept means no debit");
+        assertEquals(1024, pool.nextNonEmptySlot(0));
+        assertEquals(3, pool.getQuantityInSlot(1024));
+    }
+
+    // (8) transfer arithmetic decoupled from external extract, reentrancy guard,
+    // callback deposit during offer, and callback exception rollback of the offer.
+    @Test
+    void transferArithmeticReentrancyAndExceptionIsolation() {
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+
+        ItemStack stone = new ItemStack(Items.STONE);
+        assertTrue(pool.deposit(stone.copy(), 10));
+        assertEquals(0, pool.nextNonEmptySlot(0));
+
+        // PART 1: partial accept debits exactly the accepted count.
+        assertEquals(4, pool.transfer(0, 10, offered -> {
+            assertEquals(10, offered.getCount(), "offer count equals requested");
+            assertSame(Items.STONE, offered.getItem());
+            return 4;
+        }));
+        assertEquals(6, pool.getQuantityInSlot(0));
+
+        // PART 2: callback legitimately deposits same identity before accepting.
+        assertEquals(6, pool.transfer(0, 6, offered -> {
+            assertTrue(pool.deposit(new ItemStack(Items.STONE), 7), "legit deposit inside callback");
+            return offered.getCount();
+        }));
+        assertEquals(7, pool.getQuantityInSlot(0), "10-4+7-6 == 7");
+        assertEquals(0, pool.nextNonEmptySlot(0), "slot stays live");
+        assertEquals(1, pool.getSlots(), "callback deposit merged into existing slot");
+
+        // PART 3: reentrancy guard - external extract is EMPTY while transferring.
+        ItemStack diamond = new ItemStack(Items.DIAMOND);
+        assertEquals(7, pool.transfer(0, 7, offered -> {
+            assertTrue(pool.extractItem(0, 4, true).isEmpty(), "simulated extract busy");
+            assertTrue(pool.extractItem(0, 4, false).isEmpty(), "actual extract busy");
+            assertTrue(pool.deposit(diamond, 3), "new diamond identity lands in slot 1");
+            assertEquals(1, pool.getSlots() - 1);
+            return offered.getCount();
+        }));
+        assertEquals(0, pool.getQuantityInSlot(0), "stone fully drained");
+        assertEquals(1, pool.nextNonEmptySlot(0), "inclusive search skips drained slot 0 to live diamond slot 1");
+        assertEquals(1, pool.nextNonEmptySlot(1), "diamond slot is the sole live bit");
+        assertEquals(3, pool.getQuantityInSlot(1));
+
+        // PART 4: callback throws - offer never debited, prior deposit persists.
+        assertEquals(3, pool.getQuantityInSlot(1));
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class, () ->
+                pool.transfer(1, 3, offered -> {
+                    assertTrue(pool.deposit(new ItemStack(Items.STONE), 5), "legit deposit before throw");
+                    throw new IllegalStateException("boom");
+                }));
+        assertEquals(3, pool.getQuantityInSlot(1), "thrown callback must not debit diamond");
+        assertEquals(5, pool.getQuantityInSlot(0), "stone deposit persists despite throw");
+        assertEquals(0, pool.nextNonEmptySlot(0), "revived stone slot 0 bit set");
+        assertEquals(1, pool.nextNonEmptySlot(1), "diamond bit retained");
+
+        // no production claim of sub-linear behavior when all slots are live
+        assertEquals(2, pool.getSlots());
+    }
+
+    // (9) save/load compaction of runtime zero-count slots only; positive entries
+    // preserve identity + quantity with ordered index compaction.
+    @Test
+    void saveLoadCompactsZeroSlotsAndPreservesOrderedPositiveEntries() {
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+
+        ItemStack namedA = new ItemStack(Items.STONE);
+        namedA.set(DataComponents.CUSTOM_NAME, Component.literal("namedA"));
+        assertTrue(pool.deposit(namedA.copy(), 1));
+
+        ItemStack namedB = new ItemStack(Items.STONE);
+        namedB.set(DataComponents.CUSTOM_NAME, Component.literal("namedB"));
+        assertTrue(pool.deposit(namedB.copy(), 3));
+
+        ItemStack namedC = new ItemStack(Items.STONE);
+        namedC.set(DataComponents.CUSTOM_NAME, Component.literal("namedC"));
+        assertTrue(pool.deposit(namedC.copy(), 1));
+
+        ItemStack namedD = new ItemStack(Items.STONE);
+        namedD.set(DataComponents.CUSTOM_NAME, Component.literal("namedD"));
+        assertTrue(pool.deposit(namedD.copy(), 5));
+
+        assertEquals(4, pool.getSlots());
+        assertEquals(1, pool.extractItem(0, 1, false).getCount(), "drain namedA");
+        assertEquals(1, pool.extractItem(2, 1, false).getCount(), "drain namedC");
+        assertEquals(4, pool.getSlots(), "runtime retains exhausted slots");
+
+        CompoundTag saved = save(pool);
+        assertEquals(java.util.Set.of("version", "entries"), saved.getAllKeys(),
+                "save root has exactly version and entries, no persistent index");
+        assertEquals(EnderGarbageItemPool.SCHEMA_VERSION, saved.getInt("version"));
+        assertEquals(4, saved.getList("entries", Tag.TAG_COMPOUND).size(),
+                "save serializes all runtime entries including zero quantity");
+
+        EnderGarbageItemPool reloaded = load(saved);
+        assertEquals(2, reloaded.getSlots(), "reload compacts away zero-count entries");
+        assertEquals(3, reloaded.getQuantityInSlot(0));
+        assertEquals(5, reloaded.getQuantityInSlot(1));
+
+        ItemStack slot0 = reloaded.getStackInSlot(0);
+        assertFalse(slot0.isEmpty());
+        assertTrue(ItemStack.isSameItemSameComponents(namedB, slot0), "slot0 is namedB");
+        assertEquals(Component.literal("namedB"), slot0.get(DataComponents.CUSTOM_NAME));
+
+        ItemStack slot1 = reloaded.getStackInSlot(1);
+        assertFalse(slot1.isEmpty());
+        assertTrue(ItemStack.isSameItemSameComponents(namedD, slot1), "slot1 is namedD");
+        assertEquals(Component.literal("namedD"), slot1.get(DataComponents.CUSTOM_NAME));
+
+        assertEquals(0, reloaded.nextNonEmptySlot(0));
+        assertEquals(1, reloaded.nextNonEmptySlot(1));
+        assertEquals(3, reloaded.extractItem(0, 3, false).getCount());
+        assertEquals(5, reloaded.extractItem(1, 5, false).getCount());
+        assertEquals(-1, reloaded.nextNonEmptySlot(0), "both positive entries drained");
+    }
+
+
 }
