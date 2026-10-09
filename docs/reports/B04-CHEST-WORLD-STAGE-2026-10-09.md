@@ -1,6 +1,16 @@
 # B04 Chest world-host stage — 2026-10-09
 
-## Existing modern-save warning
+## Current safety transition — 2026-10-09 04:18 UTC
+
+Source commit `db887a9609c6dee47524f9a8874b98dea5057cbb` removes this PR's three-Chest `stacksTo(16)` default and restores the previous default64 for `storage_item/0177`, `storage_item/500178` and `storage_item/32745`. Only the registration special case/unused import and the single compatibility-strategy test expectation changed. Inventory, world, menu and cover logic are unchanged.
+
+Official focused validation passed 66/66 with no failures/errors/skips: runtime40, menu11 and host15. This two-file transition has not yet rerun the unified native or complete build gate; the prior636 native and3468 Java results belong to the preceding source, not this transition.
+
+The legacy source16 target remains OPEN until a proven safe pre-load migration or gate exists. Restoring64 avoids introducing this particular lower-default limit, but does not restore items already lost, establish all old-save compatibility, or certify client synchronization. Continue testing on backed-up copies.
+
+## Earlier world-host evidence (before the safety transition)
+
+## Existing modern-save warning (historical pre-transition source)
 
 **Use only disposable copies of backed-up worlds. Existing modern-save compatibility is not complete; this WIP is not release or merge ready.** This PR already lowered `storage_item/0177`, `storage_item/500178` and `storage_item/32745` from 64 to 16. Previously legitimate 64-count stacks can be truncated by vanilla EnderChest loading. The safe compatibility strategy is still under review; the stage tests below do not establish old-save safety. This is distinct from import compatibility with GregTech 6 worlds and from the separate, not-yet-applied fluid-pipe stack-limit work.
 
