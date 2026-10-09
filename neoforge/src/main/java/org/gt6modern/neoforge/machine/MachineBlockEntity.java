@@ -7,11 +7,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -80,6 +82,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
+    /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
+    private final CatalogHopperRuntime hopper;
 
     /**
      * P12-E02 S2: the six-side attachment component. It uses the shared behavior registry so
@@ -133,7 +137,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || drawer != null || locker != null || basicProcessing != null || bedrockDrill != null
+        return chest != null || drawer != null || locker != null || hopper != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (extender != null && extender.profile().inventory);
@@ -234,6 +238,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ? new CatalogDrawerRuntime(this::setChanged, this::canUseStorage, this::facing, this::storageAutomationAllowed) : null;
         this.locker = CatalogLockerRuntime.handles(entry)
             ? new CatalogLockerRuntime(this::setChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
+        var hopperProfile = org.gt6modern.core.machine.storage.HopperProfile.forEntry(entry).orElse(null);
+        this.hopper = hopperProfile == null ? null
+            : new CatalogHopperRuntime(hopperProfile.queue(), hopperProfile.slots(), this::setChanged,
+                this::canUseStorage, this::facing, this::storageAutomationAllowed);
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
@@ -450,8 +458,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return locker;
     }
 
+    /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
+    public CatalogHopperRuntime hopper() {
+        return hopper;
+    }
+
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
+        if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
     }
 
@@ -560,6 +574,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (chest != null) return chestItems;
         if (drawer != null) return drawer.itemHandler(side);
         if (locker != null) return locker.itemHandler();
+        if (hopper != null) return hopper.itemHandler(side);
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -1167,6 +1182,25 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             }
             return;
         }
+        if (hopper != null) {
+            int moved = HopperWorldRuntime.tick(this, hopper, facing());
+            if (moved > 0 && level instanceof ServerLevel serverLevel) {
+                Direction hopperFacing = facing();
+                for (Direction candidate : Direction.values()) {
+                    if (candidate == Direction.UP || candidate == hopperFacing) continue;
+                    BlockPos neighbourPos = getBlockPos().relative(candidate);
+                    if (HopperWorldRuntime.loadedChunk(serverLevel, neighbourPos) == null) continue;
+                    var neighbourChunk = serverLevel.getChunkSource().getChunkNow(
+                        neighbourPos.getX() >> 4, neighbourPos.getZ() >> 4);
+                    if (neighbourChunk == null) continue;
+                    if (neighbourChunk.getBlockEntities().get(neighbourPos) instanceof MachineBlockEntity other
+                        && other.hopper() != null && !other.isRemoved()) {
+                        other.hopper().adjacentInventoryChanged(candidate.getOpposite());
+                    }
+                }
+            }
+            return;
+        }
         if (survivalSteam != null) {
             survivalSteam.tick(level, getBlockPos(), facing());
             return;
@@ -1241,6 +1275,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private Direction facing() {
+        if (hopper != null && getBlockState().hasProperty(CatalogHopperBlock.FACING)) {
+            return getBlockState().getValue(CatalogHopperBlock.FACING);
+        }
         return getBlockState().hasProperty(HorizontalDirectionalBlock.FACING)
             ? getBlockState().getValue(HorizontalDirectionalBlock.FACING) : Direction.NORTH;
     }
@@ -1522,6 +1559,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (locker != null) {
             machine.put("catalog_locker", locker.save(registries));
         }
+        if (hopper != null) {
+            machine.put("catalog_hopper", hopper.save(registries));
+        }
         if (survivalSteam != null) {
             machine.put("survival_steam", survivalSteam.save());
             tag.put(MACHINE_DATA, machine);
@@ -1692,6 +1732,25 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             readCovers(machine);
             return;
         }
+
+        if (hopper != null) {
+            if (!machine.contains("catalog_hopper")) {
+                readCovers(machine);
+                return;
+            }
+            if (!machine.contains("catalog_hopper", Tag.TAG_COMPOUND)) {
+                LOGGER.warn("Ignoring malformed catalog_hopper payload for {}", entry.id());
+                return;
+            }
+            try {
+                hopper.load(machine.getCompound("catalog_hopper"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring corrupted catalog_hopper payload for {}: {}", entry.id(), exception.getMessage());
+                return;
+            }
+            readCovers(machine);
+            return;
+        }
         // The outer schema and identity are valid.  For a supported basic-processing host whose
         // schema-2 nested processing payload still has to be validated, stage the cover payload so
         // a missing/corrupt nested state cannot install a fresh 1005 command via readCovers.
@@ -1830,5 +1889,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private static void require(CompoundTag tag, String key, int type) {
         if (!tag.contains(key, type)) throw new IllegalArgumentException("missing solar field " + key);
+    }
+
+    public void writeHopperSettingsToItem(ItemStack stack, HolderLookup.Provider registries) {
+        if (hopper == null) return;
+        CompoundTag config = hopper.save(registries);
+        config.put("Items", new ListTag());
+        CompoundTag machine = new CompoundTag();
+        machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
+        machine.putString(MACHINE_ID, entry.id().toString());
+        machine.put("catalog_hopper", config);
+        CompoundTag root = new CompoundTag();
+        root.put(MACHINE_DATA, machine);
+        BlockItem.setBlockEntityData(stack, getType(), root);
     }
 }

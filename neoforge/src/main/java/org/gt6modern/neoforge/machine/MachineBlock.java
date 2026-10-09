@@ -181,10 +181,9 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.core.Direction direction) {
         // P12-E02 S2: a redstone emitter cover reports through the host exactly like the
         // transport hosts do; without an emitter the attachment value is zero.
-        if (level instanceof Level actualLevel
-            && actualLevel.getBlockEntity(pos) instanceof MachineBlockEntity machine
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
-            int coverSignal = SideAttachmentInteractions.weakSignal(actualLevel, pos, direction);
+            int coverSignal = SideAttachmentInteractions.weakSignal(level, pos, direction);
             if (coverSignal > 0) return coverSignal;
         }
         // P12-E08 S3b: legacy isProvidingWeakPower(OPOS[side]) → mRedstone[side];
@@ -239,10 +238,9 @@ public class MachineBlock extends BaseEntityBlock {
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
         // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
-        if (level instanceof Level actualLevel
-            && actualLevel.getBlockEntity(pos) instanceof MachineBlockEntity machine
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
-            int coverSignal = SideAttachmentInteractions.strongSignal(actualLevel, pos, direction);
+            int coverSignal = SideAttachmentInteractions.strongSignal(level, pos, direction);
             if (coverSignal > 0) return coverSignal;
         }
         return super.getDirectSignal(state, level, pos, direction);

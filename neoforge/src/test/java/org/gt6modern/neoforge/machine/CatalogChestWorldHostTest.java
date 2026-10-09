@@ -140,7 +140,7 @@ class CatalogChestWorldHostTest {
                 .toList();
         assertFalse(others.isEmpty());
         for (MachineCatalogEntry e : others) {
-            MachineBlock block = blockFor(e.id().toString());
+            Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(e.id().toString())).get();
             assertEquals(64, block.asItem().getDefaultInstance().getMaxStackSize());
         }
     }

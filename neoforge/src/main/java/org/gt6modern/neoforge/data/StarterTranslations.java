@@ -47,6 +47,16 @@ public final class StarterTranslations {
             ? "自动化访问：分面" : "Automation access: Sided");
         translations.put("message.gt6modern.drawer.access_anywhere", locale.equals(ZH_CN)
             ? "自动化访问：任意面" : "Automation access: Anywhere");
+        translations.put("message.gt6modern.hopper.queue_limit", locale.equals(ZH_CN)
+            ? "最大堆叠数：%1$s" : "Max stack size: %1$s");
+        translations.put("message.gt6modern.hopper.one_stack", locale.equals(ZH_CN)
+            ? "每次输出至多一组" : "Emits up to one stack");
+        translations.put("message.gt6modern.hopper.up_to_64", locale.equals(ZH_CN)
+            ? "每次输出至多64个物品" : "Emits up to 64 items");
+        translations.put("message.gt6modern.hopper.exact_batch", locale.equals(ZH_CN)
+            ? "精确输出批量：%1$s" : "Exact output batch: %1$s");
+        translations.put("message.gt6modern.hopper.divisible_batch", locale.equals(ZH_CN)
+            ? "输出批量须可被%1$s整除" : "Divisible output batch: %1$s");
         addMoldTranslations(translations, locale);
         for (MaterialFormRegistration registration : StarterRegistrationPlan.materialFormItems()) {
             translations.put(

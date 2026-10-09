@@ -422,7 +422,7 @@ public final class SideAttachmentInteractions {
     // Minecraft redstone neighbour queries pass the consumer-to-source direction (the direction
     // from the querying block toward this emitter), which is the opposite of the physical cover
     // output face. Reverse it exactly once here to resolve the cover's physical attachment side.
-    public static int weakSignal(Level level, BlockPos pos, Direction queryDirection) {
+    public static int weakSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction queryDirection) {
         SideAttachmentHost host = host(level, pos);
         if (host == null) {
             return 0;
@@ -439,7 +439,7 @@ public final class SideAttachmentInteractions {
     // Minecraft redstone neighbour queries pass the consumer-to-source direction (the direction
     // from the querying block toward this emitter), which is the opposite of the physical cover
     // output face. Reverse it exactly once here to resolve the cover's physical attachment side.
-    public static int strongSignal(Level level, BlockPos pos, Direction queryDirection) {
+    public static int strongSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction queryDirection) {
         SideAttachmentHost host = host(level, pos);
         if (host == null) {
             return 0;
@@ -553,7 +553,7 @@ public final class SideAttachmentInteractions {
             || ShutterCoverBehavior.ID.equals(id);
     }
 
-    private static SideAttachmentHost host(Level level, BlockPos pos) {
+    private static SideAttachmentHost host(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         return blockEntity instanceof SideAttachmentHost host ? host : null;
     }

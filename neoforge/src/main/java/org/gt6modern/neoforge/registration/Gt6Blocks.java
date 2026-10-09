@@ -734,15 +734,26 @@ public final class Gt6Blocks {
                     BlockBehaviour.Properties.of()
                         .strength(parseFloat(entry.hardness(), 1.0F), parseFloat(entry.resistance(), 5.0F))
                         .sound(SoundType.STONE).noOcclusion()
-                ) : new MachineBlock(
-                    BlockBehaviour.Properties.of()
-                        .strength(
-                            parseFloat(entry.hardness(), 4.0F),
-                            parseFloat(entry.resistance(), 6.0F)
-                        )
-                        .sound(SoundType.METAL),
-                    entry
-                )
+                ) : org.gt6modern.core.machine.storage.HopperProfile.forEntry(entry).isPresent()
+                    ? new org.gt6modern.neoforge.machine.CatalogHopperBlock(
+                        BlockBehaviour.Properties.of()
+                            .strength(
+                                parseFloat(entry.hardness(), 4.0F),
+                                parseFloat(entry.resistance(), 6.0F)
+                            )
+                            .sound(SoundType.METAL)
+                            .noOcclusion(),
+                        entry
+                    )
+                    : new MachineBlock(
+                        BlockBehaviour.Properties.of()
+                            .strength(
+                                parseFloat(entry.hardness(), 4.0F),
+                                parseFloat(entry.resistance(), 6.0F)
+                            )
+                            .sound(SoundType.METAL),
+                        entry
+                    )
             );
             if (blocks.putIfAbsent(id, block) != null) {
                 throw new IllegalStateException("Duplicate machine Block: " + id);
