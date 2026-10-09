@@ -117,6 +117,10 @@ public final class StarterTranslations {
 
     private static void addMassStorageToolTranslations(Map<String, String> translations, String locale) {
         if (locale.equals(EN_US)) {
+            translations.put("tooltip.gt6modern.duct_tape.description", "Can fix anything!*");
+            translations.put("tooltip.gt6modern.duct_tape.remaining", "Remaining Uses: %1$s");
+            translations.put("tooltip.gt6modern.duct_tape.unstackable_use", "Not usable when stacked!");
+            translations.put("message.gt6modern.mass_storage.insufficient_tape", "Not enough Tape left to contain the Items!");
             translations.put("message.gt6modern.mass_storage.contains", "Contains: %1$s %2$s");
             translations.put("message.gt6modern.mass_storage.empty", "Storage is empty");
             translations.put("message.gt6modern.mass_storage.auto_output_on", "Will fill inventories below");
@@ -127,6 +131,10 @@ public final class StarterTranslations {
             translations.put("message.gt6modern.mass_storage.overflow_off", "Won't emit overflow to inventories below");
             translations.put("message.gt6modern.mass_storage.sealed", "Will keep content when harvested");
         } else if (locale.equals(ZH_CN)) {
+            translations.put("tooltip.gt6modern.duct_tape.description", "能修好一切！*");
+            translations.put("tooltip.gt6modern.duct_tape.remaining", "剩余用量：%1$s");
+            translations.put("tooltip.gt6modern.duct_tape.unstackable_use", "堆叠时不可使用！");
+            translations.put("message.gt6modern.mass_storage.insufficient_tape", "剩余胶带不足，无法封存这些物品！");
             translations.put("message.gt6modern.mass_storage.contains", "存储：%1$s %2$s");
             translations.put("message.gt6modern.mass_storage.empty", "存储为空");
             translations.put("message.gt6modern.mass_storage.auto_output_on", "将填充下方容器");

@@ -75,8 +75,26 @@ class Gt6ItemStateAuditTest {
         assertEquals(5 + 1, counts.get(ItemStateOwnership.STATELESS_ATTACHMENT));
         assertEquals(326, counts.get(ItemStateOwnership.MATERIAL_COMPONENT));
         // G03: +1 Prospector item (vanilla durability). Main additionally reclassified
-        // eight random-tool carriers as stateless (503 - 8 + 1).
-        assertEquals(503 - 8 + 1, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        // eight random-tool carriers as stateless (503 - 8 + 1). The six
+        // duct-tape full/used registry items are now ITEM_OWNED, so subtract
+        // them here as well (503 - 8 + 1 - 6).
+        assertEquals(503 - 8 + 1 - 6, counts.get(ItemStateOwnership.VANILLA_DURABILITY));
+        var ductTapeIds = new java.util.TreeSet<net.minecraft.resources.ResourceLocation>();
+        for (String path : new String[] {
+            "standalone_multi_item_random_tools_12000",
+            "standalone_multi_item_random_tools_12001",
+            "standalone_multi_item_random_tools_12002",
+            "standalone_multi_item_random_tools_12003",
+            "standalone_multi_item_random_tools_12008",
+            "standalone_multi_item_random_tools_12009"
+        }) {
+            ductTapeIds.add(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", path));
+        }
+        var itemOwnedIds = Gt6ItemStateAudit.declarations().stream()
+            .filter(declaration -> declaration.ownership() == ItemStateOwnership.ITEM_OWNED)
+            .map(ItemStateDeclaration::itemId)
+            .collect(java.util.stream.Collectors.toSet());
+        assertTrue(itemOwnedIds.containsAll(ductTapeIds), "missing ITEM_OWNED duct tape ids");
         assertEquals(31, counts.get(ItemStateOwnership.VANILLA_BOOK_COMPONENT));
         assertEquals(275, counts.get(ItemStateOwnership.VANILLA_CONTAINER_COMPONENT));
         // G08 S4: +20 comb products; G08 S6: +3 GT arrow items.

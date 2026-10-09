@@ -14,8 +14,13 @@ import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import org.gt6modern.core.attachment.AttachmentInteraction;
+import org.gt6modern.core.attachment.AttachmentInteractionResult;
+import org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior;
 import org.gt6modern.core.machine.storage.MassStorageState;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.AttachmentFaceCoordinates;
+import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 
 /**
@@ -51,11 +56,67 @@ public final class MassStorageToolInteractions {
         var storage = machine.massStorage();
         String tool = action.get();
 
-        // 2. A cover on the clicked face owns the click.
+        // 2. A cover on the clicked face owns the click unless the routing table hands it back to the host.
         Direction clicked = hit.getDirection();
         var attachmentSide = AttachmentDirections.attachmentSide(clicked);
-        if (machine.attachments().attachment(attachmentSide).isPresent()) {
+        var existingCover = machine.attachments().attachment(attachmentSide).orElse(null);
+        MassStorageCoverToolRouting.Route coverRoute = MassStorageCoverToolRouting.route(
+            existingCover == null ? null : existingCover.id(), tool);
+        if (coverRoute == MassStorageCoverToolRouting.Route.BLOCKED) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (coverRoute != MassStorageCoverToolRouting.Route.HOST) {
+            boolean emitterServerSide = !level.isClientSide;
+            if (!emitterServerSide) {
+                return ItemInteractionResult.SUCCESS;
+            }
+            // server permission / removal / tool-busy preconditions before any Mass mode checks
+            if (!machine.canUseStorage(player) || !storage.canUseTools() || machine.massStorageRemoval() == null
+                || machine.massStorageRemoval().removed()) {
+                return ItemInteractionResult.FAIL;
+            }
+            String emitterTool = coverRoute == MassStorageCoverToolRouting.Route.EMITTER_CUTTER ? CUTTER : MAGNIFYINGGLASS;
+            long emitterWork = coverRoute == MassStorageCoverToolRouting.Route.EMITTER_CUTTER ? 1000L : 1L;
+            boolean emitterCreative = player.isCreative();
+            var emitterPrepared = Optional.<org.gt6modern.core.machine.tool.ToolItemState>empty();
+            if (!emitterCreative) {
+                emitterPrepared = ToolItemStateAdapter.prepareUse(live, emitterTool, emitterWork, level.random);
+                if (emitterPrepared.isEmpty()) {
+                    return ItemInteractionResult.FAIL;
+                }
+            }
+            AttachmentFaceCoordinates.Cell cell = AttachmentFaceCoordinates.fromHit(clicked, pos, hit);
+            if (coverRoute == MassStorageCoverToolRouting.Route.EMITTER_CUTTER) {
+                AttachmentInteractionResult result = machine.attachments().interact(
+                    attachmentSide,
+                    AttachmentInteraction.tool(
+                        RedstoneEmitterCoverBehavior.CUTTER_TOOL,
+                        cell.u(),
+                        cell.v(),
+                        player.isShiftKeyDown())
+                );
+                if (result.handled()) {
+                    boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(result.attachment());
+                    player.displayClientMessage(Component.translatable(strong
+                        ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                        : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                }
+            } else {
+                if (existingCover != null) {
+                    boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(existingCover);
+                    player.displayClientMessage(Component.translatable(strong
+                        ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                        : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                }
+            }
+            machine.setChanged();
+            if (!emitterCreative) {
+                ToolItemStateAdapter.write(live, emitterPrepared.get());
+                player.getInventory().setChanged();
+                player.containerMenu.broadcastChanges();
+                player.inventoryMenu.broadcastChanges();
+            }
+            return ItemInteractionResult.SUCCESS;
         }
 
         // 3. Wrench: derive target before any mutation or cost.

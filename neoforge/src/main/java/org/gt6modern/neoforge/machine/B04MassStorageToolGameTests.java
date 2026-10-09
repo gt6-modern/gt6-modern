@@ -480,4 +480,133 @@ public final class B04MassStorageToolGameTests {
         helper.succeed();
     }
 
+@GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
+public static void coverDelegationKeepsOwnActionsSingle(GameTestHelper helper) {
+    record CoverCase(String cover, int numeric, String expectedId) { }
+    CoverCase[] covers = {
+        new CoverCase("redstone_conductor_in", 1029, "cover_redstone_conductor_in"),
+        new CoverCase("redstone_conductor_out", 1030, "cover_redstone_conductor_out"),
+        new CoverCase("redstone_emitter", 1021, "redstone_emitter_cover"),
+    };
+    try {
+        for (boolean sneak : new boolean[] { false, true }) {
+            for (CoverCase c : covers) {
+                B04MassStorageExtractionToolGameTests.cleanup(helper);
+                Host host = host(helper, "screwdriver");
+                host.player().setShiftKeyDown(false);
+
+                ItemStack coverStack = new ItemStack(BuiltInRegistries.ITEM.get(
+                    ResourceLocation.parse("gt6modern:standalone_multi_item_technological_" + c.numeric())), 1);
+                host.player().setItemInHand(InteractionHand.MAIN_HAND, coverStack);
+                click(host, InteractionHand.MAIN_HAND, Direction.NORTH, northCenter(host));
+
+                SideAttachment installed = host.machine().attachments()
+                    .attachment(AttachmentSide.NORTH).orElseThrow();
+                require(installed.id().equals(
+                    org.gt6modern.core.attachment.AttachmentId.gt6Modern(c.expectedId())),
+                    c.cover() + " installed id");
+                require(host.player().getItemInHand(InteractionHand.MAIN_HAND).isEmpty(),
+                    c.cover() + " consumed cover");
+
+                host.player().setShiftKeyDown(sneak);
+                host.player().setItemInHand(InteractionHand.MAIN_HAND, tool("screwdriver"));
+                int modeBefore = host.machine().massStorage().mode();
+                ItemStack screwBefore = host.player().getItemInHand(InteractionHand.MAIN_HAND).copy();
+                long wholeBefore = host.machine().massStorage().wholeCount();
+
+                click(host, InteractionHand.MAIN_HAND, Direction.NORTH, northCenter(host));
+
+                require((host.machine().massStorage().mode() & MassStorageState.MODE_RESET_FILTER)
+                        == ((modeBefore & MassStorageState.MODE_RESET_FILTER) ^ MassStorageState.MODE_RESET_FILTER),
+                    c.cover() + " sneak=" + sneak + " screwdriver toggles reset once");
+                assertWear(helper, host.player().getItemInHand(InteractionHand.MAIN_HAND), screwBefore, 100L);
+                require(host.machine().massStorage().wholeCount() == 5 && wholeBefore == 5,
+                    c.cover() + " whole unchanged");
+                require(host.machine().massStorage().partialUnits() == 0L,
+                    c.cover() + " partial unchanged");
+                require(host.machine().massStorage().filterStack().is(Items.STONE)
+                        && host.machine().massStorage().filterStack().getCount() == 1,
+                    c.cover() + " filter unchanged");
+
+                if (c.numeric() == 1021) {
+                    SideAttachment afterEmitter = host.machine().attachments()
+                        .attachment(AttachmentSide.NORTH).orElseThrow();
+                    require(afterEmitter.id().equals(
+                        org.gt6modern.core.attachment.AttachmentId.gt6Modern("redstone_emitter_cover")),
+                        "emitter retains id");
+
+                    host.player().setItemInHand(InteractionHand.MAIN_HAND, tool("wirecutter"));
+                    boolean strongBefore = Gt6Attachments.REDSTONE_EMITTER.strong(afterEmitter);
+                    int emitterModeBefore = host.machine().massStorage().mode();
+                    ItemStack wireBefore = host.player().getItemInHand(InteractionHand.MAIN_HAND).copy();
+
+                    click(host, InteractionHand.MAIN_HAND, Direction.NORTH, northCenter(host));
+
+                    SideAttachment afterWire = host.machine().attachments()
+                        .attachment(AttachmentSide.NORTH).orElseThrow();
+                    require(Gt6Attachments.REDSTONE_EMITTER.strong(afterWire) != strongBefore,
+                        "wirecutter toggles strong once");
+                    assertWear(helper, host.player().getItemInHand(InteractionHand.MAIN_HAND), wireBefore, 10L);
+                    require((host.machine().massStorage().mode() & MassStorageState.MODE_OVERFLOW)
+                            == (emitterModeBefore & MassStorageState.MODE_OVERFLOW),
+                        "wirecutter does not toggle mass overflow");
+                    require(host.machine().massStorage().wholeCount() == 5,
+                        "wirecutter whole unchanged");
+                    require(host.machine().massStorage().filterStack().is(Items.STONE),
+                        "wirecutter filter unchanged");
+
+                    host.player().setItemInHand(InteractionHand.MAIN_HAND, tool("magnifying_glass"));
+                    SideAttachment magBefore = host.machine().attachments()
+                        .attachment(AttachmentSide.NORTH).orElseThrow();
+                    boolean magStrong = Gt6Attachments.REDSTONE_EMITTER.strong(magBefore);
+                    int magMode = host.machine().massStorage().mode();
+                    ItemStack magStack = host.player().getItemInHand(InteractionHand.MAIN_HAND).copy();
+
+                    click(host, InteractionHand.MAIN_HAND, Direction.NORTH, northCenter(host));
+
+                    SideAttachment magAfter = host.machine().attachments()
+                        .attachment(AttachmentSide.NORTH).orElseThrow();
+                    require(magAfter.equals(magBefore), "magnifier leaves emitter state unchanged");
+                    require(Gt6Attachments.REDSTONE_EMITTER.strong(magAfter) == magStrong,
+                        "magnifier leaves strong unchanged");
+                    assertWear(helper, host.player().getItemInHand(InteractionHand.MAIN_HAND), magStack, 1L);
+                    require(host.machine().massStorage().mode() == magMode,
+                        "magnifier leaves mass state unchanged");
+                    require(host.machine().massStorage().wholeCount() == 5,
+                        "magnifier whole unchanged");
+                    require(host.machine().massStorage().filterStack().is(Items.STONE),
+                        "magnifier filter unchanged");
+
+                    host.player().setShiftKeyDown(false);
+                    host.player().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.SHEARS));
+                    SideAttachment shearsBefore = host.machine().attachments()
+                        .attachment(AttachmentSide.NORTH).orElseThrow();
+                    boolean shearsStrong = Gt6Attachments.REDSTONE_EMITTER.strong(shearsBefore);
+                    int shearsMode = host.machine().massStorage().mode();
+
+                    click(host, InteractionHand.MAIN_HAND, Direction.NORTH, northCenter(host));
+
+                    SideAttachment shearsAfter = host.machine().attachments()
+                        .attachment(AttachmentSide.NORTH).orElseThrow();
+                    require(Gt6Attachments.REDSTONE_EMITTER.strong(shearsAfter) != shearsStrong,
+                        "shears toggles strong once");
+                    require(host.machine().massStorage().mode() == shearsMode,
+                        "shears leaves mass state unchanged");
+                    require(host.machine().massStorage().wholeCount() == 5,
+                        "shears whole unchanged");
+                    require(host.machine().massStorage().filterStack().is(Items.STONE)
+                            && host.machine().massStorage().filterStack().getCount() == 1,
+                        "shears filter unchanged");
+                }
+
+                B04MassStorageExtractionToolGameTests.cleanup(helper);
+            }
+        }
+    } finally {
+        B04MassStorageExtractionToolGameTests.cleanup(helper);
+        cleanup(helper);
+    }
+    helper.succeed();
+}
+
 }

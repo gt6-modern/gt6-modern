@@ -31,6 +31,8 @@ public final class Gt6ItemStateAudit {
         "Standalone BlockItems are stateless; placed behavior belongs to the block or its future subsystem owner.";
     private static final String BUMBLE_RATIONALE =
         "Species, scan state and genes are namespaced Data Components on the ItemStack.";
+    private static final String TAPE_RATIONALE =
+        "The six legacy tape ids carry their tier capacity and remaining uses in the tape_remaining Data Component.";
     private static final String SELECTOR_RATIONALE =
         "The registry owns Selector Tag identity; selector_configuration owns its legacy 0..24 setting.";
     private static final List<ItemStateDeclaration> DECLARATIONS = buildDeclarations();
@@ -93,16 +95,29 @@ public final class Gt6ItemStateAudit {
             "STATELESS_STANDALONE", ItemStateOwnership.STATELESS_STANDALONE
         );
         org.gt6modern.core.content.CompleteContentCatalog.loadDefault().standaloneItems()
-            .forEach(entry -> declarations.add(new ItemStateDeclaration(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, entry.registryPath()
-                ),
-                java.util.Objects.requireNonNull(
-                    catalogOwnership.get(entry.stateOwnership()),
-                    "Unknown catalog item ownership: " + entry.stateOwnership()
-                ),
-                CATALOG_STANDALONE_RATIONALE
-            )));
+            .forEach(entry -> {
+                net.minecraft.resources.ResourceLocation standaloneId =
+                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        Gt6ModernCore.MOD_ID, entry.registryPath());
+                // B04 S1: the six tape ids carry item-owned remaining uses in
+                // the tape_remaining Data Component, not registry identity alone.
+                if (org.gt6modern.neoforge.item.DuctTapeStateAdapter.matchesExactProfile(standaloneId)) {
+                    declarations.add(new ItemStateDeclaration(
+                        standaloneId,
+                        ItemStateOwnership.ITEM_OWNED,
+                        TAPE_RATIONALE
+                    ));
+                } else {
+                    declarations.add(new ItemStateDeclaration(
+                        standaloneId,
+                        java.util.Objects.requireNonNull(
+                            catalogOwnership.get(entry.stateOwnership()),
+                            "Unknown catalog item ownership: " + entry.stateOwnership()
+                        ),
+                        CATALOG_STANDALONE_RATIONALE
+                    ));
+                }
+            });
         Gt6Items.catalogBlockItems().keySet().forEach(id -> declarations.add(
             new ItemStateDeclaration(
                 id,
