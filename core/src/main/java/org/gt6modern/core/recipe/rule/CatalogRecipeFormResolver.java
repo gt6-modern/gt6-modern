@@ -65,6 +65,12 @@ public final class CatalogRecipeFormResolver {
         var wire=Catalogs.TRANSPORT.find(TransportKind.ELECTRIC_WIRE,catalogMaterial,catalogForm);
         if(wire.isPresent()) return Optional.of(new RecipeItemStack(wire.orElseThrow().id(),count,
             Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
+        // MultiTileEntityPipeFluid94: the canonical pipe_medium prefix targets native fluid pipes.
+        if(catalogForm.equals("pipe_medium")) {
+            var pipe=Catalogs.TRANSPORT.find(TransportKind.FLUID_PIPE,catalogMaterial,"medium");
+            if(pipe.isPresent()) return Optional.of(new RecipeItemStack(pipe.orElseThrow().id(),count,
+                Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
+        }
         if(!Catalogs.CONTENT.supports(catalogMaterial,catalogForm)) return Optional.empty();
         var components=Map.of(MaterialFormKeys.materialIdComponent(),MaterialFormKeys.quotedMaterialId(catalogMaterial));
         return Optional.of(new RecipeItemStack(MaterialFormKeys.formItemId(catalogForm),count,
