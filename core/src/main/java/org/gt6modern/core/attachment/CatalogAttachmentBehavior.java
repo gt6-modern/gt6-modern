@@ -21,6 +21,13 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     private static final String SIGNAL = "signal";
     private static final String MODE = "mode";
     private static final String SLOT = "slot";
+    private static final String SELECTOR_SCHEMA = "selector_schema";
+    private static final String BUTTON_VALUE = "button_value";
+    private static final String BUTTON_DESIGN = "button_design";
+    private static final java.util.Set<String> LEGACY_STATE_KEYS = java.util.Set.of(SIGNAL, MODE, SLOT);
+    private static final java.util.Set<String> BUTTON_STATE_KEYS = java.util.Set.of(
+        SIGNAL, MODE, SLOT, SELECTOR_SCHEMA, BUTTON_VALUE, BUTTON_DESIGN
+    );
     private final AttachmentCatalogEntry definition;
 
     public CatalogAttachmentBehavior(AttachmentCatalogEntry definition) {
@@ -32,6 +39,15 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
 
     @Override
     public SideAttachment defaultAttachment() {
+        if (definition.legacyClass().equals("CoverSelectorButtonPanel")) {
+            return new SideAttachment(
+                id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
+                new AttachmentFields(Map.of(
+                    SIGNAL, "0", MODE, "0", SLOT, "-1",
+                    SELECTOR_SCHEMA, "1", BUTTON_VALUE, "0", BUTTON_DESIGN, "0"
+                ))
+            );
+        }
         return new SideAttachment(
             id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
             new AttachmentFields(Map.of(SIGNAL, "0", MODE, "0", SLOT, "-1"))
@@ -40,8 +56,28 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
 
     @Override
     public SideAttachment validate(SideAttachment attachment) {
-        if (!id().equals(attachment.id()) || attachment.configuration().values().size() != 2
-                || attachment.state().values().size() != 3) {
+        if (!id().equals(attachment.id()) || attachment.configuration().values().size() != 2) {
+            throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+        }
+        boolean button = definition.legacyClass().equals("CoverSelectorButtonPanel");
+        int stateSize = attachment.state().values().size();
+        if (button) {
+            if (stateSize == 3) {
+                // legacy old3 state: exactly the three legacy keys, no new schema fields.
+                if (!attachment.state().values().keySet().equals(LEGACY_STATE_KEYS)) {
+                    throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+                }
+            } else if (stateSize == 6) {
+                if (!attachment.state().values().keySet().equals(BUTTON_STATE_KEYS)) {
+                    throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+                }
+                requireExactInt(attachment, SELECTOR_SCHEMA, 1, 1);
+                requireExactInt(attachment, BUTTON_VALUE, 0, 10);
+                requireExactInt(attachment, BUTTON_DESIGN, 0, 7);
+            } else {
+                throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+            }
+        } else if (stateSize != 3) {
             throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
         }
         binary(attachment.configuration().require(INVERTED));
@@ -54,6 +90,13 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
             throw new IllegalArgumentException("Invalid catalog cover mode/slot");
         }
         return attachment;
+    }
+
+    private static void requireExactInt(SideAttachment attachment, String key, int min, int max) {
+        int value = Integer.parseInt(attachment.state().require(key));
+        if (value < min || value > max) {
+            throw new IllegalArgumentException("Invalid catalog cover field " + key + ": " + value);
+        }
     }
 
     public AttachmentEvaluation evaluate(SideAttachment attachment, AttachmentMetrics metrics) {
@@ -107,6 +150,17 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
             }
             return AttachmentInteractionResult.ignored(attachment);
         }
+        if (SelectorAttachmentLogic.supports(definition)) {
+            // Core compatibility path: host mode is the current stored mode and stopped is false.
+            // The platform component supplies real host mode/stopped by calling the utility directly.
+            SelectorAttachmentLogic.Result result = SelectorAttachmentLogic.interact(
+                definition, attachment, interaction, mode(attachment), false
+            );
+            if (!result.handled()) {
+                return AttachmentInteractionResult.ignored(result.attachment());
+            }
+            return AttachmentInteractionResult.handled(result.attachment(), MODE_CHANGED);
+        }
         if (interaction.action() != AttachmentInteractionAction.USE) {
             return AttachmentInteractionResult.ignored(attachment);
         }
@@ -114,16 +168,6 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
             return AttachmentInteractionResult.handled(attachment, new NamespacedId(
                 "gt6modern", "cover/open_crafting"
             ));
-        }
-        if (definition.legacyClass().equals("CoverSelectorManual")
-                || definition.legacyClass().equals("CoverSelectorButtonPanel")) {
-            int next = definition.legacyClass().equals("CoverSelectorButtonPanel")
-                ? Math.clamp(interaction.faceU() / 4 + (interaction.faceV() / 4) * 4, 0, 15)
-                : clickedMode(mode(attachment), interaction.faceU(), interaction.faceV());
-            return AttachmentInteractionResult.handled(
-                attachment.withState(attachment.state().with(MODE, Integer.toString(next))),
-                MODE_CHANGED
-            );
         }
         String field = interaction.sneaking() ? INVERTED : OUTWARD;
         boolean next = !binary(attachment.configuration().require(field));
@@ -193,6 +237,15 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     @Override
     public AttachmentFields visualState(SideAttachment attachment) {
         SideAttachment checked = validate(attachment);
+        if (definition.legacyClass().equals("CoverSelectorButtonPanel")) {
+            String design = checked.state().values().containsKey(BUTTON_DESIGN)
+                ? checked.state().require(BUTTON_DESIGN) : "0";
+            return new AttachmentFields(Map.of(
+                SIGNAL, checked.state().require(SIGNAL),
+                MODE, checked.state().require(MODE),
+                BUTTON_DESIGN, design
+            ));
+        }
         return new AttachmentFields(Map.of(
             SIGNAL, checked.state().require(SIGNAL),
             MODE, checked.state().require(MODE)

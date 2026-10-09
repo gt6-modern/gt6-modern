@@ -2636,3 +2636,27 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `E:/src/gt6-modern/.wt/f02/fluid_spring.png` SHA-256 `FEDF3D54241BD047BCD8E81A87D6271A92DF2C7B7799C98C96E20431066458B2`
 - **certificate**
   - `E:/src/gt6-modern/.wt/f02/back.png` SHA-256 `9A374C8A50FE6BDB535F9F5275BD215434F66466523DAB985F8564D0FF1B656A`
+
+
+### B04 selector cover surfaces (2026-10-09)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/`.
+License: source `LICENSE.assets`, CC0 1.0; these numeric/button cover surfaces
+are not logo assets and do not use `LICENSE.logos`.
+
+The following 75 PNG imports preserve original bytes under modern
+`neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/`:
+- `redstoneselector/`: `0.png` through `15.png` plus `underlay.png` (17).
+- `manualselector/`: `0.png` through `15.png` plus `underlay.png` (17).
+- `selectortag/`: `0.png` through `15.png` plus `underlay.png` (17).
+- `buttonselector/`: `0.png` through `15.png` plus `underlay.png`,
+  `underlay_0_to_15.png`, `underlay_0_to_f.png`, `underlay_1_to_16.png`,
+  `underlay_16_1_to_15.png`, `underlay_keypad_1_to_9.png`,
+  `underlay_keypad_9_to_1.png`, and `underlay_bits.png` (24).
+
+Source `buttonselector/underlay_0_to_F.png` is renamed to
+`buttonselector/underlay_0_to_f.png` to satisfy lowercase resource paths;
+its image bytes are unchanged. All other relative names remain unchanged.
+The shared layered cover renderer uses the source underlay/overlay pairs,
+including the source eight-design ButtonPanel order.

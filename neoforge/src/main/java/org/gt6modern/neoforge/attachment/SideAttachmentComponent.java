@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.attachment;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.function.Consumer;
 import java.util.function.ToIntFunction;
 import net.minecraft.nbt.CompoundTag;
@@ -12,12 +14,16 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.gt6modern.core.attachment.AttachmentAccessPolicy;
 import org.gt6modern.core.attachment.AttachmentBehavior;
+import org.gt6modern.core.attachment.AttachmentCatalogEntry;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentInteractionResult;
 import org.gt6modern.core.attachment.AttachmentHostState;
 import org.gt6modern.core.attachment.AttachmentRegistry;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.attachment.AttachmentVisual;
+import org.gt6modern.core.attachment.CatalogAttachmentBehavior;
+import org.gt6modern.core.attachment.SelectorAttachmentLogic;
 import org.gt6modern.core.attachment.SideAttachment;
 import org.gt6modern.core.attachment.SideAttachmentSet;
 import org.gt6modern.core.attachment.SideAttachmentVisualSnapshot;
@@ -49,6 +55,11 @@ public final class SideAttachmentComponent {
     // only reapply on the next pre-tick refresh. Consumed exactly once by the next refresh
     // so duplicate absent removals and non-controller removals never arm it. Not persisted.
     private boolean machineControlRemovalPending;
+    // Transient one-shot flag armed only when an actual selector attachment is removed.
+    // Consumed exactly once by consumeSelectorRemoval, which clears it BEFORE writing a
+    // zero mode to the host. Not persisted and not part of the save/visual format; reset
+    // on successful load so a missing saved cover never fabricates a removal event.
+    private boolean selectorRemovalPending;
 
     public SideAttachmentComponent(AttachmentRegistry registry, Runnable changed) {
         this.registry = Objects.requireNonNull(registry, "registry");
@@ -135,6 +146,12 @@ public final class SideAttachmentComponent {
             if (request.isPresent()) {
                 machineControlRemovalPending = true;
             }
+            // Arm the selector removal flag only for a genuine selector cover, detected
+            // through the catalog definition plus SelectorAttachmentLogic.supports. Set
+            // BEFORE the existing changed callback so the removal is observed exactly once.
+            if (isSelectorCover(removed.get())) {
+                selectorRemovalPending = true;
+            }
         }
         removed.ifPresent(ignored -> changed.run());
         return removed;
@@ -166,6 +183,120 @@ public final class SideAttachmentComponent {
         hostStateRevision = 0;
         machineControlPresent = false;
         machineControlRemovalPending = false;
+        // A successful load never fabricates a selector removal event.
+        selectorRemovalPending = false;
+    }
+
+    public boolean isSelector(AttachmentSide side) {
+        Objects.requireNonNull(side, "side");
+        return attachments.attachment(side).map(this::isSelectorCover).orElse(false);
+    }
+
+    public void selectorPlaced(
+        AttachmentSide side,
+        SideAttachmentHost host,
+        ToIntFunction<AttachmentSide> incomingSignal
+    ) {
+        Objects.requireNonNull(side, "side");
+        Objects.requireNonNull(host, "host");
+        Objects.requireNonNull(incomingSignal, "incomingSignal");
+        if (!host.supportsAttachment(AttachmentHostRequirement.SWITCHABLE_MODE)) {
+            return;
+        }
+        SideAttachment attachment = attachments.attachment(side).orElse(null);
+        if (attachment == null || !isSelectorCover(attachment)) {
+            return;
+        }
+        if (dispatchSelectorEvent(
+            side,
+            attachment,
+            host,
+            SelectorAttachmentLogic.Event.PLACED,
+            incomingSignal
+        )) {
+            changed.run();
+        }
+    }
+
+    public void selectorEvent(
+        SelectorAttachmentLogic.Event event,
+        SideAttachmentHost host,
+        ToIntFunction<AttachmentSide> incomingSignal
+    ) {
+        Objects.requireNonNull(event, "event");
+        Objects.requireNonNull(host, "host");
+        Objects.requireNonNull(incomingSignal, "incomingSignal");
+        if (!host.supportsAttachment(AttachmentHostRequirement.SWITCHABLE_MODE)) {
+            return;
+        }
+        List<AttachmentSide> order = AttachmentSide.stableOrder();
+        boolean coverChanged = false;
+        for (AttachmentSide side : order) {
+            SideAttachment attachment = attachments.attachment(side).orElse(null);
+            if (attachment == null || !isSelectorCover(attachment)) {
+                continue;
+            }
+            // Dispatch reads current host mode for EACH side, never cached across sides.
+            if (dispatchSelectorEvent(side, attachment, host, event, incomingSignal)) {
+                coverChanged = true;
+            }
+        }
+        if (coverChanged) {
+            changed.run();
+        }
+    }
+
+    public AttachmentInteractionResult interactSelector(
+        AttachmentSide side,
+        AttachmentInteraction interaction,
+        SideAttachmentHost host
+    ) {
+        Objects.requireNonNull(side, "side");
+        Objects.requireNonNull(interaction, "interaction");
+        Objects.requireNonNull(host, "host");
+        SideAttachment attachment = attachments.attachment(side).orElseThrow(
+            () -> new IllegalStateException("No attachment installed on side: " + side)
+        );
+        CatalogAttachmentBehavior behavior = selectorBehavior(attachment);
+        if (behavior == null) {
+            throw new IllegalStateException("Attachment is not a selector on side: " + side);
+        }
+        if (!host.supportsAttachment(AttachmentHostRequirement.SWITCHABLE_MODE)) {
+            return AttachmentInteractionResult.ignored(attachment);
+        }
+        SelectorAttachmentLogic.Result result = Objects.requireNonNull(
+            SelectorAttachmentLogic.interact(
+                behavior.definition(),
+                attachment,
+                interaction,
+                host.attachmentMode(),
+                hostState.stopped()
+            ),
+            "selector interaction result"
+        );
+        SideAttachment validated = requireSelectorIdentity(behavior, result.attachment());
+        if (result.handled()) {
+            applySelectorMode(host, result.requestedMode());
+            if (!validated.equals(attachment)) {
+                if (attachments.update(side, validated, registry)) {
+                    changed.run();
+                }
+            }
+            return AttachmentInteractionResult.handled(validated);
+        }
+        return AttachmentInteractionResult.ignored(validated);
+    }
+
+    public boolean consumeSelectorRemoval(SideAttachmentHost host) {
+        Objects.requireNonNull(host, "host");
+        if (!selectorRemovalPending
+                || !host.supportsAttachment(AttachmentHostRequirement.SWITCHABLE_MODE)) {
+            return false;
+        }
+        // Clear BEFORE writing zero so a reentry cannot consume the flag twice.
+        selectorRemovalPending = false;
+        host.setAttachmentMode(0);
+        return true;
     }
 
     /**
@@ -273,6 +404,81 @@ public final class SideAttachmentComponent {
             () -> new IllegalStateException("No attachment installed on side: " + side)
         );
         return registry.require(attachment.id());
+    }
+
+    private boolean dispatchSelectorEvent(
+        AttachmentSide side,
+        SideAttachment attachment,
+        SideAttachmentHost host,
+        SelectorAttachmentLogic.Event event,
+        ToIntFunction<AttachmentSide> incomingSignal
+    ) {
+        CatalogAttachmentBehavior behavior = selectorBehavior(attachment);
+        if (behavior == null) {
+            return false;
+        }
+        int hostMode = host.attachmentMode();
+        SelectorAttachmentLogic.Result result = Objects.requireNonNull(
+            SelectorAttachmentLogic.onEvent(
+                behavior.definition(),
+                attachment,
+                event,
+                hostMode,
+                incomingSignal.applyAsInt(side),
+                hostState.stopped()
+            ),
+            "selector event result"
+        );
+        SideAttachment validated = requireSelectorIdentity(behavior, result.attachment());
+        boolean coverChanged = false;
+        if (result.handled()) {
+            applySelectorMode(host, result.requestedMode());
+            if (!validated.equals(attachment)) {
+                coverChanged = attachments.update(side, validated, registry);
+            }
+        }
+        return coverChanged;
+    }
+
+    private static void applySelectorMode(
+        SideAttachmentHost host,
+        OptionalInt requestedMode
+    ) {
+        if (requestedMode.isPresent()) {
+            host.setAttachmentMode(requestedMode.getAsInt());
+        }
+    }
+
+    private static SideAttachment requireSelectorIdentity(
+        CatalogAttachmentBehavior behavior,
+        SideAttachment attachment
+    ) {
+        SideAttachment validated = Objects.requireNonNull(
+            behavior.validate(Objects.requireNonNull(attachment, "attachment")),
+            "validated attachment"
+        );
+        if (!behavior.id().equals(validated.id())) {
+            throw new IllegalArgumentException(
+                "Attachment behavior changed identity: " + behavior.id() + " -> " + validated.id()
+            );
+        }
+        return validated;
+    }
+
+    private CatalogAttachmentBehavior selectorBehavior(SideAttachment attachment) {
+        AttachmentBehavior behavior = registry.require(attachment.id());
+        if (!(behavior instanceof CatalogAttachmentBehavior catalog)) {
+            return null;
+        }
+        AttachmentCatalogEntry definition = catalog.definition();
+        if (!SelectorAttachmentLogic.supports(definition)) {
+            return null;
+        }
+        return catalog;
+    }
+
+    private boolean isSelectorCover(SideAttachment attachment) {
+        return selectorBehavior(attachment) != null;
     }
 
     private static CompoundTag writeHostState(

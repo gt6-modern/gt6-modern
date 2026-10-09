@@ -93,6 +93,20 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     @Override public SideAttachmentComponent attachments() { return attachments; }
     public Gt6TransportHandler transportHandler(Direction side) { return this; }
 
+    @Override public int attachmentMode() {
+        if (redstoneWire == null) {
+            throw new UnsupportedOperationException("No redstone wire attachment present");
+        }
+        return redstoneWire.mode();
+    }
+
+    @Override public void setAttachmentMode(int mode) {
+        if (redstoneWire == null) {
+            throw new UnsupportedOperationException("No redstone wire attachment present");
+        }
+        redstoneWire.setMode(mode);
+    }
+
     public net.neoforged.neoforge.items.IItemHandler itemHandler(Direction side) {
         return itemPipe == null ? null : itemPipe.itemHandler(side);
     }
@@ -185,6 +199,12 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         // item accounting for the item pipe runtime.
         entity.runtime.beginTick();
         entity.refreshAttachmentControl(level);
+        if (entity.redstoneWire != null
+                && level instanceof net.minecraft.server.level.ServerLevel) {
+            entity.dispatchSelectorEvent(
+                org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.PRE_TICK, level
+            );
+        }
         if (entity.energyWire != null) {
             entity.energyWire.tickServer(level);
         }
@@ -200,6 +220,12 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         if (entity.fluidPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
             entity.fluidPipe.tickServer(server, entity);
         }
+        if (entity.redstoneWire != null
+                && level instanceof net.minecraft.server.level.ServerLevel) {
+            entity.dispatchSelectorEvent(
+                org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.POST_TICK, level
+            );
+        }
     }
 
     void refreshAttachmentControl(Level actualLevel) {
@@ -209,6 +235,31 @@ public final class CatalogTransportBlockEntity extends BlockEntity
             Direction direction = AttachmentDirections.direction(side);
             return view.getSignal(getBlockPos().relative(direction), direction);
         });
+    }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        Level actualLevel = getLevel();
+        if (actualLevel == null || actualLevel.isClientSide || redstoneWire == null) {
+            return;
+        }
+        refreshAttachmentControl(actualLevel);
+        dispatchSelectorEvent(
+            org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.LOADED, actualLevel
+        );
+    }
+
+    private int incomingSignal(Level actualLevel, Direction direction) {
+        return loadedSignalView(actualLevel).getSignal(getBlockPos().relative(direction), direction);
+    }
+
+    void dispatchSelectorEvent(
+        org.gt6modern.core.attachment.SelectorAttachmentLogic.Event event, Level actualLevel
+    ) {
+        attachments.consumeSelectorRemoval(this);
+        attachments.selectorEvent(event, this, side -> incomingSignal(
+            actualLevel, AttachmentDirections.direction(side)
+        ));
     }
 
     /**
@@ -281,6 +332,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
             BlockState state = getBlockState(pos);
             BlockEntity be = getBlockEntity(pos);
             int cover = be instanceof SideAttachmentHost host ? coverStrongSignal(pos, direction, host) : 0;
+            if (be instanceof CatalogTransportBlockEntity) return Math.max(state.getDirectSignal(this, pos, direction), cover);
             if (cover > 0) return cover;
             return state.getDirectSignal(this, pos, direction);
         }

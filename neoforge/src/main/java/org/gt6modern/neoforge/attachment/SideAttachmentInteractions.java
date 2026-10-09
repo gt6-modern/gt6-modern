@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.SignalGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -28,6 +29,7 @@ import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.attachment.SideAttachment;
+import org.gt6modern.core.attachment.SelectorAttachmentLogic;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.attachment.covers.FluidFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.CoverControllerBehavior;
@@ -40,8 +42,10 @@ import org.gt6modern.core.attachment.covers.ShutterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ShutterMode;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.registration.Gt6Items;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
+import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Server-authoritative placement, configuration and removal for pipe attachments. */
 public final class SideAttachmentInteractions {
@@ -78,7 +82,8 @@ public final class SideAttachmentInteractions {
                 side,
                 cell,
                 component,
-                installed
+                installed,
+                host
             );
         }
 
@@ -99,14 +104,39 @@ public final class SideAttachmentInteractions {
             }
             return ItemInteractionResult.SUCCESS;
         }
+        boolean selector = Gt6Attachments.CATALOG.get(behavior.id())
+            .filter(SelectorAttachmentLogic::supports)
+            .isPresent();
+        if (selector && (player.isSpectator()
+                || !level.mayInteract(player, pos)
+                || !player.mayUseItemAt(pos, direction, stack))) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!level.isClientSide) {
             SideAttachment initial = behavior.defaultAttachment();
-            if (behavior instanceof CatalogAttachmentBehavior catalogBehavior
+            if (stack.is(Gt6Items.SELECTOR_TAG.get())) {
+                int mode = stack.getOrDefault(
+                    Gt6DataComponents.SELECTOR_CONFIGURATION.get(),
+                    0
+                );
+                if (mode < 0 || mode > 15) {
+                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                }
+                initial = initial.withState(initial.state().with("mode", Integer.toString(mode)));
+                behavior.validate(initial);
+            } else if (behavior instanceof CatalogAttachmentBehavior catalogBehavior
                     && (blockEntity instanceof BrassItemPipeBlockEntity
                         || blockEntity instanceof BronzeFluidPipeBlockEntity)) {
                 initial = catalogBehavior.withOutward(initial, false);
             }
             component.install(side, initial);
+            if (selector) {
+                SignalGetter view = CatalogTransportBlockEntity.loadedSignalView(level);
+                component.selectorPlaced(side, host, s -> {
+                    Direction physical = AttachmentDirections.direction(s);
+                    return view.getSignal(pos.relative(physical), physical);
+                });
+            }
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
@@ -123,10 +153,25 @@ public final class SideAttachmentInteractions {
         AttachmentSide side,
         AttachmentFaceCoordinates.Cell cell,
         SideAttachmentComponent component,
-        SideAttachment installed
+        SideAttachment installed,
+        SideAttachmentHost host
     ) {
         if (stack.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (component.isSelector(side)) {
+            return interactWithSelector(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed,
+                host
+            );
         }
 
         if (isMachineController(installed)) {
@@ -235,6 +280,116 @@ public final class SideAttachmentInteractions {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
+    private static ItemInteractionResult interactWithSelector(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed,
+        SideAttachmentHost host
+    ) {
+        AttachmentCatalogEntry definition = Gt6Attachments.CATALOG.get(installed.id()).orElse(null);
+        if (definition == null || !"CoverSelectorButtonPanel".equals(definition.legacyClass())) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (ToolItemStateAdapter.supportsAction(stack, "screwdriver")) {
+            return interactWithSelectorTool(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed,
+                host,
+                false
+            );
+        }
+        if (ToolItemStateAdapter.supportsAction(stack, "chisel")) {
+            return interactWithSelectorTool(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed,
+                host,
+                true
+            );
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    private static ItemInteractionResult interactWithSelectorTool(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed,
+        SideAttachmentHost host,
+        boolean designTool
+    ) {
+        NamespacedId tool = designTool
+            ? NamespacedId.parse("gt6modern:chisel")
+            : NamespacedId.parse("gt6modern:screwdriver");
+        if (!ToolItemStateAdapter.supportsAction(stack, tool.path())) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (player.isSpectator()
+            || !level.mayInteract(player, pos)
+            || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        long sourceFee = designTool ? 100L : 10000L;
+        var prepared = ToolItemStateAdapter.prepareUse(
+            stack,
+            tool.path(),
+            sourceFee,
+            level.random
+        );
+        if (prepared.isEmpty()) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        var result = component.interactSelector(
+            side,
+            AttachmentInteraction.tool(
+                tool,
+                cell.u(),
+                cell.v(),
+                player.isShiftKeyDown()
+            ),
+            host
+        );
+        if (result.handled()) {
+            ToolItemStateAdapter.write(stack, prepared.get());
+            player.getInventory().setChanged();
+            if (!designTool) {
+                SideAttachment updated = result.attachment();
+                boolean reset = SelectorAttachmentLogic.buttonValue(updated) > 0;
+                message(
+                    player,
+                    reset
+                        ? "message.gt6modern.cover.selector.reset_enabled"
+                        : "message.gt6modern.cover.selector.reset_disabled"
+                );
+            }
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
+
     /**
      * True only for the genuine Redstone Machine Switch, identified by its catalog
      * legacy class. The Cover Controller ({@code CoverControllerBehavior.ID}) must never
@@ -324,9 +479,18 @@ public final class SideAttachmentInteractions {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+        boolean selector = component.isSelector(side);
+        if (selector && (player.isSpectator()
+                || !level.mayInteract(player, pos)
+                || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), ItemStack.EMPTY))) {
+            return InteractionResult.PASS;
+        }
         if (player.isShiftKeyDown()) {
             component.remove(side);
-            ItemStack returned = returnedCover(installed.id());
+            if (selector) {
+                component.consumeSelectorRemoval(host);
+            }
+            ItemStack returned = returnedCover(installed);
             if (!player.addItem(returned)) {
                 player.drop(returned, false);
             }
@@ -339,6 +503,14 @@ public final class SideAttachmentInteractions {
             pos,
             hit
         );
+        if (selector) {
+            component.interactSelector(
+                side,
+                AttachmentInteraction.use(cell.u(), cell.v(), false),
+                host
+            );
+            return InteractionResult.SUCCESS;
+        }
         var result = component.interact(
             side,
             AttachmentInteraction.use(cell.u(), cell.v(), false)
@@ -410,7 +582,7 @@ public final class SideAttachmentInteractions {
             if (installed == null) {
                 continue;
             }
-            ItemStack returned = returnedCover(installed.id());
+            ItemStack returned = returnedCover(installed);
             component.remove(side);
             drops.add(returned);
         }
@@ -454,6 +626,16 @@ public final class SideAttachmentInteractions {
     }
 
     static AttachmentBehavior behaviorForItem(ItemStack stack) {
+        if (stack.is(Gt6Items.SELECTOR_TAG.get())) {
+            int mode = stack.getOrDefault(
+                Gt6DataComponents.SELECTOR_CONFIGURATION.get(),
+                0
+            );
+            if (mode >= 0 && mode <= 15) {
+                return Gt6Attachments.REGISTRY.require(AttachmentId.gt6Modern("cover_selector_tag"));
+            }
+            return null;
+        }
         if (stack.is(Gt6Items.REDSTONE_EMITTER_COVER.get())) {
             return Gt6Attachments.REDSTONE_EMITTER;
         }
@@ -497,6 +679,18 @@ public final class SideAttachmentInteractions {
             return Gt6Attachments.FLUID_FILTER;
         }
         throw new IllegalArgumentException("Not a resource filter: " + id);
+    }
+
+    private static ItemStack returnedCover(SideAttachment installed) {
+        if (Gt6Attachments.CATALOG.get(installed.id())
+                .filter(definition -> "CoverSelectorTag".equals(definition.legacyClass()))
+                .isPresent()) {
+            int mode = Integer.parseInt(installed.state().require("mode"));
+            ItemStack stack = new ItemStack(Gt6Items.SELECTOR_TAG.get());
+            stack.set(Gt6DataComponents.SELECTOR_CONFIGURATION.get(), mode);
+            return stack;
+        }
+        return returnedCover(installed.id());
     }
 
     private static ItemStack returnedCover(AttachmentId id) {

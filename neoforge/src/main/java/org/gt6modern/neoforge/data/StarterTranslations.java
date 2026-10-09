@@ -4075,6 +4075,8 @@ public final class StarterTranslations {
                     "message.gt6modern.cover.shutter.mode_inverted",
                     "Shutter mode: inverted."
                 );
+                translations.put("message.gt6modern.cover.selector.reset_enabled", "Buttons will reset.");
+                translations.put("message.gt6modern.cover.selector.reset_disabled", "Buttons stay pressed.");
                 translations.put(
                     "message.gt6modern.cover.machine_controller.on",
                     "Machine runs when redstone input is ON."
@@ -4303,6 +4305,8 @@ public final class StarterTranslations {
                     "message.gt6modern.cover.shutter.mode_inverted",
                     "百叶阀模式：反转。"
                 );
+                translations.put("message.gt6modern.cover.selector.reset_enabled", "按钮将自动复位。");
+                translations.put("message.gt6modern.cover.selector.reset_disabled", "按钮将保持按下。");
                 translations.put(
                     "message.gt6modern.cover.machine_controller.on",
                     "红石输入开启时机器运行。"

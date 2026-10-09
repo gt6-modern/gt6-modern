@@ -41,4 +41,27 @@ public interface SideAttachmentHost {
             "Host does not support machine control"
         );
     }
+
+    /**
+     * Reads the current selector attachment mode for this host. Hosts that support
+     * selector attachments override this. The default fails loudly so an accidental
+     * invocation on a host that never advertised support is not silently treated as a
+     * valid mode value.
+     */
+    default int attachmentMode() {
+        throw new UnsupportedOperationException(
+            "Host does not support attachment modes"
+        );
+    }
+
+    /**
+     * Applies a selector attachment mode to this host. Hosts that support selector
+     * attachments override this. The default fails loudly so an accidental invocation
+     * on a host that never advertised support is not silently ignored.
+     */
+    default void setAttachmentMode(int mode) {
+        throw new UnsupportedOperationException(
+            "Host does not support attachment modes"
+        );
+    }
 }

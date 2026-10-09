@@ -98,6 +98,28 @@ public final class SideAttachmentSet {
         return Optional.ofNullable(removed);
     }
 
+    public boolean update(
+        AttachmentSide side,
+        SideAttachment replacement,
+        AttachmentRegistry registry
+    ) {
+        Objects.requireNonNull(side, "side");
+        Objects.requireNonNull(replacement, "replacement");
+        SideAttachment current = attachments.get(side);
+        if (current == null) {
+            throw new IllegalStateException("No attachment installed on side: " + side);
+        }
+        AttachmentBehavior behavior = Objects.requireNonNull(registry, "registry")
+            .require(current.id());
+        SideAttachment validated = requireValidIdentity(behavior, replacement);
+        if (validated.equals(current)) {
+            return false;
+        }
+        attachments.put(side, validated);
+        revision = Math.incrementExact(revision);
+        return true;
+    }
+
     public AttachmentInteractionResult interact(
         AttachmentSide side,
         AttachmentInteraction interaction,

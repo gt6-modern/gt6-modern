@@ -128,9 +128,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         }
         int wire = catalog.redstoneRuntime() == null ? 0
                 : catalog.redstoneRuntime().outputSignal(level, direction.getOpposite());
-        int cover = level instanceof Level actual
-                ? SideAttachmentInteractions.weakSignal(actual, pos, direction)
-                : 0;
+        int cover = SideAttachmentInteractions.weakSignal(level, pos, direction);
         return Math.max(wire, cover);
     }
 
@@ -142,9 +140,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         }
         int wire = catalog.redstoneRuntime() == null ? 0
                 : catalog.redstoneRuntime().outputSignal(level, direction.getOpposite());
-        int cover = level instanceof Level actual
-                ? SideAttachmentInteractions.strongSignal(actual, pos, direction)
-                : 0;
+        int cover = SideAttachmentInteractions.strongSignal(level, pos, direction);
         return Math.max(wire, cover);
     }
 
@@ -239,6 +235,21 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     ) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
         refreshConnections(level, pos, state);
+        notifyBlockUpdate(level, pos);
+    }
+
+    private static void notifyBlockUpdate(Level level, BlockPos pos) {
+        if (level.isClientSide) return;
+        net.minecraft.world.level.chunk.LevelChunk selfChunk =
+            CatalogItemPipeRuntime.loadedChunk(level, pos);
+        if (selfChunk == null
+            || !(selfChunk.getBlockEntities().get(pos) instanceof CatalogTransportBlockEntity catalog)
+            || catalog.redstoneRuntime() == null) {
+            return;
+        }
+        catalog.dispatchSelectorEvent(
+            org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.BLOCK_UPDATE, level
+        );
     }
 
 static void refreshConnections(Level level, BlockPos pos, BlockState state) {
