@@ -378,6 +378,9 @@ public final class CatalogDrawerRuntime implements Container {
     }
 
     private static AttachmentSide toAttachmentSide(Direction direction) {
+        if (direction == null) {
+            return null;
+        }
         return switch (direction) {
             case DOWN -> AttachmentSide.DOWN;
             case UP -> AttachmentSide.UP;
