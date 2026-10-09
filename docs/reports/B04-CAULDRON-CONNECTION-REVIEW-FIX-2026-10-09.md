@@ -15,7 +15,7 @@ Exactly three paths changed: CatalogTransportBlock, new CatalogFluidPipeCauldron
 - Transport focused suite: **113/113 PASS**, zero failure/error/skip; includes five new endpoint unit tests with actual catalog capacities300/900/1800 and333/334 boundary checks, empty/water levels and non-cauldron capability behavior.
 - Behavioral RED was **NOT_RUN**: the new helper does not exist on the old tree, so test-only compilation failure would not be evidence of a behavioral failure.
 - Added real native arm assertion was compiled but **NOT_RUN**. No current native success is claimed.
-- The full aggregate gate for this latest three-file change is still pending. The preceding3475 Java/109 focused/Python53 successes apply to source cf795f93, not automatically to this source.
+- Full test/build for this exact source subsequently **PASSed in5m52s, exit0**: **3480 Java XML tests**, zero failures/errors/skips. NeoForge1420 ran freshly; core1729, migration328 and localization3 were UP-TO-DATE. Content/locale/UI gates passed and all three changed source hashes remained unchanged. The preceding Python53 run applies to cf795f93 and is not described as rerun on this tree.
 
 ## Previous native attempts: final outcome
 
