@@ -176,6 +176,12 @@ public class MachineBlock extends BaseEntityBlock {
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
         }
+        InteractionResult massStorageResult =
+            MassStorageInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        if (massStorageResult != InteractionResult.PASS) {
+            return massStorageResult;
+        }
+
         InteractionResult drawerLockerResult =
             DrawerLockerInteractions.useWithoutItem(state, level, pos, player, hitResult);
         if (drawerLockerResult != InteractionResult.PASS) {
@@ -341,6 +347,13 @@ public class MachineBlock extends BaseEntityBlock {
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
         }
+        // B04: mass storage basic click owns item interaction before the sensor panel.
+        net.minecraft.world.ItemInteractionResult massStorageItemResult =
+            MassStorageInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (massStorageItemResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            return massStorageItemResult;
+        }
+
         // B04: the sensor panel owns tool clicks (screwdriver/wrench/monkeywrench/softhammer).
         if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
             net.minecraft.world.ItemInteractionResult sensorResult =

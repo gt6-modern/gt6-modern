@@ -322,14 +322,29 @@ private static void requireType(CompoundTag tag, String name, int type) {
      * identity as the offered stack. Dishonest handlers cannot be recovered by
      * this model.
      */
-    public int tick(long gameTime, IItemHandler below) {
-        if (active == null || !active.getAsBoolean()) return 0;
-        if (busy) return 0;
-        if ((state.mode() & MassStorageState.MODE_SEALED) != 0) return 0;
-        if (!dirty && Math.floorMod(gameTime, 100) != 0) return 0;
-        // Clear before output so a re-entrant callback cannot re-trigger us
-        // and so we do not lose the dirty flag if output throws.
+    private boolean tickGateDue(long gameTime) {
+        if (active == null || !active.getAsBoolean()) return false;
+        if (busy) return false;
+        if ((state.mode() & MassStorageState.MODE_SEALED) != 0) return false;
+        if (!dirty && Math.floorMod(gameTime, 100) != 0) return false;
+        boolean eligible = state.filter() != null && state.outputLimit(1) > 0;
+        // Clear before any supplier call so a re-entrant callback cannot
+        // re-trigger us, and so we do not lose the dirty flag if the
+        // (possibly absent) downward target or output throws. An absent or
+        // unresolved target still advances past this tick.
         dirty = false;
+        return eligible;
+    }
+
+    public int tick(long gameTime) {
+        if (!tickGateDue(gameTime)) return 0;
+        IItemHandler target = downwardTarget.get();
+        if (target == null) return 0;
+        return outputDownward(target, false);
+    }
+
+    public int tick(long gameTime, IItemHandler below) {
+        if (!tickGateDue(gameTime)) return 0;
         return outputDownward(below, false);
     }
 

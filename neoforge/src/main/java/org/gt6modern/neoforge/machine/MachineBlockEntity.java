@@ -1291,10 +1291,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (massStorage != null) {
-            IItemHandler target = massStorageDownwardTarget();
-            if (target != null) {
-                massStorage.tick(observedServerTicks, target);
-            }
+            massStorage.tick(observedServerTicks);
             return;
         }
         if (hopper != null) {
