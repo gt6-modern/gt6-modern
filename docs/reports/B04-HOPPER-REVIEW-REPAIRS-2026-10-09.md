@@ -60,3 +60,9 @@ These three new review findings now have repairs and regression evidence, pendin
 
 
 The completed 648-case GREEN report also contains required native case `quadruplebundlecraftingchains`, status PASS, with no failure/error in its XML testcase. This is actual execution of the Quadruple bundle crafting-chain fixture, not compilation-only evidence. It does not remove the four remaining prerequisite failures.
+
+## Independent normal-terrain and real-restart proof (2026-10-09 13:40 UTC)
+
+After the combined build, the unchanged source/resource tree completed the four environment-dependent scenarios through the official acceptance server in an ordinary world with seed 602214076000. Positive markers confirm natural layered ore survival after real unload/reload and exactly-once survival drops; natural material markers surviving unload/reload with exactly-once pickup/break; and naturally generated tree leaves and hand-collectible sticks. The restart fixture was prepared, saved with flush, and stopped cleanly; a second independent JVM opened the same world and verified retained resin, maple contents and blueberries without duplicate production.
+
+Both server runs saved and stopped with exit 0, forced=false, and no late fixture failure. The orchestration exited 0; all 89147 protected source/generated paths retained their hashes. These are separate positive normal-world and cross-process proofs for the four prerequisite cases. The earlier flat 648-case report and XML remain unchanged at 644 PASS / 4 prerequisite FAIL; they are not relabeled 648/648. Together these records document the tested scenarios in their required environments, without claiming the remaining B04 feature scope is finished.
