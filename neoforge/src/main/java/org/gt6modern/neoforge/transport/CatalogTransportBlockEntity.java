@@ -25,6 +25,7 @@ import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Persistent server-authoritative node for every data-driven transport definition. */
@@ -49,6 +50,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         Gt6Attachments.REGISTRY, this::attachmentChanged
     );
     private final CatalogItemPipeRuntime itemPipe;
+    private final CatalogEnergyWireRuntime energyWire;
 
     public CatalogTransportBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.CATALOG_TRANSPORT.get(), pos, state);
@@ -65,6 +67,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                 definition, attachments, this::setChanged, this::isRemoved
             )
             : null;
+        energyWire = CatalogEnergyWireRuntime.supports(definition.kind())
+            ? new CatalogEnergyWireRuntime(this)
+            : null;
     }
 
     @Override public TransportCatalogEntry definition() { return definition; }
@@ -77,6 +82,12 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     CatalogItemPipeRuntime itemPipeRuntime() { return itemPipe; }
+
+    public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
+
+    public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        return energyWire == null ? null : energyWire.handler(side);
+    }
 
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
@@ -128,6 +139,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         // item accounting for the item pipe runtime.
         entity.runtime.beginTick();
         entity.refreshAttachmentControl(level);
+        if (entity.energyWire != null) {
+            entity.energyWire.tickServer(level);
+        }
         if (entity.itemPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
             entity.itemPipe.tickServer(server, entity);
         }

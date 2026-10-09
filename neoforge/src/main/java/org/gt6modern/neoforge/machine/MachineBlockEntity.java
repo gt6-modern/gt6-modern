@@ -577,9 +577,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E08 S3: legacy portals relay sided GT energy access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
-            return target == null ? null
-                : target.level().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
-                    target.pos(), target.side());
+            if (target == null) return null;
+            var targetLevel = target.level();
+            var targetPos = target.pos();
+            var chunk = targetLevel.getChunkSource().getChunkNow(
+                targetPos.getX() >> 4, targetPos.getZ() >> 4);
+            if (chunk == null) return null;
+            var state = chunk.getBlockState(targetPos);
+            var be = chunk.getBlockEntities().get(targetPos);
+            if (be != null && be.isRemoved()) return null;
+            if (state.hasBlockEntity() && be == null) return null;
+            return targetLevel.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                targetPos, state, be, target.side());
         }
         if (survivalSteam != null) return survivalSteam.energy();
         // P12-G03 S4 gap 5: the drill exposes its own RU input guard (capacity

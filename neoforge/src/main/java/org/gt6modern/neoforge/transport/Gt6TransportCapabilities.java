@@ -36,5 +36,10 @@ public final class Gt6TransportCapabilities {
             Gt6BlockEntities.CATALOG_TRANSPORT.get(),
             CatalogTransportBlockEntity::itemHandler
         );
+        event.registerBlockEntity(
+            org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.CATALOG_TRANSPORT.get(),
+            CatalogTransportBlockEntity::nativeEnergyHandler
+        );
     }
 }

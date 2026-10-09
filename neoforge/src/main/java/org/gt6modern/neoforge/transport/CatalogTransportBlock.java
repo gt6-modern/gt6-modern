@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -105,6 +106,18 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         return InteractionResult.SUCCESS;
     }
 
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        super.entityInside(state, level, pos, entity);
+        if (!level.isClientSide
+            && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport) {
+            CatalogEnergyWireRuntime runtime = transport.energyRuntime();
+            if (runtime != null) {
+                runtime.entityInside(entity);
+            }
+        }
+    }
+
     @Override protected boolean isSignalSource(BlockState state) { return true; }
 
     @Override
@@ -187,6 +200,12 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
                         && allowsConnection(neighbor, opposite)
                         && own.canConnectTransport(side, other)
                         && other.canConnectTransport(opposite, own);
+                } else if (!(neighbor instanceof TransportNodeHost)
+                    && self instanceof CatalogTransportBlockEntity catalog
+                    && catalog.energyRuntime() != null) {
+                    connected = allowsConnection(self, side)
+                        && allowsConnection(neighbor, opposite)
+                        && CatalogEnergyWireRuntime.connectsTo(level, pos, side);
                 } else if (!(neighbor instanceof TransportNodeHost)
                     && self instanceof CatalogTransportBlockEntity catalog
                     && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.ITEM_PIPE) {

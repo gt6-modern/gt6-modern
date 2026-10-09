@@ -32,8 +32,9 @@ import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
  *
  * <p>Routing is an explicit-stack depth-first walk in legacy direction order
  * DOWN, UP, NORTH, SOUTH, WEST, EAST. A global visited set of (level, position)
- * keys marks the owner, the position adjacent to the original input, and every
- * traversed wire, so a closed loop cannot pay a packet back to its source. Each
+ * keys marks the owner, every traversed wire, and every visited sink. The
+ * entry physical face is skipped; other faces may reach a source endpoint
+ * once according to that endpoint's actual acceptance boundary. Each
  * segment attenuates the offer exactly once; the remaining packet count is offered
  * to permitted sides except the segment entry direction, with both the local cover
  * access policy and the reciprocal neighbour connection required.
@@ -234,10 +235,6 @@ public final class CatalogEnergyWireRuntime {
             Key ownerKey = new Key(level, ownerPos);
             if (!context.visited.add(ownerKey)) {
                 return new EnergyReception(0L, 0L, false);
-            }
-            Direction input = side;
-            if (input != null) {
-                context.visited.add(new Key(level, ownerPos.relative(input)));
             }
             long billed = route(level, this, ownerPos, side, packet, simulate, context);
             return new EnergyReception(billed, 0L, false);
