@@ -1,5 +1,9 @@
 # B04 Chest world-host stage — 2026-10-09
 
+## Existing modern-save warning
+
+**Use only disposable copies of backed-up worlds. Existing modern-save compatibility is not complete; this WIP is not release or merge ready.** This PR already lowered `storage_item/0177`, `storage_item/500178` and `storage_item/32745` from 64 to 16. Previously legitimate 64-count stacks can be truncated by vanilla EnderChest loading. The safe compatibility strategy is still under review; the stage tests below do not establish old-save safety. This is distinct from import compatibility with GregTech 6 worlds and from the separate, not-yet-applied fluid-pipe stack-limit work.
+
 ## Task
 B04 — Storage, transport and automatic control. This is the ordinary Chest world-host stage within the complete package, not package completion.
 
