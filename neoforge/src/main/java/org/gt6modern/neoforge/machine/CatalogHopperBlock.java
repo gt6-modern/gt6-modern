@@ -219,4 +219,12 @@ protected boolean isSignalSource(BlockState state) {
         }
         return stack;
     }
+
+    private static final net.minecraft.world.phys.shapes.VoxelShape SUPPORT_SHAPE =
+            Block.box(0, 10, 0, 16, 16, 16);
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return SUPPORT_SHAPE;
+    }
 }
