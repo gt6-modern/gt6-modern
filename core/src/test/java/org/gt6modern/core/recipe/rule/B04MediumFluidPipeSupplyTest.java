@@ -26,6 +26,30 @@ class B04MediumFluidPipeSupplyTest {
             .find(TransportKind.FLUID_PIPE,material,"medium").orElseThrow().id();
     }
 
+    @Test void allSevenCanonicalPipeVariantsResolveToNativeFluidPipeEntries() {
+        var catalog=CompleteTransportCatalog.loadDefault();
+        var entries=catalog.entries(TransportKind.FLUID_PIPE);
+        assertEquals(280,entries.size(),"40 materials x 7 variants");
+        var byVariant=entries.stream().collect(java.util.stream.Collectors.groupingBy(
+            e -> e.variant(), java.util.stream.Collectors.counting()));
+        assertEquals(java.util.Set.of("tiny","small","medium","large","huge","quadruple","nonuple"),
+            byVariant.keySet());
+        for (String variant : java.util.Set.of("tiny","small","medium","large","huge","quadruple","nonuple")) {
+            assertEquals(40L,byVariant.get(variant).longValue(),() -> "variant count: "+variant);
+        }
+        for (var entry : entries) {
+            var resolved=CatalogRecipeFormResolver.resolve(entry.materialId(),"pipe_"+entry.variant(),2);
+            assertTrue(resolved.isPresent(),() -> "must resolve: "+entry.materialId()+" pipe_"+entry.variant());
+            var stack=resolved.orElseThrow();
+            assertEquals(entry.id(),stack.itemId());
+            assertEquals(2L,stack.itemCount());
+            assertTrue(stack.components().isEmpty());
+            assertTrue(stack.componentPatch().added().isEmpty());
+            assertTrue(stack.componentPatch().removed().isEmpty());
+            assertTrue(stack.materialForm().isEmpty());
+        }
+    }
+
     @Test void canonicalPipeMediumBridgesToNativeFluidPipeForAllFourTargets() {
         record Target(MaterialId material, NamespacedId id){}
         List<Target> targets=List.of(
@@ -46,13 +70,12 @@ class B04MediumFluidPipeSupplyTest {
         }
     }
 
-    @Test void unknownMaterialPipeMediumAndOtherPipePrefixesStayUnprovided() {
-        assertTrue(CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern("missing_material"),"pipe_medium",1).isEmpty());
-        var catalog=CompleteContentCatalog.loadDefault();
-        for (String form : List.of("pipe_tiny","pipe_small","pipe_large","pipe_huge")) {
-            var resolved=CatalogRecipeFormResolver.resolve(STAINLESS,form,1);
-            if(catalog.supports(STAINLESS,form)) continue; // generic supported form is a real provider
-            assertTrue(resolved.isEmpty(),() -> "unexpanded prefix must stay unprovided: "+form);
+    @Test void unknownMaterialAndNonsensePipePrefixesAreRefused() {
+        for (String form : List.of("pipe_tiny","pipe_small","pipe_medium","pipe_large","pipe_huge","pipe_quadruple","pipe_nonuple")) {
+            assertTrue(CatalogRecipeFormResolver.resolve(MaterialId.gt6Modern("missing_material"),form,1).isEmpty(),
+                () -> "unknown material must stay unprovided: "+form);
+            assertTrue(CatalogRecipeFormResolver.resolve(STAINLESS,"pipe_nonsense",1).isEmpty(),
+                "unlisted nonsense pipe prefix must stay unprovided");
         }
         assertTrue(CatalogRecipeFormResolver.resolve(STAINLESS,"pipe_medium",1)
             .map(stack -> stack.materialForm().isEmpty()).orElse(false));
