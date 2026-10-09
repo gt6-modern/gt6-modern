@@ -135,13 +135,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private boolean itemCapable() {
         return chest != null || drawer != null || locker != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
-            || multiblockInventory != null || portal != null;
+            || multiblockInventory != null || portal != null
+            || (extender != null && extender.profile().inventory);
     }
 
     private boolean fluidCapable() {
         return basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.boiler != null)
-            || portal != null;
+            || portal != null
+            || (extender != null && extender.profile().fluid);
     }
 
     /**
@@ -179,6 +181,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private PortalRuntime portal;
     /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
     private SensorRuntime sensor;
+    /** B04: extender/bridge inventory/fluid relay runtime, or null for other machines. */
+    private ExtenderRuntime extender;
     /** B04: sensor panel front/input facings; null until explicitly set or legacy-migrated. */
     private Direction sensorFront;
     private Direction sensorInput;
@@ -233,6 +237,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
+        this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
@@ -359,6 +364,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** P12-E08 S3: exposed portal runtime, or null for non-portal machines. */
     public PortalRuntime portal() {
         return portal;
+    }
+
+    /** B04: exposed extender/bridge runtime, or null for non-extender machines. */
+    public ExtenderRuntime extender() {
+        return extender;
     }
 
     /**
@@ -546,6 +556,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IItemHandler rawItemHandler(Direction side) {
+        if (extender != null) return extender.items(side);
         if (chest != null) return chestItems;
         if (drawer != null) return drawer.itemHandler(side);
         if (locker != null) return locker.itemHandler();
@@ -591,6 +602,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IFluidHandler rawFluidHandler(Direction side) {
+        if (extender != null) return extender.fluids(side);
         // P12-E08 S3: legacy portals relay sided fluid access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -1352,6 +1364,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private static final String VISUAL_STATE_NBT = "gt6modern_visual_state";
+    private static final String EXTENDER_RUNTIME_NBT = "gt6modern_extender_runtime";
     private static final String ATTACHMENT_VISUALS_NBT = "gt6modern_attachment_visuals";
     /** B04: compact client sensor panel payload key. */
     private static final String SENSOR_VISUAL_NBT = "gt6modern_sensor_visual";
@@ -1363,6 +1376,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
         tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
+        if (extender != null) {
+            tag.put(EXTENDER_RUNTIME_NBT, extender.save());
+        }
         // B04: compact sensor panel payload; deliberately omits the averaging ring.
         SensorPanelCodec.Visual sensorVisual = sensor == null ? null : sensorPanelVisual();
         if (sensorVisual != null) {
@@ -1374,6 +1390,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+        // B04: versioned full extender state, loaded silently (never via setters, so
+        // client load cannot emit server notifications). Malformed payloads are ignored.
+        if (extender != null && tag.contains(EXTENDER_RUNTIME_NBT, Tag.TAG_COMPOUND)) {
+            try {
+                extender.load(tag.getCompound(EXTENDER_RUNTIME_NBT));
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed extender runtime sync: {}", exception.getMessage());
+            }
+        }
         if (tag.contains(ATTACHMENT_VISUALS_NBT, Tag.TAG_COMPOUND)) {
             try {
                 attachments.applyVisualUpdateTag(tag.getCompound(ATTACHMENT_VISUALS_NBT));
@@ -1535,6 +1560,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-G03 S4 gap 5: the drill persists its energy/lubricant/stone type/output.
         if (bedrockDrill != null) {
             machine.put("bedrock_drill", bedrockDrill.save(registries));
+        }
+        // B04: persist the extender/bridge double-facing state (versioned schema).
+        if (extender != null) {
+            machine.put("extender", extender.save());
         }
         tag.put(MACHINE_DATA, machine);
     }
@@ -1717,6 +1746,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-G03 S4 gap 5: restore the drill's energy/lubricant/stone type/output.
         if (bedrockDrill != null && machine.contains("bedrock_drill", Tag.TAG_COMPOUND)) {
             bedrockDrill.load(machine.getCompound("bedrock_drill"), registries);
+        }
+        // B04: restore the extender/bridge double-facing state; corrupt payloads fail
+        // closed by keeping the previous valid facings (ExtenderRuntime.load is atomic).
+        if (extender != null) {
+            if (machine.contains("extender", Tag.TAG_COMPOUND)) {
+                try {
+                    extender.load(machine.getCompound("extender"));
+                } catch (IllegalArgumentException exception) {
+                    LOGGER.warn("Skipping corrupt extender state for {}: {}",
+                        entry.id(), exception.getMessage());
+                }
+            } else {
+                LOGGER.warn("Skipping extender state for {}: missing payload", entry.id());
+            }
         }
         // P12-E08 S3: restore the portal activation flag (fail closed to inactive).
         if (portal != null && machine.contains("portal", Tag.TAG_COMPOUND)) {

@@ -36,7 +36,7 @@ import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
  * rule that {@code disabledOutputs} gates active sending, not external inventory
  * extraction.
  */
-final class CatalogItemPipeRuntime {
+public final class CatalogItemPipeRuntime {
     private static final int SCHEMA_VERSION = 1;
     private static final String SCHEMA_VERSION_KEY = "schema_version";
     private static final String INVENTORY_KEY = "inventory";

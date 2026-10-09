@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.IItemHandler;
+import org.gt6modern.core.transport.TransportKind;
+import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
+import org.gt6modern.neoforge.transport.CatalogItemPipeRuntime;
+import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
+
+public final class ExtenderTargetResolver {
+    private ExtenderTargetResolver() {
+    }
+
+    public static Direction targetSide(Direction front, Direction second, Direction access) {
+        return access == front ? second : front;
+    }
+
+    public static IItemHandler items(BlockEntity host, Direction front, Direction second, Direction access) {
+        return itemsAt(host, targetSide(front, second, access));
+    }
+
+    public static IFluidHandler fluids(BlockEntity host, Direction front, Direction second, Direction access) {
+        return fluidsAt(host, targetSide(front, second, access));
+    }
+
+    public static IItemHandler bridgeItems(BlockEntity host, Direction access) {
+        return access == null ? null : itemsAt(host, access.getOpposite());
+    }
+
+    public static IFluidHandler bridgeFluids(BlockEntity host, Direction access) {
+        return access == null ? null : fluidsAt(host, access.getOpposite());
+    }
+
+    private static IItemHandler itemsAt(BlockEntity host, Direction outbound) {
+        Target target = resolve(host, outbound);
+        if (target == null) {
+            return null;
+        }
+        BlockEntity targetBe = target.blockEntity();
+        if (targetBe instanceof CatalogTransportBlockEntity catalog
+                && catalog.definition().kind() == TransportKind.ITEM_PIPE) {
+            return catalog.itemHandler(target.face());
+        }
+        if (targetBe instanceof BrassItemPipeBlockEntity brass) {
+            return brass.itemHandler(target.face());
+        }
+        return CatalogItemPipeRuntime.loadedItemEndpoint(
+                target.level(), target.pos(), target.face());
+    }
+
+    private static IFluidHandler fluidsAt(BlockEntity host, Direction outbound) {
+        Target target = resolve(host, outbound);
+        return target == null
+                ? null
+                : target.level().getCapability(
+                        Capabilities.FluidHandler.BLOCK,
+                        target.pos(),
+                        target.state(),
+                        target.blockEntity(),
+                        target.face());
+    }
+
+    private static Target resolve(BlockEntity host, Direction outbound) {
+        if (host == null || outbound == null || host.isRemoved()) {
+            return null;
+        }
+        if (!(host.getLevel() instanceof ServerLevel level)) {
+            return null;
+        }
+
+        BlockPos hostPos = host.getBlockPos();
+        LevelChunk hostChunk = level.getChunkSource().getChunkNow(hostPos.getX() >> 4, hostPos.getZ() >> 4);
+        if (hostChunk == null || hostChunk.getBlockEntities().get(hostPos) != host) {
+            return null;
+        }
+
+        BlockPos targetPos = hostPos.relative(outbound);
+        LevelChunk targetChunk = level.getChunkSource().getChunkNow(targetPos.getX() >> 4, targetPos.getZ() >> 4);
+        if (targetChunk == null) {
+            return null;
+        }
+
+        BlockState state = targetChunk.getBlockState(targetPos);
+        BlockEntity targetBe = targetChunk.getBlockEntities().get(targetPos);
+        if (targetBe != null && targetBe.isRemoved()) {
+            return null;
+        }
+        if (state.hasBlockEntity() && targetBe == null) {
+            return null;
+        }
+        if (isExtender(targetBe)) {
+            return null;
+        }
+
+        return new Target(level, targetPos, state, targetBe, outbound.getOpposite());
+    }
+
+    private static boolean isExtender(BlockEntity blockEntity) {
+        if (!(blockEntity instanceof MachineBlockEntity machine)) {
+            return false;
+        }
+        return switch (machine.entry().legacyClass()) {
+            case "MultiTileEntityExtender",
+                 "MultiTileEntityExtenderController",
+                 "MultiTileEntityBridge",
+                 "MultiTileEntityBridgeController",
+                 "MultiTileEntityFilter",
+                 "MultiTileEntityFilterPrefix" -> true;
+            default -> machine.portal() != null && machine.portal().targetNodeId() != -1;
+        };
+    }
+
+    private record Target(ServerLevel level, BlockPos pos, BlockState state, BlockEntity blockEntity, Direction face) {
+    }
+}

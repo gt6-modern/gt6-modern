@@ -80,6 +80,16 @@ public final class Gt6MachineCapabilities {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.TOOL_BASIN.get(), ToolMoldBlockEntity::fluidHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PLACEABLE),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && machine.extender() != null
+                ? machine.itemHandler(side) : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PLACEABLE),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && machine.extender() != null
+                ? machine.fluidHandler(side) : null);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.TOOL_MOLD.get(), ToolMoldBlockEntity::itemHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.TOOL_BASIN.get(), ToolMoldBlockEntity::itemHandler);
