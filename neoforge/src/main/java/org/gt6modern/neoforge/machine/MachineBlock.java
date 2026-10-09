@@ -147,6 +147,9 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     protected java.util.List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        if (entry != null && entry.legacyId() == 32710) {
+            return java.util.List.of();
+        }
         java.util.List<ItemStack> loot = super.getDrops(state, builder);
         if (entry == null || !CatalogMassStorageRuntime.handles(entry)) {
             return loot;
@@ -450,7 +453,12 @@ public class MachineBlock extends BaseEntityBlock {
             // B04: consume the one-instance removal owner before any cover cleanup so cached
             // handlers are disabled before dropCovers callbacks run.
             if (machine.massStorageRemoval() != null) {
-                for (ItemStack stack : machine.massStorageRemoval().takeDropsForRemoval(level.registryAccess(), false)) {
+                for (ItemStack stack : machine.massStorageRemoval().takeDropsForRemoval(
+                        level.registryAccess(), false, (item, count) -> {
+                            // Saturation (false) is final source handling; ignore the deposit result.
+                            org.gt6modern.neoforge.machine.EnderGarbageItemPool
+                                .get((net.minecraft.server.level.ServerLevel) level).deposit(item, count);
+                        })) {
                     Block.popResource(level, pos, stack);
                 }
             }

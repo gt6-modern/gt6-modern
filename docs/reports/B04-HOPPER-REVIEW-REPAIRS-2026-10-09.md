@@ -77,3 +77,18 @@ Current combined test/build exits 0 with 3662 Java tests passing, zero failures/
 
 **P1 4230850791 remains OPEN:** normal removal can still expand a large inventory synchronously. The bounded, source-aligned item-only recovery solution is under development and is not included here. No P1 resolution or complete B04 acceptance is claimed. USB, MassStorage tool/tape/display candidates and the proposed EnderGarbage implementation are excluded.
 
+
+## Bounded removal and item-only EnderGarbage recovery (2026-10-09 15:30 UTC)
+
+This ten-file checkpoint repairs P1 4230850791 on top of the already published scheduling and basic-interaction changes. Normal unsealed whole-item removal follows the pinned source limit of 512 native-sized stacks; surplus is handed off once as a compact component-bearing template and quantity to the save's shared overworld SavedData pool. For one million native-64 items this is 32768 onsite and 967232 in the pool. Partial material drops remain separate; sealed portable loot, explosion ownership/probability and preview behavior are preserved.
+
+The pool uses the source INT_MAX (2147483647) saturation rule, not an unlimited lossless counter. Persistence stores a count-one component-bearing template separately from quantity. This stage implements four directly mapped blacklist/debug identities, not every optional legacy blacklist entry. Dump 32710 extracts through existing capability and cover checks into loaded destinations, debiting actual accepted amounts; inventory rejection does not fall through to air. Loaded non-colliding air receives at most one entity of 64 per tick, including the source's special native-max-one air stack behavior. Capability extraction remains native-stack-limited. A shared transient transfer gate prevents synchronous reentrant extraction and is released in finally.
+
+Bin 32709 is only identified to prevent return output. Rail/fire/lava/bottom-void output is blocked. Fire/lava/void use the approved no-net-change simplification of source pool self-return, without reproducing its saturation-loss edge case. No fluid pool, Bin insertion loop, global stack change, delayed queue, GUI or fallback machine loot is added.
+
+Seven new required native cases all PASS, including actual million-item bounded removal, compact pool persistence through fresh DimensionDataStorage, and recovery through Dump. The complete 673-case run is 669 PASS / four old environment prerequisites FAIL, driver exit 1, with no new rain failure. The independent normal-terrain and real-restart proofs above remain separate evidence for those old four scenarios. The new pool itself was not tested across a real server/JVM restart; fresh data-storage deserialization is not described as one. No cross-file disk transaction or new million-plus-partial combination is claimed.
+
+Final test/build exits 0: **3676 Java tests PASS**, zero failures/errors/skips, with NeoForge 1523 fresh, core 1822 cached and migration/localization 331 UP-TO-DATE. Python 53/53 PASS. All 89156 protected paths retain their hashes, and all ten publication files match the exact final tested snapshot. The focused checkpoint was 58 PASS (44 platform fresh, 14 core retained). This repair is submitted for independent review; no formal resolved state is asserted. B04 remains WIP; T1 tools, USB and remaining scope are excluded.
+
+Pinned legacy 3703e40308c8c030763fd6297dea8b210d2a77b1 anchors: TileEntityBase05Inventories 153–170 (512-stack/surplus); MultiTileEntityMassStorage 560–565 (partial drops); CS 1374–1404/1460–1484 and UT 1564 (identity/persistence/saturation); MultiTileEntityEnderGarbageDump 69–76/100/105–134; ST 455–475/702–774 (inventory and air branches).
+

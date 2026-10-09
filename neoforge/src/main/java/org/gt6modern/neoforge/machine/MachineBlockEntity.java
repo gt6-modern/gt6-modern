@@ -186,6 +186,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private BedrockDrillRuntime bedrockDrill;
     /** B04: mass storage runtime, or null for every non-mass-storage machine. */
     private final CatalogMassStorageRuntime massStorage;
+    private final CatalogEnderGarbageDumpRuntime enderGarbageDump;
     /** B04: one-instance removal owner for the mass storage runtime, or null. */
     private final MassStorageRemoval massStorageRemoval;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
@@ -260,6 +261,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             this.massStorage = null;
             this.massStorageRemoval = null;
         }
+        this.enderGarbageDump = CatalogEnderGarbageDumpRuntime.handles(entry) ? new CatalogEnderGarbageDumpRuntime(this, this::storageAutomationAllowed) : null;
+
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
@@ -504,6 +507,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return massStorage;
     }
 
+    public CatalogEnderGarbageDumpRuntime enderGarbageDump() {
+        return enderGarbageDump;
+    }
+
     /** B04: one-instance removal owner for the next lifecycle stage, or null. */
     MassStorageRemoval massStorageRemoval() {
         return massStorageRemoval;
@@ -622,6 +629,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (locker != null) return locker.itemHandler();
         if (hopper != null) return hopper.itemHandler(side);
         if (massStorage != null) return massStorage.itemHandler(side);
+
+        if (enderGarbageDump != null) return enderGarbageDump.itemHandler();
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -1292,6 +1301,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (massStorage != null) {
             massStorage.tick(observedServerTicks);
+            return;
+        }
+
+        if (enderGarbageDump != null) {
+            enderGarbageDump.tick();
             return;
         }
         if (hopper != null) {

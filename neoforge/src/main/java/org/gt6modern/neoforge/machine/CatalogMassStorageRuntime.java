@@ -470,6 +470,12 @@ private static void requireType(CompoundTag tag, String name, int type) {
     }
 
     public Removal takeForRemoval(HolderLookup.Provider registries){
+        return takeForRemoval(registries,(stack,count)->{
+            throw new IllegalStateException("Mass storage removal requires an explicit surplus sink");
+        });
+    }
+
+    public Removal takeForRemoval(HolderLookup.Provider registries,java.util.function.ObjIntConsumer<ItemStack> surplusSink){
         if(this.busy){
             throw new IllegalStateException("Mass storage busy; removal not permitted");
         }
@@ -477,50 +483,80 @@ private static void requireType(CompoundTag tag, String name, int type) {
         long originalWhole=this.state.wholeCount();
         long originalPartial=this.state.partialUnits();
         StackKey originalFilter=this.state.filter();
-        CompoundTag portable=this.save(registries);
-        java.util.List<ItemStack> drops=new java.util.ArrayList<>();
-        // legacy breakBlock drops partial forms even when sealed.
-        long remainingPartial=emitPartial(this.filterStack(),originalPartial,drops);
-        portable.putLong("partial",remainingPartial);
-        long wholeAfter;
-        if(sealed){
-            wholeAfter=originalWhole;
-        }else{
-            wholeAfter=0L;
-            long remainingWhole=originalWhole;
-            ItemStack chunkTemplate=originalFilter!=null?originalFilter.template:ItemStack.EMPTY;
-            if(chunkTemplate!=null&&!chunkTemplate.isEmpty()){
-                int max=chunkTemplate.getMaxStackSize();
-                if(max<=0)max=1;
-                while(remainingWhole>0L){
-                    int chunk=(int)Math.min((long)max,remainingWhole);
-                    ItemStack copy=chunkTemplate.copy();
-                    copy.setCount(chunk);
-                    drops.add(copy);
-                    remainingWhole-=chunk;
+        ItemStack chunkTemplate=originalFilter!=null?originalFilter.template:ItemStack.EMPTY;
+        boolean hasWholeTemplate=chunkTemplate!=null&&!chunkTemplate.isEmpty();
+        boolean debugWhole=hasWholeTemplate&&EnderGarbageItemPool.isSourceDebugItem(chunkTemplate);
+        int nativeMax=1;
+        if(hasWholeTemplate){
+            nativeMax=chunkTemplate.getMaxStackSize();
+            if(nativeMax<=0)nativeMax=1;
+        }
+        long boundedWhole=sealed?originalWhole:(debugWhole?0L:originalWhole);
+        long surplusWhole=0L;
+        if(!sealed&&!debugWhole&&hasWholeTemplate){
+            long physicalCapacity=512L*(long)nativeMax;
+            if(boundedWhole>physicalCapacity){
+                surplusWhole=boundedWhole-physicalCapacity;
+                boundedWhole=physicalCapacity;
+            }
+        }else if(!sealed&&!debugWhole&&!hasWholeTemplate){
+            surplusWhole=boundedWhole;
+            boundedWhole=0L;
+        }
+        this.busy=true;
+        try{
+            CompoundTag portable=this.save(registries);
+            java.util.List<ItemStack> drops=new java.util.ArrayList<>();
+            // legacy breakBlock drops partial forms even when sealed.
+            long remainingPartial=emitPartial(this.filterStack(),originalPartial,drops);
+            portable.putLong("partial",remainingPartial);
+            long wholeAfter;
+            if(sealed){
+                wholeAfter=originalWhole;
+            }else{
+                wholeAfter=0L;
+                if(debugWhole){
+                    // debug whole items are neither physically dropped nor sinked.
+                }else if(hasWholeTemplate){
+                    long remainingWhole=boundedWhole;
+                    while(remainingWhole>0L){
+                        int chunk=(int)Math.min((long)nativeMax,remainingWhole);
+                        ItemStack copy=chunkTemplate.copy();
+                        copy.setCount(chunk);
+                        drops.add(copy);
+                        remainingWhole-=(long)chunk;
+                    }
+                }
+                portable.putInt("whole",0);
+            }
+            boolean clearFilter=remainingPartial==0L
+                &&(!sealed||(wholeAfter==0L&&(this.state.mode()&MassStorageState.MODE_RESET_FILTER)!=0));
+            if(clearFilter){
+                portable.remove("filter");
+                portable.putLong("units",0L);
+                portable.putBoolean("has_filter",false);
+            }
+            java.util.List<ItemStack> resultDrops=java.util.List.copyOf(drops);
+            if(surplusWhole>0L){
+                ItemStack surplusCopy=chunkTemplate.copy();
+                surplusCopy.setCount(1);
+                if(surplusWhole>Integer.MAX_VALUE){
+                    surplusSink.accept(surplusCopy,Integer.MAX_VALUE);
+                }else{
+                    surplusSink.accept(surplusCopy,(int)surplusWhole);
                 }
             }
-            portable.putInt("whole",0);
+            MassStorageState.Snapshot<StackKey> empty=
+                new MassStorageState.Snapshot<>(
+                    1, state.capacity(), null, 0L, 0, 0L, state.mode());
+            this.state.restore(empty);
+            if(originalFilter!=null){
+                this.markChanged();
+            }
+            return new Removal(resultDrops,portable);
+        }finally{
+            this.busy=false;
         }
-        boolean clearFilter=remainingPartial==0L
-            &&(!sealed||(wholeAfter==0L&&(this.state.mode()&MassStorageState.MODE_RESET_FILTER)!=0));
-        if(clearFilter){
-            portable.remove("filter");
-            portable.putLong("units",0L);
-            portable.putBoolean("has_filter",false);
-        }
-        MassStorageState.Snapshot<StackKey> empty=
-            new MassStorageState.Snapshot<>(
-                1, state.capacity(), null, 0L, 0, 0L, state.mode());
-        this.state.restore(empty);
-        if(originalFilter!=null){
-            this.markChanged();
-        }
-        // emitted fractional forms follow the source family; only residual partial
-        // stack with no exact available form is retained as a proposed conservation
-        // difference needing world host payload + non-stackable attach when
-        // has_filter is set. no full-world claim is made here.
-        return new Removal(java.util.List.copyOf(drops),portable);
     }
     /**
      * Neighbor-below scheduling counterpart to the legacy

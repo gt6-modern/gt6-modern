@@ -68,6 +68,21 @@ final class MassStorageRemoval {
      * {@link #removed} is only set after the underlying operation succeeds.
      */
     List<ItemStack> takeDropsForRemoval(HolderLookup.Provider registries, boolean explosion) {
+        return this.takeDropsForRemoval(registries, explosion, (stack, count) -> {
+            throw new IllegalStateException("unexpected surplus drop for mass storage removal");
+        });
+    }
+
+    /**
+     * Performs the one-time removal transition, routing any surplus drops to the given sink.
+     *
+     * <p>For {@code explosion == false}, the sink is passed to the runtime's surplus path and is
+     * invoked at most once with any bounded whole surplus before the runtime state is
+     * cleared. For {@code explosion == true}, the sink is never used and the explosion preview is
+     * cached instead. If the sink throws, {@link #removed} stays false and the runtime is untouched.
+     */
+    List<ItemStack> takeDropsForRemoval(HolderLookup.Provider registries, boolean explosion,
+            java.util.function.ObjIntConsumer<ItemStack> surplusSink) {
         if (this.removed) {
             return List.of();
         }
@@ -80,7 +95,7 @@ final class MassStorageRemoval {
             this.runtime.discardForExplosion();
             drops = List.of();
         } else {
-            Removal removal = this.runtime.takeForRemoval(registries);
+            Removal removal = this.runtime.takeForRemoval(registries, surplusSink);
             portable = removal.portableState();
             drops = removal.drops();
         }
