@@ -13,6 +13,8 @@ import org.gt6modern.core.attachment.*;
 import org.gt6modern.core.attachment.covers.ItemFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ShutterCoverBehavior;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.EntityType;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -200,4 +202,96 @@ void shutterPickupAndSlotBoundaries() {
                 + rt.getItem(2).getCount());
     }
 }
+    @Test
+    void pickupEntitiesMutatesOnlyFirstAllowedAndConservesTotals() {
+        for (boolean queue : List.of(false, true)) {
+            CatalogHopperRuntime runtime = runtime(queue);
+
+            AttachmentRegistry registry = new AttachmentRegistry();
+            ItemFilterCoverBehavior filter = new ItemFilterCoverBehavior();
+            registry.register(filter);
+            SideAttachmentComponent component = new SideAttachmentComponent(registry, () -> {});
+            component.install(AttachmentSide.UP,
+                    filter.defaultAttachment().withConfiguration(
+                            AttachmentFields.of("filter", "minecraft:iron_ingot")));
+            Predicate<ItemStack> policy = s ->
+                    component.accessPolicy(AttachmentSide.UP).allowsItemInsert()
+                            && component.allowsItemInsert(AttachmentSide.UP, s);
+
+            ItemEntity first = new ItemEntity(EntityType.ITEM, null);
+            first.setItem(new ItemStack(Items.DIAMOND, 64));
+            first.getItem().set(DataComponents.CUSTOM_NAME, Component.literal("first"));
+            ItemEntity second = new ItemEntity(EntityType.ITEM, null);
+            second.setItem(new ItemStack(Items.IRON_INGOT, 80));
+            second.getItem().set(DataComponents.CUSTOM_NAME, Component.literal("second"));
+            ItemEntity third = new ItemEntity(EntityType.ITEM, null);
+            third.setItem(new ItemStack(Items.IRON_INGOT, 5));
+
+            int moved = HopperWorldRuntime.pickupEntities(List.of(first, second, third), runtime, policy);
+
+            assertEquals(64, moved);
+            assertTrue(first.isAlive());
+            assertEquals(64, first.getItem().getCount());
+            assertEquals(Component.literal("first"), first.getItem().get(DataComponents.CUSTOM_NAME));
+            assertTrue(second.isAlive());
+            assertEquals(16, second.getItem().getCount());
+            assertEquals(Component.literal("second"), second.getItem().get(DataComponents.CUSTOM_NAME));
+            assertTrue(third.isAlive());
+            assertEquals(5, third.getItem().getCount());
+
+            assertTrue(ItemStack.isSameItemSameComponents(second.getItem(), runtime.getItem(2)));
+            assertEquals(64, runtime.getItem(2).getCount());
+            assertTrue(runtime.getItem(0).isEmpty());
+            assertTrue(runtime.getItem(1).isEmpty());
+            assertEquals(149, first.getItem().getCount() + second.getItem().getCount() + third.getItem().getCount()
+                    + runtime.getItem(0).getCount() + runtime.getItem(1).getCount() + runtime.getItem(2).getCount());
+        }
+    }
+
+    @Test
+    void pickupEntitiesSkipsDeniedEntitiesAndAcceptsAllowedAlone() {
+        for (boolean queue : List.of(false, true)) {
+            CatalogHopperRuntime runtime = runtime(queue);
+
+            AttachmentRegistry registry = new AttachmentRegistry();
+            ItemFilterCoverBehavior filter = new ItemFilterCoverBehavior();
+            registry.register(filter);
+            SideAttachmentComponent component = new SideAttachmentComponent(registry, () -> {});
+            component.install(AttachmentSide.UP,
+                    filter.defaultAttachment().withConfiguration(
+                            AttachmentFields.of("filter", "minecraft:iron_ingot")));
+            Predicate<ItemStack> policy = s ->
+                    component.accessPolicy(AttachmentSide.UP).allowsItemInsert()
+                            && component.allowsItemInsert(AttachmentSide.UP, s);
+
+            ItemEntity diamond = new ItemEntity(EntityType.ITEM, null);
+            diamond.setItem(new ItemStack(Items.DIAMOND, 4));
+            ItemEntity gold = new ItemEntity(EntityType.ITEM, null);
+            gold.setItem(new ItemStack(Items.GOLD_INGOT, 7));
+            ItemStack diamondBefore = diamond.getItem().copy();
+            ItemStack goldBefore = gold.getItem().copy();
+
+            int moved = HopperWorldRuntime.pickupEntities(List.of(diamond, gold), runtime, policy);
+
+            assertEquals(0, moved);
+            assertTrue(ItemStack.isSameItemSameComponents(diamondBefore, diamond.getItem()));
+            assertTrue(ItemStack.isSameItemSameComponents(goldBefore, gold.getItem()));
+            assertTrue(diamond.isAlive());
+            assertEquals(4, diamond.getItem().getCount());
+            assertSame(Items.DIAMOND, diamond.getItem().getItem());
+            assertTrue(gold.isAlive());
+            assertEquals(7, gold.getItem().getCount());
+            assertSame(Items.GOLD_INGOT, gold.getItem().getItem());
+            assertTrue(runtime.getItem(0).isEmpty());
+            assertTrue(runtime.getItem(1).isEmpty());
+            assertTrue(runtime.getItem(2).isEmpty());
+
+            ItemEntity iron = new ItemEntity(EntityType.ITEM, null);
+            iron.setItem(new ItemStack(Items.IRON_INGOT, 3));
+            int accepted = HopperWorldRuntime.pickupEntities(List.of(iron), runtime, policy);
+            assertEquals(3, accepted);
+            assertTrue(iron.isRemoved());
+        }
+    }
+
 }

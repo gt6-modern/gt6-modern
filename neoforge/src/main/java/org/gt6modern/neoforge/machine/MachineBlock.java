@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
@@ -107,6 +109,31 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+        net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide || entry == null || !CatalogMassStorageRuntime.handles(entry)) {
+            return;
+        }
+        if (!(level.getBlockEntity(pos) instanceof MachineBlockEntity machine)
+            || machine.massStorage() == null || machine.massStorageRemoval() == null
+            || machine.massStorageRemoval().removed()) {
+            return;
+        }
+        ItemStack placed = stack;
+        if (placed.isEmpty() || placed.getItem() != asItem()) {
+            return;
+        }
+        try {
+            MassStoragePortable.read(placed, asItem(), entry, level.registryAccess())
+                .ifPresent(portable -> machine.massStorage().load(portable, level.registryAccess()));
+        } catch (IllegalArgumentException ignored) {
+            // Preflight is the actual placement refusal; a direct invalid setPlacedBy must not
+            // overwrite live state.
+        }
+    }
+
+    @Override
     protected void createBlockStateDefinition(
         StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
     ) {
@@ -116,6 +143,26 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return entry == null ? null : new MachineBlockEntity(pos, state, machineId);
+    }
+
+    @Override
+    protected java.util.List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        java.util.List<ItemStack> loot = super.getDrops(state, builder);
+        if (entry == null || !CatalogMassStorageRuntime.handles(entry)) {
+            return loot;
+        }
+        MachineBlockEntity machine = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity be
+            ? be : null;
+        if (machine == null || machine.massStorageRemoval() == null) {
+            return loot;
+        }
+        var serverLevel = builder.getLevel();
+        var portable = machine.massStorageRemoval()
+            .previewPortableState(serverLevel.registryAccess(), machine.massStorageExplosionContext());
+        if (portable == null) {
+            return loot;
+        }
+        return MassStoragePortable.decorateDrops(loot, asItem(), entry, portable);
     }
 
     @Override
@@ -201,6 +248,30 @@ public class MachineBlock extends BaseEntityBlock {
             return machine.sensorRedstoneOn(direction);
         }
         return super.getSignal(state, level, pos, direction);
+    }
+
+    /**
+     * B04: wraps super in a per-BE transient explosion-context scope with saved previous value
+     * and guaranteed restore. Radius absence distinguishes DESTROY from DESTROY_WITH_DECAY; both
+     * are wrapped because the context only gates the mass-storage preview path.
+     */
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+        net.minecraft.world.level.Explosion explosion,
+        java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
+        MachineBlockEntity machine = level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be : null;
+        if (explosion.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK
+            || machine == null || machine.massStorageRemoval() == null) {
+            super.onExplosionHit(state, level, pos, explosion, dropConsumer);
+            return;
+        }
+        boolean previous = machine.massStorageExplosionContext();
+        machine.setMassStorageExplosionContext(true);
+        try {
+            super.onExplosionHit(state, level, pos, explosion, dropConsumer);
+        } finally {
+            machine.setMassStorageExplosionContext(previous);
+        }
     }
 
     /**
@@ -351,6 +422,11 @@ public class MachineBlock extends BaseEntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
             && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
+        if (!level.isClientSide
+            && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.massStorageRemoval() != null) {
+            machine.massStorageRemoval().takeDropsForRemoval(level.registryAccess(), true);
+        }
         super.onBlockExploded(state, level, pos, explosion);
     }
 
@@ -358,6 +434,13 @@ public class MachineBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide
             && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            // B04: consume the one-instance removal owner before any cover cleanup so cached
+            // handlers are disabled before dropCovers callbacks run.
+            if (machine.massStorageRemoval() != null) {
+                for (ItemStack stack : machine.massStorageRemoval().takeDropsForRemoval(level.registryAccess(), false)) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
             if (machine.chest() != null) {
                 for (ItemStack stack : machine.chest().takeContentsForRemoval()) {
@@ -430,6 +513,9 @@ public class MachineBlock extends BaseEntityBlock {
     ) {
         super.neighborChanged(state, level, pos, changedBlock, changedPos, moving);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            if (changedPos.equals(pos.below())) {
+                machine.adjacentMassStorageInventoryChanged(net.minecraft.core.Direction.DOWN);
+            }
             machine.invalidateSolarSkyCache();
             machine.refreshMachineControl();
             // G08/E09 review: a casing change invalidates a formed multiblock

@@ -130,6 +130,10 @@ public final class Gt6Client {
             Gt6BlockEntities.BRASS_ITEM_PIPE.get(),
             SideAttachmentRenderer::new
         );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.CATALOG_TRANSPORT.get(),
+            SideAttachmentRenderer::new
+        );
         // P12-E06: dedicated energy endpoint hosts carry the same cover renderer.
         event.registerBlockEntityRenderer(
             Gt6BlockEntities.BATTERY_BOX.get(),

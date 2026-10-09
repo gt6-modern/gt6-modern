@@ -39,7 +39,8 @@ public final class Gt6MachineCapabilities {
                 && (CatalogChestRuntime.handles(machine.entry())
                     || CatalogDrawerRuntime.handles(machine.entry())
                     || CatalogLockerRuntime.handles(machine.entry())
-                    || machine.hopper() != null)
+                    || machine.hopper() != null
+                    || machine.massStorage() != null)
                 ? machine.itemHandler(side) : null
         );
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,

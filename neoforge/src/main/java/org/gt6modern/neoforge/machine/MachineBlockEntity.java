@@ -137,7 +137,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || drawer != null || locker != null || hopper != null || basicProcessing != null || bedrockDrill != null
+        return chest != null || drawer != null || locker != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (extender != null && extender.profile().inventory);
@@ -157,6 +157,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     private void attachmentChanged() {
         setChanged();
+        if (massStorage != null) {
+            massStorage.adjacentInventoryChanged(Direction.DOWN);
+        }
         if (level == null || level.isClientSide) return;
         if (!suppressMachineControl) {
             refreshMachineControl();
@@ -181,6 +184,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private MultiblockInventoryRuntime multiblockInventory;
     /** P12-G03 S4 gap 5: the bedrock mining drill's own runtime (legacy 17999). */
     private BedrockDrillRuntime bedrockDrill;
+    /** B04: mass storage runtime, or null for every non-mass-storage machine. */
+    private final CatalogMassStorageRuntime massStorage;
+    /** B04: one-instance removal owner for the mass storage runtime, or null. */
+    private final MassStorageRemoval massStorageRemoval;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
     private PortalRuntime portal;
     /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
@@ -242,6 +249,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.hopper = hopperProfile == null ? null
             : new CatalogHopperRuntime(hopperProfile.queue(), hopperProfile.slots(), this::setChanged,
                 this::canUseStorage, this::facing, this::storageAutomationAllowed);
+        if (CatalogMassStorageRuntime.handles(entry)) {
+            this.massStorage = new CatalogMassStorageRuntime(
+                CatalogMassStorageRuntime.capacityFor(entry),
+                this::setChanged,
+                this::massStorageAutomationAllowed,
+                this::massStorageDownwardTarget);
+            this.massStorageRemoval = new MassStorageRemoval(massStorage);
+        } else {
+            this.massStorage = null;
+            this.massStorageRemoval = null;
+        }
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
@@ -463,6 +481,34 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return hopper;
     }
 
+    /**
+     * B04: transient per-BE explosion-context flag. Set only while this block entity's
+     * protected {@code onExplosionHit} delegates to super, read by {@code getDrops} for the
+     * mass-storage preview, and restored from the saved previous value. No static, thread or
+     * block-singleton state.
+     */
+    private boolean massStorageExplosionContext;
+
+    /** Whether this block entity is currently inside a wrapped explosion loot evaluation. */
+    boolean massStorageExplosionContext() {
+        return massStorageExplosionContext;
+    }
+
+    /** Sets this block entity's explosion-context flag. */
+    void setMassStorageExplosionContext(boolean value) {
+        this.massStorageExplosionContext = value;
+    }
+
+    /** B04: mass storage runtime, or null for every non-mass-storage machine. */
+    public CatalogMassStorageRuntime massStorage() {
+        return massStorage;
+    }
+
+    /** B04: one-instance removal owner for the next lifecycle stage, or null. */
+    MassStorageRemoval massStorageRemoval() {
+        return massStorageRemoval;
+    }
+
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
         if (hopper != null) return side == AttachmentSide.UP;
@@ -575,6 +621,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (drawer != null) return drawer.itemHandler(side);
         if (locker != null) return locker.itemHandler();
         if (hopper != null) return hopper.itemHandler(side);
+        if (massStorage != null) return massStorage.itemHandler(side);
         // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
         if (portal != null) {
             PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
@@ -1108,6 +1155,62 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** B04: notifies the mass runtime that its target below may have changed. */
+    void adjacentMassStorageInventoryChanged(Direction side) {
+        if (massStorage != null) {
+            massStorage.adjacentInventoryChanged(side);
+        }
+    }
+
+    /**
+     * B04: owner/current-BE gate for the mass runtime, delegating the existing automation
+     * check and additionally rejecting a runtime whose one-instance removal owner already
+     * consumed it. Reused as the runtime's active supplier and by the downward lookup, so a
+     * cached handler can never act with a null level, a removed/unloaded owner or a no
+     * longer current or already-consumed block entity.
+     */
+    private boolean massStorageAutomationAllowed() {
+        if (massStorageRemoval != null && massStorageRemoval.removed()) return false;
+        return storageAutomationAllowed();
+    }
+
+    /**
+     * B04: resolves the BELOW neighbour as a downward item sink. Ordinary targets use the
+     * shared loaded {@code loadedItemEndpoint} (unloaded double-chest safe); existing
+     * TransportNodeHost machines (item pipes) are read straight from the block capability
+     * since the shared endpoint deliberately excludes them. The runtime only ever offers
+     * copies of its current filter stack, so the single synchronous check here is the own
+     * DOWN cover coarse extract gate plus the per-item filter restriction on that filter
+     * stack. Never force-loads a chunk or creates a missing BE; returns null for absent
+     * world, unloaded/stale/consumed owner, blocked own cover or absent target.
+     */
+    private IItemHandler massStorageDownwardTarget() {
+        if (!massStorageAutomationAllowed()) return null;
+        if (!(level instanceof ServerLevel serverLevel)) return null;
+        var policy = attachments.accessPolicy(AttachmentSide.DOWN);
+        if (!policy.allowsItemExtract()) return null;
+        ItemStack filterStack = massStorage.filterStack();
+        if (!attachments.attachment(AttachmentSide.DOWN).isEmpty()
+            && !attachments.allowsItemExtract(AttachmentSide.DOWN, filterStack)) {
+            return null;
+        }
+        BlockPos target = getBlockPos().below();
+        var chunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
+        if (chunk == null) return null;
+        IItemHandler resolved = org.gt6modern.neoforge.transport.CatalogItemPipeRuntime.loadedItemEndpoint(serverLevel, target, Direction.UP);
+        if (resolved != null) {
+            return resolved;
+        }
+        BlockState targetState = chunk.getBlockState(target);
+        BlockEntity targetBe = chunk.getBlockEntities().get(target);
+        if (targetBe instanceof org.gt6modern.neoforge.transport.TransportNodeHost && !targetBe.isRemoved()) {
+            return serverLevel.getCapability(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                target, targetState, targetBe, Direction.UP);
+        }
+        return null;
+    }
+
     private void tickServer(Level level) {
         observedServerTicks++;
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
@@ -1184,6 +1287,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (basicProcessing == null && multiblockEnergy != null
                     && multiblockController.formedState().formed()) {
                 tickEnergyEmission(level);
+            }
+            return;
+        }
+        if (massStorage != null) {
+            IItemHandler target = massStorageDownwardTarget();
+            if (target != null) {
+                massStorage.tick(observedServerTicks, target);
             }
             return;
         }
@@ -1567,6 +1677,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (hopper != null) {
             machine.put("catalog_hopper", hopper.save(registries));
         }
+        if (massStorage != null) {
+            machine.put("catalog_mass_storage", massStorage.save(registries));
+        }
         if (survivalSteam != null) {
             machine.put("survival_steam", survivalSteam.save());
             tag.put(MACHINE_DATA, machine);
@@ -1756,6 +1869,26 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             readCovers(machine);
             return;
         }
+        if (massStorage != null) {
+            if (!machine.contains("catalog_mass_storage")) {
+                readCovers(machine);
+                return;
+            }
+            if (!machine.contains("catalog_mass_storage", Tag.TAG_COMPOUND)) {
+                LOGGER.warn("Ignoring malformed catalog_mass_storage payload for {}", entry.id());
+                return;
+            }
+            try {
+                massStorage.load(machine.getCompound("catalog_mass_storage"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring corrupted catalog_mass_storage payload for {}: {}",
+                    entry.id(), exception.getMessage());
+                return;
+            }
+            readCovers(machine);
+            return;
+        }
+
         // The outer schema and identity are valid.  For a supported basic-processing host whose
         // schema-2 nested processing payload still has to be validated, stage the cover payload so
         // a missing/corrupt nested state cannot install a fresh 1005 command via readCovers.

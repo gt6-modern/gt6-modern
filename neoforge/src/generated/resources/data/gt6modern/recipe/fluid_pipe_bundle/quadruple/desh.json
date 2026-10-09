@@ -1,0 +1,25 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:transport/fluid_pipe/26622"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:transport/fluid_pipe/26625"
+  },
+  "source": {
+    "legacyLines": "97",
+    "legacyPath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java",
+    "legacySymbol": "addFluidPipes",
+    "sourceEntryKey": "source/src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java#L97#addFluidPipes@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

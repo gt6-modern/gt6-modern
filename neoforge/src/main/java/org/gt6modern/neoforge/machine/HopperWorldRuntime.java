@@ -105,29 +105,31 @@ static int pickup(ServerLevel level, BlockPos above, CatalogHopperRuntime runtim
     if (chunk.getBlockState(above).isSolidRender(CatalogTransportBlockEntity.loadedSignalView(level), above)) {
         return 0;
     }
-    net.minecraft.world.entity.item.ItemEntity first = null;
-    for (net.minecraft.world.entity.item.ItemEntity candidate : level.getEntitiesOfClass(
-            net.minecraft.world.entity.item.ItemEntity.class,
-            new AABB(above),
-            entity -> entity.isAlive() && !entity.getItem().isEmpty())) {
-        first = candidate;
-        break;
+        return pickupEntities(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new net.minecraft.world.phys.AABB(above), entity -> entity.isAlive() && !entity.getItem().isEmpty()), runtime, allowed);
     }
-    if (first == null) {
+
+    static int pickupEntities(Iterable<net.minecraft.world.entity.item.ItemEntity> entities, CatalogHopperRuntime runtime, java.util.function.Predicate<net.minecraft.world.item.ItemStack> allowed) {
+        for (net.minecraft.world.entity.item.ItemEntity entity : entities) {
+            if (!entity.isAlive()) {
+                continue;
+            }
+            net.minecraft.world.item.ItemStack stack = entity.getItem();
+            if (stack.isEmpty() || !allowed.test(stack)) {
+                continue;
+            }
+            int accepted = acceptLooseStack(runtime, stack, allowed);
+            if (accepted <= 0) {
+                return 0;
+            }
+            int remainder = stack.getCount() - accepted;
+            if (remainder <= 0) {
+                entity.discard();
+            } else {
+                entity.setItem(stack.copyWithCount(remainder));
+            }
+            return accepted;
+        }
         return 0;
-    }
-    net.minecraft.world.item.ItemStack entityStack = first.getItem();
-    int accepted = acceptLooseStack(runtime, entityStack, allowed);
-    if (accepted <= 0) {
-        return 0;
-    }
-    int remainder = entityStack.getCount() - accepted;
-    if (remainder <= 0) {
-        first.discard();
-    } else {
-        first.setItem(entityStack.copyWithCount(remainder));
-    }
-    return accepted;
 }
 
 static int acceptLooseStack(CatalogHopperRuntime runtime, net.minecraft.world.item.ItemStack stack,

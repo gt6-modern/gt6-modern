@@ -39,6 +39,19 @@ public class MachineBlockItem extends BlockItem {
     }
 
     @Override
+    public net.minecraft.world.InteractionResult place(net.minecraft.world.item.context.BlockPlaceContext context) {
+        if (CatalogMassStorageRuntime.handles(entry)) {
+            ItemStack stack = context.getItemInHand();
+            try {
+                MassStoragePortable.read(stack, this, entry, context.getLevel().registryAccess());
+            } catch (IllegalArgumentException invalid) {
+                return net.minecraft.world.InteractionResult.FAIL;
+            }
+        }
+        return super.place(context);
+    }
+
+    @Override
     public Component getName(ItemStack stack) {
         if (entry.family() == MachineFamily.PLACEABLE
                 && (entry.legacyId() == 32736 || entry.legacyId() >= 32760 && entry.legacyId() <= 32762)) {

@@ -208,6 +208,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
                 && level instanceof net.minecraft.server.level.ServerLevel server) {
                 fluidRuntime.flushOnRemoval(server, transport);
             }
+            SideAttachmentInteractions.dropCovers(level, pos, transport.attachments());
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
