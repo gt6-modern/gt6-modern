@@ -2325,11 +2325,11 @@ public class B04PressureSensorGameTests {
 
     private static int pressureUnloadPendingDustFaces(MachineBlockEntity sensor) {
         try {
-            Field field = MachineBlockEntity.class.getDeclaredField("pendingSensorPressureDustFaces");
+            Field field = MachineBlockEntity.class.getDeclaredField("pendingSensorPostDustFaces");
             field.setAccessible(true);
             return field.getInt(sensor);
         } catch (ReflectiveOperationException e) {
-            throw new AssertionError("Unable to read pendingSensorPressureDustFaces", e);
+            throw new AssertionError("Unable to read pendingSensorPostDustFaces", e);
         }
     }
 
@@ -2445,8 +2445,8 @@ public class B04PressureSensorGameTests {
                     // Native 45-tick observations, separate from controlled manual-commit checks below.
                     .thenExecuteFor(45, () -> {
                         try {
-                            Field missingF = MachineBlockEntity.class.getDeclaredField("sensorPressureDustMissing");
-                            Field countF  = MachineBlockEntity.class.getDeclaredField("sensorPressureDustCountdown100");
+                            Field missingF = MachineBlockEntity.class.getDeclaredField("sensorPostDustMissing");
+                            Field countF  = MachineBlockEntity.class.getDeclaredField("sensorPostDustCountdown100");
                             missingF.setAccessible(true);
                             countF.setAccessible(true);
                             BlockPos[] missing = (BlockPos[]) missingF.get(sensor);
@@ -2507,10 +2507,10 @@ public class B04PressureSensorGameTests {
                     .thenExecute(() -> {
                         try {
                             final java.lang.reflect.Field missingField =
-                                MachineBlockEntity.class.getDeclaredField("sensorPressureDustMissing");
+                                MachineBlockEntity.class.getDeclaredField("sensorPostDustMissing");
                             missingField.setAccessible(true);
                             final java.lang.reflect.Field countdownField =
-                                MachineBlockEntity.class.getDeclaredField("sensorPressureDustCountdown100");
+                                MachineBlockEntity.class.getDeclaredField("sensorPostDustCountdown100");
                             countdownField.setAccessible(true);
                             final BlockPos[] cache = (BlockPos[]) missingField.get(sensor);
                             final int[] countdown = (int[]) countdownField.get(sensor);
@@ -2520,12 +2520,12 @@ public class B04PressureSensorGameTests {
                             final int eastZ = dustPos.getZ();
 
                             if (cache[index] == null) {
-                                throw new GameTestAssertException("sensorPressureDustMissing[EAST] unexpectedly null at start");
+                                throw new GameTestAssertException("sensorPostDustMissing[EAST] unexpectedly null at start");
                             }
                             int c = countdown[index];
                             if (c < 1 || c > 100) {
                                 throw new GameTestAssertException(
-                                    "sensorPressureDustCountdown[EAST] expected 1..100 but was " + c);
+                                    "sensorPostDustCountdown100[EAST] expected 1..100 but was " + c);
                             }
                             final BlockPos firstRef = cache[index];
 
@@ -2662,8 +2662,8 @@ public class B04PressureSensorGameTests {
                             throw new GameTestAssertException("EAST pending not cleared after automatic post");
                         }
                         try {
-                            Field missingF = MachineBlockEntity.class.getDeclaredField("sensorPressureDustMissing");
-                            Field countF  = MachineBlockEntity.class.getDeclaredField("sensorPressureDustCountdown100");
+                            Field missingF = MachineBlockEntity.class.getDeclaredField("sensorPostDustMissing");
+                            Field countF  = MachineBlockEntity.class.getDeclaredField("sensorPostDustCountdown100");
                             missingF.setAccessible(true);
                             countF.setAccessible(true);
                             BlockPos[] missing = (BlockPos[]) missingF.get(sensor);

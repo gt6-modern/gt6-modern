@@ -85,6 +85,8 @@ public final class SensorPostTickEvents {
                 host.commitSensorTransportPost();
             } else if (host.sensorIsPressureMeter()) {
                 host.commitSensorPressurePost();
+            } else if (host.sensorIsProgressMeter()) {
+                host.commitSensorProgressPost();
             } else if (server.getTickCount() % 20 == 0) {
                 host.commitSensorTpsPost();
             }

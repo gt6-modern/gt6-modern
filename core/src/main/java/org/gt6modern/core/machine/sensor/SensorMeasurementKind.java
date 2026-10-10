@@ -66,7 +66,8 @@ public enum SensorMeasurementKind {
     WEIGHTOMETER_HEAVY("MultiTileEntityWeightometerHeavy", 1L),
     WEIGHTOMETER_SUPER_HEAVY("MultiTileEntityWeightometerSuperHeavy", 1L),
     GIBBLOMETER("MultiTileEntityGibblometer", 1000L),
-    KILO_GIBBLOMETER("MultiTileEntityKiloGibblometer", 1_000_000L);
+    KILO_GIBBLOMETER("MultiTileEntityKiloGibblometer", 1_000_000L),
+    PROGRESSMETER("MultiTileEntityProgressmeter", 1L);
 
     /** Fixed legacy chronometer max, from the pinned source. */
     public static final long CHRONOMETER_MAX = 1440L;
@@ -141,6 +142,17 @@ public enum SensorMeasurementKind {
      */
     public boolean isPressureFamily() {
         return this == GIBBLOMETER || this == KILO_GIBBLOMETER;
+    }
+
+    /**
+     * True only for {@link #PROGRESSMETER}, the two-provider adapter family
+     * added in B04 phase 2. It reads either a mass-storage machine's whole-item
+     * content or a redstone wire's legacy progress value; it is never
+     * container-backed, transport-flow, weighted or pressure-backed, so every
+     * other classifier returns false for it.
+     */
+    public boolean isProgressFamily() {
+        return this == PROGRESSMETER;
     }
 
     /**

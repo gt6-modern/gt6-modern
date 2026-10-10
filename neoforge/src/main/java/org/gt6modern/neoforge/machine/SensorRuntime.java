@@ -103,7 +103,8 @@ final class SensorRuntime {
      */
     boolean isPostTickMeasurement() {
         return kind == SensorMeasurementKind.TPS_METER
-            || (kind != null && (kind.isTransportFlowFamily() || kind.isPressureFamily()));
+            || (kind != null && (kind.isTransportFlowFamily() || kind.isPressureFamily()
+                || kind.isProgressFamily()));
     }
 
     /** True only for the two B04 phase 1 transport-flow meters. */
@@ -114,6 +115,11 @@ final class SensorRuntime {
     /** True only for the two fluid-pipe pressure meters. */
     boolean isPressureMeter() {
         return kind != null && kind.isPressureFamily();
+    }
+
+    /** True only for the B04 progress meter. */
+    boolean isProgressMeter() {
+        return kind != null && kind.isProgressFamily();
     }
 
     /**
@@ -220,6 +226,12 @@ final class SensorRuntime {
             // samples, never dirties and never touches the ephemeral reading.
             return false;
         }
+        if (kind.isProgressFamily()) {
+            // B04 progress meter: committed in the shared server-post phase
+            // every server tick. The normal tick never samples, never dirties
+            // and never touches the ephemeral reading.
+            return false;
+        }
         return false;
     }
 
@@ -261,6 +273,18 @@ final class SensorRuntime {
     boolean commitPressurePost(Level level, BlockPos pos, Direction connectionSide) {
         if (!isPressureMeter()) return false;
         SensorReading reading = SensorPressureMeasurements.measure(kind, level, pos, connectionSide);
+        lastReading = reading;
+        return state.tick(reading.value(), reading.max());
+    }
+
+    /**
+     * Server-post commit for the B04 progress meter. Called once per server
+     * tick from the shared post phase. The actual source read is delegated to
+     * {@code SensorProgressMeasurements.measure}.
+     */
+    boolean commitProgressPost(Level level, BlockPos pos, Direction connectionSide) {
+        if (!isProgressMeter()) return false;
+        SensorReading reading = SensorProgressMeasurements.measure(kind, level, pos, connectionSide);
         lastReading = reading;
         return state.tick(reading.value(), reading.max());
     }

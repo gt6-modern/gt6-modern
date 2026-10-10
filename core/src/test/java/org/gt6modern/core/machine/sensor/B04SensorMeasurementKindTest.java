@@ -67,6 +67,87 @@ class B04SensorMeasurementKindTest {
         }
     }
 
+    /**
+     * B04 phase 2: legacyId 31018 is the progressmeter and is the only
+     * progress-family catalog sensor. The catalog stores its simple legacy
+     * class name, never a fully-qualified path.
+     */
+    @Test
+    void resolvesTheRealProgressmeterCatalogEntry() {
+        List<MachineCatalogEntry> sensors = MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR);
+
+        List<MachineCatalogEntry> matches = sensors.stream()
+                .filter(entry -> entry.legacyId() == 31018)
+                .collect(Collectors.toList());
+        assertEquals(1, matches.size(),
+                "expected a unique SENSOR catalog entry for legacyId 31018");
+
+        MachineCatalogEntry progressmeter = matches.get(0);
+        assertEquals(MachineFamily.SENSOR, progressmeter.family(),
+                "legacyId 31018 must be a SENSOR family entry");
+        assertEquals(SensorMeasurementKind.PROGRESSMETER,
+                SensorMeasurementKind.ofLegacyClass(progressmeter.legacyClass()).orElseThrow(),
+                "legacyId 31018 must map to PROGRESSMETER");
+    }
+
+    /**
+     * The full supported catalog surface is exactly nineteen legacyIds: the enum
+     * exposes nineteen mapped constants, and each of those constants maps to one
+     * actual catalog entry, while the two unsupported sensor entries
+     * (GeigerCounter 31020 and Tachometer 31019) resolve to empty.
+     */
+    @Test
+    void exactlyNineteenSupportedCatalogSensorEntries() {
+        List<MachineCatalogEntry> sensors = MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR);
+        assertEquals(21, sensors.size(), "the SENSOR catalog must expose exactly 21 entries");
+
+        Map<Integer, SensorMeasurementKind> expected = Map.ofEntries(
+                Map.entry(31000, SensorMeasurementKind.THERMOMETER),
+                Map.entry(31001, SensorMeasurementKind.GIBBLOMETER),
+                Map.entry(31002, SensorMeasurementKind.LUMINOMETER),
+                Map.entry(31003, SensorMeasurementKind.CHRONOMETER),
+                Map.entry(31004, SensorMeasurementKind.ITEMOMETER),
+                Map.entry(31005, SensorMeasurementKind.STACKOMETER),
+                Map.entry(31006, SensorMeasurementKind.FLUIDOMETER),
+                Map.entry(31007, SensorMeasurementKind.BUCKETOMETER),
+                Map.entry(31010, SensorMeasurementKind.WEIGHTOMETER_LIGHT),
+                Map.entry(31011, SensorMeasurementKind.WEIGHTOMETER_MEDIUM),
+                Map.entry(31012, SensorMeasurementKind.WEIGHTOMETER_HEAVY),
+                Map.entry(31013, SensorMeasurementKind.WEIGHTOMETER_SUPER_HEAVY),
+                Map.entry(31015, SensorMeasurementKind.ELECTROMETER),
+                Map.entry(31016, SensorMeasurementKind.TPS_METER),
+                Map.entry(31017, SensorMeasurementKind.PLAYER_COUNTER),
+                Map.entry(31018, SensorMeasurementKind.PROGRESSMETER),
+                Map.entry(31021, SensorMeasurementKind.LASEROMETER),
+                Map.entry(31022, SensorMeasurementKind.KILO_BUCKETOMETER),
+                Map.entry(31023, SensorMeasurementKind.KILO_GIBBLOMETER));
+
+        Map<Integer, SensorMeasurementKind> actual = sensors.stream()
+                .filter(entry -> SensorMeasurementKind.ofLegacyClass(entry.legacyClass()).isPresent())
+                .collect(Collectors.toMap(MachineCatalogEntry::legacyId,
+                        entry -> SensorMeasurementKind.ofLegacyClass(entry.legacyClass()).orElseThrow()));
+
+        assertEquals(19, expected.size(), "the expected identity map must list exactly nineteen mappings");
+        assertEquals(19, SensorMeasurementKind.values().length,
+                "SensorMeasurementKind must expose exactly nineteen constants");
+        assertEquals(19, actual.size(), "exactly nineteen catalog SENSOR entries must resolve to a mapped kind");
+        assertEquals(expected, actual, "every supported SENSOR catalog legacyId must map to its exact kind");
+
+        for (MachineCatalogEntry entry : sensors) {
+            Optional<SensorMeasurementKind> resolved = SensorMeasurementKind.ofLegacyClass(entry.legacyClass());
+            if (entry.legacyId() == 31019 || entry.legacyId() == 31020) {
+                assertTrue(resolved.isEmpty(),
+                        "unsupported sensor legacyId " + entry.legacyId() + " must resolve to empty");
+            } else {
+                assertEquals(expected.get(entry.legacyId()), resolved.orElseThrow(),
+                        "supported sensor legacyId " + entry.legacyId() + " must resolve to its exact kind");
+            }
+        }
+
+        assertTrue(!actual.containsKey(31019), "Tachometer 31019 must not resolve to a kind");
+        assertTrue(!actual.containsKey(31020), "GeigerCounter 31020 must not resolve to a kind");
+    }
+
     /** An unsupported real SENSOR class name must not resolve to a kind. */
     @Test
     void unsupportedRealSensorClassDoesNotResolve() {
@@ -105,6 +186,8 @@ class B04SensorMeasurementKindTest {
         assertEquals(1L, SensorMeasurementKind.FLUIDOMETER.unitDivisor());
         assertEquals(1_000L, SensorMeasurementKind.BUCKETOMETER.unitDivisor());
         assertEquals(1_000_000L, SensorMeasurementKind.KILO_BUCKETOMETER.unitDivisor());
+        assertEquals(1L, SensorMeasurementKind.PROGRESSMETER.unitDivisor(),
+                "progressmeter uses no scaling divisor");
     }
 
     @Test
@@ -114,6 +197,31 @@ class B04SensorMeasurementKindTest {
         assertFalse(SensorMeasurementKind.FLUIDOMETER.isItemFamily());
         assertFalse(SensorMeasurementKind.BUCKETOMETER.isItemFamily());
         assertFalse(SensorMeasurementKind.KILO_BUCKETOMETER.isItemFamily());
+        assertFalse(SensorMeasurementKind.PROGRESSMETER.isItemFamily());
+    }
+
+    /**
+     * The progress classifier must be isolated: it is true only for
+     * {@link SensorMeasurementKind#PROGRESSMETER} and every other family
+     * classifier must be false for it. No family overlap is allowed.
+     */
+    @Test
+    void progressFamilyIsIsolatedFromEveryOtherClassifier() {
+        for (SensorMeasurementKind kind : SensorMeasurementKind.values()) {
+            boolean isProgress = kind == SensorMeasurementKind.PROGRESSMETER;
+            assertEquals(isProgress, kind.isProgressFamily(),
+                    kind + " isProgressFamily mismatch");
+            if (isProgress) {
+                assertFalse(kind.isItemFamily(), "progressmeter must not be an item family");
+                assertFalse(kind.isContainerFamily(), "progressmeter must not be a container family");
+                assertFalse(kind.isTransportFlowFamily(), "progressmeter must not be a transport-flow family");
+                assertFalse(kind.isWeightFamily(), "progressmeter must not be a weight family");
+                assertFalse(kind.isPressureFamily(), "progressmeter must not be a pressure family");
+            } else {
+                assertFalse(kind.isProgressFamily(),
+                        kind + " must not be a progress family");
+            }
+        }
     }
 
     @Test
