@@ -16,7 +16,9 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 /**
  * Progressmeter supports mass storage count/capacity, redstone progressValue/16000,
  * electric wire/cable packetsThisTick/packetBandwidth, item-pipe projected
- * current-window progress, and fluid-pipe raw persisted epoch progress.
+ * current-window progress, fluid-pipe raw persisted epoch progress, and the
+ * battery-box/crystal-charger host's internal machine buffer
+ * energyStored/bufferMax (raw long, overshoot unchanged; not installed-item charge).
  * Reads the latest provider epoch without advancing. The item-pipe branch is
  * projected onto the actual authoritative server level game time (never an
  * invented time); the fluid and electric branches read the raw epoch value
@@ -74,8 +76,11 @@ final class SensorProgressMeasurements {
      * progress value / 16000), an energy-wire transport (latest raw
      * accounting-epoch packets / packet bandwidth), an item-pipe transport
      * (projected progress over the current window containing the actual
-     * authoritative server game time) and a fluid-pipe transport (raw persisted
-     * progress epoch, not normalized to the projected item window).</p>
+     * authoritative server game time), a fluid-pipe transport (raw persisted
+     * progress epoch, not normalized to the projected item window) and a
+     * battery-box/crystal-charger host (its internal machine buffer
+     * energyStored / bufferMax, raw long with overshoot unchanged, not the
+     * installed-item charge).</p>
      */
     static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
         if (kind == null || !kind.isProgressFamily()) {
@@ -99,6 +104,9 @@ final class SensorProgressMeasurements {
         }
         if (blockEntity instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity spawner) {
             return new SensorReading(spawner.getSpawner().spawnDelay, Long.MAX_VALUE);
+        }
+        if (blockEntity instanceof BatteryBoxBlockEntity box) {
+            return new SensorReading(box.energyStored(), box.bufferMax());
         }
         if (blockEntity instanceof CatalogTransportBlockEntity transport) {
             CatalogRedstoneRuntime redstoneRuntime = transport.redstoneRuntime();

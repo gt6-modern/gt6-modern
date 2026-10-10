@@ -423,3 +423,21 @@ The sensor's non-compound branch now accepts only genuine SINGLE. Existing compl
 The old 13 lifecycle methods/helpers remain byte-identical and were not separately re-targeted for this correction; they and all original 21 container cases PASS again in the complete capture. The four unchanged required failures remain three normal-terrain prerequisites and same-JVM restart verification, not a whitelist or all-green result.
 
 The preserved paragraphs above describe the published-stage baseline (867 native/4,033 Java with 4,030 fresh +three reused/Python 53/protected 89,319), not these new receipts. P2 `final-validation.json` SHA-256 `24dd0f09402386d0ce0c5b696ce3d3bc2ac4731a73f6576aa455336208816235` binds the two repaired source hashes and actual results. See the [same report](reports/B04-CONTAINER-SENSOR-SOURCES-STAGE-2026-10-10.md#p2-review-repair--declared-pairs-must-not-use-half-only-wrappers). No new report path, decision ID, package or battery/provider task is introduced.
+
+### B04 battery-buffer Progressmeter source-consumer stage (2026-10-10)
+
+**State: ACTIVE / validated stage candidate with four actual required native prerequisites; source-bound backup/publication and exact-head review pending at the evidence cutoff. Not COMPLETE_ON_MAIN.** The production change is one dedicated source leaf for all 40 existing battery-box/crystal-charger hosts. Its raw pair is machine buffer / nominal buffer maximum, not installed-cell totals or emitted lifetime energy. B00 provider/persistence behavior, resolver, core sensor math, registries and resources are unchanged. Sensor kinds remain 19/21 and B03 remains GATED.
+
+| Acceptance area | Actual evidence and proof boundary |
+| --- | --- |
+| Four exact registered classes / all 40 hosts | 11 new unit cases PASS in focused and full Java; all 40 identities and independent literal-voltage maxima, empty/nonzero buffers |
+| Read-only scalar contract | Operating purity case PASS: outer NBT/components, stopped/mode/covers, chunk dirty flag and simulated receiving budget unchanged; six-face source queries; capability absence additionally established by scalar-leaf inspection |
+| Native source to sensor to consumer | Both EU/LU natural cases PASS: at least 42 source-oracle samples/ticks, actual receive/scan/emit, conservation, Post-only ring/dirty advancement and real lamp |
+| Numerical/pipeline boundaries | Three controlled numerical cases PASS: real packet max+7, inherited reload clamp, all four top-tier raw-long families/int saturation, latest max, averaging and modes/setpoints |
+| Direct and existing one-hop routes | Both controlled route cases PASS: actual eight-profile matrix, Universal EU/LU, six-face queries, live front/second rotation, no-chain and replaced/stale identity |
+| Lifecycle | Six lifecycle cases PASS: three at-least-45-tick natural non-FULL windows/recovery and three separate physical save/unload/fresh-instance reconstructions; persisted source/sensor state retained |
+| Regression and complete gates | 289 focused PASS; 4,044 full Java fresh PASS/build exit 0; Python 53 PASS; complete native 882/878/four, all 14 new PASS and all 868 prior statuses/messages unchanged; final protected-source/resource receipt retained |
+
+**Evidence cutoff: 2026-10-10 19:53 UTC.** Full native is COMPLETE with driver/summary exit 1, no timeout or reporter errors; official compare exits 0 with no unexpected/changed/missing failures. Java has zero failures/errors/skips, with all four test tasks executed. Source-bound backup/publication and independent review are pending at this cutoff. The published comparison baseline is PR381 `c3fc3773f6a2c5b473172e7fb512710df126b3b1`: 868 discovered / 864 PASS / four actual required prerequisite FAIL, Java 4,033 PASS and Python 53 PASS. Baseline evidence is not current-candidate execution, and unchanged prerequisite failures cannot make the native gate all-green.
+
+See the [stage report](reports/B04-BATTERY-PROGRESS-SENSORS-STAGE-2026-10-10.md). BasicProcessing phase/work, rotation/neutron telemetry, valid multiblock delegation, other thermal providers, portal cross-world lifecycle and whole-package multiplayer/acquisition acceptance remain outside this stage. No new decision or package is opened.
