@@ -42,7 +42,7 @@ import java.util.Optional;
  *   </li>
  * </ul>
  *
- * <p>Only the ten legacy class names below resolve. Unknown names (including
+ * <p>Only the legacy class names below resolve. Unknown names (including
  * fully-qualified names, other sensor families such as the GeigerCounter and
  * partial matches) must fail the lookup: {@link #ofLegacyClass(String)} returns
  * {@link Optional#empty()} rather than falling back to any default, so an
@@ -60,7 +60,11 @@ public enum SensorMeasurementKind {
     LUMINOMETER("MultiTileEntityLuminometer", 1L),
     THERMOMETER("MultiTileEntityThermometer", 1L),
     ELECTROMETER("MultiTileEntityElectrometer", 1L),
-    LASEROMETER("MultiTileEntityLaserometer", 1L);
+    LASEROMETER("MultiTileEntityLaserometer", 1L),
+    WEIGHTOMETER_LIGHT("MultiTileEntityWeightometerLight", 1L),
+    WEIGHTOMETER_MEDIUM("MultiTileEntityWeightometerMedium", 1L),
+    WEIGHTOMETER_HEAVY("MultiTileEntityWeightometerHeavy", 1L),
+    WEIGHTOMETER_SUPER_HEAVY("MultiTileEntityWeightometerSuperHeavy", 1L);
 
     /** Fixed legacy chronometer max, from the pinned source. */
     public static final long CHRONOMETER_MAX = 1440L;
@@ -115,6 +119,16 @@ public enum SensorMeasurementKind {
      */
     public boolean isTransportFlowFamily() {
         return this == ELECTROMETER || this == LASEROMETER;
+    }
+
+    /**
+     * True only for the four weightometer families. These do not belong to
+     * {@link #isContainerFamily()} or {@link #isTransportFlowFamily()}; their
+     * dedicated conversion does not use {@link #unitDivisor()}.
+     */
+    public boolean isWeightFamily() {
+        return this == WEIGHTOMETER_LIGHT || this == WEIGHTOMETER_MEDIUM
+            || this == WEIGHTOMETER_HEAVY || this == WEIGHTOMETER_SUPER_HEAVY;
     }
 
     /**

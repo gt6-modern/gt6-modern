@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import java.util.function.Supplier;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+
+import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
+import org.gt6modern.core.machine.sensor.SensorReading;
+import org.gt6modern.neoforge.block.BumblelyzerBlockEntity;
+
+/**
+ * Weight measurement source resolution for weight-family sensors.
+ */
+final class SensorWeightMeasurements {
+
+    private SensorWeightMeasurements() {
+    }
+
+    static SensorReading measure(SensorMeasurementKind kind, Level level, BlockPos sensorPos, Direction inputSide) {
+        if (!kind.isWeightFamily()) {
+            throw new IllegalArgumentException("not a weight family: " + kind);
+        }
+        if (inputSide == null || !(level instanceof ServerLevel serverLevel)) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
+        BlockPos target = sensorPos.relative(inputSide);
+        LevelChunk chunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
+        if (chunk == null) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
+        BlockEntity be = chunk.getBlockEntities().get(target);
+        Direction from = inputSide.getOpposite();
+        return measureSource(kind, be, from,
+                () -> serverLevel.getCapability(Capabilities.ItemHandler.BLOCK, target, chunk.getBlockState(target), be, from));
+    }
+
+    static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity be, Direction from,
+            Supplier<IItemHandler> capability) {
+        if (!kind.isWeightFamily()) {
+            throw new IllegalArgumentException("not a weight family: " + kind);
+        }
+        if (be == null || be.isRemoved() || from == null) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
+        if (be instanceof ToolSmelteryBlockEntity smeltery) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, smeltery.contentsWeightKg());
+        }
+
+        if (be instanceof WorldlyContainer sided) {
+            int[] slots = sided.getSlotsForFace(from);
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.measure(kind, slots.length,
+                    i -> ItemStackWeightAdapter.weightKg(sided.getItem(slots[i])));
+        }
+
+        if (be instanceof Container container) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.measure(kind, container.getContainerSize(),
+                    i -> ItemStackWeightAdapter.weightKg(container.getItem(i)));
+        }
+
+        if (!isCapabilityEligible(be)) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
+        IItemHandler handler = capability.get();
+        if (handler == null) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+        return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.measure(kind, handler.getSlots(),
+                i -> ItemStackWeightAdapter.weightKg(handler.getStackInSlot(i)));
+    }
+
+    // Concrete whitelist mirroring the current registrations in Gt6MachineCapabilities / Gt6TransportCapabilities.
+    private static boolean isCapabilityEligible(BlockEntity be) {
+        return be instanceof MachineBlockEntity
+                || be instanceof ToolMoldBlockEntity
+                || be instanceof ToolCoinageBlockEntity
+                || be instanceof BatteryBoxBlockEntity
+                || be instanceof ToolCraftingTableBlockEntity
+                || be instanceof BumblelyzerBlockEntity
+                || be instanceof CrusherBlockEntity
+                || be instanceof org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity
+                || be instanceof org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
+    }
+}

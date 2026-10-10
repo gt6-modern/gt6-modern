@@ -199,3 +199,20 @@ Supporting stage reports: [Chest world host](reports/B04-CHEST-WORLD-STAGE-2026-
 ### B04 Hopper template geometry (2026-10-09)
 
 `PARTIAL`: the two existing Hopper/Queue templates now have source-shaped fixed bodies and six-facing outlets (UP omits the outlet), with layered existing textures. The focused 47-test gate passes, including three resource contracts and the preceding 44 Hopper tests; official datagen changes exactly the expected fourteen model/blockstate JSON files. Item parents, twelve PNGs, locale catalogs and unrelated generated resources remain byte-identical. Material color/glow parity remains open because both templates lack material metadata and an existing tint path. Native execution and client visual acceptance are not claimed.
+
+### B04 weight sensor stage (2026-10-10)
+
+**State: ACTIVE / WIP; validated candidate awaiting exact-head independent review, not COMPLETE_ON_MAIN.** Four existing weight-sensor identities 31010–31013 have source-based arithmetic and real inventory/small-smeltery consumers. This entry supplements the historical records above without replacing their source identities or results.
+
+At the 2026-10-10 03:38 UTC cutoff:
+
+- Fresh focused checks pass **31 core** and **95 NeoForge** tests, including 17 new core, 12 adapter, 10 source-helper and nine existing renderer tests. Eleven targeted development cases also pass across incremental runs; those captures remain separate from the combined gate.
+- Full `test build` exits 0 with **3,821 Java tests: 3,818 fresh and three cached localization tests**, no failures/errors/skips. Totals are core 1,891, NeoForge 1,599, migration 328 and localization 3. All **53 Python tests** freshly pass.
+- The complete official native report is **743 cases: 739 PASS, four required prerequisite failures, driver exit 1**. All 11 new weight cases pass, including absent-chunk and real-lamp behavior. No previous ID is removed. The sole previous-ID status change is `verifytreeproductsafteractualserverrestart`, from PASS to the same-JVM prepare/verify guard's expected refusal. The other three failures require normal terrain rather than the flat fixture; no complete-green claim is made.
+- A **separate actual-restart supplement passes** after a new official `:neoforge:runWorldgenAuditServer` launch reopens the same world without running prepare: `verifytreeproductsafteractualserverrestart` produces matching method metadata, a lime marker and `G06_RESTART_VERIFIED bagResin=1 mapleCup=250 blueberry=1 repeatNoDuplicate=true`. Normal stop exits 0 and original properties are restored byte-for-byte. This does not revise the 743-case report into 740 passes; the three normal-terrain prerequisites were not freshly rerun here.
+- **89,280 protected paths remain unchanged** across the full gates and restart supplement. Backup, publication and exact-head independent review remain pending; the earlier PR381 review does not certify this new stage.
+
+
+Supported composition comprises legal component-backed catalog forms and existing canonical/tag/vanilla/starter identities, real coin U/9 and fixed cup/jug/thermos shell materials. General recycling/composite/tool/machine-item composition and large-crucible providers remain incomplete; catalog pipe forms do not prove every separately registered transport item's composition. Provider zero is authoritative, smeltery vessel/pending input are excluded, and unknown-composition zero is not full parity. No new UI, renderer, registry or schema is introduced. Manual client visual acceptance is waived; automated rendering, synchronization and resource regressions remain required. No real-multiplayer or whole-B04 completion is claimed.
+
+See the [weight-sensor stage report](reports/B04-WEIGHT-SENSORS-STAGE-2026-10-10.md) for exact scope, fixed legacy references and complete evidence boundaries. `DECISIONS.md` is unchanged: this bounded stage adds no newly approved gameplay divergence.

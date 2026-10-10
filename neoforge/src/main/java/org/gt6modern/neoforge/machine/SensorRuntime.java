@@ -24,7 +24,7 @@ import org.gt6modern.core.machine.sensor.TpsMeasurementWindow;
  * connection side and derives {@code (value, max)} from it. The catalog stores
  * the sensor family's legacy class as a simple name, so the kind is resolved
  * exactly once from {@code MachineCatalogEntry.legacyClass()} at construction
- * time instead of being guessed per tick. Only the ten supported families
+ * time instead of being guessed per tick. Only the supported families
  * listed in {@link SensorMeasurementKind} are measurable; every other legacy
  * class is unsupported, which means {@link #supportsMeasurement()} is false and
  * the tick path never samples any capability and never manufactures a
@@ -85,7 +85,7 @@ final class SensorRuntime {
         return state;
     }
 
-    /** True only for the ten families this phase actually measures. */
+    /** True only for the families this phase actually measures. */
     boolean supportsMeasurement() {
         return kind != null;
     }
@@ -150,6 +150,12 @@ final class SensorRuntime {
     boolean tick(Level level, BlockPos pos, Direction connectionSide) {
         sampledThisTick = false;
         if (kind == null) return false;
+        if (kind.isWeightFamily()) {
+            SensorReading reading = SensorWeightMeasurements.measure(kind, level, pos, connectionSide);
+            lastReading = reading;
+            sampledThisTick = true;
+            return state.tick(reading.value(), reading.max());
+        }
         if (kind.isContainerFamily()) {
             SensorReading reading = measureContainer(level, pos.relative(connectionSide),
                 connectionSide.getOpposite());

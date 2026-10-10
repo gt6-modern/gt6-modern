@@ -61,6 +61,17 @@ public final class ToolSmelteryBlockEntity extends BlockEntity {
         return materials().temperatureKelvin();
     }
 
+
+    /** Aggregate weight of currently loaded materials; 0.0 when uninitialized. */
+    public double contentsWeightKg() {
+        if (materials == null) return 0.0;
+        double total = 0.0;
+        for (var content : materials.contents()) {
+            total += RuleMaterialProfiles.require(content.materialId()).weight(content.amount());
+        }
+        return total;
+    }
+
     public ItemStack takePendingInput() {
         ItemStack result = pendingInput;
         pendingInput = ItemStack.EMPTY;
