@@ -58,12 +58,15 @@ final class SensorProgressMeasurements {
      * Pure source-reading helper. Rejects a null or wrong kind with
      * {@link IllegalArgumentException}. A missing, removed or unsupported block
      * entity yields ZERO. The supported families are a mass-storage machine
-     * (whole count / capacity), a redstone-wire transport (legacy progress
-     * value / 16000), an energy-wire transport (latest raw accounting-epoch
-     * packets / packet bandwidth), an item-pipe transport (projected progress
-     * over the current window containing the actual authoritative server game
-     * time) and a fluid-pipe transport (raw persisted progress epoch, not
-     * normalized to the projected item window).</p>
+     * (whole count / capacity), a barrel host (its live seal clock from
+     * {@code BarrelOperatingState}, exposed via {@code progressSensorReading}),
+     * the vanilla spawner's live countdown delay (raw {@code spawnDelay} with a
+     * {@code Long.MAX_VALUE} reference max), a redstone-wire transport (legacy
+     * progress value / 16000), an energy-wire transport (latest raw
+     * accounting-epoch packets / packet bandwidth), an item-pipe transport
+     * (projected progress over the current window containing the actual
+     * authoritative server game time) and a fluid-pipe transport (raw persisted
+     * progress epoch, not normalized to the projected item window).</p>
      */
     static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
         if (kind == null || !kind.isProgressFamily()) {
@@ -78,6 +81,15 @@ final class SensorProgressMeasurements {
                 return new SensorReading(massStorage.wholeCount(), massStorage.capacity());
             }
             return SensorReading.ZERO;
+        }
+        if (blockEntity instanceof BronzeDrumBlockEntity barrel) {
+            return barrel.progressSensorReading();
+        }
+        if (blockEntity instanceof CatalogFluidStorageBlockEntity storage) {
+            return storage.progressSensorReading();
+        }
+        if (blockEntity instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity spawner) {
+            return new SensorReading(spawner.getSpawner().spawnDelay, Long.MAX_VALUE);
         }
         if (blockEntity instanceof CatalogTransportBlockEntity transport) {
             CatalogRedstoneRuntime redstoneRuntime = transport.redstoneRuntime();

@@ -194,10 +194,10 @@ class B04SensorProgressMeasurementsTest {
     }
 
     @Test
-    void spawnerYieldsZero() {
+    void spawnerYieldsSpawnDelay() {
         SpawnerBlockEntity spawner =
                 new SpawnerBlockEntity(BlockPos.ZERO, Blocks.SPAWNER.defaultBlockState());
-        assertEquals(SensorReading.ZERO,
+        assertEquals(new SensorReading(20L, Long.MAX_VALUE),
                 SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, spawner));
     }
 

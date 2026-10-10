@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.CatalogFluidStorageDefinition;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
@@ -37,6 +38,10 @@ public final class CatalogFluidStorageBlockEntity extends BlockEntity implements
         exposedTank = definition.cell() ? tank : BarrelOperatingData.gate(tank, operating, attachments::busy);
     }
     public IFluidHandler fluidHandler(Direction side) { return exposedTank; }
+    SensorReading progressSensorReading() {
+        return tank.definition().cell() ? SensorReading.ZERO
+            : new SensorReading(operating.sealedTicks(), operating.maximumTicks());
+    }
     @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return tank.definition().cell() ? saveWithoutMetadata(registries) : super.getUpdateTag(registries);
     }
