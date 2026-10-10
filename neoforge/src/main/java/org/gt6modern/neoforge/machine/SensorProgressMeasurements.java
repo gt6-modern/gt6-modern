@@ -13,22 +13,11 @@ import org.gt6modern.neoforge.transport.CatalogRedstoneRuntime;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /**
- * Progressmeter measurement (two-provider adapter). Pure read-only look at the
- * block entity neighbouring the sensor on its input side. The progressmeter has
- * exactly two supported providers:
- *
- * <ul>
- *   <li>a mass-storage machine block entity, whose whole-item content is read
- *       against its capacity; and</li>
- *   <li>a redstone-wire transport block entity, whose legacy progress value is
- *       read against the fixed 16000 max.</li>
- * </ul>
- *
- * <p>There is deliberately no generic fallback: a vanilla chest with items, a
- * mob spawner, any other machine and any other transport kind all yield ZERO
- * rather than an invented reading. No chunk force-loading, no capability
- * lookup, no ticking, no clocks, no caches and no transfer gates are used; the
- * value is taken from the provider as-is.</p>
+ * Progressmeter supports mass storage count/capacity, redstone progressValue/16000,
+ * and electric wire/cable packetsThisTick/packetBandwidth.
+ * Reads the raw latest provider epoch without advancing or normalizing.
+ * Missing, removed and unsupported block entities return SensorReading.ZERO.
+ * Never null.
  */
 final class SensorProgressMeasurements {
 
@@ -64,9 +53,10 @@ final class SensorProgressMeasurements {
     /**
      * Pure source-reading helper. Rejects a null or wrong kind with
      * {@link IllegalArgumentException}. A missing, removed or unsupported block
-     * entity yields ZERO. The only two supported providers are a mass-storage
-     * machine (whole count / capacity) and a redstone-wire transport (legacy
-     * progress value / 16000).</p>
+     * entity yields ZERO. The three supported families are a mass-storage
+     * machine (whole count / capacity), a redstone-wire transport (legacy
+     * progress value / 16000) and an energy-wire transport (latest raw
+     * accounting-epoch packets / packet bandwidth).</p>
      */
     static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
         if (kind == null || !kind.isProgressFamily()) {
@@ -86,6 +76,11 @@ final class SensorProgressMeasurements {
             CatalogRedstoneRuntime redstoneRuntime = transport.redstoneRuntime();
             if (redstoneRuntime != null) {
                 return new SensorReading(redstoneRuntime.progressValue(), REDSTONE_PROGRESS_MAX);
+            }
+            org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime energyRuntime = transport.energyRuntime();
+            if (energyRuntime != null) {
+                org.gt6modern.core.transport.energy.ElectricWireState wireState = energyRuntime.state();
+                return new SensorReading(wireState.packetsThisTick(), wireState.packetBandwidth());
             }
             return SensorReading.ZERO;
         }

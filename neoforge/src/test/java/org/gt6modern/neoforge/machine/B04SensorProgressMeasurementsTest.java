@@ -40,11 +40,14 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 import org.junit.jupiter.api.Test;
 
 /**
- * B04 progressmeter two-provider adapter checks. Uses the real registered
+ * B04 progressmeter three-family adapter checks. Uses the real registered
  * machine and transport catalog block entities and the real
- * {@link SensorProgressMeasurements} helper seam. No mocks, no invented world
- * fixture and no new production seams. This file is delivered unrun; only an
- * actual Gradle {@code neoforge unitTest} execution may claim PASS.
+ * {@link SensorProgressMeasurements} helper seam. The energy family observes
+ * the provider's latest raw accounting-epoch counters through the pure
+ * {@code measureSource} seam; it does not claim world/tick/post dispatch
+ * coverage. No mocks, no invented world fixture and no new production seams.
+ * This file is delivered unrun; only an actual Gradle {@code neoforge unitTest}
+ * execution may claim PASS.
  */
 class B04SensorProgressMeasurementsTest {
 
@@ -101,11 +104,15 @@ class B04SensorProgressMeasurementsTest {
         return new CatalogTransportBlockEntity(pos, block.defaultBlockState());
     }
 
-    private static int firstNonRedstoneTransportLegacyId() {
-        return CompleteTransportCatalog.loadDefault().entries().stream()
-                .filter(entry -> entry.kind() != TransportKind.REDSTONE_WIRE)
+    /**
+     * Pinned first registered ITEM_PIPE legacy id: an explicitly unsupported
+     * transport kind for the progressmeter (neither redstone nor energy). Used
+     * to prove an unsupported transport kind still reads ZERO.
+     */
+    private static int firstUnsupportedItemPipeLegacyId() {
+        return CompleteTransportCatalog.loadDefault().entries(TransportKind.ITEM_PIPE).stream()
                 .findFirst()
-                .orElseThrow(() -> new AssertionError("no non-redstone transport entry"))
+                .orElseThrow(() -> new AssertionError("no registered item pipe transport entry"))
                 .legacyId();
     }
 
@@ -182,9 +189,11 @@ class B04SensorProgressMeasurementsTest {
     }
 
     @Test
-    void realNonRedstoneTransportYieldsZero() {
-        int legacyId = firstNonRedstoneTransportLegacyId();
+    void unsupportedItemPipeSelectionYieldsZero() {
+        int legacyId = firstUnsupportedItemPipeLegacyId();
         CatalogTransportBlockEntity transport = newTransport(legacyId, BlockPos.ZERO);
+        assertNull(transport.redstoneRuntime(), "item pipe must not expose a redstone runtime");
+        assertNull(transport.energyRuntime(), "item pipe must not expose an energy runtime");
         assertEquals(SensorReading.ZERO,
                 SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, transport));
     }
@@ -428,4 +437,232 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(comparatorBefore, runtime.comparatorSignal(),
                 "comparator signal must be unchanged");
     }
+    // ------------------------------------------------------------------
+    // Provider: energy wire / cable (legacy source-accounting epoch)
+    // ------------------------------------------------------------------
+
+    private static java.util.List<CatalogTransportBlockEntity> newEnergyWires() {
+        java.util.List<CatalogTransportBlockEntity> wires = new java.util.ArrayList<>();
+        for (TransportKind kind : java.util.List.of(TransportKind.ELECTRIC_WIRE, TransportKind.ELECTRIC_CABLE)) {
+            for (TransportCatalogEntry entry : CompleteTransportCatalog.loadDefault().entries(kind)) {
+                Block block = Gt6Blocks.catalogTransportBlocks()
+                        .get(ResourceLocation.fromNamespaceAndPath(
+                                entry.id().namespace(), entry.id().path()))
+                        .get();
+                wires.add(new CatalogTransportBlockEntity(BlockPos.ZERO, block.defaultBlockState()));
+            }
+        }
+        assertTrue(!wires.isEmpty(), "at least one registered energy wire/cable entry is required");
+        return wires;
+    }
+
+    @Test
+    void energyEveryEntryEmptyEpochReadsZeroOverBandwidth() {
+        for (CatalogTransportBlockEntity wire : newEnergyWires()) {
+            org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime runtime = wire.energyRuntime();
+            if (runtime == null) {
+                throw new AssertionError("energy wire must expose an energy runtime: "
+                        + wire.definition().id());
+            }
+            org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
+            assertTrue(state.packetBandwidth() > 0L, "bandwidth must be positive");
+
+            SensorReading empty = SensorProgressMeasurements.measureSource(
+                    SensorMeasurementKind.PROGRESSMETER, wire);
+            assertEquals(0L, empty.value(), "empty epoch reads zero packets");
+            assertEquals(state.packetBandwidth(), empty.max(), "empty max is packet bandwidth");
+        }
+    }
+
+    @Test
+    void energyAcceptedEpochReadsRawPacketsAndRejectsOverCounting() {
+        CatalogTransportBlockEntity wire = newEnergyWires().get(0);
+        org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime runtime = wire.energyRuntime();
+        org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
+        long bandwidth = state.packetBandwidth();
+
+        // Offer 4 packets at the rated size accounting for the first epoch.
+        org.gt6modern.core.energy.EnergyPacket offer = new org.gt6modern.core.energy.EnergyPacket(
+                org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY,
+                state.maximumPacketSize(), 4L);
+        long billed = state.accountAccepted(offer, 1L, false);
+        assertEquals(1L, billed,
+                "accepting a single packet within bandwidth bills the accepted count");
+        assertEquals(1L, state.packetsThisTick(), "epoch accumulates only accepted packets");
+
+        SensorReading reading = SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire);
+        assertEquals(1L, reading.value(), "reading is the raw accepted packet count");
+        assertEquals(bandwidth, reading.max(), "reading max stays packet bandwidth");
+
+        long rejected = state.accountAccepted(offer, 0L, false);
+        assertEquals(0L, rejected, "zero accepted packets bill nothing");
+        assertEquals(1L, state.packetsThisTick(), "rejection must not change the epoch");
+
+        SensorReading afterReject = SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire);
+        assertEquals(1L, afterReject.value(), "rejected call leaves the epoch unchanged");
+    }
+
+    @Test
+    void energySimulatedAcceptanceDoesNotAdvanceEpoch() {
+        CatalogTransportBlockEntity wire = newEnergyWires().get(0);
+        org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime runtime = wire.energyRuntime();
+        org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
+
+        org.gt6modern.core.energy.EnergyPacket offer = new org.gt6modern.core.energy.EnergyPacket(
+                org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY,
+                state.maximumPacketSize(), 3L);
+        long simulated = state.accountAccepted(offer, 3L, true);
+        assertEquals(3L, simulated, "simulation predicts the same billed value");
+        assertEquals(0L, state.packetsThisTick(), "simulation must not advance packets");
+        assertEquals(0L, state.wattsThisTick(), "simulation must not accumulate watts");
+
+        SensorReading reading = SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire);
+        assertEquals(0L, reading.value(), "simulated epoch reads zero");
+        assertEquals(state.packetBandwidth(), reading.max());
+    }
+
+    @Test
+    void energyOverBandwidthEpochStaysObservable() {
+        CatalogTransportBlockEntity wire = newEnergyWires().get(0);
+        org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime runtime = wire.energyRuntime();
+        org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
+        long bandwidth = state.packetBandwidth();
+        long offered = bandwidth + 1L;
+
+        assertEquals(bandwidth + 1L, offered, "chosen offer must exceed bandwidth by one");
+        // Pre-advance so a later advance past the first tick clears the epoch.
+        state.advanceTick(10L);
+
+        org.gt6modern.core.energy.EnergyPacket offer = new org.gt6modern.core.energy.EnergyPacket(
+                org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY,
+                state.maximumPacketSize(), offered);
+        state.accountAccepted(offer, offered, false);
+        assertTrue(state.packetsThisTick() > bandwidth,
+                "accepted packets stay above bandwidth, not clamped");
+        assertTrue(state.burnCounter() > 0, "over-bandwidth accounting registers burn");
+
+        SensorReading reading = SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire);
+        assertEquals(state.packetsThisTick(), reading.value(),
+                "raw epoch above bandwidth is visible");
+        assertEquals(bandwidth, reading.max(), "max stays bandwidth even when exceeded");
+
+        state.advanceTick(11L);
+        SensorReading cleared = SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire);
+        assertEquals(0L, cleared.value(), "adjacent advance clears the observed epoch");
+    }
+
+    @Test
+    void energyEpochSaturatesAtLongMaxLikeSensorStateClamp() {
+        CatalogTransportBlockEntity wire = newEnergyWires().get(0);
+        org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime runtime = wire.energyRuntime();
+        org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
+
+        state.advanceTick(10L);
+        org.gt6modern.core.energy.EnergyPacket huge = new org.gt6modern.core.energy.EnergyPacket(
+                org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY, 1L, Long.MAX_VALUE);
+        state.accountAccepted(huge, Long.MAX_VALUE, false);
+        state.accountAccepted(huge, Long.MAX_VALUE, false);
+        assertEquals(Long.MAX_VALUE, state.packetsThisTick(),
+                "packet epoch saturates at Long.MAX_VALUE");
+
+        SensorReading reading = SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire);
+        assertEquals(Long.MAX_VALUE, reading.value(), "raw epoch exposes saturated value");
+        assertEquals(state.packetBandwidth(), reading.max());
+
+        org.gt6modern.core.machine.sensor.SensorState sensorState =
+                new org.gt6modern.core.machine.sensor.SensorState();
+        sensorState.tick(reading.value(), reading.max());
+        assertEquals(65535, sensorState.displayed());
+        assertEquals(Integer.MAX_VALUE, sensorState.currentValue(),
+                "ring average saturates to INT_MAX");
+        assertEquals((int) state.packetBandwidth(), sensorState.currentMax(),
+                "currentMax is the clamped rating");
+    }
+
+    @Test
+    void energySnapshotPurityAgainstControlTwinAdvanceAndDecay() {
+        CatalogTransportBlockEntity wire = newEnergyWires().get(0);
+        org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime runtime = wire.energyRuntime();
+        org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
+        long rating = state.maximumPacketSize();
+        long bandwidth = state.packetBandwidth();
+        long loss = state.perSegmentLoss();
+
+        // Seed the live and control twin identically with overloaded burn.
+        state.advanceTick(10L);
+        org.gt6modern.core.energy.EnergyPacket overload = new org.gt6modern.core.energy.EnergyPacket(
+                org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY,
+                rating, bandwidth + 1L);
+        state.accountAccepted(overload, bandwidth + 1L, false);
+        assertTrue(state.burnCounter() > 0, "seed must register burn");
+
+        org.gt6modern.core.transport.energy.ElectricWireState twin =
+                new org.gt6modern.core.transport.energy.ElectricWireState(rating, bandwidth, loss);
+        twin.advanceTick(10L);
+        twin.accountAccepted(overload, bandwidth + 1L, false);
+
+        long packetsBefore = state.packetsThisTick();
+        long wattsBefore = state.wattsThisTick();
+        long lastWattageBefore = state.lastWattage();
+        int burnBefore = state.burnCounter();
+        long contactBefore = state.contactDamage();
+
+        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+
+        assertEquals(packetsBefore, state.packetsThisTick(), "read must not change packets");
+        assertEquals(wattsBefore, state.wattsThisTick(), "read must not change watts");
+        assertEquals(lastWattageBefore, state.lastWattage(), "read must not change last wattage");
+        assertEquals(burnBefore, state.burnCounter(), "read must not change burn counter");
+        assertEquals(contactBefore, state.contactDamage(), "contact damage directly unchanged");
+
+        state.advanceTick(11L);
+        twin.advanceTick(11L);
+        assertEquals(twin.packetsThisTick(), state.packetsThisTick(), "same-tick packets");
+        assertEquals(twin.wattsThisTick(), state.wattsThisTick(), "same-tick watts");
+        assertEquals(twin.lastWattage(), state.lastWattage(), "same-tick last wattage");
+        assertEquals(twin.burnCounter(), state.burnCounter(), "same-tick burn counter");
+        assertEquals(twin.contactDamage(), state.contactDamage(), "same-tick contact damage");
+
+        // Loaded-tick decay observes phase 2; drive both forward in lockstep.
+        state.advanceTick(12L);
+        state.advanceTick(13L);
+        twin.advanceTick(12L);
+        twin.advanceTick(13L);
+        assertEquals(twin.burnCounter(), state.burnCounter(), "decay epoch stays in sync");
+    }
+
+    @Test
+    void energyEveryEntryChargedRemovedAndStale() {
+        var wireEntries = newEnergyWires();
+        assertTrue(wireEntries.stream().anyMatch(w -> w.definition().kind() == TransportKind.ELECTRIC_WIRE));
+        assertTrue(wireEntries.stream().anyMatch(w -> w.definition().kind() == TransportKind.ELECTRIC_CABLE));
+        for (var wire : wireEntries) {
+            var state = wire.energyRuntime().state();
+            state.advanceTick(10L);
+            state.accountAccepted(new org.gt6modern.core.energy.EnergyPacket(org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY, state.maximumPacketSize(), 1L), 1L, false);
+            SensorReading reading1 = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            SensorReading reading2 = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            assertEquals(new SensorReading(1L, state.packetBandwidth()), reading1);
+            assertEquals(new SensorReading(1L, state.packetBandwidth()), reading2);
+            assertEquals(state.maximumPacketSize(), state.wattsThisTick());
+            assertNotEquals(reading1.value(), state.wattsThisTick());
+            state.advanceTick(10L);
+            SensorReading stillSame = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            assertEquals(1L, stillSame.value());
+            state.advanceTick(11L);
+            SensorReading cleared = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            assertEquals(0L, cleared.value());
+            assertEquals(state.packetBandwidth(), cleared.max());
+            wire.setRemoved();
+            assertEquals(SensorReading.ZERO, SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
+        }
+    }
+
 }

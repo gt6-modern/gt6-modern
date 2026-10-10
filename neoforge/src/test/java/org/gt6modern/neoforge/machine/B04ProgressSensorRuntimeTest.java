@@ -264,4 +264,157 @@ class B04ProgressSensorRuntimeTest {
         assertEquals(indexBefore, host.sensorState().averagingIndex(),
                 "opposite-family wrappers must not advance the progress ring");
     }
+    private static org.gt6modern.neoforge.transport.CatalogTransportBlockEntity newEnergyWire(int legacyId, BlockPos pos) {
+        org.gt6modern.core.transport.TransportCatalogEntry entry =
+                org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault().byLegacyId(legacyId)
+                        .orElseThrow(() -> new AssertionError("no transport entry " + legacyId));
+        net.minecraft.world.level.block.Block block = org.gt6modern.neoforge.registration.Gt6Blocks.catalogTransportBlocks()
+                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        entry.id().namespace(), entry.id().path()))
+                .get();
+        return new org.gt6modern.neoforge.transport.CatalogTransportBlockEntity(pos, block.defaultBlockState());
+    }
+
+    private static int lowestBandwidthEnergyLegacyId() {
+        return org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault()
+                .entries(org.gt6modern.core.transport.TransportKind.ELECTRIC_WIRE).stream()
+                .min(java.util.Comparator.comparingLong(org.gt6modern.core.transport.TransportCatalogEntry::bandwidth))
+                .map(org.gt6modern.core.transport.TransportCatalogEntry::legacyId)
+                .orElseThrow(() -> new AssertionError("no ELECTRIC_WIRE entry"));
+    }
+
+    private static int highestBandwidthEnergyLegacyId() {
+        return org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault()
+                .entries(org.gt6modern.core.transport.TransportKind.ELECTRIC_CABLE).stream()
+                .max(java.util.Comparator.comparingLong(org.gt6modern.core.transport.TransportCatalogEntry::bandwidth))
+                .map(org.gt6modern.core.transport.TransportCatalogEntry::legacyId)
+                .orElseThrow(() -> new AssertionError("no ELECTRIC_CABLE entry"));
+    }
+
+
+    org.gt6modern.core.machine.sensor.SensorReading electricReading(int legacyId, long count) {
+        org.gt6modern.neoforge.transport.CatalogTransportBlockEntity host = newEnergyWire(legacyId, BlockPos.ZERO);
+        org.gt6modern.core.transport.energy.ElectricWireState wire = host.energyRuntime().state();
+        wire.advanceTick(100L);
+        if (count < 0) {
+            count = wire.packetBandwidth();
+        }
+        if (count > 0) {
+            wire.accountAccepted(new org.gt6modern.core.energy.EnergyPacket(org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY, wire.maximumPacketSize(), count), count, false);
+        }
+        return SensorProgressMeasurements.measureSource(org.gt6modern.core.machine.sensor.SensorMeasurementKind.PROGRESSMETER, host);
+    }
+
+    @Test
+    void electricModes() {
+        int lowId = lowestBandwidthEnergyLegacyId();
+        org.gt6modern.core.machine.sensor.SensorReading full = electricReading(lowId, -1);
+        org.gt6modern.core.machine.sensor.SensorReading empty = electricReading(lowId, 0);
+
+        SensorRuntime percentRuntime = new SensorRuntime("MultiTileEntityProgressmeter");
+        percentRuntime.load(SensorMode.PERCENT, 0);
+        percentRuntime.state().tick(full.value(), full.max());
+        assertEquals(15, percentRuntime.state().redstone());
+
+        SensorRuntime fullRuntime = new SensorRuntime("MultiTileEntityProgressmeter");
+        fullRuntime.load(SensorMode.FULL, 0);
+        fullRuntime.state().tick(full.value(), full.max());
+        assertEquals(15, fullRuntime.state().redstone());
+
+        SensorRuntime notFullRuntime = new SensorRuntime("MultiTileEntityProgressmeter");
+        notFullRuntime.load(SensorMode.NOT_FULL, 0);
+        notFullRuntime.state().tick(empty.value(), empty.max());
+        assertEquals(15, notFullRuntime.state().redstone());
+
+        SensorRuntime greaterRuntime = new SensorRuntime("MultiTileEntityProgressmeter");
+        greaterRuntime.load(SensorMode.GREATER, 0);
+        greaterRuntime.state().tick(full.value(), full.max());
+        assertEquals(15, greaterRuntime.state().redstone());
+    }
+
+    @Test
+    void electricNormalTick() {
+        int highId = highestBandwidthEnergyLegacyId();
+        org.gt6modern.core.machine.sensor.SensorReading real = electricReading(highId, -1);
+
+        SensorRuntime runtime = new SensorRuntime("MultiTileEntityProgressmeter");
+        runtime.load(SensorMode.FULL, 0);
+        runtime.state().setAveragingLength(4);
+        runtime.state().tick(real.value(), real.max());
+        long beforeIndex = runtime.state().averagingIndex();
+        long beforeValue = runtime.state().currentValue();
+        long beforeMax = runtime.state().currentMax();
+
+        assertFalse(runtime.tick(null, BlockPos.ZERO, Direction.NORTH));
+        assertFalse(runtime.sampledThisTick());
+        assertTrue(runtime.lastReading().isEmpty());
+        assertEquals(beforeIndex, runtime.state().averagingIndex());
+        assertEquals(beforeValue, runtime.state().currentValue());
+        assertEquals(beforeMax, runtime.state().currentMax());
+
+        runtime.commitProgressPost(null, BlockPos.ZERO, Direction.NORTH);
+        assertEquals((beforeIndex + 1L) % 4L, runtime.state().averagingIndex());
+        assertEquals(0L, runtime.state().currentMax());
+        assertTrue(runtime.lastReading().isPresent());
+        assertEquals(0L, runtime.lastReading().get().value());
+    }
+
+    @Test
+    void electricAveraging() {
+        int lowId = lowestBandwidthEnergyLegacyId();
+        int highId = highestBandwidthEnergyLegacyId();
+        org.gt6modern.core.machine.sensor.SensorReading low = electricReading(lowId, 1);
+        org.gt6modern.core.machine.sensor.SensorReading high = electricReading(highId, -1);
+        assertTrue(low.value() != high.value());
+
+        SensorRuntime runtime = new SensorRuntime("MultiTileEntityProgressmeter");
+        runtime.load(SensorMode.FULL, 0);
+        runtime.state().setAveragingLength(2);
+
+        runtime.state().tick(low.value(), low.max());
+        assertEquals(0L, runtime.state().currentValue());
+
+        long highValue = high.value();
+        runtime.state().tick(highValue, high.max());
+        assertEquals((1L + highValue) / 2L, runtime.state().currentValue());
+        assertEquals(high.max(), runtime.state().currentMax());
+
+        runtime.commitProgressPost(null, BlockPos.ZERO, Direction.NORTH);
+        assertEquals(highValue / 2L, runtime.state().currentValue());
+        assertEquals(0L, runtime.state().currentMax());
+    }
+
+    @Test
+    void electricPersistence() {
+        int lowId = lowestBandwidthEnergyLegacyId();
+        int highId = highestBandwidthEnergyLegacyId();
+        org.gt6modern.core.machine.sensor.SensorReading low = electricReading(lowId, 1);
+        org.gt6modern.core.machine.sensor.SensorReading high = electricReading(highId, -1);
+
+        SensorRuntime runtime = new SensorRuntime("MultiTileEntityProgressmeter");
+        runtime.load(SensorMode.GREATER, 1);
+        runtime.state().setAveragingLength(3);
+        runtime.state().tick(low.value(), low.max());
+        runtime.state().tick(high.value(), high.max());
+        runtime.state().toggleHexadecimal();
+        runtime.state().setSetPoint(1234);
+
+        var snapshot = runtime.state().snapshot();
+
+        SensorRuntime restored = new SensorRuntime("MultiTileEntityProgressmeter");
+        restored.load(snapshot);
+        var restoredState = restored.state();
+
+        assertEquals(snapshot.mode(), restoredState.mode());
+        assertEquals(snapshot.hexadecimal(), restoredState.hexadecimal());
+        assertEquals(snapshot.setPoint(), restoredState.setPoint());
+        assertEquals(snapshot.averagingIndex(), restoredState.averagingIndex());
+        assertEquals(snapshot.currentValue(), restoredState.currentValue());
+        assertEquals(snapshot.currentMax(), restoredState.currentMax());
+        assertEquals(snapshot.redstone(), restoredState.redstone());
+        assertEquals(snapshot.displayed(), restoredState.displayed());
+        org.junit.jupiter.api.Assertions.assertArrayEquals(snapshot.averagingValues(), restoredState.averagingValues());
+        assertTrue(restored.lastReading().isEmpty());
+    }
+
 }
