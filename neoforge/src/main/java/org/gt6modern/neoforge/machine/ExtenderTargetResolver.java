@@ -39,6 +39,54 @@ public final class ExtenderTargetResolver {
         return access == null ? null : fluidsAt(host, access.getOpposite());
     }
 
+    /**
+     * Whether {@code target} would be transparently delegated through for the
+     * given relay profile. Mirrors the pinned delegation gate: the universal
+     * extender/bridge profiles (the {@code EXTENDER_ALL} control modes) permit any
+     * terminal block entity, the inventory and inventory+fluid profiles require a
+     * true item-pipe terminal, and the fluid-only profiles never forward progress.
+     */
+    static boolean acceptsProgressTarget(ExtenderRuntime.Profile profile, BlockEntity target) {
+        if (profile == null || target == null || target.isRemoved()) {
+            return false;
+        }
+        if (profile == ExtenderRuntime.Profile.EXTENDER_UNIVERSAL
+                || profile == ExtenderRuntime.Profile.BRIDGE_UNIVERSAL) {
+            return true;
+        }
+        if (!profile.inventory) {
+            return false;
+        }
+        if (target instanceof CatalogTransportBlockEntity catalog) {
+            return catalog.definition().kind() == TransportKind.ITEM_PIPE;
+        }
+        return target instanceof BrassItemPipeBlockEntity;
+    }
+
+    /**
+     * Resolve the extender/bridge one-hop progress target for {@code host}, where
+     * {@code access} is the side on the relay (not the sensor input side). Returns
+     * {@code null} when the host is null, has no attached extender runtime, or no
+     * forwarding terminal is reachable at the resolved outbound side.
+     */
+    static Target progressTarget(MachineBlockEntity host, Direction access) {
+        if (host == null || access == null) {
+            return null;
+        }
+        ExtenderRuntime runtime = host.extender();
+        if (runtime == null) {
+            return null;
+        }
+        Direction outbound = runtime.isBridge()
+                ? access.getOpposite()
+                : targetSide(runtime.front(), runtime.second(), access);
+        Target target = resolve(host, outbound);
+        if (target == null || target.blockEntity() == null) {
+            return null;
+        }
+        return acceptsProgressTarget(runtime.profile(), target.blockEntity()) ? target : null;
+    }
+
     private static IItemHandler itemsAt(BlockEntity host, Direction outbound) {
         Target target = resolve(host, outbound);
         if (target == null) {
@@ -118,6 +166,6 @@ public final class ExtenderTargetResolver {
         };
     }
 
-    private record Target(ServerLevel level, BlockPos pos, BlockState state, BlockEntity blockEntity, Direction face) {
+    record Target(ServerLevel level, BlockPos pos, BlockState state, BlockEntity blockEntity, Direction face) {
     }
 }

@@ -33,7 +33,9 @@ final class SensorProgressMeasurements {
     /**
      * Measure a progressmeter reading. Only {@link SensorMeasurementKind#PROGRESSMETER}
      * is supported; a null or other kind throws. A non-server, null level,
-     * null sensor position or null input side yields ZERO.
+     * null sensor position or null input side yields ZERO. When the first adjacent
+     * block entity is an extender/bridge relay host, the reading is forwarded one
+     * hop through the production resolver to the relay's progress target.
      */
     static SensorReading measure(SensorMeasurementKind kind, Level level, BlockPos sensorPos, Direction inputSide) {
         if (kind == null || !kind.isProgressFamily()) {
@@ -51,6 +53,13 @@ final class SensorProgressMeasurements {
             return SensorReading.ZERO;
         }
         BlockEntity blockEntity = chunk.getBlockEntities().get(target);
+        if (blockEntity instanceof MachineBlockEntity machine && machine.extender() != null) {
+            ExtenderTargetResolver.Target resolved =
+                    ExtenderTargetResolver.progressTarget(machine, inputSide.getOpposite());
+            return resolved == null
+                    ? SensorReading.ZERO
+                    : measureSource(kind, resolved.blockEntity());
+        }
         return measureSource(kind, blockEntity);
     }
 
