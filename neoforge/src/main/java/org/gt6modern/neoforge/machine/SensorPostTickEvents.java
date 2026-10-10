@@ -21,16 +21,18 @@ import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * B04 server-post phase for the SENSOR-family TPS meter.
+ * B04 server-post phase for the SENSOR-family post-tick meters
+ * (TPS meter + transport-flow meters + pressure meters).
  *
  * <p>Port of the legacy persistent {@code GT_API_Proxy.SERVER_TICK_PO2T} queue
  * (legacy {@code MultiTileEntitySensorTE.onServerTickPost}): a host registers
  * once, stays registered across ticks and is removed when it is removed, its
  * chunk unloads or its level unloads. On every {@link ServerTickEvent.Post}
  * (priority {@link EventPriority#LOWEST}, i.e. after all server work) the hosts
- * of that server are validated/pruned against the live level, and on the
- * {@code getTickCount()%20} boundary the TPS reading is committed — matching the
- * legacy {@code SERVER_TIME%20} signal/display commit.</p>
+ * of that server are validated/pruned against the live level. Transport-flow
+ * and pressure hosts are committed every post tick; the TPS reading is
+ * committed on the {@code getTickCount()%20} boundary — matching the legacy
+ * {@code SERVER_TIME%20} signal/display commit.</p>
  *
  * <p>Hosts are tracked per server with identity semantics (the host is itself
  * its key), so a replaced block entity at the same position is pruned rather
@@ -81,6 +83,8 @@ public final class SensorPostTickEvents {
             }
             if (host.sensorIsTransportFlowMeter()) {
                 host.commitSensorTransportPost();
+            } else if (host.sensorIsPressureMeter()) {
+                host.commitSensorPressurePost();
             } else if (server.getTickCount() % 20 == 0) {
                 host.commitSensorTpsPost();
             }

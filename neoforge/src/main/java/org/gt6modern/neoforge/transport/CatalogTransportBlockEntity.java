@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.energy.EnergyConductionResult;
 import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.transport.NativeTransportRuntime;
 import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportFamilyId;
@@ -27,6 +28,8 @@ import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+import java.util.Optional;
 
 /** Persistent server-authoritative node for every data-driven transport definition. */
 public final class CatalogTransportBlockEntity extends BlockEntity
@@ -118,6 +121,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     CatalogFluidPipeRuntime fluidPipeRuntime() { return fluidPipe; }
+
+    /**
+     * Raw pipe pressure reading, in the pipe's own unit. Empty when this node
+     * is not a fluid pipe. No scaling is applied; the sensor owns the divisor.
+     */
+    public Optional<SensorReading> pressureReading() {
+        return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.pressureReading());
+    }
 
     public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
 

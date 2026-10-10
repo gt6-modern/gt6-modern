@@ -97,17 +97,23 @@ final class SensorRuntime {
 
     /**
      * True when this runtime is committed in the shared server-post phase
-     * instead of the normal tick: the TPS meter (20-tick boundary) and the
-     * two B04 phase 1 transport-flow families (every server tick).
+     * instead of the normal tick: the TPS meter (20-tick boundary), the
+     * two B04 phase 1 transport-flow families (every server tick) and the
+     * two fluid-pipe pressure families (every server tick).
      */
     boolean isPostTickMeasurement() {
         return kind == SensorMeasurementKind.TPS_METER
-            || (kind != null && kind.isTransportFlowFamily());
+            || (kind != null && (kind.isTransportFlowFamily() || kind.isPressureFamily()));
     }
 
     /** True only for the two B04 phase 1 transport-flow meters. */
     boolean isTransportFlowMeter() {
         return kind != null && kind.isTransportFlowFamily();
+    }
+
+    /** True only for the two fluid-pipe pressure meters. */
+    boolean isPressureMeter() {
+        return kind != null && kind.isPressureFamily();
     }
 
     /**
@@ -208,6 +214,12 @@ final class SensorRuntime {
             // samples, never dirties and never touches the ephemeral reading.
             return false;
         }
+        if (kind.isPressureFamily()) {
+            // Fluid-pipe pressure flows are committed in the shared
+            // server-post phase once per server tick. The normal tick never
+            // samples, never dirties and never touches the ephemeral reading.
+            return false;
+        }
         return false;
     }
 
@@ -235,6 +247,20 @@ final class SensorRuntime {
     boolean commitTransportPost(Level level, BlockPos pos, Direction connectionSide) {
         if (!isTransportFlowMeter()) return false;
         SensorReading reading = SensorTransportMeasurements.measure(kind, level, pos, connectionSide);
+        lastReading = reading;
+        return state.tick(reading.value(), reading.max());
+    }
+
+    /**
+     * Server-post commit for the two fluid-pipe pressure meters
+     * ({@link SensorMeasurementKind#GIBBLOMETER} and
+     * {@link SensorMeasurementKind#KILO_GIBBLOMETER}). Called once per server
+     * tick from the shared post phase. The actual source read is delegated to
+     * {@code SensorPressureMeasurements.measure}.
+     */
+    boolean commitPressurePost(Level level, BlockPos pos, Direction connectionSide) {
+        if (!isPressureMeter()) return false;
+        SensorReading reading = SensorPressureMeasurements.measure(kind, level, pos, connectionSide);
         lastReading = reading;
         return state.tick(reading.value(), reading.max());
     }

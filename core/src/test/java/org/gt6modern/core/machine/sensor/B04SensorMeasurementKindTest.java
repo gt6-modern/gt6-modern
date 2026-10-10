@@ -91,8 +91,6 @@ class B04SensorMeasurementKindTest {
         assertTrue(SensorMeasurementKind.ofLegacyClass(null).isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("").isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityWeightometer").isEmpty());
-        assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityGibblometer").isEmpty());
-        assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityKiloGibblometer").isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("MultiTileEntityItemometer ").isEmpty());
         assertTrue(SensorMeasurementKind.ofLegacyClass("Itemometer").isEmpty());
         // Fully-qualified names are not catalog identities in this phase.

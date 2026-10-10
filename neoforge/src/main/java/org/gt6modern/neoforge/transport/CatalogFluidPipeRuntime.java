@@ -9,6 +9,7 @@ import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.CeramicJugFluid;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.transport.NativeTransportRuntime;
 import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportKind;
@@ -110,6 +111,20 @@ final class CatalogFluidPipeRuntime {
             return unsidedHandler;
         }
         return sideHandlers[side.get3DDataValue()];
+    }
+
+    /**
+     * Raw pressure reading in the pipe's own unit: the sum of every channel's
+     * stored amount against {@code capacity * channelCount}. No scaling or
+     * division is applied here; the consuming sensor owns /1000 or /1000000.
+     */
+    SensorReading pressureReading() {
+        long sum = 0L;
+        for (ComponentFluidPipeTank tank : tanks) {
+            sum = Math.addExact(sum, tank.storedAmount());
+        }
+        long max = Math.multiplyExact(definition.capacity(), (long) tanks.length);
+        return new SensorReading(sum, max);
     }
 
     // ------------------------------------------------------------------

@@ -996,6 +996,216 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** B04: true for pressure meters (runtime reports isPressureMeter). */
+    boolean sensorIsPressureMeter() {
+        return sensor != null && sensor.isPressureMeter();
+    }
+
+    /** Deferred physical pressure-dust faces awaiting loaded dependencies. */
+    private transient int pendingSensorPressureDustFaces;
+
+    /**
+     * B04: pressure server-post commit. Mirrors the transport-flow post
+     * wrapper: sampling happens inside {@code commitPressurePost}, which uses
+     * the true current inventory after the fluid-pipe ordinary tick. Dirty the
+     * host unconditionally; client payload only on displayed change, neighbour
+     * + comparator only on redstone change.
+     *
+     * <p>Deferred pressure dust resume: when the signal is unchanged but dust
+     * notifications were deferred earlier (pending bits set), the pending
+     * retry resumes after dependencies load even if sensor signal unchanged.
+     */
+    void commitSensorPressurePost() {
+        if (sensor == null || !sensor.isPressureMeter()) return;
+        int previousDisplayed = sensor.state().displayed();
+        boolean redstoneChanged = sensor.commitPressurePost(getLevel(), getBlockPos(), sensorInputFacing());
+        boolean displayedChanged = sensor.state().displayed() != previousDisplayed;
+        setChanged();
+        Level level = getLevel();
+        if (displayedChanged) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+            return;
+        }
+        if (redstoneChanged) {
+            notifySensorPressureNeighbours(serverLevel);
+        } else if (this.pendingSensorPressureDustFaces != 0) {
+            retrySensorPressureDust(serverLevel);
+        }
+    }
+
+    /**
+     * B04: pressure-only direct-neighbor notifier. Follows CatalogRedstoneRuntime
+     * loaded-neighbor notifications. Direct getChunkNow lookups do not load chunks;
+     * callbacks still receive the real level.
+     */
+    private void notifySensorPressureNeighbours(net.minecraft.server.level.ServerLevel level) {
+        BlockPos sourcePos = getBlockPos();
+        BlockState sourceState = getBlockState();
+        net.minecraft.world.level.block.Block sourceBlock = sourceState.getBlock();
+
+        net.neoforged.neoforge.event.EventHooks.onNeighborNotify(
+                level,
+                sourcePos,
+                sourceState,
+                java.util.EnumSet.allOf(net.minecraft.core.Direction.class),
+                false);
+
+        for (Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
+            int bit = 1 << direction.ordinal();
+            BlockPos target = sourcePos.relative(direction);
+            net.minecraft.world.level.chunk.LevelChunk loadedChunk =
+                    level.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
+            if (loadedChunk == null) {
+                continue;
+            }
+            BlockState targetState = loadedChunk.getBlockState(target);
+            if (targetState.is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)
+                    && !sensorPressureDustDependenciesLoaded(level, target)) {
+                this.pendingSensorPressureDustFaces |= bit;
+                continue;
+            }
+            this.pendingSensorPressureDustFaces &= ~bit;
+            level.neighborChanged(targetState, target, sourceBlock, sourcePos, false);
+        }
+
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
+            BlockPos firstPos = sourcePos.relative(side);
+            net.minecraft.world.level.chunk.LevelChunk firstChunk =
+                    level.getChunkSource().getChunkNow(firstPos.getX() >> 4, firstPos.getZ() >> 4);
+            if (firstChunk == null) {
+                continue;
+            }
+            BlockState firstState = firstChunk.getBlockState(firstPos);
+            firstState.onNeighborChange(level, firstPos, sourcePos);
+            if (!firstState.isRedstoneConductor(org.gt6modern.neoforge.transport.CatalogTransportBlockEntity.loadedSignalView(level), firstPos)) {
+                continue;
+            }
+
+            BlockPos secondPos = firstPos.relative(side);
+            net.minecraft.world.level.chunk.LevelChunk secondChunk =
+                    level.getChunkSource().getChunkNow(secondPos.getX() >> 4, secondPos.getZ() >> 4);
+            if (secondChunk == null) {
+                continue;
+            }
+            BlockState secondState = secondChunk.getBlockState(secondPos);
+            if (secondState.getWeakChanges(level, secondPos)) {
+                level.neighborChanged(secondState, secondPos, sourceBlock, sourcePos, false);
+            }
+        }
+    }
+
+    /**
+     * B04: deferred pressure redstone-dust retry, mirroring the
+     * CatalogRedstoneRuntime {@code retryPendingDust}. Only traverses bits that are still pending;
+     * missing chunks keep the bit (retry later), non-dust targets clear the
+     * bit, unavailable dependencies keep the bit, otherwise the bit is cleared
+     * and the real explicit-state callback is invoked. Does not scan when no
+     * bits are pending.
+     */
+    private void retrySensorPressureDust(net.minecraft.server.level.ServerLevel level) {
+        if (this.pendingSensorPressureDustFaces == 0) {
+            return;
+        }
+        BlockPos sourcePos = getBlockPos();
+        BlockState sourceState = getBlockState();
+        net.minecraft.world.level.block.Block sourceBlock = sourceState.getBlock();
+        for (Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
+            int bit = 1 << direction.ordinal();
+            if ((this.pendingSensorPressureDustFaces & bit) == 0) {
+                continue;
+            }
+            BlockPos target = sourcePos.relative(direction);
+            net.minecraft.world.level.chunk.LevelChunk loadedChunk =
+                    level.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
+            if (loadedChunk == null) {
+                continue;
+            }
+            BlockState targetState = loadedChunk.getBlockState(target);
+            if (!targetState.is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
+                this.pendingSensorPressureDustFaces &= ~bit;
+                continue;
+            }
+            if (!sensorPressureDustDependenciesLoaded(level, target)) {
+                continue;
+            }
+            this.pendingSensorPressureDustFaces &= ~bit;
+            level.neighborChanged(targetState, target, sourceBlock, sourcePos, false);
+        }
+    }
+
+    /**
+     * B04: read-only prerequisite check before deferring the vanilla redstone
+     * dust callback for a pressure neighbour. Private reuse of the
+     * CatalogRedstoneRuntime vanilla dust dependency closure algorithm, adapted to direct
+     * {@code getChunkNow} lookups on a {@link net.minecraft.server.level.ServerLevel}.
+     *
+     * <p>Walks the iterative closure of actual vanilla
+     * {@link net.minecraft.world.level.block.Blocks#REDSTONE_WIRE} cells reachable
+     * within Manhattan distance 2 of each preceding actual dust cell, verifying
+     * that every dependency position is resident in a currently loaded chunk.
+     * It never computes or substitutes power values; it only guarantees that the
+     * existing callback can be invoked against loaded state.
+     *
+     * <p>Cells that hold something other than vanilla redstone wire are treated
+     * as outside this guarantee: arbitrary third-party blocks may implement their
+     * own, unbounded callback behaviour, which this conservative loaded-closure
+     * check does not model.
+     *
+     * @param level     the server level to query, read-only
+     * @param firstDust the initial dust position whose deferred callback is being guarded
+     * @return {@code false} if any examined dependency position lies in an unloaded
+     *         chunk; {@code true} otherwise (including when {@code firstDust} does not
+     *         actually hold vanilla redstone wire, in which case the caller handles the
+     *         changed target)
+     */
+    private static boolean sensorPressureDustDependenciesLoaded(
+            net.minecraft.server.level.ServerLevel level, BlockPos firstDust) {
+        net.minecraft.world.level.chunk.LevelChunk firstChunk =
+                level.getChunkSource().getChunkNow(firstDust.getX() >> 4, firstDust.getZ() >> 4);
+        if (firstChunk == null) {
+            return false;
+        }
+        if (!firstChunk.getBlockState(firstDust).is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
+            return true;
+        }
+
+        java.util.ArrayDeque<BlockPos> queue = new java.util.ArrayDeque<>();
+        java.util.HashSet<BlockPos> visited = new java.util.HashSet<>();
+        BlockPos firstImmutable = firstDust.immutable();
+        queue.addLast(firstImmutable);
+        visited.add(firstImmutable);
+
+        while (!queue.isEmpty()) {
+            BlockPos current = queue.pollFirst();
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dy = -2; dy <= 2; dy++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 2) {
+                            continue;
+                        }
+                        BlockPos dependency = current.offset(dx, dy, dz).immutable();
+                        net.minecraft.world.level.chunk.LevelChunk chunk =
+                                level.getChunkSource().getChunkNow(
+                                        dependency.getX() >> 4, dependency.getZ() >> 4);
+                        if (chunk == null) {
+                            return false;
+                        }
+                        if (!chunk.getBlockState(dependency).is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
+                            continue;
+                        }
+                        if (visited.add(dependency)) {
+                            queue.addLast(dependency);
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     /**
      * B04: TPS server-post commit (legacy onServerTickPost, SERVER_TIME%20).
      * Surfaces the committed reading and fires block/comparator updates only

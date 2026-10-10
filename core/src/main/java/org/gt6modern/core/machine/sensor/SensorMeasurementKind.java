@@ -64,7 +64,9 @@ public enum SensorMeasurementKind {
     WEIGHTOMETER_LIGHT("MultiTileEntityWeightometerLight", 1L),
     WEIGHTOMETER_MEDIUM("MultiTileEntityWeightometerMedium", 1L),
     WEIGHTOMETER_HEAVY("MultiTileEntityWeightometerHeavy", 1L),
-    WEIGHTOMETER_SUPER_HEAVY("MultiTileEntityWeightometerSuperHeavy", 1L);
+    WEIGHTOMETER_SUPER_HEAVY("MultiTileEntityWeightometerSuperHeavy", 1L),
+    GIBBLOMETER("MultiTileEntityGibblometer", 1000L),
+    KILO_GIBBLOMETER("MultiTileEntityKiloGibblometer", 1_000_000L);
 
     /** Fixed legacy chronometer max, from the pinned source. */
     public static final long CHRONOMETER_MAX = 1440L;
@@ -90,7 +92,7 @@ public enum SensorMeasurementKind {
         return legacyClass;
     }
 
-    /** Raw-unit divisor applied to the summed total (only meaningful for container families). */
+    /** Raw-unit divisor applied to the summed total (container and pressure families). */
     public long unitDivisor() {
         return unitDivisor;
     }
@@ -132,6 +134,16 @@ public enum SensorMeasurementKind {
     }
 
     /**
+     * True only for the two pressure families, {@link #GIBBLOMETER} and
+     * {@link #KILO_GIBBLOMETER}, which read a block-entity {@code ITileEntityGibbl}
+     * value. Independent of {@link #isContainerFamily()},
+     * {@link #isTransportFlowFamily()} and {@link #isWeightFamily()}.
+     */
+    public boolean isPressureFamily() {
+        return this == GIBBLOMETER || this == KILO_GIBBLOMETER;
+    }
+
+    /**
      * Safe lookup by exact legacy class name (as spelled in the catalog).
      * Returns empty for any name this phase does not support; never guesses a
      * default kind.
@@ -161,6 +173,26 @@ public enum SensorMeasurementKind {
      */
     public static SensorReading playerCounterReading(int playerCount, int maxPlayers) {
         return new SensorReading(playerCount, maxPlayers);
+    }
+
+    /**
+     * Legacy pressure reading for {@link #GIBBLOMETER} and
+     * {@link #KILO_GIBBLOMETER}: the raw {@code ITileEntityGibbl} value and max
+     * are each divided by this kind's {@link #unitDivisor()} using signed long
+     * division, matching the legacy getters ({@code getCurrentValue()} /
+     * {@code getCurrentMax()} divided by 1000 or 1000000). No unsigned
+     * conversion, clamping, rounding or other adjustment is applied here;
+     * callers perform the existing signed-int clamp afterwards via
+     * {@code SensorState.tick(long, long)}.
+     *
+     * @throws IllegalArgumentException if this kind is not a
+     *         {@link #isPressureFamily() pressure} family
+     */
+    public SensorReading pressureReading(long rawValue, long rawMax) {
+        if (!isPressureFamily()) {
+            throw new IllegalArgumentException("Not a pressure family: " + this);
+        }
+        return new SensorReading(rawValue / unitDivisor, rawMax / unitDivisor);
     }
 
     private static Map<String, SensorMeasurementKind> indexByLegacyClass() {
