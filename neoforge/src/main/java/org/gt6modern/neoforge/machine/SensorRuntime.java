@@ -294,28 +294,15 @@ final class SensorRuntime {
         return state.tick(reading.value(), reading.max());
     }
 
-    private SensorReading measureContainer(Level level, BlockPos neighborPos, Direction from) {
-        if (!(level instanceof ServerLevel serverLevel)) return SensorReading.ZERO;
-        ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(serverLevel, neighborPos, from);
-        if (target == null) return SensorReading.ZERO;
-        if (target.blockEntity() == null && target.state().hasBlockEntity()) return SensorReading.ZERO;
-        IItemHandler items = null;
-        IFluidHandler fluids = null;
-        if (kind.isItemFamily()) {
-            // Same-position target: direct/self target keeps the original supplied-context capability
-            // contract. The transparent terminal path uses the existing loaded-endpoint rules for
-            // item pipes and chest partner loading.
-            if (target.pos().equals(neighborPos)) {
-                items = target.level().getCapability(
-                        net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
-                        target.pos(), target.state(), target.blockEntity(), target.face());
-            } else {
-                items = ExtenderTargetResolver.items(target);
-            }
-        } else {
-            fluids = ExtenderTargetResolver.fluids(target);
+    private SensorReading measureContainer(
+            Level level,
+            BlockPos neighborPos,
+            Direction from) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return SensorReading.ZERO;
         }
-        return SensorContainerMeasurements.measure(kind, items, fluids);
+        ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(serverLevel, neighborPos, from);
+        return SensorContainerMeasurements.measureTarget(kind, target, neighborPos);
     }
 
     /**
