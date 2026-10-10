@@ -29,10 +29,9 @@ import org.junit.jupiter.api.Test;
  * steam-engine overlay pipes, and the long item pipeline endpoint), each producing ids
  * that resolved nowhere.
  *
- * <p>{@link #KNOWN_UNIMPORTED_PREFIXES} is a pinned baseline, not an excuse: those nine
- * legacy directories were never imported (tracked by issue #377). Anything outside that
- * list that fails to resolve is a new defect and fails this test. When the import lands,
- * delete the corresponding prefix so the guard tightens automatically.
+ * <p>The guard is strict: every referenced id must resolve. It briefly carried a pinned
+ * baseline while issue #377's nine legacy directories were still unimported; #379 imported
+ * them, so the baseline is gone and any unresolved id is a defect again.
  *
  * <p>Only {@code gt6modern:} ids are checked, and only values inside a {@code textures}
  * object: vanilla references live in the vanilla jar, and {@code parent}/{@code model}
@@ -48,22 +47,6 @@ class GeneratedTextureReferenceIntegrityTest {
     private static final List<String> MODEL_ROOTS = List.of(
         "neoforge/src/generated/resources/assets/gt6modern/models",
         "neoforge/src/generated/resources/assets/gt6modern/blockstates");
-
-    /**
-     * Texture-id prefixes that resolve to nothing because the legacy directory was never
-     * imported into this module. Pinned from issue #377; each entry must be deleted once
-     * its assets land.
-     */
-    private static final List<String> KNOWN_UNIMPORTED_PREFIXES = List.of(
-        "block/machine/endergarbage/bin/",
-        "block/machine/extenders/inv/",
-        "block/machine/extenders/inv_tank/",
-        "block/machine/extenders/tank/",
-        "block/machine/extenders/universal/",
-        "block/machine/extenders/bridge_inv/",
-        "block/machine/extenders/bridge_inv_tank/",
-        "block/machine/extenders/bridge_tank/",
-        "block/machine/extenders/bridge_universal/");
 
     private static final String MOD_PREFIX = "gt6modern:";
 
@@ -100,7 +83,7 @@ class GeneratedTextureReferenceIntegrityTest {
                     }
                     references++;
                     String wanted = textureId.substring(MOD_PREFIX.length());
-                    if (available.contains(wanted) || isKnownUnimported(wanted)) {
+                    if (available.contains(wanted)) {
                         continue;
                     }
                     unexplained.add(root + "/" + base.relativize(file) + " -> " + textureId);
@@ -109,17 +92,7 @@ class GeneratedTextureReferenceIntegrityTest {
         }
         assertTrue(references > 0, "no gt6modern texture references found to check");
         assertEquals(List.of(), List.copyOf(unexplained),
-            "generated models reference textures that exist in no layer set and are not in the "
-                + "pinned unimported baseline (issue #377)");
-    }
-
-    private static boolean isKnownUnimported(String wanted) {
-        for (String prefix : KNOWN_UNIMPORTED_PREFIXES) {
-            if (wanted.startsWith(prefix)) {
-                return true;
-            }
-        }
-        return false;
+            "generated models reference textures that exist in no layer set");
     }
 
     /** String values inside every {@code textures} object, nested at any depth. */
