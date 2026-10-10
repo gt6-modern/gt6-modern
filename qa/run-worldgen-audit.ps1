@@ -119,10 +119,22 @@ function Stop-AuditServer([string]$RunName) {
     }
 }
 
+function Write-EndBaselinePack([string]$RuntimeDirectory) {
+    if ($AuditMode -ne 'vanilla_baseline' -or $AuditDimension -ne 'minecraft:the_end') {
+        return
+    }
+    $packRoot = Join-Path $RuntimeDirectory 'world/datapacks/gt6-audit-end-baseline'
+    New-Item -ItemType Directory -Force -Path (Join-Path $packRoot 'data/gt6modern/neoforge/biome_modifier') | Out-Null
+    $encoding = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText((Join-Path $packRoot 'pack.mcmeta'), '{"pack":{"pack_format":48,"description":"GT6 Modern End target-ore baseline isolation v1"}}' + "`n", $encoding)
+    [System.IO.File]::WriteAllText((Join-Path $packRoot 'data/gt6modern/neoforge/biome_modifier/audit_end_baseline_remove_ores.json'), '{"type":"neoforge:remove_features","biomes":"#minecraft:is_end","features":["gt6modern:end_large_veins","gt6modern:end_small_ores"],"steps":["underground_ores","top_layer_modification"]}' + "`n", $encoding)
+}
+
 function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
     $runtimeDirectory = Join-Path $script:AuditRoot "runtime-$RunName"
     $outputDirectory = Join-Path $script:ReportRoot "$runPrefix-$RunName"
     Write-ServerConfiguration $runtimeDirectory
+    Write-EndBaselinePack $runtimeDirectory
     New-Item -ItemType Directory -Force -Path $outputDirectory | Out-Null
 
     Write-Log "Generating $AuditMode world $RunName"
@@ -131,7 +143,7 @@ function Invoke-AuditRun([string]$RunName, [string]$ConfigurationDigest) {
         GT6_WORLDGEN_AUDIT_DIMENSION = $AuditDimension
         GT6_WORLDGEN_AUDIT_OUTPUT = $outputDirectory
         GT6_WORLDGEN_AUDIT_CONFIG_DIGEST = $ConfigurationDigest
-        GT6_WORLDGEN_AUDIT_CATALOG = $AuditCatalog
+        GT6_WORLDGEN_AUDIT_CATALOG = if ($AuditMode -eq 'vanilla_baseline') { '' } else { $AuditCatalog }
         GT6_WORLDGEN_AUDIT_GRID_SPACING = "$GridSpacing"
         GT6_WORLDGEN_AUDIT_MIN_CHUNK_X = "$MinimumChunk"
         GT6_WORLDGEN_AUDIT_MAX_CHUNK_X = "$MaximumChunk"
@@ -222,6 +234,9 @@ if (-not $isOverworldAudit) {
 }
 if ($AuditMode -eq 'gt6_replacement') {
     $configurationText += ";catalog=$AuditCatalog;grid_spacing=$GridSpacing;generation_schedule=$script:ReplacementGenerationSchedule"
+}
+if ($AuditMode -eq 'vanilla_baseline' -and $AuditDimension -eq 'minecraft:the_end') {
+    $configurationText += ';baseline_isolation=end-ore-features-off-v1;baseline_pack_format=48;baseline_removed_features=gt6modern:end_large_veins,gt6modern:end_small_ores'
 }
 $configurationDigest = [BitConverter]::ToString(
     [System.Security.Cryptography.SHA256]::Create().ComputeHash(
@@ -438,7 +453,14 @@ foreach ($key in $totalKeys) {
 }
 
 $totalDelta = [Math]::Abs([long]$first.observed_ore_blocks - [long]$second.observed_ore_blocks)
-$totalRelativeDelta = $totalDelta / [double]$first.observed_ore_blocks
+# Display only: avoid divide-by-zero; $null serializes to JSON null.
+if ([long]$first.observed_ore_blocks -gt 0) {
+    $totalRelativeDelta = $totalDelta / [double]$first.observed_ore_blocks
+} elseif ($totalDelta -eq 0) {
+    $totalRelativeDelta = 0
+} else {
+    $totalRelativeDelta = $null
+}
 
 $combined = [ordered]@{
     status = 'passed'
@@ -480,7 +502,8 @@ $markdown += "- 两次生成区块数：各 $($first.bounds.chunk_count)"
 $markdown += "- 第一次摘要：``$($first.deterministic_digest)``"
 $markdown += "- 第二次摘要：``$($second.deterministic_digest)``"
 $markdown += "- 两次逐块摘要完全一致：$(if ($exactDigestMatch) { '是' } else { '否（仅原版基线允许受控边界噪声）' })"
-$markdown += "- 两次目标矿石总数差：$totalDelta（比例 $totalRelativeDelta）"
+$totalRelativeDisplay = if ($null -ne $totalRelativeDelta) { $totalRelativeDelta } else { '未定义（首轮总数为 0）' }
+$markdown += "- 两次目标矿石总数差：$totalDelta（比例 $totalRelativeDisplay）"
 $markdown += "- 最大 block/Y/biome 桶差：$maximumBucketDelta"
 $markdown += "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla"
 $markdown += "- D139 源明确允许的已跟踪方块数：$allowedSourceTracked"

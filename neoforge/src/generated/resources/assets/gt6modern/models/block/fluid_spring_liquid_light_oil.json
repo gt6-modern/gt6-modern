@@ -77,7 +77,7 @@
       ]
     }
   ],
-  "render_type": "minecraft:cutout",
+  "render_type": "minecraft:translucent",
   "textures": {
     "fluid": "gt6modern:block/b01/spring_liquid_light_oil",
     "overlay": "gt6modern:block/machine/placeablesets/fluid_spring",

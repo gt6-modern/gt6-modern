@@ -209,3 +209,89 @@ does not claim screenshot acceptance or pixel identity to legacy fluid rendering
 
 实际客户端视觉门仍受已记录的执行环境限制而未运行；高级部件制造的 B02 依赖、独立审查及合并/main 复验仍未闭合。以上自动化结果不构成 B01 COMPLETE_ON_MAIN。
 
+
+## PR #380 零基线与泉透明度修复复验（2026-10-10 UTC）
+
+### Task
+
+B01 — 世界资源与勘探开采；修复 [P1：真实 End 原版零矿石基线](https://github.com/gt6-modern/gt6-modern/pull/380#discussion_r4221623462) 与 [P2：六种 GT 流体泉 backing 的 alpha 混合](https://github.com/gt6-modern/gt6-modern/pull/380#discussion_r4221623474)。历史映射为 T102/D056 审计边界及 T127G/D096、W-E1/D106 泉呈现。
+
+本轮基于原 B01 分支 `agent/dot/b01-world-resources` 的 exact head `b3858c36f71c433b4982191aec99958385c582a5`，其 Git root tree 为 `72c6b35bfa7ef97267c35696fa3dcaf11fc47b06`。验证目录为独立恢复树，没有本地 Git HEAD；所有 67,058 个 tracked blobs 和 pinned legacy gitlink 经恢复核对。本文此前全部内容原字节保留，其中旧测试数量、原生 A/B、三维度审计、真实重启和 JAR 摘要仅按各自记录的候选/时间解释，不是本轮重跑结果。本轮不纳入 B04 或后来主线的其他包变更。
+
+### Changed
+
+- `qa/run-worldgen-audit.sh` 与 `.ps1` 只补 `total_relative_delta` 的零分母表示：首轮总数大于 0 时仍为真实 delta / first；两轮都为 0 时输出数值 `0`；首轮 0、次轮正数时输出 JSON `null`，人类摘要为“未定义（首轮总数为 0）”，真实 `total_delta` 保留。
+- 两个 driver 仅在 End + `vanilla_baseline` 的每轮新世界启动前创建临时 `pack_format: 48` datapack，用一个 `neoforge:remove_features` 移除 `gt6modern:end_large_veins` 与 `gt6modern:end_small_ores`（`#minecraft:is_end`；`top_layer_modification` / `underground_ores`）。只为该模式的配置文本追加隔离版本、pack format 和 feature 列表，并沿用配置摘要绑定；replacement 与非 End 配置字节不变。PowerShell 的 baseline 只导出空 catalog，replacement 默认及显式覆盖保留。
+- `qa/test-worldgen-audit-driver-contract.sh` 恢复真实 End 的空 `counts`、`block_totals`、veins、surface 和零 observed ore 形状，保留非 End 有矿石夹具；补默认/显式 End bounds、数值/null 类型、正分母原公式、Markdown 表示及 16/17 bucket、32/33 block-total 边界。两个 driver 的 A/B fake-Gradle 边界检查 pack 的准确两文件集合、UTF-8 无 BOM/LF 字节、feature/biome/step 范围、其他模式无 pack，并拒绝所有 baseline 维度的非空 catalog。
+- `StarterBlockStateProvider.springModel` 仅将六种 GT 初始化泉的 render type 改为 `minecraft:translucent`：`liquid_extra_heavy_oil`、`liquid_heavy_oil`、`liquid_medium_oil`、`liquid_light_oil`、`gas_natural_gas`、`watergeothermal`。六份对应模型 JSON 由正式 `:neoforge:runData` 产生；lava 保持 `minecraft:cutout`，uninitialized 保持 bedrock。
+- `B01VisualResourcesTest` 增加三个回归测试，覆盖六模型的 render type、fluid/overlay/particle、两层完整几何、全部面和 cull 方向以及 lava/uninitialized 特例；原四项测试及原 RGB/alpha、prospector、overlay 检查保留。没有改 PNG、公共 fluid provider/renderer、保存身份、core 或生产 worldgen。
+
+### Legacy references
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` 的 `src/main/java/gregtech/tileentity/misc/MultiTileEntityFluidSpring.java`：`getTexture`（L150）组合 `BlockTextureFluid.get(mFluid)` 与 `FLUID_SPRING` overlay；`readFromNBT2/writeToNBT2`（L54–65）保存流体身份。本轮没有改保存或产出行为。
+
+零分母属于现代 T102 审计展示；所依据的是现有 baseline 有界噪声与 replacement 零差异合同，不是新玩法假设。core 不变；泉修复仅在 NeoForge 资源生成/模型层。
+
+### Behavior preserved
+
+- `total_relative_delta` 仍只作展示，不参与通过判定。Baseline 每个 block/Y/biome bucket 容差仍是 `max(16, ceil(max(first, second) × 1%))`，每个 block-total 仍是 `max(32, ceil(max(first, second) × 0.5%))`，均比较两轮 key 的并集。零首轮出现正数由这些既有门判定。
+- Replacement 的 bucket/block-total 零差异、配置与实际摘要、矿脉身份、surface-rock、性能门均保留。End 缺省 -6..6、replacement 缺省 `end_large_veins` 与显式覆盖不变。
+- 六种 GT 流体 backing 原有 alpha=216、RGB tint、overlay、particle、两层及 cull 规则保持；lava/uninitialized 特例保持。无新 BlockItem、loot、FluidHandler、玩法或持久化身份。
+
+### Intentional differences
+
+零分母采用明确展示规则；新建 End vanilla 审计世界通过临时 datapack 隔离已证实污染 baseline 的两种 GT ore features；六种已接受现代半透明 backing 改用正确混合 render type。正常玩法/replacement 世界保留原 features，未禁用 `bumble_hives`，不声称整世界无 GT 内容；没有新玩法差异，不宣称现代共享 fluid sprite 与旧版像素一致。
+
+### Validation
+
+当前受测候选在原 head 上包含 11 个代码/测试/派生资源变化，code-only Git tree 为 `b48bc7e8e14fee690b57ea459f743a3e16761169`。以下验收全部使用环境恢复后的新原始日志/XML/proof；旧环境结果不作为替代。报告追加本身不改变受测代码输入。
+
+| 检查 | 新恢复树的实际结果 |
+| --- | --- |
+| 正式 `./gradlew :neoforge:runData` 两轮 | 两轮退出 0；首轮只改变授权六份泉模型 JSON，第二轮 written=0、removed=0，无新增差异 |
+| 所有 PNG 与非目标资源 | 检查 47,310 个生成路径，只有六模型改变，其余 47,304 个字节不变；全部 16,649 个 tracked PNG 字节不变 |
+| `./gradlew :neoforge:test --tests org.gt6modern.neoforge.data.B01VisualResourcesTest` | 19:02 UTC 的 fresh XML：7/7 通过，failure/error/skip 均为 0 |
+| `bash qa/test-worldgen-audit-driver-contract.sh` | 最终 r2 patch `650d1ccf4185d247452b9f5b29abb0c87e4eb647973730ac5e0c976f264b1072` 实际退出 0：Bash 52 例 + PowerShell 7.6.6 52 例，共 104 例通过；旧正反例、零分母与边界、pack 与 baseline 空 catalog 断言保留 |
+| `./gradlew test` | 成功重跑退出 0，7分58秒；Java 3,073 项，failure/error/skip 均为 0：core 1,580、NeoForge 1,165、migration 325、localization 3。core/localization 使用本次恢复首轮同源码实际运行的成功 XML；migration/NeoForge 在成功重跑实际执行，未复用丢失的 shared XML |
+| `./gradlew build` | 退出 0，1分9秒，BUILD SUCCESSFUL；既有 generated/resource verification 随 check/build 保留 |
+| `python3 -m unittest discover -s qa/tests -p 'test_*.py'` | 退出 0，53 项通过 |
+| 真实 End `vanilla_baseline`，Bash `qa/run-worldgen-audit.sh` | 退出 0；两份新世界各 169 chunks（X/Z -6..6），两轮 observed ore=0、invariants 为空，total_delta=0、JSON 数值 ratio=0，完整汇总及原 timing gates 通过 |
+| 真实 End `vanilla_baseline`，PowerShell `qa/run-worldgen-audit.ps1` | 退出 0；另两份新世界与 Bash 使用同 seed/config/bounds，observed ore 均为 0、invariants 为空，total_delta=0、JSON 数值 ratio=0，完整汇总及原 timing gates 通过 |
+
+PowerShell 使用官方 Microsoft release 的临时 7.6.6，下载 SHA-256 为 `ddbc4a2d113bbd46d283cfedcbcd117a70caefd7673f41f2b4e0000badf103bc`；版本与新 dual-contract receipts 均已记录。本轮在 contract 中实际执行 PowerShell，不以静态同形或版本命令代替通过证据。
+
+#### 本轮失败、环境丢失与纠正历史
+
+- P2 最初 test preimage 为 7,223 bytes，而 exact-head 是 7,222 bytes；多余的末尾 LF 在应用前被发现，最初候选未应用。修订只移除这一 LF，并保存旧候选/来源记录，代码语义与 patch 不变。首次组合命令的 fail-fast guard 缺陷导致拒绝后误启动 baseline Gradle preparation，随后立即中断，退出 130，尚未运行 datagen；这不计作测试或生成成功，后续命令修复 fail-fast。
+- 首次真实 End baseline-a 被 Java 不变量 `vanilla_baseline_contains_gt6_replacement_ore` 拒绝，driver 退出 1，未到 ratio 汇总或 B 轮。源码确认原 End vanilla mode 只关闭 catalog 的主动生成，FULL chunk 阶段仍注入静态注册的 End large/small ores，既有不变量正确拒绝污染的 baseline。此后在原三个 QA 文件内加入临时目标矿物隔离，不删除/过滤 observed counts、不削弱 invariant、drift、digest、surface 或 timing 门。
+- PowerShell 原 baseline 还会导出非空默认 catalog，真实 `WorldgenAuditRequest` 会拒绝这个组合；旧 fake 边界只检查 replacement catalog。最终修正只在 baseline 导出空值，并把所有 baseline 维度的非空 catalog 拒绝加入 contract。
+- 18:36 UTC 后旧验证目录所在 shared 工作区整体缺失，18:37 UTC 再确认；源码候选和报告 preimage 保留在独立 scratch。丢失前曾直接观察 3,073 Java、build、53 Python、104 条中间候选 contract 及 Bash 真实 End A/B 通过，但对应原始 proof/XML/log 没有独立保留下来；这些历史观察不能替代新恢复树的最终证据。本段的当前结果按新 scratch receipts 重新建立。
+- 恢复后的 JDK 定位失败与 contract 外层回执记录错误均保留并重跑；后者虽然输出 104 条断言通过，但未捕获测试退出码，未计入验收。
+- 新恢复树首次全量 test 退出 1：migration 325 项中 17 项因 pinned legacy Git object database 缺失失败。保留失败日志/XML；恢复 `3703e40308c8c030763fd6297dea8b210d2a77b1` 的 exact hash-verified objects 后重跑，未改测试或放松断言。最终成功结果不抹去该次失败。
+
+真实运行分别设置 `GT6_WORLDGEN_AUDIT_MODE=vanilla_baseline`、`GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_end`，使用默认 seed `602214076000` 和 X/Z -6..6；Bash 与 PowerShell 各建立独立的新 A/B 世界。四份日志均记录先加载 `file/gt6-audit-end-baseline`，再创建新世界。`pack.mcmeta` SHA-256 为 `34c019fce6c36b69a79d351d80ef760e90dcaecc930eef7a4c9c00f7bb77e3dc`；精确两个 ore feature 的 modifier SHA-256 为 `7d43deed77a71403dc53ca3f2b2095317a888f06c8a28c963ce0295e26c64ccf`。这证明实际服务端启用了隔离，并非只检查 fixture 的文件存在。
+
+四轮配置摘要均为 `ed7498388719ed1b356e797c8f98c89c35e101008d7cd61fdae46b8000105fd0`；确定性摘要均为 `a11b51f181bfa2c6c8897eaac4503ad73c3ab1c59a6a05ec8944e2531ce7e0fd`。原性能门没有放宽：
+
+| 路线/轮次 | generation ms | scan ms | maximum chunk ms |
+| --- | ---: | ---: | ---: |
+| Bash A | 1629.059 | 130.381 | 323.932 |
+| Bash B | 1463.596 | 145.606 | 255.513 |
+| PowerShell A | 1294.155 | 150.402 | 229.365 |
+| PowerShell B | 1693.026 | 144.188 | 256.489 |
+
+PowerShell 首次启动因非必要遥测请求被拦而未作为通过；设置官方 `POWERSHELL_TELEMETRY_OPTOUT=1` 和 `DOTNET_CLI_TELEMETRY_OPTOUT=1` 后以新进程重跑。成功两轮都有 RCON stop 回执读取超时告警，但服务端日志均完整记录 `Stopping server` → `All dimensions are saved` 并正常退出，审计退出 0；不把回执告警改写成游戏测试失败。
+
+### Documentation updated
+
+仅在本报告 EOF 追加本轮证据，旧正文全部保留。`LEGACY_MAPPING.md`、`DECISIONS.md`、`PARITY_MATRIX.md`、当前 claim/ledger 均不改：两项修复落实既有合同，不新增玩法决定或重新领取 B01。
+
+### Risks / TODO
+
+- 用户已豁免手动客户端视觉验收；因此上文旧“真实客户端视觉仍阻塞”是当时状态。本轮没有运行实际客户端或观察画面；资源/model/alpha 自动化验收已通过，不能据此声称真实客户端效果已被观察。
+- B01 保持 ACTIVE，B02 高级部件制造依赖仍按原包边界处理；本轮修复与通过的检查不代表 B01 `COMPLETE_ON_MAIN`，不解锁 B11。
+- 独立复审、必要的合并授权与当前 main 验收仍按原流程完成；本轮不合并。发布者须在发布前重读远端 head，若原 B01 head 改变则重新协调 preimage，不覆盖他人更新。
+
+### Next task
+
+完成原 PR #380 本轮修复的独立复审及其仍需闭合的 B01 验收；不启动下一交付包。

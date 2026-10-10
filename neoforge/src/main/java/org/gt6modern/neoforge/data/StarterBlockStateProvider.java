@@ -360,6 +360,8 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 .from(0, 0, 0).to(16, 16, 16)
                 .allFaces((direction, face) -> face.texture("#overlay").cullface(direction))
                 .end()
-            .renderType("cutout");
+            .renderType(visual == org.gt6modern.neoforge.worldgen.FluidSpringBlock.Visual.LAVA
+                ? "cutout"
+                : "translucent");
     }
 }

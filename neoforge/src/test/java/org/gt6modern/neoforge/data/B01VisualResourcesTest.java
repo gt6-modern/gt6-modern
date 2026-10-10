@@ -3,7 +3,9 @@ package org.gt6modern.neoforge.data;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.awt.image.BufferedImage;
@@ -45,6 +47,9 @@ class B01VisualResourcesTest {
 
     private static final String PROSPECTOR_MODEL =
             "assets/gt6modern/models/item/prospector.json";
+
+    private static final List<String> MODEL_DIRECTIONS =
+            List.of("down", "up", "north", "south", "west", "east");
 
     @Test
     void prospectorModelHasExactParentAndFourLayers() throws Exception {
@@ -108,6 +113,108 @@ class B01VisualResourcesTest {
                 "assets/gt6modern/textures/item/material_family/metallic/toolheadhammer_overlay.png"));
         assertNotNull(B01VisualResourcesTest.class.getClassLoader().getResource(
                 "assets/gt6modern/textures/block/machine/placeablesets/fluid_spring.png"));
+    }
+
+    @Test
+    void gtInitializedSpringModelsUseTranslucentTwoLayerFluidThenOverlay()
+            throws Exception {
+        List<String> names = List.of(
+                "liquid_extra_heavy_oil",
+                "liquid_heavy_oil",
+                "liquid_medium_oil",
+                "liquid_light_oil",
+                "gas_natural_gas",
+                "watergeothermal");
+
+        for (String name : names) {
+            assertTwoLayerSpringModel(
+                    "assets/gt6modern/models/block/fluid_spring_" + name + ".json",
+                    "minecraft:translucent",
+                    "gt6modern:block/b01/spring_" + name);
+        }
+    }
+
+    @Test
+    void lavaSpringModelStaysCutoutWithVanillaStillBacking() throws Exception {
+        assertTwoLayerSpringModel(
+                "assets/gt6modern/models/block/fluid_spring_lava.json",
+                "minecraft:cutout",
+                "minecraft:block/lava_still");
+    }
+
+    @Test
+    void uninitializedSpringModelRemainsCubeAllBedrockWithoutCustomRenderType()
+            throws Exception {
+        JsonObject model = readJson(
+                "assets/gt6modern/models/block/fluid_spring_uninitialized.json");
+        assertEquals("minecraft:block/cube_all", model.get("parent").getAsString(),
+                "uninitialized spring model parent must be minecraft:block/cube_all");
+        JsonObject textures = model.getAsJsonObject("textures");
+        assertNotNull(textures, "uninitialized spring model must declare textures");
+        assertEquals(1, textures.size(),
+                "uninitialized spring model must declare exactly one texture");
+        assertEquals("minecraft:block/bedrock", textures.get("all").getAsString(),
+                "uninitialized spring model must use vanilla bedrock texture");
+        assertNull(model.get("render_type"),
+                "uninitialized spring model must not declare a custom render_type");
+        assertNull(model.get("elements"),
+                "uninitialized spring model must not declare custom elements");
+    }
+
+    private static void assertTwoLayerSpringModel(String modelPath,
+            String expectedRenderType, String expectedFluidTexture)
+            throws Exception {
+        JsonObject model = readJson(modelPath);
+        assertEquals(expectedRenderType, model.get("render_type").getAsString(),
+                "unexpected render_type in " + modelPath);
+
+        JsonObject textures = model.getAsJsonObject("textures");
+        assertNotNull(textures, "missing textures in " + modelPath);
+        assertEquals(3, textures.size(),
+                "unexpected texture count in " + modelPath);
+        assertEquals(expectedFluidTexture, textures.get("fluid").getAsString(),
+                "unexpected fluid texture in " + modelPath);
+        assertEquals("gt6modern:block/machine/placeablesets/fluid_spring",
+                textures.get("overlay").getAsString(),
+                "unexpected overlay texture in " + modelPath);
+        assertEquals("#fluid", textures.get("particle").getAsString(),
+                "unexpected particle texture in " + modelPath);
+
+        JsonArray elements = model.getAsJsonArray("elements");
+        assertNotNull(elements, "missing elements in " + modelPath);
+        assertEquals(2, elements.size(),
+                "expected exactly two layers in " + modelPath);
+        assertFullCubeElement(elements.get(0).getAsJsonObject(), "#fluid", modelPath);
+        assertFullCubeElement(elements.get(1).getAsJsonObject(), "#overlay", modelPath);
+    }
+
+    private static void assertFullCubeElement(JsonObject element,
+            String expectedTexture, String modelPath) {
+        assertVector(element.getAsJsonArray("from"), 0, "from", modelPath);
+        assertVector(element.getAsJsonArray("to"), 16, "to", modelPath);
+        JsonObject faces = element.getAsJsonObject("faces");
+        assertNotNull(faces, "missing faces in " + modelPath);
+        assertEquals(6, faces.size(), "expected six faces in " + modelPath);
+        for (String direction : MODEL_DIRECTIONS) {
+            JsonObject face = faces.getAsJsonObject(direction);
+            assertNotNull(face,
+                    "missing " + direction + " face in " + modelPath);
+            assertEquals(expectedTexture, face.get("texture").getAsString(),
+                    "unexpected " + direction + " texture in " + modelPath);
+            assertEquals(direction, face.get("cullface").getAsString(),
+                    "unexpected " + direction + " cullface in " + modelPath);
+        }
+    }
+
+    private static void assertVector(JsonArray vector, double expected,
+            String label, String modelPath) {
+        assertNotNull(vector, "missing " + label + " in " + modelPath);
+        assertEquals(3, vector.size(),
+                "unexpected " + label + " length in " + modelPath);
+        for (int i = 0; i < 3; i++) {
+            assertEquals(expected, vector.get(i).getAsDouble(), 0.0,
+                    "unexpected " + label + "[" + i + "] in " + modelPath);
+        }
     }
 
     private static void assertTint(String sourcePath, String generatedPath,

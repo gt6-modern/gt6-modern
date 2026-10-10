@@ -130,6 +130,17 @@ simulation-distance=2
 EOF
 }
 
+write_end_baseline_pack() {
+    local runtime_directory="$1"
+    if [[ $audit_mode != 'vanilla_baseline' || $audit_dimension != 'minecraft:the_end' ]]; then
+        return 0
+    fi
+    local pack_root="$runtime_directory/world/datapacks/gt6-audit-end-baseline"
+    mkdir -p "$pack_root/data/gt6modern/neoforge/biome_modifier"
+    printf '%s\n' '{"pack":{"pack_format":48,"description":"GT6 Modern End target-ore baseline isolation v1"}}' > "$pack_root/pack.mcmeta"
+    printf '%s\n' '{"type":"neoforge:remove_features","biomes":"#minecraft:is_end","features":["gt6modern:end_large_veins","gt6modern:end_small_ores"],"steps":["underground_ores","top_layer_modification"]}' > "$pack_root/data/gt6modern/neoforge/biome_modifier/audit_end_baseline_remove_ores.json"
+}
+
 run_audit() {
     local run_name="$1"
     local runtime_directory="$audit_root/runtime-$run_name"
@@ -137,6 +148,7 @@ run_audit() {
     local log_file="$report_root/$run_name-server.log"
     local configuration_digest="$2"
     write_server_configuration "$runtime_directory"
+    write_end_baseline_pack "$runtime_directory"
     mkdir -p "$output_directory"
     : > "$log_file"
 
@@ -206,6 +218,9 @@ if [[ $is_overworld_audit -eq 0 ]]; then
 fi
 if [[ $audit_mode == 'gt6_replacement' ]]; then
     configuration_text+=";catalog=$audit_catalog;grid_spacing=$grid_spacing;generation_schedule=$replacement_generation_schedule"
+fi
+if [[ $audit_mode == 'vanilla_baseline' && $audit_dimension == 'minecraft:the_end' ]]; then
+    configuration_text+=';baseline_isolation=end-ore-features-off-v1;baseline_pack_format=48;baseline_removed_features=gt6modern:end_large_veins,gt6modern:end_small_ores'
 fi
 configuration_digest="$(printf '%s' "$configuration_text" | sha256sum | awk '{print $1}')"
 
@@ -430,7 +445,16 @@ for my $block (keys %total_keys) {
 my $total_delta = abs(
     $first->{observed_ore_blocks} - $second->{observed_ore_blocks}
 );
-my $total_relative_delta = $total_delta / $first->{observed_ore_blocks};
+# Display only: avoid divide-by-zero; native undef emits null in JSON.
+my $total_relative_delta;
+if ($first->{observed_ore_blocks} > 0) {
+    $total_relative_delta =
+        $total_delta / $first->{observed_ore_blocks};
+} elsif ($total_delta == 0) {
+    $total_relative_delta = 0;
+} else {
+    $total_relative_delta = undef;
+}
 
 my $combined = {
     status => 'passed',
@@ -481,7 +505,10 @@ print {$markdown} "- 第一次摘要：`$first->{deterministic_digest}`\n";
 print {$markdown} "- 第二次摘要：`$second->{deterministic_digest}`\n";
 print {$markdown} "- 两次逐块摘要完全一致："
     . ($exact_digest_match ? "是" : "否（仅原版基线允许受控边界噪声）") . "\n";
-print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_relative_delta）\n";
+my $total_relative_display = defined $total_relative_delta
+    ? $total_relative_delta
+    : '未定义（首轮总数为 0）';
+print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_relative_display）\n";
 print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
 print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
 print {$markdown} "- D139 源明确允许的已跟踪方块数：$allowed_source_tracked\n";
