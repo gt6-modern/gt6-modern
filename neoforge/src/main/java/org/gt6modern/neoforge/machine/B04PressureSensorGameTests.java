@@ -2333,4 +2333,583 @@ public class B04PressureSensorGameTests {
         }
     }
 
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = PRESSURE_UNLOAD_TIMEOUT)
+    public static void dustLongChainMissingFrontier(GameTestHelper helper) {
+        pressureDustCacheScenario(helper, new BlockPos(128009, 200, 128008), false);
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = PRESSURE_UNLOAD_TIMEOUT)
+    public static void dustChainShortenedAfterCachedFailure(GameTestHelper helper) {
+        pressureDustCacheScenario(helper, new BlockPos(132009, 200, 132008), true);
+    }
+
+    private static void pressureDustCacheScenario(GameTestHelper helper, BlockPos sensorPos, boolean cutChain) {
+        ServerLevel level = helper.getLevel();
+        BlockPos pipePos = sensorPos.west();
+        BlockPos dustPos = sensorPos.east();
+        BlockPos supportPos = dustPos.below();
+        ChunkPos ownerChunk = new ChunkPos(sensorPos);
+        ChunkPos eastChunk = new ChunkPos(ownerChunk.x + 1, ownerChunk.z);
+
+        if (level.getForcedChunks().contains(ownerChunk.toLong())
+                || level.getForcedChunks().contains(eastChunk.toLong())) {
+            throw new GameTestAssertException("Pre-existing forced ticket on fixture chunks");
+        }
+
+        PressureUnloadFixture fixture = new PressureUnloadFixture(level, ownerChunk, eastChunk);
+        pressureUnloadAddCleanup(helper, fixture);
+
+        MachineBlockEntity sensor;
+        CatalogTransportBlockEntity pipe;
+        IFluidHandler handler;
+        try {
+            fixture.loadBoth();
+            fixture.requireOwner();
+            fixture.requireSource();
+
+            fixture.capturePreimage(sensorPos);
+            fixture.capturePreimage(pipePos);
+
+            level.setBlock(sensorPos, sensorState(PRESSURE_UNLOAD_SENSOR_ID), 3);
+            sensor = pressureUnloadSensor(level, sensorPos);
+            sensor.setSensorFacings(Direction.SOUTH, Direction.WEST);
+            SensorState state = sensor.sensorState();
+            while (state.mode() != SensorMode.GREATER) {
+                state.cycleMode();
+            }
+            state.setSetPoint(0);
+            state.setAveragingLength(1);
+            MachineBlockEntity.serverTick(level, sensorPos, sensor.getBlockState(), sensor);
+
+            level.setBlock(pipePos, pipeState(PRESSURE_UNLOAD_PIPE_ID), 3);
+            pipe = pressureUnloadPipe(level, pipePos);
+            handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pipePos, Direction.UP);
+            if (handler == null) {
+                throw new GameTestAssertException("Expected IFluidHandler at " + pipePos);
+            }
+
+            for (int i = 0; i < 5; i++) {
+                BlockPos p = dustPos.east(i);
+                fixture.capturePreimage(p.below());
+                fixture.capturePreimage(p);
+                level.setBlock(p.below(), Blocks.STONE.defaultBlockState(), 3);
+                level.setBlock(p, Blocks.REDSTONE_WIRE.defaultBlockState(), 3);
+            }
+        } catch (RuntimeException | Error e) {
+            fixture.close();
+            throw e;
+        }
+
+        final BlockPos[] observedMissing = new BlockPos[1];
+        final int[] observedCountdown = { -1 };
+        try {
+            helper.startSequence()
+                    .thenWaitUntil(() -> {
+                        Optional<SensorReading> reading = sensor.sensorReading();
+                        SensorReading r = reading.orElseThrow(() ->
+                                new GameTestAssertException("Awaiting initial (0,max)"));
+                        if (r.value() != 0L || r.max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Awaiting initial (0,max) got " + r);
+                        }
+                        if (pressureUnloadDustPower(fixture.requireOwner(), dustPos) != 0) {
+                            throw new GameTestAssertException("Awaiting dust=0 initially");
+                        }
+                    })
+                    .thenExecute(fixture::removeSourceTicket)
+                    .thenWaitUntil(() -> {
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("Awaiting east dependency to leave FULL availability");
+                        }
+                        if (pipe.isRemoved()) {
+                            throw new GameTestAssertException("Pipe must stay live across east unload");
+                        }
+                        if (sensor.isRemoved()) {
+                            throw new GameTestAssertException("Sensor must stay live across east unload");
+                        }
+                    })
+                    .thenExecute(() -> fillLong(handler, water(), PRESSURE_UNLOAD_FILL))
+                    .thenWaitUntil(() -> {
+                        Optional<SensorReading> reading = sensor.sensorReading();
+                        SensorReading r = reading.orElseThrow(() ->
+                                new GameTestAssertException("Awaiting scaled reading"));
+                        if (r.value() != PRESSURE_UNLOAD_SCALED || r.max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Awaiting scaled " + r);
+                        }
+                        if (sensor.sensorState().redstone() != 15) {
+                            throw new GameTestAssertException("Awaiting redstone=15 got " + sensor.sensorState().redstone());
+                        }
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("East must stay absent during observation");
+                        }
+                    })
+                    // Native 45-tick observations, separate from controlled manual-commit checks below.
+                    .thenExecuteFor(45, () -> {
+                        try {
+                            Field missingF = MachineBlockEntity.class.getDeclaredField("sensorPressureDustMissing");
+                            Field countF  = MachineBlockEntity.class.getDeclaredField("sensorPressureDustCountdown100");
+                            missingF.setAccessible(true);
+                            countF.setAccessible(true);
+                            BlockPos[] missing = (BlockPos[]) missingF.get(sensor);
+                            int[] countdown = (int[]) countF.get(sensor);
+                            int idxE = Direction.EAST.ordinal();
+                            // require cache entry non-null and count > 0
+                            if (missing[idxE] == null) {
+                                throw new GameTestAssertException("EAST missing entry null at native tick");
+                            }
+                            if (countdown[idxE] <= 0) {
+                                throw new GameTestAssertException("EAST countdown not > 0 at native tick: " + countdown[idxE]);
+                            }
+                            if (observedMissing[0] != null) {
+                                // natural one-post between native ticks: same object identity, count decremented by 1
+                                if (missing[idxE] != observedMissing[0]) {
+                                    throw new GameTestAssertException("EAST entry identity changed across native ticks");
+                                }
+                                if (countdown[idxE] != observedCountdown[0] - 1) {
+                                    throw new GameTestAssertException("EAST countdown did not decrement by 1: prev="
+                                        + observedCountdown[0] + " now=" + countdown[idxE]);
+                                }
+                            }
+                            observedMissing[0] = missing[idxE];
+                            observedCountdown[0] = countdown[idxE];
+                        } catch (ReflectiveOperationException e) {
+                            throw new AssertionError(e);
+                        }
+                        if (sensor.sensorState().redstone() != 15) {
+                            throw new GameTestAssertException("Redstone must stay 15 during hold");
+                        }
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("East reloaded during hold");
+                        }
+                        LevelChunk ownerNow = fixture.requireOwner();
+                        if (!ownerNow.getBlockState(sensorPos).is(sensorState(PRESSURE_UNLOAD_SENSOR_ID).getBlock())) {
+                            throw new GameTestAssertException("Sensor block changed during hold");
+                        }
+                        if (pressureUnloadDustPower(ownerNow, dustPos) != 0) {
+                            throw new GameTestAssertException("Dust must stay 0 during hold");
+                        }
+                        int eastBit = 1 << Direction.EAST.ordinal();
+                        if ((pressureUnloadPendingDustFaces(sensor) & eastBit) == 0) {
+                            throw new GameTestAssertException("Pending dust retry for EAST not registered during hold: "
+                                    + pressureUnloadPendingDustFaces(sensor));
+                        }
+                        if (!pipe.isRemoved()) {
+                            assertRaw(pipe, PRESSURE_UNLOAD_FILL, PRESSURE_UNLOAD_RAW_MAX);
+                        } else {
+                            throw new GameTestAssertException("Pipe must stay live during hold");
+                        }
+                        Optional<SensorReading> reading = sensor.sensorReading();
+                        if (reading.isEmpty() || reading.get().value() != PRESSURE_UNLOAD_SCALED
+                                || reading.get().max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Reading changed during hold");
+                        }
+                    })
+                    // Controlled manual-commit whitebox checks; these are not elapsed server ticks.
+                    .thenExecute(() -> {
+                        try {
+                            final java.lang.reflect.Field missingField =
+                                MachineBlockEntity.class.getDeclaredField("sensorPressureDustMissing");
+                            missingField.setAccessible(true);
+                            final java.lang.reflect.Field countdownField =
+                                MachineBlockEntity.class.getDeclaredField("sensorPressureDustCountdown100");
+                            countdownField.setAccessible(true);
+                            final BlockPos[] cache = (BlockPos[]) missingField.get(sensor);
+                            final int[] countdown = (int[]) countdownField.get(sensor);
+                            final int index = Direction.EAST.ordinal();
+                            final int eastX = dustPos.getX();
+                            final int eastY = dustPos.getY();
+                            final int eastZ = dustPos.getZ();
+
+                            if (cache[index] == null) {
+                                throw new GameTestAssertException("sensorPressureDustMissing[EAST] unexpectedly null at start");
+                            }
+                            int c = countdown[index];
+                            if (c < 1 || c > 100) {
+                                throw new GameTestAssertException(
+                                    "sensorPressureDustCountdown[EAST] expected 1..100 but was " + c);
+                            }
+                            final BlockPos firstRef = cache[index];
+
+                            while (countdown[index] > 1) {
+                                final int old = countdown[index];
+                                final BlockPos refBefore = cache[index];
+                                sensor.commitSensorPressurePost();
+                                if (cache[index] != refBefore) {
+                                    throw new GameTestAssertException(
+                                        "cache[EAST] reference changed while countdown>1 (old=" + old + ")");
+                                }
+                                if (countdown[index] != old - 1) {
+                                    throw new GameTestAssertException(
+                                        "countdown[EAST] expected " + (old - 1) + " but was " + countdown[index]);
+                                }
+                            }
+
+                            if (countdown[index] != 1) {
+                                throw new GameTestAssertException(
+                                    "countdown[EAST] expected exactly 1 before full closure but was " + countdown[index]);
+                            }
+
+                            sensor.commitSensorPressurePost();
+                            if (cache[index] == null) {
+                                throw new GameTestAssertException("cache[EAST] null after full closure commit");
+                            }
+                            if (cache[index] == firstRef) {
+                                throw new GameTestAssertException("cache[EAST] not freshly allocated after full closure");
+                            }
+                            if (countdown[index] != 100) {
+                                throw new GameTestAssertException(
+                                    "countdown[EAST] expected 100 after full closure but was " + countdown[index]);
+                            }
+                            if (pressureUnloadDustPower(fixture.requireOwner(), dustPos) != 0) {
+                                throw new GameTestAssertException("dust wire power expected 0 after full closure");
+                            }
+                            int mask = pressureUnloadPendingDustFaces(sensor);
+                            int bit = 1 << Direction.EAST.ordinal();
+                            if ((mask & bit) == 0) throw new AssertionError("EAST bit must be pending in mask: " + mask);
+                            if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null)
+                                throw new AssertionError("east chunk must still be unloaded");
+
+                            final BlockPos snapshot = cache[index];
+                            for (int i = 0; i < 45; i++) {
+                                final int old = countdown[index];
+                                sensor.commitSensorPressurePost();
+                                if (cache[index] != snapshot) {
+                                    throw new GameTestAssertException(
+                                        "cache[EAST] reference changed during manual commit " + i);
+                                }
+                                if (countdown[index] != old - 1) {
+                                    throw new GameTestAssertException(
+                                        "countdown[EAST] during manual commit " + i
+                                            + " expected " + (old - 1) + " but was " + countdown[index]);
+                                }
+                            }
+
+                            while (countdown[index] > 1) {
+                                final int old = countdown[index];
+                                final BlockPos refBefore = cache[index];
+                                sensor.commitSensorPressurePost();
+                                if (cache[index] != refBefore) {
+                                    throw new GameTestAssertException(
+                                        "cache[EAST] reference changed while countdown>1 (old=" + old + ")");
+                                }
+                                if (countdown[index] != old - 1) {
+                                    throw new GameTestAssertException(
+                                        "countdown[EAST] expected " + (old - 1) + " but was " + countdown[index]);
+                                }
+                            }
+
+                            if (cutChain) {
+                                // Controlled topology injection suppresses vanilla removal notifications;
+                                // this is not an ordinary player break. Recovery uses the next natural Post.
+                                for (int off = 1; off <= 4; off++) {
+                                    fixture.requireOwner().setBlockState(
+                                        new BlockPos(eastX + off, eastY, eastZ),
+                                        Blocks.AIR.defaultBlockState(),
+                                        true);
+                                }
+
+                                if (pressureUnloadDustPower(fixture.requireOwner(), dustPos) != 0) {
+                                    throw new GameTestAssertException(
+                                        "dust power nonzero before retry; isolation broken");
+                                }
+                                if (cache[index] != snapshot) {
+                                    throw new GameTestAssertException(
+                                        "cache slot mutated before retry");
+                                }
+                                if (countdown[index] != 1) {
+                                    throw new GameTestAssertException(
+                                        "countdown not 1 before retry");
+                                }
+                                if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                                    throw new GameTestAssertException("east chunk unexpectedly loaded after chain cut");
+                                }
+                            } else {
+                                sensor.commitSensorPressurePost();
+                                if (cache[index] == null) {
+                                    throw new GameTestAssertException("cache[EAST] null after second full closure");
+                                }
+                                if (countdown[index] != 100) {
+                                    throw new GameTestAssertException(
+                                        "countdown[EAST] expected 100 after second full closure but was " + countdown[index]);
+                                }
+                                if (pressureUnloadDustPower(fixture.requireOwner(), dustPos) != 0) {
+                                    throw new GameTestAssertException("dust wire power expected 0 after second full closure");
+                                }
+                                if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                                    throw new GameTestAssertException("east chunk unexpectedly loaded after second full closure");
+                                }
+
+                                level.getChunkSource().addRegionTicket(
+                                    PRESSURE_UNLOAD_TICKET, eastChunk, 0, eastChunk);
+                                fixture.sourceTicketAdded = true;
+                                level.getChunk(eastChunk.x, eastChunk.z);
+                            }
+
+                            if (sensor.sensorState().redstone() != 15) {
+                                throw new GameTestAssertException("sensor.sensorState().redstone() expected 15 at end but was " + sensor.sensorState().redstone());
+                            }
+                        } catch (final ReflectiveOperationException e) {
+                            throw new AssertionError(e);
+                        }
+                    })
+                    .thenWaitUntil(() -> {
+                        if (sensor.sensorState().redstone() != 15) {
+                            throw new GameTestAssertException("sensor redstone not 15 after native pressure tick");
+                        }
+                        if (pressureUnloadDustPower(fixture.requireOwner(), dustPos) != 15) {
+                            throw new GameTestAssertException("dust power not 15 after native pressure tick");
+                        }
+                        if ((pressureUnloadPendingDustFaces(sensor) & (1 << Direction.EAST.ordinal())) != 0) {
+                            throw new GameTestAssertException("EAST pending not cleared after automatic post");
+                        }
+                        try {
+                            Field missingF = MachineBlockEntity.class.getDeclaredField("sensorPressureDustMissing");
+                            Field countF  = MachineBlockEntity.class.getDeclaredField("sensorPressureDustCountdown100");
+                            missingF.setAccessible(true);
+                            countF.setAccessible(true);
+                            BlockPos[] missing = (BlockPos[]) missingF.get(sensor);
+                            int[] countdown = (int[]) countF.get(sensor);
+                            int idxE = Direction.EAST.ordinal();
+                            if (missing[idxE] != null) {
+                                throw new GameTestAssertException("EAST cache entry not cleared after automatic post");
+                            }
+                            if (countdown[idxE] != 0) {
+                                throw new GameTestAssertException("EAST countdown not 0 after automatic post: " + countdown[idxE]);
+                            }
+                        } catch (ReflectiveOperationException e) {
+                            throw new AssertionError(e);
+                        }
+                        // If chain was cut, EAST chunk must no longer be loaded.
+                        if (cutChain && level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("east chunk still loaded after chain cut");
+                        }
+                    })
+                    .thenSucceed();
+        } catch (RuntimeException | Error e) {
+            fixture.close();
+            throw e;
+        }
+    }
+
+
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = PRESSURE_UNLOAD_TIMEOUT)
+    public static void pressureDustUnavailableNotifiesRetryUnchangedPressure(GameTestHelper helper) {
+        runPressureDustDirectFaceRecovery(helper, false);
+    }
+
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = PRESSURE_UNLOAD_TIMEOUT)
+    public static void pressureNonDustDirectFaceResolvesPending(GameTestHelper helper) {
+        runPressureDustDirectFaceRecovery(helper, true);
+    }
+
+    private static void runPressureDustDirectFaceRecovery(GameTestHelper helper, boolean nonDust) {
+        ServerLevel level = helper.getLevel();
+        BlockPos sensorPos = nonDust
+                ? new BlockPos(124015, 200, 124008)
+                : new BlockPos(136015, 200, 136008);
+        Direction facing = Direction.WEST;
+        BlockPos pipePos = sensorPos.relative(facing);
+        BlockPos directPos = sensorPos.relative(Direction.EAST);
+        BlockPos supportPos = directPos.below();
+        int initialSetPoint = (int) PRESSURE_UNLOAD_SCALED;
+        ChunkPos ownerChunk = new ChunkPos(sensorPos);
+        ChunkPos eastChunk = new ChunkPos(ownerChunk.x + 1, ownerChunk.z);
+
+        if (level.getForcedChunks().contains(ownerChunk.toLong())
+                || level.getForcedChunks().contains(eastChunk.toLong())) {
+            throw new GameTestAssertException("Pre-existing forced ticket on owner or east chunk");
+        }
+
+        PressureUnloadFixture fixture = new PressureUnloadFixture(level, ownerChunk, eastChunk);
+        pressureUnloadAddCleanup(helper, fixture);
+
+        MachineBlockEntity sensor;
+        CatalogTransportBlockEntity pipe;
+        IFluidHandler handler;
+        try {
+            fixture.loadBoth();
+            fixture.requireOwner();
+            fixture.requireSource();
+
+            // Direct neighbor placed in the adjacent source chunk.
+            fixture.capturePreimage(directPos);
+            fixture.capturePreimage(supportPos);
+            level.setBlock(supportPos, Blocks.STONE.defaultBlockState(), 3);
+            level.setBlock(directPos,
+                    nonDust ? Blocks.STONE.defaultBlockState() : Blocks.REDSTONE_WIRE.defaultBlockState(), 3);
+
+            fixture.capturePreimage(sensorPos);
+            fixture.capturePreimage(pipePos);
+
+            level.setBlock(sensorPos, sensorState(PRESSURE_UNLOAD_SENSOR_ID), 3);
+            sensor = pressureUnloadSensor(level, sensorPos);
+            sensor.setSensorFacings(Direction.SOUTH, facing);
+            SensorState state = sensor.sensorState();
+            while (state.mode() != SensorMode.GREATER) {
+                state.cycleMode();
+            }
+            state.setSetPoint(initialSetPoint);
+            state.setAveragingLength(1);
+
+            level.setBlock(pipePos, pipeState(PRESSURE_UNLOAD_PIPE_ID), 3);
+            pipe = pressureUnloadPipe(level, pipePos);
+            handler = level.getCapability(Capabilities.FluidHandler.BLOCK, pipePos, Direction.UP);
+            if (handler == null) {
+                throw new GameTestAssertException("Expected IFluidHandler at " + pipePos);
+            }
+            fillLong(handler, water(), PRESSURE_UNLOAD_FILL);
+        } catch (RuntimeException | Error e) {
+            fixture.close();
+            throw e;
+        }
+
+        final MachineBlockEntity finalSensor = sensor;
+        final CatalogTransportBlockEntity finalPipe = pipe;
+        try {
+            helper.startSequence()
+                    .thenExecute(() -> {
+                        if (finalSensor.sensorState().redstone() != 0) {
+                            throw new GameTestAssertException("Awaiting initial redstone=0 got "
+                                    + finalSensor.sensorState().redstone());
+                        }
+                        if (!nonDust && pressureUnloadDustPower(fixture.requireSource(), directPos) != 0) {
+                            throw new GameTestAssertException("Awaiting initial dust=0 got "
+                                    + pressureUnloadDustPower(fixture.requireSource(), directPos));
+                        }
+                        assertRaw(finalPipe, PRESSURE_UNLOAD_FILL, PRESSURE_UNLOAD_RAW_MAX);
+                    })
+                    .thenExecute(fixture::removeSourceTicket)
+                    .thenWaitUntil(() -> {
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("Awaiting east dependency to leave FULL availability");
+                        }
+                        if (finalPipe.isRemoved()) {
+                            throw new GameTestAssertException("Pipe must stay live across east unload");
+                        }
+                        if (finalSensor.isRemoved()) {
+                            throw new GameTestAssertException("Sensor must stay live across east unload");
+                        }
+                    })
+                    // Starting Post only after source becomes non-FULL prevents setup comparator reads from
+                    // renewing UNKNOWN tickets while multiple remote tests evict the chunk cache.
+                    .thenExecute(() -> MachineBlockEntity.serverTick(level, sensorPos, finalSensor.getBlockState(), finalSensor))
+                    .thenWaitUntil(() -> {
+                        Optional<SensorReading> reading = finalSensor.sensorReading();
+                        SensorReading r = reading.orElseThrow(() ->
+                                new GameTestAssertException("Awaiting scaled reading"));
+                        if (r.value() != PRESSURE_UNLOAD_SCALED || r.max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Awaiting scaled " + r);
+                        }
+                        if (finalSensor.sensorState().redstone() != 0) {
+                            throw new GameTestAssertException("Awaiting output=0 got "
+                                    + finalSensor.sensorState().redstone());
+                        }
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("East must stay absent during observation");
+                        }
+                    })
+                    // Prefill above keeps west pipe dirty-free; lowering threshold here must not dirty
+                    // the pipe and trigger a comparator callback that loads EAST through the solid sensor.
+                    .thenExecute(() -> finalSensor.sensorState().setSetPoint(0))
+                    .thenWaitUntil(() -> {
+                        Optional<SensorReading> reading = finalSensor.sensorReading();
+                        SensorReading r = reading.orElseThrow(() ->
+                                new GameTestAssertException("Awaiting scaled reading"));
+                        if (r.value() != PRESSURE_UNLOAD_SCALED || r.max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Awaiting scaled " + r);
+                        }
+                        if (finalSensor.sensorState().redstone() != 15) {
+                            throw new GameTestAssertException("Awaiting redstone=15 got "
+                                    + finalSensor.sensorState().redstone());
+                        }
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("East must stay absent during observation");
+                        }
+                    })
+                    .thenExecuteFor(45, () -> {
+                        if (finalSensor.sensorState().redstone() != 15) {
+                            throw new GameTestAssertException("Redstone must stay 15 during hold");
+                        }
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("East reloaded during hold");
+                        }
+                        LevelChunk ownerNow = fixture.requireOwner();
+                        if (!ownerNow.getBlockState(sensorPos).is(sensorState(PRESSURE_UNLOAD_SENSOR_ID).getBlock())) {
+                            throw new GameTestAssertException("Sensor block changed during hold");
+                        }
+                        int eastBit = 1 << Direction.EAST.ordinal();
+                        if ((pressureUnloadPendingDustFaces(finalSensor) & eastBit) == 0) {
+                            throw new GameTestAssertException("Pending direct-face retry not registered during hold: "
+                                    + pressureUnloadPendingDustFaces(finalSensor));
+                        }
+                        if (!finalPipe.isRemoved()) {
+                            assertRaw(finalPipe, PRESSURE_UNLOAD_FILL, PRESSURE_UNLOAD_RAW_MAX);
+                        } else {
+                            throw new GameTestAssertException("Pipe must stay live during hold");
+                        }
+                        Optional<SensorReading> reading = finalSensor.sensorReading();
+                        if (reading.isEmpty() || reading.get().value() != PRESSURE_UNLOAD_SCALED
+                                || reading.get().max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Reading changed during hold");
+                        }
+                        pressureUnloadAssertNoUnknownTicket(level, eastChunk);
+                    })
+                    .thenExecute(() -> {
+                        if (level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z) != null) {
+                            throw new GameTestAssertException("East present before reload");
+                        }
+                        level.getChunkSource().addRegionTicket(PRESSURE_UNLOAD_TICKET, eastChunk, 0, eastChunk);
+                        fixture.sourceTicketAdded = true;
+                        level.getChunk(eastChunk.x, eastChunk.z);
+                        LevelChunk source = fixture.requireSource();
+                        if (!nonDust && pressureUnloadDustPower(source, directPos) != 0) {
+                            throw new GameTestAssertException("Dust must still be 0 before automatic retry; dust="
+                                    + pressureUnloadDustPower(source, directPos));
+                        }
+                    })
+                    .thenExecute(() -> {
+                        Optional<SensorReading> reading = finalSensor.sensorReading();
+                        if (reading.isEmpty() || reading.get().value() != PRESSURE_UNLOAD_SCALED
+                                || reading.get().max() != PRESSURE_UNLOAD_SCALED_MAX) {
+                            throw new GameTestAssertException("Sensor reading changed across recovery");
+                        }
+                        if (finalSensor.sensorState().redstone() != 15) {
+                            throw new GameTestAssertException("Sensor redstone changed across recovery");
+                        }
+                        if (!finalPipe.isRemoved()) {
+                            assertRaw(finalPipe, PRESSURE_UNLOAD_FILL, PRESSURE_UNLOAD_RAW_MAX);
+                        } else {
+                            throw new GameTestAssertException("Pipe must stay live across recovery");
+                        }
+                    })
+                    .thenWaitUntil(() -> {
+                        LevelChunk east = level.getChunkSource().getChunkNow(eastChunk.x, eastChunk.z);
+                        if (east == null) {
+                            throw new GameTestAssertException("Awaiting east reload");
+                        }
+                        if (nonDust) {
+                            if (!east.getBlockState(directPos).is(Blocks.STONE)) {
+                                throw new GameTestAssertException("Stone must be retained at " + directPos);
+                            }
+                        } else {
+                            if (pressureUnloadDustPower(east, directPos) != 15) {
+                                throw new GameTestAssertException("Awaiting dust=15 from automatic retry");
+                            }
+                        }
+                        SensorState state = finalSensor.sensorState();
+                        if (state.redstone() != 15) {
+                            throw new GameTestAssertException("Sensor redstone must remain 15 after recovery");
+                        }
+                        int eastBit = 1 << Direction.EAST.ordinal();
+                        if ((pressureUnloadPendingDustFaces(finalSensor) & eastBit) != 0) {
+                            throw new GameTestAssertException("Pending direct-face retry not consumed after recovery: "
+                                    + pressureUnloadPendingDustFaces(finalSensor));
+                        }
+                    })
+                    .thenSucceed();
+        } catch (RuntimeException | Error e) {
+            fixture.close();
+            throw e;
+        }
+    }
+
 }

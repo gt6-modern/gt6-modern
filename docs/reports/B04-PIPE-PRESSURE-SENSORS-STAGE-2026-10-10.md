@@ -88,3 +88,47 @@ The two pressure kinds bring the implemented sensor-kind inventory to 18 of 21 f
 ## Next task
 
 Finish this pressure stage's outstanding acceptance and independent-review boundary. A later B04 Progressmeter stage may consume source-matched ready providers under its own approved window; no such implementation is included here.
+
+## PR #381 pressure review corrections (2026-10-10)
+
+**State: ACTIVE / WIP; validated correction candidate with four required native prerequisites; backup, publication and exact-head review pending.** The original pressure stage was published at `1cbbbb4414ad184cef372d5d3d60a9639271534f` on [PR #381](https://github.com/gt6-modern/gt6-modern/pull/381). That publication supersedes the earlier pending-publication chronology only. Original-stage results, including native 758/755/3, Java 3,874, Python 53, the first native failure and weather-fixture diagnosis, and its v4 history remain evidence for the original stage; they are not fresh correction-candidate results.
+
+Two independent P1 review findings require a bounded correction:
+
+- [Repeated complete dust-graph scans](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4236646651): an unavailable dependency caused the reachable dust closure to be rediscovered on every unchanged-output post.
+- [Unavailable direct face never marked pending](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4236646652): a direct adjacent chunk absent from `getChunkNow` was skipped, so unchanged pressure could miss the later dust notification.
+
+The correction changes only `MachineBlockEntity.java` and `B04PressureSensorGameTests.java`, plus chronological addenda to this report, `LEGACY_MAPPING.md` and `PARITY_MATRIX.md`: **five paths**. The original 16-path pressure-stage scope is historical and is not expanded by this correction. `DECISIONS.md`, provider arithmetic, sampling phase, persistence schema and non-pressure families remain unchanged.
+
+### Corrected behavior and cost boundary
+
+A missing direct target now sets the corresponding pending face bit. Retry checks that direct target first; if it remains unavailable the bit is retained. Once available, actual dust follows the dependency-closure path; a non-dust target clears pending/cache/countdown state rather than being treated as dust.
+
+Two lazily allocated transient six-slot arrays retain each face's first missing dependency position and 100-post countdown. While that dependency remains unavailable, its chunk is checked on each eligible retry without rediscovering the whole graph. A cached dependency becoming available triggers a fresh complete closure scan immediately; expiry after 100 blocked posts also rescans so that a changed topology can recover without loading an obsolete frontier. A changed pressure signal invalidates all face caches before notification. Successful closure and non-dust resolution clear the associated state.
+
+The initial traversal and every complete rescan remain **O(reachable dust)**. This reduces repeated work while blocked; it establishes neither a hard per-scan cost bound nor a benchmarked performance guarantee. The existing no-load boundary remains limited to loaded-chunk queries and guarded dust dependencies. Normal host `setChanged()` still has vanilla comparator effects, and arbitrary consumer layouts are not given a universal no-load guarantee.
+
+### Added evidence contract
+
+Four new native cases target direct unavailable dust, direct non-dust recovery, a long chain's cached missing frontier, and topology shortened after a cached failure:
+
+- `pressureDustUnavailableNotifiesRetryUnchangedPressure`
+- `pressureNonDustDirectFaceResolvesPending`
+- `dustLongChainMissingFrontier`
+- `dustChainShortenedAfterCachedFailure`
+
+The cache cases observe 45 ordinary native ticks with natural post dispatch, checking cached object identity/countdown progress and natural recovery. Separate manual `commitSensorPressurePost` loops are white-box countdown/refresh checks, not 45 ordinary server ticks or production scheduling evidence. The shortened-chain case uses controlled `isMoving=true` topology injection to exclude vanilla removal notifications; it is not an ordinary player wire-break scenario. Missing FULL accessibility is not described as physical chunk destruction.
+
+### Correction validation and remaining work
+
+Fresh focused NeoForge checks pass **125/125**. The targeted native selection passes **5/5**: the four new cases plus the existing dependency-reload case, with matching official metadata/lime markers and normal server exit 0. The targeted capture uses native-holder SHA-256 `1e56f7ccbc30876b4ae8e39266c5c9bfbf5c4827ca3ea532acd9ff44ab0d1dcc`; it is a file identity, not a published correction commit.
+
+The first direct-dust attempt failed its pending-bit assertion (`0` instead of pending); this capture is retained. Its fixture filled the west pipe only after the east dust chunk became non-FULL. The pipe's normal `setChanged()` traversed the solid sensor's comparator path and loaded the second-hop dust chunk; a wait could conceal that transient load. The fixture now prefills 2,000 while FULL, holds output zero at threshold two, then sets threshold zero through the public control after east becomes non-FULL, letting the natural post change output to 15. Original assertions remain intact. This is a fixture correction, not an additional production fix, and reinforces the documented vanilla comparator side-effect boundary.
+
+The first correction full-native run ends at **762 total / 757 PASS / five FAIL**: direct dust newly fails while awaiting east's loss of FULL accessibility, alongside the four retained terrain/restart prerequisites, despite the prior same-candidate targeted 5/5 pass. This is a separate retained failure; the targeted capture does not supersede it. Static Minecraft source inspection identifies a possible interaction between already-registered sensor posts, normal `setChanged()` comparator reads, the small chunk cache and parallel remote hosts refreshing UNKNOWN tickets. No ticket snapshot from that failed run establishes this as the complete dynamic cause.
+
+A second fixture correction delays its sole production `serverTick` registration until east is confirmed non-FULL. It retains prefilled raw 2,000, verifies the registered sensor's natural reading two/output zero, then changes threshold to zero and observes natural output 15, the 45-tick pending interval and recovery. Production behavior and assertions remain unchanged. The updated holder SHA-256 is `8f244dfea69f562e74b2be302c0470b575d56392248a364e4f8f739e5e48f13e`; production remains unchanged.
+
+Supplemental observer attempts are **INVALID**, not test passes or failures: a class `runall` returned no tests because the holder uses unprefixed IDs; a 16-marker `runthese` started all 16 tests but its observer omitted neighboring footprint chunks, seeing nine passes and leaving seven undetermined before interruption (exit 130); a corrected observer attempt was deliberately stopped normally (exit 0) without terminal results when validation returned to the official full gate. None is counted as acceptance. The required official full-native rerun completes at **762 total / 758 PASS / four required FAIL**, with all **16 pressure cases passing together in their batch**, the direct-dust failure resolved and normal server shutdown. All 758 prior IDs remain and four new IDs are added. The remaining failures are the three normal-terrain prerequisites and `verifytreeproductsafteractualserverrestart` refusing same-JVM execution. Relative to the published pressure report (758/755/3), that old restart ID changes PASS→FAIL; no blanket unchanged-status claim is made. The original pass was explicitly on an existing world, not an independent restart experiment. This correction does not establish a real-restart pass.
+
+Full `./gradlew test build` exits 0 with **3,874 Java tests PASS**, no failures/errors/skips: **1,629 fresh NeoForge tests** and **2,245 UP-TO-DATE reused tests** (core 1,914, migration 328, localization three). **53 Python tests freshly PASS**, exit 0. All **89,286 protected paths show zero drift** across final validation, including generated resources. The complete native driver exits 1 for the four required prerequisites. No full-green-native, fresh-backup, publication or clean exact-head review claim is made. The three normal-terrain and same-JVM restart prerequisites, plus existing provider/package limitations, remain open. These correction results are separate from the original stage’s numbers above.

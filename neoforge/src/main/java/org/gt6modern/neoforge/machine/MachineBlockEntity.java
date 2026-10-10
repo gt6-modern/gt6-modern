@@ -1004,16 +1004,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** Deferred physical pressure-dust faces awaiting loaded dependencies. */
     private transient int pendingSensorPressureDustFaces;
 
+    /** Per-face cache of the first freshly missing dependency. */
+    private transient BlockPos[] sensorPressureDustMissing;
+    /** Per-face retry countdown (100 Posts). */
+    private transient int[] sensorPressureDustCountdown100;
+
     /**
-     * B04: pressure server-post commit. Mirrors the transport-flow post
-     * wrapper: sampling happens inside {@code commitPressurePost}, which uses
-     * the true current inventory after the fluid-pipe ordinary tick. Dirty the
-     * host unconditionally; client payload only on displayed change, neighbour
-     * + comparator only on redstone change.
-     *
-     * <p>Deferred pressure dust resume: when the signal is unchanged but dust
-     * notifications were deferred earlier (pending bits set), the pending
-     * retry resumes after dependencies load even if sensor signal unchanged.
+     * B04: pressure server-post commit. Mirrors the transport-flow post wrapper:
+     * sampling in {@code commitPressurePost}; dirty host unconditionally, client
+     * payload only on displayed change, neighbour + comparator only on redstone change.
+     * Deferred retry resumes after dependencies load even when signal is unchanged.
      */
     void commitSensorPressurePost() {
         if (sensor == null || !sensor.isPressureMeter()) return;
@@ -1037,11 +1037,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     /**
-     * B04: pressure-only direct-neighbor notifier. Follows CatalogRedstoneRuntime
-     * loaded-neighbor notifications. Direct getChunkNow lookups do not load chunks;
-     * callbacks still receive the real level.
+     * B04: pressure-only direct-neighbor notifier. Signal change clears cached
+     * per-face state and pending bits before notifying.
      */
     private void notifySensorPressureNeighbours(net.minecraft.server.level.ServerLevel level) {
+        if (this.sensorPressureDustMissing == null) {
+            this.sensorPressureDustMissing = new BlockPos[6];
+            this.sensorPressureDustCountdown100 = new int[6];
+        }
+        for (int i = 0; i < 6; i++) {
+            this.sensorPressureDustMissing[i] = null;
+            this.sensorPressureDustCountdown100[i] = 0;
+        }
+        this.pendingSensorPressureDustFaces = 0;
+
         BlockPos sourcePos = getBlockPos();
         BlockState sourceState = getBlockState();
         net.minecraft.world.level.block.Block sourceBlock = sourceState.getBlock();
@@ -1055,15 +1064,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
         for (Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
             int bit = 1 << direction.ordinal();
+            int faceIndex = direction.ordinal();
             BlockPos target = sourcePos.relative(direction);
             net.minecraft.world.level.chunk.LevelChunk loadedChunk =
                     level.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
             if (loadedChunk == null) {
+                // Direct absent face MUST mark pending.
+                this.pendingSensorPressureDustFaces |= bit;
                 continue;
             }
             BlockState targetState = loadedChunk.getBlockState(target);
             if (targetState.is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)
-                    && !sensorPressureDustDependenciesLoaded(level, target)) {
+                    && !sensorPressureDustDependenciesLoaded(level, target, faceIndex)) {
                 this.pendingSensorPressureDustFaces |= bit;
                 continue;
             }
@@ -1098,12 +1110,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     /**
-     * B04: deferred pressure redstone-dust retry, mirroring the
-     * CatalogRedstoneRuntime {@code retryPendingDust}. Only traverses bits that are still pending;
-     * missing chunks keep the bit (retry later), non-dust targets clear the
-     * bit, unavailable dependencies keep the bit, otherwise the bit is cleared
-     * and the real explicit-state callback is invoked. Does not scan when no
-     * bits are pending.
+     * B04: deferred pressure redstone-dust retry. Checks direct target first,
+     * clears on non-dust, then uses per-face cached missing dependency with
+     * a countdown to avoid re-walking the closure every tick.
      */
     private void retrySensorPressureDust(net.minecraft.server.level.ServerLevel level) {
         if (this.pendingSensorPressureDustFaces == 0) {
@@ -1114,6 +1123,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         net.minecraft.world.level.block.Block sourceBlock = sourceState.getBlock();
         for (Direction direction : net.minecraft.world.level.redstone.NeighborUpdater.UPDATE_ORDER) {
             int bit = 1 << direction.ordinal();
+            int faceIndex = direction.ordinal();
             if ((this.pendingSensorPressureDustFaces & bit) == 0) {
                 continue;
             }
@@ -1126,46 +1136,48 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             BlockState targetState = loadedChunk.getBlockState(target);
             if (!targetState.is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
                 this.pendingSensorPressureDustFaces &= ~bit;
+                this.sensorPressureDustMissing[faceIndex] = null;
+                this.sensorPressureDustCountdown100[faceIndex] = 0;
                 continue;
             }
-            if (!sensorPressureDustDependenciesLoaded(level, target)) {
-                continue;
+            if (sensorPressureDustDependenciesLoaded(level, target, faceIndex)) {
+                this.pendingSensorPressureDustFaces &= ~bit;
+                level.neighborChanged(targetState, target, sourceBlock, sourcePos, false);
             }
-            this.pendingSensorPressureDustFaces &= ~bit;
-            level.neighborChanged(targetState, target, sourceBlock, sourcePos, false);
         }
     }
 
     /**
-     * B04: read-only prerequisite check before deferring the vanilla redstone
-     * dust callback for a pressure neighbour. Private reuse of the
-     * CatalogRedstoneRuntime vanilla dust dependency closure algorithm, adapted to direct
-     * {@code getChunkNow} lookups on a {@link net.minecraft.server.level.ServerLevel}.
-     *
-     * <p>Walks the iterative closure of actual vanilla
-     * {@link net.minecraft.world.level.block.Blocks#REDSTONE_WIRE} cells reachable
-     * within Manhattan distance 2 of each preceding actual dust cell, verifying
-     * that every dependency position is resident in a currently loaded chunk.
-     * It never computes or substitutes power values; it only guarantees that the
-     * existing callback can be invoked against loaded state.
-     *
-     * <p>Cells that hold something other than vanilla redstone wire are treated
-     * as outside this guarantee: arbitrary third-party blocks may implement their
-     * own, unbounded callback behaviour, which this conservative loaded-closure
-     * check does not model.
-     *
-     * @param level     the server level to query, read-only
-     * @param firstDust the initial dust position whose deferred callback is being guarded
-     * @return {@code false} if any examined dependency position lies in an unloaded
-     *         chunk; {@code true} otherwise (including when {@code firstDust} does not
-     *         actually hold vanilla redstone wire, in which case the caller handles the
-     *         changed target)
+     * Walks the iterative closure of actual vanilla redstone dust cells reachable within
+     * Manhattan distance 2 of each preceding dust cell; all dependencies must be loaded
+     * before the real callback fires. Arbitrary third-party block callbacks outside this
+     * guarantee are not covered. A cached first-missing chunk avoids a full walk while
+     * blocked. The countdown is measured in 100 posts; a cached chunk load causes a fresh
+     * walk immediately, and every 100 blocked posts triggers a fresh walk to rediscover
+     * changed topology. The first walk and every full walk remain O(reachable dust); this
+     * amortizes repeat work but does not bound per-scan cost.
      */
-    private static boolean sensorPressureDustDependenciesLoaded(
-            net.minecraft.server.level.ServerLevel level, BlockPos firstDust) {
+    private boolean sensorPressureDustDependenciesLoaded(
+            net.minecraft.server.level.ServerLevel level, BlockPos firstDust, int faceIndex) {
+        BlockPos cachedMissing = this.sensorPressureDustMissing[faceIndex];
+        if (cachedMissing != null) {
+            net.minecraft.world.level.chunk.LevelChunk cachedChunk =
+                    level.getChunkSource().getChunkNow(cachedMissing.getX() >> 4, cachedMissing.getZ() >> 4);
+            if (cachedChunk == null) {
+                if (--this.sensorPressureDustCountdown100[faceIndex] > 0) {
+                    return false;
+                }
+            }
+            // Cached dependency loaded (or countdown expired): fall through and re-walk.
+            this.sensorPressureDustMissing[faceIndex] = null;
+            this.sensorPressureDustCountdown100[faceIndex] = 0;
+        }
+
         net.minecraft.world.level.chunk.LevelChunk firstChunk =
                 level.getChunkSource().getChunkNow(firstDust.getX() >> 4, firstDust.getZ() >> 4);
         if (firstChunk == null) {
+            this.sensorPressureDustMissing[faceIndex] = firstDust.immutable();
+            this.sensorPressureDustCountdown100[faceIndex] = 100;
             return false;
         }
         if (!firstChunk.getBlockState(firstDust).is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
@@ -1191,6 +1203,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                                 level.getChunkSource().getChunkNow(
                                         dependency.getX() >> 4, dependency.getZ() >> 4);
                         if (chunk == null) {
+                            this.sensorPressureDustMissing[faceIndex] = dependency;
+                            this.sensorPressureDustCountdown100[faceIndex] = 100;
                             return false;
                         }
                         if (!chunk.getBlockState(dependency).is(net.minecraft.world.level.block.Blocks.REDSTONE_WIRE)) {
@@ -1203,6 +1217,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 }
             }
         }
+        // Success: clear per-face state.
+        this.sensorPressureDustMissing[faceIndex] = null;
+        this.sensorPressureDustCountdown100[faceIndex] = 0;
         return true;
     }
 
