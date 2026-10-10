@@ -260,7 +260,11 @@ final class SensorContainerMeasurements {
         }
         Container container = wrapper.getInv();
         if (!(container instanceof CompoundContainer compound)) {
-            return handler;
+            // transport may return a near-only InvWrapper, but a paired chest must expose the whole pair for the snapshot
+            if (terminal.state().getValue(ChestBlock.TYPE) == net.minecraft.world.level.block.state.properties.ChestType.SINGLE) {
+                return handler;
+            }
+            return null;
         }
         BlockEntity selfEntity = terminal.blockEntity();
         if (!(selfEntity instanceof Container selfContainer) || !compound.contains(selfContainer)) {

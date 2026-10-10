@@ -212,3 +212,61 @@ All old bytes remain a prefix of the three ledger candidates. Shared B01/B04 EOF
 ## Next task
 
 Finish this same B04 container source-consumer group's exact-source backup/task-branch publication and independent review, then stop this functional stage. Do not begin another provider/sensor package or claim whole-B04 completion from this report.
+
+## P2 review repair — declared pairs must not use half-only wrappers
+
+### Scope and published baseline
+
+**Status: same B04 container source-consumer stage, P2 repair validated; exact-source backup/publication and independent exact-head re-review pending.** The preceding candidate was published as PR381 head `887fe4fde481b2d93d367160fc56965b606c6389`. The prior report above is preserved verbatim, including its evidence cutoff, then-pending publication state, source hashes, failed attempts and validation totals. It remains historical evidence for that source, not proof of this newly identified case or an independent clean review.
+
+The [Codex P2 finding](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4238282348), posted 2026-10-10 16:10:29 UTC against that exact head, identifies `SensorContainerMeasurements.checkedChestEndpoint` lines 262–263. This correction remains in the same group; no battery/provider follow-on is started.
+
+### Finding and bounded correction
+
+The source can remain LEFT/RIGHT while its loaded partner has incompatible block identity, chest type or facing. Existing `CatalogItemPipeRuntime.chestEndpoint` supplies a near-half `InvWrapper` for those transport cases. The sensor's non-CompoundContainer branch previously returned that wrapper unconditionally, silently measuring 27 slots instead of D170 whole-container 0/0.
+
+The corrected sensor branch accepts a non-compound wrapper only when the terminal state is genuinely SINGLE; otherwise it rejects the handler so the existing ordinary path submits 0/0. Compound participant/loot checks and original opaque route facades remain unchanged. The transport endpoint keeps its own half-container behavior. Resolver, Weight, core formulas, runtime cadence, sources, schema and D169/D170 meanings are untouched. This enforces an existing decision and creates no new intentional difference.
+
+Inspected context: published `SensorContainerMeasurements.java:251–285`; `CatalogItemPipeRuntime.java:453–490`, with loaded mismatch branches 473–481 returning the near-half wrapper; pinned modern `DoubleBlockCombiner.java:30–56`, whose incompatible-pair fallback is a Single result. Pinned legacy `MultiTileEntityItemometer.java:43–72` and `MultiTileEntityStackometer.java:43–72` remain count/max provenance. This rule belongs in the existing NeoForge complete-container consumer, not new core or transport policy.
+
+### Regression and proof boundary
+
+One new `malformedLoadedDoubleChestNeverFallsBackToNearHalf` GameTest is added to the existing lifecycle holder. Its original 13 tests/helpers remain byte-identical in the 60,966-byte prefix before the class closing brace. The 24 fixtures are two chest block types × two near LEFT/RIGHT states × three routes (direct, Universal 30255, opaque INV 30000) × Itemometer/Stackometer. Four partner incompatibilities per fixture cover different block identity, partner SINGLE, same partner type as near, and wrong facing: 96 strict malformed whole-container 0/0 assertions.
+
+Before real sensor sampling, each variant establishes both positions in the same actual FULL chunk, a native near-only 27-slot wrapper and loot key null/seed 0. These preconditions isolate the complete-pair defect from non-FULL/pending-loot rejection. The same case passes genuine SINGLE 27, repaired complete 54 and Weight-near controls.
+
+The public four-argument `setBlock` call (flags 2, recursion depth 0) deliberately holds the malformed transient state without ordinary neighbor-shape correction. This proves the consumer's behavior on that loaded state; it does not claim naturally broken chest-pair transitions. No new production test seam, ticket framework, source/provider or cache is introduced.
+
+### Final P2 source binding
+
+| Existing repository path | Published preimage SHA-256 | Validated P2 SHA-256 |
+| --- | --- | --- |
+| `neoforge/src/main/java/org/gt6modern/neoforge/machine/SensorContainerMeasurements.java` | `2364d8a590b935e463976101707d88993f608cd2333b3dda0ecd94c4f6fb8849` | `0116043c47c8441e301557d04035a307fe610ebaf8f917f2c2b1eb72b21732ef` |
+| `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ContainerSensorSourceLifecycleGameTests.java` | `c45552c967df77c587c9a9a5e2682d4f12ef69bc14fa339f138a085d09f75de3` | `4bf4a9bfe5fdddc2fe1f541e78202b999dd2168016c74292442d0c0102dc1229` |
+
+Only these two existing Java paths and EOF additions to the same four existing documentation paths belong to the repair. All published/B01 document prefixes are retained under the serial EOF protocol. No new decision ID, report path, package, B00 aggregate change or stage-publication commit is presumed.
+
+### Actual P2 validation
+
+**Evidence cutoff: 2026-10-10 16:39 UTC.** P2 `final-validation.json` SHA-256 **`24dd0f09402386d0ce0c5b696ce3d3bc2ac4731a73f6576aa455336208816235`** binds both source hashes above and the following results.
+
+| Gate | Actual P2 result |
+| --- | --- |
+| NeoForge focused/regression | 338/338 fresh PASS, compile/test exit 0, zero failures/errors/skips |
+| New single targeted native case | PASS, matching official metadata/lime marker, normal stop/process exit 0 |
+| Complete native | 868 unique / 864 PASS / four unchanged actual required prerequisite FAIL, COMPLETE, driver/summary exit 1 |
+| Comparison with published native 867 | Exactly one added ID, `malformedloadeddoublechestneverfallsbacktonearhalf`, PASS; none removed; all 867 old statuses unchanged |
+| Full Gradle test/build | Exit0; 4,033 Java PASS = 1,742 fresh NeoForge + 2,291 reused (core 1,960 + migration 328 + localization 3), zero failures/errors/skips |
+| Python | 53/53 fresh PASS, exit 0 |
+| Protected source/generated resources | 89,320 checked paths, zero drift, generated resources stable |
+| Backup/publication/re-review | Pending for this exact repaired source |
+
+The new targeted receipt is `native-malformed/targeted-result.json`, SHA-256 `3b76d4e35f19ee8693d09806f5b70bbd233b51f4d6bc00699904e400335e4f0f`. Fresh P2 `focused-result.json` has SHA-256 `4f595a8c29be7d2b4204de301d851e21adc58086286e37825f2654644fbc6032`, with the P2 source binding establishing its context. The old 13 lifecycle cases were not repeated in a separate new targeted capture; all run again in the complete native gate, alongside the new case and all original 21 container cases.
+
+P2 complete-native receipt `full/native-result.json` SHA-256 `27f0eb6c9892c51ef8a7e0e5a70c044b9cd430b86cbf2ae9c45a9d018528a218`; reporter summary SHA-256 `a9e523333546f1b833a91cfb684034e4a9f3094e18a415ec3e7283d34fb27a62`. Official `discovered.tsv`, `results.xml`, `summary.json`, `COMPLETE` and per-ID comparison are retained; the capture completes without timeout. The unchanged failures are the same three normal-terrain prerequisites and same-JVM restart verification listed above. They remain actual required failures, not a fixed allowance or full-green result; no independent-process restart is established.
+
+The published-stage baseline remains 867 native/4,033 Java with 4,030 fresh +three reused/Python 53/protected 89,319. Its result is not rewritten or reused as a claim that these P2 checks ran. The P2 full Java total is also 4,033, but only NeoForge 1,742 is fresh; the 2,291 core/migration/localization tests are reused UP-TO-DATE. No all-fresh Java or datagen rewrite claim is made.
+
+### Remaining status
+
+The documented P2 behavior has focused, targeted, complete-native and build/source-protection evidence on the exact hashes above. Exact-source backup/publication and independent exact-head re-review remain pending. The review comment is not claimed resolved and no new head/backup version is invented. B04 stays ACTIVE; unrelated source/provider work and all earlier named package boundaries remain outside this correction.

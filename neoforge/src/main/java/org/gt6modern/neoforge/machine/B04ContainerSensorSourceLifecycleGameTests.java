@@ -1143,4 +1143,282 @@ public final class B04ContainerSensorSourceLifecycleGameTests {
         helper.succeed();
     }
 
+
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 240)
+    public static void malformedLoadedDoubleChestNeverFallsBackToNearHalf(GameTestHelper helper) {
+        List<net.minecraft.world.level.block.Block> blockChoices =
+            List.of(Blocks.CHEST, Blocks.TRAPPED_CHEST);
+        int[] routes = {0, 30255, 30000};
+        int[] sensorIds = {31004, 31005};
+        boolean[] nearLefts = {true, false};
+        int index = 0;
+        for (net.minecraft.world.level.block.Block block : blockChoices) {
+            for (boolean nearLeft : nearLefts) {
+                for (int route : routes) {
+                    for (int sensorId : sensorIds) {
+                        BlockPos near = new BlockPos(698004, 200, 684004 + index * 160);
+                        index++;
+                        B04ForwardedSensorLifecycleGameTests.Remote f = null;
+                        try {
+                            f = pairFixture(helper, near, route, sensorId, block, nearLeft, false);
+
+                            BlockPos farPos = nearLeft ? near.east() : near.west();
+
+                            // Verify both halves are in the same FULL chunk.
+                            net.minecraft.world.level.chunk.LevelChunk nearChunk =
+                                f.level.getChunkSource().getChunkNow(near.getX() >> 4, near.getZ() >> 4);
+                            net.minecraft.world.level.chunk.LevelChunk farChunk =
+                                f.level.getChunkSource().getChunkNow(farPos.getX() >> 4, farPos.getZ() >> 4);
+                            require(nearChunk != null && farChunk != null && nearChunk == farChunk,
+                                "both chest halves must be in same FULL chunk");
+
+                            long nativeMax = ((Container) f.source).getMaxStackSize();
+                            long expectedFullValue = sensorId == 31004 ? 4L : 2L;
+                            long fullMax = sensorId == 31004 ? 54L * nativeMax : 54L;
+
+                            // Baseline: full double chest reading.
+                            controlledTick(f.sensor);
+                            expect(f.sensor, expectedFullValue, fullMax);
+
+                            BlockState nearState = f.level.getBlockState(near);
+                            BlockState validFarState = f.level.getBlockState(farPos);
+                            ChestType nearType = nearLeft ? ChestType.LEFT : ChestType.RIGHT;
+                            ChestType partnerType = nearLeft ? ChestType.RIGHT : ChestType.LEFT;
+                            require(nearState.getValue(ChestBlock.TYPE) == nearType, "near type mismatch baseline");
+                            require(validFarState.getValue(ChestBlock.TYPE) == partnerType,
+                                "far type mismatch baseline");
+
+                            // Build 4 malformed FAR-only states.
+                            net.minecraft.world.level.block.Block otherBlock =
+                                block == Blocks.CHEST ? Blocks.TRAPPED_CHEST : Blocks.CHEST;
+                            BlockState badOtherIdentity = otherBlock.defaultBlockState()
+                                .setValue(ChestBlock.FACING, Direction.NORTH)
+                                .setValue(ChestBlock.TYPE, partnerType);
+                            BlockState badSingle = block.defaultBlockState()
+                                .setValue(ChestBlock.FACING, Direction.NORTH)
+                                .setValue(ChestBlock.TYPE, ChestType.SINGLE);
+                            BlockState badSameType = block.defaultBlockState()
+                                .setValue(ChestBlock.FACING, Direction.NORTH)
+                                .setValue(ChestBlock.TYPE, nearType);
+                            BlockState badFacing = block.defaultBlockState()
+                                .setValue(ChestBlock.FACING, Direction.SOUTH)
+                                .setValue(ChestBlock.TYPE, partnerType);
+                            List<BlockState> badStates = List.of(
+                                badOtherIdentity, badSingle, badSameType, badFacing);
+
+                            for (BlockState badState : badStates) {
+                                // Deliberate fixed-state assembly: flags2 with recursionLeft 0.
+                                f.level.setBlock(farPos, badState, 2, 0);
+                                f.level.setBlock(near, nearState, 2, 0);
+
+                                BlockState actualNear = f.level.getBlockState(near);
+                                BlockState actualFar = f.level.getBlockState(farPos);
+                                require(actualNear.equals(nearState), "near state drifted after malformed far");
+                                require(actualFar.equals(badState), "far state drifted after malformed edit");
+                                require(actualNear.getValue(ChestBlock.TYPE) == nearType,
+                                    "near type must stay LEFT/RIGHT not SINGLE");
+                                require(ChestBlock.getConnectedDirection(actualNear)
+                                    == (nearLeft ? Direction.EAST : Direction.WEST),
+                                    "near connected direction mismatch");
+
+                                net.minecraft.world.level.chunk.LevelChunk nChunk =
+                                    f.level.getChunkSource().getChunkNow(near.getX() >> 4, near.getZ() >> 4);
+                                net.minecraft.world.level.chunk.LevelChunk fChunk =
+                                    f.level.getChunkSource().getChunkNow(farPos.getX() >> 4, farPos.getZ() >> 4);
+                                require(nChunk != null && fChunk != null && nChunk == fChunk,
+                                    "near/far must stay in same FULL chunk");
+
+                                // Read actual current BEs.
+                                net.minecraft.world.level.block.entity.BlockEntity nearBE =
+                                    f.level.getBlockEntity(near);
+                                net.minecraft.world.level.block.entity.BlockEntity farBE =
+                                    f.level.getBlockEntity(farPos);
+                                require(nearBE == f.source && !nearBE.isRemoved(),
+                                    "near BE must remain the original tracked instance");
+                                require(farBE instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+                                    && !farBE.isRemoved(),
+                                    "far BE must be a live RandomizableContainerBlockEntity");
+
+                                // Reset contents on the actual far BE before snapshot.
+                                ((Container) farBE).setItem(0,
+                                    MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "ingot", 3));
+                                ((Container) farBE).setChanged();
+
+                                // Metadata-only fallback check at the resolver level.
+                                var terminal = ExtenderTargetResolver.sensorTarget(
+                                    f.level, near, Direction.SOUTH);
+                                require(terminal != null, "terminal target null for actual near BE");
+                                require(terminal.pos().equals(near), "terminal pos must be actual near");
+                                require(terminal.blockEntity() == nearBE,
+                                    "terminal BE must be actual current near BE");
+                                require(terminal.state().equals(actualNear),
+                                    "terminal state must equal actual near state");
+                                net.neoforged.neoforge.items.IItemHandler h =
+                                    ExtenderTargetResolver.items(terminal);
+                                require(h instanceof net.neoforged.neoforge.items.wrapper.InvWrapper,
+                                    "expected InvWrapper fallback");
+                                net.neoforged.neoforge.items.wrapper.InvWrapper wrapper =
+                                    (net.neoforged.neoforge.items.wrapper.InvWrapper) h;
+                                require(!(wrapper.getInv() instanceof CompoundContainer),
+                                    "wrapper must not be a CompoundContainer");
+                                Container nearContainer = (Container) nearBE;
+                                require(wrapper.getInv() == nearContainer,
+                                    "wrapper must wrap the near half container");
+                                require(wrapper.getSlots() == 27,
+                                    "malformed endpoint exposes near-only 27 slots");
+
+                                // NBT snapshots of actual current BEs.
+                                CompoundTag nearSnap =
+                                    nearBE.saveWithoutMetadata(f.level.registryAccess()).copy();
+                                CompoundTag farSnap =
+                                    farBE.saveWithoutMetadata(f.level.registryAccess()).copy();
+                                net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity nearR =
+                                    (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity) nearBE;
+                                net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity farR =
+                                    (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity) farBE;
+                                require(nearR.getLootTable() == null && nearR.getLootTableSeed() == 0L,
+                                    "near loot keys must be null/0 before");
+                                require(farR.getLootTable() == null && farR.getLootTableSeed() == 0L,
+                                    "far loot keys must be null/0 before");
+
+                                // Real runtime tick must not read near half.
+                                controlledTick(f.sensor);
+                                expect(f.sensor, 0L, 0L);
+
+                                SensorReading w = mediumWeight(f, Direction.NORTH);
+                                require(w.equals(new SensorReading(copperWeight(1), 65535L)),
+                                    "weight must be near Cu1 only, got " + w);
+
+                                // NBT and loot keys unchanged after the read.
+                                CompoundTag nearAfter =
+                                    nearBE.saveWithoutMetadata(f.level.registryAccess()).copy();
+                                CompoundTag farAfter =
+                                    farBE.saveWithoutMetadata(f.level.registryAccess()).copy();
+                                require(nearAfter.equals(nearSnap), "near NBT must be unchanged");
+                                require(farAfter.equals(farSnap), "far NBT must be unchanged");
+                                require(nearR.getLootTable() == null && nearR.getLootTableSeed() == 0L,
+                                    "near loot keys must stay null/0 after");
+                                require(farR.getLootTable() == null && farR.getLootTableSeed() == 0L,
+                                    "far loot keys must stay null/0 after");
+                                require(actualNear.equals(f.level.getBlockState(near))
+                                    && actualFar.equals(f.level.getBlockState(farPos)),
+                                    "fixed states must persist through read");
+                            }
+
+                            // Independent actual SINGLE control.
+                            f.level.setBlock(farPos, Blocks.AIR.defaultBlockState(), 2, 0);
+                            BlockState nearSingle = nearState.setValue(ChestBlock.TYPE, ChestType.SINGLE);
+                            f.level.setBlock(near, nearSingle, 2, 0);
+
+                            require(f.level.getBlockState(farPos).isAir(), "far must be air");
+                            require(f.level.getBlockEntity(farPos) == null, "far BE must be null");
+                            BlockState nearNow = f.level.getBlockState(near);
+                            require(nearNow.getValue(ChestBlock.TYPE) == ChestType.SINGLE,
+                                "near must be SINGLE in control");
+
+                            net.minecraft.world.level.block.entity.BlockEntity nearCtrl =
+                                f.level.getBlockEntity(near);
+                            require(nearCtrl == f.source && !nearCtrl.isRemoved(),
+                                "near tracked BE must survive control");
+                            net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity nearCtrlR =
+                                (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity) nearCtrl;
+                            require(nearCtrlR.getLootTable() == null && nearCtrlR.getLootTableSeed() == 0L,
+                                "near loot keys must stay null in control");
+
+                            CompoundTag nearCtrlSnap =
+                                nearCtrl.saveWithoutMetadata(f.level.registryAccess()).copy();
+                            controlledTick(f.sensor);
+                            long singleMax = sensorId == 31004 ? 27L * nativeMax : 27L;
+                            expect(f.sensor, 1L, singleMax);
+
+                            SensorReading wCtrl = mediumWeight(f, Direction.NORTH);
+                            require(wCtrl.equals(new SensorReading(copperWeight(1), 65535L)),
+                                "control weight must be near Cu1 only, got " + wCtrl);
+                            require(nearCtrl.saveWithoutMetadata(f.level.registryAccess()).equals(nearCtrlSnap),
+                                "near NBT must be unchanged in control");
+
+                            // Restore real pair.
+                            f.level.setBlock(farPos, validFarState, 2, 0);
+                            f.level.setBlock(near, nearState, 2, 0);
+                            require(f.level.getBlockState(farPos).equals(validFarState),
+                                "restored far state mismatch");
+                            require(f.level.getBlockState(near).equals(nearState),
+                                "restored near state mismatch");
+                            require(f.level.getBlockState(near).getValue(ChestBlock.TYPE) == nearType,
+                                "restored near type mismatch");
+
+                            net.minecraft.world.level.block.entity.BlockEntity farNew =
+                                f.level.getBlockEntity(farPos);
+                            require(farNew instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity
+                                && !farNew.isRemoved(), "restored far BE must be live");
+                            ((Container) farNew).setItem(0,
+                                MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "ingot", 3));
+                            ((Container) farNew).setChanged();
+
+                            // Near half still holds its original authored Cu1.
+                            net.minecraft.world.level.block.entity.BlockEntity nearRestoredBE =
+                                f.level.getBlockEntity(near);
+                            Container nearRestoredContainer = (Container) nearRestoredBE;
+                            require(nearRestoredContainer.getItem(0) != null
+                                && nearRestoredContainer.getItem(0).getCount() == 1,
+                                "near Cu1 must remain after restore");
+
+                            BlockState nearRestoreState = f.level.getBlockState(near);
+                            var termRestore = ExtenderTargetResolver.sensorTarget(
+                                f.level, near, Direction.SOUTH);
+                            require(termRestore != null, "restored terminal null");
+                            require(termRestore.pos().equals(near), "restored terminal pos must be near");
+                            require(termRestore.blockEntity() == nearRestoredBE,
+                                "restored terminal BE must be actual current near BE");
+                            require(termRestore.state().equals(nearRestoreState),
+                                "restored terminal state must equal actual near state");
+                            net.neoforged.neoforge.items.IItemHandler hRestore =
+                                ExtenderTargetResolver.items(termRestore);
+                            require(hRestore instanceof net.neoforged.neoforge.items.wrapper.InvWrapper,
+                                "restored wrapper type mismatch");
+                            net.neoforged.neoforge.items.wrapper.InvWrapper wrapperRestore =
+                                (net.neoforged.neoforge.items.wrapper.InvWrapper) hRestore;
+                            require(wrapperRestore.getInv() instanceof CompoundContainer,
+                                "restored wrapper must be CompoundContainer");
+                            CompoundContainer compound = (CompoundContainer) wrapperRestore.getInv();
+                            require(compound.contains(nearRestoredContainer),
+                                "compound missing actual near container");
+                            require(compound.contains((Container) farNew), "compound missing far");
+                            require(wrapperRestore.getSlots() == 54, "restored slots must be 54");
+
+                            net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity farNewR =
+                                (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity) farNew;
+                            require(nearCtrlR.getLootTable() == null && nearCtrlR.getLootTableSeed() == 0L,
+                                "near loot keys must stay null after restore");
+                            require(farNewR.getLootTable() == null && farNewR.getLootTableSeed() == 0L,
+                                "far loot keys must stay null after restore");
+
+                            CompoundTag nearRestoreSnap =
+                                f.level.getBlockEntity(near).saveWithoutMetadata(f.level.registryAccess()).copy();
+                            CompoundTag farRestoreSnap =
+                                farNew.saveWithoutMetadata(f.level.registryAccess()).copy();
+
+                            controlledTick(f.sensor);
+                            expect(f.sensor, expectedFullValue, fullMax);
+
+                            SensorReading wRestore = mediumWeight(f, Direction.NORTH);
+                            require(wRestore.equals(new SensorReading(copperWeight(1), 65535L)),
+                                "restored weight must be near Cu1 only, got " + wRestore);
+                            require(f.level.getBlockEntity(near)
+                                .saveWithoutMetadata(f.level.registryAccess()).equals(nearRestoreSnap),
+                                "near NBT must be unchanged after restore read");
+                            require(f.level.getBlockEntity(farPos)
+                                .saveWithoutMetadata(f.level.registryAccess()).equals(farRestoreSnap),
+                                "far NBT must be unchanged after restore read");
+                        } finally {
+                            if (f != null) {
+                                f.close();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        helper.succeed();
+    }
 }

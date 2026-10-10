@@ -404,3 +404,22 @@ Final validation receipt `final-validation.json` SHA-256: `83a4d182c5e69148b6035
 **Comparison baseline only:** PR381 head `12660947df51e7e83a61be4a7093c48b88aa0108` has the preceding stage's complete 846-case capture (842 PASS/four actual required failures), 3,989 Java passes (1,718 fresh + 2,271 reused) and 53 fresh Python passes. The new result above comes from its own receipts and actual per-ID comparison.
 
 CLAIMS-only main `74b6dd88f89b559042249abe6d8c03b2ca3e5558` records the exact three-production/four-test/four-document window. Three ledger changes are EOF-only under the existing B01/B04 serial shared-file protocol; all old text is retained. Resolver, Weight, MBE, transport/public facades, pool/provider algorithms, registrations/worldgen/resources and B00 ledgers are outside this change. B02 BasicProcessing phase/work, B03 energy/rotation sources, B07 valid part-to-controller targets, B08 neutron data, fluid-pipe residual heat and portal cross-world/lifecycle remain open. See the [stage report](reports/B04-CONTAINER-SENSOR-SOURCES-STAGE-2026-10-10.md) for source contracts, actual validation and remaining boundaries.
+
+### B04 container complete-pair P2 follow-up (2026-10-10)
+
+**State: ACTIVE / P2 repair validated within the same functional stage; exact-source backup/publication and independent exact-head re-review pending.** Published PR381 head `887fe4fde481b2d93d367160fc56965b606c6389` received [P2 review 4238282348](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4238282348): a LEFT/RIGHT chest with a loaded incompatible partner could be measured through a near-half wrapper as 27 slots, contrary to D170 whole-container 0/0.
+
+The sensor's non-compound branch now accepts only genuine SINGLE. Existing complete-pair, loot, original facade and loaded/identity checks remain; malformed declared pairs produce normal 0/0, including current ring/max and FULL 15 behavior. The native regression passes genuine SINGLE 27, restored complete 54 and unchanged Weight near-half controls. It uses deliberately fixed loaded malformed states via public `setBlock` flags 2/depth 0, not naturally occurring pair-break transitions. D169/D170 meanings, transport behavior, sensor 19/21 dispatch and B00 totals are unchanged.
+
+| P2 acceptance | Actual result |
+| --- | --- |
+| NeoForge focused/regression | 338/338 fresh PASS, compile/test exit 0 |
+| New malformed-pair native case | Official targeted PASS, metadata/lime, normal stop/process exit 0; 24 fixtures and 96 strict malformed 0/0 assertions with SINGLE/recovery/Weight controls |
+| Complete native and old-ID comparison | 868 unique:864 PASS / four actual required prerequisite FAIL; COMPLETE, driver/summary exit 1; one new PASS, all 867 old IDs/statuses unchanged |
+| Full Gradle test/build | Exit0; 4,033 Java PASS = 1,742 fresh NeoForge + 2,291 reused (core 1,960, migration 328, localization 3); zero failures/errors/skips |
+| Python/source protection | 53 fresh PASS, exit 0; 89,320 paths, zero drift; generated resources stable |
+| Publication/re-review | Exact-source backup/publication and independent exact-head re-review pending |
+
+The old 13 lifecycle methods/helpers remain byte-identical and were not separately re-targeted for this correction; they and all original 21 container cases PASS again in the complete capture. The four unchanged required failures remain three normal-terrain prerequisites and same-JVM restart verification, not a whitelist or all-green result.
+
+The preserved paragraphs above describe the published-stage baseline (867 native/4,033 Java with 4,030 fresh +three reused/Python 53/protected 89,319), not these new receipts. P2 `final-validation.json` SHA-256 `24dd0f09402386d0ce0c5b696ce3d3bc2ac4731a73f6576aa455336208816235` binds the two repaired source hashes and actual results. See the [same report](reports/B04-CONTAINER-SENSOR-SOURCES-STAGE-2026-10-10.md#p2-review-repair--declared-pairs-must-not-use-half-only-wrappers). No new report path, decision ID, package or battery/provider task is introduced.
