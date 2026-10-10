@@ -990,9 +990,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
                 net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
+        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) {
+            return;
+        }
         if (redstoneChanged) {
-            level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
-            level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+            notifySensorPostNeighbours(serverLevel);
+        } else if (this.pendingSensorPostDustFaces != 0) {
+            retrySensorPostDust(serverLevel);
         }
     }
 

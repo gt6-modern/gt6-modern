@@ -5,7 +5,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.block.entity.BlockEntity;
 
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
 import org.gt6modern.core.machine.sensor.SensorReading;
@@ -38,12 +38,23 @@ final class SensorTransportMeasurements {
         if (inputSide == null) {
             return SensorReading.ZERO;
         }
-        BlockPos target = sensorPos.relative(inputSide);
-        LevelChunk chunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
-        if (chunk == null) {
-            return SensorReading.ZERO;
+        ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(
+                serverLevel, sensorPos.relative(inputSide), inputSide.getOpposite());
+        BlockEntity blockEntity = target == null ? null : target.blockEntity();
+        return measureSource(kind, blockEntity);
+    }
+
+    /**
+     * Pure leaf reading source. Rejects a wrong kind with
+     * {@link IllegalArgumentException}; a null, removed or non-transport
+     * block entity, or a missing runtime for the requested wire type, yields
+     * ZERO. A present runtime is mapped through the corresponding wire
+     * reading helper.
+     */
+    static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
+        if (!kind.isTransportFlowFamily()) {
+            throw new IllegalArgumentException("unsupported transport measurement kind: " + kind);
         }
-        var blockEntity = chunk.getBlockEntities().get(target);
         if (blockEntity == null || blockEntity.isRemoved()) {
             return SensorReading.ZERO;
         }

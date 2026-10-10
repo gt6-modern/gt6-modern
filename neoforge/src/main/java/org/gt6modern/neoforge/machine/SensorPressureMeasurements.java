@@ -7,7 +7,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.chunk.LevelChunk;
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
@@ -40,13 +39,9 @@ final class SensorPressureMeasurements {
         if (inputSide == null) {
             return SensorReading.ZERO;
         }
-        BlockPos target = sensorPos.relative(inputSide);
-        LevelChunk chunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
-        if (chunk == null) {
-            return SensorReading.ZERO;
-        }
-        BlockEntity blockEntity = chunk.getBlockEntities().get(target);
-        return measureSource(kind, blockEntity);
+        ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(
+                serverLevel, sensorPos.relative(inputSide), inputSide.getOpposite());
+        return measureSource(kind, target == null ? null : target.blockEntity());
     }
 
     /**

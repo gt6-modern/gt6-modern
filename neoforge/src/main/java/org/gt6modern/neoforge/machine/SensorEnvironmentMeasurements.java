@@ -8,6 +8,7 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.gt6modern.core.machine.sensor.SensorReading;
@@ -28,20 +29,27 @@ final class SensorEnvironmentMeasurements {
     private SensorEnvironmentMeasurements() {}
 
     static SensorReading temperature(ServerLevel level, BlockPos target, LevelChunk targetChunk) {
+        return temperature(
+                level,
+                target,
+                targetChunk.getBlockState(target),
+                targetChunk.getBlockEntities().get(target));
+    }
+
+    static SensorReading temperature(ServerLevel level, BlockPos target, BlockState targetState, BlockEntity targetBe) {
         // Real provider temperature takes priority and is returned as-is.
-        var be = targetChunk.getBlockEntities().get(target);
-        if (be instanceof ToolSmelteryBlockEntity smeltery) {
+        if (targetBe instanceof ToolSmelteryBlockEntity smeltery) {
             long temp = smeltery.temperatureKelvin();
-            return new SensorReading(temp, providerMax(targetChunk.getBlockState(target).getBlock()));
+            return new SensorReading(temp, providerMax(targetState.getBlock()));
         }
-        if (be instanceof ToolMoldBlockEntity mold) {
+        if (targetBe instanceof ToolMoldBlockEntity mold) {
             long temp = mold.temperatureKelvin();
-            return new SensorReading(temp, providerMax(targetChunk.getBlockState(target).getBlock()));
+            return new SensorReading(temp, providerMax(targetState.getBlock()));
         }
 
         // Environment fallback: ambient plus target + 6 neighbours, fire / lava.
         long environment = ToolThermalEnvironment.ambientKelvin(level, target);
-        environment = Math.max(environment, blockEnvironmentKelvin(targetChunk.getBlockState(target)));
+        environment = Math.max(environment, blockEnvironmentKelvin(targetState));
         for (Direction direction : Direction.values()) {
             BlockPos neighbour = target.relative(direction);
             LevelChunk neighbourChunk = level.getChunkSource().getChunkNow(neighbour.getX() >> 4, neighbour.getZ() >> 4);

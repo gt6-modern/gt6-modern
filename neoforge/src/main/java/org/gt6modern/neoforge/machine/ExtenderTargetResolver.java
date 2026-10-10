@@ -87,12 +87,14 @@ public final class ExtenderTargetResolver {
         return acceptsProgressTarget(runtime.profile(), target.blockEntity()) ? target : null;
     }
 
-    private static IItemHandler itemsAt(BlockEntity host, Direction outbound) {
-        Target target = resolve(host, outbound);
+    static IItemHandler items(Target target) {
         if (target == null) {
             return null;
         }
         BlockEntity targetBe = target.blockEntity();
+        if (targetBe == null && target.state().hasBlockEntity()) {
+            return null;
+        }
         if (targetBe instanceof CatalogTransportBlockEntity catalog
                 && catalog.definition().kind() == TransportKind.ITEM_PIPE) {
             return catalog.itemHandler(target.face());
@@ -104,16 +106,120 @@ public final class ExtenderTargetResolver {
                 target.level(), target.pos(), target.face());
     }
 
-    private static IFluidHandler fluidsAt(BlockEntity host, Direction outbound) {
+    static IFluidHandler fluids(Target target) {
+        if (target == null) {
+            return null;
+        }
+        if (target.blockEntity() == null && target.state().hasBlockEntity()) {
+            return null;
+        }
+        return target.level().getCapability(
+                Capabilities.FluidHandler.BLOCK,
+                target.pos(),
+                target.state(),
+                target.blockEntity(),
+                target.face());
+    }
+
+    static Target sensorTarget(ServerLevel level, BlockPos neighbourPos, Direction from) {
+        if (level == null || neighbourPos == null || from == null) {
+            return null;
+        }
+        Target direct = loadedAt(level, neighbourPos, from);
+        if (direct == null) {
+            return null;
+        }
+        if (direct.blockEntity() instanceof MachineBlockEntity machine && machine.extender() != null) {
+            return sensorTarget(machine, from);
+        }
+        return direct;
+    }
+
+    static Target sensorTarget(MachineBlockEntity host, Direction access) {
+        if (host == null || access == null || host.isRemoved()) {
+            return null;
+        }
+        if (!(host.getLevel() instanceof ServerLevel level)) {
+            return null;
+        }
+        BlockPos hostPos = host.getBlockPos();
+        Target self = loadedAt(level, hostPos, access);
+        if (self == null || self.blockEntity() != host) {
+            return null;
+        }
+        ExtenderRuntime runtime = host.extender();
+        if (runtime == null) {
+            return null;
+        }
+        if (!runtime.profile().inventory) {
+            return self;
+        }
+        Direction outbound = runtime.isBridge()
+                ? access.getOpposite()
+                : targetSide(runtime.front(), runtime.second(), access);
+        Target target = loadedAt(level, hostPos.relative(outbound), outbound.getOpposite());
+        if (runtime.profile() == ExtenderRuntime.Profile.EXTENDER_UNIVERSAL
+                || runtime.profile() == ExtenderRuntime.Profile.BRIDGE_UNIVERSAL) {
+            if (target == null) {
+                return null;
+            }
+            if (isExtender(target.blockEntity())) {
+                return new Target(target.level(), target.pos(), target.state(), null, target.face());
+            }
+            return target;
+        }
+        if (target != null && acceptsProgressTarget(runtime.profile(), target.blockEntity())) {
+            return target;
+        }
+        return self;
+    }
+
+    static Target inventoryTarget(MachineBlockEntity host, Direction access) {
+        if (host == null || access == null || host.isRemoved()) {
+            return null;
+        }
+        if (!(host.getLevel() instanceof ServerLevel level)) {
+            return null;
+        }
+        ExtenderRuntime runtime = host.extender();
+        if (runtime == null || !runtime.profile().inventory) {
+            return null;
+        }
+        Direction outbound = runtime.isBridge()
+                ? access.getOpposite()
+                : targetSide(runtime.front(), runtime.second(), access);
         Target target = resolve(host, outbound);
-        return target == null
-                ? null
-                : target.level().getCapability(
-                        Capabilities.FluidHandler.BLOCK,
-                        target.pos(),
-                        target.state(),
-                        target.blockEntity(),
-                        target.face());
+        if (target == null || target.blockEntity() == null) {
+            return null;
+        }
+        return target;
+    }
+
+    private static IItemHandler itemsAt(BlockEntity host, Direction outbound) {
+        return items(resolve(host, outbound));
+    }
+
+    private static IFluidHandler fluidsAt(BlockEntity host, Direction outbound) {
+        return fluids(resolve(host, outbound));
+    }
+
+    private static Target loadedAt(ServerLevel level, BlockPos pos, Direction face) {
+        if (level == null || pos == null || face == null) {
+            return null;
+        }
+        LevelChunk chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+        if (chunk == null) {
+            return null;
+        }
+        BlockState state = chunk.getBlockState(pos);
+        BlockEntity be = chunk.getBlockEntities().get(pos);
+        if (be != null && be.isRemoved()) {
+            return null;
+        }
+        if (state.hasBlockEntity() && be == null) {
+            return null;
+        }
+        return new Target(level, pos, state, be, face);
     }
 
     private static Target resolve(BlockEntity host, Direction outbound) {
@@ -130,25 +236,11 @@ public final class ExtenderTargetResolver {
             return null;
         }
 
-        BlockPos targetPos = hostPos.relative(outbound);
-        LevelChunk targetChunk = level.getChunkSource().getChunkNow(targetPos.getX() >> 4, targetPos.getZ() >> 4);
-        if (targetChunk == null) {
+        Target target = loadedAt(level, hostPos.relative(outbound), outbound.getOpposite());
+        if (target == null || isExtender(target.blockEntity())) {
             return null;
         }
-
-        BlockState state = targetChunk.getBlockState(targetPos);
-        BlockEntity targetBe = targetChunk.getBlockEntities().get(targetPos);
-        if (targetBe != null && targetBe.isRemoved()) {
-            return null;
-        }
-        if (state.hasBlockEntity() && targetBe == null) {
-            return null;
-        }
-        if (isExtender(targetBe)) {
-            return null;
-        }
-
-        return new Target(level, targetPos, state, targetBe, outbound.getOpposite());
+        return target;
     }
 
     private static boolean isExtender(BlockEntity blockEntity) {

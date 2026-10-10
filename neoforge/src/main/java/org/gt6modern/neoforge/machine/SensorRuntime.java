@@ -5,9 +5,8 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
@@ -191,17 +190,23 @@ final class SensorRuntime {
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.LUMINOMETER) {
-            SensorReading reading = new SensorReading(level.getMaxLocalRawBrightness(pos.relative(connectionSide)), 15L);
+            if (!(level instanceof ServerLevel serverLevel) || connectionSide == null) return false;
+            ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(
+                serverLevel, pos.relative(connectionSide), connectionSide.getOpposite());
+            if (target == null) return false;
+            SensorReading reading = new SensorReading(
+                target.level().getMaxLocalRawBrightness(target.pos()), 15L);
             lastReading = reading;
             sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
         }
         if (kind == SensorMeasurementKind.THERMOMETER) {
-            BlockPos target = pos.relative(connectionSide);
-            if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return false;
-            var targetChunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
-            if (targetChunk == null) return false;
-            SensorReading reading = SensorEnvironmentMeasurements.temperature(serverLevel, target, targetChunk);
+            if (!(level instanceof ServerLevel serverLevel) || connectionSide == null) return false;
+            ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(
+                serverLevel, pos.relative(connectionSide), connectionSide.getOpposite());
+            if (target == null) return false;
+            SensorReading reading = SensorEnvironmentMeasurements.temperature(
+                target.level(), target.pos(), target.state(), target.blockEntity());
             lastReading = reading;
             sampledThisTick = true;
             return state.tick(reading.value(), reading.max());
@@ -290,18 +295,25 @@ final class SensorRuntime {
     }
 
     private SensorReading measureContainer(Level level, BlockPos neighborPos, Direction from) {
-        if (!(level instanceof net.minecraft.server.level.ServerLevel serverLevel)) return SensorReading.ZERO;
-        net.minecraft.world.level.chunk.LevelChunk chunk = serverLevel.getChunkSource()
-            .getChunkNow(neighborPos.getX() >> 4, neighborPos.getZ() >> 4);
-        if (chunk == null) return SensorReading.ZERO;
-        BlockState state = chunk.getBlockState(neighborPos);
-        net.minecraft.world.level.block.entity.BlockEntity be = chunk.getBlockEntities().get(neighborPos);
+        if (!(level instanceof ServerLevel serverLevel)) return SensorReading.ZERO;
+        ExtenderTargetResolver.Target target = ExtenderTargetResolver.sensorTarget(serverLevel, neighborPos, from);
+        if (target == null) return SensorReading.ZERO;
+        if (target.blockEntity() == null && target.state().hasBlockEntity()) return SensorReading.ZERO;
         IItemHandler items = null;
         IFluidHandler fluids = null;
         if (kind.isItemFamily()) {
-            items = serverLevel.getCapability(Capabilities.ItemHandler.BLOCK, neighborPos, state, be, from);
+            // Same-position target: direct/self target keeps the original supplied-context capability
+            // contract. The transparent terminal path uses the existing loaded-endpoint rules for
+            // item pipes and chest partner loading.
+            if (target.pos().equals(neighborPos)) {
+                items = target.level().getCapability(
+                        net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                        target.pos(), target.state(), target.blockEntity(), target.face());
+            } else {
+                items = ExtenderTargetResolver.items(target);
+            }
         } else {
-            fluids = serverLevel.getCapability(Capabilities.FluidHandler.BLOCK, neighborPos, state, be, from);
+            fluids = ExtenderTargetResolver.fluids(target);
         }
         return SensorContainerMeasurements.measure(kind, items, fluids);
     }

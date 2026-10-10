@@ -12,8 +12,6 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.chunk.LevelChunk;
-import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
@@ -36,16 +34,33 @@ final class SensorWeightMeasurements {
             return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
         }
 
-        BlockPos target = sensorPos.relative(inputSide);
-        LevelChunk chunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
-        if (chunk == null) {
+        Direction from = inputSide.getOpposite();
+        ExtenderTargetResolver.Target target =
+                ExtenderTargetResolver.sensorTarget(serverLevel, sensorPos.relative(inputSide), from);
+        if (target == null) {
             return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
         }
 
-        BlockEntity be = chunk.getBlockEntities().get(target);
-        Direction from = inputSide.getOpposite();
-        return measureSource(kind, be, from,
-                () -> serverLevel.getCapability(Capabilities.ItemHandler.BLOCK, target, chunk.getBlockState(target), be, from));
+        if (target.blockEntity() instanceof MachineBlockEntity relay
+                && relay.extender() != null) {
+            ExtenderTargetResolver.Target terminal =
+                    ExtenderTargetResolver.inventoryTarget(relay, target.face());
+            if (terminal == null || terminal.blockEntity() == null) {
+                return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+            }
+            BlockEntity terminalBe = terminal.blockEntity();
+            if (terminalBe instanceof RandomizableContainer randomizable && randomizable.getLootTable() != null) {
+                return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+            }
+            IItemHandler facade = relay.itemHandler(target.face());
+            if (facade == null) {
+                return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+            }
+            return measureInventorySource(kind, terminalBe, terminal.face(), () -> facade);
+        }
+
+        return measureSource(kind, target.blockEntity(), target.face(),
+                () -> ExtenderTargetResolver.items(target));
     }
 
     static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity be, Direction from,
@@ -63,6 +78,22 @@ final class SensorWeightMeasurements {
 
         if (be instanceof ToolSmelteryBlockEntity smeltery) {
             return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, smeltery.contentsWeightKg());
+        }
+
+        return measureInventorySource(kind, be, from, capability);
+    }
+
+    static SensorReading measureInventorySource(SensorMeasurementKind kind, BlockEntity be, Direction from,
+            Supplier<IItemHandler> capability) {
+        if (!kind.isWeightFamily()) {
+            throw new IllegalArgumentException("not a weight family: " + kind);
+        }
+        if (be == null || be.isRemoved() || from == null) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
+        if (be instanceof RandomizableContainer randomizable && randomizable.getLootTable() != null) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
         }
 
         if (be instanceof WorldlyContainer sided) {
