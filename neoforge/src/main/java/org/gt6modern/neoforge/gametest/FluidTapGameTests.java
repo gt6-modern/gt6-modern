@@ -39,6 +39,8 @@ public final class FluidTapGameTests {
         ResourceLocation.parse("gt6modern:machine/placeable/32728");
     private static final ResourceLocation MEASURING_POT =
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32738");
+    private static final ResourceLocation INFINITY_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32067");
     private static final ResourceLocation ENDER_GARBAGE_BIN =
         ResourceLocation.parse("gt6modern:machine/storage_item/32709");
     private static final BlockPos SOURCE = new BlockPos(2, 2, 3);
@@ -174,7 +176,7 @@ public final class FluidTapGameTests {
 
     @GameTest(template = TEMPLATE)
     public void registeredFiltersRejectGasAndAcidAcceptMagicAndVoidBeforeFiltering(GameTestHelper helper) {
-        setupSourceAndTap(helper, Direction.WEST);
+        setupSourceAndTap(helper, Direction.WEST, INFINITY_DRUM);
         IFluidHandler source = source(helper);
 
         reset(source, fluid("gt6modern:cryotheum", 1_000));
@@ -245,7 +247,11 @@ public final class FluidTapGameTests {
     }
 
     private static void setupSourceAndTap(GameTestHelper helper, Direction facing) {
-        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(MEASURING_POT).get().defaultBlockState());
+        setupSourceAndTap(helper, facing, MEASURING_POT);
+    }
+
+    private static void setupSourceAndTap(GameTestHelper helper, Direction facing, ResourceLocation sourceId) {
+        helper.setBlock(SOURCE, Gt6Blocks.machineBlocks().get(sourceId).get().defaultBlockState());
         helper.setBlock(TAP, tapState(facing));
     }
 

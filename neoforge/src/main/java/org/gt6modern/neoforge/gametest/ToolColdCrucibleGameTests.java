@@ -11,6 +11,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -27,6 +28,9 @@ public final class ToolColdCrucibleGameTests {
         BlockPos pos = new BlockPos(3, 1, 3);
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/1000")).get().defaultBlockState());
+        // Local solid roof two blocks up: keeps the mouth (above 1) open for capture
+        // but blocks sky-visible rain leaking in from other tests.
+        helper.setBlock(pos.above(2), Blocks.STONE);
         BlockPos absolute = helper.absolutePos(pos);
         var player = helper.makeMockServerPlayerInLevel();
         player.setPos(absolute.getX() + .5, absolute.getY() + 1, absolute.getZ() + .5);

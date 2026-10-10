@@ -463,7 +463,8 @@ class GeneratedStarterResourcesTest {
             assertNotNull(loadJson("/assets/gt6modern/models/item/" + block.registryPath() + ".json"));
             JsonObject blockstate = loadJson("/assets/gt6modern/blockstates/" + block.registryPath() + ".json");
             if (java.util.Set.of(
-                    "asphalt", "glass", "glass_glow", "grass",
+                    "asphalt", "cfoam", "concrete", "concrete_reinforced",
+                    "glass", "glass_glow", "grass",
                     "asphalt_slab", "glass_slab", "glass_glow_slab", "cfoam_slab",
                     "concrete_slab", "concrete_reinforced_slab"
                 ).contains(block.registryPath())) {

@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -57,6 +59,14 @@ class WorldBlockTextureCatalogTest {
             "asphalt",
             "/assets/gt6modern/textures/block/legacy/standalone/iconsets/asphalt.png"
         );
+        assertLegacyTexture(
+            "concrete",
+            "/assets/gt6modern/textures/block/legacy/standalone/iconsets/concrete.png"
+        );
+        assertLegacyTexture(
+            "concrete_reinforced",
+            "/assets/gt6modern/textures/block/legacy/standalone/iconsets/concrete_reinforced.png"
+        );
         for (String block : new String[] {
             "cfoam_fresh", "concrete", "concrete_reinforced",
             "sand_magnetite", "sand_basaltic_mineral", "sand_granitic_mineral",
@@ -68,20 +78,41 @@ class WorldBlockTextureCatalogTest {
 
     @Test
     void coveredBlockModelsUseTheImportedTexture() throws IOException {
-        String asphaltState = new String(classpathResource(
-            "/assets/gt6modern/blockstates/asphalt.json"
-        ), StandardCharsets.UTF_8);
-        for (int variant = 0; variant < 16; variant++) {
-            assertTrue(asphaltState.contains("gt6modern:block/asphalt_variant_" + variant));
-            String asphaltModel = new String(classpathResource(
-                "/assets/gt6modern/models/block/asphalt_variant_" + variant + ".json"
-            ), StandardCharsets.UTF_8);
-            assertTrue(asphaltModel.contains("gt6modern:block/legacy/standalone/iconsets/asphalt"));
-            assertFalse(asphaltModel.contains("minecraft:block/stone"));
+        for (String block : new String[] {"asphalt", "concrete", "concrete_reinforced"}) {
+            JsonObject blockstate = JsonParser.parseString(new String(classpathResource(
+                "/assets/gt6modern/blockstates/" + block + ".json"
+            ), StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonObject variants = blockstate.getAsJsonObject("variants");
+            assertNotNull(variants, "missing variants for " + block);
+            assertEquals(16, variants.size(),
+                "expected 16 color variants for " + block);
+            for (int variant = 0; variant < 16; variant++) {
+                String key = "color=" + variant;
+                assertTrue(variants.has(key), "missing variant " + key + " for " + block);
+                assertEquals(
+                    "gt6modern:block/" + block + "_variant_" + variant,
+                    variants.getAsJsonObject(key).get("model").getAsString(),
+                    "unexpected model for " + key + " of " + block
+                );
+                JsonObject model = JsonParser.parseString(new String(classpathResource(
+                    "/assets/gt6modern/models/block/" + block + "_variant_" + variant + ".json"
+                ), StandardCharsets.UTF_8)).getAsJsonObject();
+                assertEquals(
+                    "gt6modern:block/legacy/standalone/iconsets/" + block,
+                    model.getAsJsonObject("textures").get("all").getAsString(),
+                    "unexpected all-texture for " + block + "_variant_" + variant
+                );
+                assertFalse(
+                    new String(classpathResource(
+                        "/assets/gt6modern/models/block/" + block + "_variant_" + variant + ".json"
+                    ), StandardCharsets.UTF_8).contains("minecraft:block/stone"),
+                    "vanilla placeholder survived for " + block + "_variant_" + variant
+                );
+            }
         }
 
         for (String block : new String[] {
-            "cfoam_fresh", "concrete", "concrete_reinforced",
+            "cfoam_fresh",
             "sand_magnetite", "sand_basaltic_mineral", "sand_granitic_mineral",
             "rail_booster_adamantium", "rail_booster_tungstencarbide",
             "rail_detector_bronze", "rail_detector_tungstensteel"

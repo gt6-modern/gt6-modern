@@ -35,6 +35,8 @@ public final class FluidFunnelGameTests {
         ResourceLocation.parse("gt6modern:machine/fluid_tank/32738");
     private static final ResourceLocation CERAMIC =
         ResourceLocation.parse("gt6modern:machine/placeable/32723");
+    private static final ResourceLocation INFINITY_DRUM =
+        ResourceLocation.parse("gt6modern:machine/fluid_tank/32067");
     private static final ResourceLocation STAINLESS =
         ResourceLocation.parse("gt6modern:machine/placeable/32725");
     private static final BlockPos POT_POS = new BlockPos(3, 1, 3);
@@ -72,7 +74,7 @@ public final class FluidFunnelGameTests {
 
     @GameTest(template = TEMPLATE)
     public void registeredPhaseAndAcidFiltersRunBeforeHostMutation(GameTestHelper helper) {
-        setup(helper, CERAMIC);
+        setup(helper, CERAMIC, INFINITY_DRUM);
         IFluidHandler pot = top(helper);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
@@ -144,7 +146,11 @@ public final class FluidFunnelGameTests {
     }
 
     private static void setup(GameTestHelper helper, ResourceLocation funnelId) {
-        setupPot(helper);
+        setup(helper, funnelId, POT);
+    }
+
+    private static void setup(GameTestHelper helper, ResourceLocation funnelId, ResourceLocation potId) {
+        helper.setBlock(POT_POS, Gt6Blocks.machineBlocks().get(potId).get().defaultBlockState());
         helper.setBlock(FUNNEL_POS, Gt6Blocks.machineBlocks().get(funnelId).get()
             .defaultBlockState().setValue(FluidFunnelBlock.FACING, Direction.DOWN));
     }

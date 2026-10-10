@@ -227,18 +227,24 @@ public final class ToolSmelteryContainerWorldGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 30)
     public void quietThermalTickHasNoDamageFireOrBlockMutation(GameTestHelper helper) {
         var smeltery = place(helper);
+        // Local solid shelter two blocks above the crucible: blocks shared rain sky access
+        // while leaving the crucible mouth at RELATIVE.above() open.
+        helper.setBlock(RELATIVE.above(2), Blocks.STONE);
         restore(smeltery, "gt6modern:copper", U, 1400, 1400, false);
         var zombie = helper.spawn(EntityType.ZOMBIE, RELATIVE.east());
         zombie.setNoAi(true);
         float before = zombie.getHealth();
         ToolSmelteryBlockEntity.serverTick(helper.getLevel(), smeltery.getBlockPos(), smeltery.getBlockState(), smeltery);
-        require(zombie.getHealth() == before && helper.getLevel().getBlockState(smeltery.getBlockPos()).is(
+        require(zombie.getHealth() == before,
+            "event-free tick damaged an entity; before=" + before + ", after=" + zombie.getHealth());
+        require(helper.getLevel().getBlockState(smeltery.getBlockPos()).is(
                 Gt6Blocks.machineBlocks().get(CRUCIBLE).get()),
-            "event-free tick damaged an entity or replaced the crucible");
+            "event-free tick replaced the crucible block; actual="
+                + helper.getLevel().getBlockState(smeltery.getBlockPos()));
         boolean fire = BlockPos.betweenClosedStream(smeltery.getBlockPos().offset(-3, -1, -3),
                 smeltery.getBlockPos().offset(3, 4, 3))
             .anyMatch(pos -> helper.getLevel().getBlockState(pos).is(Blocks.FIRE));
-        require(!fire, "event-free tick created fire");
+        require(!fire, "event-free tick created fire within the crucible scan volume");
         helper.succeed();
     }
 

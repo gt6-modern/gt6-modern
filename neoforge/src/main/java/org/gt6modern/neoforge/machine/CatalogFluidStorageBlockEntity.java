@@ -16,7 +16,7 @@ import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
 /** Material-aware storage backed by the pure-core bounded container state. */
-public final class CatalogFluidStorageBlockEntity extends BlockEntity implements FluidTapFillableHost, FluidFunnelHost, FluidTapHost {
+public final class CatalogFluidStorageBlockEntity extends BlockEntity implements FluidTapFillableHost, FluidFunnelHost, FluidTapHost, FluidNozzleHost {
     private final CatalogFluidStorageTank tank;
     private final org.gt6modern.core.machine.BarrelOperatingState operating;
     private final IFluidHandler exposedTank;
@@ -88,6 +88,9 @@ public final class CatalogFluidStorageBlockEntity extends BlockEntity implements
     }
     @Override public FluidTapTransactionalSource openFluidTapSource(Direction side) {
         return side == null ? null : attachments.tap();
+    }
+    @Override public FluidTapTransactionalSource openFluidNozzleSource(Direction side) {
+        return openFluidTapSource(side);
     }
     public void writeToItem(ItemStack stack) {
         CatalogFluidStorageItemHandler.write(stack, tank, operating);

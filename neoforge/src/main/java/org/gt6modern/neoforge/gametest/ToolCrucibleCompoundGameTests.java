@@ -10,6 +10,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -29,6 +30,9 @@ public final class ToolCrucibleCompoundGameTests {
     private static void compound(GameTestHelper helper, int legacyId, String material) {
         BlockPos relative = new BlockPos(3, 1, 3);
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/1000")));
+        // Local solid roof two blocks up: keeps the mouth (above 1) open for capture
+        // but blocks sky-visible rain leaking in from other tests.
+        helper.setBlock(relative.above(2), Blocks.STONE);
         BlockPos pos = helper.absolutePos(relative);
         var id = ResourceLocation.parse("gt6modern:standalone_multi_item_random_tools_" + legacyId);
         ItemStack input = new ItemStack(BuiltInRegistries.ITEM.get(id), 36);
@@ -46,7 +50,10 @@ public final class ToolCrucibleCompoundGameTests {
             if (entity.isAlive() || saved.contains("pending_input") || contents.size() != 1
                 || !contents.getCompound(0).getString("material").equals("gt6modern:" + material)
                 || contents.getCompound(0).getLong("amount") != 2_594_592_000L) {
-                throw new GameTestAssertException("actual Compound36 did not become precisely its source four material units");
+                throw new GameTestAssertException("actual Compound36 material=" + material
+                    + " expected=gt6modern:" + material + " entityAlive=" + entity.isAlive()
+                    + " pending_input=" + saved.get("pending_input")
+                    + " contents=" + contents);
             }
         }).thenSucceed();
     }
