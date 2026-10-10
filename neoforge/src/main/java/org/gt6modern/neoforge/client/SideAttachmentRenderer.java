@@ -149,6 +149,10 @@ public final class SideAttachmentRenderer<T extends BlockEntity>
             );
             return;
         }
+        if (org.gt6modern.core.attachment.AttachmentId.gt6Modern("cover_scale_progress").equals(visual.id())) {
+            renderLayer(poseStack, buffers, texture("progressredstone/circuit"), 1, packedLight, packedOverlay);
+            return;
+        }
         SelectorCoverTexture.Plan plan = SelectorCoverTexture.plan(visual);
         if (plan == null) {
             return;

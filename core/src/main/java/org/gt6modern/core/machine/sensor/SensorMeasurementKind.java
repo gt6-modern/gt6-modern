@@ -58,7 +58,9 @@ public enum SensorMeasurementKind {
     PLAYER_COUNTER("MultiTileEntityPlayerCounter", 1L),
     TPS_METER("MultiTileEntityTPSmeter", 1L),
     LUMINOMETER("MultiTileEntityLuminometer", 1L),
-    THERMOMETER("MultiTileEntityThermometer", 1L);
+    THERMOMETER("MultiTileEntityThermometer", 1L),
+    ELECTROMETER("MultiTileEntityElectrometer", 1L),
+    LASEROMETER("MultiTileEntityLaserometer", 1L);
 
     /** Fixed legacy chronometer max, from the pinned source. */
     public static final long CHRONOMETER_MAX = 1440L;
@@ -104,6 +106,15 @@ public enum SensorMeasurementKind {
     public boolean isContainerFamily() {
         return this == ITEMOMETER || this == STACKOMETER || this == FLUIDOMETER
             || this == BUCKETOMETER || this == KILO_BUCKETOMETER;
+    }
+
+    /**
+     * True only for the two transport-flow families added in B04 phase 1:
+     * {@link #ELECTROMETER} (EU) and {@link #LASEROMETER} (LU). These are
+     * post-tick flows only and are never container-backed.
+     */
+    public boolean isTransportFlowFamily() {
+        return this == ELECTROMETER || this == LASEROMETER;
     }
 
     /**

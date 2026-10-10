@@ -54,7 +54,7 @@ public final class SensorPostTickEvents {
      * global traversal.
      */
     static void register(MachineBlockEntity host) {
-        if (host == null || !host.sensorIsTpsMeter()) return;
+        if (host == null || !host.sensorIsPostTickMeasurement()) return;
         if (!(host.getLevel() instanceof ServerLevel level)) return;
         MinecraftServer server = level.getServer();
         if (server == null) return;
@@ -79,7 +79,9 @@ public final class SensorPostTickEvents {
                 changed = true;
                 continue;
             }
-            if (server.getTickCount() % 20 == 0) {
+            if (host.sensorIsTransportFlowMeter()) {
+                host.commitSensorTransportPost();
+            } else if (server.getTickCount() % 20 == 0) {
                 host.commitSensorTpsPost();
             }
         }

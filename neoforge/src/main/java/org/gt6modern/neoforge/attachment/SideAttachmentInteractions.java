@@ -74,6 +74,55 @@ public final class SideAttachmentInteractions {
         );
 
         if (installed != null) {
+            if (blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine
+                    && machine.massStorage() != null
+                    && CoverControllerBehavior.ID.equals(installed.id())) {
+                if (stack.isEmpty()
+                        || org.gt6modern.neoforge.machine.MassStorageToolInteractions.supportsT1(stack)) {
+                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                }
+                if (level.isClientSide()) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                if (!org.gt6modern.neoforge.machine.MassStorageToolInteractions.canUseControllerCover(machine, player)) {
+                    return ItemInteractionResult.FAIL;
+                }
+                Direction target = org.gt6modern.neoforge.machine.SensorPanelInteractions.wrenchTarget(
+                        direction,
+                        hit.getLocation().x - pos.getX(),
+                        hit.getLocation().y - pos.getY(),
+                        hit.getLocation().z - pos.getZ());
+                if (target == null || target == direction) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                AttachmentSide targetSide = AttachmentDirections.attachmentSide(target);
+                SideAttachment targetCover = component.attachment(targetSide).orElse(null);
+                if (targetCover == null || !ItemFilterCoverBehavior.ID.equals(targetCover.id())) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                if (Gt6Attachments.ITEM_FILTER.filterId(targetCover).isPresent()) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                var result = component.interact(
+                        targetSide,
+                        AttachmentInteraction.configure(
+                                AttachmentResourceIds.item(stack),
+                                cell.u(),
+                                cell.v(),
+                                player.isShiftKeyDown()));
+                if (!result.handled()) {
+                    return ItemInteractionResult.FAIL;
+                }
+                message(player, "message.gt6modern.cover.item_filter.configured", stack.getHoverName());
+                level.playSound(
+                        null,
+                        pos,
+                        net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(),
+                        net.minecraft.sounds.SoundSource.BLOCKS,
+                        1.0F,
+                        1.0F);
+                return ItemInteractionResult.SUCCESS;
+            }
             return interactWithInstalled(
                 stack,
                 level,
@@ -498,6 +547,12 @@ public final class SideAttachmentInteractions {
             return InteractionResult.SUCCESS;
         }
 
+        if (level.getBlockEntity(pos) instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine
+                && machine.massStorage() != null
+                && org.gt6modern.core.attachment.covers.CoverControllerBehavior.ID.equals(installed.id())) {
+            return InteractionResult.SUCCESS;
+        }
+
         AttachmentFaceCoordinates.Cell cell = AttachmentFaceCoordinates.fromHit(
             direction,
             pos,
@@ -603,8 +658,16 @@ public final class SideAttachmentInteractions {
         SideAttachment attachment = host.attachments()
             .attachment(AttachmentDirections.attachmentSide(coverSide))
             .orElse(null);
-        return attachment != null && RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
-            ? Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment)
+        if (attachment == null) {
+            return 0;
+        }
+        if (RedstoneEmitterCoverBehavior.ID.equals(attachment.id())) {
+            return Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment);
+        }
+        AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        return behavior instanceof CatalogAttachmentBehavior catalog
+                && catalog.isProgressScale()
+            ? catalog.progressScaleWeakSignal(attachment)
             : 0;
     }
 
@@ -620,8 +683,16 @@ public final class SideAttachmentInteractions {
         SideAttachment attachment = host.attachments()
             .attachment(AttachmentDirections.attachmentSide(coverSide))
             .orElse(null);
-        return attachment != null && RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
-            ? Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment)
+        if (attachment == null) {
+            return 0;
+        }
+        if (RedstoneEmitterCoverBehavior.ID.equals(attachment.id())) {
+            return Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment);
+        }
+        AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        return behavior instanceof CatalogAttachmentBehavior catalog
+                && catalog.isProgressScale()
+            ? catalog.progressScaleStrongSignal(attachment)
             : 0;
     }
 
@@ -659,11 +730,17 @@ public final class SideAttachmentInteractions {
     }
 
     private static boolean compatibleHost(AttachmentId id, BlockEntity blockEntity) {
-        if (!(blockEntity instanceof SideAttachmentHost host)) return false;
+        if (!(blockEntity instanceof SideAttachmentHost host)) {
+            return false;
+        }
         return Gt6Attachments.CATALOG.get(id)
             .map(definition -> host.supportsAttachment(definition.hostRequirement())
                 && (!"CoverControllerRedstone".equals(definition.legacyClass())
-                    || host.supportsMachineControl()))
+                    || host.supportsMachineControl())
+                && (definition.hostRequirement() != AttachmentHostRequirement.RUNNING_STATE
+                    || !(blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine)
+                    || machine.massStorage() == null
+                    || "CoverControllerCovers".equals(definition.legacyClass())))
             .orElse(false);
     }
 

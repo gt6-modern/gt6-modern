@@ -17,7 +17,11 @@ import net.minecraft.world.phys.Vec3;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentInteractionResult;
 import org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior;
+import org.gt6modern.core.attachment.covers.ResourceFilterCoverBehavior;
+import org.gt6modern.core.attachment.covers.ResourceFilterMode;
+import org.gt6modern.core.attachment.covers.ShutterMode;
 import org.gt6modern.core.machine.storage.MassStorageState;
+import org.gt6modern.core.machine.storage.MassStorageCoverToolRouting;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.AttachmentFaceCoordinates;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
@@ -42,6 +46,18 @@ public final class MassStorageToolInteractions {
         return resolveAction(stack).isPresent();
     }
 
+    /**
+     * Returns whether {@code player} may use an ordinary controller cover on {@code machine}.
+     * Requires a mass storage, storage-use permission, and an active removal object that has not
+     * been consumed; does not consider tool busy state and has no side effects.
+     */
+    public static boolean canUseControllerCover(MachineBlockEntity machine, Player player) {
+        return machine.massStorage() != null
+                && machine.canUseStorage(player)
+                && machine.massStorageRemoval() != null
+                && !machine.massStorageRemoval().removed();
+    }
+
     public static ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit) {
         // 1. Live hand stack must be a single-role T1 tool.
@@ -60,10 +76,34 @@ public final class MassStorageToolInteractions {
         Direction clicked = hit.getDirection();
         var attachmentSide = AttachmentDirections.attachmentSide(clicked);
         var existingCover = machine.attachments().attachment(attachmentSide).orElse(null);
-        MassStorageCoverToolRouting.Route coverRoute = MassStorageCoverToolRouting.route(
-            existingCover == null ? null : existingCover.id(), tool);
-        if (coverRoute == MassStorageCoverToolRouting.Route.BLOCKED) {
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        MassStorageCoverToolRouting.Route coverRoute;
+        Direction effectiveHostSide = clicked;
+        if (existingCover != null
+            && org.gt6modern.core.attachment.covers.CoverControllerBehavior.ID.equals(existingCover.id())) {
+            Vec3 raw = hit.getLocation();
+            Direction selected = SensorPanelInteractions.wrenchTarget(clicked,
+                raw.x - pos.getX(), raw.y - pos.getY(), raw.z - pos.getZ());
+            if (selected == null) {
+                return ItemInteractionResult.SUCCESS;
+            }
+            var selectedSide = AttachmentDirections.attachmentSide(selected);
+            var selectedCover = machine.attachments().attachment(selectedSide).orElse(null);
+            MassStorageCoverToolRouting.Selection selection = MassStorageCoverToolRouting.controllerRoute(
+                attachmentSide, attachmentSide, selectedSide,
+                selectedCover == null ? null : selectedCover.id(), tool);
+            if (selection.route() == MassStorageCoverToolRouting.Route.BLOCKED) {
+                return ItemInteractionResult.SUCCESS;
+            }
+            attachmentSide = selection.coverSide();
+            effectiveHostSide = AttachmentDirections.direction(selection.hostSide());
+            existingCover = machine.attachments().attachment(attachmentSide).orElse(null);
+            coverRoute = selection.route();
+        } else {
+            coverRoute = MassStorageCoverToolRouting.route(
+                existingCover == null ? null : existingCover.id(), tool);
+            if (coverRoute == MassStorageCoverToolRouting.Route.BLOCKED) {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
         }
         if (coverRoute != MassStorageCoverToolRouting.Route.HOST) {
             boolean emitterServerSide = !level.isClientSide;
@@ -75,8 +115,22 @@ public final class MassStorageToolInteractions {
                 || machine.massStorageRemoval().removed()) {
                 return ItemInteractionResult.FAIL;
             }
-            String emitterTool = coverRoute == MassStorageCoverToolRouting.Route.EMITTER_CUTTER ? CUTTER : MAGNIFYINGGLASS;
-            long emitterWork = coverRoute == MassStorageCoverToolRouting.Route.EMITTER_CUTTER ? 1000L : 1L;
+            String emitterTool;
+            switch (coverRoute) {
+                case EMITTER_CUTTER, PROGRESS_CUTTER -> emitterTool = CUTTER;
+                case EMITTER_MAGNIFIER, PROGRESS_MAGNIFIER -> emitterTool = MAGNIFYINGGLASS;
+                case PROGRESS_SCREWDRIVER, CONTROLLER_SCREWDRIVER -> emitterTool = SCREWDRIVER;
+                case CONTROLLER_MAGNIFIER -> emitterTool = MAGNIFYINGGLASS;
+                case ITEM_FILTER_SCREWDRIVER -> emitterTool = SCREWDRIVER;
+                case ITEM_FILTER_SOFTHAMMER -> emitterTool = SOFTHAMMER;
+                case ITEM_FILTER_MAGNIFIER -> emitterTool = MAGNIFYINGGLASS;
+                case SHUTTER_SCREWDRIVER -> emitterTool = SCREWDRIVER;
+                case SHUTTER_MAGNIFIER -> emitterTool = MAGNIFYINGGLASS;
+                default -> {
+                    return ItemInteractionResult.FAIL;
+                }
+            }
+            long emitterWork = coverRoute.workCost();
             boolean emitterCreative = player.isCreative();
             var emitterPrepared = Optional.<org.gt6modern.core.machine.tool.ToolItemState>empty();
             if (!emitterCreative) {
@@ -86,30 +140,170 @@ public final class MassStorageToolInteractions {
                 }
             }
             AttachmentFaceCoordinates.Cell cell = AttachmentFaceCoordinates.fromHit(clicked, pos, hit);
-            if (coverRoute == MassStorageCoverToolRouting.Route.EMITTER_CUTTER) {
-                AttachmentInteractionResult result = machine.attachments().interact(
-                    attachmentSide,
-                    AttachmentInteraction.tool(
-                        RedstoneEmitterCoverBehavior.CUTTER_TOOL,
-                        cell.u(),
-                        cell.v(),
-                        player.isShiftKeyDown())
-                );
-                if (result.handled()) {
-                    boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(result.attachment());
-                    player.displayClientMessage(Component.translatable(strong
-                        ? "message.gt6modern.cover.redstone_emitter.output_strong"
-                        : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+            switch (coverRoute) {
+                case EMITTER_CUTTER -> {
+                    AttachmentInteractionResult result = machine.attachments().interact(
+                        attachmentSide,
+                        AttachmentInteraction.tool(
+                            RedstoneEmitterCoverBehavior.CUTTER_TOOL,
+                            cell.u(),
+                            cell.v(),
+                            player.isShiftKeyDown())
+                    );
+                    if (result.handled()) {
+                        boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(result.attachment());
+                        player.displayClientMessage(Component.translatable(strong
+                            ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                            : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                    }
                 }
-            } else {
-                if (existingCover != null) {
-                    boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(existingCover);
-                    player.displayClientMessage(Component.translatable(strong
-                        ? "message.gt6modern.cover.redstone_emitter.output_strong"
-                        : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                case EMITTER_MAGNIFIER -> {
+                    if (existingCover != null) {
+                        boolean strong = Gt6Attachments.REDSTONE_EMITTER.strong(existingCover);
+                        player.displayClientMessage(Component.translatable(strong
+                            ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                            : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                    }
+                }
+                case PROGRESS_CUTTER, PROGRESS_SCREWDRIVER -> {
+                    boolean cutter = coverRoute == MassStorageCoverToolRouting.Route.PROGRESS_CUTTER;
+                    org.gt6modern.core.registry.NamespacedId toolId = cutter
+                        ? new org.gt6modern.core.registry.NamespacedId("gt6modern", "cutter")
+                        : new org.gt6modern.core.registry.NamespacedId("gt6modern", "screwdriver");
+                    AttachmentInteractionResult result = machine.attachments().interact(
+                        attachmentSide,
+                        AttachmentInteraction.tool(
+                            toolId,
+                            cell.u(),
+                            cell.v(),
+                            player.isShiftKeyDown())
+                    );
+                    if (result.handled()) {
+                        if (cutter) {
+                            boolean strong = ((org.gt6modern.core.attachment.CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(result.attachment().id())).strong(result.attachment());
+                            player.displayClientMessage(Component.translatable(strong
+                                ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                                : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                        } else {
+                            boolean inverted = ((org.gt6modern.core.attachment.CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(result.attachment().id())).inverted(result.attachment());
+                            player.displayClientMessage(Component.translatable(inverted
+                                ? "message.gt6modern.cover.progress_scale.scales_down"
+                                : "message.gt6modern.cover.progress_scale.scales_up"), true);
+                        }
+                    }
+                    if (!result.handled()) {
+                        return ItemInteractionResult.FAIL;
+                    }
+                }
+                case CONTROLLER_SCREWDRIVER -> {
+                    AttachmentInteractionResult result = machine.attachments().interact(
+                        attachmentSide,
+                        AttachmentInteraction.use(cell.u(), cell.v(), player.isShiftKeyDown()));
+                    if (!result.handled()) {
+                        return ItemInteractionResult.FAIL;
+                    }
+                    machine.attachments().refreshHostState(s -> {
+                        Direction d = AttachmentDirections.direction(s);
+                        return level.getSignal(pos.relative(d), d);
+                    });
+                    boolean on = org.gt6modern.neoforge.attachment.Gt6Attachments.COVER_CONTROLLER
+                        .mode(result.attachment()) == org.gt6modern.core.attachment.covers.CoverControllerMode.INPUT_ON;
+                    player.displayClientMessage(Component.translatable(on
+                        ? "message.gt6modern.cover.cover_controller.work_input_on"
+                        : "message.gt6modern.cover.cover_controller.work_input_off"), true);
+                }
+                case CONTROLLER_MAGNIFIER -> {
+                    boolean on = org.gt6modern.neoforge.attachment.Gt6Attachments.COVER_CONTROLLER
+                        .mode(existingCover) == org.gt6modern.core.attachment.covers.CoverControllerMode.INPUT_ON;
+                    player.displayClientMessage(Component.translatable(on
+                        ? "message.gt6modern.cover.cover_controller.work_input_on"
+                        : "message.gt6modern.cover.cover_controller.work_input_off"), true);
+                }
+                case PROGRESS_MAGNIFIER -> {
+                    if (existingCover != null) {
+                        var behavior = Gt6Attachments.REGISTRY.require(existingCover.id());
+                        if (behavior instanceof org.gt6modern.core.attachment.CatalogAttachmentBehavior catalog
+                            && catalog.isProgressScale()) {
+                            boolean strong = catalog.strong(existingCover);
+                            player.displayClientMessage(Component.translatable(strong
+                                ? "message.gt6modern.cover.redstone_emitter.output_strong"
+                                : "message.gt6modern.cover.redstone_emitter.output_weak"), true);
+                            boolean inverted = catalog.inverted(existingCover);
+                            player.displayClientMessage(Component.translatable(inverted
+                                ? "message.gt6modern.cover.progress_scale.scales_down"
+                                : "message.gt6modern.cover.progress_scale.scales_up"), true);
+                        }
+                    }
+                }
+                case ITEM_FILTER_SCREWDRIVER -> {
+                    AttachmentInteractionResult result = machine.attachments().interact(
+                        attachmentSide,
+                        AttachmentInteraction.use(cell.u(), cell.v(), player.isShiftKeyDown()));
+                    if (!result.handled()) {
+                        return ItemInteractionResult.FAIL;
+                    }
+                    boolean whitelist = Gt6Attachments.ITEM_FILTER.mode(result.attachment())
+                        == ResourceFilterMode.WHITELIST;
+                    player.displayClientMessage(Component.translatable(whitelist
+                        ? "message.gt6modern.cover.filter.mode_whitelist"
+                        : "message.gt6modern.cover.filter.mode_blacklist"), true);
+                }
+                case ITEM_FILTER_SOFTHAMMER -> {
+                    AttachmentInteractionResult result = machine.attachments().interact(
+                        attachmentSide,
+                        AttachmentInteraction.tool(
+                            ResourceFilterCoverBehavior.RESET_TOOL,
+                            cell.u(),
+                            cell.v(),
+                            player.isShiftKeyDown())
+                    );
+                    if (!result.handled()) {
+                        return ItemInteractionResult.FAIL;
+                    }
+                    player.displayClientMessage(Component.translatable(
+                        "message.gt6modern.cover.filter.cleared"), true);
+                }
+                case ITEM_FILTER_MAGNIFIER -> {
+                    if (existingCover != null) {
+                        boolean whitelist = Gt6Attachments.ITEM_FILTER.mode(existingCover)
+                            == ResourceFilterMode.WHITELIST;
+                        player.displayClientMessage(Component.translatable(whitelist
+                            ? "message.gt6modern.cover.filter.mode_whitelist"
+                            : "message.gt6modern.cover.filter.mode_blacklist"), false);
+                        java.util.Optional<org.gt6modern.core.registry.NamespacedId> filterId =
+                            Gt6Attachments.ITEM_FILTER.filterId(existingCover);
+                        player.displayClientMessage(Component.translatable(filterId.isPresent()
+                            ? "message.gt6modern.cover.item_filter.target"
+                            : "message.gt6modern.cover.filter.empty",
+                            filterId.map(org.gt6modern.core.registry.NamespacedId::toString).orElse("")), false);
+                    }
+                }
+                case SHUTTER_SCREWDRIVER -> {
+                    AttachmentInteractionResult result = machine.attachments().interact(
+                        attachmentSide,
+                        AttachmentInteraction.use(cell.u(), cell.v(), player.isShiftKeyDown()));
+                    if (!result.handled()) {
+                        return ItemInteractionResult.FAIL;
+                    }
+                    boolean normal = Gt6Attachments.SHUTTER.mode(result.attachment())
+                        == ShutterMode.NORMAL;
+                    player.displayClientMessage(Component.translatable(normal
+                        ? "message.gt6modern.cover.shutter.mode_normal"
+                        : "message.gt6modern.cover.shutter.mode_inverted"), true);
+                }
+                case SHUTTER_MAGNIFIER -> {
+                    if (existingCover != null) {
+                        boolean normal = Gt6Attachments.SHUTTER.mode(existingCover)
+                            == ShutterMode.NORMAL;
+                        player.displayClientMessage(Component.translatable(normal
+                            ? "message.gt6modern.cover.shutter.mode_normal"
+                            : "message.gt6modern.cover.shutter.mode_inverted"), false);
+                    }
+                }
+                default -> {
+                    return ItemInteractionResult.FAIL;
                 }
             }
-            machine.setChanged();
             if (!emitterCreative) {
                 ToolItemStateAdapter.write(live, emitterPrepared.get());
                 player.getInventory().setChanged();
@@ -123,8 +317,8 @@ public final class MassStorageToolInteractions {
         Direction target = null;
         if (tool.equals(WRENCH)) {
             Vec3 raw = hit.getLocation();
-            target = SensorPanelInteractions.wrenchTarget(clicked, raw.x - pos.getX(), raw.y - pos.getY(),
-                raw.z - pos.getZ());
+            target = SensorPanelInteractions.wrenchTarget(effectiveHostSide, raw.x - pos.getX(),
+                raw.y - pos.getY(), raw.z - pos.getZ());
             if (target == null || !target.getAxis().isHorizontal()) {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }

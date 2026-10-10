@@ -132,6 +132,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return switch (requirement) {
             case ITEM -> itemCapable();
             case FLUID -> fluidCapable();
+            case PROGRESS -> massStorage != null;
             default -> SideAttachmentHost.super.supportsAttachment(requirement);
         };
     }
@@ -200,6 +201,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private Direction sensorInput;
     /** B04: compact client-only visual snapshot received from the update tag; never authoritative. */
     private SensorPanelCodec.Visual clientSensorVisual;
+    /** D1: server-side baseline of the last mass storage display captured for change detection. */
+    private MassStorageDisplayState lastMassStorageDisplay;
+    /** D1: client-only projection of the mass storage display received from the update tag. */
+    private MassStorageDisplayState clientMassStorageDisplay;
+    private boolean restoringMassStorageDisplay;
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
@@ -253,10 +259,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (CatalogMassStorageRuntime.handles(entry)) {
             this.massStorage = new CatalogMassStorageRuntime(
                 CatalogMassStorageRuntime.capacityFor(entry),
-                this::setChanged,
+                this::massStorageDisplayChanged,
                 this::massStorageAutomationAllowed,
                 this::massStorageDownwardTarget);
             this.massStorageRemoval = new MassStorageRemoval(massStorage);
+            this.lastMassStorageDisplay = MassStorageDisplayState.capture(massStorage);
         } else {
             this.massStorage = null;
             this.massStorageRemoval = null;
@@ -505,6 +512,24 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: mass storage runtime, or null for every non-mass-storage machine. */
     public CatalogMassStorageRuntime massStorage() {
         return massStorage;
+    }
+
+    /** D1: current mass storage display, client projection when present else a fresh capture. */
+    public MassStorageDisplayState massStorageDisplay() {
+        if (massStorage == null) return null;
+        return clientMassStorageDisplay != null ? clientMassStorageDisplay : MassStorageDisplayState.capture(massStorage);
+    }
+
+    /** D1: mass runtime change callback; marks dirty and syncs display only for mass machines. */
+    public void massStorageDisplayChanged() {
+        setChanged();
+        if (massStorage == null) return;
+        MassStorageDisplayState fresh = MassStorageDisplayState.capture(massStorage);
+        boolean changed = !fresh.equals(lastMassStorageDisplay);
+        lastMassStorageDisplay = fresh;
+        if (!restoringMassStorageDisplay && changed && massStorageAutomationAllowed() && level != null && !level.isClientSide) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
     }
 
     public CatalogEnderGarbageDumpRuntime enderGarbageDump() {
@@ -919,20 +944,56 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return sensor != null && sensor.isTpsMeter();
     }
 
+    /** B04: true when the sensor samples during the shared server-post phase. */
+    boolean sensorIsPostTickMeasurement() {
+        return sensor != null && sensor.isPostTickMeasurement();
+    }
+
+    /** B04: true for transport-flow metres (electrometer / laserometer). */
+    boolean sensorIsTransportFlowMeter() {
+        return sensor != null && sensor.isTransportFlowMeter();
+    }
+
     /**
      * B04: fast, load-safe validity check for the server-post phase. The host
-     * must be a live TPS meter that is not removed, whose chunk has not
-     * unloaded, whose level still belongs to the given server, and whose block
-     * entity at this position is still this instance. Never loads a chunk.
+     * must be a live TPS meter or transport-flow meter that is not removed,
+     * whose chunk has not unloaded, whose level still belongs to the given
+     * server, and whose block entity at this position is still this instance.
+     * Never loads a chunk.
      */
     boolean sensorPostStillValid(net.minecraft.server.MinecraftServer server) {
-        if (!sensorIsTpsMeter()) return false;
+        if (!sensorIsPostTickMeasurement()) return false;
         if (isRemoved() || chunkUnloaded) return false;
         if (!(getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel)) return false;
         if (serverLevel.getServer() != server) return false;
         BlockPos pos = getBlockPos();
         var chunk = serverLevel.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
         return chunk != null && chunk.getBlockEntities().get(pos) == this;
+    }
+
+    /**
+     * B04: transport-flow server-post commit. Sampling happens inside
+     * {@code runtime.commitTransportPost} (which drives helper.measure then
+     * state.tick); the flow runtime's {@code sampledThisTick} flag is not used
+     * here because it is exclusively normal-tick bookkeeping. Mirror the real
+     * TPS Post commit and dirty the host unconditionally. Client payload fires
+     * only on displayed change; neighbour + comparator only on redstone change.
+     */
+    void commitSensorTransportPost() {
+        if (sensor == null || !sensor.isTransportFlowMeter()) return;
+        int previousDisplayed = sensor.state().displayed();
+        boolean redstoneChanged = sensor.commitTransportPost(getLevel(), getBlockPos(), sensorInputFacing());
+        boolean displayedChanged = sensor.state().displayed() != previousDisplayed;
+        setChanged();
+        Level level = getLevel();
+        if (displayedChanged) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        }
+        if (redstoneChanged) {
+            level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+            level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
+        }
     }
 
     /**
@@ -1263,10 +1324,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
                 level.updateNeighbourForOutputSignal(getBlockPos(), getBlockState().getBlock());
             }
-            // B04: the TPS meter registers for the shared server-post phase
-            // after its normal tick; the reading/state commit happens there on
-            // the SERVER_TIME%20 boundary, not in this tick.
-            if (sensor.isTpsMeter()) {
+            // B04: every post-tick-measured sensor registers for the shared
+            // server-post phase after its normal tick. The TPS meter commits
+            // only on the SERVER_TIME%20 boundary; the EU/LU meters commit
+            // every tick. Neither commit happens in this normal tick.
+            if (sensor.isPostTickMeasurement()) {
                 SensorPostTickEvents.register(this);
             }
             return;
@@ -1301,6 +1363,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (massStorage != null) {
             massStorage.tick(observedServerTicks);
+            attachments().refreshProgressScale(
+                massStorage.wholeCount(), massStorage.capacity()
+            );
             return;
         }
 
@@ -1531,6 +1596,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private static final String ATTACHMENT_VISUALS_NBT = "gt6modern_attachment_visuals";
     /** B04: compact client sensor panel payload key. */
     private static final String SENSOR_VISUAL_NBT = "gt6modern_sensor_visual";
+    /** D1: compact client mass storage display key. */
+    private static final String MASS_STORAGE_VISUAL_NBT = "gt6modern_mass_storage_visual";
 
     /** H03 S2 / P12-E02 S2: chunk-sync payload carries the visual state and the cover visuals. */
     @Override
@@ -1546,6 +1613,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         SensorPanelCodec.Visual sensorVisual = sensor == null ? null : sensorPanelVisual();
         if (sensorVisual != null) {
             tag.put(SENSOR_VISUAL_NBT, SensorPanelCodec.saveVisual(sensorVisual));
+        }
+        // D1: pure capture of the mass storage display; never advances the change baseline.
+        if (massStorage != null) {
+            tag.put(MASS_STORAGE_VISUAL_NBT, MassStorageDisplayState.capture(massStorage).save(registries));
         }
         return tag;
     }
@@ -1576,6 +1647,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 clientSensorVisual = SensorPanelCodec.loadVisual(tag.getCompound(SENSOR_VISUAL_NBT));
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Ignoring malformed sensor visual: {}", exception.getMessage());
+            }
+        }
+        // D1: apply the compact client-only mass storage display; never loads runtime state.
+        clientMassStorageDisplay = null;
+        if (massStorage != null && tag.contains(MASS_STORAGE_VISUAL_NBT, Tag.TAG_COMPOUND)) {
+            try {
+                clientMassStorageDisplay = MassStorageDisplayState.load(tag.getCompound(MASS_STORAGE_VISUAL_NBT), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed mass storage visual: {}", exception.getMessage());
             }
         }
     }
@@ -1890,12 +1970,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 return;
             }
             try {
-                massStorage.load(machine.getCompound("catalog_mass_storage"), registries);
+                boolean previousRestoringMassStorageDisplay = restoringMassStorageDisplay;
+                restoringMassStorageDisplay = true;
+                try {
+                    massStorage.load(machine.getCompound("catalog_mass_storage"), registries);
+                } finally {
+                    restoringMassStorageDisplay = previousRestoringMassStorageDisplay;
+                }
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Ignoring corrupted catalog_mass_storage payload for {}: {}",
                     entry.id(), exception.getMessage());
                 return;
             }
+            // D1: refresh the change baseline after a successful load, silently.
+            lastMassStorageDisplay = MassStorageDisplayState.capture(massStorage);
             readCovers(machine);
             return;
         }

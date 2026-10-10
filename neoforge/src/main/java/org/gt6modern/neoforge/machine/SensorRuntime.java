@@ -96,6 +96,21 @@ final class SensorRuntime {
     }
 
     /**
+     * True when this runtime is committed in the shared server-post phase
+     * instead of the normal tick: the TPS meter (20-tick boundary) and the
+     * two B04 phase 1 transport-flow families (every server tick).
+     */
+    boolean isPostTickMeasurement() {
+        return kind == SensorMeasurementKind.TPS_METER
+            || (kind != null && kind.isTransportFlowFamily());
+    }
+
+    /** True only for the two B04 phase 1 transport-flow meters. */
+    boolean isTransportFlowMeter() {
+        return kind != null && kind.isTransportFlowFamily();
+    }
+
+    /**
      * True when the last {@link #tick} actually executed a persisted
      * {@link SensorState#tick} sample for this instance. The host shell uses it
      * to decide whether the block entity must be marked dirty (and therefore
@@ -181,6 +196,12 @@ final class SensorRuntime {
             tpsWindow.onLoadedTick(System.currentTimeMillis());
             return false;
         }
+        if (kind.isTransportFlowFamily()) {
+            // B04 phase 1: transport flows are committed in the shared
+            // server-post phase once per server tick. The normal tick never
+            // samples, never dirties and never touches the ephemeral reading.
+            return false;
+        }
         return false;
     }
 
@@ -194,6 +215,20 @@ final class SensorRuntime {
     boolean commitTpsPost() {
         if (kind != SensorMeasurementKind.TPS_METER) return false;
         SensorReading reading = tpsWindow.reading();
+        lastReading = reading;
+        return state.tick(reading.value(), reading.max());
+    }
+
+    /**
+     * Server-post commit for the B04 phase 1 transport-flow meters
+     * ({@link SensorMeasurementKind#ELECTROMETER} and
+     * {@link SensorMeasurementKind#LASEROMETER}). Called once per server tick
+     * from the shared post phase. The actual source read is delegated to the
+     * stage 2 helper {@code SensorTransportMeasurements.measure}.
+     */
+    boolean commitTransportPost(Level level, BlockPos pos, Direction connectionSide) {
+        if (!isTransportFlowMeter()) return false;
+        SensorReading reading = SensorTransportMeasurements.measure(kind, level, pos, connectionSide);
         lastReading = reading;
         return state.tick(reading.value(), reading.max());
     }

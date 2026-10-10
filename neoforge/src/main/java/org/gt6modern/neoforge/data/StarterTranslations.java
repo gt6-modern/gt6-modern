@@ -117,6 +117,7 @@ public final class StarterTranslations {
 
     private static void addMassStorageToolTranslations(Map<String, String> translations, String locale) {
         if (locale.equals(EN_US)) {
+            translations.put("tooltip.gt6modern.mass_storage.capacity", "Can store items of one type. Capacity: %1$s");
             translations.put("tooltip.gt6modern.duct_tape.description", "Can fix anything!*");
             translations.put("tooltip.gt6modern.duct_tape.remaining", "Remaining Uses: %1$s");
             translations.put("tooltip.gt6modern.duct_tape.unstackable_use", "Not usable when stacked!");
@@ -131,6 +132,7 @@ public final class StarterTranslations {
             translations.put("message.gt6modern.mass_storage.overflow_off", "Won't emit overflow to inventories below");
             translations.put("message.gt6modern.mass_storage.sealed", "Will keep content when harvested");
         } else if (locale.equals(ZH_CN)) {
+            translations.put("tooltip.gt6modern.mass_storage.capacity", "可存储一种物品，容量：%1$s");
             translations.put("tooltip.gt6modern.duct_tape.description", "能修好一切！*");
             translations.put("tooltip.gt6modern.duct_tape.remaining", "剩余用量：%1$s");
             translations.put("tooltip.gt6modern.duct_tape.unstackable_use", "堆叠时不可使用！");
@@ -4135,6 +4137,14 @@ public final class StarterTranslations {
                     "Filter target cleared."
                 );
                 translations.put(
+                    "message.gt6modern.cover.filter.empty",
+                    "Filter is empty."
+                );
+                translations.put(
+                    "message.gt6modern.cover.item_filter.target",
+                    "Filters for: %1$s"
+                );
+                translations.put(
                     "message.gt6modern.cover.filter.mode_whitelist",
                     "Filter mode: whitelist."
                 );
@@ -4154,6 +4164,8 @@ public final class StarterTranslations {
                     "message.gt6modern.cover.redstone_emitter.output_strong",
                     "Redstone Emitter uses strong output."
                 );
+                translations.put("message.gt6modern.cover.progress_scale.scales_up", "Redstone scales up.");
+                translations.put("message.gt6modern.cover.progress_scale.scales_down", "Redstone scales down.");
                 translations.put("fluid_type.gt6modern.steam", "Steam");
                 translations.put("item.gt6modern.steam_bucket", "Steam Bucket");
                 translations.put("fluid_type.gt6modern.distilled_water", "Distilled Water");
@@ -4365,6 +4377,14 @@ public final class StarterTranslations {
                     "已清除过滤目标。"
                 );
                 translations.put(
+                    "message.gt6modern.cover.filter.empty",
+                    "过滤目标为空。"
+                );
+                translations.put(
+                    "message.gt6modern.cover.item_filter.target",
+                    "过滤目标：%1$s"
+                );
+                translations.put(
                     "message.gt6modern.cover.filter.mode_whitelist",
                     "过滤模式：白名单。"
                 );
@@ -4384,6 +4404,8 @@ public final class StarterTranslations {
                     "message.gt6modern.cover.redstone_emitter.output_strong",
                     "红石信号发射器当前使用强充能输出。"
                 );
+                translations.put("message.gt6modern.cover.progress_scale.scales_up", "红石信号随进度升高。");
+                translations.put("message.gt6modern.cover.progress_scale.scales_down", "红石信号随进度降低。");
                 translations.put("fluid_type.gt6modern.steam", "蒸汽");
                 translations.put("item.gt6modern.steam_bucket", "蒸汽桶");
                 translations.put("gui.gt6modern.machine.kinetic_stored", "已储存 KU：%1$s");

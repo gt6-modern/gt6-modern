@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import com.mojang.authlib.GameProfile;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import java.util.UUID;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -72,8 +75,14 @@ public class B04FluidPipeBundleCraftingGameTests {
         ServerLevel level = helper.getLevel();
         net.minecraft.core.BlockPos tableAbs = helper.absolutePos(
                 new net.minecraft.core.BlockPos(0, 0, 0));
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = new FakePlayer(level,
+                new GameProfile(UUID.randomUUID(), "quadruple-test"));
         player.setGameMode(GameType.SURVIVAL);
+        player.getAbilities().instabuild = false;
+        player.getAbilities().mayBuild = true;
+        if (player.isCreative() || player.getAbilities().instabuild) {
+            throw new IllegalStateException("test player must be non-creative");
+        }
         level.setBlockAndUpdate(tableAbs, Blocks.CRAFTING_TABLE.defaultBlockState());
         player.setPos(Vec3.atCenterOf(tableAbs).add(0, 0.5, 0));
         CraftingMenu menu = new CraftingMenu(0, player.getInventory(),
@@ -181,8 +190,6 @@ public class B04FluidPipeBundleCraftingGameTests {
         } finally {
             player.closeContainer();
             player.containerMenu = player.inventoryMenu;
-            level.getServer().getPlayerList().remove(player);
-            player.discard();
         }
         helper.succeed();
     }

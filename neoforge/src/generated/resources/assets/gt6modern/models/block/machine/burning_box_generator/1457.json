@@ -4,11 +4,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#side"
+          "texture": "#bottom"
         },
         "east": {
           "cullface": "east",
-          "texture": "#side"
+          "texture": "#left"
         },
         "north": {
           "cullface": "north",
@@ -20,11 +20,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#side"
+          "texture": "#top"
         },
         "west": {
           "cullface": "west",
-          "texture": "#side"
+          "texture": "#right"
         }
       },
       "from": [
@@ -42,11 +42,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#overlay_side"
+          "texture": "#overlay_bottom"
         },
         "east": {
           "cullface": "east",
-          "texture": "#overlay_side"
+          "texture": "#overlay_left"
         },
         "north": {
           "cullface": "north",
@@ -58,11 +58,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#overlay_side"
+          "texture": "#overlay_top"
         },
         "west": {
           "cullface": "west",
-          "texture": "#overlay_side"
+          "texture": "#overlay_right"
         }
       },
       "from": [
@@ -80,11 +80,17 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "back": "gt6modern:block/machine/generators/burning_liquid/colored/back",
+    "bottom": "gt6modern:block/machine/generators/burning_liquid/colored/bottom",
     "front": "gt6modern:block/machine/generators/burning_liquid/colored/front",
+    "left": "gt6modern:block/machine/generators/burning_liquid/colored/left",
     "overlay_back": "gt6modern:block/machine/generators/burning_liquid/overlay/back",
+    "overlay_bottom": "gt6modern:block/machine/generators/burning_liquid/overlay/bottom",
     "overlay_front": "gt6modern:block/machine/generators/burning_liquid/overlay/front",
-    "overlay_side": "gt6modern:block/machine/generators/burning_liquid/overlay/side",
+    "overlay_left": "gt6modern:block/machine/generators/burning_liquid/overlay/left",
+    "overlay_right": "gt6modern:block/machine/generators/burning_liquid/overlay/right",
+    "overlay_top": "gt6modern:block/machine/generators/burning_liquid/overlay/top",
     "particle": "gt6modern:block/machine/generators/burning_liquid/colored/front",
-    "side": "gt6modern:block/machine/generators/burning_liquid/colored/side"
+    "right": "gt6modern:block/machine/generators/burning_liquid/colored/right",
+    "top": "gt6modern:block/machine/generators/burning_liquid/colored/top"
   }
 }

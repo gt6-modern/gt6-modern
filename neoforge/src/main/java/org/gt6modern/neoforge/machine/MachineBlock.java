@@ -254,7 +254,11 @@ public class MachineBlock extends BaseEntityBlock {
          * the connection side (here: the block facing), and nothing otherwise.
          */
         if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-            return machine.sensorRedstoneOn(direction);
+            // P12-E08 S2 fix: vanilla SignalGetter queries getSignal(side, direction) with
+            // `direction` pointing from the querying neighbour toward this source block;
+            // MachineBlockEntity.sensorRedstoneOn takes the physical emitted face (the
+            // side the wire attaches to), which is the opposite of the query direction.
+            return machine.sensorRedstoneOn(direction.getOpposite());
         }
         return super.getSignal(state, level, pos, direction);
     }

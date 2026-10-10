@@ -129,6 +129,28 @@ public final class SideAttachmentComponent {
         return true;
     }
 
+    public void refreshProgressScale(long rawWhole, long maximum) {
+        boolean changedAny = false;
+        for (AttachmentSide side : AttachmentSide.values()) {
+            SideAttachment installed = attachments.attachment(side).orElse(null);
+            if (installed == null) {
+                continue;
+            }
+            if (registry.require(installed.id()) instanceof CatalogAttachmentBehavior catalog
+                    && catalog.isProgressScale()) {
+                org.gt6modern.core.attachment.AttachmentMetrics metrics = new org.gt6modern.core.attachment.AttachmentMetrics(0, 0, Math.min(rawWhole, maximum), maximum, false, 0, 0);
+                org.gt6modern.core.attachment.AttachmentEvaluation evaluation = catalog.evaluate(installed, metrics);
+                SideAttachment updated = catalog.applyEvaluation(installed, evaluation);
+                if (attachments.update(side, updated, registry)) {
+                    changedAny = true;
+                }
+            }
+        }
+        if (changedAny) {
+            changed.run();
+        }
+    }
+
     public void install(AttachmentSide side, SideAttachment attachment) {
         attachments.install(side, attachment, registry);
         changed.run();

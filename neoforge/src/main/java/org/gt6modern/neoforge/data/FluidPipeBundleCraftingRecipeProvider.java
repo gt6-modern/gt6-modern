@@ -16,9 +16,10 @@ import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportKind;
 
 /**
- * Source-owned bounded quadruple fluid pipe bundle crafting recipes through the
- * native crafting manager. Pack mirrors the unconditional OP.pipeQuadruple 2x2
- * recipe; unpack mirrors the single-ingredient shapeless downcraft.
+ * Source-owned bounded quadruple and nonuple fluid pipe bundle crafting
+ * recipes through the native crafting manager. Pack mirrors the unconditional
+ * OP.pipeQuadruple 2x2 / OP.pipeNonuple 3x3 recipe; unpack mirrors the
+ * single-ingredient shapeless downcraft.
  */
 public final class FluidPipeBundleCraftingRecipeProvider implements DataProvider {
     private static final String SOURCE_HASH = "3703e40308c8c030763fd6297dea8b210d2a77b1";
@@ -27,8 +28,12 @@ public final class FluidPipeBundleCraftingRecipeProvider implements DataProvider
     private static final String UNPACK_SYMBOL = "CR.shapeless";
     private static final int PACK_LINE = 97;
     private static final int UNPACK_LINE = 100;
+    private static final int NONUPLE_PACK_LINE = 98;
+    private static final int NONUPLE_UNPACK_LINE = 101;
     private static final String MEDIUM_VARIANT = "medium";
     private static final String QUADRUPLE_VARIANT = "quadruple";
+    private static final String SMALL_VARIANT = "small";
+    private static final String NONUPLE_VARIANT = "nonuple";
 
     private final PackOutput output;
 
@@ -48,6 +53,15 @@ public final class FluidPipeBundleCraftingRecipeProvider implements DataProvider
                 .orElseThrow(() -> new IllegalStateException("Missing medium fluid pipe for " + material));
             recipes.put("quadruple/" + material, pack(entry, medium, material));
             recipes.put("unpack_quadruple/" + material, unpack(entry, medium, material));
+        }
+        for (TransportCatalogEntry entry : quadruples) {
+            if (!NONUPLE_VARIANT.equals(entry.variant())) continue;
+            String material = entry.materialId().value().path();
+            TransportCatalogEntry small = catalog
+                .find(TransportKind.FLUID_PIPE, entry.materialId(), SMALL_VARIANT)
+                .orElseThrow(() -> new IllegalStateException("Missing small fluid pipe for " + material));
+            recipes.put("nonuple/" + material, nonuplePack(entry, small, material));
+            recipes.put("unpack_nonuple/" + material, nonupleUnpack(entry, small, material));
         }
         return recipes;
     }
@@ -84,6 +98,42 @@ public final class FluidPipeBundleCraftingRecipeProvider implements DataProvider
         recipe.add("ingredients", ingredients);
         recipe.add("result", result(medium.id().toString(), 4));
         recipe.add("source", provenance(quadruple, UNPACK_LINE, UNPACK_SYMBOL));
+        return recipe;
+    }
+
+    private static JsonObject nonuplePack(TransportCatalogEntry nonuple, TransportCatalogEntry small, String material) {
+        JsonObject keyP = new JsonObject();
+        keyP.add("ingredient", ingredient(small.id().toString()));
+
+        JsonObject key = new JsonObject();
+        key.add("P", keyP);
+
+        JsonArray pattern = new JsonArray();
+        pattern.add("PPP");
+        pattern.add("PPP");
+        pattern.add("PPP");
+
+        JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", "gt6modern:source_crafting");
+        recipe.add("pattern", pattern);
+        recipe.add("key", key);
+        recipe.addProperty("mirrored", false);
+        recipe.add("result", result(nonuple.id().toString(), 1));
+        recipe.add("source", provenance(nonuple, NONUPLE_PACK_LINE, PACK_SYMBOL));
+        return recipe;
+    }
+
+    private static JsonObject nonupleUnpack(TransportCatalogEntry nonuple, TransportCatalogEntry small, String material) {
+        JsonArray ingredients = new JsonArray();
+        JsonObject wrapper = new JsonObject();
+        wrapper.add("ingredient", ingredient(nonuple.id().toString()));
+        ingredients.add(wrapper);
+
+        JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", "gt6modern:source_shapeless");
+        recipe.add("ingredients", ingredients);
+        recipe.add("result", result(small.id().toString(), 9));
+        recipe.add("source", provenance(nonuple, NONUPLE_UNPACK_LINE, UNPACK_SYMBOL));
         return recipe;
     }
 

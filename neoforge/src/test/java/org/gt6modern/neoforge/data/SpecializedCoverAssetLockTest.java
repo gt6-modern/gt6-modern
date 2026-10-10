@@ -81,6 +81,7 @@ class SpecializedCoverAssetLockTest {
         asset("textures/block/legacy/cover/manualselector/8.png", "textures/blocks/machines/covers/manualselector/8.png", "6094214baa407f1f5292236e6197778941d29c19109450073fbcb8349078708b"),
         asset("textures/block/legacy/cover/manualselector/9.png", "textures/blocks/machines/covers/manualselector/9.png", "bdab33459a5969ede296ab69df6b769cd565823de1e246552998595ce02d0296"),
         asset("textures/block/legacy/cover/manualselector/underlay.png", "textures/blocks/machines/covers/manualselector/underlay.png", "7b1a296d75df5038f74bf46bb19c100de4feaf12c9ac129d15812b4e1b9e248b"),
+        asset("textures/block/legacy/cover/progressredstone/circuit.png", "textures/blocks/machines/covers/progressredstone/circuit.png", "c920850ee52e694dbe82cdfc64e6404af00f15f1e82b9dd66d51fcd3eb460259"),
         asset("textures/block/legacy/cover/redstoneemitter/0.png", "textures/blocks/machines/covers/redstoneemitter/0.png", "da225602274cd7769c7ce7c74e23d29f84cd6e08d77f3a6cedf5cc8f7efa1cc7"),
         asset("textures/block/legacy/cover/redstoneemitter/1.png", "textures/blocks/machines/covers/redstoneemitter/1.png", "a407c167ef8365400016a797e34577a8d9c9b6da6e7049d0b7a280307b7c0731"),
         asset("textures/block/legacy/cover/redstoneemitter/10.png", "textures/blocks/machines/covers/redstoneemitter/10.png", "b4025444ec680bc3cbc8f22bd66fb8c4c64294fbbea8ed932c83cbc917bbf23a"),
@@ -144,7 +145,7 @@ class SpecializedCoverAssetLockTest {
     @Test
     void everySpecializedCoverPngIsAnExactDecodedPinnedLegacyCopy() throws Exception {
         Path root = repositoryRoot();
-        assertEquals(106, ASSETS.size());
+        assertEquals(107, ASSETS.size());
         assertEquals(ASSETS.stream().map(Asset::modern).sorted().toList(), ASSETS.stream().map(Asset::modern).toList());
         for (Asset asset : ASSETS) {
             Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern").resolve(asset.modern());
@@ -178,7 +179,7 @@ class SpecializedCoverAssetLockTest {
             .map(path -> path.substring("textures/".length()))
             .collect(Collectors.toSet());
         assertEquals(expected, actual, "Specialized-cover PNG inventory changed");
-        assertEquals(106, actual.size());
+        assertEquals(107, actual.size());
     }
 
     @Test
@@ -204,6 +205,7 @@ class SpecializedCoverAssetLockTest {
             "\"shutter/\"+mode",
             "\"redstoneemitter/underlay\"",
             "\"redstoneemitter/\"+redstoneSignal(visual)",
+            "\"progressredstone/circuit\"",
             "layer.path()"
         ), textureCalls(renderer));
         assertEquals(List.of("\"filteritem/\"+filterMode(visual)"), textureCalls(
@@ -221,6 +223,7 @@ class SpecializedCoverAssetLockTest {
         assertEquals(List.of("\"redstoneemitter/underlay\"", "\"redstoneemitter/\"+redstoneSignal(visual)"), textureCalls(
             methodBody(renderer, "if (RedstoneEmitterCoverBehavior.ID.equals(visual.id()))")
         ));
+        assertEquals(List.of("\"progressredstone/circuit\""), textureCalls(methodBody(renderer, "if (org.gt6modern.core.attachment.AttachmentId.gt6Modern(\"cover_scale_progress\").equals(visual.id()))")));
         assertEquals(
             "returnvisual.fields().value(ResourceFilterCoverBehavior.MODE_FIELD).map(ResourceFilterMode.BLACKLIST.serializedName()::equals).orElse(false)?\"inverted\":\"normal\";",
             withoutWhitespace(methodBody(renderer, "private static String filterMode("))

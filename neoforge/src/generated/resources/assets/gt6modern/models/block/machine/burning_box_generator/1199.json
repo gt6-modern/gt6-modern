@@ -4,11 +4,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#side"
+          "texture": "#bottom"
         },
         "east": {
           "cullface": "east",
-          "texture": "#side"
+          "texture": "#left"
         },
         "north": {
           "cullface": "north",
@@ -20,11 +20,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#side"
+          "texture": "#top"
         },
         "west": {
           "cullface": "west",
-          "texture": "#side"
+          "texture": "#right"
         }
       },
       "from": [
@@ -42,11 +42,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#overlay_side"
+          "texture": "#overlay_bottom"
         },
         "east": {
           "cullface": "east",
-          "texture": "#overlay_side"
+          "texture": "#overlay_left"
         },
         "north": {
           "cullface": "north",
@@ -58,11 +58,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#overlay_side"
+          "texture": "#overlay_top"
         },
         "west": {
           "cullface": "west",
-          "texture": "#overlay_side"
+          "texture": "#overlay_right"
         }
       },
       "from": [
@@ -80,11 +80,17 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "back": "gt6modern:block/machine/generators/burning_brick/colored/back",
+    "bottom": "gt6modern:block/machine/generators/burning_brick/colored/bottom",
     "front": "gt6modern:block/machine/generators/burning_brick/colored/front",
+    "left": "gt6modern:block/machine/generators/burning_brick/colored/left",
     "overlay_back": "gt6modern:block/machine/generators/burning_brick/overlay/back",
+    "overlay_bottom": "gt6modern:block/machine/generators/burning_brick/overlay/bottom",
     "overlay_front": "gt6modern:block/machine/generators/burning_brick/overlay/front",
-    "overlay_side": "gt6modern:block/machine/generators/burning_brick/overlay/side",
+    "overlay_left": "gt6modern:block/machine/generators/burning_brick/overlay/left",
+    "overlay_right": "gt6modern:block/machine/generators/burning_brick/overlay/right",
+    "overlay_top": "gt6modern:block/machine/generators/burning_brick/overlay/top",
     "particle": "gt6modern:block/machine/generators/burning_brick/colored/front",
-    "side": "gt6modern:block/machine/generators/burning_brick/colored/side"
+    "right": "gt6modern:block/machine/generators/burning_brick/colored/right",
+    "top": "gt6modern:block/machine/generators/burning_brick/colored/top"
   }
 }

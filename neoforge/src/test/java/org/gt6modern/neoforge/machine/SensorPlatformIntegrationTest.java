@@ -143,7 +143,7 @@ class SensorPlatformIntegrationTest {
     // ------------------------------------------------------------------
 
     /** Minimal BlockGetter serving a single block entity, no world bootstrap. */
-    private static final class SingleBeLevel implements BlockGetter {
+    private static final class SingleBeLevel implements net.minecraft.world.level.SignalGetter {
         final Map<BlockPos, BlockEntity> blockEntities = new HashMap<>();
         final Map<BlockPos, BlockState> states = new HashMap<>();
 
@@ -166,28 +166,32 @@ class SensorPlatformIntegrationTest {
 
     @Test
     void weakRedstoneOnAllFacesExceptConnectionFace() {
-        Direction facing = Direction.EAST;
-        MachineBlockEntity be = sensorBlockEntity(facing);
-        driveRedstone(be, SensorMode.GREATER, 100);
-        assertEquals(15, be.sensorState().redstone());
-
-        SingleBeLevel level = new SingleBeLevel().put(POS, be.getBlockState(), be);
         MachineBlock block = sensorBlock();
+        for (Direction input : Direction.values()) {
+            MachineBlockEntity be = sensorBlockEntity(Direction.NORTH);
+            be.setSensorFacings(input.getOpposite(), input);
+            driveRedstone(be, SensorMode.GREATER, 100);
+            assertEquals(15, be.sensorState().redstone());
 
-        for (Direction face : Direction.values()) {
-            int signal = block.getSignal(be.getBlockState(), level, POS, face);
-            if (face == facing) {
-                assertEquals(0, signal,
-                        "legacy isProvidingWeakPower2: no output toward the connected neighbour");
-            } else {
-                assertEquals(15, signal,
-                        "legacy: the sensor level is emitted weakly on every other face, saw " + face);
+            SingleBeLevel level = new SingleBeLevel().put(POS, be.getBlockState(), be);
+
+            for (Direction physical : Direction.values()) {
+                Direction queryDirection = physical.getOpposite();
+                int expected = physical == input ? 0 : 15;
+                assertEquals(expected,
+                        block.getSignal(be.getBlockState(), level, POS, queryDirection),
+                        "block query " + queryDirection + " must map to physical face " + physical);
+                assertEquals(expected, be.sensorRedstoneOn(physical),
+                        "the BE physical-face seam must agree with the block result, saw " + physical);
+                assertEquals(expected, level.getBestNeighborSignal(POS.relative(physical)),
+                        "official SignalGetter lookup at the consumer must see the sensor, saw " + physical);
+                assertEquals(expected > 0, level.hasNeighborSignal(POS.relative(physical)),
+                        "hasNeighborSignal must agree with the weak level, saw " + physical);
+                assertEquals(0,
+                        block.getDirectSignal(be.getBlockState(), level, POS, queryDirection),
+                        "sensors emit weak redstone only; no direct signal at query " + queryDirection);
             }
         }
-        // The BE-level seam behind the block dispatch agrees with the block result.
-        assertEquals(0, be.sensorRedstoneOn(facing));
-        assertEquals(15, be.sensorRedstoneOn(facing.getOpposite()));
-        assertEquals(15, be.sensorRedstoneOn(Direction.UP));
     }
 
     @Test
@@ -305,6 +309,8 @@ class SensorPlatformIntegrationTest {
     @Test
     void blockDispatchKeepsSensorAndPortalPathsDisjoint() {
         MachineBlockEntity be = sensorBlockEntity(Direction.NORTH);
+        driveRedstone(be, SensorMode.GREATER, 100);
+        assertTrue(be.sensorState().redstone() > 0, "test setup must drive a nonzero sensor level");
         SingleBeLevel level = new SingleBeLevel().put(POS, be.getBlockState(), be);
         MachineBlock block = sensorBlock();
 
@@ -313,7 +319,7 @@ class SensorPlatformIntegrationTest {
         assertNotNull(block.entry());
         assertEquals(MachineFamily.SENSOR, block.entry().family());
         for (Direction face : Direction.values()) {
-            int expected = face == Direction.NORTH ? 0 : be.sensorState().redstone();
+            int expected = face == be.sensorInputFacing().getOpposite() ? 0 : be.sensorState().redstone();
             assertEquals(expected, block.getSignal(be.getBlockState(), level, POS, face),
                     "sensor dispatch must be the only redstone path for a SENSOR block, saw " + face);
         }

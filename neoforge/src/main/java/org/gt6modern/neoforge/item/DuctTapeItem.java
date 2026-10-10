@@ -2,6 +2,11 @@
 package org.gt6modern.neoforge.item;
 
 import java.util.List;
+import java.util.Map;
+import net.minecraft.world.phys.Vec3;
+import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.attachment.AttachmentVisual;
+import org.gt6modern.neoforge.machine.SensorPanelInteractions;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,9 +22,11 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.gt6modern.core.machine.storage.MassStorageState;
+import org.gt6modern.core.attachment.AttachmentId;
+import org.gt6modern.neoforge.machine.MassStorageDisplayState;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.CatalogMassStorageRuntime;
-import org.gt6modern.neoforge.machine.MassStorageCoverToolRouting;
+import org.gt6modern.core.machine.storage.MassStorageCoverToolRouting;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.registration.Gt6DataComponents;
 
@@ -43,12 +50,16 @@ public class DuctTapeItem extends Item {
     public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (level.isClientSide() || player == null || stack.getCount() != 1) return InteractionResult.PASS;
+        if (player == null || stack.getCount() != 1) return InteractionResult.PASS;
         if (DuctTapeStateAdapter.profile(stack).isEmpty()) return InteractionResult.PASS;
 
         BlockPos pos = context.getClickedPos();
         Direction side = context.getClickedFace();
         if (!player.mayUseItemAt(pos, side, stack)) return InteractionResult.PASS;
+
+        if (level.isClientSide()) {
+            return predictClient(context, stack, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        }
 
         boolean creative = player.getAbilities().instabuild;
 
@@ -60,7 +71,8 @@ public class DuctTapeItem extends Item {
         }
 
         int remaining = DuctTapeStateAdapter.remaining(stack);
-        long work = trySealMass(level, pos, side, player, stack,
+        Vec3 rawHit = context.getClickLocation();
+        long work = trySealMass(level, pos, side, player, stack, rawHit,
             creative ? DuctTapeStateAdapter.profile(stack).get().capacity() : remaining);
 
         if (work > 0) {
@@ -83,20 +95,69 @@ public class DuctTapeItem extends Item {
     }
 
     /**
+     * Client-side prediction of whether the seal would succeed. Read-only: uses the
+     * client display projection and visible attachment visuals, never authoritative
+     * runtime state, and performs no mutation or inventory synchronization.
+     */
+    private boolean predictClient(UseOnContext context, ItemStack stack, Player player) {
+        Level level = context.getLevel();
+        if (player.isSpectator()) return false;
+        if (!player.mayBuild()) return false;
+        if (!level.mayInteract(player, context.getClickedPos())) return false;
+
+        BlockPos pos = context.getClickedPos();
+        Direction side = context.getClickedFace();
+        if (!level.hasChunkAt(pos)) return false;
+        if (obstructed(level, pos, side, player)) return false;
+
+        BlockEntity be = level.getBlockEntity(pos);
+        if (!(be instanceof MachineBlockEntity machine)) return false;
+        if (machine.isRemoved()) return false;
+
+        MassStorageDisplayState display = machine.massStorageDisplay();
+        if (display == null) return false;
+
+        Map<AttachmentSide, AttachmentVisual> visuals = machine.attachments().visibleVisuals(true);
+        return predictsVisibleSeal(stack, player.getAbilities().instabuild, display,
+            side, pos, context.getClickLocation(), visuals);
+    }
+
+    static boolean predictsSeal(ItemStack stack, boolean creative, MassStorageDisplayState display, AttachmentId coverId) {
+        if (stack.getCount() != 1) return false;
+        var profile = DuctTapeStateAdapter.profile(stack);
+        if (profile.isEmpty()) return false;
+        if (display == null) return false;
+        if (display.sealed()) return false;
+        ItemStack filter = display.filterStack();
+        if (filter == null || filter.isEmpty()) return false;
+        if (MassStorageCoverToolRouting.route(coverId, "ducttape") != MassStorageCoverToolRouting.Route.HOST) {
+            return false;
+        }
+        long available = creative ? profile.get().capacity() : DuctTapeStateAdapter.remaining(stack);
+        return display.whole() <= available;
+    }
+
+
+    /**
      * Attempts to seal the mass storage at {@code pos}. Returns the long work
      * consumed, or {@code 0} when the target is invalid or the tape is insufficient.
      */
-    private long trySealMass(Level level, BlockPos pos, Direction side, Player player, ItemStack stack, long uses) {
+    private long trySealMass(Level level, BlockPos pos, Direction side, Player player, ItemStack stack, Vec3 rawHit, long uses) {
         if (obstructed(level, pos, side, player)) return 0L;
         if (!level.hasChunkAt(pos)) return 0L;
 
         BlockEntity be = level.getBlockEntity(pos);
         if (!(be instanceof MachineBlockEntity machine)) return 0L;
         if (!machine.canUseStorage(player)) return 0L;
-        var attached = machine.attachments().attachment(AttachmentDirections.attachmentSide(side)).orElse(null);
-        if (MassStorageCoverToolRouting.route(
-            attached == null ? null : attached.id(),
-            "ducttape") != MassStorageCoverToolRouting.Route.HOST) {
+        AttachmentSide clickedSide = AttachmentDirections.attachmentSide(side);
+        AttachmentId clickedId = machine.attachments().attachment(clickedSide).map(a -> a.id()).orElse(null);
+        Direction target = SensorPanelInteractions.wrenchTarget(side,
+            rawHit.x - pos.getX(), rawHit.y - pos.getY(), rawHit.z - pos.getZ());
+        AttachmentSide selectedSide = AttachmentDirections.attachmentSide(target);
+        AttachmentId selectedId = machine.attachments().attachment(selectedSide).map(a -> a.id()).orElse(null);
+        MassStorageCoverToolRouting.Selection selection =
+            tapeSelection(clickedSide, selectedSide, clickedId, selectedId);
+        if (selection.route() != MassStorageCoverToolRouting.Route.HOST) {
             return 0L;
         }
 
@@ -151,5 +212,40 @@ public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<C
     	case EAST:  return minX < 0.25D && maxZ > 0.125D && minZ < 0.875D && maxY > 0.125D && minY < 0.875D;
     	default:    return false;
     	}
+    }
+
+    static MassStorageCoverToolRouting.Selection tapeSelection(AttachmentSide clickedSide,
+                                                               AttachmentSide selectedSide,
+                                                               AttachmentId clickedId,
+                                                               AttachmentId selectedId) {
+        if (org.gt6modern.neoforge.attachment.Gt6Attachments.COVER_CONTROLLER.id().equals(clickedId)) {
+            return MassStorageCoverToolRouting.controllerRoute(clickedSide, clickedSide, selectedSide, selectedId, "ducttape");
+        }
+        return new MassStorageCoverToolRouting.Selection(MassStorageCoverToolRouting.route(clickedId, "ducttape"), clickedSide, clickedSide);
+    }
+
+
+    /**
+     * Client-side prediction using the visible visual snapshot: resolves the
+     * wrench target from the raw hit coordinates, routes via tapeSelection, and
+     * only then applies the state/balance predicate.
+     */
+    static boolean predictsVisibleSeal(ItemStack stack, boolean creative,
+        MassStorageDisplayState display, Direction clickedFace, BlockPos pos, Vec3 rawHit,
+        Map<AttachmentSide, AttachmentVisual> visuals) {
+        AttachmentSide clickedSide = AttachmentDirections.attachmentSide(clickedFace);
+        AttachmentVisual clickedVisual = visuals.get(clickedSide);
+        AttachmentId clickedId = clickedVisual == null ? null : clickedVisual.id();
+        Direction target = SensorPanelInteractions.wrenchTarget(clickedFace,
+            rawHit.x - pos.getX(), rawHit.y - pos.getY(), rawHit.z - pos.getZ());
+        AttachmentSide selectedSide = AttachmentDirections.attachmentSide(target);
+        AttachmentVisual selectedVisual = visuals.get(selectedSide);
+        AttachmentId selectedId = selectedVisual == null ? null : selectedVisual.id();
+        MassStorageCoverToolRouting.Selection selection =
+            tapeSelection(clickedSide, selectedSide, clickedId, selectedId);
+        if (selection.route() != MassStorageCoverToolRouting.Route.HOST) {
+            return false;
+        }
+        return predictsSeal(stack, creative, display, null);
     }
 }
