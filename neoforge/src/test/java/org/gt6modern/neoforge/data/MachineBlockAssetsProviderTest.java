@@ -5,7 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
+import java.io.IOException;
 import net.minecraft.resources.ResourceLocation;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.junit.jupiter.api.Test;
 
 class MachineBlockAssetsProviderTest {
@@ -193,5 +196,69 @@ class MachineBlockAssetsProviderTest {
         assertEquals("#bottom", baseFaces.getAsJsonObject("down").get("texture").getAsString());
         assertEquals("#left", baseFaces.getAsJsonObject("east").get("texture").getAsString());
         assertEquals("#right", baseFaces.getAsJsonObject("west").get("texture").getAsString());
+    }
+
+    /**
+     * The five large-boiler multiblock mains (MultiTileEntityLargeBoiler, family
+     * multiblock_energy, ids 17201-17205) must render the multiblockmains shape from the
+     * texture name the loader registers them with, not the bare placeholder.
+     *
+     * <p>The authority is NOT the class's own sColoreds/sOverlays: those name
+     * machines/tanks/boiler_steam but have no reader anywhere in the pinned tree (the class's
+     * getTexture2 only calls super), and boiler_steam is the small boiler tank's set.
+     * Loader_MultiTileEntities registers these rows with NBT_TEXTURE "largeboiler" and
+     * TileEntityBase10MultiBlockBase resolves
+     * machines/multiblockmains/largeboiler/colored{,_front}/overlay{,_front}/{bottom,top,side}
+     * from it - which is what ASSET_PROVENANCE states is the authority for this batch.
+     */
+    @Test
+    void largeBoilerMainsUseTheNbtTextureMultiblockMainsShape() throws IOException {
+        String dir = "multiblockmains/largeboiler";
+        String base = "gt6modern:block/machine/" + dir + "/";
+        // The shape's front/back/side naming, mirroring TileEntityBase10MultiBlockBase
+        // (colored + colored_front for the base layer, overlay + overlay_front for the overlay).
+        java.util.Map<String, String> expectedColored = java.util.Map.of(
+            "bottom", base + "colored/bottom",
+            "top", base + "colored/top",
+            "side", base + "colored/side",
+            "front", base + "colored_front/side");
+        java.util.Map<String, String> expectedOverlay = java.util.Map.of(
+            "overlay_bottom", base + "overlay/bottom",
+            "overlay_top", base + "overlay/top",
+            "overlay_side", base + "overlay/side",
+            "overlay_front", base + "overlay_front/side");
+
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        int checked = 0;
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            if (!entry.id().path().startsWith("machine/multiblock_energy/")) continue;
+            int tail = entry.legacyId();
+            if (tail < 17201 || tail > 17205) continue;
+            assertEquals("MultiTileEntityLargeBoiler", entry.legacyClass(), "legacy class of " + tail);
+
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                entry, ResourceLocation.fromNamespaceAndPath("gt6modern", entry.id().path()));
+            assertTrue(model != null, "no S9 model for " + tail);
+            JsonObject textures = model.json().getAsJsonObject("textures");
+            expectedColored.forEach((face, id) ->
+                assertEquals(id, textures.get(face).getAsString(), face + " of " + tail));
+            expectedOverlay.forEach((face, id) ->
+                assertEquals(id, textures.get(face).getAsString(), face + " of " + tail));
+            // Not the placeholder: no single "all" texture, and real elements.
+            assertTrue(!textures.has("all"), "id " + tail + " must not fall through to the placeholder");
+            assertTrue(model.json().has("elements"), "id " + tail + " must have elements");
+            checked++;
+        }
+        assertEquals(5, checked, "the five large-boiler mains");
+
+        // Every one of the twelve referenced textures must be packaged.
+        for (String layer : new String[] {"colored", "colored_front", "overlay", "overlay_front"}) {
+            for (String face : new String[] {"bottom", "top", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/" + dir + "/" + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                }
+            }
+        }
     }
 }

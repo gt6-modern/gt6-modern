@@ -742,11 +742,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     record S9Model(JsonObject json, boolean facing) {}
 
-    private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
+    static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
         boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
             || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
-            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE;
+            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE
+            // Large-boiler mains 17201-17205 resolve through S9_MULTIBLOCK_MAINS.
+            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY;
         if (!s9Family) return null;
         String reactorSet = S9_REACTOR_CORES.get(entry.legacyClass());
         if (reactorSet != null) return new S9Model(s9ReactorCoreJson(reactorSet), true);
@@ -937,6 +939,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         map.put(17997, "logisticscore");
         map.put(17998, "lightningrod");
         map.put(17999, "bedrockdrill");
+        // Large-boiler mains 17201-17205. Neither the catalog texture column nor the class's
+        // own sColoreds/sOverlays is the authority here: the loader registers these rows with
+        // NBT_TEXTURE "largeboiler", and TileEntityBase10MultiBlockBase resolves
+        // machines/multiblockmains/<name>/colored{,_front}/overlay{,_front}/{bottom,top,side}
+        // from it. The class's arrays have no reader in the pinned tree, so they are dead.
+        for (int i = 17201; i <= 17205; i++) map.put(i, "largeboiler");
         return Map.copyOf(map);
     }
 
