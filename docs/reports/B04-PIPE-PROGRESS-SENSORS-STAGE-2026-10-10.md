@@ -83,3 +83,16 @@ Append-only B04 entries in `LEGACY_MAPPING.md`, `PARITY_MATRIX.md` and `DECISION
 ## Next task
 
 Finish current B04 exact-source backup/publication and independent review. Do not start another delivery package or merge this PR.
+
+
+## PR381 core-projection review correction (2026-10-10)
+
+Published pipe-stage head `70f729` received [Codex P1 review](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4237279810): the pure item current-window ×64 projection belongs in core under the repository architecture boundary. The accepted correction is registered by CLAIMS-only main `0d3cbd39e6597e234979518dc6b64cba6e75e5a9`.
+
+The corrected three-code/test scope is `core/src/main/java/org/gt6modern/core/transport/CatalogItemPipeState.java`, `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogItemPipeRuntime.java` and new `core/src/test/java/org/gt6modern/core/transport/B04ItemPipeProgressProjectionTest.java`. Public core `progressReading(long)` owns the same `SensorReading` formula; the existing package-private NeoForge getter delegates once. No Minecraft/NeoForge dependency enters core. Actual ServerLevel time, host lookup, post commit, dirty callbacks and serialization remain platform responsibilities.
+
+The source semantics remain pinned `MultiTileEntityPipeItem.java:243,249–250,277–278`, with the existing D167 timing difference unchanged. There is no new gameplay difference, schema or ticker change; D167 itself is not edited. The existing seven NeoForge item tests and all14 pipe native cases remain unchanged. Direct core tests exercise the projection without a Minecraft bootstrap.
+
+**Correction evidence cutoff: 2026-10-10 10:44 UTC.** Fresh focused core **31/31** (nine new projection tests plus 22 existing state tests) and NeoForge **241/241** PASS; compilation succeeds. The new core tests cover empty/partial/full and rejected-overflow readings, old/current/future and negative/extreme-time windows, full snapshot purity and Integer.MAX_VALUE capacity scaling. All seven existing NeoForge item tests remain unchanged. The full official native rerun completes at **788 cases: 784 PASS/four required prerequisite FAIL**, driver exit 1. All 14 pipe, seven electric, five predecessor progress and 16 pressure cases PASS. Against the original pipe-stage 788-case run, IDs added/removed and status changes are all zero. The four failures remain the three normal-terrain prerequisites and same-JVM restart guard; no independent restart or full-green native claim is made. No extra targeted native rerun is claimed for this correction; the unchanged fixtures have fresh combined-gate evidence.
+
+Full Gradle `test build` exits 0 with **3,947 Java tests PASS**, zero failures/errors/skips: **3,944 fresh** (core 1,926, NeoForge 1,690, migration 328) and three UP-TO-DATE localization tests. **53 Python tests freshly PASS**, exit 0. **89,300 protected paths show zero drift**, including generated resources. These results belong to the corrected source candidate; the original stage's results remain historical evidence. The original stage's validation chronology, source/fixture/natural-versus-manual limitations and four required native prerequisites above are preserved. Corrected-head source backup/publication and independent re-review remain pending; this correction does not complete B04 or authorize a merge.

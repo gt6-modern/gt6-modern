@@ -528,10 +528,7 @@ public final class CatalogItemPipeRuntime {
     // ---- package-visible API -------------------------------------------------
 
     SensorReading progressReading(long gameTime) {
-        return new SensorReading(
-            ((long) state.capacity() - state.remainingCapacity(gameTime)) * 64L,
-            (long) state.capacity() * 64L
-        );
+        return state.progressReading(gameTime);
     }
 
     CatalogItemPipeState state() {

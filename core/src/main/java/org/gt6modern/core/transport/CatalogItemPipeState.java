@@ -3,6 +3,7 @@ package org.gt6modern.core.transport;
 
 import java.util.Objects;
 import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.machine.sensor.SensorReading;
 
 /**
  * Pure core-only state for one catalog ITEM_PIPE.
@@ -78,6 +79,23 @@ public final class CatalogItemPipeState {
             return capacity;
         }
         return capacity - transfers;
+    }
+
+    /**
+     * Returns the exact pure item progress projection for the window containing
+     * {@code gameTime}: the number of stack movements already consumed in that window,
+     * scaled by 64, paired with the configured capacity scaled by 64. Pure query;
+     * never mutates state. A future (or not-yet-established) window reports zero
+     * progress.
+     *
+     * @param gameTime the game time whose 20-tick window to project
+     * @return the projected progress reading
+     */
+    public SensorReading progressReading(long gameTime) {
+        return new SensorReading(
+            ((long) capacity - remainingCapacity(gameTime)) * 64L,
+            (long) capacity * 64L
+        );
     }
 
     /**
