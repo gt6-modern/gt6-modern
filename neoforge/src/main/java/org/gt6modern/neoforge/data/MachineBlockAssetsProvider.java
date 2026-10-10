@@ -921,7 +921,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * H03 S9 batch 2: multiblock main/controller rows (TileEntityBase10MultiBlockBase,
      * NBT_TEXTURE -> machines/multiblockmains/&lt;name&gt;): tank wood 17001, tank metal
      * 17002-17007/17022-17027/17042-17047/17062-17067 (every 3x3x3 and 5x5x5 tier shares
-     * the tankmetal set), crucibles 17302-17312, von Neumann-style Graagg aggregator 17996,
+     * the tankmetal set), crucibles 17302-17312, large boiler mains 17201-17205
+     * (NBT_TEXTURE "largeboiler"; their class's own sColoreds/sOverlays are dead and name
+     * the small boiler tank instead), von Neumann-style Graagg aggregator 17996,
      * logistics core 17997, lightning rod 17998, bedrock drill controller 17999.
      * The aneutronic fusion power cells 14600/14601 use the iconset cubes instead.
      */

@@ -913,3 +913,11 @@ The new controlled loaded-malformed-pair case and fresh 338 NeoForge focused tes
 - **Unchanged admitted-media boundary:** D167's actual temperature/gas/acid/plasma/magic rejection is retained. No invalid medium is newly accepted; no leakage, damage or meltdown is added, and complete thermal-hazard parity is not claimed.
 - **Sources and validation:** GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1: gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java:74–75,105–145,229–258,279–336,519–520; gregapi/data/CS.java:135; gregapi/data/FL.java:788–804; gregapi/util/WD.java:403–413; gregapi/tileentity/machines/MultiTileEntitySensorTE.java:124–138; gregtech/tileentity/sensors/MultiTileEntityThermometer.java:44–66. Implementation and actual evidence are recorded in the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). This decision does not complete B04 or waive any validation gate.
 
+
+### D172 — The large-boiler mains' live barometer overlay is not ported (2026-10-11): the static multiblockmains shell is restored; the per-tick dial stays in the boiler runtime batch
+
+**Context.** MultiTileEntityLargeBoiler draws its main block from the loader's `NBT_TEXTURE "largeboiler"` through `TileEntityBase10MultiBlockBase` (`machines/multiblockmains/largeboiler/colored{,_front}/overlay{,_front}/{bottom,top,side}`). On the facing side it additionally composes `BI.BAROMETER` with `BI.BAROMETER_SCALE[mBarometer]` under `CA_RED_64`, where `mBarometer` is derived from stored steam on every tick (`MultiTileEntityLargeBoiler.java:259,357-361`) and also gates the burst check. The modern tree has no barometer overlay art (only `tanks/barometer_gas_cylinder/*`, which is the gas cylinder's own set), and the modern machine block exposes only `FACING` plus `machine_state`.
+
+**Decision.** Restore the static six-face shell only (ids 17201-17205 mapped to `largeboiler`), and do **not** port the live dial. This is an intentional difference: the dial is a per-tick, per-block dynamic overlay keyed to a fluid amount, which the D145 blockstate channel cannot express, and no barometer art is imported. The dial, the burst pressure readout and the rest of the large-boiler runtime belong to the boiler/steam runtime batch, not to static art.
+
+>>>>>>> a461e4811 (docs(B10): record the large-boiler barometer difference and tighten its test)

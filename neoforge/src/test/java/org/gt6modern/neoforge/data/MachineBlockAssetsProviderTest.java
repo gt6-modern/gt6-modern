@@ -247,9 +247,32 @@ class MachineBlockAssetsProviderTest {
             // Not the placeholder: no single "all" texture, and real elements.
             assertTrue(!textures.has("all"), "id " + tail + " must not fall through to the placeholder");
             assertTrue(model.json().has("elements"), "id " + tail + " must have elements");
+
+            // Face-level binding, so a front/back swap cannot pass on the texture table alone.
+            // Two render passes: the base element first, then the overlay element.
+            assertEquals(2, model.json().getAsJsonArray("elements").size(), "render passes of " + tail);
+            JsonObject baseFaces = model.json().getAsJsonArray("elements").get(0)
+                .getAsJsonObject().getAsJsonObject("faces");
+            assertEquals("#front", baseFaces.getAsJsonObject("north").get("texture").getAsString(), "north of " + tail);
+            assertEquals("#back", baseFaces.getAsJsonObject("south").get("texture").getAsString(), "south of " + tail);
+            assertEquals("#bottom", baseFaces.getAsJsonObject("down").get("texture").getAsString(), "down of " + tail);
+            assertEquals("#top", baseFaces.getAsJsonObject("up").get("texture").getAsString(), "up of " + tail);
+            JsonObject overlayFaces = model.json().getAsJsonArray("elements").get(1)
+                .getAsJsonObject().getAsJsonObject("faces");
+            assertEquals("#overlay_front", overlayFaces.getAsJsonObject("north").get("texture").getAsString(),
+                "overlay north of " + tail);
             checked++;
         }
         assertEquals(5, checked, "the five large-boiler mains");
+
+        // The multiblockmains shape is a facing machine (S9Model.facing = true), so each row
+        // dispatches to facingBlockstateJson and carries the six facing variants rather than
+        // the single default variant.
+        JsonObject blockstate = MachineBlockAssetsProvider.facingBlockstateJson(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/multiblock_energy/17201"));
+        JsonObject variants = blockstate.getAsJsonObject("variants");
+        assertEquals(6, variants.size(), "facing variants: " + variants.keySet());
+        assertTrue(variants.has("facing=north"), "north variant present");
 
         // Every one of the twelve referenced textures must be packaged.
         for (String layer : new String[] {"colored", "colored_front", "overlay", "overlay_front"}) {

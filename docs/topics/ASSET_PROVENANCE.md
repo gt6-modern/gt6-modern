@@ -2725,6 +2725,11 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `E8CD54840D80BE4666AD4206FEDEC84054136518171A68E93E1F63ED4D6B6040`
   - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `3078282A2680D2BDFE2B57A5A582CE928D3AC2B9B9AF41D8EDE9A8FB1C9056D2`
   - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `3978EA9AFE6BFC3E2DE5C52BA70133B78FD51FF849C3461890B6C630DAAB777C`
+
+### S9 multiblockmains largeboiler (2026-10-11)
+
+Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the loader's `NBT_TEXTURE` name, per the batch-2 rule: `Loader_MultiTileEntities.java:1248-1252` registers the five large-boiler mains 17201-17205 with `NBT_TEXTURE, "largeboiler"`, and `TileEntityBase10MultiBlockBase.java:63-88` resolves `machines/multiblockmains/<name>/colored{,_front}/overlay{,_front}/{bottom,top,side}` from it (`FACES_TBS` at `CS.java:618` maps the shell's faces). The class's own `sColoreds`/`sOverlays` name `machines/tanks/boiler_steam`, but nothing in the pinned tree reads them (the class's `getTexture2` only calls super), so they are not the authority. Intentional texture-scope differences: the facing-side live barometer dial (`BI.BAROMETER` with `BAROMETER_SCALE[mBarometer]`, driven by stored steam) is not ported - see D167 - and `colored_front/{bottom,top}` / `overlay_front/{bottom,top}` are imported for completeness even though legacy only reaches them for facings this machine never takes.
+
 - **multiblockmains/largeboiler**
   - `E:/src/gt6-modern/.wt/f02/colored/bottom.png/E:/src/gt6-modern/.wt/f02/colored/side.png/E:/src/gt6-modern/.wt/f02/colored/top.png/E:/src/gt6-modern/.wt/f02/colored_front/bottom.png/E:/src/gt6-modern/.wt/f02/colored_front/side.png/E:/src/gt6-modern/.wt/f02/colored_front/top.png` SHA-256 `37DAB1B9C5E4ACBB51DD8DF66B4FFB391D9EAE3C6EE95C8FC5D15B3969E8810`
   - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png/E:/src/gt6-modern/.wt/f02/overlay/side.png/E:/src/gt6-modern/.wt/f02/overlay/top.png/E:/src/gt6-modern/.wt/f02/overlay_front/bottom.png/E:/src/gt6-modern/.wt/f02/overlay_front/side.png/E:/src/gt6-modern/.wt/f02/overlay_front/top.png` SHA-256 `F1C5FA5625303BA20B7BF175EB94DCC5A25E4A2ED2DAA79082CEE56628247E32`
