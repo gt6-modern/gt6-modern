@@ -265,14 +265,26 @@ class MachineBlockAssetsProviderTest {
         }
         assertEquals(5, checked, "the five large-boiler mains");
 
-        // The multiblockmains shape is a facing machine (S9Model.facing = true), so each row
-        // dispatches to facingBlockstateJson and carries the six facing variants rather than
-        // the single default variant.
-        JsonObject blockstate = MachineBlockAssetsProvider.facingBlockstateJson(
-            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/multiblock_energy/17201"));
-        JsonObject variants = blockstate.getAsJsonObject("variants");
+        // The multiblockmains shape is a facing machine: S9Model.facing is the dispatch input
+        // that selects facingBlockstateJson over the single-default-variant blockstateJson, so
+        // assert it directly - asserting the shape's own output would hold even if the
+        // dispatch stopped asking for it.
+        MachineCatalogEntry first = MachineCatalog.loadDefault().entries().stream()
+            .filter((e) -> e.id().path().equals("machine/multiblock_energy/17201"))
+            .findFirst().orElseThrow();
+        assertTrue(MachineBlockAssetsProvider.s9Model(
+            first, ResourceLocation.fromNamespaceAndPath("gt6modern", first.id().path())).facing(),
+            "the large-boiler shape must request the facing blockstate");
+
+        JsonObject variants = MachineBlockAssetsProvider.facingBlockstateJson(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/multiblock_energy/17201"))
+            .getAsJsonObject("variants");
         assertEquals(6, variants.size(), "facing variants: " + variants.keySet());
         assertTrue(variants.has("facing=north"), "north variant present");
+        // The single-default-variant form is what a non-facing machine would get instead.
+        assertEquals(1, MachineBlockAssetsProvider.blockstateJson(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/multiblock_energy/17201"))
+            .getAsJsonObject("variants").size(), "the default form stays single-variant");
 
         // Every one of the twelve referenced textures must be packaged.
         for (String layer : new String[] {"colored", "colored_front", "overlay", "overlay_front"}) {
