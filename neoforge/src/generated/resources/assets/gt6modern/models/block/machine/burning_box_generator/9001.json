@@ -4,11 +4,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#side"
+          "texture": "#bottom"
         },
         "east": {
           "cullface": "east",
-          "texture": "#side"
+          "texture": "#left"
         },
         "north": {
           "cullface": "north",
@@ -20,11 +20,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#side"
+          "texture": "#top"
         },
         "west": {
           "cullface": "west",
-          "texture": "#side"
+          "texture": "#right"
         }
       },
       "from": [
@@ -42,11 +42,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#overlay_side"
+          "texture": "#overlay_bottom"
         },
         "east": {
           "cullface": "east",
-          "texture": "#overlay_side"
+          "texture": "#overlay_left"
         },
         "north": {
           "cullface": "north",
@@ -58,11 +58,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#overlay_side"
+          "texture": "#overlay_top"
         },
         "west": {
           "cullface": "west",
-          "texture": "#overlay_side"
+          "texture": "#overlay_right"
         }
       },
       "from": [
@@ -80,11 +80,17 @@
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "back": "gt6modern:block/machine/generators/burning_fluidbed/colored/back",
+    "bottom": "gt6modern:block/machine/generators/burning_fluidbed/colored/bottom",
     "front": "gt6modern:block/machine/generators/burning_fluidbed/colored/front",
+    "left": "gt6modern:block/machine/generators/burning_fluidbed/colored/left",
     "overlay_back": "gt6modern:block/machine/generators/burning_fluidbed/overlay/back",
+    "overlay_bottom": "gt6modern:block/machine/generators/burning_fluidbed/overlay/bottom",
     "overlay_front": "gt6modern:block/machine/generators/burning_fluidbed/overlay/front",
-    "overlay_side": "gt6modern:block/machine/generators/burning_fluidbed/overlay/side",
+    "overlay_left": "gt6modern:block/machine/generators/burning_fluidbed/overlay/left",
+    "overlay_right": "gt6modern:block/machine/generators/burning_fluidbed/overlay/right",
+    "overlay_top": "gt6modern:block/machine/generators/burning_fluidbed/overlay/top",
     "particle": "gt6modern:block/machine/generators/burning_fluidbed/colored/front",
-    "side": "gt6modern:block/machine/generators/burning_fluidbed/colored/side"
+    "right": "gt6modern:block/machine/generators/burning_fluidbed/colored/right",
+    "top": "gt6modern:block/machine/generators/burning_fluidbed/colored/top"
   }
 }

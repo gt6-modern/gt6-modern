@@ -768,7 +768,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
         if (bottomTop != null) return new S9Model(s9CubeBottomTopJson(bottomTop.dir()), false);
         String extender = S9_STORAGE_EXTENDERS.get(tail);
-        if (extender != null) return new S9Model(s9ExtenderJson(extender), true);
+        if (extender != null) {
+            // 10060 is the long-item-pipeline endpoint, whose legacy CustomIcon names are
+            // front/back/side rather than the extender in/out pair.
+            return new S9Model(
+                "pipelines/item".equals(extender) ? s9ItemPipelineJson() : s9ExtenderJson(extender),
+                true);
+        }
         S7Texture cube = S9_STORAGE_CUBES.get(tail);
         if (cube != null) return new S9Model(s7CubeOverlayJson(cube), false);
         String plainStorage = S9_STORAGE_PLAIN.get(tail);
@@ -1066,14 +1072,22 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/side1");
-        textures.addProperty("bottom", base + "colored/bottom");
-        textures.addProperty("top", base + "colored/top");
-        textures.addProperty("front", base + "colored/face1");
-        textures.addProperty("back", base + "colored/face2");
-        textures.addProperty("left", base + "colored/side1");
-        textures.addProperty("right", base + "colored/side2");
-        for (String side : List.of("bottom", "top", "front", "back", "left", "right")) {
-            textures.addProperty("overlay_" + side, base + "overlay/" + side);
+        // MultiTileEntityReactorCore1x1/2x2 name the two along-axis ends and the four
+        // sides face1/face2 and side1/side2 in BOTH the colored and the overlay icon
+        // arrays (sColoreds/sOverlays, same order), so the overlay layer must reuse the
+        // same legacy file names as the base layer. The previous front/back/left/right
+        // overlay names exist on neither the colored nor the overlay disk set and left
+        // four overlay texture ids unresolved per core.
+        java.util.LinkedHashMap<String, String> faceTexture = new java.util.LinkedHashMap<>();
+        faceTexture.put("bottom", "bottom");
+        faceTexture.put("top", "top");
+        faceTexture.put("front", "face1");
+        faceTexture.put("back", "face2");
+        faceTexture.put("left", "side1");
+        faceTexture.put("right", "side2");
+        for (var face : faceTexture.entrySet()) {
+            textures.addProperty(face.getKey(), base + "colored/" + face.getValue());
+            textures.addProperty("overlay_" + face.getKey(), base + "overlay/" + face.getValue());
         }
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -1137,8 +1151,28 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * Legacy long-item-pipeline endpoint (MultiTileEntityLongDistancePipelineItem,
+     * machines/pipelines/item): colored front/back/side plus overlay front/back/side. Unlike
+     * MultiTileEntityExtender it does not name its ends in/out, so it must not reuse the
+     * extender face names - that left colored/in, colored/out, overlay/in and overlay/out
+     * unresolved for id 10060.
+     */
+    private static JsonObject s9ItemPipelineJson() {
+        return s9EndFaceCubeJson("pipelines/item", "front", "back");
+    }
+
     /** Legacy extender look (MultiTileEntityExtender): in/out on the two ends, side elsewhere. */
     private static JsonObject s9ExtenderJson(String dir) {
+        return s9EndFaceCubeJson(dir, "in", "out");
+    }
+
+    /**
+     * Cube shell for the legacy extender-family shapes: colored and overlay layers, with the
+     * north/south ends drawn from {@code frontFace}/{@code backFace} and every other face from
+     * the shared side texture.
+     */
+    private static JsonObject s9EndFaceCubeJson(String dir, String frontFace, String backFace) {
         String base = "gt6modern:block/machine/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1146,15 +1180,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         textures.addProperty("particle", base + "colored/side");
         textures.addProperty("bottom", base + "colored/side");
         textures.addProperty("top", base + "colored/side");
-        textures.addProperty("front", base + "colored/in");
-        textures.addProperty("back", base + "colored/out");
+        textures.addProperty("front", base + "colored/" + frontFace);
+        textures.addProperty("back", base + "colored/" + backFace);
         textures.addProperty("side", base + "colored/side");
         textures.addProperty("overlay_bottom", base + "overlay/side");
         textures.addProperty("overlay_top", base + "overlay/side");
-        textures.addProperty("overlay_front", base + "overlay/in");
-        textures.addProperty("overlay_back", base + "overlay/out");
+        textures.addProperty("overlay_front", base + "overlay/" + frontFace);
+        textures.addProperty("overlay_back", base + "overlay/" + backFace);
         textures.addProperty("overlay_side", base + "overlay/side");
         root.add("textures", textures);
+        return extendCubeShell(root);
+    }
+
+    /** The two-element full-cube shell (base + overlay) shared by the S9 extender shapes. */
+    private static JsonObject extendCubeShell(JsonObject root) {
         JsonArray elements = new JsonArray();
         for (boolean overlay : new boolean[]{false, true}) {
             JsonObject element = new JsonObject();
@@ -1306,14 +1345,19 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return entry.family() == MachineFamily.STEAM_ENGINE || entry.family() == MachineFamily.BURNING_BOX_GENERATOR;
     }
 
-    /** Generator burning_* / hot_fluid families reuse the S4 facing machine JSON shape. */
-    private static final Map<String, S4Family> S6_GENERATOR_FAMILIES = Map.ofEntries(
-        Map.entry("burning_brick", new S4Family("generators/burning_brick", "colored", "overlay_active", true)),
-        Map.entry("burning_solid", new S4Family("generators/burning_solid", "colored", "overlay_active", true)),
-        Map.entry("burning_liquid", new S4Family("generators/burning_liquid", "colored", "overlay_active", true)),
-        Map.entry("burning_gas", new S4Family("generators/burning_gas", "colored", "overlay_active", true)),
-        Map.entry("burning_fluidbed", new S4Family("generators/burning_fluidbed", "colored", "overlay_active", true)),
-        Map.entry("hot_fluid", new S4Family("generators/hot_fluid", "colored", "overlay_active", true))
+    /**
+     * Generator burning_* / hot_fluid families. MultiTileEntityGeneratorMetal's
+     * sColoreds/sOverlays/sOverlaysActive name all six faces (bottom, top, left, front,
+     * right, back) and the legacy dirs carry all six files, so unlike the other S4
+     * families these use a full six-face shell rather than the front/back/side shape.
+     */
+    private static final Map<String, String> S6_GENERATOR_FAMILIES = Map.ofEntries(
+        Map.entry("burning_brick", "generators/burning_brick"),
+        Map.entry("burning_solid", "generators/burning_solid"),
+        Map.entry("burning_liquid", "generators/burning_liquid"),
+        Map.entry("burning_gas", "generators/burning_gas"),
+        Map.entry("burning_fluidbed", "generators/burning_fluidbed"),
+        Map.entry("hot_fluid", "generators/hot_fluid")
     );
 
     private static final Map<Integer, String> S6_GENERATOR_TEXTURES = buildS6Generators();
@@ -1333,15 +1377,64 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return Map.copyOf(map);
     }
 
-    private static String s6GeneratorDir(ResourceLocation id) {
+    /**
+     * The generator texture directory for a burning_* / hot_fluid tail, or null for any
+     * other id. The null check on the family name is required: S6_GENERATOR_FAMILIES is an
+     * immutable map, whose get(null) throws rather than returning null, so every other
+     * S6 power id (the steam engines) depends on it.
+     */
+    static String s6GeneratorDir(ResourceLocation id) {
         Integer tail = machineTail(id);
         if (tail == null) return null;
         String family = S6_GENERATOR_TEXTURES.get(tail);
-        return family == null ? null : S6_GENERATOR_FAMILIES.get(family).dir();
+        return family == null ? null : S6_GENERATOR_FAMILIES.get(family);
     }
 
     private static JsonObject s6GeneratorJson(String dir, boolean active) {
-        return s4MachineJson(new S4Family(dir, "colored", "overlay_active", true), active);
+        return sixFaceMachineJson(dir, active);
+    }
+
+    /**
+     * Six-face machine shell for the legacy generator families whose icon sets name every
+     * face, so the side pair is left/right rather than a single shared side.
+     *
+     * <p>Up and down are stable: the blockstate only carries the four horizontal facings,
+     * so the model is never rotated onto a vertical axis, and legacy's CS.FACING_ROTATIONS
+     * maps bottom/top to index 0/1 for every horizontal facing. Left is the east face and
+     * right the west face, matching {@link #basicMachineJson}.
+     */
+    static JsonObject sixFaceMachineJson(String dir, boolean active) {
+        String base = "gt6modern:block/machine/" + dir + "/";
+        String overSet = active ? "overlay_active" : "overlay";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/front");
+        for (String face : List.of("bottom", "top", "front", "back", "left", "right")) {
+            textures.addProperty(face, base + "colored/" + face);
+            textures.addProperty("overlay_" + face, base + overSet + "/" + face);
+        }
+        root.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
+            element.add("from", from); element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String face : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = face.equals("north") ? "front" : face.equals("south") ? "back"
+                    : face.equals("up") ? "top" : face.equals("down") ? "bottom"
+                    : face.equals("east") ? "left" : "right";
+                JsonObject faceObject = new JsonObject();
+                faceObject.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                faceObject.addProperty("cullface", face);
+                faces.add(face, faceObject);
+            }
+            element.add("faces", faces); elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
     }
 
     record S6Solar(String dir) {}
@@ -1370,14 +1463,21 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/side_facing");
+        // Legacy sColoreds/sOverlays/sOverlaysActive use the same five names in the same
+        // order (side_facing, side, bottom_facing, bottom, top) for the base and the
+        // overlay layers, so the overlay must reuse the base-layer file names. The old
+        // front/back overlay names exist in no layer set and left overlay_front and
+        // overlay_back unresolved.
         textures.addProperty("front", base + "colored/side_facing");
         textures.addProperty("back", base + "colored/side");
         textures.addProperty("side", base + "colored/side");
         textures.addProperty("bottom", base + "colored/bottom");
         textures.addProperty("top", base + "colored/top");
-        for (String side : List.of("front", "back", "side", "bottom", "top")) {
-            textures.addProperty("overlay_" + side, base + over + "/" + side);
-        }
+        textures.addProperty("overlay_front", base + over + "/side_facing");
+        textures.addProperty("overlay_back", base + over + "/side");
+        textures.addProperty("overlay_side", base + over + "/side");
+        textures.addProperty("overlay_bottom", base + over + "/bottom");
+        textures.addProperty("overlay_top", base + over + "/top");
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
         for (boolean overlay : new boolean[]{false, true}) {
@@ -1414,14 +1514,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/front");
+        // Legacy sColoreds/sOverlays list the same eight names in the same order, so the
+        // vertical overlay faces are overlay/pipe and overlay/pipe_side, not overlay/bottom
+        // and overlay/top (neither of which exists). The old names left two overlay ids
+        // unresolved per steam engine.
         textures.addProperty("front", base + "colored/front");
         textures.addProperty("back", base + "colored/back");
         textures.addProperty("side", base + "colored/side");
         textures.addProperty("bottom", base + "colored/pipe");
         textures.addProperty("top", base + "colored/pipe_side");
-        for (String side : List.of("front", "back", "side", "bottom", "top")) {
-            textures.addProperty("overlay_" + side, base + "overlay/" + side);
-        }
+        textures.addProperty("overlay_front", base + "overlay/front");
+        textures.addProperty("overlay_back", base + "overlay/back");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        textures.addProperty("overlay_bottom", base + "overlay/pipe");
+        textures.addProperty("overlay_top", base + "overlay/pipe_side");
         root.add("textures", textures);
         JsonArray elements = new JsonArray();
         for (boolean overlay : new boolean[]{false, true}) {
@@ -1571,12 +1677,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             for (int axis = 0; axis < 3; axis++) { from.add(0); to.add(16); }
             element.add("from", from); element.add("to", to);
             JsonObject faces = new JsonObject();
-            for (String side : List.of("north", "south", "west", "east", "up", "down")) {
-                String textureName = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
-                JsonObject face = new JsonObject();
-                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
-                face.addProperty("cullface", side);
-                faces.add(side, face);
+            for (String face : List.of("north", "south", "west", "east", "up", "down")) {
+                String textureName = face.equals("north") ? "front" : face.equals("south") ? "back" : "side";
+                JsonObject faceObject = new JsonObject();
+                faceObject.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                faceObject.addProperty("cullface", face);
+                faces.add(face, faceObject);
             }
             element.add("faces", faces); elements.add(element);
         }
