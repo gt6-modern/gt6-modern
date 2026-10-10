@@ -4,11 +4,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#bottom"
+          "texture": "#side"
         },
         "east": {
           "cullface": "east",
-          "texture": "#left"
+          "texture": "#side"
         },
         "north": {
           "cullface": "north",
@@ -20,11 +20,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#top"
+          "texture": "#side"
         },
         "west": {
           "cullface": "west",
-          "texture": "#right"
+          "texture": "#side"
         }
       },
       "from": [
@@ -42,11 +42,11 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#overlay_bottom"
+          "texture": "#overlay_side"
         },
         "east": {
           "cullface": "east",
-          "texture": "#overlay_left"
+          "texture": "#overlay_side"
         },
         "north": {
           "cullface": "north",
@@ -58,11 +58,11 @@
         },
         "up": {
           "cullface": "up",
-          "texture": "#overlay_top"
+          "texture": "#overlay_side"
         },
         "west": {
           "cullface": "west",
-          "texture": "#overlay_right"
+          "texture": "#overlay_side"
         }
       },
       "from": [
@@ -79,18 +79,12 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/back",
-    "bottom": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/bottom",
-    "front": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/front",
-    "left": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/left",
-    "overlay_back": "gt6modern:block/machine/basicmachines/kinetic_flux/overlay_active/back",
-    "overlay_bottom": "gt6modern:block/machine/basicmachines/kinetic_flux/overlay_active/bottom",
-    "overlay_front": "gt6modern:block/machine/basicmachines/kinetic_flux/overlay_active/front",
-    "overlay_left": "gt6modern:block/machine/basicmachines/kinetic_flux/overlay_active/left",
-    "overlay_right": "gt6modern:block/machine/basicmachines/kinetic_flux/overlay_active/right",
-    "overlay_top": "gt6modern:block/machine/basicmachines/kinetic_flux/overlay_active/top",
-    "particle": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/front",
-    "right": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/right",
-    "top": "gt6modern:block/machine/basicmachines/kinetic_flux/colored/top"
+    "back": "gt6modern:block/machine/engines/kinetic_flux/colored/back",
+    "front": "gt6modern:block/machine/engines/kinetic_flux/colored/front",
+    "overlay_back": "gt6modern:block/machine/engines/kinetic_flux/overlay/back",
+    "overlay_front": "gt6modern:block/machine/engines/kinetic_flux/overlay/front",
+    "overlay_side": "gt6modern:block/machine/engines/kinetic_flux/overlay/side",
+    "particle": "gt6modern:block/machine/engines/kinetic_flux/colored/front",
+    "side": "gt6modern:block/machine/engines/kinetic_flux/colored/side"
   }
 }
