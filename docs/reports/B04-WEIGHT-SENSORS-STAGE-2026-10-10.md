@@ -4,7 +4,7 @@
 
 **B04 — Storage, transport and automatic control: four-tier weight-sensor consumer stage.** This is a reviewable functional stage within the active B04 package, not whole-package completion or `COMPLETE_ON_MAIN`.
 
-Evidence cutoff: 2026-10-10 03:38 UTC. **Validated candidate awaiting exact-head independent review.** The earlier PR #381 head `cdc9` and its preceding review do not certify this new stage. The ten-path implementation window was recorded on main `ae891398`; that coordination change is not a weight implementation commit. Combined candidate validation is recorded below. Backup, publication and independent review of the exact resulting head remain pending.
+**State: ACTIVE / WIP; validated review-correction candidate awaiting backup, publication and exact-head independent review.** The original weight-stage candidate was published on [PR #381](https://github.com/gt6-modern/gt6-modern/pull/381) at `9d37a57809e8ffb29a10d237f820f78d00c887cb`, and its exact-source backup was completed. The 03:38 UTC validation cutoff and results below belong to that head. Two subsequent actionable P2 review findings are addressed by the correction described below; the original validation does not certify the correction. The ten-path implementation window was recorded on main `ae891398`; that coordination change is not a weight implementation commit.
 
 ## Changed
 
@@ -48,7 +48,7 @@ None within the supported gameplay mappings. Existing no-forced-load platform po
 
 ## Validation
 
-Final candidate evidence was checked against the test XML, completed native report, per-ID comparison and restart logs. No test result from an earlier PR head substitutes for these runs.
+The following evidence was checked against the test XML, completed native report, per-ID comparison and restart logs for published head `9d37a57809e8ffb29a10d237f820f78d00c887cb`. It remains historical evidence for that original weight stage, not validation of the subsequent review corrections.
 
 - **Fresh core focused gate: PASS, 31 tests**, exit 0, no failures/errors/skips. `:core:test` selected `B04SensorWeightMeasurementsTest` (17 new), `B04SensorMeasurementKindTest` (8) and `B04TransportSensorKindTest` (6).
 - **Fresh NeoForge focused gate: PASS, 95 tests**, exit 0, no failures/errors/skips. The two new suites contain 12 item-adapter and 10 source-helper tests; 73 existing regression tests cover container, dirty persistence, panel codec, transport/world runtime, platform integration, transport measurements and rendering (nine renderer tests).
@@ -57,8 +57,27 @@ Final candidate evidence was checked against the test XML, completed native repo
 - **Complete official native run: 743 cases, 739 PASS and four required failures; driver exit 1.** The report is complete and fresh, using the existing test world. All 11 newly added required weight cases pass in this full run: the four tiers, adjacent-half double chest, sided furnace, actual GT6 Drawer capability, empty smeltery, smeltery contents/pending-input preservation, absent neighbour chunk, and real lamp on/off notification. The per-ID comparison retains all 732 prior IDs and adds exactly these 11. Its sole prior-ID status change is `verifytreeproductsafteractualserverrestart`, previously PASS, now rejected by the same-JVM prepare/verify guard.
 - **Four native prerequisite failures, retained verbatim in the full result:** `naturallayeroresurvivesrealunloadandcanbesurvivalminedexactlyonce`, `naturalmaterialmarkerssurviverealchunkunloadandyieldexactlyonce` and `normalterrainsuppliesrealtreeleavesandhandcollectiblesticks` require normal terrain instead of the flat fixture; `verifytreeproductsafteractualserverrestart` requires an actual server restart. This run is not all-green and is not reclassified as 740 passes.
 - **Separate actual-restart supplement: PASS.** After the prior server's clean shutdown, a new official `:neoforge:runWorldgenAuditServer` launch reopened the same `gameTestRuntime/world`. Without invoking prepare, `verifytreeproductsafteractualserverrestart` passed its unchanged same-JVM guard and produced `G06_RESTART_VERIFIED bagResin=1 mapleCup=250 blueberry=1 repeatNoDuplicate=true`, matching test-method metadata and a lime success marker. The server stopped normally, exit 0; original server properties were restored byte-for-byte. The separate launch, previous shutdown, absence of a prepare marker and intact guard establish the cross-process supplement; no server child PID was recorded or inferred from a Gradle daemon PID. This evidence supplements, but does not rewrite, the 743-case full report. The three normal-terrain prerequisites are not claimed as freshly rerun here.
-- **Source stability:** 89,280 protected paths showed zero drift before/after combined validation and after the restart supplement. The final report update is documentation-only; runtime code is unchanged.
+- **Source stability:** 89,280 protected paths showed zero drift before/after combined validation and after the restart supplement. The report update accompanying that original head was documentation-only; the subsequent review corrections below change runtime code and require fresh validation.
 - Manual client visual acceptance was waived by the user. Automated renderer, synchronization and resource regressions remain in the acceptance scope and the completed Java suite. No new resources or schemas are generated by this stage, and no separate datagen execution or real network multiplayer acceptance is claimed.
+
+## PR #381 weight review corrections (2026-10-10)
+
+The published original head received two actionable findings: [unresolved-container loot side effects](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4236284833) and [Global Dump historical-slot traversal](https://github.com/gt6-modern/gt6-modern/pull/381#discussion_r4236284835). The correction stays within the existing NeoForge weight helper, its B04 unit tests and the B04 native holder; pure-core tier arithmetic remains unchanged.
+
+- **Unresolved loot:** Minecraft's `RandomizableContainerBlockEntity.getItem` may unpack a pending loot table. Before inventory enumeration, the helper checks `RandomizableContainer.getLootTable()`. A non-null key returns `(0, 65535)` without opening the container or reading its inventory. After normal player opening resolves the table, ordinary weight sampling resumes. This is the platform adaptation needed to keep sampling read-only.
+- **Global Dump:** the legacy Dump inherits sided-inventory access through `TileEntityBase07Paintable` / `TileEntityBase06Covers`; `MultiTileEntityEnderGarbageDump.getStackInSlot` and `getSizeInventory` expose global garbage stacks, inherited `getAccessibleSlotsFromSide2` supplies ascending slot order, and `OM.weight(ItemStack)` multiplies the full stack count. Excluding the Dump or weighing only a native-sized display stack would omit supported source behavior.
+- **Modern traversal:** resolve the existing sided handler and its slot count before accessing the pool, preserving capability and active-host gates. Reuse the pool's existing active-slot BitSet in ascending order, read each active stack through the resolved handler, and weigh a copy with its full stored quantity. Stop immediately at tier saturation. Historical zero-count slots receive no item lookup or stack copy; BitSet word traversal remains, so this is not a constant-time aggregate. The pool, its quantities/components, dirty state, save schema and public APIs are unchanged; no cache or fixed slot cap is added.
+- **Regression scope:** four Dump unit cases cover revived historical slots with above-native-max quantities and exact read order, zero-mass entries followed by saturation, a zero saved-slot bound, and inactive/null-capability handling. Two loot unit cases cover unresolved ordinary/sided containers across all four tiers and resolved-container sampling across those tiers, including Light saturation early-stop. Three new native cases cover real pending-loot chest and barrel hosts before/after normal opening and real Dump full-quantity sampling with source-side gating, reopening and removal. The focused and full validation results are recorded below.
+
+**Correction validation (2026-10-10 04:30 UTC):** completed with the four known native prerequisites retained.
+
+- **Focused:** 101 NeoForge tests freshly pass, including 16 source-helper cases (the original ten, four Dump and two loot regressions). The 31 core focused tests pass via `FROM-CACHE`; they are reused evidence, not a fresh execution. Core production arithmetic is unchanged.
+- **Targeted native:** the three added cases pass with official method metadata and lime success markers; the targeted server stops normally, exit 0. This development capture is separate from the complete native gate.
+- **Complete official native:** **746 cases / 742 PASS / four required prerequisite failures, driver exit 1**. All three added cases pass. The per-ID comparison against 743 retains every previous ID with no status changes. The same three normal-terrain cases and same-JVM restart guard remain failed; no all-green or 743-pass reinterpretation is made. The separate actual-restart PASS recorded above belongs to original head `9d37` and is reused historical evidence, not a restart rerun for this correction.
+- **Full `test build`: PASS, exit 0.** Java XML records **3,827 tests**, no failures/errors/skips: **1,605 fresh NeoForge** and **2,222 reused** (core 1,891 from cache; migration 328 and localization three UP-TO-DATE). The separate Python suite freshly passes **53 tests**, exit 0.
+- **Source stability:** all **89,280 protected paths**, including generated content, remain unchanged between candidate freeze and completed gates. The initial native compilation failed on an incorrect `BlockState` package reference in the added test cleanup; that mechanical correction precedes the successful gates, and the failure log is retained.
+
+The new result supplements rather than replaces the original-head evidence above. Exact-source backup, publication and independent review of the corrected head are pending. No new gameplay decision, framework, real-multiplayer acceptance or whole-B04 completion is introduced.
 
 ## Documentation updated
 
@@ -66,7 +85,7 @@ This stage updates this report and appends the registered sections “B04 weight
 
 ## Risks / TODO
 
-- Backup, publication and independent review of the actual weight-stage head remain open. The complete native run retains the four prerequisite failures described above, with a separate successful real-restart supplement. B04 stays active.
+- Original head `9d37a57809e8ffb29a10d237f820f78d00c887cb` was published and backed up. The review-correction candidate has completed validation with the known prerequisites retained, and still requires an exact-source backup before publication and independent review of its resulting head. The original complete native run retains the four prerequisite failures described above, with a separate successful real-restart supplement. B04 stays active.
 - General `OM.anydata`/recycling composites, arbitrary machine-item and container-item composition, covers/foam contribution and general tool-item composition are not bridged. Unknown composition returning zero is not full parity.
 - Legal component-backed pipe/cable forms can use the form-weight path; this does **not** establish complete composition parity for every separately registered transport pipe/cable block item, machine item or future prefix mapping. No pipe runtime, pipe registration, stack-limit migration or acquisition work is included.
 - Large-crucible/multiblock-part weight providers are outside this stage. The small-smeltery provider must not stand in for them.
@@ -74,4 +93,4 @@ This stage updates this report and appends the registered sections “B04 weight
 
 ## Next task
 
-Complete backup and publication of this validated B04 weight-sensor candidate, then obtain independent review of the exact published head. Do not begin a new delivery package or claim whole-B04 completion from this report.
+Back up the validated review-correction source before publication, then publish and obtain independent review of that exact head. Do not begin a new delivery package or claim whole-B04 completion from this report.

@@ -621,6 +621,326 @@ public final class B04WeightSensorGameTests {
     private static void require(boolean condition, String message) {
         if (!condition) throw new GameTestAssertException(message);
     }
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
+    public void unresolvedLootChestRemainsUntouchedUntilPlayerOpens(GameTestHelper helper) {
+        runUnresolvedLoot(helper, Blocks.CHEST);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
+    public void unresolvedLootBarrelRemainsUntouchedUntilPlayerOpens(GameTestHelper helper) {
+        runUnresolvedLoot(helper, Blocks.BARREL);
+    }
+
+    private static void runUnresolvedLoot(GameTestHelper helper, Block targetBlock) {
+        // Clear the block above TARGET so the mock player can stand in open space.
+        helper.setBlock(TARGET.above(), Blocks.AIR);
+
+        MaterialId copper = MaterialId.gt6Modern("copper");
+
+        MachineBlockEntity sensor = placeSensor(helper, 31011, SensorMode.GREATER);
+        sensor.setSensorFacings(Direction.EAST, Direction.NORTH);
+
+        helper.setBlock(TARGET, targetBlock);
+        net.minecraft.world.level.block.entity.BlockEntity targetBe = helper.getBlockEntity(TARGET);
+        require(targetBe instanceof net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity,
+            "target block entity must be a RandomizableContainerBlockEntity");
+        net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity randomizable =
+            (net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity) targetBe;
+
+        // Program a built-in loot table with a fixed nonzero seed. These setters must not
+        // trigger any loot-table resolution; nothing here may touch contents.
+        randomizable.setLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+        randomizable.setLootTableSeed(602214076000L);
+        randomizable.setChanged();
+
+        require(
+            randomizable.getLootTable() == net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON,
+            "loot table key must survive setLootTable before opening");
+        require(randomizable.getLootTableSeed() == 602214076000L,
+            "loot table seed must survive setLootTableSeed before opening");
+
+        // Baseline saved NBT (serializes only key + seed; no unpack).
+        CompoundTag beforeNbt = helper.getBlockEntity(TARGET)
+            .saveWithoutMetadata(helper.getLevel().registryAccess()).copy();
+        assertLootMetadataPersisted(beforeNbt, "before opening");
+
+        // Three production ticks; contents must never resolve, weight must read 0.
+        for (int i = 0; i < 3; i++) {
+            tickSensor(helper, sensor);
+            assertReading(sensor, 0L);
+            require(helper.getBlockEntity(TARGET)
+                    .saveWithoutMetadata(helper.getLevel().registryAccess()).equals(beforeNbt),
+                "saved NBT mutated before opening on tick " + i);
+            require(randomizable.getLootTable()
+                    == net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON,
+                "loot table key changed before opening on tick " + i);
+            require(randomizable.getLootTableSeed() == 602214076000L,
+                "loot table seed changed before opening on tick " + i);
+            assertLootMetadataPersisted(
+                helper.getBlockEntity(TARGET).saveWithoutMetadata(helper.getLevel().registryAccess()),
+                "after tick " + i + " before opening");
+        }
+
+        Container container = (Container) randomizable;
+        BlockPos absolute = helper.absolutePos(TARGET);
+        net.minecraft.server.level.ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        try {
+            player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            player.setPos(absolute.getX() + 0.5D, absolute.getY() + 1.0D, absolute.getZ() + 0.5D);
+            BlockState state = helper.getBlockState(TARGET);
+            net.minecraft.world.phys.BlockHitResult hit =
+                new net.minecraft.world.phys.BlockHitResult(
+                    net.minecraft.world.phys.Vec3.atCenterOf(absolute), Direction.UP, absolute, false);
+            require(state.useWithoutItem(helper.getLevel(), player, hit).consumesAction(),
+                "normal open must consume the action");
+
+            require(randomizable.getLootTable() == null,
+                "loot table key must be cleared after normal open");
+            require(player.containerMenu instanceof net.minecraft.world.inventory.ChestMenu,
+                "normal open must install a ChestMenu");
+            net.minecraft.world.inventory.ChestMenu menu =
+                (net.minecraft.world.inventory.ChestMenu) player.containerMenu;
+            require(menu.getContainer() == container,
+                "menu must back the exact source container");
+
+            // The container is already unpacked by the normal open; contents are now observable.
+            ItemStack[] generated = snapshot(container);
+            boolean sawItem = false;
+            for (ItemStack stack : generated) {
+                if (!stack.isEmpty()) {
+                    sawItem = true;
+                    break;
+                }
+            }
+            require(sawItem, "normal open must generate at least one nonempty slot");
+
+            double known = 0.0D;
+            for (ItemStack stack : generated) {
+                known += ItemStackWeightAdapter.weightKg(stack);
+            }
+            if (known < 1.0D) {
+                int empty = -1;
+                for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                    if (container.getItem(slot).isEmpty()) {
+                        empty = slot;
+                        break;
+                    }
+                }
+                require(empty >= 0, "no empty slot available for fallback copper ingot");
+                ItemStack fallback = MaterialFormStacks.create(copper, "ingot", 1);
+                double expectedFallback = RuleMaterialProfiles.require(copper)
+                    .weight(new MaterialAmount(U));
+                require(ItemStackWeightAdapter.weightKg(fallback) == expectedFallback,
+                    "fallback copper ingot adapter weight must match rule profile weight");
+                container.setItem(empty, fallback);
+                container.setChanged();
+            }
+
+            ItemStack[] afterFill = snapshot(container);
+            double total = 0.0D;
+            for (ItemStack stack : afterFill) {
+                total += ItemStackWeightAdapter.weightKg(stack);
+            }
+            long expected = (long) Math.min(65535L, total);
+            require(expected > 0L, "expected reading must be positive, saw " + expected);
+
+            CompoundTag afterNbt = helper.getBlockEntity(TARGET)
+                .saveWithoutMetadata(helper.getLevel().registryAccess()).copy();
+            require(randomizable.getLootTable() == null,
+                "loot table key must remain cleared after resolution");
+
+            for (int i = 0; i < 3; i++) {
+                tickSensor(helper, sensor);
+                assertReading(sensor, expected);
+                assertUnchanged(container, afterFill);
+                require(helper.getBlockEntity(TARGET)
+                        .saveWithoutMetadata(helper.getLevel().registryAccess()).equals(afterNbt),
+                    "saved NBT mutated after resolution on tick " + i);
+            }
+
+            helper.succeed();
+        } finally {
+            player.closeContainer();
+            helper.getLevel().getServer().getPlayerList().remove(player);
+        }
+    }
+
+    private static void assertLootMetadataPersisted(CompoundTag saved, String phase) {
+        require(saved.contains("LootTable"), "LootTable must be persisted " + phase);
+        require(saved.contains("LootTableSeed"), "LootTableSeed must be persisted " + phase);
+        require(saved.getString("LootTable")
+                .equals(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON.location().toString()),
+            "persisted LootTable key mismatch " + phase);
+        require(saved.getLong("LootTableSeed") == 602214076000L,
+            "persisted LootTableSeed mismatch " + phase);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 120)
+    public void dumpWeightUsesFullPoolQuantityAndRespectsSourceGate(GameTestHelper helper) {
+        final String prefix = "dumpsensorfixture_" + java.util.UUID.randomUUID().toString();
+        final java.util.List<Integer> ownSlots = new java.util.ArrayList<>();
+        net.minecraft.server.level.ServerLevel level = helper.getLevel();
+        net.minecraft.core.BlockPos absoluteTarget = helper.absolutePos(TARGET);
+
+        MachineBlockEntity host = null;
+        Integer activeSlot = null;
+        final CompoundTag beforePoolNbt;
+        final boolean beforeDirty;
+        final double totalKg;
+        final long expected;
+
+        EnderGarbageItemPool pool = EnderGarbageItemPool.get(level);
+        try {
+            for (int i = 0; i < 8; i++) {
+                net.minecraft.world.item.ItemStack tomb = namedIron(prefix + "_tomb_" + i);
+                int candidate = pool.getSlots();
+                require(pool.deposit(tomb, 1), "fixture tombstone deposit must succeed at candidate " + candidate);
+                ownSlots.add(candidate);
+                net.minecraft.world.item.ItemStack removed = pool.extractItem(candidate, 1, false);
+                require(removed.getCount() == 1,
+                    "fixture tombstone extraction must remove exactly one from " + candidate);
+            }
+
+            net.minecraft.world.item.ItemStack activeFixture = namedIron(prefix + "_active");
+            int fixtureCandidate = pool.getSlots();
+            require(pool.deposit(activeFixture, 1000), "active fixture deposit must succeed");
+            ownSlots.add(fixtureCandidate);
+            activeSlot = Integer.valueOf(fixtureCandidate);
+            require(pool.getQuantityInSlot(fixtureCandidate) == 1000,
+                "active fixture slot quantity must equal 1000");
+
+            beforePoolNbt = pool.save(new CompoundTag(), level.registryAccess()).copy();
+            beforeDirty = pool.isDirty();
+
+            double acc = 0.0D;
+            for (int slot = pool.nextNonEmptySlot(0); slot != -1; slot = pool.nextNonEmptySlot(slot + 1)) {
+                int qty = pool.getQuantityInSlot(slot);
+                require(qty > 0, "sparse slot " + slot + " must report positive quantity");
+                net.minecraft.world.item.ItemStack display = pool.getStackInSlot(slot);
+                net.minecraft.world.item.ItemStack unit = display.copyWithCount(1);
+                acc += ItemStackWeightAdapter.weightKg(unit) * ((double) qty);
+            }
+            totalKg = acc;
+            expected = (long) (Math.min(65535000.0D, totalKg) / 1000.0D);
+            require(expected > 0L, "expected whole-pool weight must be positive");
+
+            net.minecraft.world.level.block.Block dumpBlock = Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse("gt6modern:machine/storage_item/32710")).get();
+            require(dumpBlock != null, "dump block must resolve from registry name");
+            helper.setBlock(TARGET.below(2), net.minecraft.world.level.block.Blocks.STONE);
+            helper.setBlock(TARGET.below(), net.minecraft.world.level.block.Blocks.RAIL);
+            helper.setBlock(TARGET, dumpBlock.defaultBlockState());
+            host = (MachineBlockEntity) helper.getBlockEntity(TARGET);
+            require(host != null, "dump host must carry a MachineBlockEntity");
+
+            MachineBlockEntity sensor = placeSensor(helper, 31012, SensorMode.GREATER);
+            sensor.setSensorFacings(Direction.EAST, Direction.NORTH);
+
+            net.minecraft.world.level.block.entity.BlockEntity actualSource =
+                level.getBlockEntity(absoluteTarget);
+            require(actualSource == host, "sensor source must be the real dump host");
+
+            net.neoforged.neoforge.items.IItemHandler realHandler = host.itemHandler(Direction.SOUTH);
+            require(realHandler != null, "unblocked dump south capability must be non-null");
+            require(realHandler.getSlots() > 0, "unblocked dump capability must expose slots");
+            net.neoforged.neoforge.items.IItemHandler levelHandler = level.getCapability(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                absoluteTarget, Direction.SOUTH);
+            require(levelHandler != null, "unblocked level south capability must be non-null");
+            require(levelHandler.getSlots() > 0, "unblocked level capability must expose slots");
+
+            for (int i = 0; i < 3; i++) {
+                tickSensor(helper, sensor);
+                assertReading(sensor, expected);
+                require(beforePoolNbt.equals(pool.save(new CompoundTag(), level.registryAccess())),
+                    "pool NBT must be unchanged after measurement " + i);
+                require(pool.isDirty() == beforeDirty,
+                    "pool dirty flag must be unchanged after measurement " + i);
+                require(pool.getQuantityInSlot(activeSlot.intValue()) == 1000,
+                    "active fixture quantity must stay 1000 after measurement " + i);
+            }
+            net.minecraft.world.item.ItemStack activeNow = pool.getStackInSlot(activeSlot.intValue());
+            require(activeNow.getCount() == 64, "active fixture display count must be capped at 64");
+            require(net.minecraft.world.item.ItemStack.isSameItemSameComponents(activeFixture, activeNow),
+                "active fixture identity components must be unchanged");
+
+            host.attachments().install(
+                org.gt6modern.core.attachment.AttachmentSide.SOUTH,
+                org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment().withState(
+                    org.gt6modern.core.attachment.AttachmentFields.of(
+                        org.gt6modern.core.attachment.covers.ShutterCoverBehavior.MODE_FIELD,
+                        "inverted")));
+            host.invalidateCapabilities();
+
+            require(host.itemHandler(Direction.SOUTH) == null,
+                "inverted shutter must block the south item handler");
+            require(level.getCapability(
+                    net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    absoluteTarget, Direction.SOUTH) == null,
+                "inverted shutter must block the south level capability");
+
+            tickSensor(helper, sensor);
+            assertReading(sensor, 0L);
+            require(beforePoolNbt.equals(pool.save(new CompoundTag(), level.registryAccess())),
+                "pool NBT must be unchanged while source is gated");
+            require(pool.isDirty() == beforeDirty, "pool dirty flag must be unchanged while source is gated");
+            require(pool.getQuantityInSlot(activeSlot.intValue()) == 1000,
+                "active fixture quantity must stay 1000 while source is gated");
+
+            host.attachments().remove(org.gt6modern.core.attachment.AttachmentSide.SOUTH);
+            host.invalidateCapabilities();
+            require(host.itemHandler(Direction.SOUTH) != null,
+                "south capability must be restored after shutter removal");
+            require(level.getCapability(
+                    net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                    absoluteTarget, Direction.SOUTH) != null,
+                "south level capability must be restored after shutter removal");
+
+            tickSensor(helper, sensor);
+            assertReading(sensor, expected);
+            require(beforePoolNbt.equals(pool.save(new CompoundTag(), level.registryAccess())),
+                "pool NBT must be unchanged after shutter removal reading");
+            require(pool.isDirty() == beforeDirty,
+                "pool dirty flag must be unchanged after shutter removal reading");
+            require(pool.getQuantityInSlot(activeSlot.intValue()) == 1000,
+                "active fixture quantity must stay 1000 after shutter removal");
+
+            helper.setBlock(TARGET, net.minecraft.world.level.block.Blocks.AIR);
+
+            tickSensor(helper, sensor);
+            assertReading(sensor, 0L);
+            require(beforePoolNbt.equals(pool.save(new CompoundTag(), level.registryAccess())),
+                "pool NBT must be unchanged after source removal");
+            require(pool.isDirty() == beforeDirty, "pool dirty flag must be unchanged after source removal");
+            require(pool.getQuantityInSlot(activeSlot.intValue()) == 1000,
+                "active fixture quantity must stay 1000 after source removal");
+
+            helper.succeed();
+        } finally {
+            for (Integer slot : ownSlots) {
+                int index = slot.intValue();
+                while (pool.getQuantityInSlot(index) > 0) {
+                    net.minecraft.world.item.ItemStack removed = pool.extractItem(index, Integer.MAX_VALUE, false);
+                    require(!removed.isEmpty(), "finally cleanup must make progress on slot " + index);
+                }
+            }
+            net.minecraft.world.level.block.state.BlockState current = helper.getBlockState(TARGET);
+            net.minecraft.world.level.block.Block dumpBlock = Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse("gt6modern:machine/storage_item/32710")).get();
+            if (dumpBlock != null && current.is(dumpBlock)) {
+                helper.setBlock(TARGET, net.minecraft.world.level.block.Blocks.AIR);
+            }
+        }
+    }
+
+    private static net.minecraft.world.item.ItemStack namedIron(String name) {
+        net.minecraft.world.item.ItemStack stack = new net.minecraft.world.item.ItemStack(
+            net.minecraft.world.item.Items.IRON_INGOT, 1);
+        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+            net.minecraft.network.chat.Component.literal(name));
+        return stack;
+    }
+
 }
 
 

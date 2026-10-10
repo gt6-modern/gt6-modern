@@ -7,7 +7,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -55,6 +57,10 @@ final class SensorWeightMeasurements {
             return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
         }
 
+        if (be instanceof RandomizableContainer randomizable && randomizable.getLootTable() != null) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
         if (be instanceof ToolSmelteryBlockEntity smeltery) {
             return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, smeltery.contentsWeightKg());
         }
@@ -78,8 +84,34 @@ final class SensorWeightMeasurements {
         if (handler == null) {
             return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
         }
-        return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.measure(kind, handler.getSlots(),
+        int savedSlotCount = handler.getSlots();
+        if (savedSlotCount == 0) {
+            return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, 0.0D);
+        }
+
+        if (be instanceof MachineBlockEntity machine && machine.enderGarbageDump() != null
+                && be.getLevel() instanceof ServerLevel serverLevel) {
+            return measureEnderGarbageDump(kind, EnderGarbageItemPool.get(serverLevel), handler, savedSlotCount);
+        }
+
+        return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.measure(kind, savedSlotCount,
                 i -> ItemStackWeightAdapter.weightKg(handler.getStackInSlot(i)));
+    }
+
+    static SensorReading measureEnderGarbageDump(SensorMeasurementKind kind, EnderGarbageItemPool pool,
+            IItemHandler handler, int savedSlotCount) {
+        double total = 0.0D;
+        for (int slot = pool.nextNonEmptySlot(0); slot >= 0 && slot < savedSlotCount;
+                slot = pool.nextNonEmptySlot(slot + 1)) {
+            ItemStack stack = handler.getStackInSlot(slot);
+            double weight = ItemStackWeightAdapter.weightKg(stack.copyWithCount(pool.getQuantityInSlot(slot)));
+            total += weight;
+            SensorReading reading = org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, total);
+            if (reading.value() == reading.max()) {
+                return reading;
+            }
+        }
+        return org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, total);
     }
 
     // Concrete whitelist mirroring the current registrations in Gt6MachineCapabilities / Gt6TransportCapabilities.

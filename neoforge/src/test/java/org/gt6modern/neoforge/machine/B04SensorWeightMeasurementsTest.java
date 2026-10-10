@@ -15,8 +15,11 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
+import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -25,6 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
@@ -205,6 +209,96 @@ class B04SensorWeightMeasurementsTest {
         public boolean canTakeItemThroughFace(int index, ItemStack s, Direction d) {
             throw new AssertionError("measurement must not consult extraction permissions");
         }
+    }
+
+    static class RandomizableContainerFixture extends ContainerFixture implements RandomizableContainer {
+        ResourceKey<LootTable> lootTable;
+        long lootTableSeed;
+
+        RandomizableContainerFixture(ItemStack[] items, ResourceKey<LootTable> lootTable, long lootTableSeed) {
+            super(items);
+            this.lootTable = lootTable;
+            this.lootTableSeed = lootTableSeed;
+        }
+
+        boolean unresolved() {
+            return lootTable != null;
+        }
+
+        @Override
+        public ResourceKey<LootTable> getLootTable() {
+            return lootTable;
+        }
+
+        @Override
+        public void setLootTable(ResourceKey<LootTable> table) {
+            this.lootTable = table;
+        }
+
+        @Override
+        public long getLootTableSeed() {
+            return lootTableSeed;
+        }
+
+        @Override
+        public void setLootTableSeed(long seed) {
+            this.lootTableSeed = seed;
+        }
+
+        @Override
+        public int getContainerSize() {
+            if (unresolved()) {
+                throw new AssertionError("unresolved loot must not query container size");
+            }
+            return super.getContainerSize();
+        }
+
+        @Override
+        public boolean isEmpty() {
+            if (unresolved()) {
+                throw new AssertionError("unresolved loot must not query emptiness");
+            }
+            return super.isEmpty();
+        }
+
+        @Override
+        public ItemStack getItem(int slot) {
+            if (unresolved()) {
+                throw new AssertionError("unresolved loot must not read slots");
+            }
+            return super.getItem(slot);
+        }
+    }
+
+    static final class SidedRandomizableContainerFixture extends RandomizableContainerFixture implements WorldlyContainer {
+        final List<Direction> sidesQueried = new ArrayList<>();
+
+        SidedRandomizableContainerFixture(ItemStack[] items, ResourceKey<LootTable> lootTable, long lootTableSeed) {
+            super(items, lootTable, lootTableSeed);
+        }
+
+        @Override
+        public int[] getSlotsForFace(Direction side) {
+            if (unresolved()) {
+                throw new AssertionError("unresolved loot must not query sided slots");
+            }
+            sidesQueried.add(side);
+            return side == Direction.EAST ? new int[]{2, 0} : new int[0];
+        }
+
+        @Override
+        public boolean canPlaceItemThroughFace(int index, ItemStack s, Direction d) {
+            throw new AssertionError("measurement must not consult insertion permissions");
+        }
+
+        @Override
+        public boolean canTakeItemThroughFace(int index, ItemStack s, Direction d) {
+            throw new AssertionError("measurement must not consult extraction permissions");
+        }
+    }
+
+    private static ResourceKey<LootTable> lootKey(String path) {
+        return ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.parse("gt6modern:" + path));
     }
 
     // 1) uninitialized smeltery: zero, capability untouched, materials null
@@ -404,5 +498,304 @@ class B04SensorWeightMeasurementsTest {
         SensorRuntime unsupported = new SensorRuntime("MultiTileEntityNoSuchVariant");
         unsupported.tick(null, BlockPos.ZERO, Direction.EAST);
         assertFalse(unsupported.sampledThisTick());
+    }
+
+    private static final class PoolReadOnlyHandler implements IItemHandler {
+        private final EnderGarbageItemPool pool;
+        private final java.util.List<Integer> readOrder = new ArrayList<>();
+
+        PoolReadOnlyHandler(EnderGarbageItemPool pool) {
+            this.pool = pool;
+        }
+
+        @Override
+        public int getSlots() {
+            return pool.getSlots();
+        }
+
+        @Override
+        public ItemStack getStackInSlot(int slot) {
+            readOrder.add(slot);
+            return pool.getStackInSlot(slot);
+        }
+
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            throw new AssertionError("insertItem must not be called");
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            throw new AssertionError("extractItem must not be called");
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return pool.getSlotLimit(slot);
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return false;
+        }
+    }
+
+    @Test
+    void measureEnderGarbageDumpReadsRevivedAboveNativeMaxWithoutSaturation() {
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+        for (int i = 0; i < 128; i++) {
+            ItemStack template = iron(1);
+            template.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal("dump-" + i));
+            assertTrue(pool.deposit(template, 1));
+        }
+        for (int slot = 0; slot < 128; slot++) {
+            assertEquals(1, pool.extractItem(slot, 1, false).getCount());
+            assertEquals(0, pool.getQuantityInSlot(slot));
+        }
+
+        int[] slots = {4, 40, 100};
+        int[] counts = {129, 3, 5};
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack template = iron(1);
+            template.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+                    net.minecraft.network.chat.Component.literal("dump-" + slots[i]));
+            assertTrue(pool.deposit(template, counts[i]));
+            assertEquals(counts[i], pool.getQuantityInSlot(slots[i]));
+        }
+        pool.setDirty(false);
+
+        PoolReadOnlyHandler handler = new PoolReadOnlyHandler(pool);
+        double expectedKg = ItemStackWeightAdapter.weightKg(iron(129))
+                + ItemStackWeightAdapter.weightKg(iron(3))
+                + ItemStackWeightAdapter.weightKg(iron(5));
+
+        SensorReading expected = org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(
+                SensorMeasurementKind.WEIGHTOMETER_HEAVY, expectedKg);
+        SensorReading capped = org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(
+                SensorMeasurementKind.WEIGHTOMETER_HEAVY,
+                ItemStackWeightAdapter.weightKg(iron(64))
+                        + ItemStackWeightAdapter.weightKg(iron(3))
+                        + ItemStackWeightAdapter.weightKg(iron(5)));
+        assertTrue(expected.value() != capped.value());
+
+        List<ItemStack> before = new ArrayList<>();
+        List<Integer> quantities = new ArrayList<>();
+        for (int slot : slots) {
+            ItemStack live = pool.getStackInSlot(slot);
+            ItemStack saved = live.copy();
+            before.add(saved);
+            quantities.add(pool.getQuantityInSlot(slot));
+        }
+
+        SensorReading reading = SensorWeightMeasurements.measureEnderGarbageDump(
+                SensorMeasurementKind.WEIGHTOMETER_HEAVY, pool, handler, 128);
+
+        assertEquals(expected, reading);
+        assertEquals(List.of(4, 40, 100), handler.readOrder);
+        assertEquals(128, pool.getSlots());
+        for (int i = 0; i < slots.length; i++) {
+            assertStackInvariant(before.get(i), pool.getStackInSlot(slots[i]));
+            assertEquals(quantities.get(i).intValue(), pool.getQuantityInSlot(slots[i]));
+            assertEquals(counts[i], pool.getQuantityInSlot(slots[i]));
+        }
+        for (int slot = 0; slot < 128; slot++) {
+            boolean bound = false;
+            for (int s : slots) {
+                if (s == slot) {
+                    bound = true;
+                    break;
+                }
+            }
+            if (!bound) {
+                assertEquals(0, pool.getQuantityInSlot(slot));
+            }
+        }
+        assertFalse(pool.isDirty());
+    }
+
+    @Test
+    void measureEnderGarbageDumpSaturatesOnIronBlockAndSkipsTrailingSlot() {
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+        ItemStack barrier = new ItemStack(Items.BARRIER);
+        assertEquals(0.0, ItemStackWeightAdapter.weightKg(barrier), 0.0);
+        assertTrue(pool.deposit(barrier, 1));
+        assertTrue(pool.deposit(iron(1), 1));
+        assertTrue(pool.deposit(new ItemStack(Items.IRON_BLOCK), 1));
+        pool.setDirty(false);
+
+        assertTrue(ItemStackWeightAdapter.weightKg(iron(1)) >= 65.535);
+
+        PoolReadOnlyHandler handler = new PoolReadOnlyHandler(pool);
+        List<Integer> quantities = List.of(
+                pool.getQuantityInSlot(0),
+                pool.getQuantityInSlot(1),
+                pool.getQuantityInSlot(2));
+
+        SensorReading reading = SensorWeightMeasurements.measureEnderGarbageDump(
+                SensorMeasurementKind.WEIGHTOMETER_LIGHT, pool, handler, 3);
+
+        assertEquals(65535L, reading.value());
+        assertEquals(MAX, reading.max());
+        assertEquals(List.of(0, 1), handler.readOrder);
+        assertEquals(quantities.get(0).intValue(), pool.getQuantityInSlot(0));
+        assertEquals(quantities.get(1).intValue(), pool.getQuantityInSlot(1));
+        assertEquals(quantities.get(2).intValue(), pool.getQuantityInSlot(2));
+        assertFalse(pool.isDirty());
+    }
+
+    @Test
+    void measureEnderGarbageDumpWithNoBoundSlotsReadsNothing() {
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+        assertTrue(pool.deposit(iron(129), 129));
+        pool.setDirty(false);
+
+        PoolReadOnlyHandler handler = new PoolReadOnlyHandler(pool);
+        int quantity = pool.getQuantityInSlot(0);
+
+        SensorReading reading = SensorWeightMeasurements.measureEnderGarbageDump(
+                SensorMeasurementKind.WEIGHTOMETER_MEDIUM, pool, handler, 0);
+
+        assertEquals(0L, reading.value());
+        assertTrue(handler.readOrder.isEmpty());
+        assertFalse(pool.isDirty());
+        assertEquals(129, pool.getQuantityInSlot(0));
+        assertEquals(quantity, pool.getQuantityInSlot(0));
+    }
+
+    @Test
+    void gateTest() {
+        MachineBlockEntity dump = new MachineBlockEntity(
+            BlockPos.ZERO,
+            Gt6Blocks.machineBlocks()
+                .get(ResourceLocation.parse("gt6modern:machine/storage_item/32710"))
+                .get()
+                .defaultBlockState()
+        );
+
+        CountingSupplier supplier = new CountingSupplier(() -> dump.itemHandler(Direction.EAST));
+        SensorReading result = read(MEDIUM, dump, Direction.EAST, supplier);
+
+        assertEquals(new SensorReading(0L, MAX), result);
+        assertEquals(1, supplier.calls);
+        assertNotNull(dump.enderGarbageDump());
+        assertNull(dump.getLevel());
+
+        CountingSupplier nullSupplier = new CountingSupplier(() -> null);
+        SensorReading nullResult = read(MEDIUM, dump, Direction.EAST, nullSupplier);
+
+        assertEquals(new SensorReading(0L, MAX), nullResult);
+        assertEquals(1, nullSupplier.calls);
+    }
+
+    // 11) unresolved loot: read-only zero across all weight kinds, side ignored, loot key/seed and raw items preserved
+    @Test
+    void unresolvedLootReadsZeroAcrossWeightKindsWithoutTouchingInventory() {
+        ResourceKey<LootTable> key = lootKey("chests/unresolved_fixture");
+        long seed = 0x5DEECE66DL;
+        ItemStack[] raw = new ItemStack[]{iron(1), iron(2)};
+        ItemStack rawCopy0 = raw[0].copy();
+        ItemStack rawCopy1 = raw[1].copy();
+
+        for (SensorMeasurementKind kind : SensorMeasurementKind.values()) {
+            if (!kind.isWeightFamily()) {
+                continue;
+            }
+
+            RandomizableContainerFixture plain =
+                    new RandomizableContainerFixture(new ItemStack[]{raw[0].copy(), raw[1].copy()}, key, seed);
+            CountingSupplier plainSupplier = new CountingSupplier(() -> new HeavyHandler(iron(64)));
+            SensorReading plainReading = read(kind, plain, Direction.EAST, plainSupplier);
+
+            assertEquals(0L, plainReading.value());
+            assertEquals(MAX, plainReading.max());
+            assertEquals(0, plainSupplier.calls, "capability must not be probed for unresolved loot");
+            assertEquals(key, plain.getLootTable());
+            assertEquals(seed, plain.getLootTableSeed());
+            assertEquals(List.of(), plain.readOrder);
+            assertStackInvariant(rawCopy0, plain.items[0]);
+            assertStackInvariant(rawCopy1, plain.items[1]);
+
+            SidedRandomizableContainerFixture sided =
+                    new SidedRandomizableContainerFixture(new ItemStack[]{raw[0].copy(), raw[1].copy()}, key, seed);
+            CountingSupplier sidedSupplier = new CountingSupplier(() -> new HeavyHandler(iron(64)));
+            SensorReading sidedReading = read(kind, sided, Direction.EAST, sidedSupplier);
+
+            assertEquals(0L, sidedReading.value());
+            assertEquals(MAX, sidedReading.max());
+            assertEquals(0, sidedSupplier.calls, "capability must not be probed for unresolved sided loot");
+            assertEquals(key, sided.getLootTable());
+            assertEquals(seed, sided.getLootTableSeed());
+            assertEquals(List.of(), sided.sidesQueried);
+            assertEquals(List.of(), sided.readOrder);
+            assertStackInvariant(rawCopy0, sided.items[0]);
+            assertStackInvariant(rawCopy1, sided.items[1]);
+        }
+    }
+
+    // 12) resolved null-key containers read normally with max65535 and untouched inventory
+    @Test
+    void resolvedNullKeyContainersReadNormallyAcrossWeightKinds() {
+        ItemStack[] raw = new ItemStack[]{iron(1), iron(2), iron(3)};
+        double plainSum = ItemStackWeightAdapter.weightKg(raw[0])
+                + ItemStackWeightAdapter.weightKg(raw[1])
+                + ItemStackWeightAdapter.weightKg(raw[2]);
+        double sidedSum = ItemStackWeightAdapter.weightKg(raw[2])
+                + ItemStackWeightAdapter.weightKg(raw[0]);
+
+        for (SensorMeasurementKind kind : SensorMeasurementKind.values()) {
+            if (!kind.isWeightFamily()) {
+                continue;
+            }
+
+            RandomizableContainerFixture plain =
+                    new RandomizableContainerFixture(new ItemStack[]{raw[0].copy(), raw[1].copy(), raw[2].copy()},
+                            null, 0x1234ABCDL);
+            CountingSupplier plainSupplier = new CountingSupplier(() -> new HeavyHandler(iron(64)));
+            ItemStack plainCopy0 = plain.items[0].copy();
+            ItemStack plainCopy1 = plain.items[1].copy();
+            ItemStack plainCopy2 = plain.items[2].copy();
+            SensorReading plainReading = read(kind, plain, Direction.EAST, plainSupplier);
+
+            assertEquals(org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, plainSum).value(),
+                    plainReading.value());
+            assertEquals(MAX, plainReading.max());
+            assertEquals(0, plainSupplier.calls, "null-key container must not consult capability");
+            if (kind == LIGHT) {
+                assertEquals(List.of(0), plain.readOrder);
+            } else {
+                assertEquals(List.of(0, 1, 2), plain.readOrder);
+            }
+            assertEquals(null, plain.getLootTable());
+            assertEquals(0x1234ABCDL, plain.getLootTableSeed());
+            assertStackInvariant(plainCopy0, plain.items[0]);
+            assertStackInvariant(plainCopy1, plain.items[1]);
+            assertStackInvariant(plainCopy2, plain.items[2]);
+
+            SidedRandomizableContainerFixture sided =
+                    new SidedRandomizableContainerFixture(new ItemStack[]{raw[0].copy(), raw[1].copy(), raw[2].copy()},
+                            null, 0x1234ABCDL);
+            CountingSupplier sidedSupplier = new CountingSupplier(() -> new HeavyHandler(iron(64)));
+            ItemStack sidedCopy0 = sided.items[2].copy();
+            ItemStack sidedCopy1 = sided.items[0].copy();
+            ItemStack sidedCopy2 = sided.items[1].copy();
+            SensorReading sidedReading = read(kind, sided, Direction.EAST, sidedSupplier);
+
+            assertEquals(org.gt6modern.core.machine.sensor.SensorWeightMeasurements.reading(kind, sidedSum).value(),
+                    sidedReading.value());
+            assertEquals(MAX, sidedReading.max());
+            assertEquals(0, sidedSupplier.calls, "null-key sided container must not consult capability");
+            assertEquals(List.of(Direction.EAST), sided.sidesQueried);
+            if (kind == LIGHT) {
+                assertEquals(List.of(2), sided.readOrder);
+            } else {
+                assertEquals(List.of(2, 0), sided.readOrder);
+            }
+            assertEquals(null, sided.getLootTable());
+            assertEquals(0x1234ABCDL, sided.getLootTableSeed());
+            assertStackInvariant(sidedCopy0, sided.items[2]);
+            assertStackInvariant(sidedCopy1, sided.items[0]);
+            assertStackInvariant(sidedCopy2, sided.items[1]);
+        }
     }
 }
