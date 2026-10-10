@@ -9,15 +9,19 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
 import org.gt6modern.core.machine.sensor.SensorReading;
+import org.gt6modern.core.transport.TransportKind;
 import org.gt6modern.neoforge.transport.CatalogRedstoneRuntime;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /**
  * Progressmeter supports mass storage count/capacity, redstone progressValue/16000,
- * and electric wire/cable packetsThisTick/packetBandwidth.
- * Reads the raw latest provider epoch without advancing or normalizing.
- * Missing, removed and unsupported block entities return SensorReading.ZERO.
- * Never null.
+ * electric wire/cable packetsThisTick/packetBandwidth, item-pipe projected
+ * current-window progress, and fluid-pipe raw persisted epoch progress.
+ * Reads the latest provider epoch without advancing. The item-pipe branch is
+ * projected onto the actual authoritative server level game time (never an
+ * invented time); the fluid and electric branches read the raw epoch value
+ * without time normalization. Missing, removed and unsupported block entities
+ * return SensorReading.ZERO. Never null.
  */
 final class SensorProgressMeasurements {
 
@@ -53,10 +57,13 @@ final class SensorProgressMeasurements {
     /**
      * Pure source-reading helper. Rejects a null or wrong kind with
      * {@link IllegalArgumentException}. A missing, removed or unsupported block
-     * entity yields ZERO. The three supported families are a mass-storage
-     * machine (whole count / capacity), a redstone-wire transport (legacy
-     * progress value / 16000) and an energy-wire transport (latest raw
-     * accounting-epoch packets / packet bandwidth).</p>
+     * entity yields ZERO. The supported families are a mass-storage machine
+     * (whole count / capacity), a redstone-wire transport (legacy progress
+     * value / 16000), an energy-wire transport (latest raw accounting-epoch
+     * packets / packet bandwidth), an item-pipe transport (projected progress
+     * over the current window containing the actual authoritative server game
+     * time) and a fluid-pipe transport (raw persisted progress epoch, not
+     * normalized to the projected item window).</p>
      */
     static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
         if (kind == null || !kind.isProgressFamily()) {
@@ -82,7 +89,13 @@ final class SensorProgressMeasurements {
                 org.gt6modern.core.transport.energy.ElectricWireState wireState = energyRuntime.state();
                 return new SensorReading(wireState.packetsThisTick(), wireState.packetBandwidth());
             }
-            return SensorReading.ZERO;
+            if (transport.definition().kind() == TransportKind.ITEM_PIPE) {
+                return transport.getLevel() instanceof ServerLevel targetLevel
+                    ? transport.itemPipeProgressReading(targetLevel.getGameTime())
+                        .orElse(SensorReading.ZERO)
+                    : SensorReading.ZERO;
+            }
+            return transport.fluidPipeProgressReading().orElse(SensorReading.ZERO);
         }
         return SensorReading.ZERO;
     }

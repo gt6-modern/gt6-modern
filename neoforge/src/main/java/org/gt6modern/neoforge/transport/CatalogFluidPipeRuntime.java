@@ -27,7 +27,7 @@ import java.util.function.BooleanSupplier;
  */
 final class CatalogFluidPipeRuntime {
 
-    private static final int SCHEMA = 1;
+    private static final int SCHEMA = 2;
 
     private final TransportCatalogEntry definition;
     private final SideAttachmentComponent attachments;
@@ -38,6 +38,7 @@ final class CatalogFluidPipeRuntime {
     ComponentFluidPipeTank[] tanks;
     private final int[] receivedFrom;
     private long lastFlowGameTime = Long.MIN_VALUE;
+    private long transferredAmount;
 
     private final IFluidHandler[] sideHandlers = new IFluidHandler[Direction.values().length];
     private final IFluidHandler unsidedHandler;
@@ -127,6 +128,15 @@ final class CatalogFluidPipeRuntime {
         return new SensorReading(sum, max);
     }
 
+    /**
+     * Progressmeter reading: total fluid moved by the flow phase since the
+     * last server tick reset, against the pipe's nominal volume. Counter is
+     * intentionally not clamped. Pure; no scaling or division is applied here.
+     */
+    SensorReading progressReading() {
+        return new SensorReading(transferredAmount, Math.multiplyExact(definition.capacity(), (long) tanks.length));
+    }
+
     // ------------------------------------------------------------------
     // Fluid acceptance
     // ------------------------------------------------------------------
@@ -214,6 +224,7 @@ final class CatalogFluidPipeRuntime {
         tag.putInt("schema", SCHEMA);
         tag.putInt("legacy_id", definition.legacyId());
         tag.putLong("last_flow_game_time", lastFlowGameTime);
+        tag.putLong("transferred_amount", transferredAmount);
 
         ListTag channels = new ListTag();
         for (int i = 0; i < tanks.length; i++) {
@@ -239,7 +250,7 @@ final class CatalogFluidPipeRuntime {
             throw new IllegalArgumentException("fluid pipe state missing schema");
         }
         int schema = tag.getInt("schema");
-        if (schema != SCHEMA) {
+        if (schema != 1 && schema != SCHEMA) {
             throw new IllegalArgumentException("unsupported fluid pipe schema: " + schema);
         }
         if (!tag.contains("legacy_id", Tag.TAG_INT)) {
@@ -252,6 +263,17 @@ final class CatalogFluidPipeRuntime {
             throw new IllegalArgumentException("fluid pipe state missing last_flow_game_time");
         }
         long loadedLastFlow = tag.getLong("last_flow_game_time");
+
+        long loadedTransferred = 0L;
+        if (schema >= 2) {
+            if (!tag.contains("transferred_amount", Tag.TAG_LONG)) {
+                throw new IllegalArgumentException("fluid pipe state missing transferred_amount");
+            }
+            loadedTransferred = tag.getLong("transferred_amount");
+            if (loadedTransferred < 0L) {
+                throw new IllegalArgumentException("fluid pipe transferred_amount must be >= 0");
+            }
+        }
 
         if (!tag.contains("channels", Tag.TAG_LIST)) {
             throw new IllegalArgumentException("fluid pipe state missing channels");
@@ -287,6 +309,7 @@ final class CatalogFluidPipeRuntime {
         this.tanks = loadedTanks;
         System.arraycopy(loadedMasks, 0, this.receivedFrom, 0, loadedMasks.length);
         this.lastFlowGameTime = loadedLastFlow;
+        this.transferredAmount = loadedTransferred;
     }
 
     private static int clampMask(int mask) {
@@ -322,6 +345,7 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
         return 0L;
     }
     this.lastFlowGameTime = now;
+    this.transferredAmount = 0L;
     changed.run();
     long totalMoved = 0L;
     for (int channel = 0; channel < tanks.length; channel++) {
@@ -371,6 +395,7 @@ private long transferSlices(net.minecraft.server.level.ServerLevel level, Catalo
             }
             remaining -= moved;
             movedTotal += moved;
+            this.transferredAmount += moved;
             if (moved < slice) {
                 break;
             }

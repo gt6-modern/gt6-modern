@@ -130,6 +130,26 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.pressureReading());
     }
 
+    /**
+     * Projected item-pipe progress for the current item transport window
+     * containing {@code gameTime}. Empty when this node is not an item pipe.
+     * Delegates to the package-private provider without publishing or mutating
+     * any state; the sensor owns all kind/removal gating and time selection.
+     */
+    public Optional<SensorReading> itemPipeProgressReading(long gameTime) {
+        return itemPipe == null ? Optional.empty() : Optional.of(itemPipe.progressReading(gameTime));
+    }
+
+    /**
+     * Raw persisted fluid-pipe progress reading, in the pipe's own outgoing
+     * counter epoch (never the pressure divisor and never normalized to the
+     * projected item window). Empty when this node is not a fluid pipe. No
+     * mutable publication.
+     */
+    public Optional<SensorReading> fluidPipeProgressReading() {
+        return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.progressReading());
+    }
+
     public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
 
     public CatalogLaserWireRuntime laserRuntime() { return laserWire; }

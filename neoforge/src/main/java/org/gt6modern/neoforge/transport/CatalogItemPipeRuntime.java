@@ -17,6 +17,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.transport.CatalogItemPipeState;
 import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportKind;
@@ -525,6 +526,13 @@ public final class CatalogItemPipeRuntime {
     }
 
     // ---- package-visible API -------------------------------------------------
+
+    SensorReading progressReading(long gameTime) {
+        return new SensorReading(
+            ((long) state.capacity() - state.remainingCapacity(gameTime)) * 64L,
+            (long) state.capacity() * 64L
+        );
+    }
 
     CatalogItemPipeState state() {
         return state;

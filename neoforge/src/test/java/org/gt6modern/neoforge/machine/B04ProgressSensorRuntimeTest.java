@@ -264,6 +264,79 @@ class B04ProgressSensorRuntimeTest {
         assertEquals(indexBefore, host.sensorState().averagingIndex(),
                 "opposite-family wrappers must not advance the progress ring");
     }
+
+    // ------------------------------------------------------------------
+    // Real pipe bridge runtime: seeded state from the real registered pipe
+    // bridges, then a null-world normal tick must not commit/advance, and a
+    // null-world post commit must commit ZERO and clear max. Isolated scope:
+    // this drives the pure SensorState seam via runtime with a null Level and
+    // exercises the new real pipe bridge readings; genuine world post dispatch
+    // and native GameTest world fixtures are covered separately.
+    // ------------------------------------------------------------------
+
+    private static org.gt6modern.neoforge.transport.CatalogTransportBlockEntity newPipe(
+            org.gt6modern.core.transport.TransportKind kind, BlockPos pos) {
+        org.gt6modern.core.transport.TransportCatalogEntry entry =
+                org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault().entries(kind).stream()
+                        .findFirst()
+                        .orElseThrow(() -> new AssertionError("no transport entry for " + kind));
+        net.minecraft.world.level.block.Block block = org.gt6modern.neoforge.registration.Gt6Blocks.catalogTransportBlocks()
+                .get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        entry.id().namespace(), entry.id().path()))
+                .get();
+        return new org.gt6modern.neoforge.transport.CatalogTransportBlockEntity(pos, block.defaultBlockState());
+    }
+
+    @Test
+    void realPipeBridgeSeedRunsNormalExclusionAndNullWorldPost() {
+        org.gt6modern.neoforge.transport.CatalogTransportBlockEntity itemPipe =
+                newPipe(org.gt6modern.core.transport.TransportKind.ITEM_PIPE, BlockPos.ZERO);
+        org.gt6modern.neoforge.transport.CatalogTransportBlockEntity fluidPipe =
+                newPipe(org.gt6modern.core.transport.TransportKind.FLUID_PIPE, BlockPos.ZERO);
+
+        org.gt6modern.core.machine.sensor.SensorReading itemRead =
+                itemPipe.itemPipeProgressReading(0L).orElseThrow();
+        org.gt6modern.core.machine.sensor.SensorReading fluidRead =
+                fluidPipe.fluidPipeProgressReading().orElseThrow();
+        assertTrue(itemRead.max() > 0L, "item bridge reading must expose a positive max");
+        assertEquals(0L, itemRead.value(), "item bridge empty reading value is zero");
+        assertTrue(fluidRead.max() > 0L, "fluid bridge empty reading max must be positive");
+        assertEquals(0L, fluidRead.value(), "fluid bridge empty reading value is zero");
+
+        for (org.gt6modern.core.machine.sensor.SensorReading seed
+                : java.util.List.of(itemRead, fluidRead)) {
+            SensorRuntime runtime = new SensorRuntime("MultiTileEntityProgressmeter");
+            runtime.load(SensorMode.FULL, 0);
+            runtime.state().setAveragingLength(3);
+            runtime.state().tick(seed.value(), seed.max());
+            int indexBefore = runtime.state().averagingIndex();
+            long valueBefore = runtime.state().currentValue();
+            int maxBefore = runtime.state().currentMax();
+
+            assertFalse(runtime.tick(null, BlockPos.ZERO, Direction.NORTH),
+                    "normal progress tick must not sample with a null world");
+            assertFalse(runtime.sampledThisTick(), "normal tick must not sample");
+            assertTrue(runtime.lastReading().isEmpty(), "normal tick must not publish a reading");
+            assertEquals(indexBefore, runtime.state().averagingIndex(),
+                    "normal tick must not advance the ring");
+            assertEquals(valueBefore, runtime.state().currentValue(),
+                    "normal tick must not change the committed value");
+            assertEquals(maxBefore, runtime.state().currentMax(),
+                    "normal tick must not change the committed max");
+
+            runtime.commitProgressPost(null, BlockPos.ZERO, Direction.NORTH);
+            assertEquals((indexBefore + 1) % 3, runtime.state().averagingIndex(),
+                    "null-world post commit must advance the ring");
+            assertEquals(0, runtime.state().currentMax(),
+                    "null-world post commit must clear max to zero");
+            assertTrue(runtime.lastReading().isPresent(), "post commit must publish a reading");
+            assertEquals(0L, runtime.lastReading().get().value(),
+                    "null-world post commit must publish ZERO value");
+            assertEquals(0L, runtime.lastReading().get().max(),
+                    "null-world post commit must publish ZERO max");
+        }
+    }
+
     private static org.gt6modern.neoforge.transport.CatalogTransportBlockEntity newEnergyWire(int legacyId, BlockPos pos) {
         org.gt6modern.core.transport.TransportCatalogEntry entry =
                 org.gt6modern.core.transport.CompleteTransportCatalog.loadDefault().byLegacyId(legacyId)

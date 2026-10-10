@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
@@ -40,7 +42,7 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 import org.junit.jupiter.api.Test;
 
 /**
- * B04 progressmeter three-family adapter checks. Uses the real registered
+ * B04 progressmeter five-family adapter checks. Uses the real registered
  * machine and transport catalog block entities and the real
  * {@link SensorProgressMeasurements} helper seam. The energy family observes
  * the provider's latest raw accounting-epoch counters through the pure
@@ -105,14 +107,38 @@ class B04SensorProgressMeasurementsTest {
     }
 
     /**
-     * Pinned first registered ITEM_PIPE legacy id: an explicitly unsupported
-     * transport kind for the progressmeter (neither redstone nor energy). Used
-     * to prove an unsupported transport kind still reads ZERO.
+     * First registered ITEM_PIPE legacy id. Item pipes now expose a progress
+     * bridge; with no authoritative level the item projection is ZERO rather
+     * than an invented game time.
      */
-    private static int firstUnsupportedItemPipeLegacyId() {
+    private static int firstItemPipeLegacyId() {
         return CompleteTransportCatalog.loadDefault().entries(TransportKind.ITEM_PIPE).stream()
                 .findFirst()
                 .orElseThrow(() -> new AssertionError("no registered item pipe transport entry"))
+                .legacyId();
+    }
+
+    /** First registered FLUID_PIPE legacy id; the fluid progress bridge fixture. */
+    private static int firstFluidPipeLegacyId() {
+        return CompleteTransportCatalog.loadDefault().entries(TransportKind.FLUID_PIPE).stream()
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("no registered fluid pipe transport entry"))
+                .legacyId();
+    }
+
+    /** First registered ELECTRIC_WIRE legacy id; the energy-wire bridge-absence fixture. */
+    private static int firstElectricWireLegacyId() {
+        return CompleteTransportCatalog.loadDefault().entries(TransportKind.ELECTRIC_WIRE).stream()
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("no registered electric wire transport entry"))
+                .legacyId();
+    }
+
+    /** First registered LOGISTICS_WIRE legacy id; the unsupported-kind fixture. */
+    private static int firstLogisticsWireLegacyId() {
+        return CompleteTransportCatalog.loadDefault().entries(TransportKind.LOGISTICS_WIRE).stream()
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("no registered logistics wire transport entry"))
                 .legacyId();
     }
 
@@ -189,13 +215,108 @@ class B04SensorProgressMeasurementsTest {
     }
 
     @Test
-    void unsupportedItemPipeSelectionYieldsZero() {
-        int legacyId = firstUnsupportedItemPipeLegacyId();
+    void unsupportedLogisticsWireSelectionYieldsZero() {
+        int legacyId = firstLogisticsWireLegacyId();
         CatalogTransportBlockEntity transport = newTransport(legacyId, BlockPos.ZERO);
-        assertNull(transport.redstoneRuntime(), "item pipe must not expose a redstone runtime");
-        assertNull(transport.energyRuntime(), "item pipe must not expose an energy runtime");
+        assertNull(transport.redstoneRuntime(), "logistics wire must not expose a redstone runtime");
+        assertNull(transport.energyRuntime(), "logistics wire must not expose an energy runtime");
+        assertTrue(transport.itemPipeProgressReading(0L).isEmpty(),
+                "logistics wire must not expose an item pipe progress bridge");
+        assertTrue(transport.fluidPipeProgressReading().isEmpty(),
+                "logistics wire must not expose a fluid pipe progress bridge");
         assertEquals(SensorReading.ZERO,
                 SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, transport));
+    }
+
+    // ------------------------------------------------------------------
+    // Provider: pipe bridge family absence/presence (real registered hosts)
+    // ------------------------------------------------------------------
+
+    @Test
+    void pipeBridgeFamilyAbsenceOnNonPipeFamilies() {
+        CatalogTransportBlockEntity wire = newRedstoneWire(BlockPos.ZERO);
+        assertTrue(wire.itemPipeProgressReading(123L).isEmpty(),
+                "redstone wire must not expose an item pipe progress bridge");
+        assertTrue(wire.fluidPipeProgressReading().isEmpty(),
+                "redstone wire must not expose a fluid pipe progress bridge");
+
+        CatalogTransportBlockEntity energy = newTransport(firstElectricWireLegacyId(), BlockPos.ZERO);
+        assertTrue(energy.itemPipeProgressReading(123L).isEmpty(),
+                "energy wire must not expose an item pipe progress bridge");
+        assertTrue(energy.fluidPipeProgressReading().isEmpty(),
+                "energy wire must not expose a fluid pipe progress bridge");
+    }
+
+    @Test
+    void itemPipeBridgePresentAndAbsentAuthoritativeLevelYieldsZero() {
+        CatalogTransportBlockEntity pipe = newTransport(firstItemPipeLegacyId(), BlockPos.ZERO);
+        assertNull(pipe.getLevel(),
+                "an unplaced host has no authoritative level");
+        java.util.Optional<SensorReading> reading = pipe.itemPipeProgressReading(42L);
+        assertTrue(reading.isPresent(), "item pipe must expose a progress bridge");
+        assertEquals(0L, reading.get().value(),
+                "fresh item pipe has no routed stacks");
+        assertTrue(pipe.fluidPipeProgressReading().isEmpty(),
+                "item pipe must not expose a fluid pipe progress bridge");
+        assertTrue(reading.get().max() > 0L, "reading max must be a positive provider bound");
+        assertEquals(reading, pipe.itemPipeProgressReading(42L),
+                "repeated item bridge reads must be stable");
+        assertEquals(SensorReading.ZERO,
+                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe),
+                "absent authoritative level must project ZERO through the pure source seam");
+    }
+
+    @Test
+    void fluidPipeBridgePresentAndRawEpochReadStableDespiteTankFill() {
+        CatalogTransportBlockEntity pipe = newTransport(firstFluidPipeLegacyId(), BlockPos.ZERO);
+        java.util.Optional<SensorReading> empty = pipe.fluidPipeProgressReading();
+        assertTrue(empty.isPresent(), "fluid pipe must expose a progress bridge");
+        SensorReading emptyReading = empty.get();
+        assertTrue(emptyReading.max() > 0L,
+                "fluid pipe empty reading must have a positive provider max");
+        assertEquals(0L, emptyReading.value(), "empty fluid pipe reads zero");
+        assertTrue(pipe.itemPipeProgressReading(42L).isEmpty(),
+                "fluid pipe must not expose an item pipe progress bridge");
+        assertEquals(emptyReading,
+                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe),
+                "pure source seam must agree with the real fluid bridge empty reading");
+
+        IFluidHandler handler = pipe.fluidHandler(Direction.UP);
+        if (handler == null) {
+            throw new AssertionError("fluid pipe must expose a fluid handler");
+        }
+        int admitted = handler.fill(
+                new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1000),
+                IFluidHandler.FluidAction.EXECUTE);
+        assertTrue(admitted > 0, "tank fill must admit some fluid");
+        assertTrue(pipe.pressureReading().orElseThrow().value() > 0L,
+                "tank fill must be visible as actual fluid stock via pressure reading");
+
+        SensorReading afterFill = pipe.fluidPipeProgressReading().orElseThrow();
+        assertEquals(emptyReading, afterFill,
+                "fluid bridge reads the raw persisted epoch, unaffected by tank fill");
+        assertEquals(afterFill, pipe.fluidPipeProgressReading().orElseThrow(),
+                "repeated fluid bridge reads must be identical");
+        assertEquals(afterFill,
+                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe),
+                "pure source seam must agree with the real fluid bridge reading");
+        assertEquals(pipe.pressureReading().orElseThrow().max(), afterFill.max(),
+                "fluid bridge max must match the pressureReading max (same total capacity)");
+    }
+
+    @Test
+    void removedPipesYieldZeroThroughSensorSource() {
+        CatalogTransportBlockEntity itemPipe = newTransport(firstItemPipeLegacyId(), BlockPos.ZERO);
+        itemPipe.setRemoved();
+        assertEquals(SensorReading.ZERO,
+                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, itemPipe),
+                "removed item pipe must read zero through the pure source seam");
+
+        CatalogTransportBlockEntity fluidPipe = newTransport(firstFluidPipeLegacyId(), BlockPos.ZERO);
+        fluidPipe.setRemoved();
+        assertEquals(SensorReading.ZERO,
+                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, fluidPipe),
+                "removed fluid pipe must read zero through the pure source seam");
     }
 
     @Test
