@@ -173,7 +173,7 @@ Statuses:
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
 | Broad GT6 feature parity | `NOT_STARTED` | M6→M7 | T127A-T129 must close base content before Phase 13 compatibility and Phase 14 release hardening |
 | P12-E05 Survival M1 Bronze 1102/1202 | `PARTIAL` | M6 | D141: coal/charcoal burning box, actual HU/water boiler, pressure/cooling/calcification/world hazards, player fuel/ignition/buckets and versioned save runtime. Focused unit and accelerated real-level chain tests supplied; final remote gates, process restart and player acceptance remain separate. Other fuels/tools/variants and reviewed visual art remain open. |
-| P12-G03 extraction interaction (small-ore drops + Prospector) | `PARTIAL` | M6 | D147/D148: small-ore carriers (stone/deepslate/gravel/sand/netherrack/endstone families) drop `crushed_<material>` plus the legacy-seeded secondary host dust via the `gt6modern:small_ore_drop` global loot modifier, replacing the D092 temporary self-drop for those carriers (stone-layer small carriers keep D139 self-drop). The legacy gem-tier/`gemLegendary`/`rockGt` selector stays deferred until those forms exist. The Prospector tool ports `ToolCompat.prospectOre/prospectStone` (front scan + seeded trace cube, 10 damage/use) on a standalone item with en/zh messages and a placeholder icon. |
+| P12-G03 extraction interaction (small-ore drops + Prospector), B01 reconstruction | `PARTIAL` | M6 | D147/D148 current updates restore supported legacy RNG/Silk/Fortune/targetCrushing selectors and five canonical vanilla gem providers. Prospector uses approved iron hammer-head + stick, 256 durability/quality 0/wear 10 and layered CC0 assets. Reconstructed candidate requires its own native/full validation, real-client visual acceptance, independent review and current-main verification; historical passes are not inherited as reconstructed-tree results. [B01 evidence and provenance](reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md). |
 
 
 
@@ -441,6 +441,23 @@ The preserved paragraphs above describe the published-stage baseline (867 native
 **Evidence cutoff: 2026-10-10 19:53 UTC.** Full native is COMPLETE with driver/summary exit 1, no timeout or reporter errors; official compare exits 0 with no unexpected/changed/missing failures. Java has zero failures/errors/skips, with all four test tasks executed. Source-bound backup/publication and independent review are pending at this cutoff. The published comparison baseline is PR381 `c3fc3773f6a2c5b473172e7fb512710df126b3b1`: 868 discovered / 864 PASS / four actual required prerequisite FAIL, Java 4,033 PASS and Python 53 PASS. Baseline evidence is not current-candidate execution, and unchanged prerequisite failures cannot make the native gate all-green.
 
 See the [stage report](reports/B04-BATTERY-PROGRESS-SENSORS-STAGE-2026-10-10.md). BasicProcessing phase/work, rotation/neutron telemetry, valid multiblock delegation, other thermal providers, portal cross-world lifecycle and whole-package multiplayer/acquisition acceptance remain outside this stage. No new decision or package is opened.
+
+### B04 catalog fluid-pipe retained-temperature parity (2026-10-11)
+
+**State: ACTIVE stage; not COMPLETE_ON_MAIN.** Same B04 claim,280 existing catalog fluid-pipe identities and existing Thermometer consumer. This adds no package, catalog identity, global scheduler or medium/hazard rule. D171 records the narrow timing difference and ephemeral lifetime; D167/D168 and historical B01/B04 rows remain intact.
+
+| Bounded behavior | Current evidence |
+| --- | --- |
+| Retained thermal arithmetic and real metadata |16 new core +18 new NeoForge unit cases freshly PASS; all280 detached definitions and actual registered fresh-BE placements PASS with independent frozen maxima and200/40/40 channel counts |
+| Positive-channel / empty observation | Native steam→cold, tin/drum hot→cold, cauldron final drain, mixed1001mB/ordinary1mB accounting,4hot-first/9hot-last PASS under real BE ticking; empty moves1K toward ambient, not a historical maximum |
+| Pure reads / existing transport |100-loop native read/SIMULATE case PASS with full NBT/components/masks/dirty count; executed fill/drain and duplicate-time guard retain temperature; transfer/admission unchanged |
+| Thermometer consumer | Native controlled whole-MBE tests PASS for six input faces, provider-before-lava, all eight existing relay profiles, Universal live routing, ring averaging/latest max/modes/display/output; normal cadence retained under D171 |
+| Actual control chain | Native natural source→Thermometer→world redstone→player-installed1025/shutter→drum stop/resume twice PASS; real survival FakePlayer item use, consumption and installed identities, not mocked output |
+| Unavailable / removed / replaced | Four native lifecycle cases PASS, each with45 distinct gameTime observations and actual sampling-layer calls; non-FULL, removed-in-map, missing required BE, recovery and stale identity; D168 state retention. This is not whole-MBE neighbour-redstone no-load proof |
+| Physical lifetime | Same-JVM real save/unload/newLevelChunk/newBE PASS with contents/components/masks/nonzero450mBprogress/epoch/covers/panel/relay persistence; immediate293 then next legal505/actual250mBtransfer. Isolated reconstructed sameepoch guard is separately tested, not a process restart |
+| Complete gates / history |21/21 targeted PASS in one run, normalstop/exit0; 903 discovered /899 PASS /four unchanged actual required prerequisite FAIL; all21 new cases PASS, official compare exit0 with all882 prior IDs/statuses retained and no changed, unexpected or missing failures. Earlier unchanged7-file implementation: all-fresh4078 Java PASS/buildexit0 and53 Python PASS. Current34 focused fresh PASS and both nativeholders compile; exact execution/tree bindings retained |
+
+See the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). Other thermal providers, thermal hazards, BasicProcessing progress, rotation/neutron telemetry, valid multiblock delegation and whole-package multiplayer/acquisition acceptance remain outside this stage. Manual client visual was waived by the user; automated native acceptance was retained.
 
 
 ---

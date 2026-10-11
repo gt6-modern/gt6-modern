@@ -38,8 +38,12 @@ public final class FluidSpringBlockEntity extends BlockEntity {
     }
     public boolean initialized() { return state != null; }
     public void initialize(FluidSpringDefinition definition) {
+        // Validation precedes any state mutation so an unsupported fluid can
+        // never replace an existing canonical identity.
+        FluidSpringBlock.Visual.forFluid(definition.springFluid());
         state = new FluidSpringState(definition);
         setChanged();
+        if (level != null && !level.isClientSide) reconcileVisual();
     }
     public FluidSpringState state() { return state; }
 
@@ -55,6 +59,11 @@ public final class FluidSpringBlockEntity extends BlockEntity {
         loadAdditional(tag, registries);
     }
 
+    @Override public void onLoad() {
+        super.onLoad();
+        if (level != null && !level.isClientSide) reconcileVisual();
+    }
+
     public static void serverTick(Level level, BlockPos pos, BlockState blockState,
                                   FluidSpringBlockEntity spring) {
         serverTick(level, pos, blockState, spring,
@@ -64,6 +73,7 @@ public final class FluidSpringBlockEntity extends BlockEntity {
     /** Production-used tick seam; normal ticker supplies the level RNG. */
     public static void serverTick(Level level, BlockPos pos, BlockState blockState,
                                   FluidSpringBlockEntity spring, java.util.function.IntSupplier roll) {
+        spring.reconcileVisual();
         if (spring.state == null) return;
         BlockPos above = pos.above();
         boolean wasActive = spring.state.active();
@@ -75,6 +85,25 @@ public final class FluidSpringBlockEntity extends BlockEntity {
             level.sendBlockUpdated(pos, blockState, blockState, Block.UPDATE_CLIENTS);
         }
         if (produce) spring.produce(level, pos, spring.state.definition());
+    }
+
+    /**
+     * Server-only world mutation of the render-only derived blockstate. The
+     * canonical identity stays {@link #state}; the same BlockEntity instance
+     * is preserved. The visual has no duplicate BE NBT field; blockstate
+     * cache reconstructed from saved identity.
+     */
+    public void reconcileVisual() {
+        if (level == null || level.isClientSide) return;
+        BlockState current = level.getBlockState(worldPosition);
+        if (!(current.getBlock() instanceof FluidSpringBlock)) return;
+        if (level.getBlockEntity(worldPosition) != this) return;
+        FluidSpringBlock.Visual expected = state == null
+            ? FluidSpringBlock.Visual.UNINITIALIZED
+            : FluidSpringBlock.Visual.forFluid(state.definition().springFluid());
+        if (current.getValue(FluidSpringBlock.VISUAL) == expected) return;
+        level.setBlock(worldPosition, current.setValue(FluidSpringBlock.VISUAL, expected),
+            Block.UPDATE_CLIENTS);
     }
 
     private boolean produce(Level level, BlockPos pos, FluidSpringDefinition definition) {
@@ -126,6 +155,7 @@ public final class FluidSpringBlockEntity extends BlockEntity {
         entries.add(NetherLavaSprings.LAVA);
         return entries;
     }
+
     @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (state == null) return;
@@ -154,6 +184,7 @@ public final class FluidSpringBlockEntity extends BlockEntity {
             next.load(new FluidSpringState.Snapshot(data.getInt(SCHEMA), data.getString(ID),
                 new FluidId(fluid[0], fluid[1]), data.getLong(PAYLOAD), data.getBoolean(ACTIVE)), catalog());
             state = next;
+            reconcileVisual();
         } catch (IllegalArgumentException | java.util.NoSuchElementException ignored) { }
     }
 }

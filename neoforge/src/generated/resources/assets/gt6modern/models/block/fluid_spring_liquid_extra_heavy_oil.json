@@ -1,0 +1,86 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#fluid"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#fluid"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#fluid"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#fluid"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#fluid"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#fluid"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#overlay"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#overlay"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#overlay"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#overlay"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#overlay"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#overlay"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "fluid": "gt6modern:block/b01/spring_liquid_extra_heavy_oil",
+    "overlay": "gt6modern:block/machine/placeablesets/fluid_spring",
+    "particle": "#fluid"
+  }
+}

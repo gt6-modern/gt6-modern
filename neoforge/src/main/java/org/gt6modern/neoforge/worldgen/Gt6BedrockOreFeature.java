@@ -269,12 +269,23 @@ public final class Gt6BedrockOreFeature extends Feature<Gt6BedrockOreFeatureConf
         }
         BedrockOreFloorBlockEntity floor = access.blockEntity();
         if (floor != null) {
+            // WorldGenRegion / ProtoChunk may still hold a cached BlockEntity
+            // from the previous block kind, whose recorded state no longer
+            // matches the actual block placed at this position. Re-synchronize
+            // it before initialize so the winner payload is not written
+            // against a stale block state.
+            if (floor.getBlockState() != access.blockState()) {
+                floor.setBlockState(access.blockState());
+            }
             floor.initialize(definition);
             return true;
         }
         if (changesBlockKind && access.setBlock(original) && originalMaterial != null) {
             BedrockOreFloorBlockEntity restored = access.blockEntity();
             if (restored != null) {
+                if (restored.getBlockState() != access.blockState()) {
+                    restored.setBlockState(access.blockState());
+                }
                 restored.initialize(originalMaterial);
             }
         }

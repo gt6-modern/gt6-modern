@@ -46,6 +46,12 @@ final class SensorEnvironmentMeasurements {
             long temp = mold.temperatureKelvin();
             return new SensorReading(temp, providerMax(targetState.getBlock()));
         }
+        if (targetBe instanceof org.gt6modern.neoforge.transport.CatalogTransportBlockEntity transport) {
+            java.util.Optional<SensorReading> pipeReading = transport.fluidPipeTemperatureReading();
+            if (pipeReading.isPresent()) {
+                return pipeReading.get();
+            }
+        }
 
         // Environment fallback: ambient plus target + 6 neighbours, fire / lava.
         long environment = ToolThermalEnvironment.ambientKelvin(level, target);

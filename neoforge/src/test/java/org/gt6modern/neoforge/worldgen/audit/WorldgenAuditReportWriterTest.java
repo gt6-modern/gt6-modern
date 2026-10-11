@@ -65,6 +65,133 @@ class WorldgenAuditReportWriterTest {
     }
 
     @Test
+    void baselinePreparationIsEmptyAndScheduleIsFullXz() throws Exception {
+        WorldgenAuditReportWriter.write(
+            temporaryDirectory,
+            baselineSnapshot(),
+            List.of(new WorldgenChunkTiming(0, 0, 1_000_000L, 1_000_000L)),
+            List.of(),
+            "1.21.1",
+            "0.0.1-dev"
+        );
+
+        JsonObject summary = JsonParser.parseString(Files.readString(
+            temporaryDirectory.resolve(WorldgenAuditReportWriter.SUMMARY_FILE)
+        )).getAsJsonObject();
+        assertEquals(
+            "full-xz-v1",
+            summary.get("generation_schedule").getAsString()
+        );
+        assertEquals(
+            0,
+            summary.getAsJsonArray("preparation_chunk_timings").size()
+        );
+        assertEquals(
+            1.0,
+            summary.getAsJsonObject("performance")
+                .get("generation_elapsed_ms")
+                .getAsDouble()
+        );
+    }
+
+    @Test
+    void preparationTimingsBackTotalGenerationAndMaximumSample() throws Exception {
+        WorldgenAuditReportWriter.write(
+            temporaryDirectory,
+            baselineSnapshot(),
+            List.of(new WorldgenChunkTiming(0, 0, 2_000_000L, 1_000_000L)),
+            List.of(new WorldgenChunkTiming(-1, -1, 7_000_000L, 0)),
+            "1.21.1",
+            "0.0.1-dev"
+        );
+
+        JsonObject summary = JsonParser.parseString(Files.readString(
+            temporaryDirectory.resolve(WorldgenAuditReportWriter.SUMMARY_FILE)
+        )).getAsJsonObject();
+        JsonObject performance = summary.getAsJsonObject("performance");
+        // generation total = 2ms bounded + 7ms preparation
+        assertEquals(
+            9.0,
+            performance.get("generation_elapsed_ms").getAsDouble()
+        );
+        // max = max(3ms bounded total, 7ms preparation)
+        assertEquals(
+            7.0,
+            performance.get("maximum_chunk_elapsed_ms").getAsDouble()
+        );
+        assertEquals(
+            1,
+            summary.getAsJsonArray("preparation_chunk_timings").size()
+        );
+    }
+
+    @Test
+    void sameCoordinatePreparationAndBoundedTimingsAreAddedNotDoubleCounted()
+        throws Exception {
+        WorldgenAuditReportWriter.write(
+            temporaryDirectory,
+            baselineSnapshot(),
+            List.of(new WorldgenChunkTiming(0, 0, 19_000_000_000L, 1_000_000_000L)),
+            List.of(new WorldgenChunkTiming(0, 0, 20_000_000_000L, 0)),
+            "1.21.1",
+            "0.0.1-dev"
+        );
+
+        JsonObject summary = JsonParser.parseString(Files.readString(
+            temporaryDirectory.resolve(WorldgenAuditReportWriter.SUMMARY_FILE)
+        )).getAsJsonObject();
+        JsonObject performance = summary.getAsJsonObject("performance");
+        assertEquals(
+            39_000.0,
+            performance.get("generation_elapsed_ms").getAsDouble()
+        );
+        assertEquals(1_000.0, performance.get("scan_elapsed_ms").getAsDouble());
+        assertEquals(
+            40_000.0,
+            performance.get("maximum_chunk_elapsed_ms").getAsDouble()
+        );
+    }
+
+    @Test
+    void independentHaloPreparationIsNotSummedIntoMaximum() throws Exception {
+        WorldgenAuditReportWriter.write(
+            temporaryDirectory,
+            baselineSnapshot(),
+            List.of(new WorldgenChunkTiming(0, 0, 19_000_000_000L, 1_000_000_000L)),
+            List.of(
+                new WorldgenChunkTiming(0, 0, 20_000_000_000L, 0),
+                new WorldgenChunkTiming(-1, -1, 25_000_000_000L, 0)
+            ),
+            "1.21.1",
+            "0.0.1-dev"
+        );
+
+        JsonObject summary = JsonParser.parseString(Files.readString(
+            temporaryDirectory.resolve(WorldgenAuditReportWriter.SUMMARY_FILE)
+        )).getAsJsonObject();
+        JsonObject performance = summary.getAsJsonObject("performance");
+        assertEquals(
+            40_000.0,
+            performance.get("maximum_chunk_elapsed_ms").getAsDouble()
+        );
+    }
+
+    @Test
+    void invalidBoundedTimingIsStillRejectedWithPreparationPresent() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> WorldgenAuditReportWriter.write(
+                temporaryDirectory,
+                baselineSnapshot(),
+                List.of(),
+                List.of(new WorldgenChunkTiming(-1, -1, 5_000_000L, 0)),
+                "1.21.1",
+                "0.0.1-dev"
+            )
+        );
+    }
+
+    @Test
     void timingCoverageMustExactlyMatchChunkBounds() {
         assertThrows(
             IllegalArgumentException.class,

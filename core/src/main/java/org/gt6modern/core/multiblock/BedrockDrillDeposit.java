@@ -28,11 +28,15 @@ import org.gt6modern.core.material.MaterialId;
  * override ({@code tOverride}) has no modern counterpart and is deliberately
  * dropped.</p>
  *
- * <p>The {@code controllerY >= 5} precondition of the same legacy method is
- * evaluated here as well, so the machine has one place to ask "is my deposit
- * valid". A deposit of nine plain-bedrock cells is <b>valid with an empty
- * material list</b>: the machine then runs and produces only stone, exactly
- * like legacy {@code tBedrock && mList.isEmpty()}.</p>
+ * <p>The five-block height gate of the same legacy method is evaluated here as
+ * well, so the machine has one place to ask "is my deposit valid". Pinned
+ * legacy used an absolute {@code yCoord < 5} in zero-floor coordinates; the
+ * modern platform layer instead supplies
+ * {@code controllerWorldY - minBuildHeight} to the unchanged {@code >= 5}
+ * gate, while the nine sampled cells remain at {@code controllerWorldY - 5}.
+ * A deposit of nine plain-bedrock cells is <b>valid with an empty material
+ * list</b>: the machine then runs and produces only stone, exactly like legacy
+ * {@code tBedrock && mList.isEmpty()}.</p>
  */
 public final class BedrockDrillDeposit {
     /** Legacy {@code if (yCoord < 5) return F;}. */
@@ -125,7 +129,10 @@ public final class BedrockDrillDeposit {
     /**
      * Evaluates the 3x3 deposit layer in legacy sweep order.
      *
-     * @param controllerY the controller's world Y
+     * @param controllerY the controller's height above the dimension's minimum build
+     *                    height, i.e. {@code controllerWorldY - minBuildHeight}; the
+     *                    platform layer passes this to the unchanged {@code >= 5} gate,
+     *                    whereas the sampled cells remain at {@code controllerWorldY - 5}.
      * @param cells       nine samples, {@code i} outer then {@code j}, each -1..1
      */
     public static Result evaluate(int controllerY, List<Sample> cells) {

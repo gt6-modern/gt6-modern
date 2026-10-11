@@ -966,7 +966,7 @@ class GeneratedStarterResourcesTest {
         var registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
         var reviewed = GeneratedReviewedUniversalRecipes.all();
         var adapter = new ItemStackRecipeAdapter();
-        assertEquals(1073, reviewed.size(), "The reviewed universal snapshot must be complete");
+        assertEquals(1074, reviewed.size(), "The reviewed universal snapshot must be complete");
         for (var expected : reviewed) {
             String resourcePath = "/data/" + expected.id().value().namespace()
                 + "/gt6modern/universal_recipes/" + expected.id().value().path() + ".json";
@@ -983,6 +983,20 @@ class GeneratedStarterResourcesTest {
                 assertTrue(rawOutput.materialForm().isEmpty());
                 runtimeExpected = withOutputs(expected, java.util.List.of(adapter.toRecipeInput(
                     new ItemStack(Items.FLINT, 1), registries).orElseThrow()));
+            } else if (expected.id().toString().equals("gt6modern:welder/b01_dense_titanium_wall")) {
+                assertEquals(1, expected.itemOutputs().size());
+                var rawOutput = expected.itemOutputs().getFirst();
+                assertEquals("gt6modern:machine/multiblock_part/18026", rawOutput.itemId().toString());
+                assertEquals(1L, rawOutput.itemCount());
+                assertTrue(rawOutput.tags().isEmpty());
+                assertTrue(rawOutput.components().isEmpty());
+                assertTrue(rawOutput.componentPatch().added().isEmpty());
+                assertTrue(rawOutput.componentPatch().removed().isEmpty());
+                assertTrue(rawOutput.materialForm().isEmpty());
+                var itemId = ResourceLocation.parse("gt6modern:machine/multiblock_part/18026");
+                assertTrue(BuiltInRegistries.ITEM.containsKey(itemId));
+                runtimeExpected = withOutputs(expected, java.util.List.of(adapter.toRecipeInput(
+                    new ItemStack(BuiltInRegistries.ITEM.get(itemId), 1), registries).orElseThrow()));
             }
             assertEquals(
                 runtimeExpected,

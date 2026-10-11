@@ -5,14 +5,16 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
-import org.gt6modern.core.Gt6ModernCore;
 
 /**
- * Block-id → drop-carrier mapping for the small-ore carriers, the modern
+ * Block-id to drop-carrier mapping for the small-ore carriers, the modern
  * equivalent of the legacy {@code Drops_SmallOre} constructor arguments
  * (legacy-reference 3703e403, {@code Loader_Ores.java} L69-L75: stone-family
- * carriers use a Stone secondary, sand carriers Sand, and so on). The
- * secondary host is only wired when its dust item is actually registered.
+ * carriers use a Stone secondary, sand carriers Sand, and so on).
+ *
+ * <p>The secondary host is kept whenever the material identity is known; the
+ * dust component form is now supplied by the content catalog, so the old
+ * direct-item gate is no longer required.</p>
  */
 public final class SmallOreCarriers {
     /** Drop parameters of one small-ore carrier block. */
@@ -40,8 +42,6 @@ public final class SmallOreCarriers {
 
     private static Map<ResourceLocation, Carrier> build() {
         Map<ResourceLocation, Carrier> map = new HashMap<>();
-        var materialFormItems =
-            org.gt6modern.neoforge.registration.Gt6Items.materialFormItems();
         for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
             String materialPath = family.material().id().value().path();
             for (ResourceLocation id : family.smallOreIds()) {
@@ -60,12 +60,7 @@ public final class SmallOreCarriers {
                 } else {
                     continue;
                 }
-                var hostDust = ResourceLocation.fromNamespaceAndPath(
-                    Gt6ModernCore.MOD_ID, hostPath + "_dust");
-                Optional<String> secondary = materialFormItems.containsKey(hostDust)
-                    ? Optional.of(hostPath)
-                    : Optional.empty();
-                map.put(id, new Carrier(materialPath, secondary));
+                map.put(id, new Carrier(materialPath, Optional.of(hostPath)));
             }
         }
         return Map.copyOf(map);

@@ -13,6 +13,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.Blocks;
 import org.gt6modern.core.worldgen.FluidSpringDefinition;
+import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.worldgen.NetherLavaSprings;
 import org.gt6modern.core.worldgen.OverworldFluidSprings;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
@@ -67,22 +68,84 @@ class FluidSpringBlockEntityTest {
             FluidSpringBlockEntity.productionTarget(above, Blocks.LAVA, states::get));
     }
 
+    @Test void visualMappingCoversAllSevenSupportedFluidsAndRejectsForeignNamespaces() {
+        assertEquals(FluidSpringBlock.Visual.LIQUID_EXTRA_HEAVY_OIL,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("gt6modern:liquid_extra_heavy_oil")));
+        assertEquals(FluidSpringBlock.Visual.LIQUID_HEAVY_OIL,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("gt6modern:liquid_heavy_oil")));
+        assertEquals(FluidSpringBlock.Visual.LIQUID_MEDIUM_OIL,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("gt6modern:liquid_medium_oil")));
+        assertEquals(FluidSpringBlock.Visual.LIQUID_LIGHT_OIL,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("gt6modern:liquid_light_oil")));
+        assertEquals(FluidSpringBlock.Visual.GAS_NATURAL_GAS,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("gt6modern:gas_natural_gas")));
+        assertEquals(FluidSpringBlock.Visual.WATERGEOTHERMAL,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("gt6modern:watergeothermal")));
+        assertEquals(FluidSpringBlock.Visual.LAVA,
+            FluidSpringBlock.Visual.forFluid(FluidId.parse("minecraft:lava")));
+        assertEquals(7, FluidSpringBlock.Visual.values().length - 1);
+        assertThrows(IllegalArgumentException.class,
+            () -> FluidSpringBlock.Visual.forFluid(new org.gt6modern.core.fluid.FluidId("othermod", "lava")));
+        assertThrows(IllegalArgumentException.class,
+            () -> FluidSpringBlock.Visual.forFluid(new org.gt6modern.core.fluid.FluidId("othermod", "liquid_heavy_oil")));
+        assertThrows(IllegalArgumentException.class,
+            () -> FluidSpringBlock.Visual.forFluid(FluidId.parse("minecraft:water")));
+    }
+
+    @Test void unknownInitializationThrowsAndLeavesStateUnchanged() {
+        FluidSpringDefinition own = OverworldFluidSprings.springs().getFirst();
+        FluidSpringBlockEntity entity = new FluidSpringBlockEntity(BlockPos.ZERO,
+            Gt6Blocks.FLUID_SPRING.get().defaultBlockState());
+        entity.initialize(own);
+        assertThrows(IllegalArgumentException.class, () -> entity.initialize(
+            new FluidSpringDefinition(
+                own.springId(),
+                own.probability(),
+                own.bodyFluid(),
+                own.bodyBlock(),
+                FluidId.gt6Modern("unknown"),
+                own.springFluidAmountMb(),
+                own.indicatorType())));
+        assertSame(own, entity.state().definition());
+        assertFalse(entity.state().active());
+    }
+
     @Test void blockEntityHasOnlyTheSpringBlockAndResourcesHaveNoItemModel() throws Exception {
         assertEquals(Set.of(Gt6Blocks.FLUID_SPRING.get()),
             org.gt6modern.neoforge.registration.Gt6BlockEntities.FLUID_SPRING.get().getValidBlocks());
         try (var blockstate = getClass().getClassLoader().getResourceAsStream(
                 "assets/gt6modern/blockstates/fluid_spring.json")) {
             assertNotNull(blockstate);
-            assertEquals("gt6modern:block/fluid_spring", JsonParser.parseString(
-                new String(blockstate.readAllBytes())).getAsJsonObject().getAsJsonObject("variants")
-                .getAsJsonObject("").get("model").getAsString());
+            var variants = JsonParser.parseString(new String(blockstate.readAllBytes()))
+                .getAsJsonObject().getAsJsonObject("variants");
+            assertEquals(8, variants.size());
+            for (var visual : FluidSpringBlock.Visual.values()) {
+                var serialized = visual.getSerializedName();
+                assertEquals("gt6modern:block/fluid_spring_" + serialized,
+                    variants.getAsJsonObject("fluid=" + serialized).get("model").getAsString());
+            }
         }
-        try (var model = getClass().getClassLoader().getResourceAsStream(
-                "assets/gt6modern/models/block/fluid_spring.json")) {
-            assertNotNull(model);
-            var json = JsonParser.parseString(new String(model.readAllBytes())).getAsJsonObject();
-            assertEquals("minecraft:block/cube_all", json.get("parent").getAsString());
-            assertEquals("minecraft:block/bedrock", json.getAsJsonObject("textures").get("all").getAsString());
+        for (var visual : FluidSpringBlock.Visual.values()) {
+            var serialized = visual.getSerializedName();
+            try (var model = getClass().getClassLoader().getResourceAsStream(
+                    "assets/gt6modern/models/block/fluid_spring_" + serialized + ".json")) {
+                assertNotNull(model);
+                var json = JsonParser.parseString(new String(model.readAllBytes())).getAsJsonObject();
+                if (visual == FluidSpringBlock.Visual.UNINITIALIZED) {
+                    assertEquals("minecraft:block/cube_all", json.get("parent").getAsString());
+                    var textures = json.getAsJsonObject("textures");
+                    assertEquals("minecraft:block/bedrock", textures.get("all").getAsString());
+                } else {
+                    assertEquals(2, json.getAsJsonArray("elements").size());
+                    var textures = json.getAsJsonObject("textures");
+                    assertEquals("gt6modern:block/machine/placeablesets/fluid_spring",
+                        textures.get("overlay").getAsString());
+                    assertEquals(visual == FluidSpringBlock.Visual.LAVA
+                            ? "minecraft:block/lava_still"
+                            : "gt6modern:block/b01/spring_" + serialized,
+                        textures.get("fluid").getAsString());
+                }
+            }
         }
         assertNull(getClass().getClassLoader().getResource("assets/gt6modern/models/item/fluid_spring.json"));
         assertNull(getClass().getClassLoader().getResource("data/gt6modern/loot_table/blocks/fluid_spring.json"));

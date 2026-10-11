@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 2,
+  "kind": "universal-recipes",
+  "domain": "B01",
+  "batchId": "batch-022-b01-bedrock-wall",
+  "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+  "reviewStatus": "APPROVED_FOR_GENERATION",
+  "universalRecipes": [
+    {
+      "sourceEntryKey": "recipes/src-main-java-gregtech-loaders-b-loader_multitileentities.java-1161-c409-addrecipe2-0218546792f89930",
+      "modernId": "gt6modern:welder/b01_dense_titanium_wall",
+      "recipeMap": "gt6modern:welder",
+      "itemInputs": [
+        {
+          "selector": {
+            "kind": "catalog_material",
+            "material": "gt6modern:titanium",
+            "formPath": "plate_dense"
+          },
+          "count": 4,
+          "returnContainer": false
+        }
+      ],
+      "outputs": [
+        {
+          "item": "gt6modern:machine/multiblock_part/18026",
+          "count": 1,
+          "components": {},
+          "removedComponents": []
+        }
+      ],
+      "outputChances": [10000],
+      "fluidInputs": [],
+      "fluidOutputs": [],
+      "durationTicks": 512,
+      "energyType": "gt6modern:light",
+      "energyUnitsPerTick": 64,
+      "specialValue": 0,
+      "selector": 10,
+      "flags": {
+        "needsEmptyOutput": false,
+        "noNBTChecks": true,
+        "canBeBuffered": true
+      },
+      "legacyProvenance": {
+        "legacyFile": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+        "legacyLines": "1161",
+        "legacySymbol": "RM.Welder.addRecipe2",
+        "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
+        "registrationSite": "gregapi/data/RM.java Welder",
+        "reviewBasis": "states four dense plates nonconsuming selector10 512ticks64LU"
+      }
+    }
+  ]
+}

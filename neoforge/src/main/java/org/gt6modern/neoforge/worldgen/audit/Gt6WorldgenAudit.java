@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeSet;
+import java.util.function.BiConsumer;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
@@ -39,6 +41,7 @@ import org.gt6modern.core.worldgen.audit.WorldgenAuditBounds;
 import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
 import org.gt6modern.core.worldgen.audit.WorldgenDistributionAccumulator;
 import org.gt6modern.core.worldgen.audit.WorldgenDistributionSnapshot;
+import org.gt6modern.core.worldgen.audit.WorldgenAuditMode;
 import org.gt6modern.core.worldgen.audit.WorldgenVeinIdentity;
 import org.gt6modern.neoforge.worldgen.Gt6BedrockOreCatalogs;
 import org.gt6modern.neoforge.worldgen.Gt6OreVeinCatalogs;
@@ -69,6 +72,61 @@ public final class Gt6WorldgenAudit {
                 (ServerStartedEvent event) -> onServerStarted(event, request)
             );
         });
+    }
+
+    /**
+     * GT6_REPLACEMENT-only narrow audit preparation: synchronously request
+     * FEATURES for every coordinate in {@code bounds} expanded by one, in
+     * ascending X (outer) then ascending Z (inner) order, before any FULL
+     * request/scan runs. Each call is timed and reported individually.
+     *
+     * The traversal order is a fixed prepared order; this makes no claim
+     * about arbitrary game exploration order.
+     */
+    static void prepareFeaturesInExpandedBounds(
+        ServerLevel level,
+        WorldgenAuditBounds bounds,
+        List<WorldgenChunkTiming> preparationTimings
+    ) {
+        prepareFeaturesInExpandedBounds(
+            bounds,
+            (chunkX, chunkZ) -> {
+                long started = System.nanoTime();
+                level.getChunkSource().getChunk(
+                    chunkX,
+                    chunkZ,
+                    ChunkStatus.FEATURES,
+                    true
+                );
+                long nanos = System.nanoTime() - started;
+                preparationTimings.add(new WorldgenChunkTiming(
+                    chunkX,
+                    chunkZ,
+                    nanos,
+                    0
+                ));
+            }
+        );
+    }
+
+    /**
+     * Ordered inclusive traversal of the bounds expanded by one chunk in
+     * each direction. Exposed package-private as a pure callback driver so
+     * the exact order can be asserted without any level or registry.
+     */
+    static void prepareFeaturesInExpandedBounds(
+        WorldgenAuditBounds bounds,
+        BiConsumer<Integer, Integer> preparationCallback
+    ) {
+        int minimumX = Math.addExact(bounds.minimumChunkX(), -1);
+        int maximumX = Math.addExact(bounds.maximumChunkX(), 1);
+        int minimumZ = Math.addExact(bounds.minimumChunkZ(), -1);
+        int maximumZ = Math.addExact(bounds.maximumChunkZ(), 1);
+        for (int chunkX = minimumX; chunkX <= maximumX; chunkX++) {
+            for (int chunkZ = minimumZ; chunkZ <= maximumZ; chunkZ++) {
+                preparationCallback.accept(chunkX, chunkZ);
+            }
+        }
     }
 
     private static void onServerStarted(
@@ -120,7 +178,18 @@ public final class Gt6WorldgenAudit {
         List<LevelChunk> generatedChunks = new ArrayList<>(bounds.chunkCount());
         List<Long> generationTimes = new ArrayList<>(bounds.chunkCount());
         List<WorldgenChunkTiming> timings = new ArrayList<>(bounds.chunkCount());
+        List<WorldgenChunkTiming> preparationTimings = new ArrayList<>();
         List<SurfaceRockPlacement> surfaceRocks = new ArrayList<>();
+
+        // Fixed-order audit-only preparation for the GT6 replacement lane.
+        // Runs synchronously before any FULL request or scan.
+        if (request.mode() == WorldgenAuditMode.GT6_REPLACEMENT) {
+            prepareFeaturesInExpandedBounds(
+                level,
+                bounds,
+                preparationTimings
+            );
+        }
 
         for (int chunkX = bounds.minimumChunkX(); chunkX <= bounds.maximumChunkX(); chunkX++) {
             for (int chunkZ = bounds.minimumChunkZ();
@@ -165,6 +234,7 @@ public final class Gt6WorldgenAudit {
             request.outputDirectory(),
             snapshot,
             timings,
+            preparationTimings,
             SharedConstants.getCurrentVersion().getName(),
             ModList.get().getModContainerById(Gt6ModernCore.MOD_ID)
                 .orElseThrow()

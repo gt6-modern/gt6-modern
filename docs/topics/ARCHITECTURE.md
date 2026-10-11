@@ -709,10 +709,32 @@ only then scans final block state. It writes JSON/CSV plus per-chunk timing
 evidence and tracks the two raw-metal blocks produced by vanilla noise veins
 as well as ore IDs. No listener is registered unless the dedicated audit
 environment explicitly supplies a mode. Vanilla baselines retain their
-recorded bounded drift policy. Replacement runs fix only Minecraft's
-background generation thread count for reproducibility and require exact GT6
-positions, buckets and vein identities. T103 passed that gate twice under
-D057.
+recorded bounded drift policy. Historical T103 runs fixed Minecraft's background generation thread count and
+passed their recorded D057 gate. B01 replacement audits now declare
+`features-halo1-xz-v1`: ascending X then Z FEATURES preparation over a one-chunk
+expanded halo, followed by FULL requests and final sampling. The schedule is
+hashed with configuration, and preparation contributes to total/max generation
+timing. Exact positions, buckets and identities must match under that fixed
+seed/configuration/schedule; this is not arbitrary exploration-order invariance
+and changes no production generation rule. The approved seed is `602214076000`,
+Overworld/Nether chunks 64..76, End -6..6 (an explicitly new accepted window).
+
+B01 keeps the drop selector and canonical crushing/provider resolution in pure
+core; NeoForge materializes loot, endpoint recipes and lifecycle adapters. The
+drill passes Y relative to the dimension minimum into its legacy five-block gate,
+rejects uninitialized floors and synchronizes cached floor BE block state before
+initializing the winning material. Controller acquisition uses modern
+`gt6modern:circuit6/7/8` tags: tier 6 directly includes technological item 30306
+and nests higher-tier tags; tiers 7/8 currently have no native producers, which
+B02 must supply against these IDs. The restored general ingredient codec does
+not automatically translate a literal legacy `gt:circuit`; the food
+`legacy_oredict` converter is separate. No runtime namespace change follows from
+the lost candidate's earlier naming choice. Spring visuals are a derived blockstate cache
+of existing persisted fluid identity (seven variants plus uninitialized), not a
+second authoritative identity. Their tinted modern backing plus existing CC0
+overlay is an intentional rendering adaptation. The approved standalone
+Prospector uses fixed iron-head/wood-handle layers. See the [B01 report](../reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)
+for reconstructed-tree evidence and the still-open real-client gate.
 
 The D098 custom-slot follow-up keeps user-authored worldgen configuration in
 the same pure-core boundary. `CustomWorldgenSlotConfig` generates and parses a

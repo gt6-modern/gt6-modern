@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
+import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
@@ -14,8 +15,48 @@ import org.gt6modern.core.fluid.CompleteFluidCatalog;
 
 /** Generates non-material inventory models; T110 owns material-form models. */
 public final class StarterItemModelProvider extends ItemModelProvider {
+    private final PackOutput packOutput;
+    private final ExistingFileHelper files;
+
     public StarterItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, Gt6ModernCore.MOD_ID, existingFileHelper);
+        this.packOutput = output;
+        this.files = existingFileHelper;
+    }
+
+    @Override
+    public CompletableFuture<?> run(net.minecraft.data.CachedOutput cache) {
+        // B01: bake the two Prospector tinted layers before model validation
+        // so withExistingParent().texture(...) resolves them via trackGenerated.
+        try {
+            B01VisualTextures.tint(
+                packOutput, cache,
+                "/assets/gt6modern/textures/item/material_family/wood/stick.png",
+                "item/b01/prospector_handle",
+                0x643200
+            );
+            B01VisualTextures.tint(
+                packOutput, cache,
+                "/assets/gt6modern/textures/item/material_family/metallic/toolheadhammer.png",
+                "item/b01/prospector_head",
+                0xC8C8C8
+            );
+        } catch (java.io.IOException exception) {
+            return CompletableFuture.failedFuture(exception);
+        }
+        files.trackGenerated(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "item/b01/prospector_handle"
+            ),
+            net.minecraft.server.packs.PackType.CLIENT_RESOURCES, ".png", "textures"
+        );
+        files.trackGenerated(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                Gt6ModernCore.MOD_ID, "item/b01/prospector_head"
+            ),
+            net.minecraft.server.packs.PackType.CLIENT_RESOURCES, ".png", "textures"
+        );
+        return super.run(cache);
     }
 
     @Override
@@ -48,12 +89,19 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             mcLoc("item/generated")
         ).texture("layer0", modLoc("item/legacy/cover/redstone_emitter"));
 
-        // G03: Prospector tool placeholder icon (vanilla texture; the legacy
-        // Prospector's Hammer art needs a provenance pass).
+        // B01: single handheld model, 4 layers:
+        //   0 = baked tinted wood handle (643200)
+        //   1 = existing licensed CC0 wood/stick overlay (assets pinned)
+        //   2 = baked tinted iron hammerhead (C8C8C8)
+        //   3 = existing licensed CC0 metallic hammer overlay (assets pinned)
         withExistingParent(
             Gt6Items.PROSPECTOR_ID.getPath(),
             mcLoc("item/handheld")
-        ).texture("layer0", mcLoc("item/iron_pickaxe"));
+        )
+            .texture("layer0", modLoc("item/b01/prospector_handle"))
+            .texture("layer1", modLoc("item/material_family/wood/stick_overlay"))
+            .texture("layer2", modLoc("item/b01/prospector_head"))
+            .texture("layer3", modLoc("item/material_family/metallic/toolheadhammer_overlay"));
         // P12-G08 S2: bumblebee caste placeholder icons (legacy per-variant art is
         // an asset provenance follow-up; vanilla honeycomb placeholder for now).
         // G08 review: the dead-bee caste and the 20 comb products need item
@@ -68,10 +116,6 @@ public final class StarterItemModelProvider extends ItemModelProvider {
             withExistingParent("comb_" + comb.id(), mcLoc("item/generated"))
                 .texture("layer0", mcLoc("item/honeycomb"));
         }
-        withExistingParent(
-            Gt6Items.PROSPECTOR_ID.getPath(),
-            mcLoc("item/handheld")
-        ).texture("layer0", mcLoc("item/iron_pickaxe"));
 
         withExistingParent(Gt6Items.SELECTOR_TAG_ID.getPath(), mcLoc("item/generated"))
             .texture("layer0", mcLoc("item/comparator"));
