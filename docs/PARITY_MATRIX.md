@@ -458,3 +458,36 @@ See the [stage report](reports/B04-BATTERY-PROGRESS-SENSORS-STAGE-2026-10-10.md)
 | Complete gates / history |21/21 targeted PASS in one run, normalstop/exit0; 903 discovered /899 PASS /four unchanged actual required prerequisite FAIL; all21 new cases PASS, official compare exit0 with all882 prior IDs/statuses retained and no changed, unexpected or missing failures. Earlier unchanged7-file implementation: all-fresh4078 Java PASS/buildexit0 and53 Python PASS. Current34 focused fresh PASS and both nativeholders compile; exact execution/tree bindings retained |
 
 See the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). Other thermal providers, thermal hazards, BasicProcessing progress, rotation/neutron telemetry, valid multiblock delegation and whole-package multiplayer/acquisition acceptance remain outside this stage. Manual client visual was waived by the user; automated native acceptance was retained.
+
+
+---
+
+## B04 Portal Cross-World Stage (2026-10-11)
+
+**B04 remains ACTIVE; this is a functional stage, not package closure.** Legacy references are pinned to `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`; abbreviated paths are relative to `src/main/java/`.
+
+| Area | Legacy reference | Modern implementation | Classification | Status |
+| --- | --- | --- | --- | --- |
+| Pending redstone / comparator override | `MultiTileEntityMiniPortal` `disableThisPortal` (213-225) / sampling (170-181) | core `PortalRedstoneRelay.stageFreshZero()` overwrites pending only; unregister calls it via partner relay; receiver current stays until next commit | KEEP_LOGIC | Targeted PASS retained |
+| Max latch and debounce | `onTickStart` (111-165), sampling (170-181), D151 | normal max latch and 20-hold / 21st-clear debounce preserved | KEEP_LOGIC | Targeted PASS retained |
+| Six-face media relay | inventory (355-463), delegate/extender (328-335) for energy, drain/fill/tank (469-514) | dynamic per-side item / fluid / native-energy facade validates own live FULL chunk/BE plus registered identity and current directed remote endpoint per operation | REWRITE_PLATFORM | Targeted PASS retained |
+| Delegated native energy | delegate/extender (328-335) | modern delegated native-energy capability contract | TRANSLATE_MODEL | Targeted PASS retained |
+| Directed remote endpoint | Nether side lists (inspected only; 128m/x8 not used) | opposite neighbor resolved via `getChunkNow` and known state / BE capability query; no forced load, buffering, retained remote handler/world or reciprocity requirement | REWRITE_PLATFORM | Targeted PASS retained |
+| Late cover installation | existing cover fixtures / filters | one source-side `PolicyGated` wrapper per item/fluid side preserves late real cover installation; target public handler keeps target policy; existing MBE public wrappers unchanged | KEEP_LOGIC | Targeted PASS retained |
+| Null-cache recovery | lifecycle transitions | null mask records only slots whose entrance returned null; pair change or official weak-listener dirty events recheck; first null-to-available clears mask before one invalidation | TRANSLATE_MODEL | Targeted PASS retained |
+| Watcher lifecycle | `onChunkUnload` / `validate` / `invalidate` | per-pair watcher detached / invalidated on rebind, unpair or remove; no portal-center broadcast, no every-tick 18-way scan | REWRITE_PLATFORM | Targeted PASS retained |
+| Source / partner chunk lifecycle | adjacency / unloaded boundary (210-225, 288-292) | physical save/unload asserts old BE removed, non-FULL 45 natural ticks, no forced/query loads, different `LevelChunk` / new BE / new node on load or pair; same-JVM only | TRANSLATE_MODEL | Targeted PASS retained (same-JVM) |
+| Adjacent non-FULL query boundary | adjacency observation (210-225) | independent adjacent Chest case uses FULL-but-not-block-ticking remote portal, 45 natural source/gameTime ticks, no UNKNOWN ticket, no transfers, no full 27-slot snapshot change; explicit reload restores same held view | TRANSLATE_MODEL | Targeted PASS retained (bounded case) |
+| Held receiver item view | inventory view (355-463) | held view tracks late source and target filters; receiver 2→4→6 across two natural stop/resume cycles | KEEP_LOGIC | Targeted PASS retained |
+| Catalog identities | modern channel model (D149) | nineteen registered catalog identities/channels checked exactly as metadata | KEEP_LOGIC | Targeted PASS retained (metadata only) |
+| Directed channel live case | modern channel model (D149) | real third portal A1→B while B→A0; remove A0 then B→A1 naturally; different channel C stays isolated | KEEP_LOGIC | Targeted PASS retained |
+| Twilight search | `findTargetPortal` / `addThisPortalToLists` (66-112) | 512m distance / tie-break oracles retained in existing core suite | KEEP_LOGIC | Existing oracles retained |
+
+### Boundaries
+- Nineteen registered catalog identities/channels are metadata only; representative real survival FakePlayer / diamond activation does not prove 19 survival acquisition paths.
+- The independent adjacent endpoint non-FULL case isolates the capability query using a FULL-but-not-block-ticking remote portal, not a whole normally-ticking BE no-force guarantee.
+- Physical source and partner save/unload tests are same-JVM; independent-process restart is not claimed.
+- The old two-portal cover fixtures remain controlled same-level tests, distinct from the new actual Overworld / Nether tests.
+- Relative [stage report](reports/B04-PORTAL-CROSS-WORLD-STAGE-2026-10-11.md).
+
+Validation: fresh full `test build` passed 4,047 Java tests (no failures/errors/skips); Python gate tests passed 53. The final original-configuration fresh-world native capture completed 896 cases: 892 PASS and the same four REQUIRED prerequisite failures as the real 882/878/4 main baseline; official compare exited 0 with 14 added passing portal cases and no new/missing/changed failures. Native capture exit 1 is retained because those four failures are real. The first complete 896/888/8 capture and its compare exit 1, followed by the four unchanged old unload cases passing in isolation, remain retained evidence; see the stage report for the full sequence.

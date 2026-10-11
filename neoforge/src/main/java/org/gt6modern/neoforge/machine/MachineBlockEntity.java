@@ -192,6 +192,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final MassStorageRemoval massStorageRemoval;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
     private PortalRuntime portal;
+    /** B04: portal-only dynamic three-media facade, or null for non-portal machines. */
+    private PortalRelayAccess portalRelayAccess;
     /** P12-E08 S2: sensor runtime for SENSOR-family catalog machines. */
     private SensorRuntime sensor;
     /** B04: extender/bridge inventory/fluid relay runtime, or null for other machines. */
@@ -271,6 +273,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.enderGarbageDump = CatalogEnderGarbageDumpRuntime.handles(entry) ? new CatalogEnderGarbageDumpRuntime(this, this::storageAutomationAllowed) : null;
 
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
+        this.portalRelayAccess = this.portal != null ? new PortalRelayAccess(this) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
         this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
@@ -656,12 +659,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (massStorage != null) return massStorage.itemHandler(side);
 
         if (enderGarbageDump != null) return enderGarbageDump.itemHandler();
-        // P12-E08 S3: legacy portals relay sided item access to the paired portal's neighbour.
-        if (portal != null) {
-            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
-            return target == null ? null
-                : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
-                    target.pos(), target.side());
+        // P12-E08 S3/B04: legacy portals relay sided item access to the paired portal's
+        // neighbour through the dynamic facade, which re-resolves the live pair per operation.
+        if (portalRelayAccess != null) {
+            return portalRelayAccess.items(side);
         }
         if (bedrockDrill != null) {
             return bedrockDrill.itemHandler();
@@ -699,12 +700,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private IFluidHandler rawFluidHandler(Direction side) {
         if (extender != null) return extender.fluids(side);
-        // P12-E08 S3: legacy portals relay sided fluid access to the paired portal's neighbour.
-        if (portal != null) {
-            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
-            return target == null ? null
-                : target.level().getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK,
-                    target.pos(), target.side());
+        // P12-E08 S3/B04: legacy portals relay sided fluid access to the paired portal's
+        // neighbour through the dynamic facade, which re-resolves the live pair per operation.
+        if (portalRelayAccess != null) {
+            return portalRelayAccess.fluids(side);
         }
         if (bedrockDrill != null) {
             return bedrockDrill.fluidHandler();
@@ -733,21 +732,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             var policy = attachments.accessPolicy(toAttachmentSide(side));
             if (!policy.allowsConnection()) return null;
         }
-        // P12-E08 S3: legacy portals relay sided GT energy access to the paired portal's neighbour.
-        if (portal != null) {
-            PortalRuntime.RelayTarget target = portal.relay(getLevel(), side);
-            if (target == null) return null;
-            var targetLevel = target.level();
-            var targetPos = target.pos();
-            var chunk = targetLevel.getChunkSource().getChunkNow(
-                targetPos.getX() >> 4, targetPos.getZ() >> 4);
-            if (chunk == null) return null;
-            var state = chunk.getBlockState(targetPos);
-            var be = chunk.getBlockEntities().get(targetPos);
-            if (be != null && be.isRemoved()) return null;
-            if (state.hasBlockEntity() && be == null) return null;
-            return targetLevel.getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
-                targetPos, state, be, target.side());
+        // P12-E08 S3/B04: legacy portals relay sided GT energy access to the paired portal's
+        // neighbour through the dynamic facade, which re-resolves the live pair per operation.
+        if (portalRelayAccess != null) {
+            return portalRelayAccess.energy(side);
         }
         if (survivalSteam != null) return survivalSteam.energy();
         // P12-G03 S4 gap 5: the drill exposes its own RU input guard (capacity
@@ -1424,6 +1412,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public void onChunkUnloaded() {
         this.chunkUnloaded = true;
+        if (portalRelayAccess != null) {
+            portalRelayAccess.releaseWatch();
+        }
         if (portal != null) {
             portal.unregister();
         }
@@ -1439,6 +1430,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public void setRemoved() {
         boolean unloadOnly = this.chunkUnloaded;
         this.chunkUnloaded = false;
+        if (portalRelayAccess != null) {
+            portalRelayAccess.releaseWatch();
+        }
         super.setRemoved();
         if (portal != null && portal.isRegistered()) {
             portal.unregister();
@@ -1559,6 +1553,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).
             portal.tickServer(level, getBlockPos(), observedServerTicks);
+            // B04: minimal null-cache recovery — compare the current live pair and
+            // invalidate/rebind the local invalidation watch on any binding change.
+            if (portalRelayAccess != null) {
+                portalRelayAccess.tick();
+            }
             // P12-E08 S3b: legacy redstone/comparator relay (collect on tick,
             // commit on the next tick start with a 20-tick drop debounce).
             tickPortalRedstone(level);

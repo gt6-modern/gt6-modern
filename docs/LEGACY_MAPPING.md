@@ -848,3 +848,44 @@ Legacy paths below are relative to `src/main/java/` at `GregTech6/gregtech6@3703
 | `MultiTileEntityPipeFluid.java:105–145` (`readFromNBT2`/`writeToNBT2`) | `KEEP_LOGIC` / `REWRITE_PLATFORM` | Legacy saves maximum configuration but not current `mTemperature`; a genuinely reconstructed runtime starts293K and observes saved contents on its next admitted flow. Modern tank/components/masks/progress/epoch schemas remain unchanged. Physical same-JVM unload/newChunk/newBE is tested separately from isolated same-saved-gameTime reconstruction and duplicate guarding. |
 
 **Validation:**34 new Java cases pass fresh (core16/NF18), and the unchanged seven-file implementation has prior all-fresh4078 Java/53 Python and successful fullbuild evidence. Both new holders compile. All21 native cases pass in one targeted run with exact per-target metadata binding, official terminal markers and normal cleanup/exit0. 903 discovered /899 PASS /four unchanged actual required prerequisite FAIL; all21 new cases PASS, official compare exit0 with all882 prior IDs/statuses retained and no changed, unexpected or missing failures. Detailed commands, pre/post-transfer cases, natural versus controlled timing, physical lifecycle coverage and the original compiler failure/model repair are in the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). Prior execution bindings are not relabeled as runs of the new documentation/native-holder tree. Publication and independent exact-head review are separate gates.
+
+
+---
+
+## B04 Portal Cross-World Stage (2026-10-11)
+
+**B04 remains ACTIVE; this is a functional stage, not package closure.** Legacy references are pinned to `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`; abbreviated paths are relative to `src/main/java/`.
+
+### Historical line anchors
+
+**src/main/java/gregtech/tileentity/portals/MultiTileEntityMiniPortal.java**
+- `onTickStart` at lines 111-165: commits the pending sample at receiver tick start and, only when no fresh sample arrives, uses the 20-tick debounce.
+- sampling at lines 170-181: fresh-sample path producing the pending value.
+- teardown at lines 183-225: `disableThisPortal` release/zero of pending state.
+- `getDelegateTileEntity` / `isExtender` at lines 328-335: delegate and extender resolution; this is the mapping point for the modern delegated native-energy capability contract, not the old fluid methods.
+- inventory at lines 355-463: legacy item-facing surface.
+- both drain overloads / fill / tank info at lines 469-514: legacy fluid-facing surface.
+
+**src/main/java/gregtech/tileentity/portals/MultiTileEntityMiniPortalTwilight.java**
+- `findTargetPortal` / `addThisPortalToLists` at lines 66-112: legacy 512m distance and tie-break search semantics, retained as existing core oracles. The Nether class was also inspected for class-specific side lists and directed targets; its legacy 128m / x8 dimension rule is explicitly not what the modern D149 channel uses.
+
+**src/main/java/gregapi/tileentity/base/TileEntityBase01Root.java**
+- adjacency and unloaded-boundary handling at lines 210-225 and 288-292: legacy lookup conditionally returns null when `mIgnoreUnloadedChunks`, a crossed chunk border and absent `blockExists` coincide; otherwise it calls `WD.te`. The modern counterpart uses `getChunkNow` plus known state and BE capability queries without forcing a chunk load.
+
+### Mapping classification
+
+| Legacy anchor | Modern owner | Classification |
+| --- | --- | --- |
+| `disableThisPortal` pending zero (213-225) / sampling (170-181) | core `PortalRedstoneRelay.stageFreshZero()` | KEEP_LOGIC |
+| inventory item surface (355-463) | `PortalRelayAccess` item facade | REWRITE_PLATFORM |
+| fluid drain/fill/tank (469-514) | `PortalRelayAccess` fluid facade | REWRITE_PLATFORM |
+| delegate/extender (328-335) | delegated native-energy capability contract | TRANSLATE_MODEL |
+| adjacency/unloaded boundary (210-225, 288-292) | `getChunkNow` capability query | TRANSLATE_MODEL |
+| twilight search (66-112) | existing core 512m/tie-break oracles | KEEP_LOGIC |
+
+### Modern parity notes
+- D149 keeps the modern Overworld-to-any-other-dimension / channel split, diamond activation and runtime pairing rebuild. D151 keeps the unsided max comparator, adjacent direct sampling and in-memory relay. No new DECISIONS entry is added.
+- The old two-portal cover fixtures remain controlled same-level tests, distinct from the new actual Overworld / Nether tests.
+- Relative [stage report](reports/B04-PORTAL-CROSS-WORLD-STAGE-2026-10-11.md).
+
+Validation: fresh full `test build` passed 4,047 Java tests (no failures/errors/skips); Python gate tests passed 53. The final original-configuration fresh-world native capture completed 896 cases: 892 PASS and the same four REQUIRED prerequisite failures as the real 882/878/4 main baseline; official compare exited 0 with 14 added passing portal cases and no new/missing/changed failures. Native capture exit 1 is retained because those four failures are real. The first complete 896/888/8 capture and its compare exit 1, followed by the four unchanged old unload cases passing in isolation, remain retained evidence; see the stage report for the full sequence.

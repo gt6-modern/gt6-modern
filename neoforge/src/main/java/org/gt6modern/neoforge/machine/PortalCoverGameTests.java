@@ -42,8 +42,9 @@ import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
  * <p>The relay resolves a paired target's neighbour as
  * {@code targetPos.relative(side.getOpposite())}, so the fixture deliberately
  * builds the chest/pipe neighbours around the target endpoint rather than
- * reusing the endpoint position. Both endpoint fixtures live in the helper's
- * own dimension with opposite {@link PortalSide}s: this only exercises the live
+ * reusing the endpoint position. Both endpoint BEs are real physical blocks in
+ * the helper's own dimension with opposite {@link PortalSide}s, i.e. a
+ * deliberately same-dimension controlled fixture; it exercises only the live
  * relay + per-resource filter path, not cross-dimensional discovery.</p>
  */
 @GameTestHolder("gt6modern")
@@ -73,16 +74,21 @@ public final class PortalCoverGameTests {
         BlockPos pipePos = targetEndpointPos.relative(FLUID_FACE.getOpposite());   // (3,1,3)
 
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(PORTAL).get());
+        helper.setBlock(targetEndpointPos, Gt6Blocks.machineBlocks().get(PORTAL).get());
         helper.setBlock(chestPos, Blocks.CHEST);
         helper.setBlock(pipePos, Gt6Blocks.BRONZE_FLUID_PIPE.get());
 
         MachineBlockEntity machine = machineAt(helper, pos);
+        MachineBlockEntity targetMachine = machineAt(helper, targetEndpointPos);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 
         PortalPairing pairing = PortalChannels.pairingFor(machine.portal().channel());
         machine.portal().registerForTest(SOURCE_NODE_ID);
+        targetMachine.portal().registerForTest(TARGET_NODE_ID);
 
         try {
+            helper.assertTrue(targetMachine.activatePortalByPlayer(true),
+                "target portal activation must succeed");
             // Item cover install while the runtime is inactive.
             ItemStack coverItem = new ItemStack(Gt6Items.ITEM_FILTER_COVER.get());
             ItemInteractionResult itemInstall = useItemOn(helper, pos, ITEM_FACE, player, coverItem);
@@ -284,7 +290,10 @@ public final class PortalCoverGameTests {
                 "unregistered target must drop the fluid relay");
         } finally {
             machine.portal().unregister();
+            targetMachine.portal().unregister();
             pairing.unregister(TARGET_NODE_ID);
+            helper.setBlock(pos, Blocks.AIR);
+            helper.setBlock(targetEndpointPos, Blocks.AIR);
         }
 
         helper.succeed();
@@ -310,16 +319,21 @@ public final class PortalCoverGameTests {
         BlockPos bowlPos = targetPos.relative(FLUID_FACE.getOpposite()); // (3,1,3)
 
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(PORTAL).get());
+        helper.setBlock(targetPos, Gt6Blocks.machineBlocks().get(PORTAL).get());
         helper.setBlock(bowlPos, Gt6Blocks.machineBlocks().get(BOWL).get());
 
         MachineBlockEntity machine = machineAt(helper, pos);
+        MachineBlockEntity targetMachine = machineAt(helper, targetPos);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         var blockedFluid = Gt6Fluids.DISTILLED_WATER.get();
 
         PortalPairing pairing = PortalChannels.pairingFor(machine.portal().channel());
         machine.portal().registerForTest(sourceId);
+        targetMachine.portal().registerForTest(targetId);
 
         try {
+            helper.assertTrue(targetMachine.activatePortalByPlayer(true),
+                "target portal activation must succeed");
             // Install the fluid filter cover and configure a water whitelist via the
             // real interaction path (same as the existing test).
             ItemStack coverFluid = new ItemStack(Gt6Items.FLUID_FILTER_COVER.get());
@@ -383,7 +397,10 @@ public final class PortalCoverGameTests {
                 "further EXECUTE drain on an empty output must be empty");
         } finally {
             machine.portal().unregister();
+            targetMachine.portal().unregister();
             pairing.unregister(targetId);
+            helper.setBlock(pos, Blocks.AIR);
+            helper.setBlock(targetPos, Blocks.AIR);
         }
 
         helper.succeed();

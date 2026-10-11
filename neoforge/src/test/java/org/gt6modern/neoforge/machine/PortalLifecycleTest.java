@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -73,6 +74,29 @@ class PortalLifecycleTest {
     }
 
     @Test
+    void registeredEndpointIsReadOnlyIdentityAccessor() {
+        MachineBlockEntity be = portalBlockEntity();
+        assertNull(be.portal().registeredEndpoint(), "inactive runtime has no live endpoint");
+
+        be.activatePortalByPlayer(true);
+        assertNull(be.portal().registeredEndpoint(), "active but unregistered runtime has no endpoint");
+
+        be.portal().registerForTest(55);
+        PortalChannels.pairingFor(be.portal().channel()).register(
+                new PortalEndpoint(55, be.portal().channel(), PortalSide.A, "minecraft:overworld", 7, 64, -3, true));
+        PortalEndpoint endpoint = be.portal().registeredEndpoint();
+        assertNotNull(endpoint, "registered active runtime exposes its live endpoint");
+        assertEquals(55, endpoint.nodeId());
+        assertEquals(be.portal().channel(), endpoint.channel());
+        assertEquals(7, endpoint.x());
+        assertEquals(64, endpoint.y());
+        assertEquals(-3, endpoint.z());
+
+        // Read-only accessor: no registry mutation.
+        assertEquals(55, be.portal().registeredEndpoint().nodeId());
+    }
+
+    @Test
     void blockEntityTeardownUnregistersPairingAndRelayAndDropsOutputs() {
         MachineBlockEntity be = portalBlockEntity();
         be.activatePortalByPlayer(true);
@@ -98,6 +122,54 @@ class PortalLifecycleTest {
         assertTrue(PortalChannels.pairingFor(be.portal().channel()).endpoint(43) != null,
                 "the partner keeps its own endpoint (legacy per-portal disable); its target re-evaluates to null");
         assertNull(PortalRedstoneChannels.relay(42));
+    }
+
+    @Test
+    void runtimeUnregisterReleasesPairingAndZeroesPartnerPendingNotCurrent() {
+        // Physical-level-free fixture: two registered runtimes plus their
+        // partner-registered endpoints, a committed current and a fresh
+        // nonzero pending on the partner.
+        MachineBlockEntity source = portalBlockEntity();
+        source.activatePortalByPlayer(true);
+        source.portal().registerForTest(201);
+        MachineBlockEntity partner = portalBlockEntity();
+        partner.activatePortalByPlayer(true);
+        partner.portal().registerForTest(202);
+
+        String channel = source.portal().channel();
+        PortalChannels.pairingFor(channel).register(
+                new PortalEndpoint(201, channel, PortalSide.A, "minecraft:overworld", 7, 64, -3, true));
+        PortalChannels.pairingFor(channel).register(
+                new PortalEndpoint(202, channel, PortalSide.B, "twilightforest:twilight_forest", 40, 64, 0, true));
+
+        PortalRedstoneRelay partnerRelay = PortalRedstoneChannels.relay(202);
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            partnerRelay.stage(face, 15, 15);
+        }
+        partnerRelay.commitTick();
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            assertEquals(15, partnerRelay.redstoneOut(face), "partner current nonzero before unregister");
+            assertEquals(15, partnerRelay.comparatorOut(face), "partner comparator current nonzero before unregister");
+        }
+        // Fresh nonzero pending that a disconnect must overwrite.
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            partnerRelay.stage(face, 15, 15);
+        }
+
+        // Goes through Runtime.unregister, not stageFreshZero directly.
+        source.portal().unregister();
+
+        assertNull(PortalRedstoneChannels.relay(201), "source relay slot released");
+        assertNull(PortalChannels.pairingFor(channel).targetOf(201), "source pairing released");
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            assertEquals(15, partnerRelay.redstoneOut(face), "partner current remains same until its own nextcommit");
+            assertEquals(15, partnerRelay.comparatorOut(face), "partner comparator current remains until nextcommit");
+        }
+        partnerRelay.commitTick();
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            assertEquals(0, partnerRelay.redstoneOut(face), "partner pending zeroes on its nextcommit");
+            assertEquals(0, partnerRelay.comparatorOut(face), "partner comparator pending zeroes on nextcommit");
+        }
     }
 
     @Test

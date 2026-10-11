@@ -109,6 +109,16 @@ public final class PortalRedstoneRelay {
         Arrays.fill(stagedComparator, 0);
     }
 
+    /**
+     * Fresh zero sample for the pending (staged) arrays only: the paired
+     * portal's own next commit propagates the zero. Committed emitted values,
+     * debounce counters, activity and wait state are intentionally untouched.
+     */
+    public void stageFreshZero() {
+        Arrays.fill(stagedRedstone, 0);
+        Arrays.fill(stagedComparator, 0);
+    }
+
     /** Emitted weak-redstone on the given face (legacy {@code mRedstone[face]}). */
     public int redstoneOut(int face) {
         if (face < 0 || face >= FACES) throw new IllegalArgumentException("face: " + face);
