@@ -818,61 +818,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 "pipelines/item".equals(extender) ? s9ItemPipelineJson() : s9ExtenderJson(extender),
                 true);
         }
-        if (entry.id().toString().equals("gt6modern:machine/storage_item/32709")
-                && entry.legacyClass().equals("MultiTileEntityEnderGarbageBin")) {
-            return new S9Model(enderGarbageBinJson(), false);
-        }
         S7Texture cube = S9_STORAGE_CUBES.get(tail);
         if (cube != null) return new S9Model(s7CubeOverlayJson(cube), false);
         String plainStorage = S9_STORAGE_PLAIN.get(tail);
         if (plainStorage != null) return new S9Model(s9PlainCubeJson(plainStorage), false);
         return null;
-    }
-
-    /** Source Bin render passes: full-width top slab and inset body, each with two layers. */
-    static JsonObject enderGarbageBinJson() {
-        String base = "gt6modern:block/machine/endergarbage/bin/";
-        JsonObject root = new JsonObject();
-        root.addProperty("render_type", "minecraft:cutout_mipped");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("particle", base + "colored/side");
-        for (String side : List.of("bottom", "top", "side")) {
-            textures.addProperty(side, base + "colored/" + side);
-            textures.addProperty("overlay_" + side, base + "overlay/" + side);
-        }
-        root.add("textures", textures);
-        JsonArray elements = new JsonArray();
-        int[][] bounds = {{0, 12, 0, 16, 16, 16}, {1, 0, 1, 15, 12, 15}};
-        for (int part = 0; part < bounds.length; part++) {
-            int[] box = bounds[part];
-            for (boolean overlay : new boolean[]{false, true}) {
-                JsonObject element = new JsonObject();
-                JsonArray from = new JsonArray(), to = new JsonArray();
-                for (int axis = 0; axis < 3; axis++) {
-                    from.add(box[axis]);
-                    to.add(box[axis + 3]);
-                }
-                element.add("from", from);
-                element.add("to", to);
-                JsonObject faces = new JsonObject();
-                for (String side : List.of("down", "up", "north", "south", "west", "east")) {
-                    if (part == 1 && side.equals("up")) continue;
-                    JsonObject face = new JsonObject();
-                    String texture = side.equals("down") ? "bottom" : side.equals("up") ? "top" : "side";
-                    face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + texture);
-                    if (!overlay) face.addProperty("tintindex", 0);
-                    // The cap underside and inset body sides are exposed, not boundary-cullable.
-                    if ((part == 0 && !side.equals("down")) || (part == 1 && side.equals("down"))) {
-                        face.addProperty("cullface", side);
-                    }
-                    faces.add(side, face);
-                }
-                element.add("faces", faces);
-                elements.add(element);
-            }
-        }
-        root.add("elements", elements);
-        return root;
     }
 
     /** dir + whether the legacy set carries its own bottom/top names (safes do not). */
@@ -906,6 +856,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static final Map<Integer, S7Texture> S9_STORAGE_CUBES = Map.ofEntries(
         Map.entry(8000190, new S7Texture("automation/hopper", "top", "bottom", "side", false)),
         Map.entry(8200191, new S7Texture("automation/queuehopper", "top", "bottom", "side", false)),
+        Map.entry(32709, new S7Texture("endergarbage/bin", "top", "bottom", "side", false)),
         Map.entry(32710, new S7Texture("endergarbage/dump", "top", "bottom", "side", false)),
         Map.entry(32751, new S7Texture("massstorage/inserter", "sides", "sides", "sides", false))
     );
@@ -999,9 +950,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * H03 S9 batch 2: multiblock main/controller rows (TileEntityBase10MultiBlockBase,
      * NBT_TEXTURE -> machines/multiblockmains/&lt;name&gt;): tank wood 17001, tank metal
      * 17002-17007/17022-17027/17042-17047/17062-17067 (every 3x3x3 and 5x5x5 tier shares
-     * the tankmetal set), crucibles 17302-17312, large boiler mains 17201-17205
-     * (NBT_TEXTURE "large_boiler"; their class's own sColoreds/sOverlays are dead and name
-     * the small boiler tank instead), von Neumann-style Graagg aggregator 17996,
+     * the tankmetal set), crucibles 17302-17312, the multiblock_energy mains -
+     * large heat exchanger 17197, large boiler 17201-17205 (NBT_TEXTURE "large_boiler"; that
+     * class's own sColoreds/sOverlays are dead and name the small boiler tank instead),
+     * steam turbines 17211-17214, large dynamos 17221-17224, gas turbines 17231-17234 -
+     * von Neumann-style Graagg aggregator 17996,
      * logistics core 17997, lightning rod 17998, bedrock drill controller 17999.
      * The aneutronic fusion power cells 14600/14601 use the iconset cubes instead.
      */
@@ -1025,6 +978,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // machines/multiblockmains/<name>/colored{,_front}/overlay{,_front}/{bottom,top,side}
         // from it. The class's arrays have no reader in the pinned tree, so they are dead.
         for (int i = 17201; i <= 17205; i++) map.put(i, "large_boiler");
+        // The rest of the multiblock_energy mains resolve the same way, each with its own
+        // NBT_TEXTURE name (Loader_MultiTileEntities): the large heat exchanger 17197
+        // (MultiTileEntityLargeHeatExchanger), steam turbines 17211-17214 and gas turbines
+        // 17231-17234 (MultiTileEntityLargeTurbine(Steam|Gas)), and large dynamos 17221-17224
+        // (MultiTileEntityLargeDynamo).
+        map.put(17197, "largeheatexchanger");
+        for (int i = 17211; i <= 17214; i++) map.put(i, "largeturbine");
+        for (int i = 17221; i <= 17224; i++) map.put(i, "largedynamo");
+        for (int i = 17231; i <= 17234; i++) map.put(i, "gasturbine");
         return Map.copyOf(map);
     }
 
@@ -1260,11 +1222,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * unresolved for id 10060.
      */
     private static JsonObject s9ItemPipelineJson() {
-        JsonObject model = s9EndFaceCubeJson("pipelines/item", "front", "back");
-        // Only the source Platinum base is colored; the six overlay faces remain white.
-        model.getAsJsonArray("elements").get(0).getAsJsonObject().getAsJsonObject("faces")
-            .entrySet().forEach(face -> face.getValue().getAsJsonObject().addProperty("tintindex", 0));
-        return model;
+        return s9EndFaceCubeJson("pipelines/item", "front", "back");
     }
 
     /** Legacy extender look (MultiTileEntityExtender): in/out on the two ends, side elsewhere. */

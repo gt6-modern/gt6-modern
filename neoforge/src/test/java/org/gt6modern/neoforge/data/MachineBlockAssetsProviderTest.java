@@ -358,4 +358,137 @@ class MachineBlockAssetsProviderTest {
             }
         }
     }
+
+    /**
+     * The remaining multiblock_energy mains resolve the same way as the large boiler, each
+     * with its own loader NBT_TEXTURE name: the large heat exchanger 17197, the steam turbines
+     * 17211-17214, the large dynamos 17221-17224 and the gas turbines 17231-17234. All of them
+     * previously fell through to the placeholder cube.
+     */
+    @Test
+    void remainingMultiblockEnergyMainsResolveTheirNbtTextureDirectories() throws IOException {
+        java.util.Map<Integer, String> expected = new java.util.HashMap<>();
+        expected.put(17197, "largeheatexchanger");
+        for (int i = 17211; i <= 17214; i++) expected.put(i, "largeturbine");
+        for (int i = 17221; i <= 17224; i++) expected.put(i, "largedynamo");
+        for (int i = 17231; i <= 17234; i++) expected.put(i, "gasturbine");
+        assertEquals(13, expected.size(), "thirteen rows beyond the large boiler");
+
+        MachineCatalog catalog = MachineCatalog.loadDefault();
+        int checked = 0;
+        int energyRows = 0;
+        for (MachineCatalogEntry entry : catalog.entries()) {
+            if (!entry.id().path().startsWith("machine/multiblock_energy/")) continue;
+            energyRows++;
+            int tail = entry.legacyId();
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                entry, ResourceLocation.fromNamespaceAndPath("gt6modern", entry.id().path()));
+            String dir = expected.get(tail);
+            if (dir == null) {
+                // Only the five large-boiler rows are allowed to be outside this table.
+                assertTrue(17201 <= tail && tail <= 17205, "unexpected multiblock_energy row " + tail);
+                continue;
+            }
+            assertTrue(model != null, "no S9 model for " + tail);
+            String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
+            JsonObject textures = model.json().getAsJsonObject("textures");
+            assertEquals(base + "colored/bottom", textures.get("bottom").getAsString(), "bottom of " + tail);
+            assertEquals(base + "colored_front/side", textures.get("front").getAsString(), "front of " + tail);
+            assertEquals(base + "overlay_front/side", textures.get("overlay_front").getAsString(),
+                "overlay front of " + tail);
+            assertTrue(!textures.has("all"), "id " + tail + " must not fall through to the placeholder");
+            assertTrue(model.facing(), "id " + tail + " must be a facing machine");
+            checked++;
+        }
+        assertEquals(13, checked, "the thirteen remaining multiblock_energy mains");
+        assertEquals(18, energyRows, "eighteen multiblock_energy rows exist in the catalog");
+
+        // Every texture each of these families references must be packaged.
+        for (String dir : new String[] {"largeturbine", "gasturbine", "largedynamo", "largeheatexchanger"}) {
+            for (String layer : new String[] {"colored", "colored_front", "overlay", "overlay_front"}) {
+                for (String face : new String[] {"bottom", "top", "side"}) {
+                    String path = "/assets/gt6modern/textures/block/machine/multiblockmains/"
+                        + dir + "/" + layer + "/" + face + ".png";
+                    try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                        assertTrue(stream != null, "missing imported texture: " + path);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Cross-check: the committed generated model of every multiblock_energy main must equal
+     * what the provider emits now. The tests above only exercise provider functions, so a
+     * stale generated tree would still pass them - and the machine would keep rendering the
+     * placeholder at runtime, because the shipped resources are read from src/generated.
+     * (Same shape as DedicatedEnergyBlockAssetsTest's saved-file comparison.)
+     */
+    @Test
+    void everyMultiblockEnergyMainMatchesItsCommittedGeneratedModel() throws IOException {
+        java.util.Map<Integer, String> expected = new java.util.HashMap<>();
+        for (int i = 17201; i <= 17205; i++) expected.put(i, "largeboiler");
+        expected.put(17197, "largeheatexchanger");
+        for (int i = 17211; i <= 17214; i++) expected.put(i, "largeturbine");
+        for (int i = 17221; i <= 17224; i++) expected.put(i, "largedynamo");
+        for (int i = 17231; i <= 17234; i++) expected.put(i, "gasturbine");
+
+        com.google.gson.Gson gson = new com.google.gson.Gson();
+        int checked = 0;
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            String path = entry.id().path();
+            if (!path.startsWith("machine/multiblock_energy/")) continue;
+            String dir = expected.get(entry.legacyId());
+            assertTrue(dir != null, "no expected directory for " + path);
+
+            // Modelled on the generator's own write path: models/block/<path>.json.
+            java.nio.file.Path model = repoRoot()
+                .resolve("neoforge/src/generated/resources/assets/gt6modern/models/block")
+                .resolve(path + ".json");
+            assertTrue(java.nio.file.Files.exists(model), "committed model missing: " + path);
+            com.google.gson.JsonObject committed = com.google.gson.JsonParser
+                .parseString(java.nio.file.Files.readString(model)).getAsJsonObject();
+            assertTrue(!committed.getAsJsonObject("textures").has("all"),
+                path + " is still the placeholder cube; regenerate with runData");
+
+            com.google.gson.JsonObject expectedModel = MachineBlockAssetsProvider
+                .s9Model(entry, ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), path)).json();
+            assertEquals(gson.toJson(expectedModel), gson.toJson(committed),
+                "committed model differs from the provider output for " + path);
+            checked++;
+        }
+        assertEquals(18, checked, "eighteen multiblock_energy mains cross-checked");
+    }
+
+    /**
+     * Repository root for the saved-file cross-check, resolved the same way as
+     * {@code ResourcePathLowercaseTest}: the build-provided property first, then a walk up
+     * from the working directory, accepting only a directory that holds both modules.
+     */
+    private static java.nio.file.Path repoRoot() {
+        String provided = System.getProperty("gt6modern.repoRoot");
+        if (provided != null) {
+            if (provided.isBlank()) {
+                throw new IllegalStateException("gt6modern.repoRoot is set but blank");
+            }
+            java.nio.file.Path root = java.nio.file.Path.of(provided).toAbsolutePath();
+            if (!isRepositoryRoot(root)) {
+                throw new IllegalStateException("gt6modern.repoRoot does not point at the repository root: " + provided);
+            }
+            return root;
+        }
+        java.nio.file.Path dir = java.nio.file.Path.of("").toAbsolutePath();
+        for (int i = 0; i < 6 && dir != null; i++) {
+            if (isRepositoryRoot(dir)) {
+                return dir;
+            }
+            dir = dir.getParent();
+        }
+        throw new IllegalStateException("repository root not found from the working directory");
+    }
+
+    private static boolean isRepositoryRoot(java.nio.file.Path dir) {
+        return java.nio.file.Files.isDirectory(dir.resolve("core"))
+            && java.nio.file.Files.isDirectory(dir.resolve("neoforge"));
+    }
 }
