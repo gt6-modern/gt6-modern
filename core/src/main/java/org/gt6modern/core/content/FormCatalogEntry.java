@@ -19,7 +19,8 @@ public record FormCatalogEntry(
     int stackSize,
     ContentKind kind,
     Set<String> legacyTags,
-    String sourceEntryKey
+    String sourceEntryKey,
+    String materialWeightExpression
 ) {
     public FormCatalogEntry {
         requireText(path, "path");
@@ -37,6 +38,29 @@ public record FormCatalogEntry(
             Objects.requireNonNull(legacyTags, "legacyTags")
         ));
         requireText(sourceEntryKey, "sourceEntryKey");
+        Objects.requireNonNull(materialWeightExpression, "materialWeightExpression");
+    }
+
+    /**
+     * Backward-compatible constructor retaining the previous 12-argument shape.
+     * Weight is recorded as empty (unknown), never fabricated as {@code U}.
+     */
+    public FormCatalogEntry(
+        String path,
+        String legacyId,
+        boolean active,
+        String category,
+        String preMaterial,
+        String postMaterial,
+        String capabilityRule,
+        String materialAmountExpression,
+        int stackSize,
+        ContentKind kind,
+        Set<String> legacyTags,
+        String sourceEntryKey
+    ) {
+        this(path, legacyId, active, category, preMaterial, postMaterial, capabilityRule,
+            materialAmountExpression, stackSize, kind, legacyTags, sourceEntryKey, "");
     }
 
     public String registryPath() {

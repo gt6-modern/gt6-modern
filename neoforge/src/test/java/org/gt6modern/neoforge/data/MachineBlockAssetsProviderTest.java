@@ -55,4 +55,143 @@ class MachineBlockAssetsProviderTest {
             ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")
         ));
     }
+    @Test
+    void massStorageTintTouchesOnlyColoredFaces() throws Exception {
+        int[] ids = {6000186, 6200187, 6983, 6984, 6985, 6986, 6987, 6988, 6989, 6990,
+                     6991, 6992, 6993, 6994, 6995, 6996, 6997, 6998, 6999, 4000185, 7300183};
+        for (int id : ids) {
+            boolean mass = id != 4000185 && id != 7300183;
+            try (java.io.InputStream in = getClass().getResourceAsStream(
+                    "/assets/gt6modern/models/block/machine/storage_item/" + id + ".json")) {
+                org.junit.jupiter.api.Assertions.assertNotNull(in);
+                com.google.gson.JsonObject root =
+                        com.google.gson.JsonParser.parseReader(
+                                new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                                .getAsJsonObject();
+                com.google.gson.JsonArray elems = root.getAsJsonArray("elements");
+                assertEquals(2, elems.size());
+                for (int e = 0; e < 2; e++) {
+                    com.google.gson.JsonObject faces =
+                            elems.get(e).getAsJsonObject().getAsJsonObject("faces");
+                    for (String face : new String[]{"north", "south", "east", "west", "up", "down"}) {
+                        com.google.gson.JsonObject f = faces.getAsJsonObject(face);
+                        if (e == 0) {
+                            assertEquals(mass, f.has("tintindex"));
+                            if (mass) {
+                                assertEquals(0, f.get("tintindex").getAsInt());
+                            }
+                        } else {
+                            org.junit.jupiter.api.Assertions.assertFalse(f.has("tintindex"));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    /**
+     * The H03 S9 batch 4/5 flux_compat converters and dynamite are CustomIcon
+     * classes, so their catalog ids must resolve through S4 (their real legacy
+     * directory) and must NOT fall through the basicmachines/ basicMachineJson
+     * shape, whose face set needs bottom/top/left/right that these dirs do not
+     * have. Before the fix these 38 ids produced 144 texture ids that resolved
+     * nowhere, i.e. missing-texture models.
+     */
+    @Test
+    void fluxCompatAndDynamiteIdsResolveToTheirCustomIconFamilies() {
+        // id -> expected S4 family directory, mirroring the legacy CustomIcon paths.
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        for (int id = 11001; id <= 11005; id++) expected.put(id, "heaters/heat_flux");
+        for (int id = 11011; id <= 11015; id++) expected.put(id, "engines/kinetic_flux");
+        for (int id = 11021; id <= 11025; id++) expected.put(id, "motors/rotation_flux");
+        for (int id = 11031; id <= 11035; id++) expected.put(id, "magnets/magnet_flux");
+        for (int id = 11101; id <= 11105; id++) expected.put(id, "lasers/laser_flux");
+        for (int id = 11111; id <= 11115; id++) expected.put(id, "dynamos/flux_rotation");
+        for (int id = 11161; id <= 11165; id++) expected.put(id, "cooler/cryo_flux");
+        for (int id : new int[] {32104, 32712, 32713}) expected.put(id, "tools/dynamite");
+        assertEquals(38, expected.size(), "the batch is 7 families of 5 plus 3 dynamite ids");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/flux_compat/" + entry.getKey());
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + entry.getKey());
+            assertEquals(entry.getValue(), family.dir(), "family dir for " + entry.getKey());
+            // The basic-machine shape must not claim these ids any more.
+            assertEquals(null, MachineBlockAssetsProvider.basicProcessingTexture(id),
+                "id " + entry.getKey() + " must not stay in the basicmachines table");
+        }
+    }
+
+    /**
+     * The burning_* / hot_fluid generators are the only S4 families whose legacy icon sets
+     * name all six faces (bottom, top, left, front, right, back). Routing them through the
+     * front/back/side S4 shape lost three of those faces: their dirs have no side.png, so
+     * the colored side resolved to nothing, and the overlaid left/right and top/bottom
+     * pairs collapsed onto one file each. They now use the six-face shell.
+     */
+    @Test
+    void generatorFamiliesUseTheSixFaceShell() {
+        // id -> generator dir, one per family (including hot_fluid, which is not a range).
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(1199, "generators/burning_brick");
+        expected.put(1100, "generators/burning_solid");
+        expected.put(1402, "generators/burning_liquid");
+        expected.put(1602, "generators/burning_gas");
+        expected.put(9000, "generators/burning_fluidbed");
+        expected.put(9103, "generators/hot_fluid");
+        assertEquals(6, expected.size(), "six generator families");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/burning_box_generator/" + entry.getKey());
+            assertEquals(entry.getValue(), MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "generator dir for " + entry.getKey());
+            // These must not fall through the front/back/side S4 shape.
+            assertEquals(null, MachineBlockAssetsProvider.s4Family(id),
+                "id " + entry.getKey() + " must not use the S4 front/back/side shape");
+        }
+
+        // Non-generator ids must not claim a generator directory. The steam engine matters
+        // most: it is an S6 power id but has no generator texture, so the lookup reaches the
+        // family map with a null key, and an immutable map throws on that instead of
+        // returning null.
+        assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/energy_converter/10040")),
+            "a non-power id must not claim a generator directory");
+        assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/steam_engine/1300")),
+            "a steam engine must not claim a generator directory");
+        assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/burning_box_generator/12345")),
+            "an unknown burning tail must not claim a generator directory");
+
+        JsonObject idle = MachineBlockAssetsProvider.sixFaceMachineJson(
+            "generators/burning_solid", false);
+        JsonObject idleTextures = idle.getAsJsonObject("textures");
+        for (String face : new String[] {"bottom", "top", "front", "back", "left", "right"}) {
+            assertEquals("gt6modern:block/machine/generators/burning_solid/colored/" + face,
+                idleTextures.get(face).getAsString(), "colored " + face);
+            assertEquals("gt6modern:block/machine/generators/burning_solid/overlay/" + face,
+                idleTextures.get("overlay_" + face).getAsString(), "overlay " + face);
+        }
+        assertTrue(!idleTextures.has("side"),
+            "the six-face shell must not reference the absent side file");
+
+        JsonObject active = MachineBlockAssetsProvider.sixFaceMachineJson(
+            "generators/burning_solid", true);
+        assertEquals(
+            "gt6modern:block/machine/generators/burning_solid/overlay_active/top",
+            active.getAsJsonObject("textures").get("overlay_top").getAsString());
+
+        // up/down carry top/bottom, and the shell keeps two render passes.
+        assertEquals(2, idle.getAsJsonArray("elements").size());
+        JsonObject baseFaces = idle.getAsJsonArray("elements").get(0)
+            .getAsJsonObject().getAsJsonObject("faces");
+        assertEquals("#top", baseFaces.getAsJsonObject("up").get("texture").getAsString());
+        assertEquals("#bottom", baseFaces.getAsJsonObject("down").get("texture").getAsString());
+        assertEquals("#left", baseFaces.getAsJsonObject("east").get("texture").getAsString());
+        assertEquals("#right", baseFaces.getAsJsonObject("west").get("texture").getAsString());
+    }
 }

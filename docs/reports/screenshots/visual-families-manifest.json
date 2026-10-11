@@ -42,7 +42,7 @@
       "family": "multi-variant",
       "representative": "fluid_spring",
       "blockstate": "assets/gt6modern/blockstates/fluid_spring.json",
-      "members": 1,
+      "members": 3,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -74,7 +74,7 @@
       "family": "single-variant",
       "representative": "machine/boiler_tank/1200",
       "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
-      "members": 255,
+      "members": 253,
       "screenshot": null,
       "status": "pending-real-client"
     },

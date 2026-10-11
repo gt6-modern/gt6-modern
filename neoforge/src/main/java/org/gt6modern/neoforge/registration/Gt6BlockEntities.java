@@ -348,6 +348,9 @@ public final class Gt6BlockEntities {
         if (block instanceof org.gt6modern.neoforge.machine.PassiveBatteryBlock) {
             return new org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity(pos, state);
         }
+        if (block instanceof org.gt6modern.neoforge.machine.CatalogHopperBlock hopperBlock) {
+            return new MachineBlockEntity(pos, state, hopperBlock.machineId());
+        }
         return new MachineBlockEntity(pos, state);
     }
 

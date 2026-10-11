@@ -22,6 +22,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -40,6 +41,7 @@
       "postMaterial": "",
       "condition": "ARMORS",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 1,
       "kind": "ARMOR",
       "tags": [
@@ -60,6 +62,7 @@
       "postMaterial": "",
       "condition": "ARMORS",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 1,
       "kind": "ARMOR",
       "tags": [
@@ -82,6 +85,7 @@
       "postMaterial": "",
       "condition": "ARMORS",
       "amountExpression": "U * 8",
+      "weightExpression": "U * 8",
       "stackSize": 1,
       "kind": "ARMOR",
       "tags": [
@@ -104,6 +108,7 @@
       "postMaterial": "",
       "condition": "ARMORS",
       "amountExpression": "U * 5",
+      "weightExpression": "U * 5",
       "stackSize": 1,
       "kind": "ARMOR",
       "tags": [
@@ -126,6 +131,7 @@
       "postMaterial": "",
       "condition": "ARMORS",
       "amountExpression": "U * 7",
+      "weightExpression": "U * 7",
       "stackSize": 1,
       "kind": "ARMOR",
       "tags": [
@@ -148,6 +154,7 @@
       "postMaterial": "",
       "condition": "toolHeadArrow",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -170,6 +177,7 @@
       "postMaterial": " Arrow",
       "condition": "new Or(toolHeadArrow, EMPTY)",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -196,6 +204,7 @@
       "postMaterial": " Arrow",
       "condition": "new Or(toolHeadArrow, EMPTY)",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -222,6 +231,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -240,6 +250,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -258,6 +269,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -276,6 +288,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -294,6 +307,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -312,6 +326,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -330,6 +345,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -348,6 +364,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -369,6 +386,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -387,6 +405,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -405,6 +424,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -423,6 +443,7 @@
       "postMaterial": " Billet",
       "condition": "ingot",
       "amountExpression": "U3* 2",
+      "weightExpression": "U3* 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -450,6 +471,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -468,6 +490,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -486,6 +509,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -507,6 +531,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -528,6 +553,7 @@
       "postMaterial": " Dust",
       "condition": "dust",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -558,6 +584,7 @@
       "postMaterial": "",
       "condition": "gem",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -588,6 +615,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -609,6 +637,7 @@
       "postMaterial": " Ingots",
       "condition": "ingot",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -639,6 +668,7 @@
       "postMaterial": " Plates",
       "condition": "plate",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -668,6 +698,7 @@
       "postMaterial": " Gem Plates",
       "condition": "plateGem",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -697,6 +728,7 @@
       "postMaterial": " Ore",
       "condition": "oreRaw",
       "amountExpression": "-1, U * 18",
+      "weightExpression": "U * 18",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -722,6 +754,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -743,6 +776,7 @@
       "postMaterial": "",
       "condition": "blockIngot",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -772,6 +806,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -793,6 +828,7 @@
       "postMaterial": " Bolt",
       "condition": "stick",
       "amountExpression": "U8",
+      "weightExpression": "U8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -819,6 +855,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -837,6 +874,7 @@
       "postMaterial": " Bottle",
       "condition": "new Or(CONTAINERS, EMPTY, CONTAINERS_FLUID)",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 16,
       "kind": "ITEM",
       "tags": [
@@ -859,6 +897,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -877,6 +916,7 @@
       "postMaterial": " Boule",
       "condition": "ICondition.FALSE",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -906,6 +946,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -924,6 +965,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -942,6 +984,7 @@
       "postMaterial": " Bucket",
       "condition": "new Or(CONTAINERS, EMPTY, CONTAINERS_FLUID)",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 16,
       "kind": "ITEM",
       "tags": [
@@ -963,6 +1006,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -981,6 +1025,7 @@
       "postMaterial": " Bullet",
       "condition": "new Or(PROJECTILES, EMPTY)",
       "amountExpression": "U3",
+      "weightExpression": "U3",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -1006,6 +1051,7 @@
       "postMaterial": " Bullet",
       "condition": "new Or(PROJECTILES, EMPTY)",
       "amountExpression": "2 *U9",
+      "weightExpression": "2 *U9",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -1031,6 +1077,7 @@
       "postMaterial": " Bullet",
       "condition": "new Or(PROJECTILES, EMPTY)",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -1056,6 +1103,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1074,6 +1122,7 @@
       "postMaterial": " Cable",
       "condition": "WIRES",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1098,6 +1147,7 @@
       "postMaterial": " Cable",
       "condition": "WIRES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1122,6 +1172,7 @@
       "postMaterial": " Cable",
       "condition": "WIRES",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1146,6 +1197,7 @@
       "postMaterial": " Cable",
       "condition": "WIRES",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1170,6 +1222,7 @@
       "postMaterial": " Cable",
       "condition": "WIRES",
       "amountExpression": "U * 6",
+      "weightExpression": "U * 6",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1194,6 +1247,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1212,6 +1266,7 @@
       "postMaterial": " Capsule Cell Container",
       "condition": "PIPES",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1237,6 +1292,7 @@
       "postMaterial": " Capsule",
       "condition": "new Or(CONTAINERS, EMPTY, CONTAINERS_FLUID, CONTAINERS_GAS)",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 16,
       "kind": "ITEM",
       "tags": [
@@ -1259,6 +1315,7 @@
       "postMaterial": " Machine Casing",
       "condition": "new And(PARTS, SMITHABLE)",
       "amountExpression": "U * 8",
+      "weightExpression": "U * 8",
       "stackSize": 8,
       "kind": "ITEM",
       "tags": [
@@ -1285,6 +1342,7 @@
       "postMaterial": " Machine Casing",
       "condition": "casingMachine",
       "amountExpression": "U *56",
+      "weightExpression": "U *56",
       "stackSize": 1,
       "kind": "ITEM",
       "tags": [
@@ -1311,6 +1369,7 @@
       "postMaterial": " Machine Casing",
       "condition": "casingMachine",
       "amountExpression": "U *14",
+      "weightExpression": "U *14",
       "stackSize": 4,
       "kind": "ITEM",
       "tags": [
@@ -1337,6 +1396,7 @@
       "postMaterial": " Machine Casing",
       "condition": "casingMachine",
       "amountExpression": "U *26",
+      "weightExpression": "U *26",
       "stackSize": 2,
       "kind": "ITEM",
       "tags": [
@@ -1363,6 +1423,7 @@
       "postMaterial": " Item Casing",
       "condition": "PARTS",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1389,6 +1450,7 @@
       "postMaterial": " Cell",
       "condition": "new Or(CONTAINERS, EMPTY, CONTAINERS_FLUID, CONTAINERS_GAS)",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1413,6 +1475,7 @@
       "postMaterial": " Chain",
       "condition": "ring",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1440,6 +1503,7 @@
       "postMaterial": "",
       "condition": "REACTS_WITH_GLASS.NOT",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1465,6 +1529,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1483,6 +1548,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1501,6 +1567,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1526,6 +1593,7 @@
       "postMaterial": " Chunk",
       "condition": "ingot",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1553,6 +1621,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1571,6 +1640,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1596,6 +1666,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1614,6 +1685,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1639,6 +1711,7 @@
       "postMaterial": " Cluster",
       "condition": "ORES",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1664,6 +1737,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -1686,6 +1760,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1704,6 +1779,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1722,6 +1798,7 @@
       "postMaterial": "",
       "condition": "PLATES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1750,6 +1827,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1768,6 +1846,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1786,6 +1865,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1804,6 +1884,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1822,6 +1903,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1840,6 +1922,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1858,6 +1941,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1876,6 +1960,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1894,6 +1979,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1912,6 +1998,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1930,6 +2017,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -1948,6 +2036,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1968,6 +2057,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -1988,6 +2078,7 @@
       "postMaterial": " Dusts",
       "condition": "crateGtDust",
       "amountExpression": "U *64",
+      "weightExpression": "U *64",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2014,6 +2105,7 @@
       "postMaterial": " Gems",
       "condition": "crateGtGem",
       "amountExpression": "U *64",
+      "weightExpression": "U *64",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2040,6 +2132,7 @@
       "postMaterial": " Ingots",
       "condition": "crateGtIngot",
       "amountExpression": "U *64",
+      "weightExpression": "U *64",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2066,6 +2159,7 @@
       "postMaterial": " Plates",
       "condition": "crateGtPlate",
       "amountExpression": "U *64",
+      "weightExpression": "U *64",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2092,6 +2186,7 @@
       "postMaterial": " Gem Plates",
       "condition": "crateGtPlateGem",
       "amountExpression": "U *64",
+      "weightExpression": "U *64",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2118,6 +2213,7 @@
       "postMaterial": " Ore",
       "condition": "crateGtRaw",
       "amountExpression": "-1, U *128",
+      "weightExpression": "U *128",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2144,6 +2240,7 @@
       "postMaterial": " Dusts",
       "condition": "dust",
       "amountExpression": "U *16",
+      "weightExpression": "U *16",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2171,6 +2268,7 @@
       "postMaterial": " Gems",
       "condition": "gem",
       "amountExpression": "U *16",
+      "weightExpression": "U *16",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2198,6 +2296,7 @@
       "postMaterial": " Ingots",
       "condition": "ingot",
       "amountExpression": "U *16",
+      "weightExpression": "U *16",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2225,6 +2324,7 @@
       "postMaterial": " Plates",
       "condition": "plate",
       "amountExpression": "U *16",
+      "weightExpression": "U *16",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2252,6 +2352,7 @@
       "postMaterial": " Gem Plates",
       "condition": "plateGem",
       "amountExpression": "U *16",
+      "weightExpression": "U *16",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2279,6 +2380,7 @@
       "postMaterial": " Ore",
       "condition": "oreRaw",
       "amountExpression": "-1, U * 32",
+      "weightExpression": "U * 32",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -2306,6 +2408,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2324,6 +2427,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "9*U8",
+      "weightExpression": "9*U8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2349,6 +2453,7 @@
       "postMaterial": " Ore",
       "condition": "crushedPurified",
       "amountExpression": "11*U8",
+      "weightExpression": "11*U8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2374,6 +2479,7 @@
       "postMaterial": " Ore",
       "condition": "crushedCentrifuged",
       "amountExpression": "11*U72",
+      "weightExpression": "11*U72",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2399,6 +2505,7 @@
       "postMaterial": " Ore",
       "condition": "crushed",
       "amountExpression": "10*U8",
+      "weightExpression": "10*U8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2424,6 +2531,7 @@
       "postMaterial": " Ore",
       "condition": "crushedPurified",
       "amountExpression": "10*U72",
+      "weightExpression": "10*U72",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2449,6 +2557,7 @@
       "postMaterial": " Ore",
       "condition": "crushed",
       "amountExpression": "9*U72",
+      "weightExpression": "9*U72",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2474,6 +2583,7 @@
       "postMaterial": " Crystal",
       "condition": "GEMS",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2496,6 +2606,7 @@
       "postMaterial": " Crystal",
       "condition": "GEMS",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2518,6 +2629,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2543,6 +2655,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2561,6 +2674,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2579,6 +2693,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2597,6 +2712,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2622,6 +2738,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2640,6 +2757,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2658,6 +2776,7 @@
       "postMaterial": " Dust",
       "condition": "new Or(DUSTS, DIRTY_DUSTS)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2686,6 +2805,7 @@
       "postMaterial": " Dust",
       "condition": "dust",
       "amountExpression": "U72",
+      "weightExpression": "U72",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2713,6 +2833,7 @@
       "postMaterial": " Dust",
       "condition": "DIRTY_DUSTS",
       "amountExpression": "U9*10",
+      "weightExpression": "U9*10",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2737,6 +2858,7 @@
       "postMaterial": " Dust",
       "condition": "DIRTY_DUSTS",
       "amountExpression": "U9*11",
+      "weightExpression": "U9*11",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2761,6 +2883,7 @@
       "postMaterial": " Dust",
       "condition": "DIRTY_DUSTS",
       "amountExpression": "U9*12",
+      "weightExpression": "U9*12",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2785,6 +2908,7 @@
       "postMaterial": " Dust",
       "condition": "dust",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2812,6 +2936,7 @@
       "postMaterial": " Dust",
       "condition": "dust",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2839,6 +2964,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2859,6 +2985,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2879,6 +3006,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -2899,6 +3027,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2917,6 +3046,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2935,6 +3065,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2953,6 +3084,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2971,6 +3103,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -2989,6 +3122,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3007,6 +3141,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3025,6 +3160,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3043,6 +3179,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3061,6 +3198,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3079,6 +3217,7 @@
       "postMaterial": " Foil",
       "condition": "FOILS",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3105,6 +3244,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3125,6 +3265,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3143,6 +3284,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3161,6 +3303,7 @@
       "postMaterial": "",
       "condition": "stick",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3187,6 +3330,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3205,6 +3349,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3223,6 +3368,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3241,6 +3387,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3259,6 +3406,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3277,6 +3425,7 @@
       "postMaterial": " Gear",
       "condition": "PARTS",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3304,6 +3453,7 @@
       "postMaterial": " Gear",
       "condition": "gearGt",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3331,6 +3481,7 @@
       "postMaterial": "",
       "condition": "GEMS",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3360,6 +3511,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3388,6 +3540,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3417,6 +3570,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3445,6 +3599,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3474,6 +3629,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U * 8",
+      "weightExpression": "U * 8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3503,6 +3659,7 @@
       "postMaterial": " Ore",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3525,6 +3682,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3547,6 +3705,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3569,6 +3728,7 @@
       "postMaterial": "",
       "condition": "new And(gem, TRANSPARENT, CRYSTAL, PEARL.NOT)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3591,6 +3751,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3612,6 +3773,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3630,6 +3792,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3648,6 +3811,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3666,6 +3830,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3684,6 +3849,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3702,6 +3868,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3720,6 +3887,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3738,6 +3906,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3756,6 +3925,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3774,6 +3944,7 @@
       "postMaterial": " Ingot",
       "condition": "INGOTS",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3802,6 +3973,7 @@
       "postMaterial": " Ingot",
       "condition": "MULTIINGOTS",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3829,6 +4001,7 @@
       "postMaterial": " Ingot",
       "condition": "new And(INGOTS_HOT, SMITHABLE, OreDictMaterialCondition.meltmin(800))",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3852,6 +4025,7 @@
       "postMaterial": " Ingot",
       "condition": "MULTIINGOTS",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3879,6 +4053,7 @@
       "postMaterial": " Ingot",
       "condition": "MULTIINGOTS",
       "amountExpression": "U * 5",
+      "weightExpression": "U * 5",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3906,6 +4081,7 @@
       "postMaterial": " Ingot",
       "condition": "MULTIINGOTS",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3933,6 +4109,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3953,6 +4130,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -3973,6 +4151,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -3991,6 +4170,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4009,6 +4189,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4027,6 +4208,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4045,6 +4227,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4063,6 +4246,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4081,6 +4265,7 @@
       "postMaterial": " Lens",
       "condition": "LENSES",
       "amountExpression": "U4* 3",
+      "weightExpression": "U4* 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -4106,6 +4291,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4124,6 +4310,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -4144,6 +4331,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4165,6 +4353,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4183,6 +4372,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4201,6 +4391,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4219,6 +4410,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -4239,6 +4431,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4257,6 +4450,7 @@
       "postMaterial": " Cart Wheels",
       "condition": "new And(PARTS, SMITHABLE)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 16,
       "kind": "ITEM",
       "tags": [
@@ -4284,6 +4478,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4302,6 +4497,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4320,6 +4516,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4338,6 +4535,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4356,6 +4554,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4374,6 +4573,7 @@
       "postMaterial": " Nugget",
       "condition": "ingot",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -4401,6 +4601,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4419,6 +4620,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4437,6 +4639,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -4455,6 +4658,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4477,6 +4681,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4502,6 +4707,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4527,6 +4733,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "64*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4551,6 +4758,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4576,6 +4784,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4601,6 +4810,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4626,6 +4836,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4651,6 +4862,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4676,6 +4888,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4701,6 +4914,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4726,6 +4940,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4751,6 +4966,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4776,6 +4992,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4801,6 +5018,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "4*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4826,6 +5044,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4851,6 +5070,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "4*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4876,6 +5096,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4901,6 +5122,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4926,6 +5148,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4951,6 +5174,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -4976,6 +5200,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5001,6 +5226,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5026,6 +5252,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5051,6 +5278,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5076,6 +5304,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5101,6 +5330,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5126,6 +5356,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5151,6 +5382,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5176,6 +5408,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5201,6 +5434,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5226,6 +5460,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5251,6 +5486,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5276,6 +5512,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5301,6 +5538,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5326,6 +5564,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5351,6 +5590,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5376,6 +5616,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5401,6 +5642,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5426,6 +5668,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5451,6 +5694,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5476,6 +5720,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "4*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5501,6 +5746,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5526,6 +5772,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5549,6 +5796,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5574,6 +5822,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5599,6 +5848,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5624,6 +5874,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5649,6 +5900,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5674,6 +5926,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5698,6 +5951,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5723,6 +5977,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5747,6 +6002,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5772,6 +6028,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5797,6 +6054,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5822,6 +6080,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5845,6 +6104,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5870,6 +6130,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5895,6 +6156,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5920,6 +6182,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5945,6 +6208,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5970,6 +6234,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -5995,6 +6260,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "U3",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6018,6 +6284,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6043,6 +6310,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6068,6 +6336,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6093,6 +6362,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6118,6 +6388,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6143,6 +6414,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6168,6 +6440,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6193,6 +6466,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6218,6 +6492,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6243,6 +6518,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "-1",
+      "weightExpression": "2*U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6268,6 +6544,7 @@
       "postMaterial": " Berry",
       "condition": "PLANTS",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6292,6 +6569,7 @@
       "postMaterial": " Bush",
       "condition": "PLANTS",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6313,6 +6591,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6334,6 +6613,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6352,6 +6632,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6370,6 +6651,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6388,6 +6670,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6406,6 +6689,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6431,6 +6715,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6449,6 +6734,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6467,6 +6753,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6485,6 +6772,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U *12",
+      "weightExpression": "U *12",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6511,6 +6799,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U * 6",
+      "weightExpression": "U * 6",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6537,6 +6826,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6563,6 +6853,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6589,6 +6880,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U *12",
+      "weightExpression": "U *12",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6615,6 +6907,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U *12",
+      "weightExpression": "U *12",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6639,6 +6932,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U * 6",
+      "weightExpression": "U * 6",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6663,6 +6957,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6687,6 +6982,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6711,6 +7007,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6735,6 +7032,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6761,6 +7059,7 @@
       "postMaterial": " Pipe",
       "condition": "PIPES",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6786,6 +7085,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6804,6 +7104,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -6825,6 +7126,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6843,6 +7145,7 @@
       "postMaterial": " Berry",
       "condition": "PLANTS",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6868,6 +7171,7 @@
       "postMaterial": " Blossom",
       "condition": "PLANTS",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6893,6 +7197,7 @@
       "postMaterial": " Fiber",
       "condition": "PLANTS",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6918,6 +7223,7 @@
       "postMaterial": " Twig",
       "condition": "PLANTS",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6943,6 +7249,7 @@
       "postMaterial": " Wart",
       "condition": "PLANTS",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -6968,6 +7275,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -6986,6 +7294,7 @@
       "postMaterial": " Plate",
       "condition": "new And(new Or(ingot, gem.NOT), PLATES)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7013,6 +7322,7 @@
       "postMaterial": " Plate",
       "condition": "plate",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7040,6 +7350,7 @@
       "postMaterial": " Plate",
       "condition": "DENSEPLATES",
       "amountExpression": "U * 9",
+      "weightExpression": "U * 9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7067,6 +7378,7 @@
       "postMaterial": " Plate",
       "condition": "MULTIPLATES",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7094,6 +7406,7 @@
       "postMaterial": " Plate",
       "condition": "new And(new Or(gem, bouleGt), PLATES)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7121,6 +7434,7 @@
       "postMaterial": " Plate",
       "condition": "plateGem",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7147,6 +7461,7 @@
       "postMaterial": " Plate",
       "condition": "MULTIPLATES",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7174,6 +7489,7 @@
       "postMaterial": " Plate",
       "condition": "MULTIPLATES",
       "amountExpression": "U * 5",
+      "weightExpression": "U * 5",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7201,6 +7517,7 @@
       "postMaterial": " Plate",
       "condition": "PLATES",
       "amountExpression": "U3* 2",
+      "weightExpression": "U3* 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7227,6 +7544,7 @@
       "postMaterial": " Plate",
       "condition": "plate",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7253,6 +7571,7 @@
       "postMaterial": " Plate",
       "condition": "MULTIPLATES",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7280,6 +7599,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7298,6 +7618,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7316,6 +7637,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7334,6 +7656,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7352,6 +7675,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7370,6 +7694,7 @@
       "postMaterial": " Rail",
       "condition": "RAILS",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7396,6 +7721,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7414,6 +7740,7 @@
       "postMaterial": " Ore",
       "condition": "ORES",
       "amountExpression": "27*U72",
+      "weightExpression": "27*U72",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7439,6 +7766,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7457,6 +7785,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7477,6 +7806,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7502,6 +7832,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7520,6 +7851,7 @@
       "postMaterial": " Ring",
       "condition": "PARTS",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7546,6 +7878,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7564,6 +7897,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -7587,6 +7921,7 @@
       "postMaterial": " bearing Rock",
       "condition": "new Or(ORES, STONE)",
       "amountExpression": "9*U4",
+      "weightExpression": "9*U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7612,6 +7947,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7630,6 +7966,7 @@
       "postMaterial": " Rotor",
       "condition": "PARTS",
       "amountExpression": "U*4+U4",
+      "weightExpression": "U*4+U4",
       "stackSize": 16,
       "kind": "ITEM",
       "tags": [
@@ -7656,6 +7993,7 @@
       "postMaterial": " Round",
       "condition": "new Or(PARTS, new And(PROJECTILES, nugget))",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7682,6 +8020,7 @@
       "postMaterial": "",
       "condition": "ORES",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7707,6 +8046,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7725,6 +8065,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -7746,6 +8087,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7764,6 +8106,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7782,6 +8125,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7800,6 +8144,7 @@
       "postMaterial": " Scrap",
       "condition": "new Or<>(dust, ingot, gem)",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 18,
       "kind": "ITEM",
       "tags": [
@@ -7827,6 +8172,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7848,6 +8194,7 @@
       "postMaterial": " Screw",
       "condition": "bolt",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7874,6 +8221,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7892,6 +8240,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7910,6 +8259,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7928,6 +8278,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7946,6 +8297,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -7964,6 +8316,7 @@
       "postMaterial": " Sheet",
       "condition": "PLATES",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -7991,6 +8344,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8009,6 +8363,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8027,6 +8382,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8047,6 +8403,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8065,6 +8422,7 @@
       "postMaterial": " Spring",
       "condition": "new And(PARTS, new Or(STRETCHY, BOUNCY, BRITTLE.NOT))",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -8092,6 +8450,7 @@
       "postMaterial": " Spring",
       "condition": "spring",
       "amountExpression": "U4",
+      "weightExpression": "U4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -8118,6 +8477,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8139,6 +8499,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8157,6 +8518,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8177,6 +8539,7 @@
       "postMaterial": " Rod",
       "condition": "STICKS",
       "amountExpression": "U2",
+      "weightExpression": "U2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -8203,6 +8566,7 @@
       "postMaterial": " Rod",
       "condition": "stick",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -8230,6 +8594,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8253,6 +8618,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8274,6 +8640,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8295,6 +8662,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8316,6 +8684,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8337,6 +8706,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8358,6 +8728,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8379,6 +8750,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8400,6 +8772,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -8421,6 +8794,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8439,6 +8813,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8457,6 +8832,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -8475,6 +8851,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -8495,6 +8872,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -8518,6 +8896,7 @@
       "postMaterial": " Arrow Head",
       "condition": "new And(PROJECTILES, typemin(1))",
       "amountExpression": "U9",
+      "weightExpression": "U9",
       "stackSize": 64,
       "kind": "TOOL",
       "tags": [
@@ -8543,6 +8922,7 @@
       "postMaterial": " Axe Head",
       "condition": "typemin(1)",
       "amountExpression": "U * 3 -U9",
+      "weightExpression": "U * 3 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8569,6 +8949,7 @@
       "postMaterial": " Double Axe Head",
       "condition": "new And(toolHeadAxe, typemin(2))",
       "amountExpression": "U*5-2 *U9",
+      "weightExpression": "U*5-2 *U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8595,6 +8976,7 @@
       "postMaterial": " Builder's Wand Cap",
       "condition": "typemin(2)",
       "amountExpression": "U * 1",
+      "weightExpression": "U * 1",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8621,6 +9003,7 @@
       "postMaterial": " Buzzsaw Blade",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT)",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8646,6 +9029,7 @@
       "postMaterial": " Chainsaw Tip",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT, chain)",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8671,6 +9055,7 @@
       "postMaterial": " Chisel Head",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT)",
       "amountExpression": "3 *U2 -U9",
+      "weightExpression": "3 *U2 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8697,6 +9082,7 @@
       "postMaterial": " Construction Pickaxe Head",
       "condition": "new And(toolHeadPickaxe, typemin(2))",
       "amountExpression": "U * 3 -U9",
+      "weightExpression": "U * 3 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8723,6 +9109,7 @@
       "postMaterial": " Drill Tip",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT)",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8748,6 +9135,7 @@
       "postMaterial": " File Head",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT)",
       "amountExpression": "3 *U2",
+      "weightExpression": "3 *U2",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8774,6 +9162,7 @@
       "postMaterial": " Hammer Head",
       "condition": "new And(typemin(1), new Or(BOUNCY, STRETCHY, WOOD, qualmin(1)))",
       "amountExpression": "U * 6",
+      "weightExpression": "U * 6",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8800,6 +9189,7 @@
       "postMaterial": " Hoe Head",
       "condition": "typemin(1)",
       "amountExpression": "U * 2 -U9",
+      "weightExpression": "U * 2 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8826,6 +9216,7 @@
       "postMaterial": " Pickaxe Head",
       "condition": "typemin(1)",
       "amountExpression": "U * 3 -U9",
+      "weightExpression": "U * 3 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8852,6 +9243,7 @@
       "postMaterial": " tipped Pickaxe Head",
       "condition": "new And(gemFlawed, typemin(1))",
       "amountExpression": "U * 1",
+      "weightExpression": "U * 1",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8878,6 +9270,7 @@
       "postMaterial": " Plow Head",
       "condition": "typemin(1)",
       "amountExpression": "U * 4 -U9",
+      "weightExpression": "U * 4 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -8904,6 +9297,7 @@
       "postMaterial": " Arrow Head",
       "condition": "toolHeadArrow",
       "amountExpression": "U8",
+      "weightExpression": "U8",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -8929,6 +9323,7 @@
       "postMaterial": " Axe Head",
       "condition": "toolHeadAxe",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -8956,6 +9351,7 @@
       "postMaterial": " Double Axe Head",
       "condition": "toolHeadAxeDouble",
       "amountExpression": "U * 5",
+      "weightExpression": "U * 5",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -8983,6 +9379,7 @@
       "postMaterial": " Chisel Head",
       "condition": "toolHeadChisel",
       "amountExpression": "3 *U2",
+      "weightExpression": "3 *U2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9010,6 +9407,7 @@
       "postMaterial": " Hoe Head",
       "condition": "toolHeadHoe",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9037,6 +9435,7 @@
       "postMaterial": " Pickaxe Head",
       "condition": "toolHeadPickaxe",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9064,6 +9463,7 @@
       "postMaterial": " Plow Head",
       "condition": "toolHeadPlow",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9091,6 +9491,7 @@
       "postMaterial": " Saw Blade",
       "condition": "toolHeadSaw",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9118,6 +9519,7 @@
       "postMaterial": " Sense Blade",
       "condition": "toolHeadSense",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9145,6 +9547,7 @@
       "postMaterial": " Shovel Head",
       "condition": "toolHeadShovel",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9172,6 +9575,7 @@
       "postMaterial": " Spade Head",
       "condition": "toolHeadSpade",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9199,6 +9603,7 @@
       "postMaterial": " Sword Blade",
       "condition": "toolHeadSword",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9226,6 +9631,7 @@
       "postMaterial": " Universal Spade Head",
       "condition": "toolHeadUniversalSpade",
       "amountExpression": "U     -U9",
+      "weightExpression": "U     -U9",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9253,6 +9659,7 @@
       "postMaterial": " Saw Blade",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT)",
       "amountExpression": "U * 2 -U9",
+      "weightExpression": "U * 2 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9279,6 +9686,7 @@
       "postMaterial": " Screwdriver Tip",
       "condition": "typemin(2)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9305,6 +9713,7 @@
       "postMaterial": " Sense Blade",
       "condition": "typemin(1)",
       "amountExpression": "U * 3 -U9",
+      "weightExpression": "U * 3 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9331,6 +9740,7 @@
       "postMaterial": " Shovel Head",
       "condition": "typemin(1)",
       "amountExpression": "U     -U9",
+      "weightExpression": "U     -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9357,6 +9767,7 @@
       "postMaterial": " Spade Head",
       "condition": "typemin(1)",
       "amountExpression": "U     -U9",
+      "weightExpression": "U     -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9383,6 +9794,7 @@
       "postMaterial": " Sword Blade",
       "condition": "typemin(1)",
       "amountExpression": "U * 2 -U9",
+      "weightExpression": "U * 2 -U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9409,6 +9821,7 @@
       "postMaterial": " Universal Spade Head",
       "condition": "new And(toolHeadShovel, toolHeadSaw)",
       "amountExpression": "U  -2 *U9",
+      "weightExpression": "U  -2 *U9",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9434,6 +9847,7 @@
       "postMaterial": " Wrench Tip",
       "condition": "new And(typemin(2), BOUNCY.NOT, STRETCHY.NOT)",
       "amountExpression": "U * 4",
+      "weightExpression": "U * 4",
       "stackSize": 16,
       "kind": "TOOL",
       "tags": [
@@ -9459,6 +9873,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9481,6 +9896,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "U * 3",
+      "weightExpression": "U * 3",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9503,6 +9919,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9525,6 +9942,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "U",
+      "weightExpression": "U",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9547,6 +9965,7 @@
       "postMaterial": "",
       "condition": "typemin(1)",
       "amountExpression": "U * 2",
+      "weightExpression": "U * 2",
       "stackSize": 1,
       "kind": "TOOL",
       "tags": [
@@ -9570,6 +9989,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9588,6 +10008,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9606,6 +10027,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9624,6 +10046,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9642,6 +10065,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -9663,6 +10087,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "BLOCK",
       "tags": [
@@ -9684,6 +10109,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9702,6 +10128,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9720,6 +10147,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9738,6 +10166,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9756,6 +10185,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9774,6 +10204,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9792,6 +10223,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9810,6 +10242,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],
@@ -9828,6 +10261,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -9848,6 +10282,7 @@
       "postMaterial": " Wire",
       "condition": "new Or(WIRES, new And(PARTS, SMITHABLE))",
       "amountExpression": "U8",
+      "weightExpression": "U8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -9874,6 +10309,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 1",
+      "weightExpression": "U2* 1",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -9901,6 +10337,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 2",
+      "weightExpression": "U2* 2",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -9928,6 +10365,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 3",
+      "weightExpression": "U2* 3",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -9955,6 +10393,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 4",
+      "weightExpression": "U2* 4",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -9982,6 +10421,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 5",
+      "weightExpression": "U2* 5",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10009,6 +10449,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 6",
+      "weightExpression": "U2* 6",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10036,6 +10477,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 7",
+      "weightExpression": "U2* 7",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10063,6 +10505,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 8",
+      "weightExpression": "U2* 8",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10090,6 +10533,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2* 9",
+      "weightExpression": "U2* 9",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10117,6 +10561,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*10",
+      "weightExpression": "U2*10",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10144,6 +10589,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*11",
+      "weightExpression": "U2*11",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10171,6 +10617,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*12",
+      "weightExpression": "U2*12",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10198,6 +10645,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*13",
+      "weightExpression": "U2*13",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10225,6 +10673,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*14",
+      "weightExpression": "U2*14",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10252,6 +10701,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*15",
+      "weightExpression": "U2*15",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10279,6 +10729,7 @@
       "postMaterial": " Wire",
       "condition": "WIRES",
       "amountExpression": "U2*16",
+      "weightExpression": "U2*16",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [
@@ -10305,6 +10756,7 @@
       "postMaterial": "",
       "condition": "",
       "amountExpression": "",
+      "weightExpression": "U",
       "stackSize": 64,
       "kind": "ITEM",
       "tags": [],

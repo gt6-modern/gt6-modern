@@ -48,6 +48,44 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerPipelineItemColors);
         modEventBus.addListener(Gt6Client::registerF04BlockColors);
         modEventBus.addListener(Gt6Client::registerF04ItemColors);
+        modEventBus.addListener(Gt6Client::registerMassStorageBlockColors);
+        modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
+    }
+
+    private static void registerMassStorageBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock) {
+                org.gt6modern.core.machine.MachineCatalogEntry entry = machineBlock.entry();
+                if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)) {
+                    String material = entry.materialId();
+                    int color = material.isEmpty()
+                        ? -1
+                        : org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                            org.gt6modern.core.material.MaterialId.parse(material)).argb();
+                    event.register((state, world, pos, tint) -> tint == 0 ? color : -1, block.get());
+                }
+            }
+        });
+    }
+
+    private static void registerMassStorageItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock) {
+                org.gt6modern.core.machine.MachineCatalogEntry entry = machineBlock.entry();
+                if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)) {
+                    String material = entry.materialId();
+                    int color = material.isEmpty()
+                        ? -1
+                        : org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                            org.gt6modern.core.material.MaterialId.parse(material)).argb();
+                    event.register((stack, tint) -> tint == 0 ? color : -1, block.get().asItem());
+                }
+            }
+        });
     }
 
     private static void registerF04BlockColors(
@@ -130,6 +168,10 @@ public final class Gt6Client {
             Gt6BlockEntities.BRASS_ITEM_PIPE.get(),
             SideAttachmentRenderer::new
         );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.CATALOG_TRANSPORT.get(),
+            SideAttachmentRenderer::new
+        );
         // P12-E06: dedicated energy endpoint hosts carry the same cover renderer.
         event.registerBlockEntityRenderer(
             Gt6BlockEntities.BATTERY_BOX.get(),
@@ -146,7 +188,13 @@ public final class Gt6Client {
                 <net.minecraft.world.level.block.entity.BlockEntity> type =
                 Gt6BlockEntities.familyType(family);
             if (type != null) {
-                event.registerBlockEntityRenderer(type, SideAttachmentRenderer::new);
+                if (family == org.gt6modern.core.machine.MachineFamily.SENSOR) {
+                    event.registerBlockEntityRenderer(type, SensorPanelRenderer::new);
+                } else if (family == org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM) {
+                    event.registerBlockEntityRenderer(type, MassStorageRenderer::new);
+                } else {
+                    event.registerBlockEntityRenderer(type, SideAttachmentRenderer::new);
+                }
             }
         }
     }

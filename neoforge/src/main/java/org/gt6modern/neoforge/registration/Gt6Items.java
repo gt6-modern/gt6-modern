@@ -331,6 +331,14 @@ public final class Gt6Items {
                 .craftRemainder(Items.GLASS_BOTTLE)
                 .stacksTo(1));
         }
+        // B04 S1: the six legacy standalone multi-item tape ids get the authorized
+        // DuctTapeItem shell (DuctTapeStateAdapter-backed). Other registrations unchanged.
+        if (org.gt6modern.neoforge.item.DuctTapeStateAdapter.matchesExactProfile(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                org.gt6modern.core.Gt6ModernCore.MOD_ID, entry.registryPath()))) {
+            return new org.gt6modern.neoforge.item.DuctTapeItem(
+                new Item.Properties().stacksTo(64));
+        }
         Item.Properties properties = new Item.Properties();
         if (entry.stateOwnership().equals("VANILLA_DURABILITY")) {
             properties.durability(256);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import java.util.Optional;
 import java.util.Objects;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -39,6 +40,19 @@ public class MachineBlockItem extends BlockItem {
     }
 
     @Override
+    public net.minecraft.world.InteractionResult place(net.minecraft.world.item.context.BlockPlaceContext context) {
+        if (CatalogMassStorageRuntime.handles(entry)) {
+            ItemStack stack = context.getItemInHand();
+            try {
+                MassStoragePortable.read(stack, this, entry, context.getLevel().registryAccess());
+            } catch (IllegalArgumentException invalid) {
+                return net.minecraft.world.InteractionResult.FAIL;
+            }
+        }
+        return super.place(context);
+    }
+
+    @Override
     public Component getName(ItemStack stack) {
         if (entry.family() == MachineFamily.PLACEABLE
                 && (entry.legacyId() == 32736 || entry.legacyId() >= 32760 && entry.legacyId() <= 32762)) {
@@ -60,6 +74,38 @@ public class MachineBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
         java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+
+        if (CatalogMassStorageRuntime.handles(entry)) {
+            int capacity = CatalogMassStorageRuntime.capacityFor(entry);
+
+            net.minecraft.core.HolderLookup.Provider registries = context.registries();
+            if (registries != null) {
+                try {
+                    Optional<net.minecraft.nbt.CompoundTag> state =
+                        MassStoragePortable.read(stack, this, entry, registries);
+                    state.ifPresent(sealed -> {
+                        CatalogMassStorageRuntime runtime = new CatalogMassStorageRuntime(
+                            capacity, () -> {
+                            }, () -> false);
+                        runtime.load(sealed.copy(), registries);
+                        ItemStack filter = runtime.filterStack();
+                        if (!filter.isEmpty()) {
+                            lines.add(Component.translatable(
+                                "message.gt6modern.mass_storage.contains",
+                                runtime.wholeCount(),
+                                filter.getHoverName()));
+                        }
+                    });
+                } catch (IllegalArgumentException invalid) {
+                    // Invalid portable payload: skip contents line, keep capacity line.
+                }
+            }
+
+            lines.add(Component.translatable(
+                "tooltip.gt6modern.mass_storage.capacity", capacity)
+                .withStyle(net.minecraft.ChatFormatting.AQUA));
+        }
+
         if (entry.legacyId() == 1102) lines.add(Component.translatable("message.gt6modern.solid_bronze.fuel_hint"));
     }
 

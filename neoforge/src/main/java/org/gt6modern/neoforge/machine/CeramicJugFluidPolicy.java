@@ -18,7 +18,7 @@ import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
 
 /** Classifies full platform fluid identity against the inherited legacy proof predicates. */
-final class CeramicJugFluidPolicy {
+public final class CeramicJugFluidPolicy {
     private static final Set<String> POWER_CONDUCTING_NAMES = Set.of(
         "rc fusion plasma", "steam", "ic2steam", "ic2superheatedsteam", "ic2hotcoolant",
         "hotmoltensodium", "hotmoltentin", "hotheavywater", "hotsemiheavywater",
@@ -37,7 +37,7 @@ final class CeramicJugFluidPolicy {
 
     private CeramicJugFluidPolicy() { }
 
-    static Optional<CeramicJugFluid> classify(FluidStack stack) {
+    public static Optional<CeramicJugFluid> classify(FluidStack stack) {
         if (stack == null || stack.isEmpty()) return Optional.empty();
         ResourceLocation id = BuiltInRegistries.FLUID.getKey(stack.getFluid());
         if (id == null) return Optional.empty();

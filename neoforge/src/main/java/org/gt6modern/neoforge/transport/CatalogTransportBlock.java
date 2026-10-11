@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -78,25 +79,138 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         return SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
     }
 
-    @Override
+@Override
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit
     ) {
-        return SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
+        InteractionResult attachmentResult =
+            SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
+        if (attachmentResult != InteractionResult.PASS) return attachmentResult;
+        if (definition.kind() != org.gt6modern.core.transport.TransportKind.ITEM_PIPE) {
+            return InteractionResult.PASS;
+        }
+        if (!(level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport)) {
+            return InteractionResult.PASS;
+        }
+        if (transport.itemPipeRuntime() == null) return InteractionResult.PASS;
+        Direction side = hit.getDirection();
+        BlockPos neighborPos = pos.relative(side);
+        if (level.hasChunk(neighborPos.getX() >> 4, neighborPos.getZ() >> 4)
+            && level.getBlockEntity(neighborPos) instanceof TypedTransportNodeHost host
+            && org.gt6modern.core.transport.StarterTransportTypes.ITEM_PIPE_FAMILY.equals(host.transportType().familyId())) {
+            return InteractionResult.PASS;
+        }
+        if (!level.isClientSide) {
+            transport.cycleItemPipeSideConfiguration(side);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        super.entityInside(state, level, pos, entity);
+        if (!level.isClientSide
+            && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport) {
+            CatalogEnergyWireRuntime runtime = transport.energyRuntime();
+            if (runtime != null) {
+                runtime.entityInside(entity);
+            }
+        }
     }
 
     @Override protected boolean isSignalSource(BlockState state) { return true; }
 
     @Override
     protected int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport) {
-            return Math.max(
-                transport.transportHandler(direction).redstoneSignal(),
-                level instanceof Level actual
-                    ? SideAttachmentInteractions.weakSignal(actual, pos, direction) : 0
-            );
+        CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+        if (catalog == null) {
+            return 0;
+        }
+        int wire = catalog.redstoneRuntime() == null ? 0
+                : catalog.redstoneRuntime().outputSignal(level, direction.getOpposite());
+        int cover = SideAttachmentInteractions.weakSignal(level, pos, direction);
+        return Math.max(wire, cover);
+    }
+
+    @Override
+    protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
+        CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+        if (catalog == null) {
+            return 0;
+        }
+        int wire = catalog.redstoneRuntime() == null ? 0
+                : catalog.redstoneRuntime().outputSignal(level, direction.getOpposite());
+        int cover = SideAttachmentInteractions.strongSignal(level, pos, direction);
+        return Math.max(wire, cover);
+    }
+
+    private static CatalogTransportBlockEntity loadedCatalog(BlockGetter view, BlockPos pos) {
+        net.minecraft.world.level.block.entity.BlockEntity be;
+        if (view instanceof Level actual && !actual.isClientSide) {
+            net.minecraft.world.level.chunk.LevelChunk chunk = CatalogItemPipeRuntime.loadedChunk(actual, pos);
+            if (chunk == null) {
+                return null;
+            }
+            be = chunk.getBlockEntities().get(pos);
+        } else {
+            be = view.getBlockEntity(pos);
+        }
+        return be instanceof CatalogTransportBlockEntity catalog && !catalog.isRemoved() ? catalog : null;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return definition != null
+            && definition.kind() == org.gt6modern.core.transport.TransportKind.REDSTONE_WIRE;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+        if (catalog != null && catalog.redstoneRuntime() != null) {
+            return catalog.redstoneRuntime().comparatorSignal();
         }
         return 0;
+    }
+
+    @Override
+    public boolean hasDynamicLightEmission(BlockState state) {
+        return definition != null && definition.legacyId() == 27500;
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        if (definition != null && definition.legacyId() == 27500) {
+            CatalogTransportBlockEntity catalog = loadedCatalog(level, pos);
+            if (catalog != null && catalog.redstoneRuntime() != null) {
+                return catalog.redstoneRuntime().visualSignal();
+            }
+            return 0;
+        }
+        return state.getLightEmission();
+    }
+
+    @Override
+    protected void onRemove(
+        BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston
+    ) {
+        if (!state.is(newState.getBlock()) && !level.isClientSide
+            && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity transport) {
+            CatalogItemPipeRuntime runtime = transport.itemPipeRuntime();
+            if (runtime != null) {
+                for (ItemStack stack : runtime.drainContents()) {
+                    net.minecraft.world.Containers.dropItemStack(
+                        level, pos.getX(), pos.getY(), pos.getZ(), stack);
+                }
+            }
+            CatalogFluidPipeRuntime fluidRuntime = transport.fluidPipeRuntime();
+            if (fluidRuntime != null
+                && level instanceof net.minecraft.server.level.ServerLevel server) {
+                fluidRuntime.flushOnRemoval(server, transport);
+            }
+            SideAttachmentInteractions.dropCovers(level, pos, transport.attachments());
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -104,6 +218,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston
     ) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide) level.getBlockEntity(pos);
         refreshConnections(level, pos, state);
         if (!level.isClientSide) {
             // refreshConnections mutates this block's state through setBlock(UPDATE_CLIENTS), which
@@ -121,23 +236,98 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     ) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
         refreshConnections(level, pos, state);
+        notifyBlockUpdate(level, pos);
     }
 
-    static void refreshConnections(Level level, BlockPos pos, BlockState state) {
+    private static void notifyBlockUpdate(Level level, BlockPos pos) {
         if (level.isClientSide) return;
-        BlockEntity self = level.getBlockEntity(pos);
+        net.minecraft.world.level.chunk.LevelChunk selfChunk =
+            CatalogItemPipeRuntime.loadedChunk(level, pos);
+        if (selfChunk == null
+            || !(selfChunk.getBlockEntities().get(pos) instanceof CatalogTransportBlockEntity catalog)
+            || catalog.redstoneRuntime() == null) {
+            return;
+        }
+        catalog.dispatchSelectorEvent(
+            org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.BLOCK_UPDATE, level
+        );
+    }
+
+static void refreshConnections(Level level, BlockPos pos, BlockState state) {
+        if (level.isClientSide) return;
+        net.minecraft.world.level.chunk.LevelChunk selfChunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+        BlockEntity self = selfChunk == null ? null : selfChunk.getBlockEntities().get(pos);
         BlockState updated = state;
         for (Direction side : Direction.values()) {
-            BlockEntity neighbor = level.getBlockEntity(pos.relative(side));
-            boolean open = allowsConnection(self, side)
-                && allowsConnection(neighbor, side.getOpposite());
-            boolean connected = open && self instanceof TransportNodeHost own
-                && neighbor instanceof TransportNodeHost other
-                && own.canConnectTransport(side, other)
-                && other.canConnectTransport(side.getOpposite(), own);
+            BlockPos neighborPos = pos.relative(side);
+            Direction opposite = side.getOpposite();
+            boolean connected = false;
+            net.minecraft.world.level.chunk.LevelChunk neighborChunk = CatalogItemPipeRuntime.loadedChunk(level, neighborPos);
+            if (self != null && !self.isRemoved() && neighborChunk != null) {
+                BlockEntity neighbor = neighborChunk.getBlockEntities().get(neighborPos);
+                if (neighbor != null && neighbor.isRemoved()) {
+                    connected = false;
+                } else if (self instanceof CatalogTransportBlockEntity catalog && catalog.redstoneRuntime() != null) {
+                    connected = CatalogRedstoneRuntime.connectsTo(level, pos, side);
+                } else if (neighbor instanceof TransportNodeHost other
+                    && self instanceof TransportNodeHost own) {
+                    connected = allowsConnection(self, side)
+                        && allowsConnection(neighbor, opposite)
+                        && own.canConnectTransport(side, other)
+                        && other.canConnectTransport(opposite, own);
+                } else if (!(neighbor instanceof TransportNodeHost)
+                    && self instanceof CatalogTransportBlockEntity catalog
+                    && catalog.energyRuntime() != null) {
+                    connected = allowsConnection(self, side)
+                        && allowsConnection(neighbor, opposite)
+                        && CatalogEnergyWireRuntime.connectsTo(level, pos, side);
+                } else if (!(neighbor instanceof TransportNodeHost)
+                        && self instanceof CatalogTransportBlockEntity catalog
+                        && catalog.laserRuntime() != null) {
+                    connected = allowsConnection(self, side)
+                            && allowsConnection(neighbor, opposite)
+                            && CatalogLaserWireRuntime.connectsTo(level, pos, side);
+                } else if (!(neighbor instanceof TransportNodeHost)
+                    && self instanceof CatalogTransportBlockEntity catalog
+                    && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.ITEM_PIPE) {
+                    boolean endpoint = allowsItemEndpoint(self, side)
+                        && allowsItemEndpoint(neighbor, opposite);
+                    connected = endpoint
+                        && CatalogItemPipeRuntime.loadedItemEndpoint(level, neighborPos, opposite) != null;
+                } else if (!(neighbor instanceof TransportNodeHost)
+                    && self instanceof CatalogTransportBlockEntity catalog
+                    && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.FLUID_PIPE) {
+                    BlockState neighborState = neighborChunk.getBlockState(neighborPos);
+                    boolean cauldron = neighborState.is(net.minecraft.world.level.block.Blocks.CAULDRON) || neighborState.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON);
+                    boolean endpoint = allowsConnection(self, side) && allowsConnection(neighbor, opposite);
+                    connected = endpoint && fluidCauldronEndpoint(neighborState, catalog.definition().capacity(), !cauldron && CatalogFluidPipeRuntime.loadedFluidEndpoint(level, neighborPos, opposite) != null);
+                }
+            }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);
         }
         if (!updated.equals(state)) level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+    }
+
+    /**
+     * Pure endpoint predicate for the fluid-pipe/cauldron special case.
+     *
+     * <p>Vanilla cauldrons (empty or water, any level) may connect only when
+     * each channel capacity is 334 mB or more, with or without a fluid-handler
+     * capability. Non-cauldron blocks are only endpoints via capability.</p>
+     */
+    static boolean fluidCauldronEndpoint(BlockState neighborState, long channelCapacity, boolean hasCapability) {
+        boolean cauldron = neighborState.is(net.minecraft.world.level.block.Blocks.CAULDRON)
+            || neighborState.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON);
+        return cauldron ? channelCapacity >= 334L : hasCapability;
+    }
+
+    private static boolean allowsItemEndpoint(BlockEntity entity, Direction side) {
+        if (entity instanceof SideAttachmentHost host) {
+            var policy = host.attachments().accessPolicy(
+                AttachmentDirections.attachmentSide(side));
+            return policy.allowsItemInsert() || policy.allowsItemExtract();
+        }
+        return true;
     }
 
     private static boolean allowsConnection(BlockEntity entity, Direction side) {

@@ -486,6 +486,12 @@ if (new File(legacyReferenceDir, 'src').isDirectory()) {
             inputs.dir(rootProject.layout.projectDirectory.dir('migration/generated'))
             inputs.dir(rootProject.layout.projectDirectory.dir('migration/resolutions'))
             inputs.dir(rootProject.layout.projectDirectory.dir('migration/reviewed'))
+            if (t.name in ["generateReviewedContent", "verifyReviewedContent"]) {
+                inputs.files(rootProject.layout.projectDirectory.file('neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json'))
+                inputs.files(rootProject.layout.projectDirectory.file('neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json'))
+                inputs.files(rootProject.layout.projectDirectory.file('neoforge/src/test/resources/assets/gt6modern/lang/en_ud.json'))
+                inputs.files(rootProject.layout.projectDirectory.file('localization/mappings/legacy_gt6_keys.json'))
+            }
             outputs.file(t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker"))
             def markerFile = t.project.layout.buildDirectory.file("taskMarkers/${t.name}.marker")
             t.doLast {

@@ -231,17 +231,20 @@ public final class BrassItemPipeBlock extends BaseEntityBlock {
             BlockEntity neighbor = level.getBlockEntity(neighborPos);
             boolean faceOpen = allowsConnection(self, side)
                 && allowsConnection(neighbor, side.getOpposite());
-            boolean sameFamily = neighbor instanceof TypedTransportNodeHost typed
-                && StarterTransportTypes.ITEM_PIPE_FAMILY.equals(
-                    typed.transportType().familyId()
-                );
-            boolean connected = faceOpen && sameFamily;
-            if (faceOpen && !sameFamily) {
-                connected = level.getCapability(
-                    Capabilities.ItemHandler.BLOCK,
-                    neighborPos,
-                    side.getOpposite()
-                ) != null;
+            boolean connected;
+            if (self instanceof TransportNodeHost own
+                && neighbor instanceof TransportNodeHost other) {
+                connected = faceOpen
+                    && own.canConnectTransport(side, other)
+                    && other.canConnectTransport(side.getOpposite(), own);
+            } else {
+                connected = faceOpen
+                    && !(neighbor instanceof TransportNodeHost)
+                    && level.getCapability(
+                        Capabilities.ItemHandler.BLOCK,
+                        neighborPos,
+                        side.getOpposite()
+                    ) != null;
             }
             updated = TransportConnectionGeometry.withConnection(updated, side, connected);
         }

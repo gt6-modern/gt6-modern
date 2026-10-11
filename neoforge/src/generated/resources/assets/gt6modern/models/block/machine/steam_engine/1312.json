@@ -83,10 +83,10 @@
     "bottom": "gt6modern:block/machine/engines/kinetic_steam/colored/pipe",
     "front": "gt6modern:block/machine/engines/kinetic_steam/colored/front",
     "overlay_back": "gt6modern:block/machine/engines/kinetic_steam/overlay/back",
-    "overlay_bottom": "gt6modern:block/machine/engines/kinetic_steam/overlay/bottom",
+    "overlay_bottom": "gt6modern:block/machine/engines/kinetic_steam/overlay/pipe",
     "overlay_front": "gt6modern:block/machine/engines/kinetic_steam/overlay/front",
     "overlay_side": "gt6modern:block/machine/engines/kinetic_steam/overlay/side",
-    "overlay_top": "gt6modern:block/machine/engines/kinetic_steam/overlay/top",
+    "overlay_top": "gt6modern:block/machine/engines/kinetic_steam/overlay/pipe_side",
     "particle": "gt6modern:block/machine/engines/kinetic_steam/colored/front",
     "side": "gt6modern:block/machine/engines/kinetic_steam/colored/side",
     "top": "gt6modern:block/machine/engines/kinetic_steam/colored/pipe_side"

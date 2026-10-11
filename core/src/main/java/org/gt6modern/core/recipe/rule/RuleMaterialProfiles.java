@@ -27,6 +27,13 @@ public final class RuleMaterialProfiles {
             .orElseThrow(() -> new IllegalArgumentException("Unknown modern form: " + modernFormPath));
         return RuleMaterialEvaluator.formAmount(form.materialAmountExpression(), modernFormPath);
     }
+    public static MaterialAmount formWeight(String modernFormPath) {
+        if (modernFormPath == null || modernFormPath.isBlank())
+            throw new IllegalArgumentException("Missing modern form path");
+        var form = CompleteContentCatalog.loadDefault().form(modernFormPath)
+            .orElseThrow(() -> new IllegalArgumentException("Unknown modern form: " + modernFormPath));
+        return RuleMaterialEvaluator.formWeight(form.materialWeightExpression(), modernFormPath);
+    }
     public static List<RuleMaterialTarget> formByproducts(String modernFormPath) {
         if (modernFormPath == null || modernFormPath.isBlank())
             throw new IllegalArgumentException("Missing modern form path");

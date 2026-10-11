@@ -19,9 +19,12 @@ public final class NativeTransportRuntime {
     public NativeTransportRuntime(TransportCatalogEntry definition) {
         this.definition = Objects.requireNonNull(definition, "definition");
         EnergyTypeId family = energyFamily(definition.kind()).orElse(null);
+        boolean kindLaser = definition.kind() == TransportKind.LASER_WIRE;
         energyConductor = family == null ? null : new EnergyConductor(
-            family, definition.maximumPacketSize(), definition.bandwidth(),
-            definition.perSegmentLoss()
+            family,
+            kindLaser ? Long.MAX_VALUE : definition.maximumPacketSize(),
+            kindLaser ? Long.MAX_VALUE : definition.bandwidth(),
+            kindLaser ? 0 : definition.perSegmentLoss()
         );
     }
 
@@ -91,6 +94,7 @@ public final class NativeTransportRuntime {
         return switch (kind) {
             case ROTATIONAL_AXLE -> Optional.of(StarterEnergyTypes.KINETIC_ROTATION);
             case ELECTRIC_WIRE, ELECTRIC_CABLE -> Optional.of(StarterEnergyTypes.ELECTRICITY);
+            case LASER_WIRE -> Optional.of(StarterEnergyTypes.LIGHT);
             default -> Optional.empty();
         };
     }

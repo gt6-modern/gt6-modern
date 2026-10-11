@@ -18,9 +18,20 @@ class SensorRedstoneLogicTest {
         assertEquals(1234, signal.displayed());
     }
 
-    @Test void displayClampsToBind16() {
-        assertEquals(65535, compute(SensorMode.DISPLAY, 0, 999999, 0).displayed());
-        assertEquals(0, compute(SensorMode.DISPLAY, 0, -5, 0).displayed());
+    @Test void displayTruncatesToUnsignedShort() {
+        assertEquals(16959, compute(SensorMode.DISPLAY, 0, 999999, 0).displayed());
+        assertEquals(65531, compute(SensorMode.DISPLAY, 0, -5, 0).displayed());
+    }
+
+    @Test void clampedModesDisplaySetPoint() {
+        assertEquals(100, compute(SensorMode.GREATER, 100, 101, 0).displayed());
+        assertEquals(100, compute(SensorMode.SCALE, 100, 50, 0).displayed());
+        assertEquals(100, compute(SensorMode.FULL, 100, 200, 200).displayed());
+    }
+
+    @Test void setPointClampedToUnsignedShort() {
+        assertEquals(65535, compute(SensorMode.EQUAL, 70000, 70000, 0).displayed());
+        assertEquals(15, compute(SensorMode.EQUAL, 70000, 65535, 0).redstone());
     }
 
     @Test void greaterMatchesLegacyBoundary() {

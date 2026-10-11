@@ -99,8 +99,10 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
 
     @Override
     public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
-        return side != null
-            && attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
+        if (side == null || !(neighbor instanceof BrassItemPipeBlockEntity)) {
+            return false;
+        }
+        return attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
                 .allowsConnection()
             && TypedTransportNodeHost.super.canConnectTransport(side, neighbor);
     }

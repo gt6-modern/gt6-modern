@@ -182,7 +182,7 @@ public final class CatalogAttachmentRuntime {
     private static int selectedMode(AttachmentCatalogEntry entry, AttachmentMetrics metrics) {
         return switch (entry.legacyClass()) {
             case "CoverSelectorRedstone" -> metrics.redstoneInput();
-            case "CoverSelectorTag" -> (int) Math.clamp(entry.parameterValue(), 0, 15);
+            case "CoverSelectorTag" -> metrics.selectedMode();
             case "CoverSelectorManual", "CoverSelectorButtonPanel" -> metrics.selectedMode();
             default -> metrics.selectedMode();
         };

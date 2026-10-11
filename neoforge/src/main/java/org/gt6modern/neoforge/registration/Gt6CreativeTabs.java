@@ -39,6 +39,7 @@ public final class Gt6CreativeTabs {
                 addAll(Gt6Items.catalogStandaloneItems(), added, output);
                 addAll(Gt6Items.catalogBlockItems(), added, output);
                 addAll(Gt6Items.catalogTransportItems(), added, output);
+                addAll(Gt6Items.LONG_DISTANCE_FLUID_SEGMENT_ITEMS, added, output);
                 addAll(Gt6Items.materialFormItems(), added, output);
                 addAll(Gt6Items.oreBlockItems(), added, output);
                 addAll(Gt6Items.coloredClayPitBlockItems(), added, output);

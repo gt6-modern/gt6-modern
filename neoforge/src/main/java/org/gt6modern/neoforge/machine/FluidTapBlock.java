@@ -216,7 +216,7 @@ public final class FluidTapBlock extends Block {
         if (!creative) held.shrink(1);
     }
 
-    static boolean transferToCauldron(
+    public static boolean transferToCauldron(
         FluidTapTransactionalSource source,
         FluidStack offered,
         FluidTapCauldronPlan plan,
@@ -297,7 +297,7 @@ public final class FluidTapBlock extends Block {
         source.restoreExactly(restored);
     }
 
-    interface CauldronWorldAccess {
+    public interface CauldronWorldAccess {
         BlockState current();
         boolean set(BlockState state);
     }

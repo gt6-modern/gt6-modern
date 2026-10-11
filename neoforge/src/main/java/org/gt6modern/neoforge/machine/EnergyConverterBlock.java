@@ -118,6 +118,17 @@ public final class EnergyConverterBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block,
+        BlockPos fromPos, boolean isMoving) {
+        // A neighbouring signal change can alter an installed Redstone Machine Switch
+        // command; reapply it immediately on the server.
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof EnergyConverterBlockEntity converter) {
+            converter.refreshMachineControl();
+        }
+        super.neighborChanged(state, level, pos, block, fromPos, isMoving);
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return entry == null ? null : new EnergyConverterBlockEntity(pos, state);
     }

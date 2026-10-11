@@ -40,7 +40,8 @@ import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
 
 /** NeoForge transaction coordinator shared by every basic-processing catalog row. */
 public final class BasicProcessingMachineRuntime {
-    private static final int PERSISTENCE_SCHEMA_VERSION = 3;
+    private static final int PERSISTENCE_SCHEMA_VERSION = 4;
+    private static final String STOPPED = "stopped";
     private static final long ENERGY_BUFFER_TICKS = 600;
     private static final String SCHEMA = "schema_version";
     private static final String INVENTORY = "inventory";
@@ -61,6 +62,7 @@ public final class BasicProcessingMachineRuntime {
     private final PacketEnergyBuffer energyBuffer;
     private final Gt6EnergyHandler nativeEnergyHandler;
     private BasicProcessingRuntime processing = new BasicProcessingRuntime();
+    private boolean stopped;
     private int recipeSelector;
     private final ItemStackRecipeAdapter universalAdapter = new ItemStackRecipeAdapter();
     private List<org.gt6modern.core.recipe.RecipeItemStack> universalPending = List.of();
@@ -123,7 +125,37 @@ public final class BasicProcessingMachineRuntime {
         energyBuffer = new PacketEnergyBuffer(
             family, minimum, recommended, maximum, capacity
         );
-        nativeEnergyHandler = new PacketEnergyCapabilityAdapter(energyBuffer, changeListener);
+        PacketEnergyCapabilityAdapter resolvedHandler =
+            new PacketEnergyCapabilityAdapter(energyBuffer, changeListener);
+        nativeEnergyHandler = new Gt6EnergyHandler() {
+            @Override public org.gt6modern.core.energy.EnergyTypeId energyType() {
+                return resolvedHandler.energyType();
+            }
+
+            @Override public boolean acceptsEnergyType(org.gt6modern.core.energy.EnergyTypeId offered) {
+                return resolvedHandler.acceptsEnergyType(offered);
+            }
+
+            @Override public org.gt6modern.core.energy.EnergyReception receive(
+                    org.gt6modern.core.energy.EnergyPacket packet, boolean simulate) {
+                if (stopped) {
+                    return new org.gt6modern.core.energy.EnergyReception(0, energyBuffer.storedUnits(), false);
+                }
+                return resolvedHandler.receive(packet, simulate);
+            }
+        };
+    }
+
+    public boolean machineOn() {
+        return !stopped;
+    }
+
+    public void setMachineOn(boolean on) {
+        boolean nextStopped = !on;
+        if (this.stopped != nextStopped) {
+            this.stopped = nextStopped;
+            changeListener.run();
+        }
     }
 
     public BasicProcessingConfig config() {
@@ -163,7 +195,7 @@ public final class BasicProcessingMachineRuntime {
             .filter(item->recipes.containsInput(config.recipeMapId(),item)).isPresent());
         var before=processing.state();
         long energyBefore=energyBuffer.storedUnits();
-        if(before.phase()==ProcessingPhase.IDLE) tryStartUniversal(recipes,registries);
+        if(before.phase()==ProcessingPhase.IDLE && !stopped) tryStartUniversal(recipes,registries);
         var active=processing.state();
         if(active.phase()==ProcessingPhase.IDLE) return processing.tick(false,true);
         var planned=UniversalProcessingInventory.outputs(inventory,universalPending,registries);
@@ -237,7 +269,7 @@ public final class BasicProcessingMachineRuntime {
         Objects.requireNonNull(fluidRecipes, "fluidRecipes");
         BasicProcessingSnapshot before = processing.state();
         long energyBefore = energyBuffer.storedUnits();
-        if (before.phase() == ProcessingPhase.IDLE) {
+        if (before.phase() == ProcessingPhase.IDLE && !stopped) {
             tryStart(recipes, fluidRecipes);
         }
 
@@ -269,19 +301,26 @@ public final class BasicProcessingMachineRuntime {
         root.put(PROCESSING, BasicProcessingSnapshotNbt.write(processing.state()));
         root.putInt(RECIPE_SELECTOR, recipeSelector);
         root.put(UNIVERSAL_PENDING,writeUniversalPending(registries));
+        root.putBoolean(STOPPED, stopped);
         return root;
     }
 
     public void load(CompoundTag root, HolderLookup.Provider registries) {
         if (!root.contains(SCHEMA, Tag.TAG_INT)
             || (root.getInt(SCHEMA) != 1 && root.getInt(SCHEMA) != 2
+                && root.getInt(SCHEMA) != 3
                 && root.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)
             || !root.contains(INVENTORY, Tag.TAG_COMPOUND)
             || !root.contains(FLUIDS, Tag.TAG_COMPOUND)
             || !root.contains(PROCESSING, Tag.TAG_COMPOUND)) {
             throw new IllegalArgumentException("Invalid basic-processing machine save");
         }
-        int loadedSelector = root.getInt(SCHEMA) == 1 ? 0 : readRecipeSelector(root);
+        int loadedSchema = root.getInt(SCHEMA);
+        if (loadedSchema == PERSISTENCE_SCHEMA_VERSION && !root.contains(STOPPED, Tag.TAG_BYTE)) {
+            throw new IllegalArgumentException("Missing stopped field in schema 4 save");
+        }
+        boolean loadedStopped = loadedSchema == PERSISTENCE_SCHEMA_VERSION && root.getBoolean(STOPPED);
+        int loadedSelector = loadedSchema == 1 ? 0 : readRecipeSelector(root);
         ItemStackHandler validatedInventory = new ItemStackHandler(BasicProcessingInventory.SLOT_COUNT);
         validatedInventory.deserializeNBT(registries, root.getCompound(INVENTORY));
         BasicProcessingFluidStorage validatedFluids = new BasicProcessingFluidStorage(
@@ -301,6 +340,7 @@ public final class BasicProcessingMachineRuntime {
         processing.restoreState(validatedProcessing);
         recipeSelector = loadedSelector;
         universalPending=validatedPending;
+        stopped = loadedStopped;
     }
 
     private net.minecraft.nbt.ListTag writeUniversalPending(HolderLookup.Provider registries) {
