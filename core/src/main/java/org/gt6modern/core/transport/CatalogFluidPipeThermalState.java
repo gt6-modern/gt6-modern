@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.core.transport;
+
+/**
+ * Pure retained-temperature state for a B04 fluid pipe thermal core.
+ *
+ * <p>Holds the retained temperature in kelvin and tracks whether the current
+ * observation round has already seen a positive-amount channel.</p>
+ */
+public final class CatalogFluidPipeThermalState {
+
+    private long temperatureKelvin = 293L;
+    private boolean observedPositive;
+
+    public CatalogFluidPipeThermalState() {}
+
+    public void beginObservation() {
+        observedPositive = false;
+    }
+
+    public void observeChannel(long amount, long temperatureKelvin) {
+        if (amount <= 0L) {
+            return;
+        }
+        if (!observedPositive) {
+            this.temperatureKelvin = temperatureKelvin;
+            observedPositive = true;
+        } else if (temperatureKelvin > this.temperatureKelvin) {
+            this.temperatureKelvin = temperatureKelvin;
+        }
+    }
+
+    public void endObservation(long ambientKelvin) {
+        if (observedPositive) {
+            return;
+        }
+        if (temperatureKelvin < ambientKelvin) {
+            temperatureKelvin++;
+        } else if (temperatureKelvin > ambientKelvin) {
+            temperatureKelvin--;
+        }
+    }
+
+    public long temperatureKelvin() {
+        return temperatureKelvin;
+    }
+}

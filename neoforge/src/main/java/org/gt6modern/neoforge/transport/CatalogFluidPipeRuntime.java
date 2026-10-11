@@ -10,13 +10,16 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.CeramicJugFluid;
 import org.gt6modern.core.machine.sensor.SensorReading;
+import org.gt6modern.core.transport.CatalogFluidPipeThermalState;
 import org.gt6modern.core.transport.NativeTransportRuntime;
 import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportKind;
 import org.gt6modern.core.transport.TransportMediumProperties;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.CeramicJugFluidPolicy;
+import org.gt6modern.neoforge.machine.ToolThermalEnvironment;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.BooleanSupplier;
@@ -33,6 +36,9 @@ final class CatalogFluidPipeRuntime {
     private final SideAttachmentComponent attachments;
     private final Runnable changed;
     private final BooleanSupplier unavailable;
+
+    /** Ephemeral per-tick thermal observation; never persisted. */
+    private final CatalogFluidPipeThermalState thermalState = new CatalogFluidPipeThermalState();
 
     // Reason: arrays are swapped atomically on load, so reference cannot be final.
     ComponentFluidPipeTank[] tanks;
@@ -135,6 +141,14 @@ final class CatalogFluidPipeRuntime {
      */
     SensorReading progressReading() {
         return new SensorReading(transferredAmount, Math.multiplyExact(definition.capacity(), (long) tanks.length));
+    }
+
+    /**
+     * Raw retained fluid temperature reading in Kelvin: the latest retained
+     * channel observation against the catalog / thermal definition maximum.
+     */
+    SensorReading temperatureReading() {
+        return new SensorReading(thermalState.temperatureKelvin(), definition.maximumTemperature());
     }
 
     // ------------------------------------------------------------------
@@ -328,6 +342,13 @@ final class CatalogFluidPipeRuntime {
 
 private static final int DIRECTION_COUNT = 6;
 
+    private static long fluidTemperatureKelvin(FluidStack stack) {
+        return Gt6Fluids.idOf(stack.getFluid())
+                .flatMap(Gt6Fluids.catalog()::get)
+                .map(entry -> entry.temperatureKelvin())
+                .orElseGet(() -> (long) stack.getFluid().getFluidType().getTemperature(stack));
+    }
+
 private record LoadedTarget(IFluidHandler handler, boolean pipe, long stored, long capacity, Direction side) {}
 
 long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
@@ -347,8 +368,17 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
     this.lastFlowGameTime = now;
     this.transferredAmount = 0L;
     changed.run();
+    this.thermalState.beginObservation();
     long totalMoved = 0L;
     for (int channel = 0; channel < tanks.length; channel++) {
+        ComponentFluidPipeTank tank = tanks[channel];
+        long amount = tank.storedAmount();
+        if (amount > 0L) {
+            FluidStack observed = tank.getFluidInTank(0);
+            if (!observed.isEmpty()) {
+                this.thermalState.observeChannel(amount, fluidTemperatureKelvin(observed));
+            }
+        }
         totalMoved += fillCauldrons(level, owner, channel);
         long sourceLong = tanks[channel].storedAmount();
         if (sourceLong > 0L) {
@@ -359,6 +389,7 @@ long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBl
             changed.run();
         }
     }
+    this.thermalState.endObservation(ToolThermalEnvironment.ambientKelvin(level, owner.getBlockPos()));
     return totalMoved;
 }
 

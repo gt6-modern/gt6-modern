@@ -150,6 +150,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.progressReading());
     }
 
+    /**
+     * Raw retained fluid-pipe temperature reading in Kelvin. Empty when this
+     * node is not a fluid pipe.
+     */
+    public Optional<SensorReading> fluidPipeTemperatureReading() {
+        return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.temperatureReading());
+    }
+
     public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
 
     public CatalogLaserWireRuntime laserRuntime() { return laserWire; }
