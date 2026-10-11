@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import java.util.List;
 import net.minecraft.world.item.ItemStack;
+import org.gt6modern.core.content.CatalogMaterialBindings;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.worldgen.SmallOreDrops;
@@ -29,6 +30,14 @@ import org.junit.jupiter.api.Test;
  * G03 resource locks: the {@code gt6modern:small_ore_drop} global loot
  * modifier is registered, every small-ore carrier is mapped, and the
  * D008 self-drop loot tables stay intact underneath.
+ *
+ * <p>B01 adaptation: the old multiplier-from-source assumption and the
+ * direct-host-dust gate are obsolete. Multipliers and host identity now
+ * come from the resolved legacy crushing-target material
+ * ({@code RuleMaterialProfiles.require(...).crushing().materialId()}), and
+ * host dust is resolved against the resolved target material in the
+ * canonical catalog/vanilla provider forms. All prior exclusion, explosion
+ * and resource checks are preserved.</p>
  */
 class SmallOreDropLootResourcesTest {
     /** D139 carrier namespace: {@code stone_layer_<host>__<material>[_small]_ore}. */
@@ -84,28 +93,77 @@ class SmallOreDropLootResourcesTest {
         }
     }
 
+    /**
+     * B01: the spec must reflect the resolved legacy crushing-target material
+     * and its own ore multiplier, not the source family material. Source and
+     * target ids are canonicalized through the catalog bindings first, since
+     * carriers may carry runtime aliases. The old source-profile check is
+     * replaced: source profile values are still assertable, but spec
+     * assertions now target the resolved target material.
+     */
     @Test
-    void specUsesTheReviewedMaterialMultipliers() {
-        assertEquals(5, reviewedMultiplier("malachite"));
-        assertEquals(4, reviewedMultiplier("redstone"));
-        assertEquals(3, reviewedMultiplier("iron"));
+    void specUsesTheResolvedTargetMaterialMultipliers() {
+        int checked = 0;
         for (SmallOreCarriers.Carrier carrier : SmallOreCarriers.carriers().values()) {
-            if (reviewedMultiplier(carrier.materialPath()) == 1) continue; // no reviewed profile: legacy 1x1 default
+            MaterialId source = canonicalMaterial(carrier.materialPath());
+            MaterialId target = CatalogMaterialBindings.catalogId(
+                RuleMaterialProfiles.require(source).crushing().materialId());
             SmallOreDrops.Spec spec = SmallOreDropModifier.spec(carrier);
-            int expected = reviewedMultiplier(carrier.materialPath());
-            assertEquals(expected,
-                spec.oreMultiplier() * spec.oreProcessingMultiplier(),
-                () -> "carrier multiplier drift: " + carrier.materialPath());
+            int expectedOre = resolveOreMultiplier(target);
+            assertEquals(expectedOre, spec.oreMultiplier(),
+                () -> "target ore multiplier drift for " + carrier.materialPath()
+                    + " -> " + target);
+            assertEquals(1, spec.oreProcessingMultiplier(),
+                () -> "oreProcessingMultiplier must remain the legacy default 1 for "
+                    + carrier.materialPath());
+            checked++;
         }
+        assertTrue(checked > 0, "no carriers were checked: vacuous pass");
     }
 
-    private static int reviewedMultiplier(String materialPath) {
-        try {
-            return Math.toIntExact(
-                RuleMaterialProfiles.oreMultiplier(MaterialId.gt6Modern(materialPath)));
-        } catch (RuntimeException missingProfile) {
-            return 1;
-        }
+    private static MaterialId canonicalMaterial(String materialPath) {
+        return CatalogMaterialBindings.catalogId(
+            MaterialId.gt6Modern(materialPath));
+    }
+
+    /**
+     * The legacy source multiplier may still be assertable as a source-profile
+     * fact (Malachite 5 / Redstone 4 / Iron 3), but it must no longer be
+     * expected to flow through the small-ore spec, since the target replaces
+     * the source for small-ore drops.
+     */
+    @Test
+    void sourceMultipliersRemainSourceProfileFacts() {
+        assertEquals(5, resolveSourceOreMultiplier("malachite"));
+        assertEquals(4, resolveSourceOreMultiplier("redstone"));
+        assertEquals(3, resolveSourceOreMultiplier("iron"));
+        // Iron's source multiplier is 3, but its small-ore target is hematite;
+        // the small-ore spec must therefore report hematite's multiplier, not 3.
+        int ironSource = resolveSourceOreMultiplier("iron");
+        MaterialId ironTarget =
+            RuleMaterialProfiles.require(canonicalMaterial("iron")).crushing().materialId();
+        assertEquals(MaterialId.gt6Modern("hematite"), ironTarget,
+            "iron crushing target must be exactly hematite for the legacy small-ore path");
+        int ironTargetMultiplier = resolveOreMultiplier(ironTarget);
+        // Synthetic fixture exercising the deterministic spec adapter semantics.
+        // This does NOT claim a registered IRON smallOre carrier exists; the real
+        // catalog contains none (ordinary iron ore only). Registered-carrier
+        // multiplier coverage is handled by the separate all-carriers test.
+        SmallOreCarriers.Carrier ironFixture =
+            new SmallOreCarriers.Carrier("iron", java.util.Optional.of("stone"));
+        SmallOreDrops.Spec ironSpec = SmallOreDropModifier.spec(ironFixture);
+        assertEquals(ironTargetMultiplier, ironSpec.oreMultiplier(),
+            "iron small-ore spec must use the target multiplier, not source " + ironSource);
+        assertEquals(1, ironSpec.oreProcessingMultiplier());
+    }
+
+    private static int resolveOreMultiplier(MaterialId material) {
+        return Math.toIntExact(RuleMaterialProfiles.oreMultiplier(material));
+    }
+
+    private static int resolveSourceOreMultiplier(String materialPath) {
+        return Math.toIntExact(RuleMaterialProfiles.oreMultiplier(
+            canonicalMaterial(materialPath)));
     }
 
     @Test
@@ -141,18 +199,88 @@ class SmallOreDropLootResourcesTest {
         }
     }
 
+    /**
+     * B01: secondary host dust must resolve against the resolved target
+     * material / canonical catalog forms rather than the raw source family
+     * path. Every mapped carrier must declare a host, and presence is
+     * checked via the canonical dust provider forms (catalog OR vanilla OR
+     * an exact registered direct dust). {@code dust_tiny} is not an
+     * acceptable substitute for host dust.
+     */
     @Test
-    void secondaryHostsOnlyReferenceRegisteredDustItems() {
+    void secondaryHostsResolveToCanonicalDust() {
+        int checked = 0;
         for (SmallOreCarriers.Carrier carrier : SmallOreCarriers.carriers().values()) {
-            if (carrier.secondaryHostPath().isPresent()) {
-                ResourceLocation hostDust = ResourceLocation.fromNamespaceAndPath(
-                    "gt6modern", carrier.secondaryHostPath().get() + "_dust");
-                assertTrue(
-                    org.gt6modern.neoforge.registration.Gt6Items.materialFormItems()
-                        .containsKey(hostDust),
-                    () -> "host dust missing from registration: " + hostDust);
+            String hostPath = carrier.secondaryHostPath().orElseThrow(
+                () -> new AssertionError(
+                    "mapped small-ore carrier missing secondary host: " + carrier.materialPath()));
+            MaterialId host = canonicalMaterial(hostPath);
+            boolean supported = CatalogMaterialBindings
+                .vanillaItem(host, "dust").isPresent()
+                || org.gt6modern.core.content.CompleteContentCatalog.loadDefault()
+                    .supports(host, "dust")
+                || dustFormRegistered(host);
+            assertTrue(supported,
+                () -> "resolved host dust unsupported for " + hostPath
+                    + " (carrier " + carrier.materialPath() + ")");
+            SmallOreDrops.Spec spec = SmallOreDropModifier.spec(carrier);
+            assertTrue(spec.secondaryHostMaterial().isPresent(),
+                () -> "secondary host not carried through spec for host " + hostPath);
+            assertEquals(hostPath, spec.secondaryHostMaterial().get().value().path(),
+                () -> "secondary host material drift for host " + hostPath);
+            checked++;
+        }
+        assertTrue(checked > 0, "no secondary-host carriers were checked: vacuous pass");
+    }
+
+    private static boolean dustFormRegistered(MaterialId material) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern", material.value().path() + "_dust");
+        return org.gt6modern.neoforge.registration.Gt6Items.materialFormItems()
+            .containsKey(id);
+    }
+
+    /**
+     * B01: every mapped small carrier must resolve to exactly the host its
+     * block-id prefix advertises, and the independent expected host set must
+     * be exactly the four canonical hosts. A carrier silently missing, a
+     * wrong host mapping, or an unexpected fifth host all fail.
+     */
+    @Test
+    void allFourHostMappingsResolveIndependently() {
+        java.util.Set<String> expectedHosts = new java.util.TreeSet<>();
+        int checked = 0;
+        for (StarterOreBlockFamilies.Family family : StarterOreBlockFamilies.entries()) {
+            for (ResourceLocation id : family.smallOreIds()) {
+                String expectedHost = hostFromSmallOreId(id.getPath());
+                expectedHosts.add(expectedHost);
+                SmallOreCarriers.Carrier carrier = SmallOreCarriers.carriers().get(id);
+                assertNotNull(carrier,
+                    () -> "small-ore carrier not mapped: " + id);
+                assertEquals(expectedHost, carrier.secondaryHostPath().orElseThrow(
+                        () -> new AssertionError("carrier missing secondary host: " + id)),
+                    () -> "host mapping drift for " + id);
+                checked++;
             }
         }
+        assertTrue(checked > 0, "no carriers were checked: vacuous pass");
+        assertEquals(
+            new java.util.TreeSet<>(List.of("stone", "sand", "netherrack", "endstone")),
+            expectedHosts,
+            "expected host surface must be exactly the four canonical hosts");
+    }
+
+    private static String hostFromSmallOreId(String path) {
+        if (path.startsWith("netherrack_")) {
+            return "netherrack";
+        }
+        if (path.startsWith("end_stone_")) {
+            return "endstone";
+        }
+        if (path.startsWith("sand_")) {
+            return "sand";
+        }
+        return "stone";
     }
 
     /**

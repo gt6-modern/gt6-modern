@@ -10,14 +10,23 @@ rcon_host='127.0.0.1'
 rcon_port="${GT6_WORLDGEN_AUDIT_RCON_PORT:-25595}"
 server_port="${GT6_WORLDGEN_AUDIT_SERVER_PORT:-25585}"
 audit_seed="${GT6_WORLDGEN_AUDIT_SEED:-602214076000}"
-minimum_chunk="${GT6_WORLDGEN_AUDIT_MIN_CHUNK:-64}"
-maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-76}"
 maximum_total_ms="${GT6_WORLDGEN_AUDIT_MAX_TOTAL_MS:-180000}"
 maximum_chunk_ms="${GT6_WORLDGEN_AUDIT_MAX_CHUNK_MS:-30000}"
 audit_mode="${GT6_WORLDGEN_AUDIT_MODE:-vanilla_baseline}"
 # T127G-W-I2 (D100): audit window dimension (minecraft:overworld|the_nether);
 # T127G-W-END (D122): the End main-island window (minecraft:the_end).
 audit_dimension="${GT6_WORLDGEN_AUDIT_DIMENSION:-minecraft:overworld}"
+# T127G-END (D122): the End main-island audit uses the v1 window -6..6 by
+# default (both modes); explicit override env values win for any dimension.
+if [[ $audit_dimension == 'minecraft:the_end' ]]; then
+    default_minimum_chunk=-6
+    default_maximum_chunk=6
+else
+    default_minimum_chunk=64
+    default_maximum_chunk=76
+fi
+minimum_chunk="${GT6_WORLDGEN_AUDIT_MIN_CHUNK:-$default_minimum_chunk}"
+maximum_chunk="${GT6_WORLDGEN_AUDIT_MAX_CHUNK:-$default_maximum_chunk}"
 case "$audit_dimension" in
     minecraft:overworld|minecraft:the_nether|minecraft:the_end) ;;
     *)
@@ -27,13 +36,21 @@ case "$audit_dimension" in
 esac
 is_overworld_audit=0
 [[ $audit_dimension == 'minecraft:overworld' ]] && is_overworld_audit=1
+# Fixed v1 replacement audit schedule; appended to the replacement
+# configuration text after catalog/grid_spacing so its digest covers the
+# schedule the Java audit reports.
+replacement_generation_schedule='features-halo1-xz-v1'
 audit_catalog=''
 grid_spacing="${GT6_WORLDGEN_AUDIT_GRID_SPACING:-3}"
 run_prefix='baseline'
 case "$audit_mode" in
     vanilla_baseline) ;;
     gt6_replacement)
-        audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:starter_overworld}"
+        if [[ $audit_dimension == 'minecraft:the_end' ]]; then
+            audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:end_large_veins}"
+        else
+            audit_catalog="${GT6_WORLDGEN_AUDIT_CATALOG:-gt6modern:starter_overworld}"
+        fi
         run_prefix='replacement'
         ;;
     *)
@@ -113,6 +130,17 @@ simulation-distance=2
 EOF
 }
 
+write_end_baseline_pack() {
+    local runtime_directory="$1"
+    if [[ $audit_mode != 'vanilla_baseline' || $audit_dimension != 'minecraft:the_end' ]]; then
+        return 0
+    fi
+    local pack_root="$runtime_directory/world/datapacks/gt6-audit-end-baseline"
+    mkdir -p "$pack_root/data/gt6modern/neoforge/biome_modifier"
+    printf '%s\n' '{"pack":{"pack_format":48,"description":"GT6 Modern End target-ore baseline isolation v1"}}' > "$pack_root/pack.mcmeta"
+    printf '%s\n' '{"type":"neoforge:remove_features","biomes":"#minecraft:is_end","features":["gt6modern:end_large_veins","gt6modern:end_small_ores"],"steps":["underground_ores","top_layer_modification"]}' > "$pack_root/data/gt6modern/neoforge/biome_modifier/audit_end_baseline_remove_ores.json"
+}
+
 run_audit() {
     local run_name="$1"
     local runtime_directory="$audit_root/runtime-$run_name"
@@ -120,6 +148,7 @@ run_audit() {
     local log_file="$report_root/$run_name-server.log"
     local configuration_digest="$2"
     write_server_configuration "$runtime_directory"
+    write_end_baseline_pack "$runtime_directory"
     mkdir -p "$output_directory"
     : > "$log_file"
 
@@ -188,7 +217,10 @@ if [[ $is_overworld_audit -eq 0 ]]; then
     configuration_text+=";dimension=$audit_dimension"
 fi
 if [[ $audit_mode == 'gt6_replacement' ]]; then
-    configuration_text+=";catalog=$audit_catalog;grid_spacing=$grid_spacing"
+    configuration_text+=";catalog=$audit_catalog;grid_spacing=$grid_spacing;generation_schedule=$replacement_generation_schedule"
+fi
+if [[ $audit_mode == 'vanilla_baseline' && $audit_dimension == 'minecraft:the_end' ]]; then
+    configuration_text+=';baseline_isolation=end-ore-features-off-v1;baseline_pack_format=48;baseline_removed_features=gt6modern:end_large_veins,gt6modern:end_small_ores'
 fi
 configuration_digest="$(printf '%s' "$configuration_text" | sha256sum | awk '{print $1}')"
 
@@ -211,7 +243,8 @@ perl -MJSON::PP - \
     "$audit_mode" \
     "$audit_dimension" \
     "$configuration_text" \
-    "$configuration_digest" <<'PERL'
+    "$configuration_digest" \
+    "$replacement_generation_schedule" <<'PERL'
 use strict;
 use warnings;
 use utf8;
@@ -227,7 +260,8 @@ sub read_json {
 
 my ($first_path, $second_path, $output_path, $markdown_path,
     $maximum_total_ms, $maximum_chunk_ms, $expected_mode, $audit_dimension,
-    $configuration_text, $expected_configuration_digest) = @ARGV;
+    $configuration_text, $expected_configuration_digest,
+    $replacement_generation_schedule) = @ARGV;
 my $is_overworld_audit = ($audit_dimension // 'minecraft:overworld') eq 'minecraft:overworld' ? 1 : 0;
 my $first = read_json($first_path);
 my $second = read_json($second_path);
@@ -244,6 +278,12 @@ for my $entry (['run-a', $first], ['run-b', $second]) {
         unless $report->{status} eq 'passed';
     die "$label has wrong mode\n"
         unless $report->{mode} eq $expected_mode;
+    if ($expected_mode eq 'gt6_replacement') {
+        die "$label replacement generation_schedule is missing\n"
+            unless defined $report->{generation_schedule};
+        die "$label replacement generation_schedule is not the v1 schedule\n"
+            unless $report->{generation_schedule} eq $replacement_generation_schedule;
+    }
     my $performance = $report->{performance};
     my $total_ms = $performance->{generation_elapsed_ms}
         + $performance->{scan_elapsed_ms};
@@ -405,7 +445,16 @@ for my $block (keys %total_keys) {
 my $total_delta = abs(
     $first->{observed_ore_blocks} - $second->{observed_ore_blocks}
 );
-my $total_relative_delta = $total_delta / $first->{observed_ore_blocks};
+# Display only: avoid divide-by-zero; native undef emits null in JSON.
+my $total_relative_delta;
+if ($first->{observed_ore_blocks} > 0) {
+    $total_relative_delta =
+        $total_delta / $first->{observed_ore_blocks};
+} elsif ($total_delta == 0) {
+    $total_relative_delta = 0;
+} else {
+    $total_relative_delta = undef;
+}
 
 my $combined = {
     status => 'passed',
@@ -434,6 +483,9 @@ my $combined = {
     second_performance => $second->{performance},
     mode => $expected_mode,
     dimension => $audit_dimension,
+    generation_schedule => $expected_mode eq 'gt6_replacement'
+        ? $replacement_generation_schedule
+        : $first->{generation_schedule},
 };
 open my $output, '>:encoding(UTF-8)', $output_path
     or die "Cannot write $output_path: $!\n";
@@ -453,7 +505,10 @@ print {$markdown} "- 第一次摘要：`$first->{deterministic_digest}`\n";
 print {$markdown} "- 第二次摘要：`$second->{deterministic_digest}`\n";
 print {$markdown} "- 两次逐块摘要完全一致："
     . ($exact_digest_match ? "是" : "否（仅原版基线允许受控边界噪声）") . "\n";
-print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_relative_delta）\n";
+my $total_relative_display = defined $total_relative_delta
+    ? $total_relative_delta
+    : '未定义（首轮总数为 0）';
+print {$markdown} "- 两次目标矿石总数差：$total_delta（比例 $total_relative_display）\n";
 print {$markdown} "- 最大 block/Y/biome 桶差：$maximum_bucket_delta\n";
 print {$markdown} "- 原版目标矿石/噪声矿脉粗金属方块数：$vanilla\n";
 print {$markdown} "- D139 源明确允许的已跟踪方块数：$allowed_source_tracked\n";
@@ -465,6 +520,7 @@ if ($expected_mode eq 'gt6_replacement') {
     print {$markdown} "- 地表岩石数：$first_surface->{observed_surface_rocks}\n";
     print {$markdown} "- 地表岩石坐标+载荷摘要：`$first_surface->{deterministic_digest}`\n";
     print {$markdown} "- 两次地表岩石摘要完全一致：是\n";
+    print {$markdown} "- 替代生成调度（v1）：`$first->{generation_schedule}`\n";
 }
 print {$markdown} $expected_mode eq 'vanilla_baseline'
     ? "- 替代模式禁止原版矿石门：此为原版基线，不适用\n"

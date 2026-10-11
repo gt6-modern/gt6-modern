@@ -1,0 +1,37 @@
+{
+  "duration_ticks": 512,
+  "energy_type": "gt6modern:light",
+  "energy_units_per_tick": 64,
+  "flags": {
+    "can_be_buffered": true,
+    "needs_empty_output": false,
+    "no_nbt_checks": true
+  },
+  "fluid_inputs": [],
+  "fluid_outputs": [],
+  "item_inputs": [
+    {
+      "count": 4,
+      "selector": {
+        "form": "plate_dense",
+        "kind": "catalog_material",
+        "material": "gt6modern:titanium"
+      }
+    }
+  ],
+  "output_chances": [
+    10000
+  ],
+  "outputs": [
+    {
+      "components": {},
+      "count": 1,
+      "item": "gt6modern:machine/multiblock_part/18026",
+      "removed_components": []
+    }
+  ],
+  "recipe_map": "gt6modern:welder",
+  "schema_version": 2,
+  "selector": 10,
+  "special_value": 0
+}

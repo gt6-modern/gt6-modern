@@ -21,9 +21,13 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import org.gt6modern.core.Gt6ModernCore;
-import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
+import org.gt6modern.core.content.CatalogMaterialBindings;
+import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 import org.gt6modern.core.worldgen.SmallOreDrops;
+import org.gt6modern.neoforge.item.MaterialFormStacks;
+import org.gt6modern.neoforge.registration.Gt6Items;
 import org.gt6modern.neoforge.registration.SmallOreCarriers;
 
 /**
@@ -32,10 +36,10 @@ import org.gt6modern.neoforge.registration.SmallOreCarriers;
  * {@code gregapi/block/behaviors/Drops_SmallOre.java} L48-L104) onto the
  * small-ore carrier blocks.
  *
- * <p>The D008 self-drop loot tables stay untouched; when the broken block is
- * a small-ore carrier, the modifier replaces the loot with the pure-core
- * {@link SmallOreDrops#compute} result. When the material's crushed item is
- * not registered, the self-drop is preserved.</p>
+ * <p>Resolution order for a drop entry: canonical vanilla provider, registered
+ * direct item, supported catalog component form. Unsupported direct
+ * registrations never fabricate items; component fallback goes through
+ * {@link MaterialFormStacks#create} only for catalog-supported forms.</p>
  */
 public final class SmallOreDropModifier extends LootModifier {
     public static final MapCodec<SmallOreDropModifier> CODEC = RecordCodecBuilder.mapCodec(
@@ -64,6 +68,7 @@ public final class SmallOreDropModifier extends LootModifier {
         }
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
         int fortune = fortuneLevel(context);
+        boolean silkTouch = hasSilkTouch(context);
         List<SmallOreDrops.Drop> drops = SmallOreDrops.compute(
             spec(carrier),
             MaterialId.gt6Modern(carrier.materialPath()),
@@ -71,12 +76,12 @@ public final class SmallOreDropModifier extends LootModifier {
             origin == null ? 0 : (int) Math.floor(origin.y),
             origin == null ? 0 : (int) Math.floor(origin.z),
             fortune,
-            false
+            silkTouch
         );
         ObjectArrayList<ItemStack> result = new ObjectArrayList<>();
         for (SmallOreDrops.Drop drop : drops) {
             ItemStack stack = dropStack(drop);
-            if (stack != null) {
+            if (stack != null && !stack.isEmpty()) {
                 result.add(stack);
             }
         }
@@ -88,21 +93,22 @@ public final class SmallOreDropModifier extends LootModifier {
 
     /**
      * Legacy multipliers come from the material, not the carrier family
-     * ({@code mMaterial.mOreMultiplier * mOreProcessingMultiplier}, e.g.
-     * Malachite 5 / Redstone 4 / Iron 3); the modern equivalent reads the
-     * rule-material profile. Unprofiled materials keep the legacy default 1.
+     * ({@code mMaterial.mOreMultiplier * mOreProcessingMultiplier}). Legacy
+     * resolves the crushing target before reading the multipliers, so the
+     * modern equivalent reads the rule-material profile of the resolved
+     * crushing target; the processing multiplier uses the pinned default of 1.
      */
     public static SmallOreDrops.Spec spec(SmallOreCarriers.Carrier carrier) {
-        MaterialId material = MaterialId.gt6Modern(carrier.materialPath());
+        MaterialId material = CatalogMaterialBindings.catalogId(
+            MaterialId.gt6Modern(carrier.materialPath()));
+        MaterialId target = CatalogMaterialBindings.catalogId(
+            RuleMaterialProfiles.require(material).crushing().materialId());
         Optional<MaterialId> secondary = carrier.secondaryHostPath().isPresent()
-            ? Optional.of(MaterialId.gt6Modern(carrier.secondaryHostPath().get()))
+            ? Optional.of(CatalogMaterialBindings.catalogId(
+                MaterialId.gt6Modern(carrier.secondaryHostPath().get())))
             : Optional.empty();
-        int oreMultiplier;
-        try {
-            oreMultiplier = Math.toIntExact(RuleMaterialProfiles.oreMultiplier(material));
-        } catch (RuntimeException missingProfile) {
-            oreMultiplier = 1;
-        }
+        int oreMultiplier = Math.toIntExact(
+            RuleMaterialProfiles.oreMultiplier(target));
         return new SmallOreDrops.Spec(oreMultiplier, 1, secondary);
     }
 
@@ -119,18 +125,57 @@ public final class SmallOreDropModifier extends LootModifier {
             .orElse(0);
     }
 
+    private boolean hasSilkTouch(LootContext context) {
+        ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
+        if (tool == null || tool.isEmpty()) {
+            return false;
+        }
+        Optional<Holder.Reference<Enchantment>> silk =
+            context.getLevel().registryAccess()
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .get(Enchantments.SILK_TOUCH);
+        return silk.map(holder -> EnchantmentHelper.getItemEnchantmentLevel(holder, tool) > 0)
+            .orElse(false);
+    }
+
     /** Package-private replacement gate: explosion-rejected (empty) loot stays empty. */
     public static ObjectArrayList<ItemStack> replaceLoot(
         ObjectArrayList<ItemStack> loot, ObjectArrayList<ItemStack> replacement) {
         return replacement.isEmpty() || loot.isEmpty() ? loot : replacement;
     }
 
-    /** Resolves {@code <material>_crushed} / {@code <material>_dust}; null if absent. */
+    /**
+     * Resolves a drop entry: canonical vanilla provider first, then a registered
+     * direct {@code <material>_<form>} item, then a supported catalog component
+     * form via {@link MaterialFormStacks#create}. Returns null if absent.
+     */
     static ItemStack dropStack(SmallOreDrops.Drop drop) {
-        String path = drop.material().value().path() + "_"
-            + drop.form().value().path();
-        Item item = BuiltInRegistries.ITEM.get(
-            ResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID, path));
-        return item == null ? null : new ItemStack(item, drop.count());
+        MaterialId catalogMaterial = CatalogMaterialBindings.catalogId(drop.material());
+        String formPath = drop.form().value().path();
+
+        Optional<ResourceLocation> vanilla = CatalogMaterialBindings
+            .vanillaItem(catalogMaterial, formPath)
+            .map(provider -> ResourceLocation.parse(provider.toString()));
+        if (vanilla.isPresent()) {
+            Item item = BuiltInRegistries.ITEM.get(vanilla.get());
+            if (item != null && !item.equals(net.minecraft.world.item.Items.AIR)) {
+                return new ItemStack(item, drop.count());
+            }
+        }
+
+        ResourceLocation directId = ResourceLocation.fromNamespaceAndPath(
+            Gt6ModernCore.MOD_ID, catalogMaterial.value().path() + "_" + formPath);
+        if (Gt6Items.materialFormItems().containsKey(directId)) {
+            Item direct = Gt6Items.materialFormItems().get(directId).get();
+            if (direct != null) {
+                return new ItemStack(direct, drop.count());
+            }
+        }
+
+        CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
+        if (catalog.supports(catalogMaterial, formPath)) {
+            return MaterialFormStacks.create(catalogMaterial, formPath, drop.count());
+        }
+        return null;
     }
 }

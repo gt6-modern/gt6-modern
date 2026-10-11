@@ -9,8 +9,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import org.gt6modern.core.worldgen.audit.WorldgenAuditPolicy;
@@ -38,12 +40,33 @@ public final class WorldgenAuditReportWriter {
         String minecraftVersion,
         String gt6ModernVersion
     ) throws IOException {
+        return write(
+            outputDirectory,
+            snapshot,
+            timings,
+            List.of(),
+            minecraftVersion,
+            gt6ModernVersion
+        );
+    }
+
+    public static List<String> write(
+        Path outputDirectory,
+        WorldgenDistributionSnapshot snapshot,
+        List<WorldgenChunkTiming> timings,
+        List<WorldgenChunkTiming> preparationTimings,
+        String minecraftVersion,
+        String gt6ModernVersion
+    ) throws IOException {
         Objects.requireNonNull(outputDirectory, "outputDirectory");
         Objects.requireNonNull(snapshot, "snapshot");
         Objects.requireNonNull(timings, "timings");
+        Objects.requireNonNull(preparationTimings, "preparationTimings");
         requireVersion(minecraftVersion, "minecraftVersion");
         requireVersion(gt6ModernVersion, "gt6ModernVersion");
         List<WorldgenChunkTiming> orderedTimings = timings.stream().sorted().toList();
+        List<WorldgenChunkTiming> orderedPreparationTimings =
+            preparationTimings.stream().sorted().toList();
         validateTimings(snapshot, orderedTimings);
         List<String> violations = WorldgenAuditPolicy.violations(snapshot);
 
@@ -53,6 +76,7 @@ public final class WorldgenAuditReportWriter {
             GSON.toJson(summary(
                 snapshot,
                 orderedTimings,
+                orderedPreparationTimings,
                 minecraftVersion,
                 gt6ModernVersion,
                 violations
@@ -75,6 +99,7 @@ public final class WorldgenAuditReportWriter {
     private static JsonObject summary(
         WorldgenDistributionSnapshot snapshot,
         List<WorldgenChunkTiming> timings,
+        List<WorldgenChunkTiming> preparationTimings,
         String minecraftVersion,
         String gt6ModernVersion,
         List<String> violations
@@ -85,6 +110,13 @@ public final class WorldgenAuditReportWriter {
         root.addProperty("mode", snapshot.mode().serializedName());
         root.addProperty("minecraft_version", minecraftVersion);
         root.addProperty("gt6modern_version", gt6ModernVersion);
+        root.addProperty(
+            "generation_schedule",
+            snapshot.mode()
+                == org.gt6modern.core.worldgen.audit.WorldgenAuditMode.GT6_REPLACEMENT
+                ? "features-halo1-xz-v1"
+                : "full-xz-v1"
+        );
         root.addProperty("seed", snapshot.seed());
         root.addProperty("dimension", snapshot.dimensionId().toString());
         root.addProperty("configuration_digest", snapshot.configurationDigest());
@@ -107,10 +139,30 @@ public final class WorldgenAuditReportWriter {
 
         long generationNanos = timings.stream()
             .mapToLong(WorldgenChunkTiming::generationNanos)
-            .sum();
+            .sum()
+            + preparationTimings.stream()
+                .mapToLong(WorldgenChunkTiming::generationNanos)
+                .sum();
         long scanNanos = timings.stream().mapToLong(WorldgenChunkTiming::scanNanos).sum();
-        long maximumChunkNanos = timings.stream()
-            .mapToLong(WorldgenChunkTiming::totalNanos)
+        Map<Long, Long> maximumByCoordinate = new HashMap<>();
+        for (WorldgenChunkTiming timing : timings) {
+            long key = packCoordinate(timing.chunkX(), timing.chunkZ());
+            maximumByCoordinate.merge(
+                key,
+                timing.totalNanos(),
+                Math::addExact
+            );
+        }
+        for (WorldgenChunkTiming timing : preparationTimings) {
+            long key = packCoordinate(timing.chunkX(), timing.chunkZ());
+            maximumByCoordinate.merge(
+                key,
+                Math.addExact(timing.generationNanos(), timing.scanNanos()),
+                Math::addExact
+            );
+        }
+        long maximumChunkNanos = maximumByCoordinate.values().stream()
+            .mapToLong(Long::longValue)
             .max()
             .orElse(0);
         JsonObject performance = new JsonObject();
@@ -156,6 +208,19 @@ public final class WorldgenAuditReportWriter {
             timingSamples.add(sample);
         });
         root.add("chunk_timings", timingSamples);
+
+        JsonArray preparationSamples = new JsonArray();
+        preparationTimings.forEach(timing -> {
+            JsonObject sample = new JsonObject();
+            sample.addProperty("chunk_x", timing.chunkX());
+            sample.addProperty("chunk_z", timing.chunkZ());
+            sample.addProperty(
+                "preparation_elapsed_ms",
+                nanosToMillis(timing.generationNanos())
+            );
+            preparationSamples.add(sample);
+        });
+        root.add("preparation_chunk_timings", preparationSamples);
         return root;
     }
 
@@ -230,12 +295,15 @@ public final class WorldgenAuditReportWriter {
                     "Worldgen chunk timing is outside declared bounds"
                 );
             }
-            long key = (long) timing.chunkX() << 32
-                ^ Integer.toUnsignedLong(timing.chunkZ());
+            long key = packCoordinate(timing.chunkX(), timing.chunkZ());
             if (!coordinates.add(key)) {
                 throw new IllegalArgumentException("Duplicate worldgen chunk timing");
             }
         }
+    }
+
+    private static long packCoordinate(int chunkX, int chunkZ) {
+        return (long) chunkX << 32 ^ Integer.toUnsignedLong(chunkZ);
     }
 
     private static void requireVersion(String value, String name) {

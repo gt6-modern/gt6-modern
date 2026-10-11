@@ -27,8 +27,9 @@ import org.junit.jupiter.api.Test;
 class VisualFamiliesManifestTest {
     private static final List<String> EXPECTED_FAMILIES = List.of(
         "cross-plant", "custom-element-cutout", "liquid-fallback",
-        "machine-oriented", "multi-variant", "multipart-connection", "plain-cube",
-        "rotatable-pillar", "single-variant", "top-bottom-side"
+        "machine-oriented", "multi-variant", "multipart-connection",
+        "plain-cube", "rotatable-pillar", "single-variant",
+        "top-bottom-side"
     );
 
     @Test

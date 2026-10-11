@@ -154,7 +154,7 @@ class ProgressionReachabilityCheckerTest {
         Path repoRoot = Path.of(System.getProperty("gt6modern.repoRoot"));
         ProgressionReachabilityChecker.RecipeSet set =
             ProgressionReachabilityChecker.load(repoRoot);
-        assertEquals(1420, set.recipes().size());
+        assertEquals(1421, set.recipes().size());
         assertEquals(4, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("batch-002-ore-processing")).count());
         assertEquals(24, set.recipes().stream()
@@ -183,6 +183,8 @@ class ProgressionReachabilityCheckerTest {
             element.getAsJsonObject().get("modernId").getAsString()));
         assertEquals(1, set.recipes().stream()
             .filter(recipe -> recipe.batchId().equals("core-starter")).count());
+        assertEquals(1, set.recipes().stream()
+            .filter(recipe -> recipe.batchId().equals("batch-022-b01-bedrock-wall")).count());
 
         ProgressionReachabilityChecker.Analysis analysis =
             ProgressionReachabilityChecker.compute(set.recipes(), set.initialItems());
@@ -243,6 +245,12 @@ class ProgressionReachabilityCheckerTest {
         assertTrue(coffee.blocking().stream().allMatch(
             blocking -> blocking.status().equals("no-producer")
         ));
+        ProgressionReachabilityChecker.RecipeVerdict wall =
+            verdict(analysis, "gt6modern:welder/b01_dense_titanium_wall");
+        assertFalse(wall.reachable());
+        assertEquals(1, wall.blocking().size());
+        assertEquals("item:titanium/plate_dense", wall.blocking().get(0).node());
+        assertEquals("no-producer", wall.blocking().get(0).status());
     }
 
     @Test
@@ -266,13 +274,13 @@ class ProgressionReachabilityCheckerTest {
         JsonObject report = JsonParser.parseString(first).getAsJsonObject();
         assertEquals(1, report.get("schemaVersion").getAsInt());
         assertEquals("ProgressionReachabilityChecker", report.get("generatedBy").getAsString());
-        assertEquals(1465, report.get("migratedRecipeTotal").getAsInt());
-        assertEquals(1420, report.get("progressionModeledRecipeTotal").getAsInt());
+        assertEquals(1466, report.get("migratedRecipeTotal").getAsInt());
+        assertEquals(1421, report.get("progressionModeledRecipeTotal").getAsInt());
         assertEquals(1, report.get("runtimeCarrierCount").getAsInt());
         assertEquals(45, report.get("runtimeRuleCount").getAsInt());
         assertEquals(45, report.get("progressionUnmodeledRuntimeRuleCount").getAsInt());
         assertEquals(4, report.get("reachableRecipeCount").getAsInt());
-        assertEquals(1416, report.get("unreachableRecipeCount").getAsInt());
+        assertEquals(1417, report.get("unreachableRecipeCount").getAsInt());
         assertEquals(report.get("progressionModeledRecipeTotal").getAsInt(),
             report.getAsJsonObject("recipes").size());
         JsonObject carrierReport = report.getAsJsonObject("runtimeCarriers")

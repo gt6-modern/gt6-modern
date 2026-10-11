@@ -196,6 +196,7 @@ class CompressorCutterSourceParityTest {
     private static long literal(String token) { return token.equals("U") ? U : token.startsWith("U") ? U / Long.parseLong(token.substring(1)) : Long.parseLong(token); }
     private static Optional<RecipeItemStack> descriptor(MaterialId material, String path, long count) {
         if (material.equals(MaterialId.gt6Modern("glass")) && Set.of("plate", "plate_gem").contains(path)) return Optional.of(item("minecraft:glass_pane", count));
+        if (material.equals(MaterialId.gt6Modern("diamond")) && path.equals("gem")) return Optional.of(item("minecraft:diamond", count));
         if (!CONTENT.supports(material, path)) return Optional.empty();
         var components = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
         return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + path), count, Set.of(), components,

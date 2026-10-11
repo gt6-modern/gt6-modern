@@ -40,9 +40,9 @@
     },
     {
       "family": "multi-variant",
-      "representative": "machine/storage_item/8000190",
-      "blockstate": "assets/gt6modern/blockstates/machine/storage_item/8000190.json",
-      "members": 2,
+      "representative": "fluid_spring",
+      "blockstate": "assets/gt6modern/blockstates/fluid_spring.json",
+      "members": 3,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -58,7 +58,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1711,
+      "members": 1710,
       "screenshot": null,
       "status": "pending-real-client"
     },

@@ -198,8 +198,14 @@ Y=-64..319 内的原版与 GT6 目标矿石。脚本先生成完整范围，再�
 - 服务器停止后的测试世界文件摘要。
 
 T102 会执行两次原版基线，要求零 GT6 自有矿石，并把原版矿簇重叠边缘的
-小范围并行差异作为显式测量值保存。GT6 规划器本身不使用这个宽容边界：
-反向区块遍历仍必须得到完全相同的摘要、数量桶和矿脉身份。
+小范围并行差异作为显式测量值保存。B01 替代审计不使用这个宽容边界：
+固定 seed、配置与声明生成顺序下，摘要、数量桶和矿脉身份必须零差异。
+`features-halo1-xz-v1` 先以 X 外层、Z 内层递增顺序准备采样窗口外扩一圈的
+FEATURES，再请求 FULL 并采样；顺序绑定配置摘要，准备开销计入总耗时；最大 chunk 耗时先按同一
+`(chunkX, chunkZ)` 累加 FEATURES 准备与 FULL/扫描，再取最大值，仅 halo
+坐标计准备耗时。这是用户批准的受控顺序门，不声称任意实际探索顺序不变，
+也不修改生产生成规则。当前接受窗口为主世界/下界 64..76，末地 -6..6，
+seed `602214076000`；末地窗口是明确的新接受窗口。
 
 T103 的替代模式命令是：
 
@@ -216,6 +222,12 @@ T127G-W-F1 另要求地表岩石非零，且两次运行的坐标、载荷和独
 把 `nether_rock_indicator` 归入装饰而不是矿石，Shell/PowerShell 驱动的 48
 个装饰 ID 由跨驱动精确集合测试锁定。
 
+End replacement 可仅指定 `GT6_WORLDGEN_AUDIT_DIMENSION=minecraft:the_end`：
+Bash/PowerShell 缺省 catalog 为 `gt6modern:end_large_veins`，窗口为 -6..6；
+显式 `GT6_WORLDGEN_AUDIT_CATALOG` 仍优先。PR #380 修正后已用 catalog
+环境变量确实缺省的两份真实 End 世界验证该入口和同坐标聚合性能门，结果见
+[B01 报告](../docs/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
+
 两个驱动的比较与配置契约另由同一组完整夹具实际执行：
 
 ```bash
@@ -227,7 +239,7 @@ replacement 零容差、两轮配置摘要绑定、三维度配置文本/摘要�
 它只伪造耗时的世界/服务器生成边界，不运行真实大世界采样；需要 Linux 上的
 `bash`、`perl`、`pwsh` 和 `sha256sum`，缺少任一工具都会失败而不是跳过。
 
-当前 W-I3b 固定窗口中，Overworld 两次摘要均为 `1e5c265f...`，统计
+历史 W-I3b 固定窗口中，Overworld 两次摘要均为 `1e5c265f...`，统计
 353,587 个 GT6 矿石、3,336 个泉体、103,819 个装饰和 57 个地表岩石；
 禁用下界 rack modifier 不改变任何 Overworld 桶。Nether final 两次摘要均为
 `fcd6200c...`，禁用 rack 的两次摘要均为 `b4311cfb...`；两者矿石都为
@@ -235,6 +247,11 @@ replacement 零容差、两轮配置摘要绑定、三维度配置文本/摘要�
 `gt6modern:nether_rock_indicator`。为排除 Minecraft 世界生成调度噪声，
 只有这个复现 lane 把 `max.bg.threads` 固定为 1；正常编译仍可使用 Docker 的
 16 CPU / 32 GiB。
+
+B01 当前重建候选结果与丢失前历史结果分开记录于
+[候选验收报告](../docs/reports/B01-WORLD-RESOURCES-ACCEPTANCE-2026-10-08.md)。
+驱动夹具、资源/像素检查不替代三维度真实 A/B、正常世界、跨进程重启及真实
+客户端视觉门；X socket 拒绝使本轮客户端门仍阻塞，不能记为通过。
 
 ## 如何增加新阶段测试
 

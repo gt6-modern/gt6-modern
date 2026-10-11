@@ -6,8 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.worldgen.NetherBedrockOres;
+import org.gt6modern.core.worldgen.audit.WorldgenAuditBounds;
 import org.gt6modern.neoforge.worldgen.Gt6BedrockOreCatalogs;
 import org.junit.jupiter.api.Test;
 
@@ -42,6 +45,47 @@ class Gt6WorldgenAuditTest {
         assertEquals(
             "Worldgen audit catalog is not registered: " + id,
             failure.getMessage()
+        );
+    }
+
+    @Test
+    void preparationTraversalIsInclusiveHaloAscendingXThenAscendingZ() {
+        WorldgenAuditBounds bounds =
+            new WorldgenAuditBounds(0, 0, 0, 0, -64, 320);
+        List<String> visited = new ArrayList<>();
+        Gt6WorldgenAudit.prepareFeaturesInExpandedBounds(
+            bounds,
+            (chunkX, chunkZ) -> visited.add(chunkX + "," + chunkZ)
+        );
+
+        assertEquals(
+            List.of(
+                "-1,-1", "-1,0", "-1,1",
+                "0,-1", "0,0", "0,1",
+                "1,-1", "1,0", "1,1"
+            ),
+            visited
+        );
+    }
+
+    @Test
+    void preparationTraversalIsInclusiveHaloWithNegativeCoordinates() {
+        WorldgenAuditBounds bounds =
+            new WorldgenAuditBounds(-1, 0, -1, 0, -64, 320);
+        List<String> visited = new ArrayList<>();
+        Gt6WorldgenAudit.prepareFeaturesInExpandedBounds(
+            bounds,
+            (chunkX, chunkZ) -> visited.add(chunkX + "," + chunkZ)
+        );
+
+        assertEquals(
+            List.of(
+                "-2,-2", "-2,-1", "-2,0", "-2,1",
+                "-1,-2", "-1,-1", "-1,0", "-1,1",
+                "0,-2", "0,-1", "0,0", "0,1",
+                "1,-2", "1,-1", "1,0", "1,1"
+            ),
+            visited
         );
     }
 }

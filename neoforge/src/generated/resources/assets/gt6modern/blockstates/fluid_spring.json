@@ -1,7 +1,28 @@
 {
   "variants": {
-    "": {
-      "model": "gt6modern:block/fluid_spring"
+    "fluid=gas_natural_gas": {
+      "model": "gt6modern:block/fluid_spring_gas_natural_gas"
+    },
+    "fluid=lava": {
+      "model": "gt6modern:block/fluid_spring_lava"
+    },
+    "fluid=liquid_extra_heavy_oil": {
+      "model": "gt6modern:block/fluid_spring_liquid_extra_heavy_oil"
+    },
+    "fluid=liquid_heavy_oil": {
+      "model": "gt6modern:block/fluid_spring_liquid_heavy_oil"
+    },
+    "fluid=liquid_light_oil": {
+      "model": "gt6modern:block/fluid_spring_liquid_light_oil"
+    },
+    "fluid=liquid_medium_oil": {
+      "model": "gt6modern:block/fluid_spring_liquid_medium_oil"
+    },
+    "fluid=uninitialized": {
+      "model": "gt6modern:block/fluid_spring_uninitialized"
+    },
+    "fluid=watergeothermal": {
+      "model": "gt6modern:block/fluid_spring_watergeothermal"
     }
   }
 }

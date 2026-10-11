@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
   "generatedBy": "ProgressionReachabilityChecker",
-  "migratedRecipeTotal": 1465,
-  "progressionModeledRecipeTotal": 1420,
+  "migratedRecipeTotal": 1466,
+  "progressionModeledRecipeTotal": 1421,
   "runtimeCarrierCount": 1,
   "runtimeRuleCount": 45,
   "reachableRecipeCount": 4,
-  "unreachableRecipeCount": 1416,
+  "unreachableRecipeCount": 1417,
   "progressionUnmodeledRuntimeRuleCount": 45,
   "assumptions": {
     "initialItems": {
@@ -30,7 +30,7 @@
     }
   },
   "unreachableBlockingInputCounts": {
-    "no-producer": 1431,
+    "no-producer": 1432,
     "unreachable-producers": 1244
   },
   "deadEndCount": 5,
@@ -41888,6 +41888,19 @@
             "gt6modern:distillery/potion_invisibility_1l_from_redstone_dust_tiny_via_potion_invisibility_1",
             "gt6modern:distillery/potion_invisibility_1l_from_redstone_via_potion_invisibility_1"
           ]
+        }
+      ]
+    },
+    "gt6modern:welder/b01_dense_titanium_wall": {
+      "batch": "batch-022-b01-bedrock-wall",
+      "recipeMap": "gt6modern:welder",
+      "reachable": false,
+      "legacyProvenance": "legacy-reference/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java L1161",
+      "blockingInputs": [
+        {
+          "input": "item:titanium/plate_dense",
+          "status": "no-producer",
+          "producerRecipes": []
         }
       ]
     },
