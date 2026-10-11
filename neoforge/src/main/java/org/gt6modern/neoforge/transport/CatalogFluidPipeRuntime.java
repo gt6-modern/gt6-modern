@@ -3,11 +3,16 @@ package org.gt6modern.neoforge.transport;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.machine.CeramicJugFluid;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.transport.CatalogFluidPipeThermalState;
@@ -343,10 +348,14 @@ final class CatalogFluidPipeRuntime {
 private static final int DIRECTION_COUNT = 6;
 
     private static long fluidTemperatureKelvin(FluidStack stack) {
-        return Gt6Fluids.idOf(stack.getFluid())
-                .flatMap(Gt6Fluids.catalog()::get)
-                .map(entry -> entry.temperatureKelvin())
-                .orElseGet(() -> (long) stack.getFluid().getFluidType().getTemperature(stack));
+        Fluid original = stack.getFluid();
+        Fluid candidate = original instanceof FlowingFluid ? ((FlowingFluid) original).getSource() : original;
+        ResourceLocation key = BuiltInRegistries.FLUID.getKey(candidate);
+        var entry = Gt6Fluids.catalog().get(new FluidId(key.getNamespace(), key.getPath()));
+        if (entry.isPresent() && candidate.isSame(original)) {
+            return entry.get().temperatureKelvin();
+        }
+        return original.getFluidType().getTemperature(stack);
     }
 
 private record LoadedTarget(IFluidHandler handler, boolean pipe, long stored, long capacity, Direction side) {}

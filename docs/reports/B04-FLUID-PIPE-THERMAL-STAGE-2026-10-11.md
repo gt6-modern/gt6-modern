@@ -1,5 +1,7 @@
 # B04 — catalog fluid-pipe retained temperature stage
 
+The initial stage sections below record PR382 head `f2db5be827d81d0fc467f252d0fe5fe3b31d1baf`. The final post-review addendum records the later P2 repair and its fresh, separately bound validation.
+
 ## Task
 
 B04 — 储存运输与自动控制. Complete the existing280 catalog fluid-pipe temperature provider → Thermometer → control/lifecycle chain. This is a stage within the same B04 package, not a new package or COMPLETE_ON_MAIN claim.
@@ -127,3 +129,19 @@ EOF-only additions to `LEGACY_MAPPING.md`, `PARITY_MATRIX.md` and approved D171 
 ## Next task
 
 Continue the same B04 package's remaining source/consumer and end-to-end acceptance boundaries after this stage's independent review. No further feature is implemented by this report.
+
+## Post-review P2 repair — 2026-10-11
+
+Independent Codex review of PR382 head `f2db5be827d81d0fc467f252d0fe5fe3b31d1baf` reported [one P2 hot-path lookup issue](https://github.com/gt6-modern/gt6-modern/pull/382#discussion_r4240281855): every occupied channel called the linear681-fluid reverse lookup. This revision replaces only that helper and imports with the existing registry identity-key map and catalog-ID map. Flowing fluids use their real source only to identify a catalog candidate; a catalog hit retains the source's `isSame(original)` predicate. Fallback still invokes the original fluid's temperature type with the original full stack on every observation. No cache, global registration change, temperature memoization, lifecycle hook or gameplay decision is introduced.
+
+The original11 runtime test methods remain. Two added regressions compare all681 registered source/flowing pairs against the previous identity lookup and catalog temperature, and verify three component-dependent reads on the same real non-GT flowing-water identity. The latter records the exact original stack references, mutates components between observations and restores the temporary unit-fixture FluidType field in `finally`. No registry is unfrozen and no Unsafe fixture is applied.
+
+The repair's executed code tree is `e3921cab01d26e1e918fc715ae3504fa8afc0ef9`. Only the runtime helper and existing NF test file differ from the independently reviewed tree; all67585 other entries match. Later changes to this report are documentation only.
+
+- Fresh compile and focused Java:36 PASS (core16, NF runtime13, sensor7), zero failures/errors/skips; exit0. All681 source/flowing temperatures and the dynamic full-stack regression pass.
+- Fresh targeted native:21/21 PASS against the repaired helper, with21 exact metadata bindings and official lime markers. Forced chunks were removed, normal stop succeeded, and server/driver exited0. The original two native holders and their assertions are unchanged; only the temporary observer output directory differs from the proven driver.
+- Rebuilt JAR:37258321bytes, SHA256 `6016f42e966dc4f8f31f4f121a520f028adf748ee1a7ad4b61f9d8c0b16d1424`; main thermal/runtime/native classes and nested core thermal class match current compiled bytes.
+
+The original4078 Java/53 Python and903 native results above remain valid historical evidence with their original bindings. They were not rerun or relabeled as fresh full gates on this revision. The two new regression methods are additional focused coverage, not a claim that a new full4080-test run occurred. The903 capture still includes four unchanged required prerequisite failures.
+
+Publication of the repair and independent exact-head re-review remain pending at this addendum's cutoff. All reviewed preimages, original Codex feedback, exact model requests/full responses and the discarded initial fixture proposal are retained alongside the new validation evidence.

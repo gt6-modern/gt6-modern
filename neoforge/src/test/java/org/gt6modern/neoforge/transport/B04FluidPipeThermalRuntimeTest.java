@@ -7,11 +7,13 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.neoforged.neoforge.fluids.FluidType;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -21,6 +23,7 @@ import org.gt6modern.core.transport.CatalogFluidPipeThermalState;
 import org.gt6modern.core.transport.CompleteTransportCatalog;
 import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportKind;
+import org.gt6modern.core.fluid.FluidCatalogEntry;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.fluid.Gt6Fluids;
@@ -29,6 +32,7 @@ import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
@@ -468,6 +472,90 @@ class B04FluidPipeThermalRuntimeTest {
         helper.invoke(null, input);
         assertEquals(64, input.getAmount());
         assertEquals(Component.literal("keep"), input.get(DataComponents.CUSTOM_NAME));
+    }
+
+    @Test
+    void fluidTemperatureHelperResolvesEveryCatalogEntryAndFlowingVariant() throws Exception {
+        Method helper = CatalogFluidPipeRuntime.class.getDeclaredMethod(
+                "fluidTemperatureKelvin", FluidStack.class);
+        helper.setAccessible(true);
+
+        var entries = Gt6Fluids.catalog().entries();
+        assertEquals(681, entries.size(), "catalog must expose 681 fluid entries");
+        for (FluidCatalogEntry entry : entries) {
+            Fluid source = Gt6Fluids.source(entry.id()).get();
+            assertEquals(java.util.Optional.of(entry.id()), Gt6Fluids.idOf(source),
+                    "idOf source for " + entry.id());
+            assertEquals(entry.temperatureKelvin(),
+                    helper.invoke(null, new FluidStack(source, 1)),
+                    "helper source temperature for " + entry.id());
+
+            assertTrue(source instanceof FlowingFluid,
+                    "catalog fluid must be a FlowingFluid: " + entry.id());
+            Fluid flowing = ((FlowingFluid) source).getFlowing();
+            assertEquals(java.util.Optional.of(entry.id()), Gt6Fluids.idOf(flowing),
+                    "idOf flowing for " + entry.id());
+            assertEquals(entry.temperatureKelvin(),
+                    helper.invoke(null, new FluidStack(flowing, 1)),
+                    "helper flowing temperature for " + entry.id());
+        }
+    }
+
+    @Test
+    void fluidTemperatureHelperUsesDynamicStackTemperatureForRealFlowingWater() throws Exception {
+        Method helper = CatalogFluidPipeRuntime.class.getDeclaredMethod(
+                "fluidTemperatureKelvin", FluidStack.class);
+        helper.setAccessible(true);
+
+        // Fixture prerequisite: vanilla flowing water is not a GT6 catalog fluid.
+        assertTrue(Gt6Fluids.idOf(Fluids.FLOWING_WATER).isEmpty(),
+                "vanilla flowing water must not resolve to a GT6 fluid id");
+        // Fixture: temporarily replace the real Fluids.FLOWING_WATER fluid-type field with a
+        // scoped recording FluidType, then restore the exact prior raw nullable value in finally.
+        // No fluid/registry identity is changed, only this instance's FluidType field.
+        Field typeField = Fluid.class.getDeclaredField("forgeFluidType");
+        typeField.setAccessible(true);
+        Object prior = typeField.get(Fluids.FLOWING_WATER);
+
+        List<FluidStack> calls = new ArrayList<>();
+        FluidType recorder = new FluidType(FluidType.Properties.create()) {
+            @Override
+            public int getTemperature(FluidStack stack) {
+                calls.add(stack);
+                return Integer.parseInt(stack.get(DataComponents.CUSTOM_NAME).getString());
+            }
+
+            @Override
+            public int getTemperature() {
+                throw new AssertionError("noarg getTemperature must not be used");
+            }
+        };
+
+        try {
+            typeField.set(Fluids.FLOWING_WATER, recorder);
+
+            FluidStack first = named(Fluids.FLOWING_WATER, "401", 8);
+            FluidStack second = named(Fluids.FLOWING_WATER, "602", 16);
+
+            assertEquals(401L, helper.invoke(null, first));
+            assertEquals(602L, helper.invoke(null, second));
+            first.set(DataComponents.CUSTOM_NAME, Component.literal("703"));
+            assertEquals(703L, helper.invoke(null, first));
+
+            assertEquals(3, calls.size(), "exactly three full-stack fallback calls");
+            assertSame(first, calls.get(0));
+            assertSame(second, calls.get(1));
+            assertSame(first, calls.get(2));
+            assertEquals(8, first.getAmount());
+            assertEquals(Component.literal("703"), first.get(DataComponents.CUSTOM_NAME));
+            assertEquals(16, second.getAmount());
+            assertEquals(Component.literal("602"), second.get(DataComponents.CUSTOM_NAME));
+        } finally {
+            typeField.set(Fluids.FLOWING_WATER, prior);
+        }
+
+        // Prior raw nullable value restored exactly without forcing lazy initialization.
+        assertSame(prior, typeField.get(Fluids.FLOWING_WATER));
     }
 
     // ------------------------------------------------------------------
