@@ -1,0 +1,227 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "D": {
+      "ingredient": [
+        {
+          "item": "minecraft:diamond"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blue_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:green_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:purple_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:red_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:yellow_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pink_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:diamond_industrial"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mana_diamond"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:elven_dragonstone"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:gravitite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:diamantine"
+          },
+          "items": "gt6modern:form_gem"
+        }
+      ]
+    },
+    "E": {
+      "ingredient": [
+        {
+          "item": "minecraft:emerald"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:aquamarine"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:morganite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:heliodor"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:goshenite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:bixbite"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:maxixe"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:emeradic"
+          },
+          "items": "gt6modern:form_gem"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/fluid_pipe/26145"
+        }
+      ]
+    },
+    "S": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sapphire"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:ruby"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blue_sapphire"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:green_sapphire"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:purple_sapphire"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:yellow_sapphire"
+          },
+          "items": "gt6modern:form_gem"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:orange_sapphire"
+          },
+          "items": "gt6modern:form_gem"
+        }
+      ]
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PhP",
+    "SDE",
+    "PwP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/32751"
+  },
+  "source": {
+    "legacyLines": "153",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L153#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

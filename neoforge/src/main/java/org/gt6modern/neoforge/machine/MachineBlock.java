@@ -172,12 +172,22 @@ public class MachineBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
+        // B04: an uncovered Inserter owns its click before cover installation handling.
+        // Denied source clicks are consumed before any saved-cover mutation as well.
+        if (StorageInserterInteractions.handles(entry)
+                && (!StorageInserterInteractions.canUse(level, pos, player)
+                    || !StorageInserterInteractions.hasCover(level, pos, hitResult.getDirection()))) {
+            return StorageInserterInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        }
         // P12-E02 S2: an installed cover owns the empty-hand click; anything but PASS falls
         // through to the family-specific handling below.
         InteractionResult coverResult =
             SideAttachmentInteractions.useWithoutItem(level, pos, player, hitResult);
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
+        }
+        if (StorageInserterInteractions.handles(entry)) {
+            return StorageInserterInteractions.useWithoutItem(state, level, pos, player, hitResult);
         }
         InteractionResult massStorageResult =
             MassStorageInteractions.useWithoutItem(state, level, pos, player, hitResult);
@@ -347,12 +357,24 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        if (StorageInserterInteractions.handles(entry)) {
+            if (hand != net.minecraft.world.InteractionHand.MAIN_HAND
+                    || !StorageInserterInteractions.canUse(level, pos, player)) {
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
+            }
+            if (!StorageInserterInteractions.hasCover(level, pos, hit.getDirection())) {
+                return StorageInserterInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+            }
+        }
         // P12-E02 S2: an installed cover owns the click (install/configure/remove); a pass falls
         // through to the machine's own activation below.
         net.minecraft.world.ItemInteractionResult coverResult =
             SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
+        }
+        if (StorageInserterInteractions.handles(entry)) {
+            return StorageInserterInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
         }
         net.minecraft.world.ItemInteractionResult massStorageResult = MassStorageToolInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
         if (massStorageResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {

@@ -546,6 +546,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
+        if (StorageInserterInteractions.handles(entry)) return false;
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
     }
@@ -564,6 +565,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         double dy = player.getY() - (getBlockPos().getY() + 0.5);
         double dz = player.getZ() - (getBlockPos().getZ() + 0.5);
         return dx * dx + dy * dy + dz * dz <= 64.0;
+    }
+
+    /** Inserter targets use the current-owner and player gates, without an 8-block target cap. */
+    boolean canUseStorageInserterTarget(Player player) {
+        if (massStorage == null || !massStorageAutomationAllowed()) return false;
+        if (!(level instanceof ServerLevel serverLevel) || player == null
+                || player.level() != serverLevel) return false;
+        return !player.isSpectator() && player.mayBuild()
+                && serverLevel.mayInteract(player, getBlockPos());
     }
 
     private boolean storageAutomationAllowed() {
