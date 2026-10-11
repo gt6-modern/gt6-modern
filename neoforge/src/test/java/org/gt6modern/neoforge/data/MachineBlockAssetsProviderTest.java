@@ -433,7 +433,6 @@ class MachineBlockAssetsProviderTest {
         for (int i = 17221; i <= 17224; i++) expected.put(i, "largedynamo");
         for (int i = 17231; i <= 17234; i++) expected.put(i, "gasturbine");
 
-        com.google.gson.Gson gson = new com.google.gson.Gson();
         int checked = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
             String path = entry.id().path();
@@ -453,7 +452,11 @@ class MachineBlockAssetsProviderTest {
 
             com.google.gson.JsonObject expectedModel = MachineBlockAssetsProvider
                 .s9Model(entry, ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), path)).json();
-            assertEquals(gson.toJson(expectedModel), gson.toJson(committed),
+            // Compare parsed objects, not serialised text: the data provider writes with a
+            // key comparator, so a textual comparison would report a false mismatch on member
+            // order alone. (JsonObject.equals is order-insensitive, as in
+            // DedicatedEnergyBlockAssetsTest.)
+            assertEquals(expectedModel, committed,
                 "committed model differs from the provider output for " + path);
             checked++;
         }
