@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.machine;
 
 import java.util.Objects;
+import java.util.function.Supplier;
 import net.minecraft.core.Direction;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,6 +26,7 @@ public final class FilterMenu extends AbstractContainerMenu {
     private final FilterRuntime runtime;
     private final Player owner;
     private final SimpleContainer snapshots;
+    private final PrefixDisplayCache prefixDisplay;
     private final int ghostCount;
     private final int[] clientData = new int[4];
     private boolean closed;
@@ -49,6 +51,8 @@ public final class FilterMenu extends AbstractContainerMenu {
         this.owner = inventory.player;
         this.ghostCount = prefix ? PREFIX_SLOTS : GRID_SLOTS;
         this.snapshots = new SimpleContainer(ghostCount);
+        this.prefixDisplay = prefix && runtime != null
+            ? new PrefixDisplayCache(() -> runtime.displayStack(0)) : null;
         this.clientData[1] = Direction.NORTH.get3DDataValue();
         this.clientData[2] = Direction.SOUTH.get3DDataValue();
         this.clientData[3] = (prefix ? FilterProfile.PREFIX : FilterProfile.ITEMS).ordinal();
@@ -169,7 +173,9 @@ public final class FilterMenu extends AbstractContainerMenu {
     private void refreshSnapshots() {
         if (runtime == null || closed) return;
         for (int i = 0; i < ghostCount; i++) {
-            ItemStack current = runtime.displayStack(i);
+            ItemStack current = prefixDisplay == null ? runtime.displayStack(i)
+                : prefixDisplay.snapshot(runtime.state().prefix(), runtime.host().getLevel() == null
+                    ? 0 : runtime.host().getLevel().getGameTime());
             ItemStack copy = current.isEmpty() ? ItemStack.EMPTY : current.copyWithCount(1);
             if (!ItemStack.matches(snapshots.getItem(i), copy)) snapshots.setItem(i, copy);
         }
@@ -188,9 +194,40 @@ public final class FilterMenu extends AbstractContainerMenu {
     @Override public void removed(Player player) {
         if (player != owner || closed) return;
         closed = true;
+        if (prefixDisplay != null) prefixDisplay.clear();
         resetQuickCraft();
         // Vanilla returns only the real carried stack. Never clear/drop snapshots.
         super.removed(player);
+    }
+
+    /** One menu's render-only copy; provider changes are sampled each ten-tick cycle. */
+    static final class PrefixDisplayCache {
+        private final Supplier<ItemStack> display;
+        private String prefix;
+        private long bucket;
+        private long lastTick;
+        private ItemStack cached = ItemStack.EMPTY;
+
+        PrefixDisplayCache(Supplier<ItemStack> display) {
+            this.display = Objects.requireNonNull(display);
+        }
+
+        ItemStack snapshot(String prefix, long gameTime) {
+            long currentBucket = Math.floorDiv(gameTime, 10);
+            if (!prefix.equals(this.prefix) || bucket != currentBucket || gameTime < lastTick) {
+                ItemStack resolved = prefix.isEmpty() ? ItemStack.EMPTY : display.get();
+                cached = resolved.isEmpty() ? ItemStack.EMPTY : resolved.copyWithCount(1);
+                this.prefix = prefix;
+                bucket = currentBucket;
+            }
+            lastTick = gameTime;
+            return cached.copy();
+        }
+
+        void clear() {
+            prefix = null;
+            cached = ItemStack.EMPTY;
+        }
     }
 
     private static final class GhostSlot extends Slot {

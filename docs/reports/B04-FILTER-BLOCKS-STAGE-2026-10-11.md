@@ -41,7 +41,9 @@ Actual unchanged coordinated main ran the same21existing extender, sensor, porta
 
 The earlier complete main929-case attempt remained INVALID after1800seconds, so there is no valid complete native baseline for this stage. Do not substitute old882-case results or assume unobserved baseline failures equal zero.
 
-### Candidate execution
+### Initial candidate execution
+
+The evidence in this subsection binds the initial published head `ddba0f106ded484633fbb39eb46b5fe439c401a1`; the later review repair and its separate validation are recorded below.
 
 Fresh Java tests passed: **4,208**, with no failures, errors or skips: core1,999, NeoForge1,878, localization3 and migration328. The initial `test build --rerun-tasks` observation expired at1,800seconds after the first2,330tests completed; it remains INVALID. Java/build has no project30-minute gate. The same-source continuation used3,600seconds and reused the completed modules, then completed all1,878NeoForge tests. Its885fresh XML files are preserved. The continuation’s build failed at the stale translation-accounting verifier, after tests passed.
 
@@ -71,6 +73,16 @@ This proves an unrecoverable execution chain, not a normal1,800second timeout, O
 -45natural-tick unavailable-chunk windows isolate held facade queries using FULL-but-non-block-ticking tickets. Existing normally ticking attachment signal refresh is unchanged; whole-host no-force-load parity is not claimed.
 -Manual visual inspection is user-waived. Resource and automated face-mapping validation are still required and cannot be called client screenshot acceptance.
 -Unsupported mod OreDictionary/commonTag aliases, ambiguous legacy carriers and unrepresented ambient/plasma bindings remain bounded gaps in D172.
+
+### PR386 review repair: prefix display cadence
+
+The independent Codex review of the initial published head identified one P2: every prefix-menu broadcast rebuilt the material/provider/transport candidate lists even though the representative changes only every ten ticks ([review](https://github.com/gt6-modern/gt6-modern/pull/386#discussion_r4242773949)). `FilterMenu` now owns one private copied display snapshot keyed by prefix and ten-tick bucket. Prefix selection/clearing and any time rewind invalidate it immediately. A fixed supplier is created once per server prefix menu. Cache hits still return copies and run normal ghost reconciliation, full-state broadcasts and DataSlot synchronization; the 54-slot menu path is unchanged. Closing releases the cached snapshot. Provider/tag changes are sampled at the next bucket, at most nine subsequent ticks later, while transport matching remains live. No global tag cache or new UI framework was introduced.
+
+Post-repair candidate r10 passed all **90 focused platform tests**, including three new tests for exact resolution counts, actual representative rotation, prefix switching/clearing, same-bucket/backward/negative time, private copy ownership, provider refresh and real off-world menu reconciliation. All **six original menu native cases passed again** with exact metadata and official lime markers; forceload cleanup, normal stop and process exit0 were verified in the same session. These are targeted development checks with the previously documented180second startup watchdog, not another formal full capture.
+
+Normal `build` then passed in 867.3 seconds with the unchanged3,600second observation and no skipped test tasks. All **1,881 NeoForge tests** were freshly executed after the repair; the unchanged core1,999/localization3/migration328 results reused their prior fresh XML byte-for-byte. The combined current-source total is **4,211 tests**, zero failures/errors/skips, with 396 newly written NeoForge XML and 489 reused unchanged XML. The original4,208-test execution history remains intact. Data generation is unaffected by this menu-only repair; the prior two actual runs remain bound to unchanged generated resources.
+
+The rebuilt runtime/source artifacts match **94 actual entries**, including the additional menu cache class. gt6modern-neoforge-0.0.1-dev.jar: 38,883,619 bytes, SHA256 `8084220dce87861aa1ab54e39479cf17cf17f3cbacd917c461454b29bd8b97db`; gt6modern-neoforge-0.0.1-dev-sources.jar: 33,916,490 bytes, SHA256 `2673d1359f9a226ef6dcf50a5440302ea880b3c26cc951dba3d066ccd9068369`. The earlier JAR hashes above remain historical evidence. The single954-ID formal capture remains INVALID, and official full-baseline comparison remains BLOCKED; this repair does not turn either result green.
 
 ## Package status
 

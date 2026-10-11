@@ -3,6 +3,10 @@ package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.atomic.AtomicReference;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -12,6 +16,9 @@ import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.filter.FilterProfile;
 import org.gt6modern.neoforge.registration.Gt6Menus;
 import org.junit.jupiter.api.Test;
@@ -109,5 +116,119 @@ class FilterMenuTest {
         assertTrue(client.quickMoveStack(null, Integer.MAX_VALUE).isEmpty());
         assertFalse(client.isGhostSlot(-1));
         assertFalse(client.isGhostSlot(54));
+    }
+
+    @Test
+    void prefixDisplayResolvesOncePerTenTickBucketAndOnTimeRewind() {
+        AtomicLong clock = new AtomicLong();
+        AtomicInteger resolutions = new AtomicInteger();
+        var cache = new FilterMenu.PrefixDisplayCache(() -> {
+            resolutions.incrementAndGet();
+            return FilterPrefixResolver.representative("plate_curved", clock.get());
+        });
+        ItemStack first = cache.snapshot("plate_curved", 0);
+        assertFalse(first.isEmpty());
+        for (long tick = 0; tick < 10; tick++) {
+            clock.set(tick);
+            assertTrue(ItemStack.matches(first, cache.snapshot("plate_curved", tick)));
+            assertTrue(ItemStack.matches(first, cache.snapshot("plate_curved", tick)));
+        }
+        assertEquals(1, resolutions.get(), "tick and full-state broadcasts share one resolution");
+        clock.set(10);
+        ItemStack second = cache.snapshot("plate_curved", clock.get());
+        assertEquals(2, resolutions.get());
+        assertFalse(ItemStack.isSameItemSameComponents(first, second), "next source representative");
+        clock.set(19);
+        assertTrue(ItemStack.matches(second, cache.snapshot("plate_curved", clock.get())));
+        assertEquals(2, resolutions.get());
+        clock.set(15);
+        cache.snapshot("plate_curved", clock.get());
+        assertEquals(3, resolutions.get(), "same-bucket rewind invalidates");
+        cache.snapshot("plate_curved", clock.get());
+        assertEquals(3, resolutions.get(), "same tick is not a rewind");
+        clock.set(5);
+        assertTrue(ItemStack.matches(first, cache.snapshot("plate_curved", clock.get())));
+        assertEquals(4, resolutions.get(), "earlier bucket invalidates");
+        clock.set(-1);
+        cache.snapshot("plate_curved", clock.get());
+        assertEquals(5, resolutions.get(), "negative time uses floor division");
+        clock.set(0);
+        cache.snapshot("plate_curved", clock.get());
+        assertEquals(6, resolutions.get(), "forward bucket after negative time invalidates");
+    }
+
+    @Test
+    void prefixCacheCopiesPrivatelyAndRefreshesChangedProvidersAtNextBucket() {
+        AtomicInteger resolutions = new AtomicInteger();
+        ItemStack original = new ItemStack(Items.STICK, 17);
+        original.set(DataComponents.CUSTOM_NAME, Component.literal("provider"));
+        AtomicReference<ItemStack> provider = new AtomicReference<>(original);
+        var cache = new FilterMenu.PrefixDisplayCache(() -> {
+            resolutions.incrementAndGet();
+            return provider.get();
+        });
+        ItemStack first = cache.snapshot("ingot", 3);
+        assertEquals(1, first.getCount());
+        assertEquals(17, original.getCount());
+        first.set(DataComponents.CUSTOM_NAME, Component.literal("mutated display"));
+        original.set(DataComponents.CUSTOM_NAME, Component.literal("mutated provider"));
+        assertEquals(Component.literal("provider"), cache.snapshot("ingot", 3).get(DataComponents.CUSTOM_NAME));
+        assertEquals(1, resolutions.get());
+
+        // A tag/provider change within the bucket cannot create a permanent stale list.
+        provider.set(new ItemStack(Items.STONE, 23));
+        assertTrue(cache.snapshot("ingot", 9).is(Items.STICK));
+        assertEquals(1, resolutions.get());
+        assertTrue(cache.snapshot("ingot", 10).is(Items.STONE));
+        assertEquals(2, resolutions.get());
+        cache.snapshot("plate", 10);
+        assertEquals(3, resolutions.get(), "new prefix is immediate");
+        assertTrue(cache.snapshot("", 10).isEmpty());
+        assertEquals(3, resolutions.get(), "clearing does not resolve any provider");
+        cache.snapshot("plate", 10);
+        assertEquals(4, resolutions.get());
+        provider.set(ItemStack.EMPTY);
+        assertTrue(cache.snapshot("bottle", 10).isEmpty());
+        assertTrue(cache.snapshot("bottle", 11).isEmpty());
+        assertEquals(5, resolutions.get(), "empty representative is also cached");
+        cache.clear();
+        provider.set(new ItemStack(Items.DIRT));
+        assertTrue(cache.snapshot("bottle", 11).is(Items.DIRT));
+        assertEquals(6, resolutions.get(), "discarding releases the previous cached state");
+    }
+
+    @Test
+    void serverPrefixMenuReconcilesCopiesAndPrefixChangesWithinOneBucket() {
+        var entry = MachineCatalog.loadDefault().getByLegacyId(FilterProfile.PREFIX.legacyId()).getFirst();
+        var host = new MachineBlockEntity(BlockEntityType.FURNACE, BlockPos.ZERO,
+            Blocks.FURNACE.defaultBlockState(), entry);
+        var runtime = new FilterRuntime(host, entry, () -> true);
+        assertTrue(runtime.selectPrefix(new ItemStack(Items.IRON_INGOT)));
+        FilterMenu menu = new FilterMenu(11, new Inventory(null), runtime);
+        ItemStack original = menu.getSlot(0).getItem().copy();
+        assertFalse(original.isEmpty());
+        assertEquals("ingot", displayPrefix(original));
+        menu.getSlot(0).getItem().setCount(42);
+        menu.getSlot(0).getItem().set(DataComponents.CUSTOM_NAME, Component.literal("mutated ghost"));
+        menu.broadcastChanges();
+        assertTrue(ItemStack.matches(original, menu.getSlot(0).getItem()));
+        menu.getSlot(0).set(new ItemStack(Items.DIAMOND));
+        menu.broadcastFullState();
+        assertTrue(ItemStack.matches(original, menu.getSlot(0).getItem()));
+
+        assertTrue(runtime.selectPrefix(new ItemStack(Items.DIAMOND)));
+        menu.broadcastChanges();
+        assertEquals("gem", displayPrefix(menu.getSlot(0).getItem()));
+        assertTrue(runtime.clearRule(0));
+        menu.broadcastFullState();
+        assertTrue(menu.getSlot(0).getItem().isEmpty());
+        assertTrue(runtime.selectPrefix(new ItemStack(Items.IRON_INGOT)));
+        menu.broadcastChanges();
+        assertTrue(ItemStack.matches(original, menu.getSlot(0).getItem()));
+    }
+
+    private static String displayPrefix(ItemStack stack) {
+        return stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+            .copyTag().getCompound(FilterMenu.DISPLAY_TAG).getString("prefix");
     }
 }
