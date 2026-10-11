@@ -1,0 +1,46 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "Y": {
+      "ingredient": {
+        "item": "gt6modern:transport/item_pipe/25102"
+      }
+    },
+    "Z": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_1023"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    " hY",
+    "ZMZ",
+    "Yw "
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/30256"
+  },
+  "source": {
+    "legacyLines": "1963",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1963#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

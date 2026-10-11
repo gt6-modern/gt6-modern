@@ -491,3 +491,17 @@ See the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). Othe
 - Relative [stage report](reports/B04-PORTAL-CROSS-WORLD-STAGE-2026-10-11.md).
 
 Validation: fresh full `test build` passed 4,047 Java tests (no failures/errors/skips); Python gate tests passed 53. The final original-configuration fresh-world native capture completed 896 cases: 892 PASS and the same four REQUIRED prerequisite failures as the real 882/878/4 main baseline; official compare exited 0 with 14 added passing portal cases and no new/missing/changed failures. Native capture exit 1 is retained because those four failures are real. The first complete 896/888/8 capture and its compare exit 1, followed by the four unchanged old unload cases passing in isolation, remain retained evidence; see the stage report for the full sequence.
+
+## B04 Filter block stage30256–30259 (2026-10-11)
+
+| Surface | Candidate behavior | Evidence boundary |
+| --- | --- | --- |
+| Four real profiles | item-only, fluid-only, both, prefix-item plus unrestricted own fluid predicate | Exact four registrations; excludes every other STORAGE_ITEM |
+| Matching | copied ghosts, exact/metadata/wildcard carriers, whitelist/blacklist, real contained-fluid/ambient phase and prefix selection | D172 finite reviewed providers; unsupported aliases are pending |
+| Transport |36direction pairs, null-side semantics, primary bypass, current ordinary chest/drum/pipe endpoints, covers and no-chain rejection | Dedicated facade/current-loaded checks; no target cache or forced ticket |
+| Menu/tools | actual all-face opening, authoritative phantom handling for every click type, source tool work and two actor snapshots | In-process actors/ordinary packet handler, not external network clients |
+| Persistence | staged schema1 world save, drop/place configuration, fresh/reset recipes, stale facade rejection and chunk reconstruction | Same-JVM reconstruction, independent restart not claimed |
+| Acquisition |15source recipes, blank/item/fluid covers, actual electrum medium item/galvanized medium fluid pipes, actual Welder/Bath products | Materials, energy and usable tools are supplied fixture inputs; no B02 cylinder manufacturing claim |
+| Presentation | pinned GUI art; world-only dynamic primary/secondary face model with source tint/overlays/reload cache | Automatic resources/face tests required; manual visual user-waived |
+
+Status: fresh4,208Java tests passed across the initial/continued same-source runs; final build,53Python QA tests, second datagen (47,504resources plus37cache entries unchanged), and93JAR entry checks passed. Main relevant baseline21/21 and candidate21/21 passed. New native coverage is25PASS as23+1+1split evidence, with all earlier failures/INVALIDs retained. The single original1,800second/default60second full attempt discovered954IDs but lost its execution session without official XML/COMPLETE/summary or verified termination, so it isINVALID; no automatic second full run. The earlier actual main929baseline is alsoINVALID: official comparison isBLOCKED, with no no-regression claim. Full B04 acceptance and independent review remain open. See the [stage report](reports/B04-FILTER-BLOCKS-STAGE-2026-10-11.md) for exact boundaries and recovery evidence.

@@ -40,6 +40,7 @@ public final class StarterTranslations {
         addFluidContainerTranslations(translations, locale);
         addFluidPipelineSegmentTranslations(translations, locale);
         addMassStorageToolTranslations(translations, locale);
+        addFilterTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
         translations.put("gui.gt6modern.sensor.averaging", locale.equals(ZH_CN)
@@ -113,6 +114,79 @@ public final class StarterTranslations {
         translations.put("item.gt6modern.dungeon_key_tin", locale.equals(ZH_CN)
             ? "锡钥匙" : "Tin Key");
         return Collections.unmodifiableMap(translations);
+    }
+
+    private static void addFilterTranslations(Map<String, String> translations, String locale) {
+        translations.put("gui.gt6modern.filter.title", locale.equals(ZH_CN)
+            ? "过滤器" : "Filter");
+        translations.put("gui.gt6modern.filter.prefix_title", locale.equals(ZH_CN)
+            ? "前缀过滤器" : "Prefix Filter");
+        translations.put("gui.gt6modern.filter.allow_short", locale.equals(ZH_CN)
+            ? "放行" : "Allow");
+        translations.put("gui.gt6modern.filter.block_short", locale.equals(ZH_CN)
+            ? "拦截" : "Block");
+        translations.put("gui.gt6modern.filter.whitelist", locale.equals(ZH_CN)
+            ? "白名单过滤" : "Whitelist filter");
+        translations.put("gui.gt6modern.filter.blacklist", locale.equals(ZH_CN)
+            ? "黑名单过滤" : "Blacklist filter");
+        translations.put("gui.gt6modern.filter.facings", locale.equals(ZH_CN)
+            ? "主面：%1$s；副面：%2$s" : "Primary: %1$s; secondary: %2$s");
+        translations.put("gui.gt6modern.filter.direction.down", locale.equals(ZH_CN)
+            ? "下" : "Down");
+        translations.put("gui.gt6modern.filter.direction.up", locale.equals(ZH_CN)
+            ? "上" : "Up");
+        translations.put("gui.gt6modern.filter.direction.north", locale.equals(ZH_CN)
+            ? "北" : "North");
+        translations.put("gui.gt6modern.filter.direction.south", locale.equals(ZH_CN)
+            ? "南" : "South");
+        translations.put("gui.gt6modern.filter.direction.west", locale.equals(ZH_CN)
+            ? "西" : "West");
+        translations.put("gui.gt6modern.filter.direction.east", locale.equals(ZH_CN)
+            ? "东" : "East");
+        translations.put("gui.gt6modern.filter.profile.items", locale.equals(ZH_CN)
+            ? "过滤物品；主面绕过本过滤规则" : "Filters items; the primary side bypasses these rules");
+        translations.put("gui.gt6modern.filter.profile.fluids", locale.equals(ZH_CN)
+            ? "过滤流体；主面绕过本过滤规则" : "Filters fluids; the primary side bypasses these rules");
+        translations.put("gui.gt6modern.filter.profile.both", locale.equals(ZH_CN)
+            ? "过滤物品与流体；主面绕过本过滤规则" : "Filters items and fluids; the primary side bypasses these rules");
+        translations.put("gui.gt6modern.filter.profile.prefix", locale.equals(ZH_CN)
+            ? "按前缀过滤物品；流体不受本过滤器限制" : "Filters item prefixes; fluids pass this filter");
+        translations.put("gui.gt6modern.filter.prefix", locale.equals(ZH_CN)
+            ? "已选前缀：%1$s" : "Selected prefix: %1$s");
+        translations.put("gui.gt6modern.filter.prefix_unset", locale.equals(ZH_CN)
+            ? "未选择前缀：拦截所有物品" : "No prefix selected: all items are blocked");
+        translations.put("gui.gt6modern.filter.prefix_hint", locale.equals(ZH_CN)
+            ? "手持物品点击可选择或轮换其可用前缀；空手点击清除" : "Click with a held item to select or cycle its eligible prefixes; click empty-handed to clear");
+        translations.put("gui.gt6modern.filter.ghost_hint", locale.equals(ZH_CN)
+            ? "手持物品点击复制一个样本；空手左键清除，空手右键转换或放宽规则" : "Click with a held item to copy one sample; empty left-click clears, empty right-click converts or relaxes the rule");
+        translations.put("gui.gt6modern.filter.shift_hint", locale.equals(ZH_CN)
+            ? "Shift 点击背包物品，将首个未设定规则复制到空槽；不消耗物品" : "Shift-click an inventory item to copy the first missing rule into an empty slot; no items are consumed");
+        translations.put("gui.gt6modern.filter.rule.empty", locale.equals(ZH_CN)
+            ? "空过滤样本" : "Empty filter sample");
+        translations.put("gui.gt6modern.filter.rule.exact", locale.equals(ZH_CN)
+            ? "匹配物品身份、元数据及已配置的附加数据" : "Matches item identity, metadata and configured extra data");
+        translations.put("gui.gt6modern.filter.rule.relaxed", locale.equals(ZH_CN)
+            ? "匹配物品身份与元数据；忽略附加数据" : "Matches item identity and metadata; ignores extra data");
+        translations.put("gui.gt6modern.filter.rule.wildcard", locale.equals(ZH_CN)
+            ? "匹配原版物品族；忽略元数据与附加数据" : "Matches the legacy item family; ignores metadata and extra data");
+        translations.put("gui.gt6modern.filter.rule.fluid", locale.equals(ZH_CN)
+            ? "匹配此流体身份" : "Matches this fluid identity");
+        translations.put("gui.gt6modern.filter.rule.prefix", locale.equals(ZH_CN)
+            ? "匹配已选物品前缀" : "Matches the selected item prefix");
+        translations.put("tooltip.gt6modern.filter.open", locale.equals(ZH_CN)
+            ? "右键任意侧面配置过滤样本" : "Right-click any side to configure filter samples");
+        translations.put("tooltip.gt6modern.filter.screwdriver", locale.equals(ZH_CN)
+            ? "螺丝刀：切换白名单／黑名单" : "Screwdriver: toggle whitelist / blacklist");
+        translations.put("tooltip.gt6modern.filter.soft_hammer", locale.equals(ZH_CN)
+            ? "软锤：清除规则并恢复白名单" : "Soft hammer: clear rules and reset to whitelist");
+        translations.put("tooltip.gt6modern.filter.wrench", locale.equals(ZH_CN)
+            ? "扳手：设置主面朝向" : "Wrench: set primary facing");
+        translations.put("tooltip.gt6modern.filter.monkey_wrench", locale.equals(ZH_CN)
+            ? "活动扳手：设置副面朝向" : "Monkey wrench: set secondary facing");
+        translations.put("tooltip.gt6modern.filter.magnifying_glass", locale.equals(ZH_CN)
+            ? "放大镜：查看模式与朝向" : "Magnifying glass: report mode and facings");
+        translations.put("message.gt6modern.filter.cleared", locale.equals(ZH_CN)
+            ? "已清空过滤器" : "Cleared the filter");
     }
 
     private static void addMassStorageToolTranslations(Map<String, String> translations, String locale) {
