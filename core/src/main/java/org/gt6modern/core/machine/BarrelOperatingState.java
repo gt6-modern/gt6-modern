@@ -35,6 +35,8 @@ public final class BarrelOperatingState {
     public void resetProgress() { sealedTicks = 0; maximumTicks = 0; selected = null; completedLastTick = false; }
     /** Completion can consume the input even when the source ratio rounds its output down to zero. */
     public boolean completedLastTick() { return completedLastTick; }
+    public long sealedTicks() { return sealedTicks; }
+    public long maximumTicks() { return maximumTicks; }
     public boolean sealed() { return (mode & 2) != 0; }
     public boolean automaticOutput() { return (mode & 1) != 0; }
     public Optional<FluidVolume> tick(FluidProcessingRecipe recipe, FluidVolume contents,

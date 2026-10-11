@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
@@ -15,6 +19,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -23,8 +29,11 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
 import org.gt6modern.core.machine.sensor.SensorMode;
 import org.gt6modern.core.machine.sensor.SensorState;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.neoforge.machine.MachineBlock;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
 /**
@@ -44,6 +53,9 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 public final class SensorRedstoneNeighbourGameTests {
     private static final String TEMPLATE =
         "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+
+    private static final MaterialId STEEL = MaterialId.gt6Modern("steel");
+    private static final MaterialId SPRUCE = MaterialId.gt6Modern("spruce");
 
     private static final BlockPos SENSOR = new BlockPos(3, 2, 3);
     /** Connection side of the sensor ({@code FACING}); the sensor samples this neighbour. */
@@ -86,11 +98,26 @@ public final class SensorRedstoneNeighbourGameTests {
                     "an EQUAL sensor on an empty container did not light the adjacent lamp, saw signal "
                         + emitted + " and lit=" + lampLit(helper));
             })
-            .thenExecute(() -> helper.useBlock(SENSOR, helper.makeMockPlayer(GameType.SURVIVAL)))
+            .thenExecute(() -> {
+                ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                try {
+                    player.setGameMode(GameType.SURVIVAL);
+                    player.setPos(helper.absolutePos(SENSOR).getX() + 2.0,
+                        helper.absolutePos(SENSOR).getY(),
+                        helper.absolutePos(SENSOR).getZ());
+                    ItemStack screwdriver = tool("screwdriver", 5000L);
+                    interactCenter(helper, player, screwdriver, Direction.SOUTH);
+                    if (damageOf(screwdriver) != 5100L) throw new GameTestAssertException(
+                        "one successful screwdriver action must add 100 wear, saw " + damageOf(screwdriver));
+                } finally {
+                    helper.getLevel().getServer().getPlayerList().remove(player);
+                    player.discard();
+                }
+            })
             .thenIdle(6)
             .thenExecute(() -> {
                 if (state.mode() != SensorMode.SMALLER) throw new GameTestAssertException(
-                    "empty-hand cycling did not advance EQUAL to SMALLER, saw " + state.mode());
+                    "screwdriver cycling did not advance EQUAL to SMALLER, saw " + state.mode());
                 int emitted = helper.getLevel().getSignal(helper.absolutePos(SENSOR), Direction.EAST);
                 if (emitted != 0) throw new GameTestAssertException(
                     "sensor kept emitting after the mode cycle dropped its level, saw " + emitted);
@@ -117,6 +144,32 @@ public final class SensorRedstoneNeighbourGameTests {
         return state;
     }
 
+    private static ItemStack tool(String form, long damage) {
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.get(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "standalone_tool_" + form)));
+        ToolItemStateAdapter.write(stack, new ToolItemState(
+            1, STEEL, SPRUCE, 100000L, damage, 0L, 0L, 0L, "default"));
+        return stack;
+    }
+
+    private static long damageOf(ItemStack stack) {
+        Optional<ToolItemState> state = ToolItemStateAdapter.read(stack);
+        if (state.isEmpty()) throw new GameTestAssertException("tool stack carries no tool state");
+        return state.get().damage();
+    }
+
+    private static void interactCenter(GameTestHelper helper, ServerPlayer player, ItemStack stack,
+        Direction side) {
+        BlockPos abs = helper.absolutePos(SENSOR);
+        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        player.gameMode.useItemOn(player, helper.getLevel(), stack, InteractionHand.MAIN_HAND,
+            new BlockHitResult(
+                new Vec3(abs.getX() + 0.5 + side.getStepX() * 0.5,
+                    abs.getY() + 0.5 + side.getStepY() * 0.5,
+                    abs.getZ() + 0.5 + side.getStepZ() * 0.5),
+                side, abs, false));
+    }
+
     private static void addOneItem(GameTestHelper helper) {
         Container container = (Container) helper.getBlockEntity(CONTAINER);
         container.setItem(0, new ItemStack(Items.STONE));
@@ -128,7 +181,7 @@ public final class SensorRedstoneNeighbourGameTests {
     }
 
     private static MachineBlock sensorBlock() {
-        MachineCatalogEntry entry = MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR).stream()
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(31004).stream()
             .findFirst().orElseThrow();
         Block block = Gt6Blocks.machineBlocks()
             .get(ResourceLocation.fromNamespaceAndPath(entry.id().namespace(), entry.id().path()))

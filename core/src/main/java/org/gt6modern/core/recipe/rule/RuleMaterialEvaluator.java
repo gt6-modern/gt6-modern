@@ -139,6 +139,19 @@ final class RuleMaterialEvaluator {
             throw new FixedMaterialAmountUnavailableException("No positive fixed material amount for form: " + path);
         return new MaterialAmount(amount.longValue());
     }
+
+    static MaterialAmount formWeight(String expression, String path) {
+        if (expression == null || expression.isBlank())
+            throw new IllegalArgumentException("Unknown weight for form: " + path);
+        Number weight = RuleMaterialExpressions.number(expression, token -> {
+            Number unit = unitConstant(token);
+            if (unit == null) throw new IllegalArgumentException("Unknown weight constant: " + token);
+            return unit;
+        });
+        if (!(weight instanceof Long) || weight.longValue() < 0)
+            throw new IllegalArgumentException("Unknown weight for form: " + path);
+        return new MaterialAmount(weight.longValue());
+    }
     RuleMaterialProfile virtualProfile(MaterialId id) {
         State state = virtualById.get(id);
         if (state == null) return null;

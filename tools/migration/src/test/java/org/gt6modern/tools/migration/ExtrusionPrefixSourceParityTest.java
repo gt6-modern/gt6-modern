@@ -189,6 +189,20 @@ class ExtrusionPrefixSourceParityTest {
             return Optional.of(item("minecraft:glass_pane", count));
         var wire = TRANSPORT.find(TransportKind.ELECTRIC_WIRE, material, path);
         if (wire.isPresent()) return Optional.of(item(wire.orElseThrow().id().toString(), count));
+        String pipeVariant = switch (path) {
+            case "pipe_tiny" -> "tiny";
+            case "pipe_small" -> "small";
+            case "pipe_medium" -> "medium";
+            case "pipe_large" -> "large";
+            case "pipe_huge" -> "huge";
+            case "pipe_quadruple" -> "quadruple";
+            case "pipe_nonuple" -> "nonuple";
+            default -> null;
+        };
+        if (pipeVariant != null) {
+            var pipe = TRANSPORT.find(TransportKind.FLUID_PIPE, material, pipeVariant);
+            if (pipe.isPresent()) return Optional.of(item(pipe.orElseThrow().id().toString(), count));
+        }
         if (!CONTENT.supports(material, path)) return Optional.empty();
         var components = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
         return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + path), count,

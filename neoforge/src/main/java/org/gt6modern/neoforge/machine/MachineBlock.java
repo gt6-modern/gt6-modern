@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import java.util.Objects;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -20,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
@@ -41,6 +45,14 @@ public class MachineBlock extends BaseEntityBlock {
         EnumProperty.create("machine_state", MachineVisualState.class);
     private final NamespacedId machineId;
     private final MachineCatalogEntry entry;
+
+    @Override
+    public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (entry != null && entry.legacyClass().equals("MultiTileEntityLuminometer")) {
+            return 0;
+        }
+        return super.getLightBlock(state, level, pos);
+    }
 
     /**
      * Properties-only constructor used by {@link #CODEC} (de)serialization. Codec-created
@@ -97,6 +109,31 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+        net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.isClientSide || entry == null || !CatalogMassStorageRuntime.handles(entry)) {
+            return;
+        }
+        if (!(level.getBlockEntity(pos) instanceof MachineBlockEntity machine)
+            || machine.massStorage() == null || machine.massStorageRemoval() == null
+            || machine.massStorageRemoval().removed()) {
+            return;
+        }
+        ItemStack placed = stack;
+        if (placed.isEmpty() || placed.getItem() != asItem()) {
+            return;
+        }
+        try {
+            MassStoragePortable.read(placed, asItem(), entry, level.registryAccess())
+                .ifPresent(portable -> machine.massStorage().load(portable, level.registryAccess()));
+        } catch (IllegalArgumentException ignored) {
+            // Preflight is the actual placement refusal; a direct invalid setPlacedBy must not
+            // overwrite live state.
+        }
+    }
+
+    @Override
     protected void createBlockStateDefinition(
         StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder
     ) {
@@ -109,6 +146,29 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     @Override
+    protected java.util.List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+        if (entry != null && entry.legacyId() == 32710) {
+            return java.util.List.of();
+        }
+        java.util.List<ItemStack> loot = super.getDrops(state, builder);
+        if (entry == null || !CatalogMassStorageRuntime.handles(entry)) {
+            return loot;
+        }
+        MachineBlockEntity machine = builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity be
+            ? be : null;
+        if (machine == null || machine.massStorageRemoval() == null) {
+            return loot;
+        }
+        var serverLevel = builder.getLevel();
+        var portable = machine.massStorageRemoval()
+            .previewPortableState(serverLevel.registryAccess(), machine.massStorageExplosionContext());
+        if (portable == null) {
+            return loot;
+        }
+        return MassStoragePortable.decorateDrops(loot, asItem(), entry, portable);
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
@@ -118,6 +178,27 @@ public class MachineBlock extends BaseEntityBlock {
             SideAttachmentInteractions.useWithoutItem(level, pos, player, hitResult);
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
+        }
+        InteractionResult massStorageResult =
+            MassStorageInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        if (massStorageResult != InteractionResult.PASS) {
+            return massStorageResult;
+        }
+
+        InteractionResult drawerLockerResult =
+            DrawerLockerInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        if (drawerLockerResult != InteractionResult.PASS) {
+            return drawerLockerResult;
+        }
+        if (isChest()) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.canOpenChest(player)) {
+                var provider = machine.chestMenuProvider();
+                if (provider != null) {
+                    player.openMenu(provider);
+                }
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (isSurvivalSteam()) {
             if (!level.isClientSide && player.mayBuild() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
@@ -141,11 +222,10 @@ public class MachineBlock extends BaseEntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (isSensor()) {
-            if (!level.isClientSide && player.mayBuild()
-                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-                machine.cycleSensorModeByPlayer();
+            if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+                return SensorPanelInteractions.useWithoutItem(level, pos, player, hitResult, machine);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.PASS;
         }
         if (!isElectricSolarPanel()) return InteractionResult.PASS;
         return useSolarPanelWithoutItem(level.isClientSide, pos, PacketDistributor::sendToServer);
@@ -157,10 +237,9 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.core.Direction direction) {
         // P12-E02 S2: a redstone emitter cover reports through the host exactly like the
         // transport hosts do; without an emitter the attachment value is zero.
-        if (level instanceof Level actualLevel
-            && actualLevel.getBlockEntity(pos) instanceof MachineBlockEntity machine
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
-            int coverSignal = SideAttachmentInteractions.weakSignal(actualLevel, pos, direction);
+            int coverSignal = SideAttachmentInteractions.weakSignal(level, pos, direction);
             if (coverSignal > 0) return coverSignal;
         }
         // P12-E08 S3b: legacy isProvidingWeakPower(OPOS[side]) → mRedstone[side];
@@ -175,9 +254,37 @@ public class MachineBlock extends BaseEntityBlock {
          * the connection side (here: the block facing), and nothing otherwise.
          */
         if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
-            return machine.sensorRedstoneOn(direction);
+            // P12-E08 S2 fix: vanilla SignalGetter queries getSignal(side, direction) with
+            // `direction` pointing from the querying neighbour toward this source block;
+            // MachineBlockEntity.sensorRedstoneOn takes the physical emitted face (the
+            // side the wire attaches to), which is the opposite of the query direction.
+            return machine.sensorRedstoneOn(direction.getOpposite());
         }
         return super.getSignal(state, level, pos, direction);
+    }
+
+    /**
+     * B04: wraps super in a per-BE transient explosion-context scope with saved previous value
+     * and guaranteed restore. Radius absence distinguishes DESTROY from DESTROY_WITH_DECAY; both
+     * are wrapped because the context only gates the mass-storage preview path.
+     */
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+        net.minecraft.world.level.Explosion explosion,
+        java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
+        MachineBlockEntity machine = level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be : null;
+        if (explosion.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK
+            || machine == null || machine.massStorageRemoval() == null) {
+            super.onExplosionHit(state, level, pos, explosion, dropConsumer);
+            return;
+        }
+        boolean previous = machine.massStorageExplosionContext();
+        machine.setMassStorageExplosionContext(true);
+        try {
+            super.onExplosionHit(state, level, pos, explosion, dropConsumer);
+        } finally {
+            machine.setMassStorageExplosionContext(previous);
+        }
     }
 
     /**
@@ -187,11 +294,23 @@ public class MachineBlock extends BaseEntityBlock {
      */
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return isPortal() || super.hasAnalogOutputSignal(state);
+        return isPortal() || isChest() || isDrawer() || isLocker() || super.hasAnalogOutputSignal(state);
     }
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (isChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.chest() != null) {
+            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.chest());
+        }
+        if (isDrawer() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.drawer() != null) {
+            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.drawer());
+        }
+        if (isLocker() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.locker() != null) {
+            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.locker());
+        }
         if (isPortal() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.portal() != null) {
             return machine.portal().comparatorOutput();
@@ -203,10 +322,9 @@ public class MachineBlock extends BaseEntityBlock {
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
         // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
-        if (level instanceof Level actualLevel
-            && actualLevel.getBlockEntity(pos) instanceof MachineBlockEntity machine
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
-            int coverSignal = SideAttachmentInteractions.strongSignal(actualLevel, pos, direction);
+            int coverSignal = SideAttachmentInteractions.strongSignal(level, pos, direction);
             if (coverSignal > 0) return coverSignal;
         }
         return super.getDirectSignal(state, level, pos, direction);
@@ -235,6 +353,31 @@ public class MachineBlock extends BaseEntityBlock {
             SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
+        }
+        net.minecraft.world.ItemInteractionResult massStorageResult = MassStorageToolInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (massStorageResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            return massStorageResult;
+        }
+
+        // B04: mass storage basic click owns item interaction before the sensor panel.
+        net.minecraft.world.ItemInteractionResult massStorageItemResult =
+            MassStorageInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (massStorageItemResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            return massStorageItemResult;
+        }
+
+        // B04: the sensor panel owns tool clicks (screwdriver/wrench/monkeywrench/softhammer).
+        if (isSensor() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            net.minecraft.world.ItemInteractionResult sensorResult =
+                SensorPanelInteractions.useItemOn(stack, level, pos, player, hit, machine);
+            if (sensorResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+                return sensorResult;
+            }
+        }
+        net.minecraft.world.ItemInteractionResult drawerLockerResult =
+            DrawerLockerInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        if (drawerLockerResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
+            return drawerLockerResult;
         }
         // P12-E08 S3: legacy onBlockActivated2 — any diamond activates the portal.
         if (isPortal() && !stack.isEmpty() && stack.is(net.minecraft.world.item.Items.DIAMOND)) {
@@ -304,6 +447,11 @@ public class MachineBlock extends BaseEntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
             && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
+        if (!level.isClientSide
+            && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.massStorageRemoval() != null) {
+            machine.massStorageRemoval().takeDropsForRemoval(level.registryAccess(), true);
+        }
         super.onBlockExploded(state, level, pos, explosion);
     }
 
@@ -311,7 +459,34 @@ public class MachineBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide
             && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            // B04: consume the one-instance removal owner before any cover cleanup so cached
+            // handlers are disabled before dropCovers callbacks run.
+            if (machine.massStorageRemoval() != null) {
+                for (ItemStack stack : machine.massStorageRemoval().takeDropsForRemoval(
+                        level.registryAccess(), false, (item, count) -> {
+                            // Saturation (false) is final source handling; ignore the deposit result.
+                            org.gt6modern.neoforge.machine.EnderGarbageItemPool
+                                .get((net.minecraft.server.level.ServerLevel) level).deposit(item, count);
+                        })) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
+            if (machine.chest() != null) {
+                for (ItemStack stack : machine.chest().takeContentsForRemoval()) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
+            if (machine.drawer() != null) {
+                for (ItemStack stack : machine.drawer().takeContentsForRemoval()) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
+            if (machine.locker() != null) {
+                for (ItemStack stack : machine.locker().takeContentsForRemoval()) {
+                    Block.popResource(level, pos, stack);
+                }
+            }
             if (machine.survivalSteam() != null && machine.survivalSteam().box != null) {
                 var items = machine.survivalSteam().items(null, net.minecraft.core.Direction.NORTH);
                 Block.popResource(level, pos, items.getStackInSlot(0));
@@ -323,6 +498,18 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     private boolean isSurvivalSteam() { return entry != null && (entry.legacyId() == 1102 || entry.legacyId() == 1202); }
+
+    private boolean isChest() {
+        return CatalogChestRuntime.handles(entry);
+    }
+
+    private boolean isDrawer() {
+        return CatalogDrawerRuntime.handles(entry);
+    }
+
+    private boolean isLocker() {
+        return CatalogLockerRuntime.handles(entry);
+    }
 
     private boolean isPortal() {
         return entry != null && entry.family() == org.gt6modern.core.machine.MachineFamily.PORTAL;
@@ -356,7 +543,11 @@ public class MachineBlock extends BaseEntityBlock {
     ) {
         super.neighborChanged(state, level, pos, changedBlock, changedPos, moving);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) {
+            if (changedPos.equals(pos.below())) {
+                machine.adjacentMassStorageInventoryChanged(net.minecraft.core.Direction.DOWN);
+            }
             machine.invalidateSolarSkyCache();
+            machine.refreshMachineControl();
             // G08/E09 review: a casing change invalidates a formed multiblock
             // immediately (legacy re-checks structure integrity on neighbor
             // changes, not only on the 600-tick timer).

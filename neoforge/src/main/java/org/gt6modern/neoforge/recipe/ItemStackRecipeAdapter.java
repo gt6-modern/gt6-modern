@@ -126,7 +126,7 @@ public final class ItemStackRecipeAdapter {
         this(ItemStackRecipeAdapter::resolveMaterialIdentity, ItemStackRecipeAdapter::findStarterItem);
     }
 
-    private static Optional<MaterialFormVariant> resolveMaterialIdentity(ItemStack stack) {
+    public static Optional<MaterialFormVariant> resolveMaterialIdentity(ItemStack stack) {
         if (stack.isEmpty()) return Optional.empty();
         if (stack.getItem() instanceof MaterialFormItem genericForm) {
             return resolveGenericMaterialIdentity(stack, genericForm.form().path());

@@ -2637,6 +2637,48 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
 - **certificate**
   - `E:/src/gt6-modern/.wt/f02/back.png` SHA-256 `9A374C8A50FE6BDB535F9F5275BD215434F66466523DAB985F8564D0FF1B656A`
 
+
+### B04 selector cover surfaces (2026-10-09)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/`.
+License: source `LICENSE.assets`, CC0 1.0; these numeric/button cover surfaces
+are not logo assets and do not use `LICENSE.logos`.
+
+The following 75 PNG imports preserve original bytes under modern
+`neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/`:
+- `redstoneselector/`: `0.png` through `15.png` plus `underlay.png` (17).
+- `manualselector/`: `0.png` through `15.png` plus `underlay.png` (17).
+- `selectortag/`: `0.png` through `15.png` plus `underlay.png` (17).
+- `buttonselector/`: `0.png` through `15.png` plus `underlay.png`,
+  `underlay_0_to_15.png`, `underlay_0_to_f.png`, `underlay_1_to_16.png`,
+  `underlay_16_1_to_15.png`, `underlay_keypad_1_to_9.png`,
+  `underlay_keypad_9_to_1.png`, and `underlay_bits.png` (24).
+
+Source `buttonselector/underlay_0_to_F.png` is renamed to
+`buttonselector/underlay_0_to_f.png` to satisfy lowercase resource paths;
+its image bytes are unchanged. All other relative names remain unchanged.
+The shared layered cover renderer uses the source underlay/overlay pairs,
+including the source eight-design ButtonPanel order.
+
+
+### B04 MassStorage sealed tape overlay (2026-10-09)
+
+- Pinned source: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/resources/assets/gregtech/textures/blocks/iconsets/DUCT_TAPE.png`.
+- Destination: `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/mass_storage/duct_tape.png`.
+- License: CC0 1.0 under pinned `LICENSE.assets`; visual inspection shows crossed gray tape strips, no GregTech logo or derivative.
+- Imported bytes unchanged: 298 bytes; SHA-256 `a39b26473310741047c0e69dca27160625787c804688d27e86f3d51a247fd888`.
+- Usage: sealed MassStorage shell overlay on all six faces, beneath existing cover surfaces; source `MultiTileEntityMassStorageBox/Barrel/Standard/Logistics.getTexture2` render pass 0.
+
+
+### B04 Progress scale cover foreground (2026-10-09)
+
+- Pinned source: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/resources/assets/gregtech/textures/blocks/machines/covers/progressredstone/circuit.png`.
+- Destination: `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/progressredstone/circuit.png`.
+- License: CC0 1.0 under pinned `LICENSE.assets`; inspected circuit/screen pixels contain no GregTech logo.
+- Imported byte-for-byte; SHA-256 `c920850ee52e694dbe82cdfc64e6404af00f15f1e82b9dd66d51fcd3eb460259`.
+- Used only for the 1018 Progress scale foreground over the existing shared cover base. No base replacement or other cover art changed.
+
 ### S9 extenders and endergarbage bin (issue #377)
 
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`). These nine directories were listed as imported by the "P12-H03 S9 batch 5" paragraph above but were in fact absent from the tree. They are also unrecorded in `docs/reports/data/P12-H02-ASSET-SHA256.tsv`; note that ledger only covers the material/legacy/fluid/armor texture groups (13854 rows, zero `block/machine` entries), so its silence is corroboration rather than proof - the absence from the tree is the direct evidence. The missing directories left the models for 30000/30001/30002/30255 (extenders), 30500-30502/30755 (bridges) and 32709 (endergarbage bin) referencing textures that resolved to nothing. The 38 PNGs are imported here bytes-unchanged; CustomIcon authority per class (`MultiTileEntityExtender`, `MultiTileEntityBridge`):

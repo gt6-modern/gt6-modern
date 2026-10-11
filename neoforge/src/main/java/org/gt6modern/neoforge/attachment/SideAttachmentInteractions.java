@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.SignalGetter;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -24,9 +25,11 @@ import org.gt6modern.core.attachment.AttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentCatalogEntry;
 import org.gt6modern.core.attachment.CatalogAttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentId;
+import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentInteraction;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.gt6modern.core.attachment.SideAttachment;
+import org.gt6modern.core.attachment.SelectorAttachmentLogic;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.core.attachment.covers.FluidFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.CoverControllerBehavior;
@@ -37,9 +40,12 @@ import org.gt6modern.core.attachment.covers.ResourceFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ResourceFilterMode;
 import org.gt6modern.core.attachment.covers.ShutterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ShutterMode;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 import org.gt6modern.neoforge.registration.Gt6Items;
+import org.gt6modern.neoforge.registration.Gt6DataComponents;
 import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.transport.BronzeFluidPipeBlockEntity;
+import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Server-authoritative placement, configuration and removal for pipe attachments. */
 public final class SideAttachmentInteractions {
@@ -68,14 +74,65 @@ public final class SideAttachmentInteractions {
         );
 
         if (installed != null) {
+            if (blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine
+                    && machine.massStorage() != null
+                    && CoverControllerBehavior.ID.equals(installed.id())) {
+                if (stack.isEmpty()
+                        || org.gt6modern.neoforge.machine.MassStorageToolInteractions.supportsT1(stack)) {
+                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                }
+                if (level.isClientSide()) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                if (!org.gt6modern.neoforge.machine.MassStorageToolInteractions.canUseControllerCover(machine, player)) {
+                    return ItemInteractionResult.FAIL;
+                }
+                Direction target = org.gt6modern.neoforge.machine.SensorPanelInteractions.wrenchTarget(
+                        direction,
+                        hit.getLocation().x - pos.getX(),
+                        hit.getLocation().y - pos.getY(),
+                        hit.getLocation().z - pos.getZ());
+                if (target == null || target == direction) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                AttachmentSide targetSide = AttachmentDirections.attachmentSide(target);
+                SideAttachment targetCover = component.attachment(targetSide).orElse(null);
+                if (targetCover == null || !ItemFilterCoverBehavior.ID.equals(targetCover.id())) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                if (Gt6Attachments.ITEM_FILTER.filterId(targetCover).isPresent()) {
+                    return ItemInteractionResult.SUCCESS;
+                }
+                var result = component.interact(
+                        targetSide,
+                        AttachmentInteraction.configure(
+                                AttachmentResourceIds.item(stack),
+                                cell.u(),
+                                cell.v(),
+                                player.isShiftKeyDown()));
+                if (!result.handled()) {
+                    return ItemInteractionResult.FAIL;
+                }
+                message(player, "message.gt6modern.cover.item_filter.configured", stack.getHoverName());
+                level.playSound(
+                        null,
+                        pos,
+                        net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(),
+                        net.minecraft.sounds.SoundSource.BLOCKS,
+                        1.0F,
+                        1.0F);
+                return ItemInteractionResult.SUCCESS;
+            }
             return interactWithInstalled(
                 stack,
                 level,
+                pos,
                 player,
                 side,
                 cell,
                 component,
-                installed
+                installed,
+                host
             );
         }
 
@@ -83,28 +140,52 @@ public final class SideAttachmentInteractions {
         if (behavior == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (!compatibleHost(behavior.id(), blockEntity)) {
+        if (!compatibleHost(behavior.id(), blockEntity) || !host.canInstallAttachment(side)) {
             if (!level.isClientSide) {
                 message(player, "message.gt6modern.cover.incompatible_host");
             }
             return ItemInteractionResult.SUCCESS;
         }
         if (ItemFilterCoverBehavior.ID.equals(behavior.id())
-            && level.getBlockEntity(pos.relative(direction))
-                instanceof BrassItemPipeBlockEntity) {
+            && bothSidesAreItemPipeHosts(host, level, pos, direction)) {
             if (!level.isClientSide) {
                 message(player, "message.gt6modern.cover.item_filter.pipe_face_blocked");
             }
             return ItemInteractionResult.SUCCESS;
         }
+        boolean selector = Gt6Attachments.CATALOG.get(behavior.id())
+            .filter(SelectorAttachmentLogic::supports)
+            .isPresent();
+        if (selector && (player.isSpectator()
+                || !level.mayInteract(player, pos)
+                || !player.mayUseItemAt(pos, direction, stack))) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!level.isClientSide) {
             SideAttachment initial = behavior.defaultAttachment();
-            if (behavior instanceof CatalogAttachmentBehavior catalogBehavior
+            if (stack.is(Gt6Items.SELECTOR_TAG.get())) {
+                int mode = stack.getOrDefault(
+                    Gt6DataComponents.SELECTOR_CONFIGURATION.get(),
+                    0
+                );
+                if (mode < 0 || mode > 15) {
+                    return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                }
+                initial = initial.withState(initial.state().with("mode", Integer.toString(mode)));
+                behavior.validate(initial);
+            } else if (behavior instanceof CatalogAttachmentBehavior catalogBehavior
                     && (blockEntity instanceof BrassItemPipeBlockEntity
                         || blockEntity instanceof BronzeFluidPipeBlockEntity)) {
                 initial = catalogBehavior.withOutward(initial, false);
             }
             component.install(side, initial);
+            if (selector) {
+                SignalGetter view = CatalogTransportBlockEntity.loadedSignalView(level);
+                component.selectorPlaced(side, host, s -> {
+                    Direction physical = AttachmentDirections.direction(s);
+                    return view.getSignal(pos.relative(physical), physical);
+                });
+            }
             if (!player.getAbilities().instabuild) {
                 stack.shrink(1);
             }
@@ -116,14 +197,43 @@ public final class SideAttachmentInteractions {
     private static ItemInteractionResult interactWithInstalled(
         ItemStack stack,
         Level level,
+        BlockPos pos,
         Player player,
         AttachmentSide side,
         AttachmentFaceCoordinates.Cell cell,
         SideAttachmentComponent component,
-        SideAttachment installed
+        SideAttachment installed,
+        SideAttachmentHost host
     ) {
         if (stack.isEmpty()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (component.isSelector(side)) {
+            return interactWithSelector(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed,
+                host
+            );
+        }
+
+        if (isMachineController(installed)) {
+            return interactWithMachineController(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed
+            );
         }
 
         if (stack.is(Items.SHEARS)
@@ -219,6 +329,185 @@ public final class SideAttachmentInteractions {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
+    private static ItemInteractionResult interactWithSelector(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed,
+        SideAttachmentHost host
+    ) {
+        AttachmentCatalogEntry definition = Gt6Attachments.CATALOG.get(installed.id()).orElse(null);
+        if (definition == null || !"CoverSelectorButtonPanel".equals(definition.legacyClass())) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+
+        if (ToolItemStateAdapter.supportsAction(stack, "screwdriver")) {
+            return interactWithSelectorTool(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed,
+                host,
+                false
+            );
+        }
+        if (ToolItemStateAdapter.supportsAction(stack, "chisel")) {
+            return interactWithSelectorTool(
+                stack,
+                level,
+                pos,
+                player,
+                side,
+                cell,
+                component,
+                installed,
+                host,
+                true
+            );
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    private static ItemInteractionResult interactWithSelectorTool(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed,
+        SideAttachmentHost host,
+        boolean designTool
+    ) {
+        NamespacedId tool = designTool
+            ? NamespacedId.parse("gt6modern:chisel")
+            : NamespacedId.parse("gt6modern:screwdriver");
+        if (!ToolItemStateAdapter.supportsAction(stack, tool.path())) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (player.isSpectator()
+            || !level.mayInteract(player, pos)
+            || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        long sourceFee = designTool ? 100L : 10000L;
+        var prepared = ToolItemStateAdapter.prepareUse(
+            stack,
+            tool.path(),
+            sourceFee,
+            level.random
+        );
+        if (prepared.isEmpty()) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        var result = component.interactSelector(
+            side,
+            AttachmentInteraction.tool(
+                tool,
+                cell.u(),
+                cell.v(),
+                player.isShiftKeyDown()
+            ),
+            host
+        );
+        if (result.handled()) {
+            ToolItemStateAdapter.write(stack, prepared.get());
+            player.getInventory().setChanged();
+            if (!designTool) {
+                SideAttachment updated = result.attachment();
+                boolean reset = SelectorAttachmentLogic.buttonValue(updated) > 0;
+                message(
+                    player,
+                    reset
+                        ? "message.gt6modern.cover.selector.reset_enabled"
+                        : "message.gt6modern.cover.selector.reset_disabled"
+                );
+            }
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    /**
+     * True only for the genuine Redstone Machine Switch, identified by its catalog
+     * legacy class. The Cover Controller ({@code CoverControllerBehavior.ID}) must never
+     * be routed through the screwdriver tool path.
+     */
+    private static boolean isMachineController(SideAttachment installed) {
+        return Gt6Attachments.CATALOG.get(installed.id())
+            .filter(definition -> "CoverControllerRedstone".equals(definition.legacyClass()))
+            .isPresent();
+    }
+
+    private static ItemInteractionResult interactWithMachineController(
+        ItemStack stack,
+        Level level,
+        BlockPos pos,
+        Player player,
+        AttachmentSide side,
+        AttachmentFaceCoordinates.Cell cell,
+        SideAttachmentComponent component,
+        SideAttachment installed
+    ) {
+        if (!ToolItemStateAdapter.supportsAction(
+                stack,
+                CatalogAttachmentBehavior.SCREWDRIVER_TOOL.path()
+            )) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        if (player.isSpectator()
+            || !level.mayInteract(player, pos)
+            || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        var prepared = ToolItemStateAdapter.prepareUse(
+            stack,
+            CatalogAttachmentBehavior.SCREWDRIVER_TOOL.path(),
+            1000L,
+            level.random
+        );
+        if (prepared.isEmpty()) {
+            return ItemInteractionResult.SUCCESS;
+        }
+        var result = component.interact(
+            side,
+            AttachmentInteraction.tool(
+                CatalogAttachmentBehavior.SCREWDRIVER_TOOL,
+                cell.u(),
+                cell.v(),
+                player.isShiftKeyDown()
+            )
+        );
+        if (result.handled()) {
+            ToolItemStateAdapter.write(stack, prepared.get());
+            player.getInventory().setChanged();
+            boolean inverted = ((CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(
+                result.attachment().id()
+            )).inverted(result.attachment());
+            message(
+                player,
+                inverted
+                    ? "message.gt6modern.cover.machine_controller.off"
+                    : "message.gt6modern.cover.machine_controller.on"
+            );
+        }
+        return ItemInteractionResult.SUCCESS;
+    }
+
     public static InteractionResult useWithoutItem(
         Level level,
         BlockPos pos,
@@ -239,13 +528,28 @@ public final class SideAttachmentInteractions {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+        boolean selector = component.isSelector(side);
+        if (selector && (player.isSpectator()
+                || !level.mayInteract(player, pos)
+                || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), ItemStack.EMPTY))) {
+            return InteractionResult.PASS;
+        }
         if (player.isShiftKeyDown()) {
             component.remove(side);
-            ItemStack returned = returnedCover(installed.id());
+            if (selector) {
+                component.consumeSelectorRemoval(host);
+            }
+            ItemStack returned = returnedCover(installed);
             if (!player.addItem(returned)) {
                 player.drop(returned, false);
             }
             message(player, removedMessage(installed.id()));
+            return InteractionResult.SUCCESS;
+        }
+
+        if (level.getBlockEntity(pos) instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine
+                && machine.massStorage() != null
+                && org.gt6modern.core.attachment.covers.CoverControllerBehavior.ID.equals(installed.id())) {
             return InteractionResult.SUCCESS;
         }
 
@@ -254,6 +558,14 @@ public final class SideAttachmentInteractions {
             pos,
             hit
         );
+        if (selector) {
+            component.interactSelector(
+                side,
+                AttachmentInteraction.use(cell.u(), cell.v(), false),
+                host
+            );
+            return InteractionResult.SUCCESS;
+        }
         var result = component.interact(
             side,
             AttachmentInteraction.use(cell.u(), cell.v(), false)
@@ -325,7 +637,7 @@ public final class SideAttachmentInteractions {
             if (installed == null) {
                 continue;
             }
-            ItemStack returned = returnedCover(installed.id());
+            ItemStack returned = returnedCover(installed);
             component.remove(side);
             drops.add(returned);
         }
@@ -334,33 +646,67 @@ public final class SideAttachmentInteractions {
         }
     }
 
-    public static int weakSignal(Level level, BlockPos pos, Direction coverSide) {
+    // Minecraft redstone neighbour queries pass the consumer-to-source direction (the direction
+    // from the querying block toward this emitter), which is the opposite of the physical cover
+    // output face. Reverse it exactly once here to resolve the cover's physical attachment side.
+    public static int weakSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction queryDirection) {
         SideAttachmentHost host = host(level, pos);
         if (host == null) {
             return 0;
         }
+        Direction coverSide = queryDirection.getOpposite();
         SideAttachment attachment = host.attachments()
             .attachment(AttachmentDirections.attachmentSide(coverSide))
             .orElse(null);
-        return attachment != null && RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
-            ? Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment)
+        if (attachment == null) {
+            return 0;
+        }
+        if (RedstoneEmitterCoverBehavior.ID.equals(attachment.id())) {
+            return Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment);
+        }
+        AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        return behavior instanceof CatalogAttachmentBehavior catalog
+                && catalog.isProgressScale()
+            ? catalog.progressScaleWeakSignal(attachment)
             : 0;
     }
 
-    public static int strongSignal(Level level, BlockPos pos, Direction coverSide) {
+    // Minecraft redstone neighbour queries pass the consumer-to-source direction (the direction
+    // from the querying block toward this emitter), which is the opposite of the physical cover
+    // output face. Reverse it exactly once here to resolve the cover's physical attachment side.
+    public static int strongSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction queryDirection) {
         SideAttachmentHost host = host(level, pos);
         if (host == null) {
             return 0;
         }
+        Direction coverSide = queryDirection.getOpposite();
         SideAttachment attachment = host.attachments()
             .attachment(AttachmentDirections.attachmentSide(coverSide))
             .orElse(null);
-        return attachment != null && RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
-            ? Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment)
+        if (attachment == null) {
+            return 0;
+        }
+        if (RedstoneEmitterCoverBehavior.ID.equals(attachment.id())) {
+            return Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment);
+        }
+        AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        return behavior instanceof CatalogAttachmentBehavior catalog
+                && catalog.isProgressScale()
+            ? catalog.progressScaleStrongSignal(attachment)
             : 0;
     }
 
     static AttachmentBehavior behaviorForItem(ItemStack stack) {
+        if (stack.is(Gt6Items.SELECTOR_TAG.get())) {
+            int mode = stack.getOrDefault(
+                Gt6DataComponents.SELECTOR_CONFIGURATION.get(),
+                0
+            );
+            if (mode >= 0 && mode <= 15) {
+                return Gt6Attachments.REGISTRY.require(AttachmentId.gt6Modern("cover_selector_tag"));
+            }
+            return null;
+        }
         if (stack.is(Gt6Items.REDSTONE_EMITTER_COVER.get())) {
             return Gt6Attachments.REDSTONE_EMITTER;
         }
@@ -384,9 +730,17 @@ public final class SideAttachmentInteractions {
     }
 
     private static boolean compatibleHost(AttachmentId id, BlockEntity blockEntity) {
-        if (!(blockEntity instanceof SideAttachmentHost host)) return false;
+        if (!(blockEntity instanceof SideAttachmentHost host)) {
+            return false;
+        }
         return Gt6Attachments.CATALOG.get(id)
-            .map(definition -> host.supportsAttachment(definition.hostRequirement()))
+            .map(definition -> host.supportsAttachment(definition.hostRequirement())
+                && (!"CoverControllerRedstone".equals(definition.legacyClass())
+                    || host.supportsMachineControl())
+                && (definition.hostRequirement() != AttachmentHostRequirement.RUNNING_STATE
+                    || !(blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine)
+                    || machine.massStorage() == null
+                    || "CoverControllerCovers".equals(definition.legacyClass())))
             .orElse(false);
     }
 
@@ -402,6 +756,18 @@ public final class SideAttachmentInteractions {
             return Gt6Attachments.FLUID_FILTER;
         }
         throw new IllegalArgumentException("Not a resource filter: " + id);
+    }
+
+    private static ItemStack returnedCover(SideAttachment installed) {
+        if (Gt6Attachments.CATALOG.get(installed.id())
+                .filter(definition -> "CoverSelectorTag".equals(definition.legacyClass()))
+                .isPresent()) {
+            int mode = Integer.parseInt(installed.state().require("mode"));
+            ItemStack stack = new ItemStack(Gt6Items.SELECTOR_TAG.get());
+            stack.set(Gt6DataComponents.SELECTOR_CONFIGURATION.get(), mode);
+            return stack;
+        }
+        return returnedCover(installed.id());
     }
 
     private static ItemStack returnedCover(AttachmentId id) {
@@ -458,9 +824,23 @@ public final class SideAttachmentInteractions {
             || ShutterCoverBehavior.ID.equals(id);
     }
 
-    private static SideAttachmentHost host(Level level, BlockPos pos) {
+    private static SideAttachmentHost host(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         return blockEntity instanceof SideAttachmentHost host ? host : null;
+    }
+
+    private static boolean bothSidesAreItemPipeHosts(
+        SideAttachmentHost host,
+        Level level,
+        BlockPos pos,
+        Direction direction
+    ) {
+        if (!host.supportsAttachment(AttachmentHostRequirement.ITEM_PIPE)) {
+            return false;
+        }
+        BlockEntity neighbor = level.getBlockEntity(pos.relative(direction));
+        return neighbor instanceof SideAttachmentHost neighborHost
+            && neighborHost.supportsAttachment(AttachmentHostRequirement.ITEM_PIPE);
     }
 
     private static void message(Player player, String key, Object... arguments) {

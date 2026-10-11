@@ -32,6 +32,18 @@ public final class Gt6MachineCapabilities {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+            Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && (CatalogChestRuntime.handles(machine.entry())
+                    || CatalogDrawerRuntime.handles(machine.entry())
+                    || CatalogLockerRuntime.handles(machine.entry())
+                    || machine.hopper() != null
+                    || machine.massStorage() != null
+                    || machine.enderGarbageDump() != null)
+                ? machine.itemHandler(side) : null
+        );
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.LONG_DISTANCE_FLUID_PIPELINE.get(), LongDistanceFluidPipelineBlockEntity::fluidHandler);
         // P12-E08 S3: portal machines relay every sided access to the paired portal's
@@ -70,6 +82,16 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.TOOL_MOLD.get(), ToolMoldBlockEntity::fluidHandler);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.TOOL_BASIN.get(), ToolMoldBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PLACEABLE),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && machine.extender() != null
+                ? machine.itemHandler(side) : null);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.PLACEABLE),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && machine.extender() != null
+                ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.TOOL_MOLD.get(), ToolMoldBlockEntity::itemHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,

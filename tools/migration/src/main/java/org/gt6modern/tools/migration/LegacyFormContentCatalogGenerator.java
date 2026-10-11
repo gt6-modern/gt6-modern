@@ -405,20 +405,27 @@ public final class LegacyFormContentCatalogGenerator {
             String pre = createArguments.size() > 2 ? unquote(createArguments.get(2)) : "";
             String post = createArguments.size() > 3 ? unquote(createArguments.get(3)) : "";
             String condition = callBody(evidence, "setCondition");
+            List<String> materialArgs = callArguments(evidence, "setMaterialStats");
             String amount = callBody(evidence, "setMaterialStats");
+            String weight = callBody(evidence, "setOreStats");
             String stack = callBody(evidence, "setStacksize");
             Set<String> tags = expandTokens(tokens(callBody(evidence, "add")));
-            if (!callBody(evidence, "setOreStats").isEmpty()) {
+            if (!weight.isEmpty()) {
                 // OreDictPrefix174-179: the argument is weight, not material amount. All
                 // 72 pinned OP calls inherit ORES and these four tags from this helper.
                 if (condition.isEmpty()) condition = "ORES";
                 if (amount.isEmpty()) amount = "-1";
                 tags = union(tags, set("MATERIAL_BASED UNIFICATABLE ORE TOOLTIP_ENCHANTS"));
+            } else if (!materialArgs.isEmpty()) {
+                // setMaterialStats(a) sets amount=a and weight=a; overload(a,w) uses
+                // index1 as weight. The pinned source contract is mWeight=U when unset.
+                weight = materialArgs.size() > 1 ? materialArgs.get(1) : materialArgs.get(0);
             }
+            if (weight.isBlank()) weight = "U";
             String kind = formKind(id, tags);
             result.add(new FormInfo(
                 requiredString(candidate, "entryKey"), id, modernPath, active,
-                category, pre, post, condition, amount,
+                category, pre, post, condition, amount, weight,
                 parseInt(stack, kind.equals("ARMOR") || kind.equals("TOOL") ? 1 : 64),
                 kind, tags, sourceLine, evidence
             ));
@@ -991,12 +998,13 @@ public final class LegacyFormContentCatalogGenerator {
         List<StandaloneInfo> standalone,
         List<BlockInfo> blocks
     ) {
-        StringBuilder out = new StringBuilder("schemaVersion\t1\n");
+        StringBuilder out = new StringBuilder("schemaVersion\t2\n");
         forms.forEach(form -> row(out, "FORM", List.of(
             form.modernPath(), form.legacyId(), Boolean.toString(form.active()),
             form.category(), form.preMaterial(), form.postMaterial(), form.condition(),
             form.amountExpression(), Integer.toString(form.stackSize()), form.kind(),
-            String.join("\u001f", form.tags().stream().sorted().toList()), form.sourceEntryKey()
+            String.join("\u001f", form.tags().stream().sorted().toList()), form.sourceEntryKey(),
+            form.weightExpression()
         )));
         variantsByMaterial(variants).forEach((materialId, materialVariants) -> row(
             out,
@@ -1031,8 +1039,11 @@ public final class LegacyFormContentCatalogGenerator {
     }
 
     private static void row(StringBuilder out, String type, List<String> fields) {
-        if (fields.size() != 12) {
-            throw new IllegalArgumentException("Catalog rows require twelve fields");
+        int expected = "FORM".equals(type) ? 13 : 12;
+        if (fields.size() != expected) {
+            throw new IllegalArgumentException(
+                "Catalog rows require " + expected + " fields for " + type
+            );
         }
         out.append(type);
         fields.forEach(field -> out.append('\t').append(encode(field)));
@@ -1052,6 +1063,7 @@ public final class LegacyFormContentCatalogGenerator {
             row.addProperty("postMaterial", form.postMaterial());
             row.addProperty("condition", form.condition());
             row.addProperty("amountExpression", form.amountExpression());
+            row.addProperty("weightExpression", form.weightExpression());
             row.addProperty("stackSize", form.stackSize());
             row.addProperty("kind", form.kind());
             row.add("tags", strings(form.tags()));
@@ -1569,6 +1581,7 @@ public final class LegacyFormContentCatalogGenerator {
         String postMaterial,
         String condition,
         String amountExpression,
+        String weightExpression,
         int stackSize,
         String kind,
         Set<String> tags,

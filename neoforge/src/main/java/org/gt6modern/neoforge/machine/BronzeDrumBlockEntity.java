@@ -13,6 +13,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import org.gt6modern.core.machine.BronzeDrumSnapshot;
 import org.gt6modern.core.machine.BronzeDrumState;
 import org.gt6modern.core.machine.BronzeDrumDefinition;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
@@ -41,6 +42,7 @@ public final class BronzeDrumBlockEntity extends BlockEntity implements FluidCap
     }
     /** Legacy barrel exposes its one tank on all six faces and through unsided automation. */
     public IFluidHandler fluidHandler(Direction ignored) { return exposedTank; }
+    SensorReading progressSensorReading() { return new SensorReading(operating.sealedTicks(), operating.maximumTicks()); }
     net.minecraft.world.ItemInteractionResult useTool(net.minecraft.world.item.ItemStack held,
         net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
         if (attachments.busy() || tank.hasCapNozzleSession()) return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

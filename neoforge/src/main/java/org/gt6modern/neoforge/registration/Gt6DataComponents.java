@@ -97,6 +97,29 @@ public final class Gt6DataComponents {
                 .networkSynchronized(org.gt6modern.neoforge.item.bumble.BumbleGeneData.STREAM_CODEC)
                 .build());
 
+    /** B04: versioned persistent codec: {schema:1,remaining:n}, with legacy bare-int fallback. */
+    private static final Codec<Integer> TAPE_REMAINING_VERSIONED =
+        com.mojang.serialization.codecs.RecordCodecBuilder.create(instance ->
+            instance.group(
+                Codec.intRange(1, 1).fieldOf("schema").forGetter((Integer remaining) -> 1),
+                Codec.intRange(0, 10000000).fieldOf("remaining").forGetter((Integer remaining) -> remaining)
+            ).apply(instance, (schema, remaining) -> remaining));
+
+    /** B04: persistent codec that accepts versioned compounds and legacy bare ints, writing versioned. */
+    private static final Codec<Integer> TAPE_REMAINING_PERSISTENT =
+        Codec.either(TAPE_REMAINING_VERSIONED, Codec.intRange(0, 10000000))
+            .xmap(
+                either -> either.map(Function.identity(), Function.identity()),
+                remaining -> com.mojang.datafixers.util.Either.left(remaining));
+
+    /** B04: per-stack remaining uses for the taper tiers, bounded by the tier capacity. */
+    public static final Supplier<DataComponentType<Integer>> TAPE_REMAINING =
+        Gt6Registries.DATA_COMPONENT_TYPES.register("tape_remaining", () ->
+            DataComponentType.<Integer>builder()
+                .persistent(TAPE_REMAINING_PERSISTENT)
+                .networkSynchronized(ByteBufCodecs.fromCodecWithRegistries(Codec.intRange(0, 10000000)))
+                .build());
+
     /** P12-E06 S3: legacy battery item charge state ({@code NBT_ENERGY}/{@code NBT_CAPACITY}). */
     public static final Supplier<DataComponentType<org.gt6modern.neoforge.machine.BatteryItemEnergy>> BATTERY_ENERGY =
         Gt6Registries.DATA_COMPONENT_TYPES.register("battery_energy", () ->

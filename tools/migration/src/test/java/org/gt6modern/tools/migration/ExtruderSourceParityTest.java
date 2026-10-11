@@ -13,6 +13,9 @@ import java.util.Set;
 import java.util.regex.Pattern;
 import org.gt6modern.core.content.CompleteContentCatalog;
 import org.gt6modern.core.material.MaterialCatalog;
+import org.gt6modern.core.transport.TransportKind;
+import org.gt6modern.core.transport.CompleteTransportCatalog;
+import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.*;
 import org.gt6modern.core.recipe.rule.ExtruderRuleDefinitions;
 import org.gt6modern.core.registry.NamespacedId;
@@ -24,6 +27,7 @@ class ExtruderSourceParityTest {
     private static final String SOURCE = "src/main/java/gregtech/loaders/c/Loader_Recipes_Extruder.java";
     private static final RecipeMapId MAP = RecipeMapId.gt6Modern("extruder");
     private static final CompleteContentCatalog CONTENT = CompleteContentCatalog.loadDefault();
+    private static final CompleteTransportCatalog TRANSPORT = CompleteTransportCatalog.loadDefault();
     private static final MaterialCatalog MATERIALS = MaterialCatalog.loadDefault();
 
     @BeforeAll static void requireLegacy() { LegacyReferenceAvailability.assumePresent(); }
@@ -82,14 +86,7 @@ class ExtruderSourceParityTest {
                     boolean triple = a.get(7).trim().startsWith("ST.mul_");
                     if (triple && count * 3 > prefix.stackSize()) continue;
                     if (triple) count *= 3;
-                    Optional<RecipeItemStack> input;
-                    if (symbol.equals("MT.Glass") && Set.of("plate", "plateGem").contains(prefix.legacyId())) {
-                        input = Optional.of(item("minecraft:glass_pane", count));
-                    } else if (CONTENT.supports(material, prefix.path())) {
-                        var components = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
-                        input = Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + prefix.path()), count,
-                            Set.of(), components, new RecipeComponentPatch(components, Set.of()), Optional.empty()));
-                    } else input = Optional.empty();
+                    Optional<RecipeItemStack> input = form(material, prefix.path(), count);
                     if (input.isEmpty()) continue;
                     if (a.get(9).trim().equals("tPlate") && input.orElseThrow().itemId().toString().equals("minecraft:glass_pane")) continue;
                     long duration = symbol.equals("MT.Zr") ? 216 : triple ? 192 : 64;
@@ -137,6 +134,31 @@ class ExtruderSourceParityTest {
     }
 
     private record Expected(List<RecipeIngredient> inputs, List<RecipeItemStack> outputs, long duration, long rate) {}
+
+    private static Optional<RecipeItemStack> form(MaterialId material, String path, long count) {
+        if (material.equals(MaterialId.gt6Modern("glass")) && Set.of("plate", "plate_gem").contains(path))
+            return Optional.of(item("minecraft:glass_pane", count));
+        var wire = TRANSPORT.find(TransportKind.ELECTRIC_WIRE, material, path);
+        if (wire.isPresent()) return Optional.of(item(wire.orElseThrow().id().toString(), count));
+        String pipeVariant = switch (path) {
+            case "pipe_tiny" -> "tiny";
+            case "pipe_small" -> "small";
+            case "pipe_medium" -> "medium";
+            case "pipe_large" -> "large";
+            case "pipe_huge" -> "huge";
+            case "pipe_quadruple" -> "quadruple";
+            case "pipe_nonuple" -> "nonuple";
+            default -> null;
+        };
+        if (pipeVariant != null) {
+            var pipe = TRANSPORT.find(TransportKind.FLUID_PIPE, material, pipeVariant);
+            if (pipe.isPresent()) return Optional.of(item(pipe.orElseThrow().id().toString(), count));
+        }
+        if (!CONTENT.supports(material, path)) return Optional.empty();
+        var components = Map.of(NamespacedId.parse("gt6modern:material_id"), "\"" + material + "\"");
+        return Optional.of(new RecipeItemStack(NamespacedId.parse("gt6modern:form_" + path), count,
+            Set.of(), components, new RecipeComponentPatch(components, Set.of()), Optional.empty()));
+    }
 
     private static long sourceUnits(String expression) {
         var match = Pattern.compile("U(\\d+)?(?:\\*(\\d+))?").matcher(expression.replace(" ", ""));

@@ -45,6 +45,9 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
     private static final Logger COVER_LOGGER = LoggerFactory.getLogger("gt6modern.energy_covers");
 
     protected final SideAttachmentComponent attachments;
+    // True while a subtype load (including super's cover deserialization) is committing:
+    // an unvalidated payload must never transiently apply a machine switch command.
+    protected boolean suppressMachineControlLoad;
 
     protected CoveredEnergyBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -81,10 +84,48 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
     private void coverChanged() {
         setChanged();
         if (level == null || level.isClientSide) return;
+        // Cover install/removal/tool-change is an attachment mutation: an added or removed
+        // Redstone Machine Switch must apply its command (or the forced-ON removal) now,
+        // before the next pre-tick refresh would pick it up.
+        refreshMachineControl();
         level.invalidateCapabilities(getBlockPos());
         BlockState state = getBlockState();
         level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
         level.updateNeighborsAt(getBlockPos(), state.getBlock());
+    }
+
+    /**
+     * These two dedicated energy hosts (battery box, packet converter) are the only
+     * machine types in this batch commanded by an installed Redstone Machine Switch, so
+     * the shared base advertises control and each subtype forwards the command to its own
+     * existing private stopped field.
+     */
+    @Override
+    public boolean supportsMachineControl() {
+        return true;
+    }
+
+    /**
+     * Applies a switch on/off command to the endpoint's existing stopped field. Subtypes
+     * override and only dirty when the value actually changes.
+     */
+    @Override
+    public abstract void setMachineOn(boolean on);
+
+    /**
+     * Server-only machine-control refresh: re-derives the on/off request from installed
+     * switches using each face's incoming redstone signal and forwards it to the endpoint.
+     * Installed attachments are consulted in stable side order by the component; the
+     * physical side direction comes from the attachment side mapping. Suppressed while a
+     * subtype load is still committing so an unvalidated payload cannot mutate stopped.
+     */
+    public final void refreshMachineControl() {
+        if (suppressMachineControlLoad) return;
+        if (level == null || level.isClientSide) return;
+        attachments.refreshMachineControl(side -> {
+            Direction direction = AttachmentDirections.direction(side);
+            return level.getSignal(worldPosition.relative(direction), direction);
+        }, this::setMachineOn);
     }
 
     /** Connection policy probe; a null direction is the context-free probe and is always allowed. */
@@ -282,5 +323,17 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
     @Override
     public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    /**
+     * NeoForge post-load hook: after the whole BE (base covers + subtype payload) has
+     * been deserialized, reapply an installed Redstone Machine Switch exactly once on
+     * the server. Invalid/absent payloads leave the persisted stopped flag untouched.
+     */
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (level == null || level.isClientSide) return;
+        refreshMachineControl();
     }
 }

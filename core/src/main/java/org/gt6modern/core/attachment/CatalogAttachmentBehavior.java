@@ -11,11 +11,26 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     private static final NamespacedId MODE_CHANGED = new NamespacedId(
         "gt6modern", "cover/catalog_mode_changed"
     );
+    /** Stable tool identity for the real screwdriver used by the Redstone Machine Switch. */
+    public static final NamespacedId SCREWDRIVER_TOOL = new NamespacedId(
+        "gt6modern", "screwdriver"
+    );
+    private static final String REDSTONE_MACHINE_SWITCH_CLASS = "CoverControllerRedstone";
+    private static final String COVER_SCALE_PROGRESS_CLASS = "CoverScaleProgress";
+    private static final String CUTTER_TOOL = "cutter";
+    private static final String MAGNIFIER_TOOL = "magnifyingglass";
     private static final String INVERTED = "inverted";
     private static final String OUTWARD = "outward";
     private static final String SIGNAL = "signal";
     private static final String MODE = "mode";
     private static final String SLOT = "slot";
+    private static final String SELECTOR_SCHEMA = "selector_schema";
+    private static final String BUTTON_VALUE = "button_value";
+    private static final String BUTTON_DESIGN = "button_design";
+    private static final java.util.Set<String> LEGACY_STATE_KEYS = java.util.Set.of(SIGNAL, MODE, SLOT);
+    private static final java.util.Set<String> BUTTON_STATE_KEYS = java.util.Set.of(
+        SIGNAL, MODE, SLOT, SELECTOR_SCHEMA, BUTTON_VALUE, BUTTON_DESIGN
+    );
     private final AttachmentCatalogEntry definition;
 
     public CatalogAttachmentBehavior(AttachmentCatalogEntry definition) {
@@ -25,8 +40,40 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     public AttachmentCatalogEntry definition() { return definition; }
     @Override public AttachmentId id() { return definition.id(); }
 
+    /** True only for the pinned legacy progress scale identity (CoverScaleProgress). */
+    public boolean isProgressScale() {
+        return definition.legacyClass().equals(COVER_SCALE_PROGRESS_CLASS);
+    }
+
+    /**
+     * Raw weak proportional signal as stored by the legacy progress scale tick.
+     * Parses the stored signal directly; when inverted, returns 15 - raw.
+     */
+    public int progressScaleWeakSignal(SideAttachment attachment) {
+        SideAttachment checked = validate(attachment);
+        int raw = Integer.parseInt(checked.state().require(SIGNAL));
+        return inverted(checked) ? 15 - raw : raw;
+    }
+
+    /**
+     * Raw strong proportional signal: weak signal when mode bit0 is set, otherwise 0.
+     */
+    public int progressScaleStrongSignal(SideAttachment attachment) {
+        SideAttachment checked = validate(attachment);
+        return strong(checked) ? progressScaleWeakSignal(checked) : 0;
+    }
+
     @Override
     public SideAttachment defaultAttachment() {
+        if (definition.legacyClass().equals("CoverSelectorButtonPanel")) {
+            return new SideAttachment(
+                id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
+                new AttachmentFields(Map.of(
+                    SIGNAL, "0", MODE, "0", SLOT, "-1",
+                    SELECTOR_SCHEMA, "1", BUTTON_VALUE, "0", BUTTON_DESIGN, "0"
+                ))
+            );
+        }
         return new SideAttachment(
             id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
             new AttachmentFields(Map.of(SIGNAL, "0", MODE, "0", SLOT, "-1"))
@@ -35,8 +82,28 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
 
     @Override
     public SideAttachment validate(SideAttachment attachment) {
-        if (!id().equals(attachment.id()) || attachment.configuration().values().size() != 2
-                || attachment.state().values().size() != 3) {
+        if (!id().equals(attachment.id()) || attachment.configuration().values().size() != 2) {
+            throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+        }
+        boolean button = definition.legacyClass().equals("CoverSelectorButtonPanel");
+        int stateSize = attachment.state().values().size();
+        if (button) {
+            if (stateSize == 3) {
+                // legacy old3 state: exactly the three legacy keys, no new schema fields.
+                if (!attachment.state().values().keySet().equals(LEGACY_STATE_KEYS)) {
+                    throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+                }
+            } else if (stateSize == 6) {
+                if (!attachment.state().values().keySet().equals(BUTTON_STATE_KEYS)) {
+                    throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+                }
+                requireExactInt(attachment, SELECTOR_SCHEMA, 1, 1);
+                requireExactInt(attachment, BUTTON_VALUE, 0, 10);
+                requireExactInt(attachment, BUTTON_DESIGN, 0, 7);
+            } else {
+                throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
+            }
+        } else if (stateSize != 3) {
             throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
         }
         binary(attachment.configuration().require(INVERTED));
@@ -51,8 +118,20 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         return attachment;
     }
 
+    private static void requireExactInt(SideAttachment attachment, String key, int min, int max) {
+        int value = Integer.parseInt(attachment.state().require(key));
+        if (value < min || value > max) {
+            throw new IllegalArgumentException("Invalid catalog cover field " + key + ": " + value);
+        }
+    }
+
     public AttachmentEvaluation evaluate(SideAttachment attachment, AttachmentMetrics metrics) {
         validate(attachment);
+        if (isProgressScale()) {
+            return CatalogAttachmentRuntime.evaluate(
+                definition, metrics.withSelectedMode(mode(attachment)), false, outward(attachment)
+            );
+        }
         return CatalogAttachmentRuntime.evaluate(
             definition, metrics.withSelectedMode(mode(attachment)),
             binary(attachment.configuration().require(INVERTED)),
@@ -74,6 +153,11 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         );
     }
 
+    /** True when mode bit0 is set (strong output) for the progress scale, false otherwise. */
+    public boolean strong(SideAttachment attachment) {
+        return (mode(attachment) & 0b1) != 0;
+    }
+
     public boolean inverted(SideAttachment attachment) {
         return binary(validate(attachment).configuration().require(INVERTED));
     }
@@ -89,6 +173,33 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         AttachmentInteraction interaction
     ) {
         validate(attachment);
+        if (definition.legacyClass().equals(REDSTONE_MACHINE_SWITCH_CLASS)) {
+            if (interaction.action() == AttachmentInteractionAction.TOOL
+                    && interaction.toolId().orElseThrow().equals(SCREWDRIVER_TOOL)) {
+                boolean next = !binary(attachment.configuration().require(INVERTED));
+                return AttachmentInteractionResult.handled(
+                    attachment.withConfiguration(attachment.configuration().with(
+                        INVERTED, next ? "1" : "0"
+                    )),
+                    MODE_CHANGED
+                );
+            }
+            return AttachmentInteractionResult.ignored(attachment);
+        }
+        if (isProgressScale()) {
+            return interactProgressScale(attachment, interaction);
+        }
+        if (SelectorAttachmentLogic.supports(definition)) {
+            // Core compatibility path: host mode is the current stored mode and stopped is false.
+            // The platform component supplies real host mode/stopped by calling the utility directly.
+            SelectorAttachmentLogic.Result result = SelectorAttachmentLogic.interact(
+                definition, attachment, interaction, mode(attachment), false
+            );
+            if (!result.handled()) {
+                return AttachmentInteractionResult.ignored(result.attachment());
+            }
+            return AttachmentInteractionResult.handled(result.attachment(), MODE_CHANGED);
+        }
         if (interaction.action() != AttachmentInteractionAction.USE) {
             return AttachmentInteractionResult.ignored(attachment);
         }
@@ -96,16 +207,6 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
             return AttachmentInteractionResult.handled(attachment, new NamespacedId(
                 "gt6modern", "cover/open_crafting"
             ));
-        }
-        if (definition.legacyClass().equals("CoverSelectorManual")
-                || definition.legacyClass().equals("CoverSelectorButtonPanel")) {
-            int next = definition.legacyClass().equals("CoverSelectorButtonPanel")
-                ? Math.clamp(interaction.faceU() / 4 + (interaction.faceV() / 4) * 4, 0, 15)
-                : clickedMode(mode(attachment), interaction.faceU(), interaction.faceV());
-            return AttachmentInteractionResult.handled(
-                attachment.withState(attachment.state().with(MODE, Integer.toString(next))),
-                MODE_CHANGED
-            );
         }
         String field = interaction.sneaking() ? INVERTED : OUTWARD;
         boolean next = !binary(attachment.configuration().require(field));
@@ -115,6 +216,39 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
             )),
             MODE_CHANGED
         );
+    }
+
+    private AttachmentInteractionResult interactProgressScale(
+        SideAttachment attachment,
+        AttachmentInteraction interaction
+    ) {
+        if (interaction.action() != AttachmentInteractionAction.TOOL) {
+            return AttachmentInteractionResult.ignored(attachment);
+        }
+        NamespacedId tool = interaction.toolId().orElseThrow();
+        if (tool.equals(new NamespacedId("gt6modern", CUTTER_TOOL))) {
+            int mode = mode(attachment) ^ 0b1;
+            return AttachmentInteractionResult.handled(
+                withMode(attachment, mode), MODE_CHANGED
+            );
+        }
+        if (tool.equals(SCREWDRIVER_TOOL)) {
+            boolean next = !binary(attachment.configuration().require(INVERTED));
+            return AttachmentInteractionResult.handled(
+                attachment.withConfiguration(attachment.configuration().with(
+                    INVERTED, next ? "1" : "0"
+                )),
+                MODE_CHANGED
+            );
+        }
+        if (tool.equals(new NamespacedId("gt6modern", MAGNIFIER_TOOL))) {
+            return AttachmentInteractionResult.handled(attachment, MODE_CHANGED);
+        }
+        return AttachmentInteractionResult.ignored(attachment);
+    }
+
+    private SideAttachment withMode(SideAttachment attachment, int mode) {
+        return attachment.withState(attachment.state().with(MODE, Integer.toString(mode)));
     }
 
     public SideAttachment applyEvaluation(SideAttachment attachment, AttachmentEvaluation evaluation) {
@@ -154,24 +288,43 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     }
 
     @Override
-    public Optional<Boolean> controlledHostStopped(
+    public Optional<Boolean> controlledMachineOn(
         AttachmentSide side,
         SideAttachment attachment,
         int incomingSignal
     ) {
         validate(attachment);
-        if (definition.kind() != AttachmentKind.CONTROLLER) return Optional.empty();
-        if (!definition.legacyClass().equals("CoverControllerRedstone")) {
+        if (!definition.legacyClass().equals(REDSTONE_MACHINE_SWITCH_CLASS)) {
             return Optional.empty();
         }
-        boolean powered = incomingSignal > 0;
-        boolean runsWhenInputOff = binary(attachment.configuration().require(INVERTED));
-        return Optional.of(powered == runsWhenInputOff);
+        if (incomingSignal < 0 || incomingSignal > 15) {
+            throw new IllegalArgumentException(
+                "Incoming Redstone Machine Switch signal outside 0..15: " + incomingSignal
+            );
+        }
+        boolean inverted = binary(attachment.configuration().require(INVERTED));
+        return Optional.of((incomingSignal > 0) != inverted);
     }
 
     @Override
     public AttachmentFields visualState(SideAttachment attachment) {
         SideAttachment checked = validate(attachment);
+        if (definition.legacyClass().equals("CoverSelectorButtonPanel")) {
+            String design = checked.state().values().containsKey(BUTTON_DESIGN)
+                ? checked.state().require(BUTTON_DESIGN) : "0";
+            return new AttachmentFields(Map.of(
+                SIGNAL, checked.state().require(SIGNAL),
+                MODE, checked.state().require(MODE),
+                BUTTON_DESIGN, design
+            ));
+        }
+        if (isProgressScale()) {
+            return new AttachmentFields(Map.of(
+                SIGNAL, checked.state().require(SIGNAL),
+                MODE, checked.state().require(MODE),
+                INVERTED, checked.configuration().require(INVERTED)
+            ));
+        }
         return new AttachmentFields(Map.of(
             SIGNAL, checked.state().require(SIGNAL),
             MODE, checked.state().require(MODE)

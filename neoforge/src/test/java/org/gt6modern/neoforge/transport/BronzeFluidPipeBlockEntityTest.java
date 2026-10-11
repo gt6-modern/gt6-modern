@@ -182,7 +182,7 @@ class BronzeFluidPipeBlockEntityTest {
     void malformedOrFuturePipeStateFailsClosed() {
         BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
         CompoundTag future = pipe.savePipeData();
-        future.putInt("schema_version", 2);
+        future.putInt("schema_version", 3);
         assertThrows(IllegalArgumentException.class, () -> pipe.loadPipeData(future));
 
         CompoundTag incomplete = new CompoundTag();
@@ -292,6 +292,41 @@ class BronzeFluidPipeBlockEntityTest {
         assertEquals(600, east.getFluidInTank(0).getAmount());
     }
 
+    @Test
+    void legacySchemaOneMigratesIntoFreshBronzeEntity() {
+        org.gt6modern.neoforge.fluid.VersionedFluidTank legacy =
+            new org.gt6modern.neoforge.fluid.VersionedFluidTank(900, () -> {});
+        legacy.fill(new FluidStack(Gt6Fluids.STEAM.get(), 450), IFluidHandler.FluidAction.EXECUTE);
+    
+        CompoundTag data = new CompoundTag();
+        data.putInt("schema_version", 1);
+        data.put("tank", legacy.save());
+    
+        BronzeFluidPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        restored.loadPipeData(data);
+    
+        FluidStack restoredSteam = restored.fluidHandler(null).getFluidInTank(0);
+        assertEquals(450, restoredSteam.getAmount());
+        assertEquals(Gt6Fluids.STEAM.get(), restoredSteam.getFluid());
+        assertEquals(
+            new FluidStack(Gt6Fluids.STEAM.get(), 450).getComponents(),
+            restoredSteam.getComponents()
+        );
+        assertEquals(2, restored.savePipeData().getInt("schema_version"));
+    
+        org.gt6modern.neoforge.fluid.VersionedFluidTank emptyLegacy =
+            new org.gt6modern.neoforge.fluid.VersionedFluidTank(900, () -> {});
+    
+        CompoundTag emptyData = new CompoundTag();
+        emptyData.putInt("schema_version", 1);
+        emptyData.put("tank", emptyLegacy.save());
+    
+        BronzeFluidPipeBlockEntity emptyRestored = pipe(BlockPos.ZERO);
+        emptyRestored.loadPipeData(emptyData);
+    
+        assertTrue(emptyRestored.fluidHandler(null).getFluidInTank(0).isEmpty());
+    }
+
     private static BronzeFluidPipeBlockEntity pipe(BlockPos pos) {
         return new BronzeFluidPipeBlockEntity(
             BlockEntityType.FURNACE,
@@ -326,3 +361,4 @@ class BronzeFluidPipeBlockEntityTest {
         return total;
     }
 }
+

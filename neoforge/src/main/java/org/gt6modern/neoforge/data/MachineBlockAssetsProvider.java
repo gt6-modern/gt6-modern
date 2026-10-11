@@ -41,6 +41,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            String hopperDirectory = hopperTextureDirectory(entry);
+            if (hopperDirectory != null) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, hopperBlockstateJson(id), assets.resolve("blockstates").resolve(path + ".json")));
+                for (String side : List.of("down", "up", "north", "south", "west", "east")) {
+                    String suffix = side.equals("down") ? "" : "_" + side;
+                    writes.add(DataProvider.saveStable(cache, hopperModelJson(hopperDirectory, side), assets.resolve("models").resolve("block").resolve(path + suffix + ".json")));
+                }
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models").resolve("item").resolve(path + ".json")));
+                continue;
+            }
             S4Family s4 = s4Family(id);
             Integer tail = machineTail(id);
             String s4Battery = tail == null ? null : S4_BATTERY_TEXTURES.get(tail);
@@ -760,7 +771,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (tail == 32700) return new S9Model(s9CubeBottomTopJson("placeablesets/coin"), false);
         S9Facing facing = S9_STORAGE_FACING.get(tail);
         S9Facing facingSet = S9_STORAGE_FACING.get(tail);
-        if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop()), true);
+        if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop(),
+            tail == 6000186 || tail == 6200187 || (tail >= 6983 && tail <= 6999)), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
         if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
         String part = S9_PART_CUBES.get(tail);
@@ -1113,7 +1125,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /** Legacy facing container look: colored front/back/side (+ own bottom/top when present) plus overlay. */
-    private static JsonObject s9FacingJson(String dir, boolean bottomTop) {
+    private static JsonObject s9FacingJson(String dir, boolean bottomTop, boolean tintBase) {
         String base = "gt6modern:block/machine/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1142,6 +1154,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                if (tintBase && !overlay) face.addProperty("tintindex", 0);
                 face.addProperty("cullface", side);
                 faces.add(side, face);
             }
@@ -1838,6 +1851,126 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         root.add("parent", new com.google.gson.JsonPrimitive(
             Gt6ModernCore.MOD_ID + ":block/" + id.getPath()
         ));
+        return root;
+    }
+
+    static String hopperTextureDirectory(MachineCatalogEntry entry) {
+        var id = entry.id();
+        if ("gt6modern:machine/storage_item/8000190".equals(id.toString())
+                && entry.legacyClass().equals("MultiTileEntityHopper")) {
+            return "automation/hopper";
+        }
+        if ("gt6modern:machine/storage_item/8200191".equals(id.toString())
+                && entry.legacyClass().equals("MultiTileEntityQueueHopper")) {
+            return "automation/queuehopper";
+        }
+        return null;
+    }
+
+    static JsonObject hopperBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+
+        String base = id.getNamespace() + ":block/" + id.getPath();
+        JsonObject down = new JsonObject();
+        down.addProperty("model", base);
+        variants.add("facing=down", down);
+
+        List<String> facings = List.of("up", "north", "south", "west", "east");
+        for (String facing : facings) {
+            JsonObject variant = new JsonObject();
+            variant.addProperty("model", base + "_" + facing);
+            variants.add("facing=" + facing, variant);
+        }
+
+        root.add("variants", variants);
+        return root;
+    }
+
+    static JsonObject hopperModelJson(String directory, String facing) {
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+
+        String base = "gt6modern:block/machine/" + directory + "/";
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("bottom", base + "colored/bottom");
+        textures.addProperty("top", base + "colored/top");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_bottom", base + "overlay/bottom");
+        textures.addProperty("overlay_top", base + "overlay/top");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        root.add("textures", textures);
+
+        List<int[]> parts = new ArrayList<int[]>();
+        parts.add(new int[]{0, 10, 0, 16, 16, 16});
+        parts.add(new int[]{4, 4, 4, 12, 10, 12});
+        switch (facing) {
+            case "down":
+                parts.add(new int[]{6, 0, 6, 10, 4, 10});
+                break;
+            case "north":
+                parts.add(new int[]{6, 4, 0, 10, 8, 4});
+                break;
+            case "south":
+                parts.add(new int[]{6, 4, 12, 10, 8, 16});
+                break;
+            case "west":
+                parts.add(new int[]{0, 4, 6, 4, 8, 10});
+                break;
+            case "east":
+                parts.add(new int[]{12, 4, 6, 16, 8, 10});
+                break;
+            case "up":
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid facing: " + facing);
+        }
+
+        String[] faces = {"down", "up", "north", "south", "west", "east"};
+        JsonArray elements = new JsonArray();
+
+        for (int p = 0; p < parts.size(); p++) {
+            int[] part = parts.get(p);
+            int x0 = part[0], y0 = part[1], z0 = part[2];
+            int x1 = part[3], y1 = part[4], z1 = part[5];
+
+            for (int o = 0; o < 2; o++) {
+                JsonObject element = new JsonObject();
+                JsonArray from = new JsonArray();
+                from.add(x0);
+                from.add(y0);
+                from.add(z0);
+                element.add("from", from);
+                JsonArray to = new JsonArray();
+                to.add(x1);
+                to.add(y1);
+                to.add(z1);
+                element.add("to", to);
+                JsonObject facesObj = new JsonObject();
+                for (String face : faces) {
+                    if (p == 1 && face.equals("up")) continue;
+                    String textureName = face.equals("up") ? "top" : face.equals("down") ? "bottom" : "side";
+                    JsonObject faceObj = new JsonObject();
+                    faceObj.addProperty("texture", "#" + (o == 1 ? "overlay_" : "") + textureName);
+                    boolean cull = false;
+                    switch (face) {
+                        case "down": cull = y0 == 0; break;
+                        case "up": cull = y1 == 16; break;
+                        case "north": cull = z0 == 0; break;
+                        case "south": cull = z1 == 16; break;
+                        case "west": cull = x0 == 0; break;
+                        case "east": cull = x1 == 16; break;
+                    }
+                    if (cull) faceObj.addProperty("cullface", face);
+                    facesObj.add(face, faceObj);
+                }
+                element.add("faces", facesObj);
+                elements.add(element);
+            }
+        }
+
+        root.add("elements", elements);
         return root;
     }
 }

@@ -98,6 +98,28 @@ public final class SideAttachmentSet {
         return Optional.ofNullable(removed);
     }
 
+    public boolean update(
+        AttachmentSide side,
+        SideAttachment replacement,
+        AttachmentRegistry registry
+    ) {
+        Objects.requireNonNull(side, "side");
+        Objects.requireNonNull(replacement, "replacement");
+        SideAttachment current = attachments.get(side);
+        if (current == null) {
+            throw new IllegalStateException("No attachment installed on side: " + side);
+        }
+        AttachmentBehavior behavior = Objects.requireNonNull(registry, "registry")
+            .require(current.id());
+        SideAttachment validated = requireValidIdentity(behavior, replacement);
+        if (validated.equals(current)) {
+            return false;
+        }
+        attachments.put(side, validated);
+        revision = Math.incrementExact(revision);
+        return true;
+    }
+
     public AttachmentInteractionResult interact(
         AttachmentSide side,
         AttachmentInteraction interaction,
@@ -301,6 +323,38 @@ public final class SideAttachmentSet {
             }
         }
         return AttachmentHostState.of(stopped);
+    }
+
+    /**
+     * Legacy Redstone Machine Switches run in stable side order, with the last one winning.
+     * When no eligible switch is installed this returns an empty result.
+     */
+    public Optional<Boolean> resolveMachineOn(
+        AttachmentRegistry registry,
+        ToIntFunction<AttachmentSide> incomingSignal
+    ) {
+        Objects.requireNonNull(registry, "registry");
+        Objects.requireNonNull(incomingSignal, "incomingSignal");
+        Optional<Boolean> machineOn = Optional.empty();
+        for (AttachmentSide side : AttachmentSide.stableOrder()) {
+            SideAttachment attachment = attachments.get(side);
+            if (attachment == null) {
+                continue;
+            }
+            AttachmentBehavior behavior = registry.require(attachment.id());
+            Optional<Boolean> controlled = Objects.requireNonNull(
+                behavior.controlledMachineOn(
+                    side,
+                    attachment,
+                    incomingSignal.applyAsInt(side)
+                ),
+                "controlled machine on"
+            );
+            if (controlled.isPresent()) {
+                machineOn = controlled;
+            }
+        }
+        return machineOn;
     }
 
     private boolean resourceAccess(

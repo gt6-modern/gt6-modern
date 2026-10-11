@@ -42,4 +42,16 @@ class SensorStateTest {
         assertEquals(0, state.redstone());
         assertEquals(4096, state.displayed());
     }
+
+    @Test void constructorPreservesLegacyDecimalClamp() {
+        SensorState state = new SensorState(SensorMode.SCALE, 12345);
+        assertEquals(9999, state.setPoint());
+    }
+
+    @Test void tickReportsTrueOnlyOnRedstoneChange() {
+        SensorState state = new SensorState(SensorMode.DISPLAY, 0);
+        assertFalse(state.tick(1, 0), "DISPLAY always emits 0, so no transition");
+        assertFalse(state.tick(2, 0));
+        assertEquals(0, state.redstone());
+    }
 }

@@ -1,0 +1,20 @@
+{
+  "type": "gt6modern:source_shapeless",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "gt6modern:transport/fluid_pipe/26386"
+      }
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "gt6modern:transport/fluid_pipe/26381"
+  },
+  "source": {
+    "legacyLines": "101",
+    "legacyPath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java",
+    "legacySymbol": "CR.shapeless",
+    "sourceEntryKey": "source/src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java#L101#CR.shapeless@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

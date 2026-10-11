@@ -16,6 +16,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.attachment.AttachmentVisual;
+import org.gt6modern.neoforge.client.SelectorCoverTexture;
 import org.gt6modern.core.attachment.covers.CoverControllerBehavior;
 import org.gt6modern.core.attachment.covers.FluidFilterCoverBehavior;
 import org.gt6modern.core.attachment.covers.ItemFilterCoverBehavior;
@@ -143,6 +144,25 @@ public final class SideAttachmentRenderer<T extends BlockEntity>
                 buffers,
                 texture("redstoneemitter/" + redstoneSignal(visual)),
                 2,
+                packedLight,
+                packedOverlay
+            );
+            return;
+        }
+        if (org.gt6modern.core.attachment.AttachmentId.gt6Modern("cover_scale_progress").equals(visual.id())) {
+            renderLayer(poseStack, buffers, texture("progressredstone/circuit"), 1, packedLight, packedOverlay);
+            return;
+        }
+        SelectorCoverTexture.Plan plan = SelectorCoverTexture.plan(visual);
+        if (plan == null) {
+            return;
+        }
+        for (SelectorCoverTexture.Layer layer : plan.layers()) {
+            renderLayer(
+                poseStack,
+                buffers,
+                texture(layer.path()),
+                layer.index(),
                 packedLight,
                 packedOverlay
             );

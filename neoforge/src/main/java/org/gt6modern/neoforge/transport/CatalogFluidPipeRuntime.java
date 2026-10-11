@@ -1,0 +1,832 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.transport;
+
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import org.gt6modern.core.machine.CeramicJugFluid;
+import org.gt6modern.core.machine.sensor.SensorReading;
+import org.gt6modern.core.transport.NativeTransportRuntime;
+import org.gt6modern.core.transport.TransportCatalogEntry;
+import org.gt6modern.core.transport.TransportKind;
+import org.gt6modern.core.transport.TransportMediumProperties;
+import org.gt6modern.neoforge.attachment.AttachmentDirections;
+import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
+import org.gt6modern.neoforge.machine.CeramicJugFluidPolicy;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.BooleanSupplier;
+
+/**
+ * Storage / capability / persistence phase for a catalog-defined fluid pipe.
+ * World-flow methods are added in a later phase.
+ */
+final class CatalogFluidPipeRuntime {
+
+    private static final int SCHEMA = 2;
+
+    private final TransportCatalogEntry definition;
+    private final SideAttachmentComponent attachments;
+    private final Runnable changed;
+    private final BooleanSupplier unavailable;
+
+    // Reason: arrays are swapped atomically on load, so reference cannot be final.
+    ComponentFluidPipeTank[] tanks;
+    private final int[] receivedFrom;
+    private long lastFlowGameTime = Long.MIN_VALUE;
+    private long transferredAmount;
+
+    private final IFluidHandler[] sideHandlers = new IFluidHandler[Direction.values().length];
+    private final IFluidHandler unsidedHandler;
+
+    /**
+     * Cached classification runtime. Built lazily once; never reallocated per call.
+     */
+    private @Nullable NativeTransportRuntime cachedRuntime;
+
+    CatalogFluidPipeRuntime(TransportCatalogEntry definition,
+                            SideAttachmentComponent attachments,
+                            Runnable changed,
+                            BooleanSupplier unavailable) {
+        if (definition == null) {
+            throw new IllegalArgumentException("definition must not be null");
+        }
+        if (definition.kind() != TransportKind.FLUID_PIPE) {
+            throw new IllegalArgumentException("definition must be a FLUID_PIPE");
+        }
+        if (definition.capacity() <= 0L) {
+            throw new IllegalArgumentException("definition capacity must be > 0");
+        }
+        if (attachments == null) {
+            throw new IllegalArgumentException("attachments must not be null");
+        }
+        if (changed == null) {
+            throw new IllegalArgumentException("changed callback must not be null");
+        }
+        if (unavailable == null) {
+            throw new IllegalArgumentException("unavailable supplier must not be null");
+        }
+        this.definition = definition;
+        this.attachments = attachments;
+        this.changed = changed;
+        this.unavailable = unavailable;
+
+        int count = definition.channelCount();
+        if (count != 1 && count != 4 && count != 9) {
+            throw new IllegalArgumentException("FLUID_PIPE channel count must be 1, 4 or 9");
+        }
+        this.tanks = new ComponentFluidPipeTank[count];
+        for (int i = 0; i < count; i++) {
+            this.tanks[i] = new ComponentFluidPipeTank(definition.capacity(), changed, this::accepts);
+        }
+        this.receivedFrom = new int[count];
+
+        this.unsidedHandler = new PipeFluidHandler(null);
+        for (Direction side : Direction.values()) {
+            this.sideHandlers[side.get3DDataValue()] = new PipeFluidHandler(side);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Accessors
+    // ------------------------------------------------------------------
+
+    TransportCatalogEntry definition() {
+        return definition;
+    }
+
+    long storedAmount(int channel) {
+        return tanks[channel].storedAmount();
+    }
+
+    ComponentFluidPipeTank channel(int channel) {
+        return tanks[channel];
+    }
+
+    IFluidHandler fluidHandler(@Nullable Direction side) {
+        if (side == null) {
+            return unsidedHandler;
+        }
+        return sideHandlers[side.get3DDataValue()];
+    }
+
+    /**
+     * Raw pressure reading in the pipe's own unit: the sum of every channel's
+     * stored amount against {@code capacity * channelCount}. No scaling or
+     * division is applied here; the consuming sensor owns /1000 or /1000000.
+     */
+    SensorReading pressureReading() {
+        long sum = 0L;
+        for (ComponentFluidPipeTank tank : tanks) {
+            sum = Math.addExact(sum, tank.storedAmount());
+        }
+        long max = Math.multiplyExact(definition.capacity(), (long) tanks.length);
+        return new SensorReading(sum, max);
+    }
+
+    /**
+     * Progressmeter reading: total fluid moved by the flow phase since the
+     * last server tick reset, against the pipe's nominal volume. Counter is
+     * intentionally not clamped. Pure; no scaling or division is applied here.
+     */
+    SensorReading progressReading() {
+        return new SensorReading(transferredAmount, Math.multiplyExact(definition.capacity(), (long) tanks.length));
+    }
+
+    // ------------------------------------------------------------------
+    // Fluid acceptance
+    // ------------------------------------------------------------------
+
+    private boolean accepts(FluidStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return false;
+        }
+        if (cachedRuntime == null) {
+            cachedRuntime = new NativeTransportRuntime(definition);
+        }
+        return CeramicJugFluidPolicy.classify(stack)
+                .map(fluid -> cachedRuntime.accepts(new TransportMediumProperties(
+                        fluid.temperatureKelvin(),
+                        fluid.phase() == CeramicJugFluid.Phase.GAS,
+                        fluid.acid(),
+                        fluid.plasma(),
+                        fluid.magic())))
+                .orElse(false);
+    }
+
+    // ------------------------------------------------------------------
+    // Channel selection
+    // ------------------------------------------------------------------
+
+    /**
+     * Returns the channel index that the given fluid should be filled into.
+     * Prefers a channel holding the identical full fluid stack (even when
+     * full, to avoid spilling the same fluid into an extra channel), then the
+     * first empty channel. Returns -1 when no channel is usable.
+     */
+    int fillableChannel(FluidStack stack) {
+        if (stack == null || stack.isEmpty()) {
+            return -1;
+        }
+        if (!accepts(stack)) {
+            return -1;
+        }
+        for (int i = 0; i < tanks.length; i++) {
+            FluidStack existing = tanks[i].getFluidInTank(0);
+            if (!existing.isEmpty() && FluidStack.isSameFluidSameComponents(existing, stack)) {
+                return i;
+            }
+        }
+        for (int i = 0; i < tanks.length; i++) {
+            if (tanks[i].getFluidInTank(0).isEmpty()) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    // ------------------------------------------------------------------
+    // Side gating helpers
+    // ------------------------------------------------------------------
+
+    private boolean sideAllowsFill(Direction side, FluidStack stack) {
+        if (side == null) {
+            return true;
+        }
+        var face = AttachmentDirections.attachmentSide(side);
+        return attachments.accessPolicy(face).allowsConnection()
+                && attachments.allowsFluidFill(face, stack);
+    }
+
+    private boolean sideAllowsDrain(Direction side, FluidStack stack) {
+        if (side == null) {
+            return true;
+        }
+        var face = AttachmentDirections.attachmentSide(side);
+        return attachments.accessPolicy(face).allowsConnection()
+                && attachments.allowsFluidDrain(face, stack);
+    }
+
+    private boolean isAvailable() {
+        return !unavailable.getAsBoolean();
+    }
+
+    // ------------------------------------------------------------------
+    // Persistence
+    // ------------------------------------------------------------------
+
+    CompoundTag save(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("schema", SCHEMA);
+        tag.putInt("legacy_id", definition.legacyId());
+        tag.putLong("last_flow_game_time", lastFlowGameTime);
+        tag.putLong("transferred_amount", transferredAmount);
+
+        ListTag channels = new ListTag();
+        for (int i = 0; i < tanks.length; i++) {
+            CompoundTag entry = new CompoundTag();
+            entry.put("tank", tanks[i].save(registries));
+            entry.putInt("received_from", clampMask(receivedFrom[i]));
+            channels.add(entry);
+        }
+        tag.put("channels", channels);
+        return tag;
+    }
+
+    /**
+     * Loads state from the given tag without mutating this instance until the
+     * entire envelope has been validated. Malformed data leaves current state
+     * untouched.
+     */
+    void load(CompoundTag tag, HolderLookup.Provider registries) {
+        if (tag == null) {
+            throw new IllegalArgumentException("fluid pipe state tag must not be null");
+        }
+        if (!tag.contains("schema", Tag.TAG_INT)) {
+            throw new IllegalArgumentException("fluid pipe state missing schema");
+        }
+        int schema = tag.getInt("schema");
+        if (schema != 1 && schema != SCHEMA) {
+            throw new IllegalArgumentException("unsupported fluid pipe schema: " + schema);
+        }
+        if (!tag.contains("legacy_id", Tag.TAG_INT)) {
+            throw new IllegalArgumentException("fluid pipe state missing legacy_id");
+        }
+        if (tag.getInt("legacy_id") != definition.legacyId()) {
+            throw new IllegalArgumentException("fluid pipe legacy_id mismatch");
+        }
+        if (!tag.contains("last_flow_game_time", Tag.TAG_LONG)) {
+            throw new IllegalArgumentException("fluid pipe state missing last_flow_game_time");
+        }
+        long loadedLastFlow = tag.getLong("last_flow_game_time");
+
+        long loadedTransferred = 0L;
+        if (schema >= 2) {
+            if (!tag.contains("transferred_amount", Tag.TAG_LONG)) {
+                throw new IllegalArgumentException("fluid pipe state missing transferred_amount");
+            }
+            loadedTransferred = tag.getLong("transferred_amount");
+            if (loadedTransferred < 0L) {
+                throw new IllegalArgumentException("fluid pipe transferred_amount must be >= 0");
+            }
+        }
+
+        if (!tag.contains("channels", Tag.TAG_LIST)) {
+            throw new IllegalArgumentException("fluid pipe state missing channels");
+        }
+        ListTag channels = tag.getList("channels", Tag.TAG_COMPOUND);
+        if (channels.size() != tanks.length) {
+            throw new IllegalArgumentException("fluid pipe channel count mismatch");
+        }
+
+        ComponentFluidPipeTank[] loadedTanks = new ComponentFluidPipeTank[tanks.length];
+        int[] loadedMasks = new int[receivedFrom.length];
+
+        for (int i = 0; i < channels.size(); i++) {
+            CompoundTag entry = channels.getCompound(i);
+            if (!entry.contains("tank", Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException("fluid pipe channel missing tank");
+            }
+            if (!entry.contains("received_from", Tag.TAG_INT)) {
+                throw new IllegalArgumentException("fluid pipe channel missing received_from");
+            }
+            int mask = entry.getInt("received_from");
+            if (mask < 0 || mask > 63) {
+                throw new IllegalArgumentException("fluid pipe received_from mask out of range: " + mask);
+            }
+            ComponentFluidPipeTank restored =
+                    new ComponentFluidPipeTank(definition.capacity(), changed, this::accepts);
+            restored.load(entry.getCompound("tank"), registries);
+            loadedTanks[i] = restored;
+            loadedMasks[i] = mask;
+        }
+
+        // Commit atomically.
+        this.tanks = loadedTanks;
+        System.arraycopy(loadedMasks, 0, this.receivedFrom, 0, loadedMasks.length);
+        this.lastFlowGameTime = loadedLastFlow;
+        this.transferredAmount = loadedTransferred;
+    }
+
+    private static int clampMask(int mask) {
+        if (mask < 0) {
+            return 0;
+        }
+        if (mask > 63) {
+            return 63;
+        }
+        return mask;
+    }
+
+    // ------------------------------------------------------------------
+    // Handlers
+    // ------------------------------------------------------------------
+
+private static final int DIRECTION_COUNT = 6;
+
+private record LoadedTarget(IFluidHandler handler, boolean pipe, long stored, long capacity, Direction side) {}
+
+long tickServer(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
+    if (level == null || owner == null) {
+        return 0L;
+    }
+    if (!isAvailable()) {
+        return 0L;
+    }
+    if (level.isClientSide()) {
+        return 0L;
+    }
+    long now = level.getGameTime();
+    if (this.lastFlowGameTime == now) {
+        return 0L;
+    }
+    this.lastFlowGameTime = now;
+    this.transferredAmount = 0L;
+    changed.run();
+    long totalMoved = 0L;
+    for (int channel = 0; channel < tanks.length; channel++) {
+        totalMoved += fillCauldrons(level, owner, channel);
+        long sourceLong = tanks[channel].storedAmount();
+        if (sourceLong > 0L) {
+            totalMoved += flowChannel(level, owner, channel, sourceLong);
+        }
+        if (receivedFrom[channel] != 0) {
+            receivedFrom[channel] = 0;
+            changed.run();
+        }
+    }
+    return totalMoved;
+}
+
+private long transferSlices(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, int channel, Direction side, long amountLong, boolean removing) {
+    if (amountLong <= 0L) {
+        return 0L;
+    }
+    ComponentFluidPipeTank tank = tanks[channel];
+    long movedTotal = 0L;
+    long remaining = amountLong;
+    try (ComponentFluidPipeTank.TransferSession session = tank.openTransfer(
+        () -> isAvailable()
+            && !owner.isRemoved()
+            && CatalogItemPipeRuntime.loadedChunk(level, owner.getBlockPos()) != null
+            && CatalogItemPipeRuntime.loadedChunk(level, owner.getBlockPos())
+                .getBlockEntities().get(owner.getBlockPos()) == owner
+            && sideAllowsDrain(side, tank.getFluidInTank(0)))) {
+        while (remaining > 0L) {
+            if (!isAvailable() || owner.isRemoved() || !sideAllowsDrain(side, tank.getFluidInTank(0))) {
+                break;
+            }
+            // Pressure was validated during planning; per-slice validation checks only live room and identity.
+            LoadedTarget live = loadedTarget(level, owner, side, tank.getFluidInTank(0), tank.storedAmount(), true);
+            if (live == null) break;
+            var ownChunk = CatalogItemPipeRuntime.loadedChunk(level, owner.getBlockPos());
+            if (ownChunk == null || ownChunk.getBlockEntities().get(owner.getBlockPos()) != owner) break;
+            if (live == null) {
+                break;
+            }
+            int slice = (int) Math.min(Integer.MAX_VALUE, remaining);
+            int moved = org.gt6modern.neoforge.fluid.TransactionalFluidTransfer.move(session, live.handler(), slice);
+            if (moved <= 0) {
+                break;
+            }
+            remaining -= moved;
+            movedTotal += moved;
+            this.transferredAmount += moved;
+            if (moved < slice) {
+                break;
+            }
+        }
+    }
+    return movedTotal;
+}
+
+private java.util.List<LoadedTarget> collectTargets(net.minecraft.server.level.ServerLevel level,
+                                                    CatalogTransportBlockEntity owner,
+                                                    int channel,
+                                                    FluidStack sourceStack,
+                                                    boolean removing) {
+    java.util.List<LoadedTarget> result = new java.util.ArrayList<>(DIRECTION_COUNT);
+    if (sourceStack == null || sourceStack.isEmpty()) {
+        return result;
+    }
+    net.minecraft.core.BlockPos origin = owner.getBlockPos();
+    int channelMask = 1 << channel;
+    int receivedMask = receivedFrom[channel];
+    long sourceLong = tanks[channel].storedAmount();
+    for (Direction side : Direction.values()) {
+        int sideIndex = side.get3DDataValue();
+        int bit = 1 << sideIndex;
+        if (!removing && (receivedMask & bit) != 0) {
+            continue;
+        }
+        if (!sideAllowsDrain(side, sourceStack)) {
+            continue;
+        }
+        LoadedTarget probe = loadedTarget(level, owner, side, sourceStack, sourceLong, removing);
+        if (probe != null) {
+            result.add(probe);
+        }
+    }
+    return result;
+}
+
+private static long[] probeTypedPipe(IFluidHandler handler, FluidStack sourceStack, long sourceLong, boolean removing) {
+    {
+        int tanks = handler.getTanks();
+        for (int i = 0; i < tanks; i++) {
+            FluidStack existing = handler.getFluidInTank(i);
+            boolean match = existing != null
+                    && !existing.isEmpty()
+                    && FluidStack.isSameFluidSameComponents(existing, sourceStack);
+            FluidStack probe;
+            if (match) {
+                long existingAmount = existing.getAmount();
+                if (!removing && existingAmount >= sourceLong) {
+                    return null;
+                }
+                long room = (long) handler.getTankCapacity(i) - existingAmount;
+                if (room <= 0L) {
+                    return null;
+                }
+                probe = sourceStack.copyWithAmount((int) Math.min(Integer.MAX_VALUE, room));
+            } else if (existing == null || existing.isEmpty()) {
+                int cap = handler.getTankCapacity(i);
+                if (cap <= 0) {
+                    continue;
+                }
+                probe = sourceStack.copyWithAmount(Math.min(Integer.MAX_VALUE, cap));
+            } else {
+                continue;
+            }
+            int sim = handler.fill(probe, IFluidHandler.FluidAction.SIMULATE);
+            if (sim > 0) {
+                long stored = match ? existing.getAmount() : 0L;
+                long capacity = handler.getTankCapacity(i);
+                return new long[]{stored, capacity};
+            }
+        }
+    }
+    return null;
+}
+
+private static long acceptedAgainst(IFluidHandler handler, FluidStack sourceStack) {
+    FluidStack probe = sourceStack.copyWithAmount(sourceStack.getAmount());
+    int accepted = handler.fill(probe, IFluidHandler.FluidAction.SIMULATE);
+    if (accepted <= 0) {
+        return 0L;
+    }
+    return accepted;
+}
+
+long flushOnRemoval(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner) {
+    if (level == null || owner == null) {
+        return 0L;
+    }
+    long discardedTotal = 0L;
+    for (int channel = 0; channel < tanks.length; channel++) {
+        long sourceLong = tanks[channel].storedAmount();
+        if (sourceLong > 0L) {
+            FluidStack sourceStack = tanks[channel].getFluidInTank(0);
+            if (sourceStack != null && !sourceStack.isEmpty()) {
+                java.util.List<LoadedTarget> targets = collectTargets(level, owner, channel, sourceStack, true);
+                ComponentFluidPipeTank tank = tanks[channel];
+                for (LoadedTarget target : targets) {
+                    long remaining = tank.storedAmount();
+                    if (remaining <= 0L) {
+                        break;
+                    }
+                    long moved = transferSlices(level, owner, channel, target.side(), remaining, true);
+                    if (moved <= 0L) {
+                        continue;
+                    }
+                }
+            }
+            long remainder = tanks[channel].storedAmount();
+            if (remainder > 0L) {
+                discardedTotal += drainDiscard(tanks[channel], remainder);
+            }
+        }
+        if (receivedFrom[channel] != 0) {
+            receivedFrom[channel] = 0;
+        }
+    }
+    changed.run();
+    return discardedTotal;
+}
+
+private long drainDiscard(ComponentFluidPipeTank tank, long amountLong) {
+    if (amountLong <= 0L) {
+        return 0L;
+    }
+    long removed = 0L;
+    long remaining = amountLong;
+    while (remaining > 0L) {
+        int slice = (int) Math.min(Integer.MAX_VALUE, remaining);
+        FluidStack drained = tank.drain(slice, IFluidHandler.FluidAction.EXECUTE);
+        int drainedAmount = drained == null ? 0 : drained.getAmount();
+        if (drainedAmount <= 0) {
+            break;
+        }
+        removed += drainedAmount;
+        remaining -= drainedAmount;
+        if (drainedAmount < slice) {
+            break;
+        }
+    }
+    return removed;
+}
+
+private long flowChannel(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, int channel, long sourceLong) {
+    var stack = tanks[channel].getFluidInTank(0);
+    java.util.List<LoadedTarget> targets = collectTargets(level, owner, channel, stack, false);
+    java.util.List<org.gt6modern.core.transport.FluidPipeFlowTarget> snapshots = new java.util.ArrayList<>(targets.size());
+    for (int i = 0; i < targets.size(); i++) {
+        LoadedTarget t = targets.get(i);
+        snapshots.add(new org.gt6modern.core.transport.FluidPipeFlowTarget(i, t.pipe(), t.stored(), t.capacity()));
+    }
+    org.gt6modern.core.transport.FluidPipeFlowPlan plan = org.gt6modern.core.transport.FluidPipeFlow.plan(sourceLong, tanks[channel].capacity(), Math.max(1L, tanks[channel].capacity() / 2), snapshots);
+    long movedTotal = 0L;
+    for (org.gt6modern.core.transport.FluidPipeFlowAllocation a : plan.allocations()) {
+        movedTotal += transferSlices(level, owner, channel, targets.get(a.targetIndex()).side(), a.amountMb(), false);
+    }
+    return movedTotal;
+}
+
+static IFluidHandler loadedFluidEndpoint(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos, Direction side) {
+    net.minecraft.world.level.chunk.LevelChunk chunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+    if (chunk == null) return null;
+    net.minecraft.world.level.block.state.BlockState state = chunk.getBlockState(pos);
+    net.minecraft.world.level.block.entity.BlockEntity be = chunk.getBlockEntities().get(pos);
+    if (be != null && be.isRemoved()) return null;
+    if (state.hasBlockEntity() && be == null) return null;
+    return level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.FluidHandler.BLOCK, pos, state, be, side);
+}
+
+private LoadedTarget loadedTarget(net.minecraft.server.level.ServerLevel level, CatalogTransportBlockEntity owner, Direction side, FluidStack sourceStack, long sourceLong, boolean removing) {
+    net.minecraft.world.level.chunk.LevelChunk chunk = CatalogItemPipeRuntime.loadedChunk(level, owner.getBlockPos().relative(side));
+    if (chunk == null) {
+        return null;
+    }
+    net.minecraft.core.BlockPos pos = owner.getBlockPos().relative(side);
+    net.minecraft.world.level.block.entity.BlockEntity be = chunk.getBlockEntities().get(pos);
+    if (be != null && be.isRemoved()) {
+        return null;
+    }
+    if (be == null) {
+        if (chunk.getBlockState(pos).hasBlockEntity()) {
+            return null;
+        }
+    }
+    if (be instanceof TransportNodeHost) {
+        TransportNodeHost node = (TransportNodeHost) be;
+        if (!(owner.canConnectTransport(side, node) && node.canConnectTransport(side.getOpposite(), owner))) {
+            return null;
+        }
+    }
+    net.minecraft.world.level.block.state.BlockState state = chunk.getBlockState(pos);
+    if (state.is(net.minecraft.world.level.block.Blocks.CAULDRON) || state.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON)) {
+        return null;
+    }
+    IFluidHandler handler = loadedFluidEndpoint(level, pos, side.getOpposite());
+    if (handler == null) {
+        return null;
+    }
+    if (be instanceof CatalogTransportBlockEntity) {
+        CatalogTransportBlockEntity catalog = (CatalogTransportBlockEntity) be;
+        CatalogFluidPipeRuntime runtime = catalog.fluidPipeRuntime();
+        if (runtime == null) {
+            return null;
+        }
+        int index = runtime.fillableChannel(sourceStack);
+        if (index < 0) {
+            return null;
+        }
+        long stored = runtime.storedAmount(index);
+        long capacity = runtime.channel(index).capacity();
+        if (stored >= capacity) {
+            return null;
+        }
+        if (!removing && stored >= sourceLong) {
+            return null;
+        }
+        if (handler.fill(sourceStack, IFluidHandler.FluidAction.SIMULATE) <= 0) {
+            return null;
+        }
+        return new LoadedTarget(handler, true, stored, capacity, side);
+    }
+    if (be instanceof BronzeFluidPipeBlockEntity) {
+        long[] probe = probeTypedPipe(handler, sourceStack, sourceLong, removing);
+        if (probe == null) {
+            return null;
+        }
+        return new LoadedTarget(handler, true, probe[0], probe[1], side);
+    }
+    if (be instanceof TransportNodeHost) {
+        return null;
+    }
+    long accepted = acceptedAgainst(handler, sourceStack);
+    if (accepted <= 0L) {
+        return null;
+    }
+    if (accepted == Integer.MAX_VALUE) {
+        accepted = this.definition.capacity();
+    }
+    return new LoadedTarget(handler, false, 0L, accepted, side);
+}
+
+    private long fillCauldrons(
+        net.minecraft.server.level.ServerLevel level,
+        CatalogTransportBlockEntity owner,
+        int channel
+    ) {
+        if (channel < 0 || channel >= tanks.length) return 0L;
+        if (definition.capacity() < 334) return 0L;
+        FluidStack stack = tanks[channel].getFluidInTank(0);
+        if (stack.isEmpty()) return 0L;
+        FluidStack defaultWater =
+            new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 1);
+        if (!FluidStack.isSameFluidSameComponents(stack, defaultWater)) return 0L;
+
+        long moved = 0L;
+        net.minecraft.core.BlockPos ownerPos = owner.getBlockPos();
+        for (net.minecraft.core.Direction direction :
+                net.minecraft.core.Direction.values()) {
+            net.minecraft.core.BlockPos pos = ownerPos.relative(direction);
+            if (CatalogItemPipeRuntime.loadedChunk(level, pos) == null) continue;
+            if (!sideAllowsDrain(direction, stack)) continue;
+            if (!isAvailable()) continue;
+            if (owner.isRemoved()) break;
+            net.minecraft.world.level.chunk.LevelChunk ownerChunk =
+                CatalogItemPipeRuntime.loadedChunk(level, ownerPos);
+            if (ownerChunk == null) break;
+            if (ownerChunk.getBlockEntities().get(ownerPos) != owner) break;
+
+            net.minecraft.world.level.block.state.BlockState state = CatalogItemPipeRuntime.loadedChunk(level, pos).getBlockState(pos);
+            int currentLevel;
+            if (state.is(net.minecraft.world.level.block.Blocks.CAULDRON)) {
+                currentLevel = 0;
+            } else if (state.is(net.minecraft.world.level.block.Blocks.WATER_CAULDRON)) {
+                currentLevel = state.getValue(
+                    net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL
+                );
+            } else {
+                continue;
+            }
+
+            java.util.Optional<org.gt6modern.core.machine.FluidTapCauldronPlan> plan =
+                org.gt6modern.core.machine.FluidTapCauldronPlan.forWater(
+                    currentLevel, tanks[channel].storedAmount()
+                );
+            if (plan.isEmpty()) continue;
+
+            net.minecraft.world.level.block.state.BlockState before = state;
+            try (ComponentFluidPipeTank.TransferSession session =
+                     tanks[channel].openTransfer()) {
+                boolean ok = org.gt6modern.neoforge.machine.FluidTapBlock.transferToCauldron(
+                    session,
+                    stack,
+                    plan.get(),
+                    before,
+                    new org.gt6modern.neoforge.machine.FluidTapBlock.CauldronWorldAccess() {
+                        @Override
+                        public net.minecraft.world.level.block.state.BlockState current() {
+                            if (CatalogItemPipeRuntime.loadedChunk(level, pos) == null) {
+                                return net.minecraft.world.level.block.Blocks.AIR
+                                    .defaultBlockState();
+                            }
+                            return CatalogItemPipeRuntime.loadedChunk(level, pos).getBlockState(pos);
+                        }
+
+                        @Override
+                        public boolean set(net.minecraft.world.level.block.state.BlockState s) {
+                            if (CatalogItemPipeRuntime.loadedChunk(level, pos) == null) return false;
+                            return level.setBlock(
+                                pos, s, net.minecraft.world.level.block.Block.UPDATE_ALL
+                            );
+                        }
+                    }
+                );
+                if (ok) moved += plan.get().drainMb();
+            }
+        }
+        return moved;
+    }
+
+    private final class PipeFluidHandler implements IFluidHandler {
+
+        private final @Nullable Direction side;
+
+        PipeFluidHandler(@Nullable Direction side) {
+            this.side = side;
+        }
+
+        @Override
+        public int getTanks() {
+            return tanks.length;
+        }
+
+        @Override
+        public FluidStack getFluidInTank(int tank) {
+            if (tank < 0 || tank >= tanks.length) {
+                return FluidStack.EMPTY;
+            }
+            return tanks[tank].getFluidInTank(0).copy();
+        }
+
+        @Override
+        public int getTankCapacity(int tank) {
+            if (tank < 0 || tank >= tanks.length) {
+                return 0;
+            }
+            return (int) Math.min(Integer.MAX_VALUE, tanks[tank].capacity());
+        }
+
+        @Override
+        public boolean isFluidValid(int tank, FluidStack stack) {
+            if (tank < 0 || tank >= tanks.length) {
+                return false;
+            }
+            if (!isAvailable()) {
+                return false;
+            }
+            int target = fillableChannel(stack);
+            return target == tank && sideAllowsFill(side, stack);
+        }
+
+        @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            if (resource == null || resource.isEmpty()) {
+                return 0;
+            }
+            if (!isAvailable()) {
+                return 0;
+            }
+            int target = fillableChannel(resource);
+            if (target < 0) {
+                return 0;
+            }
+            if (!sideAllowsFill(side, resource)) {
+                return 0;
+            }
+            int accepted = tanks[target].fill(resource, action);
+            if (accepted > 0 && action == FluidAction.EXECUTE) {
+                if (side != null) {
+                    receivedFrom[target] |= (1 << side.get3DDataValue());
+                }
+            }
+            return accepted;
+        }
+
+        @Override
+        public FluidStack drain(FluidStack resource, FluidAction action) {
+            if (resource == null || resource.isEmpty()) {
+                return FluidStack.EMPTY;
+            }
+            if (!isAvailable()) {
+                return FluidStack.EMPTY;
+            }
+            for (int i = 0; i < tanks.length; i++) {
+                FluidStack existing = tanks[i].getFluidInTank(0);
+                if (existing.isEmpty()) {
+                    continue;
+                }
+                if (!FluidStack.isSameFluidSameComponents(existing, resource)) {
+                    continue;
+                }
+                if (!sideAllowsDrain(side, tanks[i].getFluidInTank(0))) {
+                    continue;
+                }
+                return tanks[i].drain(resource, action);
+            }
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            if (maxDrain <= 0) {
+                return FluidStack.EMPTY;
+            }
+            if (!isAvailable()) {
+                return FluidStack.EMPTY;
+            }
+            for (int i = 0; i < tanks.length; i++) {
+                if (tanks[i].storedAmount() <= 0) {
+                    continue;
+                }
+                if (!sideAllowsDrain(side, tanks[i].getFluidInTank(0))) {
+                    continue;
+                }
+                FluidStack drained = tanks[i].drain(maxDrain, action);
+                if (!drained.isEmpty()) {
+                    return drained;
+                }
+            }
+            return FluidStack.EMPTY;
+        }
+    }
+}
+

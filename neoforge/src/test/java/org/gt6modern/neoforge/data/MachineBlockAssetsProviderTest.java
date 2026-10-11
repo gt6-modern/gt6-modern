@@ -55,6 +55,40 @@ class MachineBlockAssetsProviderTest {
             ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")
         ));
     }
+    @Test
+    void massStorageTintTouchesOnlyColoredFaces() throws Exception {
+        int[] ids = {6000186, 6200187, 6983, 6984, 6985, 6986, 6987, 6988, 6989, 6990,
+                     6991, 6992, 6993, 6994, 6995, 6996, 6997, 6998, 6999, 4000185, 7300183};
+        for (int id : ids) {
+            boolean mass = id != 4000185 && id != 7300183;
+            try (java.io.InputStream in = getClass().getResourceAsStream(
+                    "/assets/gt6modern/models/block/machine/storage_item/" + id + ".json")) {
+                org.junit.jupiter.api.Assertions.assertNotNull(in);
+                com.google.gson.JsonObject root =
+                        com.google.gson.JsonParser.parseReader(
+                                new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                                .getAsJsonObject();
+                com.google.gson.JsonArray elems = root.getAsJsonArray("elements");
+                assertEquals(2, elems.size());
+                for (int e = 0; e < 2; e++) {
+                    com.google.gson.JsonObject faces =
+                            elems.get(e).getAsJsonObject().getAsJsonObject("faces");
+                    for (String face : new String[]{"north", "south", "east", "west", "up", "down"}) {
+                        com.google.gson.JsonObject f = faces.getAsJsonObject(face);
+                        if (e == 0) {
+                            assertEquals(mass, f.has("tintindex"));
+                            if (mass) {
+                                assertEquals(0, f.get("tintindex").getAsInt());
+                            }
+                        } else {
+                            org.junit.jupiter.api.Assertions.assertFalse(f.has("tintindex"));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
 
     /**
      * The H03 S9 batch 4/5 flux_compat converters and dynamite are CustomIcon

@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.energy.EnergyConductionResult;
 import org.gt6modern.core.energy.EnergyPacket;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.transport.NativeTransportRuntime;
 import org.gt6modern.core.transport.TransportCatalogEntry;
 import org.gt6modern.core.transport.TransportFamilyId;
@@ -25,7 +26,10 @@ import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.attachment.Gt6Attachments;
 import org.gt6modern.neoforge.attachment.SideAttachmentComponent;
 import org.gt6modern.neoforge.attachment.SideAttachmentHost;
+import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
+
+import java.util.Optional;
 
 /** Persistent server-authoritative node for every data-driven transport definition. */
 public final class CatalogTransportBlockEntity extends BlockEntity
@@ -35,8 +39,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private static final String SCHEMA_VERSION = "schema_version";
     private static final String LEGACY_ID = "legacy_id";
     private static final String REDSTONE_SIGNAL = "redstone_signal";
+    private static final String REDSTONE_WIRE_DATA = "gt6modern_redstone_wire";
     private static final String ATTACHMENTS = "gt6modern_attachments";
     private static final String ATTACHMENT_VISUALS = "gt6modern_attachment_visuals";
+    private static final String ITEM_PIPE_DATA = "gt6modern_catalog_item_pipe";
+    private static final String ITEM_PIPE_SIDES = "gt6modern_catalog_item_sides";
+    private static final String FLUID_PIPE_DATA = "gt6modern_catalog_fluid_pipe";
+    private static final String DISABLED_INPUTS = "disabled_inputs";
+    private static final String DISABLED_OUTPUTS = "disabled_outputs";
 
     private final TransportCatalogEntry definition;
     private final NativeTransportRuntime runtime;
@@ -44,6 +54,11 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private final SideAttachmentComponent attachments = new SideAttachmentComponent(
         Gt6Attachments.REGISTRY, this::attachmentChanged
     );
+    private final CatalogItemPipeRuntime itemPipe;
+    private final CatalogFluidPipeRuntime fluidPipe;
+    private final CatalogEnergyWireRuntime energyWire;
+    private final CatalogLaserWireRuntime laserWire;
+    private final CatalogRedstoneRuntime redstoneWire;
 
     public CatalogTransportBlockEntity(BlockPos pos, BlockState state) {
         super(Gt6BlockEntities.CATALOG_TRANSPORT.get(), pos, state);
@@ -55,12 +70,101 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         transportType = new TransportType(
             definition.id(), family(definition.kind()), definition.materialId()
         );
+        itemPipe = definition.kind() == TransportKind.ITEM_PIPE
+            ? new CatalogItemPipeRuntime(
+                definition, attachments, this::setChanged, this::isRemoved
+            )
+            : null;
+        fluidPipe = definition.kind() == TransportKind.FLUID_PIPE
+            ? new CatalogFluidPipeRuntime(
+                definition, attachments, this::setChanged, this::isRemoved
+            )
+            : null;
+        energyWire = CatalogEnergyWireRuntime.supports(definition.kind())
+            ? new CatalogEnergyWireRuntime(this)
+            : null;
+        laserWire = definition.kind() == TransportKind.LASER_WIRE
+            ? new CatalogLaserWireRuntime(this)
+            : null;
+        redstoneWire = definition.kind() == TransportKind.REDSTONE_WIRE
+            ? new CatalogRedstoneRuntime(this)
+            : null;
     }
 
     @Override public TransportCatalogEntry definition() { return definition; }
     @Override public TransportType transportType() { return transportType; }
     @Override public SideAttachmentComponent attachments() { return attachments; }
     public Gt6TransportHandler transportHandler(Direction side) { return this; }
+
+    @Override public int attachmentMode() {
+        if (redstoneWire == null) {
+            throw new UnsupportedOperationException("No redstone wire attachment present");
+        }
+        return redstoneWire.mode();
+    }
+
+    @Override public void setAttachmentMode(int mode) {
+        if (redstoneWire == null) {
+            throw new UnsupportedOperationException("No redstone wire attachment present");
+        }
+        redstoneWire.setMode(mode);
+    }
+
+    public net.neoforged.neoforge.items.IItemHandler itemHandler(Direction side) {
+        return itemPipe == null ? null : itemPipe.itemHandler(side);
+    }
+
+    CatalogItemPipeRuntime itemPipeRuntime() { return itemPipe; }
+
+    public net.neoforged.neoforge.fluids.capability.IFluidHandler fluidHandler(Direction side) {
+        return fluidPipe == null ? null : fluidPipe.fluidHandler(side);
+    }
+
+    CatalogFluidPipeRuntime fluidPipeRuntime() { return fluidPipe; }
+
+    /**
+     * Raw pipe pressure reading, in the pipe's own unit. Empty when this node
+     * is not a fluid pipe. No scaling is applied; the sensor owns the divisor.
+     */
+    public Optional<SensorReading> pressureReading() {
+        return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.pressureReading());
+    }
+
+    /**
+     * Projected item-pipe progress for the current item transport window
+     * containing {@code gameTime}. Empty when this node is not an item pipe.
+     * Delegates to the package-private provider without publishing or mutating
+     * any state; the sensor owns all kind/removal gating and time selection.
+     */
+    public Optional<SensorReading> itemPipeProgressReading(long gameTime) {
+        return itemPipe == null ? Optional.empty() : Optional.of(itemPipe.progressReading(gameTime));
+    }
+
+    /**
+     * Raw persisted fluid-pipe progress reading, in the pipe's own outgoing
+     * counter epoch (never the pressure divisor and never normalized to the
+     * projected item window). Empty when this node is not a fluid pipe. No
+     * mutable publication.
+     */
+    public Optional<SensorReading> fluidPipeProgressReading() {
+        return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.progressReading());
+    }
+
+    public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
+
+    public CatalogLaserWireRuntime laserRuntime() { return laserWire; }
+
+    public CatalogRedstoneRuntime redstoneRuntime() { return redstoneWire; }
+
+    public static net.minecraft.world.level.SignalGetter loadedSignalView(Level level) {
+        return new LoadedSignalView(level);
+    }
+
+    public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (energyWire != null) return energyWire.handler(side);
+        if (laserWire != null) return laserWire.handler(side);
+        return null;
+    }
 
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
@@ -71,14 +175,21 @@ public final class CatalogTransportBlockEntity extends BlockEntity
             case ITEM_PIPE -> definition.kind() == TransportKind.ITEM_PIPE;
             case LOGISTICS -> definition.kind() == TransportKind.LOGISTICS_WIRE;
             case REDSTONE_WIRE -> definition.kind() == TransportKind.REDSTONE_WIRE;
+            case SWITCHABLE_MODE -> definition.kind() == TransportKind.REDSTONE_WIRE;
             default -> false;
         };
     }
 
     @Override
     public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
-        return side != null
-            && attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
+        if (side == null) {
+            return false;
+        }
+        if (definition.kind() == TransportKind.ITEM_PIPE
+            && !(neighbor instanceof CatalogTransportBlockEntity)) {
+            return false;
+        }
+        return attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
                 .allowsConnection()
             && TypedTransportNodeHost.super.canConnectTransport(side, neighbor);
     }
@@ -92,21 +203,190 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     @Override public EnergyConductionResult transferEnergy(EnergyPacket packet, boolean simulate) {
         return runtime.transferEnergy(packet, simulate);
     }
-    @Override public int redstoneSignal() { return runtime.redstoneSignal(); }
+    @Override public int redstoneSignal() {
+        return redstoneWire == null ? runtime.redstoneSignal() : redstoneWire.visualSignal();
+    }
+
+    /**
+     * Compatibility snapshot setter: restores an externally observed redstone level
+     * without changing the wire's ongoing mode. Use {@link
+     * org.gt6modern.neoforge.transport.CatalogRedstoneRuntime#setMode} to drive the
+     * explicit runtime mode.
+     */
     @Override public void setRedstoneSignal(int signal) {
-        int before = runtime.redstoneSignal();
-        runtime.setRedstoneSignal(signal);
-        if (before != signal) attachmentChanged();
+        int before = redstoneSignal();
+        if (redstoneWire != null) {
+            redstoneWire.restoreLegacySignal(signal);
+        } else {
+            runtime.setRedstoneSignal(signal);
+        }
+        if (before != redstoneSignal()) attachmentChanged();
     }
 
     public static void serverTick(
         Level level, BlockPos pos, BlockState state, CatalogTransportBlockEntity entity
     ) {
+        // beginTick() resets the compatibility reserve/energy layer only; it is not real
+        // item accounting for the item pipe runtime.
         entity.runtime.beginTick();
-        entity.attachments.refreshHostState(side -> {
+        entity.refreshAttachmentControl(level);
+        if (entity.redstoneWire != null
+                && level instanceof net.minecraft.server.level.ServerLevel) {
+            entity.dispatchSelectorEvent(
+                org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.PRE_TICK, level
+            );
+        }
+        if (entity.energyWire != null) {
+            entity.energyWire.tickServer(level);
+        }
+        if (entity.laserWire != null) {
+            entity.laserWire.tickServer(level);
+        }
+        if (entity.redstoneWire != null) {
+            entity.redstoneWire.tickServer(level);
+        }
+        if (entity.itemPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
+            entity.itemPipe.tickServer(server, entity);
+        }
+        if (entity.fluidPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
+            entity.fluidPipe.tickServer(server, entity);
+        }
+        if (entity.redstoneWire != null
+                && level instanceof net.minecraft.server.level.ServerLevel) {
+            entity.dispatchSelectorEvent(
+                org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.POST_TICK, level
+            );
+        }
+    }
+
+    void refreshAttachmentControl(Level actualLevel) {
+        if (actualLevel == null) return;
+        LoadedSignalView view = new LoadedSignalView(actualLevel);
+        attachments.refreshHostState(side -> {
             Direction direction = AttachmentDirections.direction(side);
-            return level.getSignal(pos.relative(direction), direction);
+            return view.getSignal(getBlockPos().relative(direction), direction);
         });
+    }
+
+    @Override public void onLoad() {
+        super.onLoad();
+        Level actualLevel = getLevel();
+        if (actualLevel == null || actualLevel.isClientSide || redstoneWire == null) {
+            return;
+        }
+        refreshAttachmentControl(actualLevel);
+        dispatchSelectorEvent(
+            org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.LOADED, actualLevel
+        );
+    }
+
+    private int incomingSignal(Level actualLevel, Direction direction) {
+        return loadedSignalView(actualLevel).getSignal(getBlockPos().relative(direction), direction);
+    }
+
+    void dispatchSelectorEvent(
+        org.gt6modern.core.attachment.SelectorAttachmentLogic.Event event, Level actualLevel
+    ) {
+        attachments.consumeSelectorRemoval(this);
+        attachments.selectorEvent(event, this, side -> incomingSignal(
+            actualLevel, AttachmentDirections.direction(side)
+        ));
+    }
+
+    /**
+     * Bounded vanilla + built-in GT6 host scope: reads only already-loaded chunks via
+     * {@link CatalogItemPipeRuntime#loadedChunk} so observation cannot retain chunks. All
+     * BlockGetter reads are served from the bounded view; built-in GT6 host signal callbacks
+     * read committed fields through that view. Not a guarantee for arbitrary mod callbacks.
+     */
+    private static final class LoadedSignalView implements net.minecraft.world.level.SignalGetter {
+        private final Level sourceLevel;
+
+        private LoadedSignalView(Level sourceLevel) {
+            this.sourceLevel = sourceLevel;
+        }
+
+        private net.minecraft.world.level.chunk.LevelChunk chunk(BlockPos pos) {
+            return CatalogItemPipeRuntime.loadedChunk(sourceLevel, pos);
+        }
+
+        @Override
+        public BlockState getBlockState(BlockPos pos) {
+            net.minecraft.world.level.chunk.LevelChunk chunk = chunk(pos);
+            return chunk != null ? chunk.getBlockState(pos) : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        }
+
+        @Override
+        public BlockEntity getBlockEntity(BlockPos pos) {
+            net.minecraft.world.level.chunk.LevelChunk chunk = chunk(pos);
+            if (chunk == null) return null;
+            BlockEntity be = chunk.getBlockEntities().get(pos);
+            return be != null && be.isRemoved() ? null : be;
+        }
+
+        @Override
+        public net.minecraft.world.level.material.FluidState getFluidState(BlockPos pos) {
+            return getBlockState(pos).getFluidState();
+        }
+
+        @Override
+        public int getHeight() {
+            return sourceLevel.getHeight();
+        }
+
+        @Override
+        public int getMinBuildHeight() {
+            return sourceLevel.getMinBuildHeight();
+        }
+
+        private int coverWeakSignal(BlockPos pos, Direction direction, SideAttachmentHost host) {
+            org.gt6modern.core.attachment.SideAttachment attachment = host.attachments()
+                .attachment(AttachmentDirections.attachmentSide(direction.getOpposite()))
+                .orElse(null);
+            return attachment != null
+                && org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
+                ? Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment) : 0;
+        }
+
+        private int coverStrongSignal(BlockPos pos, Direction direction, SideAttachmentHost host) {
+            org.gt6modern.core.attachment.SideAttachment attachment = host.attachments()
+                .attachment(AttachmentDirections.attachmentSide(direction.getOpposite()))
+                .orElse(null);
+            return attachment != null
+                && org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior.ID.equals(attachment.id())
+                ? Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment) : 0;
+        }
+
+        @Override
+        public int getDirectSignal(BlockPos pos, Direction direction) {
+            if (chunk(pos) == null) return 0;
+            BlockState state = getBlockState(pos);
+            BlockEntity be = getBlockEntity(pos);
+            int cover = be instanceof SideAttachmentHost host ? coverStrongSignal(pos, direction, host) : 0;
+            if (be instanceof CatalogTransportBlockEntity) return Math.max(state.getDirectSignal(this, pos, direction), cover);
+            if (cover > 0) return cover;
+            return state.getDirectSignal(this, pos, direction);
+        }
+
+        @Override
+        public int getSignal(BlockPos pos, Direction direction) {
+            if (chunk(pos) == null) return 0;
+            BlockState state = getBlockState(pos);
+            BlockEntity be = getBlockEntity(pos);
+            int weak;
+            if (be instanceof CatalogTransportBlockEntity catalog) {
+                weak = Math.max(
+                    state.getSignal(this, pos, direction),
+                    coverWeakSignal(pos, direction, catalog)
+                );
+            } else if (be instanceof SideAttachmentHost host) {
+                int cover = coverWeakSignal(pos, direction, host);
+                weak = cover > 0 ? cover : state.getSignal(this, pos, direction);
+            } else {
+                weak = state.getSignal(this, pos, direction);
+            }
+            return state.shouldCheckWeakPower(this, pos, direction) ? Math.max(weak, getDirectSignalTo(pos)) : weak;
+        }
     }
 
     @Override
@@ -115,9 +395,18 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         CompoundTag data = new CompoundTag();
         data.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
         data.putInt(LEGACY_ID, definition.legacyId());
-        data.putInt(REDSTONE_SIGNAL, runtime.redstoneSignal());
+        data.putInt(REDSTONE_SIGNAL, redstoneSignal());
         tag.put(TRANSPORT_DATA, data);
         tag.put(ATTACHMENTS, attachments.savePersistent());
+        if (itemPipe != null) {
+            tag.put(ITEM_PIPE_DATA, itemPipe.save(registries));
+        }
+        if (fluidPipe != null) {
+            tag.put(FLUID_PIPE_DATA, fluidPipe.save(registries));
+        }
+        if (redstoneWire != null) {
+            tag.put(REDSTONE_WIRE_DATA, redstoneWire.save());
+        }
     }
 
     @Override
@@ -133,13 +422,39 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                 throw new IllegalArgumentException("Incompatible catalog transport state");
             }
             if (definition.kind() == TransportKind.REDSTONE_WIRE) {
-                runtime.setRedstoneSignal(data.getInt(REDSTONE_SIGNAL));
+                if (!tag.contains(REDSTONE_WIRE_DATA)) {
+                    redstoneWire.restoreLegacySignal(data.getInt(REDSTONE_SIGNAL));
+                }
             } else if (data.getInt(REDSTONE_SIGNAL) != 0) {
                 throw new IllegalArgumentException("Non-redstone transport saved a signal");
             }
         }
         if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
             attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
+        }
+        if (itemPipe != null && tag.contains(ITEM_PIPE_DATA)) {
+            if (!tag.contains(ITEM_PIPE_DATA, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException(
+                    "Item pipe data must be a compound tag");
+            }
+            itemPipe.load(tag.getCompound(ITEM_PIPE_DATA), registries);
+        }
+        if (fluidPipe != null && tag.contains(FLUID_PIPE_DATA)) {
+            if (!tag.contains(FLUID_PIPE_DATA, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException(
+                    "Fluid pipe data must be a compound tag");
+            }
+            fluidPipe.load(tag.getCompound(FLUID_PIPE_DATA), registries);
+        }
+        if (redstoneWire != null && tag.contains(REDSTONE_WIRE_DATA)) {
+            if (!tag.contains(REDSTONE_WIRE_DATA, Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException(
+                    "Redstone wire data must be a compound tag");
+            }
+            redstoneWire.load(tag.getCompound(REDSTONE_WIRE_DATA));
+            if (level != null && level.isClientSide) {
+                level.getChunkSource().getLightEngine().checkBlock(getBlockPos());
+            }
         }
         applyAttachmentVisuals(tag);
     }
@@ -148,11 +463,66 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        if (itemPipe != null) {
+            org.gt6modern.core.transport.CatalogItemPipeState.Snapshot snapshot =
+                itemPipe.state().snapshot();
+            CompoundTag sides = new CompoundTag();
+            sides.putInt(DISABLED_INPUTS, snapshot.disabledInputs());
+            sides.putInt(DISABLED_OUTPUTS, snapshot.disabledOutputs());
+            tag.put(ITEM_PIPE_SIDES, sides);
+        }
+        if (redstoneWire != null) {
+            tag.put(REDSTONE_WIRE_DATA, redstoneWire.save());
+        }
         return tag;
+    }
+
+    @Override
+    public void onDataPacket(
+        net.minecraft.network.Connection connection,
+        ClientboundBlockEntityDataPacket packet,
+        HolderLookup.Provider registries
+    ) {
+        CompoundTag tag = packet.getTag();
+        if (!tag.isEmpty()) {
+            handleUpdateTag(tag, registries);
+        }
     }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         applyAttachmentVisuals(tag);
+        applyItemPipeSides(tag);
+        if (redstoneWire != null && tag.contains(REDSTONE_WIRE_DATA, Tag.TAG_COMPOUND)) {
+            try {
+                redstoneWire.load(tag.getCompound(REDSTONE_WIRE_DATA));
+            } catch (IllegalArgumentException malformed) {
+                return;
+            }
+            if (level != null) {
+                level.getChunkSource().getLightEngine().checkBlock(getBlockPos());
+            }
+        }
+    }
+
+    private void applyItemPipeSides(CompoundTag tag) {
+        if (itemPipe == null) return;
+        if (!tag.contains(ITEM_PIPE_SIDES, Tag.TAG_COMPOUND)) return;
+        CompoundTag sides = tag.getCompound(ITEM_PIPE_SIDES);
+        if (!sides.contains(DISABLED_INPUTS, Tag.TAG_INT)
+                || !sides.contains(DISABLED_OUTPUTS, Tag.TAG_INT)) {
+            return;
+        }
+        org.gt6modern.core.transport.CatalogItemPipeState.Snapshot current =
+            itemPipe.state().snapshot();
+        try {
+            itemPipe.state().restore(new org.gt6modern.core.transport.CatalogItemPipeState.Snapshot(
+                current.counterWindow(), current.transfers(),
+                current.receivedFrom(), current.previousReceivedFrom(),
+                sides.getInt(DISABLED_INPUTS), sides.getInt(DISABLED_OUTPUTS)
+            ));
+        } catch (IllegalArgumentException malformed) {
+            // ignore malformed visual update
+        }
     }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
         return ClientboundBlockEntityDataPacket.create(this);
@@ -167,13 +537,54 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         }
     }
 
+    void cycleItemPipeSideConfiguration(Direction side) {
+        if (itemPipe == null) return;
+        itemPipe.cycleSideConfiguration(side);
+        if (level != null && !level.isClientSide) {
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
+        }
+    }
+
+    @Override
+    public void setChanged() {
+        CatalogRedstoneRuntime redstone = this.redstoneWire;
+        if (redstone == null) {
+            super.setChanged();
+            return;
+        }
+        if (level == null || level.isClientSide) {
+            return;
+        }
+        net.minecraft.world.level.chunk.LevelChunk chunk = CatalogItemPipeRuntime.loadedChunk(level, getBlockPos());
+        if (chunk == null) {
+            return;
+        }
+        if (chunk.getBlockEntities().get(getBlockPos()) != this) {
+            return;
+        }
+        if (isRemoved()) {
+            return;
+        }
+        chunk.setUnsaved(true);
+    }
+
     private void attachmentChanged() {
-        setChanged();
-        if (level == null || level.isClientSide) return;
+        CatalogRedstoneRuntime redstone = this.redstoneWire;
+        if (redstone != null) {
+            redstone.markDirty();
+        } else {
+            setChanged();
+        }
+        if (level == null || level.isClientSide) {
+            return;
+        }
         CatalogTransportBlock.refreshConnections(level, getBlockPos(), getBlockState());
         BlockState state = getBlockState();
         level.sendBlockUpdated(getBlockPos(), state, state, Block.UPDATE_CLIENTS);
-        level.updateNeighborsAt(getBlockPos(), state.getBlock());
+        if (redstone == null) {
+            level.updateNeighborsAt(getBlockPos(), state.getBlock());
+        }
     }
 
     private static TransportFamilyId family(TransportKind kind) {

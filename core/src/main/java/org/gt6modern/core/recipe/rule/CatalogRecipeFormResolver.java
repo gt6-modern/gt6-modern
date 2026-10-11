@@ -65,6 +65,23 @@ public final class CatalogRecipeFormResolver {
         var wire=Catalogs.TRANSPORT.find(TransportKind.ELECTRIC_WIRE,catalogMaterial,catalogForm);
         if(wire.isPresent()) return Optional.of(new RecipeItemStack(wire.orElseThrow().id(),count,
             Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
+        // Pinned MultiTileEntityPipeFluid.java: addFluidPipes L92-98 defines the seven native OP targets.
+        // Loader_MultiTileEntities.java L1846-1885 calls that factory for the catalog materials.
+        String pipeVariant=switch(catalogForm) {
+            case "pipe_tiny" -> "tiny";
+            case "pipe_small" -> "small";
+            case "pipe_medium" -> "medium";
+            case "pipe_large" -> "large";
+            case "pipe_huge" -> "huge";
+            case "pipe_quadruple" -> "quadruple";
+            case "pipe_nonuple" -> "nonuple";
+            default -> null;
+        };
+        if(pipeVariant!=null) {
+            var pipe=Catalogs.TRANSPORT.find(TransportKind.FLUID_PIPE,catalogMaterial,pipeVariant);
+            if(pipe.isPresent()) return Optional.of(new RecipeItemStack(pipe.orElseThrow().id(),count,
+                Set.of(),Map.of(),RecipeComponentPatch.EMPTY,Optional.empty()));
+        }
         if(!Catalogs.CONTENT.supports(catalogMaterial,catalogForm)) return Optional.empty();
         var components=Map.of(MaterialFormKeys.materialIdComponent(),MaterialFormKeys.quotedMaterialId(catalogMaterial));
         return Optional.of(new RecipeItemStack(MaterialFormKeys.formItemId(catalogForm),count,
