@@ -109,8 +109,9 @@ public final class PortalRuntime {
             // of decaying through the 20-tick debounce.
             long target = targetNodeId();
             if (target >= 0) {
-                for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
-                    PortalRedstoneChannels.stage(target, face, 0, 0);
+                PortalRedstoneRelay partnerRelay = PortalRedstoneChannels.relay(target);
+                if (partnerRelay != null) {
+                    partnerRelay.stageFreshZero();
                 }
             }
             PortalRedstoneChannels.unregister(nodeId);
@@ -132,6 +133,20 @@ public final class PortalRuntime {
         this.nodeId = forcedNodeId;
         this.registered = true;
         PortalRedstoneChannels.register(forcedNodeId);
+    }
+
+    /**
+     * Read-only identity accessor: the current registered pairing endpoint for
+     * this runtime, or {@code null} when this runtime is not active/registered,
+     * has no node id, or the non-creating channel lookup yields no active
+     * endpoint. No registry mutation and no pair reciprocity check.
+     */
+    PortalEndpoint registeredEndpoint() {
+        if (!active || !registered || nodeId < 0) return null;
+        PortalPairing pairing = PortalChannels.getExisting(channel);
+        if (pairing == null) return null;
+        PortalEndpoint endpoint = pairing.endpoint(nodeId);
+        return endpoint != null && endpoint.active() ? endpoint : null;
     }
 
     /** Stable id of the paired portal, or {@code -1} while unpaired (legacy {@code mTarget}). */

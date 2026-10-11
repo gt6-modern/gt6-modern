@@ -74,6 +74,34 @@ class PortalRedstoneRelayTest {
     }
 
     @Test
+    void stageFreshZeroOverwritesEveryPendingFaceAndKeepsCommittedIntact() {
+        PortalRedstoneRelay relay = new PortalRedstoneRelay();
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            relay.stage(face, 15, 15);
+        }
+        relay.commitTick();
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            assertEquals(15, relay.redstoneOut(face), "committed current stays nonzero before disconnect");
+            assertEquals(15, relay.comparatorOut(face));
+        }
+        // New nonzero pending samples plus the disconnect zero-fill.
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            relay.stage(face, 15, 15);
+        }
+        relay.stageFreshZero();
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            assertEquals(15, relay.redstoneOut(face), "stageFreshZero leaves current intact");
+            assertEquals(15, relay.comparatorOut(face));
+        }
+        // First next commit consumes the staged zeros.
+        relay.commitTick();
+        for (int face = 0; face < PortalRedstoneRelay.FACES; face++) {
+            assertEquals(0, relay.redstoneOut(face), "first next commit drops every face to zero");
+            assertEquals(0, relay.comparatorOut(face));
+        }
+    }
+
+    @Test
     void aFreshSampleResetsTheDebounce() {
         PortalRedstoneRelay relay = new PortalRedstoneRelay();
         relay.stage(NORTH, 7, 0);
