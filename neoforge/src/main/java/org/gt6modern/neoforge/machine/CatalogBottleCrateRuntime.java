@@ -98,6 +98,11 @@ public final class CatalogBottleCrateRuntime implements Container {
             || stack.is(Items.EXPERIENCE_BOTTLE) || stack.getCraftingRemainingItem().is(Items.GLASS_BOTTLE);
     }
 
+    /** The same whole-stack preflight is used by client click prediction and server insertion. */
+    public static boolean canInsertWholeStack(ItemStack stack) {
+        return accepts(stack) && stack.getCount() <= Math.min(SLOT_LIMIT, stack.getMaxStackSize());
+    }
+
     /** Atomic full-stack click; source ST.add never splits a withdrawal between destination slots. */
     public boolean swapWith(Player player, InteractionHand hand, int slot) {
         BottleCrateState.validateSlot(slot);
@@ -111,7 +116,7 @@ public final class CatalogBottleCrateRuntime implements Container {
             stacks.set(slot, ItemStack.EMPTY);
         } else {
             ItemStack held = player.getItemInHand(hand);
-            if (!accepts(held) || held.getCount() > Math.min(SLOT_LIMIT, held.getMaxStackSize())) return false;
+            if (!canInsertWholeStack(held)) return false;
             stacks.set(slot, held.copy());
             player.setItemInHand(hand, ItemStack.EMPTY);
         }

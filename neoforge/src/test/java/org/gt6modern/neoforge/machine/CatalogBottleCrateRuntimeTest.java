@@ -30,6 +30,15 @@ class CatalogBottleCrateRuntimeTest {
         assertFalse(CatalogBottleCrateRuntime.accepts(ItemStack.EMPTY));
     }
 
+    @Test void wholeStackClickPreflightRejectsNoOpHandsAndOverstackedBottles() {
+        assertFalse(CatalogBottleCrateRuntime.canInsertWholeStack(ItemStack.EMPTY));
+        assertFalse(CatalogBottleCrateRuntime.canInsertWholeStack(new ItemStack(Items.STICK)));
+        assertFalse(CatalogBottleCrateRuntime.canInsertWholeStack(new ItemStack(Items.GLASS_BOTTLE, 65)));
+        assertFalse(CatalogBottleCrateRuntime.canInsertWholeStack(new ItemStack(Items.POTION, 2)));
+        assertTrue(CatalogBottleCrateRuntime.canInsertWholeStack(new ItemStack(Items.GLASS_BOTTLE, 64)));
+        assertTrue(CatalogBottleCrateRuntime.canInsertWholeStack(new ItemStack(Items.POTION)));
+    }
+
     @Test void allNineSlotsHoldFullStacksAndSimulationIsPure() {
         var runtime = runtime();
         var handler = runtime.itemHandler();

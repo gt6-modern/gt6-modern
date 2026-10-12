@@ -44,6 +44,10 @@ final class BottleCratePortable {
         Objects.requireNonNull(entry, "entry");
         Objects.requireNonNull(portableState, "portableState");
 
+        // Fresh/crafted crates have no portable envelope. An empty harvest must remain
+        // component-equivalent to those stacks, not merely retain their numeric limit.
+        if (portableState.getList("Items", Tag.TAG_COMPOUND).isEmpty()) return List.copyOf(loot);
+
         List<ItemStack> result = new ArrayList<>(loot);
         boolean decorated = false;
 
@@ -73,10 +77,7 @@ final class BottleCratePortable {
             custom.put(ROOT_KEY, envelope);
             copy.set(DataComponents.CUSTOM_DATA, CustomData.of(custom));
 
-            // Determine whether the payload carries content.
-            if (!portableState.getList("Items", Tag.TAG_COMPOUND).isEmpty()) {
-                copy.set(DataComponents.MAX_STACK_SIZE, 1);
-            }
+            copy.set(DataComponents.MAX_STACK_SIZE, 1);
 
             result.set(i, copy);
             decorated = true;

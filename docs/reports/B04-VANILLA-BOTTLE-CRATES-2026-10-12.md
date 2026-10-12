@@ -47,7 +47,7 @@ Integrated focused/native source: `25c6e5a0dcd1c8dff601cb4e0d00628e86ff0949`, tr
 - Full unfiltered `test build`: PASS, exit0 in10m29s,4383 effective tests/0 failures/errors/skips. Core2040, migration331 and NeoForge2009 are fresh executions; localization3 is FROM-CACHE. Build source7290392027f328a05e03374ad0ac586818d3e592/treeaa642414b45a5c46a19540caddee36f96169ce20 remained clean and67,860 tracked payload hashes match before/after. The source/classpath resource audit matches64,874 payloads (excluding datagen cache metadata);38 changed resource/class entries match the built jar.
 - Client visual execution: PENDING; static geometry/texture/API checks are not screenshots.
 - Full default native suite: COMPLETE/VALID_FAIL,1046 results=1040PASS/6requiredFAIL, with all24 new cases PASS. See the exact failures, validator correction and archive below; no all-green or same-ID-main no-regression claim.
-- Draft PR, independent published review: PENDING.
+- Draft PR407 published. First Codex review identified two P2 issues; both are fixed and precisely validated below. Published independent re-review: PENDING.
 
 ## Default formal full GameTest result
 
@@ -68,6 +68,18 @@ Three old clock/physical-lifecycle cases passed here; that does not explain earl
 The external driver's original INVALID terminal is retained: importing the official validator after capture created only an untracked qa/__pycache__ file. A bytecode-disabled read-only correction verified exact HEAD/tree and all67,860 tracked hashes, and all three official validators. No production/test/registration/tool change or native rerun occurred. Official raw artifacts were not modified.
 
 The independent validation worker preserved raw COMPLETE/XML/discovery/log/world and the exact729 source delta in owner-held `B04-bookshelf-bottle-formal-native-72903920-v0.tar.gz` (35,522,317 bytes; SHA2561dafc462f8a5462bafdc783653b5f7437acadd32edeac0fc9b1abe06d34c3826), then materialized and checked the same digest. This archive is distinct from the stage's source bundle and publication objects.
+
+## PR407 review fixes (2026-10-12)
+
+The first published Codex review on `ac66192278dd0db8ace30d9cae5b4e9216cbd4a3` identified two P2 issues: an unchanged empty-cell main-hand click consumed the action before the offhand could run, and an empty crate harvest gained a redundant portable envelope that prevented merging with fresh stacks. Both were confirmed and narrowly corrected in seven existing Bottle Crate files, source `02e254deab70f0104eb1aa7f05adf9aed75497e4` / tree `bd8735b56fd4c625715219cfaf583144fc6fa682`.
+
+- Empty cells with an empty, non-bottle or overstacked hand now return PASS on both client prediction and server execution. Both sides share the tested whole-stack preflight. Successful operations and deliberately refused occupied-cell withdrawals still consume the click once.
+- Empty harvests retain the original loot components and therefore match fresh/crafted crates. Nonempty carriers still preserve their entire versioned payload with count1/MAX_STACK_SIZE1. Existing unrelated loot components are preserved.
+- Compilation and 29 focused tests passed (runtime7, portable4, MachineBlockEntity18; zero failures/errors/skips). The preflight rejects empty/non-bottle/overstacked hands and accepts valid complete stacks. Empty-drop tests check component equality and preservation of unrelated custom data.
+- Targeted native regression: 12/12 Bottle Crate cases PASS (the original10 plus2 new cases), each bound to actual discovery, exact structure metadata and its official lime marker. The new empty-harvest case uses survival gameMode.destroyBlock and native Inventory.add for all six woods. Nonempty carrier placement, old paid-cover recovery, no-partial withdrawal, unload/reload and automation regressions all remain PASS. Normal save/stop and Gradle/driver exit0; source unchanged, full_gate=false.
+- Client-return control flow was checked against the cached official Minecraft hand loop; it is not a client/TCP execution. The new hand native case sends the real server game-mode MAIN and OFF requests explicitly and verifies whole-stack insertion, occupied-cell withdrawal and full-inventory refusal.
+
+The historical 4383-test build and 1046-case formal native capture above bind the pre-fix `72903920` production source. They are retained as historical evidence, not re-labelled as executions of this later fix. The precise review regression is the latest validation; no full-suite rerun or new all-green formal claim is made. Published independent re-review is pending.
 
 ## Documentation updated
 

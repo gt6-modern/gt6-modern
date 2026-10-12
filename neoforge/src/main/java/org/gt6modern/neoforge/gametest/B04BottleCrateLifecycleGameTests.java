@@ -70,6 +70,28 @@ public final class B04BottleCrateLifecycleGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 160, batch = "b04_bottle_crate")
+    public static void bottleCrateEmptySurvivalDropsMergeWithFreshStacksForAllSixWoods(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            for (var wood : BottleCrateState.WOODS) {
+                f.actor.getInventory().clearContent();
+                f.crate(f.anchor, wood.machineId(), Direction.NORTH);
+                require(f.actor.gameMode.destroyBlock(f.anchor), "empty crate native harvest failed");
+                var drops = f.level.getEntitiesOfClass(ItemEntity.class, new AABB(f.anchor).inflate(1.5));
+                require(drops.size() == 1, "empty crate did not produce exactly one drop");
+                ItemStack fresh = item(wood.machineId()), recovered = drops.getFirst().getItem().copy();
+                int limit = wood.index() == 0 ? 64 : 16;
+                require(fresh.getMaxStackSize() == limit && recovered.getCount() == 1
+                    && ItemStack.isSameItemSameComponents(fresh, recovered), "empty harvest differs from fresh crate components");
+                f.actor.getInventory().setItem(0, fresh.copyWithCount(limit - 1));
+                require(f.actor.getInventory().add(recovered) && recovered.isEmpty()
+                    && f.actor.getInventory().getItem(0).getCount() == limit, "native inventory did not merge the empty crate drop");
+                drops.getFirst().discard();
+            }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE, timeoutTicks = 120, batch = "b04_bottle_crate")
     public static void bottleCrateOldOakCoversRemainInactiveAndReturnExactlyOnceOnBreak(GameTestHelper helper) {
         Fixture f = new Fixture(helper);

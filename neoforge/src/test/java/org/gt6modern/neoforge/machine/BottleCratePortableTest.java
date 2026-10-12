@@ -43,6 +43,17 @@ class BottleCratePortableTest {
     @Test void emptyCarrierStaysStackableAndNoPayloadMeansFresh() {
         var result = BottleCratePortable.decorateDrops(List.of(new ItemStack(Items.CHEST)), Items.CHEST, OAK, runtime().save(REGISTRIES)).getFirst();
         assertEquals(64, result.getMaxStackSize());
+        assertTrue(ItemStack.isSameItemSameComponents(new ItemStack(Items.CHEST), result));
+        assertNull(result.get(DataComponents.CUSTOM_DATA));
+        assertTrue(BottleCratePortable.read(result, Items.CHEST, OAK, REGISTRIES).isEmpty());
+        ItemStack named = new ItemStack(Items.CHEST);
+        named.set(DataComponents.CUSTOM_NAME, Component.literal("Loot name"));
+        CompoundTag otherData = new CompoundTag();
+        otherData.putString("unrelated", "retained");
+        named.set(DataComponents.CUSTOM_DATA, CustomData.of(otherData));
+        var namedDrop = BottleCratePortable.decorateDrops(List.of(named), Items.CHEST, OAK, runtime().save(REGISTRIES)).getFirst();
+        assertTrue(ItemStack.isSameItemSameComponents(named, namedDrop));
+        assertFalse(namedDrop.get(DataComponents.CUSTOM_DATA).copyTag().contains(BottleCratePortable.ROOT_KEY));
         assertTrue(BottleCratePortable.read(new ItemStack(Items.CHEST), Items.CHEST, OAK, REGISTRIES).isEmpty());
     }
 

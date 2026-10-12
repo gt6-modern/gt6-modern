@@ -88,6 +88,39 @@ public final class B04BottleCrateGameTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 120, batch = "b04_bottle_crate")
+    public static void bottleCrateNoOpMainHandPassesToOffhandButOccupiedCellConsumesOnce(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var host = f.crate(f.anchor, BottleCrateState.WOODS.getFirst().machineId(), Direction.NORTH);
+            BlockHitResult hit = new BlockHitResult(Vec3.atLowerCornerOf(f.anchor).add(3.0 / 16, 6.0 / 16, 3.0 / 16),
+                Direction.UP, f.anchor, false);
+            for (ItemStack main : new ItemStack[]{ItemStack.EMPTY, new ItemStack(Items.STICK)}) {
+                f.actor.getInventory().clearContent();
+                f.actor.setItemInHand(InteractionHand.MAIN_HAND, main);
+                ItemStack offered = named(13, "offhand only");
+                f.actor.setItemInHand(InteractionHand.OFF_HAND, offered.copy());
+                InteractionResult first = f.actor.gameMode.useItemOn(f.actor, f.level, f.actor.getMainHandItem(),
+                    InteractionHand.MAIN_HAND, hit);
+                require(first == InteractionResult.PASS && host.bottleCrate().isEmpty(), "no-op main hand blocked the offhand");
+                InteractionResult second = f.actor.gameMode.useItemOn(f.actor, f.level, f.actor.getOffhandItem(),
+                    InteractionHand.OFF_HAND, hit);
+                require(second.consumesAction() && f.actor.getOffhandItem().isEmpty()
+                    && ItemStack.matches(offered, host.bottleCrate().getItem(0)), "native offhand request did not insert the entire stack");
+                f.actor.setItemInHand(InteractionHand.OFF_HAND, named(5, "must not be used"));
+                require(f.actor.gameMode.useItemOn(f.actor, f.level, f.actor.getMainHandItem(), InteractionHand.MAIN_HAND, hit)
+                    .consumesAction(), "successful withdrawal did not stop normal hand evaluation");
+                require(host.bottleCrate().isEmpty() && f.actor.getOffhandItem().getCount() == 5, "withdrawal changed the offhand");
+            }
+            for (int slot = 0; slot < 36; slot++) f.actor.getInventory().setItem(slot, new ItemStack(Items.DIRT, 64));
+            host.bottleCrate().setItem(0, named(7, "full inventory refusal"));
+            require(f.actor.gameMode.useItemOn(f.actor, f.level, f.actor.getMainHandItem(), InteractionHand.MAIN_HAND, hit)
+                .consumesAction(), "failed whole withdrawal must still consume this occupied-cell click");
+            require(host.bottleCrate().getItem(0).getCount() == 7 && f.actor.getOffhandItem().getCount() == 5,
+                "failed full withdrawal lost contents or touched the offhand");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 120, batch = "b04_bottle_crate")
     public static void bottleCrateWrenchUsesHorizontalSourceTargetAndWorkWithoutMovingContents(GameTestHelper helper) {
         try (Fixture f = new Fixture(helper)) {
             var host = f.crate(f.anchor, BottleCrateState.WOODS.getFirst().machineId(), Direction.NORTH);

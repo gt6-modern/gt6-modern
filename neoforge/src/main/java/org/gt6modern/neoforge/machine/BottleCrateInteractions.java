@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import org.gt6modern.core.machine.BottleCrateState;
 
-/** Consumes the interaction once on either item or empty-hand path; every face selects X/Z cells. */
+/** Every face selects X/Z cells; unchanged empty cells pass to normal offhand evaluation. */
 final class BottleCrateInteractions {
     private BottleCrateInteractions() {}
     static InteractionResult useWithoutItem(Level level, BlockPos pos, Player player, BlockHitResult hit) {
@@ -48,7 +48,15 @@ final class BottleCrateInteractions {
         }
         int slot = BottleCrateState.slotAt(hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
         if (slot < 0) return InteractionResult.FAIL;
-        if (!level.isClientSide) machine.bottleCrate().swapWith(player, hand, slot);
+        boolean occupied = !machine.bottleCrate().getItem(slot).isEmpty();
+        // This must also run on the client: SUCCESS there prevents its normal hand loop
+        // from ever sending an offhand request after an empty/non-bottle main hand.
+        if (!occupied && !CatalogBottleCrateRuntime.canInsertWholeStack(held)) return InteractionResult.PASS;
+        if (!level.isClientSide && !machine.bottleCrate().swapWith(player, hand, slot) && !occupied) {
+            return InteractionResult.PASS;
+        }
+        // An occupied cell consumes even a full-inventory refusal, so one click cannot
+        // retry the same withdrawal through the other hand or use the held item.
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }
