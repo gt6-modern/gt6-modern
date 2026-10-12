@@ -4885,3 +4885,10 @@ B04 source explosion-trash correction (2026-10-13 07:26 UTC+8): a newly verified
 
 Hopper/Queue necessary item-state fixture (2026-10-13 07:39 UTC+8): add only the following exact test path; existing STATELESS_MACHINE_BLOCK expected count gains 118 for the new Hopper identities. Preserve the full registered==declared set-equality guard and unchanged production classification. Deduplicated window: 1249 product/source/test/generated/document paths plus CLAIMS = 1250.
 - `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`
+
+
+Drawer/Mass independent storage stack fixture (2026-10-13 07:49 UTC+8): full test exposed the existing all-storage expected-stack chain missing the exact MaterialDrawerMassVariant branch. Add only the path below, with old two64/new11816 expectations obtained from that precise family. Preserve the complete iteration/assertions and production classification. Deduplicated Drawer/Mass scope:668 product/source/test/generated/document paths plus CLAIMS =669. The Drawer worker exclusively changes its active candidate after current test termination.
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogChestWorldHostTest.java`
+
+Hopper/Queue inherited independent storage stack fixture (same handoff): add the same exact test path only for a MaterialHopperVariant.maxItemStack branch (old two64/new11816). First inherit Drawer’s committed fixture fix, then add this family in the separate Hopper tree; never edit the active Drawer tree or run a competing JVM. Preserve all other branches and all-storage assertions. Deduplicated Hopper/Queue scope:1250 product/source/test/generated/document paths plus CLAIMS =1251.
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogChestWorldHostTest.java`
