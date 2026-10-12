@@ -41,6 +41,12 @@ public final class Gt6Menus {
     public static final Supplier<MenuType<org.gt6modern.neoforge.machine.EnderGarbageBinMenu>> ENDER_GARBAGE_BIN =
         Gt6Registries.MENUS.register("ender_garbage_bin", () -> new MenuType<>(
             org.gt6modern.neoforge.machine.EnderGarbageBinMenu::new, FeatureFlags.VANILLA_SET));
+    public static final Supplier<MenuType<org.gt6modern.neoforge.machine.FilterMenu>> FILTER =
+        Gt6Registries.MENUS.register("filter", () -> new MenuType<>(
+            org.gt6modern.neoforge.machine.FilterMenu::new54, FeatureFlags.VANILLA_SET));
+    public static final Supplier<MenuType<org.gt6modern.neoforge.machine.FilterMenu>> FILTER_PREFIX =
+        Gt6Registries.MENUS.register("filter_prefix", () -> new MenuType<>(
+            org.gt6modern.neoforge.machine.FilterMenu::prefix1, FeatureFlags.VANILLA_SET));
 
     private Gt6Menus() {
     }

@@ -115,7 +115,7 @@ public class MachineBlock extends BaseEntityBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(
             HorizontalDirectionalBlock.FACING,
-            context.getHorizontalDirection().getOpposite()
+            FilterRuntime.supports(entry) ? context.getHorizontalDirection() : context.getHorizontalDirection().getOpposite()
         );
     }
 
@@ -123,6 +123,17 @@ public class MachineBlock extends BaseEntityBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
         net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && FilterRuntime.supports(entry)
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
+            try {
+                var configuration = FilterPortable.read(stack, asItem(), entry, level.registryAccess());
+                filterHost.filter().initializePlacement(placer);
+                configuration.ifPresent(value -> filterHost.filter().loadConfiguration(value, level.registryAccess()));
+            } catch (IllegalArgumentException ignored) {
+                // BlockItem preflight refuses malformed portable state before placement.
+            }
+            return;
+        }
         if (level.isClientSide || entry == null || !CatalogMassStorageRuntime.handles(entry)) {
             return;
         }
@@ -162,6 +173,11 @@ public class MachineBlock extends BaseEntityBlock {
             return java.util.List.of();
         }
         java.util.List<ItemStack> loot = super.getDrops(state, builder);
+        if (FilterRuntime.supports(entry)
+                && builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
+                && host.filter() != null) {
+            return FilterPortable.decorateDrops(loot, asItem(), host.filter(), builder.getLevel().registryAccess());
+        }
         if (entry == null || !CatalogMassStorageRuntime.handles(entry)) {
             return loot;
         }
@@ -183,12 +199,25 @@ public class MachineBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
+        // B04: an uncovered Inserter owns its click before cover installation handling.
+        // Denied source clicks are consumed before any saved-cover mutation as well.
+        if (StorageInserterInteractions.handles(entry)
+                && (!StorageInserterInteractions.canUse(level, pos, player)
+                    || !StorageInserterInteractions.hasCover(level, pos, hitResult.getDirection()))) {
+            return StorageInserterInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        }
         // P12-E02 S2: an installed cover owns the empty-hand click; anything but PASS falls
         // through to the family-specific handling below.
         InteractionResult coverResult =
             SideAttachmentInteractions.useWithoutItem(level, pos, player, hitResult);
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
+        }
+        if (StorageInserterInteractions.handles(entry)) {
+            return StorageInserterInteractions.useWithoutItem(state, level, pos, player, hitResult);
+        }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
+            return FilterInteractions.useWithoutItem(level, pos, player, hitResult, filterHost.filter());
         }
         InteractionResult massStorageResult =
             MassStorageInteractions.useWithoutItem(state, level, pos, player, hitResult);
@@ -368,12 +397,27 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        if (StorageInserterInteractions.handles(entry)) {
+            if (hand != net.minecraft.world.InteractionHand.MAIN_HAND
+                    || !StorageInserterInteractions.canUse(level, pos, player)) {
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
+            }
+            if (!StorageInserterInteractions.hasCover(level, pos, hit.getDirection())) {
+                return StorageInserterInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+            }
+        }
         // P12-E02 S2: an installed cover owns the click (install/configure/remove); a pass falls
         // through to the machine's own activation below.
         net.minecraft.world.ItemInteractionResult coverResult =
             SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
+        }
+        if (StorageInserterInteractions.handles(entry)) {
+            return StorageInserterInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+        }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
+            return FilterInteractions.useItemOn(stack, level, pos, player, hand, hit, filterHost.filter());
         }
         net.minecraft.world.ItemInteractionResult massStorageResult = MassStorageToolInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
         if (massStorageResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {

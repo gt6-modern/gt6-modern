@@ -411,7 +411,9 @@ public final class Gt6Items {
             }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
                 id.getPath(),
-                () -> Gt6Blocks.isCatalogFluidStorage(entry) || Gt6Blocks.isBronzeDrum(entry)
+                () -> entry.legacyId() == 10060
+                    ? new org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlockItem(block.get(), entry, new Item.Properties().stacksTo(16))
+                    : Gt6Blocks.isCatalogFluidStorage(entry) || Gt6Blocks.isBronzeDrum(entry)
                     ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlockItem(block.get(), entry, new Item.Properties())
                     : Gt6Blocks.isPorcelainCup(entry)
                     ? new PortableFluidMachineBlockItem(

@@ -5,7 +5,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.UniversalRecipeIndex;
+import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
+import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
@@ -71,6 +76,51 @@ class BasicProcessingConfigTest {
 
         assertEquals("gt6modern:pressure_washer",
             BasicProcessingConfig.fromCatalog(entry).recipeMapId().toString());
+    }
+
+    @Test
+    void allRealRollBenderTiersAdmitAndMatchProductionPlatinumAndElectrumBendingRecipes() {
+        record SourceCase(String material, String recipe, long duration) {}
+        var sources = List.of(
+            new SourceCase("platinum", "gt6modern:forming/handlers_298/platinum", 768),
+            new SourceCase("electrum", "gt6modern:forming/handlers_303/electrum", 16));
+        // The production bootstrap registers FormingRuleCatalog::all. Use those actual
+        // expanded recipes, not a synthetic recipe whose map merely copies the config.
+        var recipes = FormingRuleCatalog.all().stream()
+            .filter(recipe -> sources.stream().anyMatch(source -> source.recipe().equals(recipe.id().toString())))
+            .toList();
+        assertEquals(2, recipes.size());
+        var index = new UniversalRecipeIndex(recipes);
+        int[] ids = {20121, 20122, 20123, 20124};
+        long[] packetSizes = {32, 128, 512, 2048};
+        for (int tier = 0; tier < ids.length; tier++) {
+            MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(ids[tier]).getFirst();
+            BasicProcessingConfig config = BasicProcessingConfig.fromCatalog(entry);
+            assertEquals("gt6modern:recipe_map/rollbender", entry.recipeMapId());
+            assertEquals(StarterRecipeMaps.ROLL_BENDER, config.recipeMapId());
+            assertEquals(StarterEnergyTypes.KINETIC_ROTATION, config.acceptedEnergyType());
+            assertEquals(packetSizes[tier] / 2, config.minimumInputUnits());
+            assertEquals(packetSizes[tier], config.recommendedInputUnits());
+            assertEquals(packetSizes[tier] * 2, config.maximumInputUnits());
+            assertEquals(10_000, config.efficiencyBasisPoints());
+            assertEquals(1, config.parallelLimit());
+            assertFalse(config.parallelDuration());
+            assertFalse(config.timeUnit());
+            for (SourceCase source : sources) {
+                MaterialId material = MaterialId.gt6Modern(source.material());
+                var plate = CatalogRecipeFormResolver.resolve(material, "plate", 1).orElseThrow();
+                assertTrue(index.containsInput(config.recipeMapId(), plate), entry.id() + " rejects " + material);
+                var recipe = index.findMachineDriven(config.recipeMapId(), 0, List.of(plate), List.of(),
+                    config.maximumInputUnits()).orElseThrow().recipe();
+                assertEquals(source.recipe(), recipe.id().toString());
+                assertEquals(config.recipeMapId(), recipe.recipeMapId());
+                assertEquals(config.acceptedEnergyType(), recipe.energy().energyType());
+                assertEquals(16, recipe.energy().unitsPerTick());
+                assertEquals(source.duration(), recipe.durationTicks());
+                assertEquals(List.of(CatalogRecipeFormResolver.resolve(material, "plate_curved", 1).orElseThrow()),
+                    recipe.itemOutputs());
+            }
+        }
     }
 
     @Test

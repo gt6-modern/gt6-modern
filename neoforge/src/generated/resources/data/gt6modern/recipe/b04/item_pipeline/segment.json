@@ -1,0 +1,68 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:transport/item_pipe/25102"
+      }
+    },
+    "S": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hard_plastic"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pvc"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:teflon"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:bakelite"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:plastic"
+          },
+          "items": "gt6modern:form_plate"
+        }
+      ]
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "SPS",
+    "PwP",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:longdistpipe_01"
+  },
+  "source": {
+    "legacyLines": "181",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Blocks.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Blocks.java#L181#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
