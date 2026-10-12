@@ -3614,3 +3614,6 @@ Drawer/Mass path-list correction (2026-10-13 07:11 UTC+8): initial extraction in
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/B00MachineIdentityTest.java`
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMachineCatalogGeneratorTest.java`
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMachineCatalogPinnedInputTest.java`
+
+Drawer/Mass item-state audit fixture (2026-10-13 07:13 UTC+8): add only `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`, the existing STATELESS_MACHINE_BLOCK count expression gains 118 to reflect this finite family under the unchanged production classification. Preserve the full registered==declared set-equality guard. Deduplicated window is now 662 product/source/test/generated/document paths plus CLAIMS = 663.
+- `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`
