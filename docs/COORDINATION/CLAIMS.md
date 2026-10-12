@@ -106,7 +106,7 @@
 
 ## B04 原版六木 Bottle Crate 阶段精确窗口
 
-2026-10-13 00:20（UTC+8）；仅本节具名78路径加本CLAIMS。共享入口只允许8700–8705子族分支。MachineBlock/Entity/Item负责宿主交互、形状、无覆板、能力、物品保存和恰好一次掉落；Gt6MachineCapabilities只补本族storage白名单；MassStorageRenderer只增加本族renderer dispatch，不改现有质量储存/覆板呈现。生成器仅源Loader184六项有限展开与旧8700229身份，保留书架Loader181和其他条目；计数测试只更新两独立五项展开的集合及新增物品stack16期望。三个locale会计及zh coverage只由正式生成器派生，不手工改摘要。
+2026-10-13 00:20（UTC+8）；仅本节具名82路径加本CLAIMS。共享入口只允许8700–8705子族分支。MachineBlock/Entity/Item负责宿主交互、形状、无覆板、能力、物品保存和恰好一次掉落；Gt6MachineCapabilities只补本族storage白名单；MassStorageRenderer只增加本族renderer dispatch，不改现有质量储存/覆板呈现。生成器仅源Loader184六项有限展开与旧8700229身份，保留书架Loader181和其他条目；计数测试只更新两独立五项展开的集合及新增物品stack16期望。三个locale会计及zh coverage只由正式生成器派生，不手工改摘要。
 
 - `core/src/main/java/org/gt6modern/core/machine/BottleCrateState.java`
 - `core/src/test/java/org/gt6modern/core/machine/BottleCrateStateTest.java`
@@ -187,4 +187,10 @@
 - `migration/generated/reviewed-content-manifest.json`
 - `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
 
-新数据/资源以本节78路径为限；若正式生成产生另一必要会计路径，先登记再应用。此阶段准备/实现与书架并行，编译/datagen/native必须串行；独立草稿PR、独立审查及当前候选验收后才交付，阶段不关闭B04整包。
+新数据/资源以本节82路径为限；若正式生成产生另一必要会计路径，先登记再应用。此阶段准备/实现与书架并行，编译/datagen/native必须串行；独立草稿PR、独立审查及当前候选验收后才交付，阶段不关闭B04整包。
+
+2026-10-13 00:51（UTC+8）补登必要身份派生与真实物品状态归属；保留其他工作者范围和现有测试断言：
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMachineVariantTranslationTest.java` — 六木命名有限展开导致的实际变体计数，保留双语键一致性。
+- `docs/reports/screenshots/visual-families-manifest.json` — 仅由 `node qa/derive-visual-families.js` 正式派生，不修改生成器或放宽新鲜度门禁。
+- `neoforge/src/main/java/org/gt6modern/neoforge/item/Gt6ItemStateAudit.java` — 仅六个 Bottle Crate 真实 portable CustomData 所有权分类。
+- `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java` — 对应六身份状态归属与有限计数调整，其余类别不变。
