@@ -4892,3 +4892,63 @@ Drawer/Mass independent storage stack fixture (2026-10-13 07:49 UTC+8): full tes
 
 Hopper/Queue inherited independent storage stack fixture (same handoff): add the same exact test path only for a MaterialHopperVariant.maxItemStack branch (old two64/new11816). First inherit Drawer’s committed fixture fix, then add this family in the separate Hopper tree; never edit the active Drawer tree or run a competing JVM. Preserve all other branches and all-storage assertions. Deduplicated Hopper/Queue scope:1250 product/source/test/generated/document paths plus CLAIMS =1251.
 - `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogChestWorldHostTest.java`
+
+
+## B04 Item Barrel / Plastic Box finite stage write window (2026-10-13 07:58 UTC+8)
+
+Existing B04 owner GPTdot remains ACTIVE; no additional package or owner. Dedicated local branch `b04/item-barrel-box-20261012` starts at Hopper source-only `6cd8bf809e6c47aaa22c4560af069806d681f6d7` (tree `317940d279be8a631a6d72e78b407c4518c884dc`); inherit Hopper official 2082 generation and shared fixes before validation. All17 historical identities already exist:13 Item Barrels and4 Plastic Boxes; zero new registrations,2082 stays2082. Bind15 true native-component acquisition recipes and four source fresh-output reset conversions6996→6993→6994→6995→6996. Filled/filter/name/paid-cover state is intentionally cleared by resets and must be explicitly tested/documented; no unrelated recipe protection changes. Skyroot/Weedwood plank-provider acquisition remains BLOCKED. B02/B05 natural input supply is not established by these component recipes. Reuse MassStorage runtime/display/removal; only finite wood sound, declared fire0/100 and axe effects, retaining historical empty64/payload1. No new inventory, model or general compatibility framework.
+
+Exactly52 product/source/test/document/derived paths below, plus this CLAIMS file. Preserve B01 PARTIAL and all other packages; ACTIVE count has no hard ceiling. B10 #378 shared hunks coexist with B04 priority and B10 rebase; this stage does not write MachineBlockAssetsProvider, Gt6Client or MaterialLockerModels. Drawer currently owns the only heavy JVM; all Java/Gradle/datagen/native work waits for parent handoff. Official generated files are not hand edited. Full repository native is scheduled once by parent on the composed Hopper+Barrel/Box candidate. Publication remains blocked until parent unlocks the unpublished Safe ancestor chain; no direct push, PR or merge by this worker.
+
+- `core/src/main/java/org/gt6modern/core/machine/ItemBarrelBoxVariant.java`
+- `core/src/test/java/org/gt6modern/core/machine/ItemBarrelBoxVariantTest.java`
+- `core/src/test/java/org/gt6modern/core/machine/ItemBarrelBoxSourceContractTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/ItemBarrelBoxCraftingRecipeProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/Gt6DataGenerators.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/CatalogBlockTagsProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockItem.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ItemBarrelBoxAcquisitionGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ItemBarrelBoxGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ItemBarrelBoxLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ItemBarrelBoxRestartGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/ItemBarrelBoxCraftingRecipeProviderTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/ItemBarrelBoxAssetsTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/ItemBarrelBoxPhysicalContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/registration/Gt6ItemsTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/MassStorageColorRegistrationTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMachineVariantTranslationTest.java`
+- `docs/LEGACY_MAPPING.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md`
+- `neoforge/src/generated/resources/data/minecraft/tags/block/mineable/axe.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `localization/mappings/generated_bulk_gt6_keys.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `docs/reports/screenshots/visual-families-manifest.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6998.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6992.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6991.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6990.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6999.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6988.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6987.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6986.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6997.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6985.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6984.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6996.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6995.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6994.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/6993.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6995_to_6996.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6994_to_6995.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6993_to_6994.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6996_to_6993.json`
