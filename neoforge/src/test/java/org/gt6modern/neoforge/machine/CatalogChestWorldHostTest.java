@@ -141,7 +141,8 @@ class CatalogChestWorldHostTest {
         assertFalse(others.isEmpty());
         for (MachineCatalogEntry e : others) {
             Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(e.id().toString())).get();
-            assertEquals(64, block.asItem().getDefaultInstance().getMaxStackSize());
+            // Bin32709 now consumes its pinned source registration's stack16 contract.
+            assertEquals(e.legacyId() == 32709 ? 16 : 64, block.asItem().getDefaultInstance().getMaxStackSize());
         }
     }
 

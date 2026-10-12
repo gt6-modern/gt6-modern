@@ -38,6 +38,10 @@ public final class Gt6Menus {
                 FeatureFlags.VANILLA_SET)
         );
 
+    public static final Supplier<MenuType<org.gt6modern.neoforge.machine.EnderGarbageBinMenu>> ENDER_GARBAGE_BIN =
+        Gt6Registries.MENUS.register("ender_garbage_bin", () -> new MenuType<>(
+            org.gt6modern.neoforge.machine.EnderGarbageBinMenu::new, FeatureFlags.VANILLA_SET));
+
     private Gt6Menus() {
     }
 

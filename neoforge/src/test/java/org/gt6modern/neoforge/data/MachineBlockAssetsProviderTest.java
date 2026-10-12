@@ -90,6 +90,58 @@ class MachineBlockAssetsProviderTest {
     }
 
 
+    @Test
+    void enderGarbageBinUsesSourceTwoPartGeometryAndLayerTint() throws Exception {
+        JsonObject model = MachineBlockAssetsProvider.enderGarbageBinJson();
+        assertEquals("minecraft:cutout_mipped", model.get("render_type").getAsString());
+        var elements = model.getAsJsonArray("elements");
+        assertEquals(4, elements.size(), "two source cuboids, colored and overlay layers");
+        int[][] from = {{0, 12, 0}, {0, 12, 0}, {1, 0, 1}, {1, 0, 1}};
+        int[][] to = {{16, 16, 16}, {16, 16, 16}, {15, 12, 15}, {15, 12, 15}};
+        for (int index = 0; index < 4; index++) {
+            JsonObject element = elements.get(index).getAsJsonObject();
+            for (int axis = 0; axis < 3; axis++) {
+                assertEquals(from[index][axis], element.getAsJsonArray("from").get(axis).getAsInt());
+                assertEquals(to[index][axis], element.getAsJsonArray("to").get(axis).getAsInt());
+            }
+            JsonObject faces = element.getAsJsonObject("faces");
+            boolean body = index >= 2;
+            boolean overlay = index % 2 == 1;
+            assertEquals(body ? 5 : 6, faces.size());
+            assertEquals(!body, faces.has("up"), "body top is hidden by the cap");
+            for (var entry : faces.entrySet()) {
+                String side = entry.getKey();
+                JsonObject face = entry.getValue().getAsJsonObject();
+                String texture = side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
+                assertEquals("#" + (overlay ? "overlay_" : "") + texture, face.get("texture").getAsString());
+                assertEquals(!overlay, face.has("tintindex"));
+                if (!overlay) assertEquals(0, face.get("tintindex").getAsInt());
+                boolean boundary = body ? side.equals("down") : !side.equals("down");
+                assertEquals(boundary, face.has("cullface"), "exposed inset face " + index + "/" + side);
+                if (boundary) assertEquals(side, face.get("cullface").getAsString());
+            }
+        }
+        JsonObject textures = model.getAsJsonObject("textures");
+        assertEquals(7, textures.size(), "six source textures plus particle");
+        for (String side : new String[]{"bottom", "top", "side"}) {
+            for (String layer : new String[]{"colored", "overlay"}) {
+                String path = "gt6modern:block/machine/endergarbage/bin/" + layer + "/" + side;
+                assertEquals(path, textures.get((layer.equals("overlay") ? "overlay_" : "") + side).getAsString());
+                try (var png = getClass().getResourceAsStream(
+                        "/assets/gt6modern/textures/block/machine/endergarbage/bin/" + layer + "/" + side + ".png")) {
+                    org.junit.jupiter.api.Assertions.assertNotNull(png, "missing imported source texture " + path);
+                }
+            }
+        }
+        assertEquals("gt6modern:block/machine/endergarbage/bin/colored/side", textures.get("particle").getAsString());
+        try (var resource = getClass().getResourceAsStream(
+                "/assets/gt6modern/models/block/machine/storage_item/32709.json")) {
+            org.junit.jupiter.api.Assertions.assertNotNull(resource);
+            assertEquals(model, com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(
+                resource, java.nio.charset.StandardCharsets.UTF_8)), "published Bin model must match its source shape");
+        }
+    }
+
     /**
      * The H03 S9 batch 4/5 flux_compat converters and dynamite are CustomIcon
      * classes, so their catalog ids must resolve through S4 (their real legacy

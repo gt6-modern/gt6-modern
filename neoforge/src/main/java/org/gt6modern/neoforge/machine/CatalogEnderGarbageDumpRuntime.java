@@ -3,7 +3,12 @@ package org.gt6modern.neoforge.machine;
 
 import java.util.function.BooleanSupplier;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -68,6 +73,50 @@ public final class CatalogEnderGarbageDumpRuntime {
         }
     };
 
+    private final IFluidHandler cachedFluidView = new IFluidHandler() {
+        private EnderGarbageFluidPool existing() {
+            return isActiveServerLevel() ? EnderGarbageFluidPool.find((ServerLevel) host.getLevel()) : null;
+        }
+        @Override public int getTanks() {
+            EnderGarbageFluidPool pool = existing();
+            return pool == null ? 0 : pool.getTanks();
+        }
+        @Override public FluidStack getFluidInTank(int tank) {
+            EnderGarbageFluidPool pool = existing();
+            return pool == null ? FluidStack.EMPTY : pool.getFluidInTank(tank);
+        }
+        @Override public int getTankCapacity(int tank) {
+            EnderGarbageFluidPool pool = existing();
+            return pool == null ? 0 : pool.getTankCapacity(tank);
+        }
+        @Override public boolean isFluidValid(int tank, FluidStack stack) { return false; }
+        @Override public int fill(FluidStack stack, FluidAction action) { return 0; }
+        @Override public FluidStack drain(FluidStack request, FluidAction action) {
+            EnderGarbageFluidPool pool = existing();
+            return pool == null ? FluidStack.EMPTY : pool.drain(request, action);
+        }
+        @Override public FluidStack drain(int maximum, FluidAction action) {
+            EnderGarbageFluidPool pool = existing();
+            return pool == null ? FluidStack.EMPTY : pool.drain(maximum, action);
+        }
+    };
+
+    public IFluidHandler fluidHandler() { return cachedFluidView; }
+
+    public FluidTapTransactionalSource openFluidTapSource(Direction side) {
+        return openSource(side, false);
+    }
+
+    public FluidTapTransactionalSource openFluidNozzleSource(Direction side) {
+        return openSource(side, true);
+    }
+
+    private FluidTapTransactionalSource openSource(Direction side, boolean gasFirst) {
+        if (side == null || !isActiveServerLevel()) return null;
+        EnderGarbageFluidPool pool = EnderGarbageFluidPool.find((ServerLevel) host.getLevel());
+        return pool == null ? null : pool.openSource(gasFirst, this::isActiveServerLevel);
+    }
+
     public CatalogEnderGarbageDumpRuntime(MachineBlockEntity host, BooleanSupplier active) {
         this.host = host;
         this.active = active;
@@ -85,7 +134,7 @@ public final class CatalogEnderGarbageDumpRuntime {
         if (!active.getAsBoolean()) {
             return false;
         }
-        return host.getLevel() instanceof ServerLevel;
+        return host.getLevel() instanceof ServerLevel level && HopperWorldRuntime.current(host, level);
     }
 
     private IItemHandler pool() {
@@ -96,9 +145,15 @@ public final class CatalogEnderGarbageDumpRuntime {
      * to a valid endpoint, or spawns a single dropped {@link net.minecraft.world.entity.item.ItemEntity}
      * when no endpoint is present. Returns the number of items actually moved (0 when nothing happens).
      *
-     * <p>This never loads chunks, never touches a static pool, and never handles fluids.</p>
+     * <p>Both media run independently: an item rejection or empty item pool never skips fluid output.</p>
      */
     public int tick() {
+        int moved = tickItems();
+        tickFluids();
+        return moved;
+    }
+
+    private int tickItems() {
         if (!isActiveServerLevel()) {
             return 0;
         }
@@ -206,6 +261,31 @@ public final class CatalogEnderGarbageDumpRuntime {
             return moved;
         }
         return 0;
+    }
+
+
+    /** The legacy iterable FL.move offers each fluid once, bounded by its int-based handler API. */
+    private void tickFluids() {
+        if (!isActiveServerLevel()) return;
+        ServerLevel level = (ServerLevel) host.getLevel();
+        EnderGarbageFluidPool pool = EnderGarbageFluidPool.find(level);
+        if (pool == null) return;
+        BlockPos below = host.getBlockPos().below();
+        if (below.getY() < level.getMinBuildHeight()) return;
+        int tanks = pool.getTanks();
+        for (int tank = 0; tank < tanks; tank++) {
+            if (!isActiveServerLevel()) return;
+            var chunk = HopperWorldRuntime.loadedChunk(level, below);
+            if (chunk == null) return;
+            var state = chunk.getBlockState(below);
+            var target = chunk.getBlockEntities().get(below);
+            if (state.hasBlockEntity() && target == null || target != null && target.isRemoved()) return;
+            if (target instanceof MachineBlockEntity machine && machine.entry() != null
+                && machine.entry().legacyId() == 32709) return;
+            IFluidHandler handler = level.getCapability(Capabilities.FluidHandler.BLOCK, below, state, target, Direction.UP);
+            if (handler == null) return;
+            pool.transfer(tank, offer -> handler.fill(offer, IFluidHandler.FluidAction.EXECUTE));
+        }
     }
 
 

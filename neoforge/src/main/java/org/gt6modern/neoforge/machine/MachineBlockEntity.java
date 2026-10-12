@@ -55,7 +55,7 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
-public final class MachineBlockEntity extends BlockEntity implements SideAttachmentHost {
+public final class MachineBlockEntity extends BlockEntity implements SideAttachmentHost, FluidFunnelHost, FluidTapHost, FluidNozzleHost {
     private static final String MACHINE_DATA = "gt6modern_machine";
     private static final String SCHEMA = "schema_version";
     private static final String MACHINE_ID = "machine_id";
@@ -129,6 +129,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        if (enderGarbageBin != null) return false;
         return switch (requirement) {
             case ITEM -> itemCapable();
             case FLUID -> fluidCapable();
@@ -188,6 +189,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: mass storage runtime, or null for every non-mass-storage machine. */
     private final CatalogMassStorageRuntime massStorage;
     private final CatalogEnderGarbageDumpRuntime enderGarbageDump;
+    private final CatalogEnderGarbageBinRuntime enderGarbageBin;
     /** B04: one-instance removal owner for the mass storage runtime, or null. */
     private final MassStorageRemoval massStorageRemoval;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
@@ -271,6 +273,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             this.massStorageRemoval = null;
         }
         this.enderGarbageDump = CatalogEnderGarbageDumpRuntime.handles(entry) ? new CatalogEnderGarbageDumpRuntime(this, this::storageAutomationAllowed) : null;
+        this.enderGarbageBin = CatalogEnderGarbageBinRuntime.handles(entry) ? new CatalogEnderGarbageBinRuntime(this, this::storageAutomationAllowed) : null;
 
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.portalRelayAccess = this.portal != null ? new PortalRelayAccess(this) : null;
@@ -535,6 +538,33 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    public CatalogEnderGarbageBinRuntime enderGarbageBin() {
+        return enderGarbageBin;
+    }
+
+    @Override
+    public FluidFunnelTransactionalTarget openFluidFunnelTarget(Direction side) {
+        return enderGarbageBin == null ? null : enderGarbageBin.openFluidFunnelTarget(side);
+    }
+
+    @Override
+    public FluidTapTransactionalSource openFluidTapSource(Direction side) {
+        return enderGarbageDump == null ? null : enderGarbageDump.openFluidTapSource(side);
+    }
+
+    @Override
+    public FluidTapTransactionalSource openFluidNozzleSource(Direction side) {
+        return enderGarbageDump == null ? null : enderGarbageDump.openFluidNozzleSource(side);
+    }
+
+    public net.minecraft.world.MenuProvider enderGarbageBinMenuProvider() {
+        if (enderGarbageBin == null) return null;
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> enderGarbageBin.stillValid(player)
+                ? enderGarbageBin.createMenu(id, inventory) : null,
+            getBlockState().getBlock().asItem().getName(getBlockState().getBlock().asItem().getDefaultInstance()));
+    }
+
     public CatalogEnderGarbageDumpRuntime enderGarbageDump() {
         return enderGarbageDump;
     }
@@ -637,6 +667,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public IItemHandler itemHandler(Direction side) {
+        // Unsupported historical generic-shell covers remain recoverable, but never gate a Bin.
+        if (enderGarbageBin != null) return enderGarbageBin.itemHandler(side);
         IItemHandler raw = rawItemHandler(side);
         if (raw == null || side == null) return raw;
         var attachmentSide = toAttachmentSide(side);
@@ -685,6 +717,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        if (enderGarbageBin != null) return enderGarbageBin.fluidHandler();
         IFluidHandler raw = rawFluidHandler(side);
         if (raw == null || side == null) return raw;
         var attachmentSide = toAttachmentSide(side);
@@ -699,6 +732,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IFluidHandler rawFluidHandler(Direction side) {
+        if (enderGarbageDump != null) return enderGarbageDump.fluidHandler();
         if (extender != null) return extender.fluids(side);
         // P12-E08 S3/B04: legacy portals relay sided fluid access to the paired portal's
         // neighbour through the dynamic facade, which re-resolves the live pair per operation.
@@ -772,6 +806,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
+        if (enderGarbageBin != null) throw new IllegalArgumentException("Ender Garbage Bin cannot host covers");
         attachments.install(toAttachmentSide(side), attachment);
     }
 
@@ -1540,6 +1575,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        // Legacy generic-shell covers are recoverable data, never an active Bin feature.
+        if (enderGarbageBin != null) {
+            enderGarbageBin.tick(observedServerTicks);
+            return;
+        }
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
@@ -2018,6 +2058,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E02 S2: covers are written before every family-specific early return, so the
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
+        if (enderGarbageBin != null) {
+            machine.put("ender_garbage_bin", enderGarbageBin.save(registries));
+        }
         if (chest != null) {
             machine.put("catalog_chest", chest.save(registries));
         }
@@ -2144,6 +2187,23 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (enderGarbageBin != null) {
+            if (machine.contains("ender_garbage_bin")) {
+                if (!machine.contains("ender_garbage_bin", Tag.TAG_COMPOUND)) {
+                    LOGGER.warn("Ignoring malformed ender_garbage_bin payload for {}", entry.id());
+                    return;
+                }
+                try {
+                    enderGarbageBin.load(machine.getCompound("ender_garbage_bin"), registries);
+                } catch (IllegalArgumentException exception) {
+                    LOGGER.warn("Ignoring corrupted ender_garbage_bin payload for {}: {}", entry.id(), exception.getMessage());
+                    return;
+                }
+            }
+            // Old generic-shell covers stay removable; this runtime never applies them.
+            readCovers(machine);
             return;
         }
         if (chest != null) {

@@ -2725,3 +2725,13 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `E8CD54840D80BE4666AD4206FEDEC84054136518171A68E93E1F63ED4D6B6040`
   - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `3078282A2680D2BDFE2B57A5A582CE928D3AC2B9B9AF41D8EDE9A8FB1C9056D2`
   - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `3978EA9AFE6BFC3E2DE5C52BA70133B78FD51FF849C3461890B6C630DAAB777C`
+
+
+### B04 Ender Garbage Bin menu and source geometry (2026-10-12)
+
+- Pinned source: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/resources/assets/gregtech/textures/gui/machines/Trash.png`.
+- Destination: `neoforge/src/main/resources/assets/gt6modern/textures/gui/machines/trash.png`. Only the resource path is normalized to lowercase; PNG bytes are unchanged.
+- License: CC0 1.0 under the pinned `LICENSE.assets`. Actual image pixels were inspected: a gray inventory panel and dark trash opening, without a GregTech logo or derivative.
+- Source and destination: 256×256 PNG, 1005 bytes, SHA-256 `02290a67e9d380e02ee3eead184863fb37da88286553a14216a371b846ba4a61`.
+- Use: dedicated Bin32709 Screen with the source 3×3 slot coordinates from `gregapi/gui/ContainerCommon.java:125–135`; machine title and player-inventory label use existing translations. The import does not claim completed real-client visual acceptance.
+- The six `textures/block/machine/endergarbage/bin/{colored,overlay}/{bottom,top,side}.png` files already imported and recorded under issue #377 are reused unchanged. The exact32709 model now expresses `MultiTileEntityEnderGarbageBin.setBlockBounds2/getTexture2`: full-width top slab y12–16 and x/z1–15 body y0–12, colored/overlay layers, no body-top face, and tintindex0 only on colored faces. No new block texture, alternate item parent, boiler geometry or global model refactor is part of this stage.

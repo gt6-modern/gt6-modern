@@ -371,6 +371,7 @@ still has no invented menu. `verifyMachineUiExtractionGate` fails `check` when
 the reviewed screen inventory changes, forcing another comparison of layout,
 progress, tank and energy needs before any reusable contract is extracted.
 B00 reconciles that original audit with the already-merged G08 `BumbliaryScreen` and `BumblelyzerScreen`: four real screens and their existing menu bindings are checked. This inventory repair preserves G08 and does not introduce a shared widget contract.
+B04 Ender Garbage Bin (2026-10-12) adds the fifth reviewed screen and its exact menu binding. The source nine-slot trash inventory has no progress, tank or energy widget; this additional real screen still proves no shared GT6 widget contract. The strict inventory and registration checks retain all four earlier screens.
 
 Separate:
 - processing rules;

@@ -45,9 +45,20 @@ public class MachineBlock extends BaseEntityBlock {
         EnumProperty.create("machine_state", MachineVisualState.class);
     private final NamespacedId machineId;
     private final MachineCatalogEntry entry;
+    @Override
+    public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
+        java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        if (CatalogEnderGarbageBinRuntime.handles(entry)) {
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.gt6modern.ender_garbage_bin.recovery"));
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.gt6modern.ender_garbage_bin.redstone"));
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.gt6modern.ender_garbage_bin.limits"));
+        }
+    }
 
     @Override
     public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (CatalogEnderGarbageBinRuntime.handles(entry)) return 3;
         if (entry != null && entry.legacyClass().equals("MultiTileEntityLuminometer")) {
             return 0;
         }
@@ -190,6 +201,13 @@ public class MachineBlock extends BaseEntityBlock {
         if (drawerLockerResult != InteractionResult.PASS) {
             return drawerLockerResult;
         }
+        if (CatalogEnderGarbageBinRuntime.handles(entry)) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.enderGarbageBin() != null && machine.enderGarbageBin().stillValid(player)) {
+                player.openMenu(machine.enderGarbageBinMenuProvider());
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (isChest()) {
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.canOpenChest(player)) {
@@ -235,6 +253,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
+        if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
         // P12-E02 S2: a redstone emitter cover reports through the host exactly like the
         // transport hosts do; without an emitter the attachment value is zero.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
@@ -321,6 +340,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
+        if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
         // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
@@ -332,6 +352,7 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     protected boolean isSignalSource(BlockState state) {
+        if (CatalogEnderGarbageBinRuntime.handles(entry)) return false;
         // P12-E02 S2: any catalog-identity machine can host a redstone emitter cover, which
         // reports through getSignal/getDirectSignal and notifies neighbours through
         // attachmentChanged(); since cover presence is not part of the block state, every such
@@ -445,6 +466,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public void onBlockExploded(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.Explosion explosion) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.enderGarbageBin() != null) machine.enderGarbageBin().onExploded();
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
             && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
         if (!level.isClientSide
@@ -471,6 +494,7 @@ public class MachineBlock extends BaseEntityBlock {
                     Block.popResource(level, pos, stack);
                 }
             }
+            if (machine.enderGarbageBin() != null) machine.enderGarbageBin().removeWithoutRecovery();
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
             if (machine.chest() != null) {
                 for (ItemStack stack : machine.chest().takeContentsForRemoval()) {
@@ -546,6 +570,7 @@ public class MachineBlock extends BaseEntityBlock {
             if (changedPos.equals(pos.below())) {
                 machine.adjacentMassStorageInventoryChanged(net.minecraft.core.Direction.DOWN);
             }
+            if (machine.enderGarbageBin() != null) machine.enderGarbageBin().neighborChanged();
             machine.invalidateSolarSkyCache();
             machine.refreshMachineControl();
             // G08/E09 review: a casing change invalidates a formed multiblock
