@@ -951,7 +951,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * NBT_TEXTURE -> machines/multiblockmains/&lt;name&gt;): tank wood 17001, tank metal
      * 17002-17007/17022-17027/17042-17047/17062-17067 (every 3x3x3 and 5x5x5 tier shares
      * the tankmetal set), crucibles 17302-17312, large boiler mains 17201-17205
-     * (NBT_TEXTURE "largeboiler"; their class's own sColoreds/sOverlays are dead and name
+     * (NBT_TEXTURE "large_boiler"; their class's own sColoreds/sOverlays are dead and name
      * the small boiler tank instead), von Neumann-style Graagg aggregator 17996,
      * logistics core 17997, lightning rod 17998, bedrock drill controller 17999.
      * The aneutronic fusion power cells 14600/14601 use the iconset cubes instead.
@@ -972,10 +972,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         map.put(17999, "bedrockdrill");
         // Large-boiler mains 17201-17205. Neither the catalog texture column nor the class's
         // own sColoreds/sOverlays is the authority here: the loader registers these rows with
-        // NBT_TEXTURE "largeboiler", and TileEntityBase10MultiBlockBase resolves
+        // NBT_TEXTURE "large_boiler", and TileEntityBase10MultiBlockBase resolves
         // machines/multiblockmains/<name>/colored{,_front}/overlay{,_front}/{bottom,top,side}
         // from it. The class's arrays have no reader in the pinned tree, so they are dead.
-        for (int i = 17201; i <= 17205; i++) map.put(i, "largeboiler");
+        for (int i = 17201; i <= 17205; i++) map.put(i, "large_boiler");
         return Map.copyOf(map);
     }
 
