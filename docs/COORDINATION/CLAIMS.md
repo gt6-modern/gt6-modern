@@ -2587,7 +2587,7 @@ Owner remains GPTdot on the existing B04 ACTIVE row; this is the finite L133 rei
 
 Scope: exactly 60 L133 products (source IDs500–559), 59 new identities; legacy modern `500178` retains legitimate stack64 and paid-cover recovery-only data. Reuse the existing54-slot Chest runtime/menu/lid/tool/explosion path; no new runtime, schema, generic material framework or repainting. Source runtime fire/spread is150 for all60: the declaration UNBURNABLE?0:100 is not consumed by Chest's Base05→Root inheritance. Catalog/source evidence preserves12 declared0 and48 declared100 separately. Wood hardness/resistance are half the paired metal values; axe0/wood sound and hand harvest must not inherit metal requiresCorrectToolForDrops. Crafting C accepts exactly vanilla chest and trapped_chest; ANY.W ring/stick slots independently allow W/TungstenSintered mixtures. No Drawer, MassStorage, GT native-wood expansion, B02 upstream manufacture or external providers.
 
-The349 exact product/test/derived paths below plus this CLAIMS document form a350-path window. Shared generators, assets, tags, translations and aggregate docs are limited to this family; preserve concurrent GT native-wood/Chest/Locker changes and B10 public-presentation semantics. The parent's integration controls shared-file writes and inherited fixes; no other worktree may be overwritten. B01 remains PARTIAL with its prior window released; no ACTIVE-count hard cap is reinstated. All existing board rows and owners remain unchanged. Automatic resource/model gates, true acquisition/native lifecycle, three-process/two-restart evidence, and final test/build/full native acceptance remain required; the client visual waiver is not a claim of observed visuals or TCP multiplayer. No merge or B04 completion is authorized by this entry.
+The 350 exact product/test/derived paths below plus this CLAIMS document form a 351-path window. Shared generators, assets, tags, translations and aggregate docs are limited to this family; preserve concurrent GT native-wood/Chest/Locker changes and B10 public-presentation semantics. The parent's integration controls shared-file writes and inherited fixes; no other worktree may be overwritten. B01 remains PARTIAL with its prior window released; no ACTIVE-count hard cap is reinstated. All existing board rows and owners remain unchanged. Automatic resource/model gates, true acquisition/native lifecycle, three-process/two-restart evidence, and final test/build/full native acceptance remain required; the client visual waiver is not a claim of observed visuals or TCP multiplayer. No merge or B04 completion is authorized by this entry.
 
 - `tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyMachineCatalogGenerator.java`
 - `core/src/main/java/org/gt6modern/core/machine/MaterialChestLockerVariant.java`
@@ -2939,6 +2939,10 @@ The349 exact product/test/derived paths below plus this CLAIMS document form a35
 - `neoforge/src/generated/resources/data/gt6modern/loot_table/blocks/machine/storage_item/559.json`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/reinforced_wood_chest/palladium.json`
 - `docs/COORDINATION/CLAIMS.md`
+
+
+Reinforced wooden Chest count-fixture addition (2026-10-13 07:00 UTC+8): `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java` is added to this same stage, only its two catalog count expectations 1787→1846. Drawer/Mass later inherits this validated parent before its own 1964 expectations; no cross-worktree overwrite.
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`
 
 ## B04 Drawer＋Standard MassStorage 120产品独占窗口 — 2026-10-13 06:57 UTC+8
 
