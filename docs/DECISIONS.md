@@ -923,6 +923,21 @@ The new controlled loaded-malformed-pair case and fresh 338 NeoForge focused tes
 - **Sources and validation:** GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1: gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java:74–75,105–145,229–258,279–336,519–520; gregapi/data/CS.java:135; gregapi/data/FL.java:788–804; gregapi/util/WD.java:403–413; gregapi/tileentity/machines/MultiTileEntitySensorTE.java:124–138; gregtech/tileentity/sensors/MultiTileEntityThermometer.java:44–66. Implementation and actual evidence are recorded in the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). This decision does not complete B04 or waive any validation gate.
 
 
+### D176 - The imported active overlays and per-material tints are not reachable yet (2026-10-12)
+
+**Context.** This batch routes the electric lasers (10101-10105) and the electric laser absorbers (10151-10155) through the S4 tables, which emits both the idle model and an `<id>_active` model, and imports each family's `overlay_active` layer. Mapping the multiblock_energy mains likewise gives every tier the same `s9MultiBlockMainJson` shell while their imported `colored` layers are grayscale tint masks.
+
+**Decision.** The imported `overlay_active` layers and the per-material tints are **not reachable in this batch**, and that is recorded here as an intentional, scoped difference rather than an oversight:
+
+- the converter rows are hosted by `EnergyConverterBlock`, whose state definition exposes only `BlockStateProperties.FACING`; `EnergyConverterBlockEntity.serverTick` never publishes an active visual state, so nothing selects the `_active` model;
+- the models carry no `tintindex` and `Gt6Client` registers no colour handler for these ids, so the grayscale `colored` masks render untinted and the tiers are visually identical.
+
+Both gaps have the same root cause - the modern side has no running-visual channel for these blocks - and closing them requires three shared surfaces: the converter block's state definition and its BlockEntity (B04's machine), and `Gt6Client` (a B00-owned shared entry). That is outside this batch's registered write scope (`MachineBlockAssetsProvider.java` and `neoforge/src/generated/**`).
+
+**Consequence.** The art is already packaged, so closing the gap later needs no re-import: only the state/visual plumbing and its client registration. Until then the machines render the idle shell and are indistinguishable across tiers, which is a known, recorded limitation.
+
+**Links.** `docs/topics/ASSET_PROVENANCE.md` (S9 lasers laser_electric; S9 laserabsorbers electric_laser; S9 multiblockmains large_boiler; S9 multiblockmains: heat exchanger, turbines and large dynamo); `EnergyConverterBlock`; `EnergyConverterBlockEntity.serverTick`; `Gt6Client`.
+
 ### D172 — B04 four Filter blocks: bounded legacy identity and modern ghost configuration (2026-10-11)
 
 - **Scope:** Exact `STORAGE_ITEM` registrations30256/30257/30258/30259, ordinary item/fluid endpoints, source acquisition and client presentation. This is a functional stage in the existing B04 claim, not complete B04 or a LogisticsCore scheduler. Independent main base7b39c0fcaec60b953c48b380330abfa85347abb9 contains only the coordinated CLAIMS update; pending Storage Inserter PR385 is not an implementation dependency.
