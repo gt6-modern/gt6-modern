@@ -4882,3 +4882,6 @@ B04 source explosion-trash correction (2026-10-13 07:26 UTC+8): a newly verified
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/B00MachineIdentityTest.java`
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMachineCatalogGeneratorTest.java`
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMachineCatalogPinnedInputTest.java`
+
+Hopper/Queue necessary item-state fixture (2026-10-13 07:39 UTC+8): add only the following exact test path; existing STATELESS_MACHINE_BLOCK expected count gains 118 for the new Hopper identities. Preserve the full registered==declared set-equality guard and unchanged production classification. Deduplicated window: 1249 product/source/test/generated/document paths plus CLAIMS = 1250.
+- `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`
