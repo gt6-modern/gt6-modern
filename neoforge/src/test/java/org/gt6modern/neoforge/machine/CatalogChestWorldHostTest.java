@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -22,12 +23,15 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.IItemHandler;
 
@@ -46,6 +50,8 @@ class CatalogChestWorldHostTest {
 
     private static final RegistryAccess REGISTRIES =
             RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+
+    private static final String ITEM_PIPELINE_ID = "gt6modern:machine/storage_item/10060";
 
     private static final Set<String> EXPECTED_IDS = Set.of(
             "gt6modern:machine/storage_item/0177",
@@ -111,15 +117,20 @@ class CatalogChestWorldHostTest {
 
     @Test
     void nonChestStorageHostYieldsNullRuntimeHandlerProvider() {
-        List<MachineCatalogEntry> others = MachineCatalog.loadDefault()
-                .ofFamily(MachineFamily.STORAGE_ITEM)
-                .stream()
-                .filter(e -> !CatalogChestRuntime.handles(e))
-                .toList();
-        MachineCatalogEntry nonChest = others.get(0);
-        MachineBlock block = blockFor(nonChest.id().toString());
-        MachineBlockEntity be = (MachineBlockEntity) block.newBlockEntity(
-                BlockPos.ZERO, block.defaultBlockState());
+        // A fixed dormant generic host is the negative control; 10060 now has its own proxy runtime.
+        MachineCatalogEntry nonChest = MachineCatalog.loadDefault()
+                .get(NamespacedId.parse("gt6modern:machine/storage_item/2000179")).orElseThrow();
+        assertEquals(MachineFamily.STORAGE_ITEM, nonChest.family());
+        assertEquals(2000, nonChest.legacyId());
+        assertEquals("MultiTileEntitySafeMechanical", nonChest.legacyClass());
+        assertFalse(CatalogChestRuntime.handles(nonChest));
+        Block registered = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(nonChest.id().toString())).get();
+        assertEquals(MachineBlock.class, registered.getClass());
+        MachineBlock block = assertInstanceOf(MachineBlock.class, registered);
+        BlockEntity entity = block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+        assertNotNull(entity);
+        assertEquals(MachineBlockEntity.class, entity.getClass());
+        MachineBlockEntity be = assertInstanceOf(MachineBlockEntity.class, entity);
         assertNull(be.chest());
         assertNull(be.itemHandler(null));
         assertNull(be.itemHandler(Direction.NORTH));
@@ -141,8 +152,45 @@ class CatalogChestWorldHostTest {
         assertFalse(others.isEmpty());
         for (MachineCatalogEntry e : others) {
             Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(e.id().toString())).get();
-            assertEquals(64, block.asItem().getDefaultInstance().getMaxStackSize());
+            int expectedStackSize = (ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709) ? 16 : 64;
+            assertEquals(expectedStackSize, block.asItem().getDefaultInstance().getMaxStackSize(), e.id().toString());
         }
+    }
+
+    @Test
+    void dedicated10060KeepsSourceStack16WithoutChestMenuOrLocalInventory() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().get(NamespacedId.parse(ITEM_PIPELINE_ID)).orElseThrow();
+        assertEquals(MachineFamily.STORAGE_ITEM, entry.family());
+        assertEquals(10060, entry.legacyId());
+        assertEquals("MultiTileEntityLongDistancePipelineItem", entry.legacyClass());
+        assertFalse(CatalogChestRuntime.handles(entry));
+        Block registered = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(ITEM_PIPELINE_ID)).get();
+        assertEquals(LongDistanceItemPipelineBlock.class, registered.getClass());
+        LongDistanceItemPipelineBlock block = assertInstanceOf(LongDistanceItemPipelineBlock.class, registered);
+        assertEquals(16, block.asItem().getDefaultInstance().getMaxStackSize());
+        BlockEntity entity = block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+        assertNotNull(entity);
+        assertEquals(LongDistanceItemPipelineBlockEntity.class, entity.getClass());
+        assertFalse(entity instanceof MachineBlockEntity);
+        assertFalse(entity instanceof Container);
+        assertFalse(entity instanceof MenuProvider);
+        LongDistanceItemPipelineBlockEntity endpoint = assertInstanceOf(LongDistanceItemPipelineBlockEntity.class, entity);
+        assertFalse(block.defaultBlockState().hasAnalogOutputSignal());
+        CompoundTag before = endpoint.saveWithoutMetadata(REGISTRIES);
+        for (IItemHandler handler : List.of(endpoint.itemHandler(null), endpoint.itemHandler(Direction.NORTH))) {
+            assertEquals(0, handler.getSlots());
+            assertEquals(0, handler.getSlotLimit(0));
+            assertTrue(handler.getStackInSlot(0).isEmpty());
+            assertFalse(handler.isItemValid(0, new ItemStack(Items.DIAMOND)));
+            for (boolean simulate : List.of(true, false)) {
+                ItemStack input = new ItemStack(Items.DIAMOND, 5);
+                ItemStack unchanged = input.copy();
+                assertTrue(ItemStack.matches(unchanged, handler.insertItem(0, input, simulate)));
+                assertTrue(ItemStack.matches(unchanged, input));
+                assertTrue(handler.extractItem(0, 5, simulate).isEmpty());
+            }
+        }
+        assertEquals(before, endpoint.saveWithoutMetadata(REGISTRIES), "unattached proxy cannot retain offered items");
     }
 
     @Test

@@ -1,0 +1,20 @@
+{
+  "type": "gt6modern:source_shapeless",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "gt6modern:machine/storage_item/30257"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/30257"
+  },
+  "source": {
+    "legacyLines": "1964",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "CR.shapeless",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1964#CR.shapeless@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

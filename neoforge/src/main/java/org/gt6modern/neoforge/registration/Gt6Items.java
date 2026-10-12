@@ -411,7 +411,9 @@ public final class Gt6Items {
             }
             Supplier<? extends Item> item = Gt6Registries.ITEMS.register(
                 id.getPath(),
-                () -> Gt6Blocks.isCatalogFluidStorage(entry) || Gt6Blocks.isBronzeDrum(entry)
+                () -> entry.legacyId() == 10060
+                    ? new org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlockItem(block.get(), entry, new Item.Properties().stacksTo(16))
+                    : Gt6Blocks.isCatalogFluidStorage(entry) || Gt6Blocks.isBronzeDrum(entry)
                     ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlockItem(block.get(), entry, new Item.Properties())
                     : Gt6Blocks.isPorcelainCup(entry)
                     ? new PortableFluidMachineBlockItem(
@@ -434,7 +436,7 @@ public final class Gt6Items {
                         org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.handles(entry)
                             ? new Item.Properties().component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
                                 org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.defaultItemState())
-                            : new Item.Properties())
+                            : entry.legacyId() == 32709 ? new Item.Properties().stacksTo(16) : new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate machine BlockItem: " + id);

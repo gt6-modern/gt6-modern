@@ -1,0 +1,38 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    },
+    "z": {
+      "tool": "craftingToolBendingCylinder"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PPP",
+    "wzh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:transport/fluid_pipe/26262"
+  },
+  "source": {
+    "legacyLines": "94",
+    "legacyPath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java",
+    "legacySymbol": "addFluidPipes",
+    "sourceEntryKey": "source/src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java#L94#addFluidPipes@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

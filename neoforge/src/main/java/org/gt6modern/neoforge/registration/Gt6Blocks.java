@@ -521,7 +521,7 @@ public final class Gt6Blocks {
     public static Map<MachineFamily, java.util.List<ResourceLocation>> machineBlockIdsByFamily() {
         Map<MachineFamily, java.util.List<ResourceLocation>> result = new LinkedHashMap<>();
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
-            if (entry.legacyId() == 10061 || isCatalogFluidStorage(entry) || isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
+            if (entry.legacyId() == 10060 || entry.legacyId() == 10061 || isCatalogFluidStorage(entry) || isMeasuringPot(entry) || isBarometerGasCylinder(entry) || isPorcelainCup(entry)
                 || isCeramicJug(entry) || isThermos(entry)
                 || isBronzeDrum(entry)
                 || isRotationalPump(entry)
@@ -549,7 +549,10 @@ public final class Gt6Blocks {
             );
             Supplier<Block> block = Gt6Registries.BLOCKS.register(
                 id.getPath(),
-                () -> entry.legacyId() == 10061 ? new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
+                () -> entry.legacyId() == 10060 ? new org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlock(
+                    BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
+                        parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
+                ) : entry.legacyId() == 10061 ? new org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlock(
                     BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 16.0F),
                         parseFloat(entry.resistance(), 16.0F)).sound(SoundType.METAL)
                 ) : isCatalogFluidStorage(entry) ? new org.gt6modern.neoforge.machine.CatalogFluidStorageBlock(
@@ -1030,7 +1033,12 @@ public final class Gt6Blocks {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 Gt6ModernCore.MOD_ID, entry.registryPath()
             );
-            Supplier<Block> block = org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())
+            Supplier<Block> block = id.getPath().equals("longdistpipe_01")
+                ? Gt6Registries.BLOCKS.register(id.getPath(),
+                    () -> new org.gt6modern.neoforge.machine.LongDistanceItemPipelineSegmentBlock(
+                        BlockBehaviour.Properties.of().strength(5.0F, 20.0F).sound(SoundType.METAL)
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)))
+                : org.gt6modern.neoforge.block.CatalogBaleBlock.handles(id.getPath())
                 ? Gt6Registries.BLOCKS.register(id.getPath(), org.gt6modern.neoforge.block.CatalogBaleBlock::new)
                 : org.gt6modern.neoforge.block.LegacyGrassVariantBlock.handles(id.getPath())
                     ? Gt6Registries.BLOCKS.register(id.getPath(), org.gt6modern.neoforge.block.LegacyGrassVariantBlock::create)

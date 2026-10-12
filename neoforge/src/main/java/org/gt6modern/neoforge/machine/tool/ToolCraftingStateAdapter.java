@@ -22,6 +22,7 @@ public final class ToolCraftingStateAdapter {
             case "wrench" -> "craftingToolWrench".equals(legacyToolName);
             case "softhammer" -> "craftingToolSoftHammer".equals(legacyToolName);
             case "scissors" -> "craftingToolScissors".equals(legacyToolName);
+            case "bending_cylinder" -> "craftingToolBendingCylinder".equals(legacyToolName);
             default -> false;
         };
     }
@@ -40,7 +41,7 @@ public final class ToolCraftingStateAdapter {
         if (next.isEmpty()) return Optional.empty();
         if (next.get().broken()) {
             int bound = switch (form) {
-                case "hardhammer", "softhammer" -> 25;
+                case "hardhammer", "softhammer", "bending_cylinder" -> 25;
                 case "file" -> 7;
                 case "saw" -> 8;
                 case "axe" -> 12;
@@ -64,7 +65,7 @@ public final class ToolCraftingStateAdapter {
     private static boolean isCraftingForm(String form) {
         return switch (form) {
             case "hardhammer", "file", "wirecutter", "saw", "axe", "knife",
-                "screwdriver", "wrench", "softhammer", "scissors" -> true;
+                "screwdriver", "wrench", "softhammer", "scissors", "bending_cylinder" -> true;
             default -> false;
         };
     }

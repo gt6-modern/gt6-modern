@@ -23,8 +23,8 @@ import org.gt6modern.core.registry.NamespacedId;
  * {@code gt6modern:manganese_dioxide -> gt6modern:pyrolusite} (MT.java:1090),
  * {@code gt6modern:osmium -> gt6modern:osmium_elemental} (MT.java:633).</p>
  *
- * <p>Plain gem providers (LoaderUnificationTargets.java:1288,1291-1293,1295):
- * lapis, diamond, emerald, coal, nether_quartz.</p>
+ * <p>Plain gem providers (LoaderUnificationTargets.java:1288-1289,1291-1293,1295):
+ * lapis, ender_eye, diamond, emerald, coal, nether_quartz.</p>
  *
  * <p>Existing providers (LoaderUnificationTargets.java:1298-1310):
  * gold/iron ingot, sugar/bone/redstone/gunpowder/glowstone dust, blaze dust_tiny.</p>
@@ -51,6 +51,7 @@ public final class CatalogMaterialBindings {
 
     private static final List<VanillaProvider> VANILLA_PROVIDERS = List.of(
         new VanillaProvider(MaterialId.gt6Modern("lapis"), "gem", NamespacedId.parse("minecraft:lapis_lazuli")),
+        new VanillaProvider(MaterialId.gt6Modern("ender_eye"), "gem", NamespacedId.parse("minecraft:ender_eye")),
         new VanillaProvider(MaterialId.gt6Modern("diamond"), "gem", NamespacedId.parse("minecraft:diamond")),
         new VanillaProvider(MaterialId.gt6Modern("emerald"), "gem", NamespacedId.parse("minecraft:emerald")),
         new VanillaProvider(MaterialId.gt6Modern("coal"), "gem", NamespacedId.parse("minecraft:coal")),

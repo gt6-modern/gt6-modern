@@ -158,7 +158,9 @@ public final class StarterBlockStateProvider extends BlockStateProvider {
                 || org.gt6modern.neoforge.block.LegacyColoredMaterialSlabBlock.handles(id.getPath())) {
                 return;
             }
-            String worldTexture = WorldBlockTextureCatalog.worldTexture(id.getPath());
+            String worldTexture = id.getPath().equals("longdistpipe_01")
+                ? "gt6modern:block/legacy/standalone/iconsets/long_dist_pipe_item"
+                : WorldBlockTextureCatalog.worldTexture(id.getPath());
             simpleBlockWithItem(
                 block.get(),
                 models().cubeAll(

@@ -2745,3 +2745,23 @@ Authority is the loader's `NBT_TEXTURE` name, per the batch-2 rule: `Loader_Mult
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/multiblockmains/largeboiler/overlay/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/multiblockmains/large_boiler/overlay/side.png` SHA-256 `F1C5FA5625303BA20B7BF175EB94DCC5A25E4A2ED2DAA79082CEE56628247E32`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/multiblockmains/largeboiler/overlay/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/multiblockmains/large_boiler/overlay/top.png` SHA-256 `F1C5FA5625303BA20B7BF175EB94DCC5A25E4A2ED2DAA79082CEE56628247E32`
 
+## B04 Filter block GUI and dynamic faces (2026-10-11)
+
+Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`. Both256×256GUI images were inspected as non-logo art and copied byte-for-byte under upstream `LICENSE.assets`/README default CC0 terms; logo-specific BY-NC assets are not included.
+
+| Modern path under `neoforge/src/main/resources/assets/gt6modern/` | Legacy path under `src/main/resources/assets/gregtech/` | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `textures/gui/machines/filter.png` | `textures/gui/machines/Filter.png` |1448|`9bd3bb6903a2c8b3b86a53eb76ffdbb143ac402dc8c3647e11a58a9a0a1728d9`|
+| `textures/gui/machines/filter_prefix.png` | `textures/gui/machines/FilterPrefix.png` |1022|`71abb855f0ce8454131319377afd3c944ccf41f44e8651f506cd77b9f54c5203`|
+
+`FilterModels` reuses the twelve already-imported `textures/block/machine/extenders/{filter_slots,filter_prefix}/{colored,overlay}/{in,out,side}.png` files without modification. The existing source trace above remains authoritative. Source galvanized tint is RGB250/240/240 (`MT.java:1731`); colored layers receive it once, white overlay layers remain untinted. No static model, item model, B10 generator or world texture is replaced. ModelData supplies physical-world faces, so horizontal blockstate rotations are not applied a second time to dynamic quads.
+
+
+### B04 Ender Garbage Bin menu and source geometry (2026-10-12)
+
+- Pinned source: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`, `src/main/resources/assets/gregtech/textures/gui/machines/Trash.png`.
+- Destination: `neoforge/src/main/resources/assets/gt6modern/textures/gui/machines/trash.png`. Only the resource path is normalized to lowercase; PNG bytes are unchanged.
+- License: CC0 1.0 under the pinned `LICENSE.assets`. Actual image pixels were inspected: a gray inventory panel and dark trash opening, without a GregTech logo or derivative.
+- Source and destination: 256×256 PNG, 1005 bytes, SHA-256 `02290a67e9d380e02ee3eead184863fb37da88286553a14216a371b846ba4a61`.
+- Use: dedicated Bin32709 Screen with the source 3×3 slot coordinates from `gregapi/gui/ContainerCommon.java:125–135`; machine title and player-inventory label use existing translations. The import does not claim completed real-client visual acceptance.
+- The six `textures/block/machine/endergarbage/bin/{colored,overlay}/{bottom,top,side}.png` files already imported and recorded under issue #377 are reused unchanged. The exact32709 model now expresses `MultiTileEntityEnderGarbageBin.setBlockBounds2/getTexture2`: full-width top slab y12–16 and x/z1–15 body y0–12, colored/overlay layers, no body-top face, and tintindex0 only on colored faces. No new block texture, alternate item parent, boiler geometry or global model refactor is part of this stage.

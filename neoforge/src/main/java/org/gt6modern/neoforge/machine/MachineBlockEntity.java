@@ -55,7 +55,7 @@ import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 import org.slf4j.Logger;
 
 /** Server-authoritative platform shell for energy-producing/converting catalog machines. */
-public final class MachineBlockEntity extends BlockEntity implements SideAttachmentHost {
+public final class MachineBlockEntity extends BlockEntity implements SideAttachmentHost, FluidFunnelHost, FluidTapHost, FluidNozzleHost {
     private static final String MACHINE_DATA = "gt6modern_machine";
     private static final String SCHEMA = "schema_version";
     private static final String MACHINE_ID = "machine_id";
@@ -129,6 +129,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        if (enderGarbageBin != null) return false;
         return switch (requirement) {
             case ITEM -> itemCapable();
             case FLUID -> fluidCapable();
@@ -141,6 +142,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return chest != null || drawer != null || locker != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
+            || (filter != null && filter.profile().inventory())
             || (extender != null && extender.profile().inventory);
     }
 
@@ -148,6 +150,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.boiler != null)
             || portal != null
+            || (filter != null && filter.profile().fluid())
             || (extender != null && extender.profile().fluid);
     }
 
@@ -188,6 +191,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: mass storage runtime, or null for every non-mass-storage machine. */
     private final CatalogMassStorageRuntime massStorage;
     private final CatalogEnderGarbageDumpRuntime enderGarbageDump;
+    private final CatalogEnderGarbageBinRuntime enderGarbageBin;
     /** B04: one-instance removal owner for the mass storage runtime, or null. */
     private final MassStorageRemoval massStorageRemoval;
     /** P12-E08 S3: portal pairing/relay runtime for PORTAL-family catalog machines. */
@@ -198,6 +202,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SensorRuntime sensor;
     /** B04: extender/bridge inventory/fluid relay runtime, or null for other machines. */
     private ExtenderRuntime extender;
+    private final FilterRuntime filter;
     /** B04: sensor panel front/input facings; null until explicitly set or legacy-migrated. */
     private Direction sensorFront;
     private Direction sensorInput;
@@ -271,12 +276,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             this.massStorageRemoval = null;
         }
         this.enderGarbageDump = CatalogEnderGarbageDumpRuntime.handles(entry) ? new CatalogEnderGarbageDumpRuntime(this, this::storageAutomationAllowed) : null;
+        this.enderGarbageBin = CatalogEnderGarbageBinRuntime.handles(entry) ? new CatalogEnderGarbageBinRuntime(this, this::storageAutomationAllowed) : null;
 
         this.portal = entry.family() == MachineFamily.PORTAL ? new PortalRuntime(entry, this::setChanged) : null;
         this.portalRelayAccess = this.portal != null ? new PortalRelayAccess(this) : null;
         this.sensor = entry.family() == MachineFamily.SENSOR
             ? new SensorRuntime(entry.legacyClass()) : null;
         this.extender = ExtenderRuntime.supports(entry) ? new ExtenderRuntime(this, entry) : null;
+        this.filter = FilterRuntime.supports(entry) ? new FilterRuntime(this, entry, this::storageAutomationAllowed) : null;
         survivalSteam = entry.legacyId() == 1102 || entry.legacyId() == 1202
             ? new SurvivalSteamRuntime(entry.legacyId(), this::setChanged) : null;
         if (entry.family() == MachineFamily.BASIC_PROCESSING
@@ -406,6 +413,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     /** B04: exposed extender/bridge runtime, or null for non-extender machines. */
+    public FilterRuntime filter() { return filter; }
+
     public ExtenderRuntime extender() {
         return extender;
     }
@@ -535,6 +544,33 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    public CatalogEnderGarbageBinRuntime enderGarbageBin() {
+        return enderGarbageBin;
+    }
+
+    @Override
+    public FluidFunnelTransactionalTarget openFluidFunnelTarget(Direction side) {
+        return enderGarbageBin == null ? null : enderGarbageBin.openFluidFunnelTarget(side);
+    }
+
+    @Override
+    public FluidTapTransactionalSource openFluidTapSource(Direction side) {
+        return enderGarbageDump == null ? null : enderGarbageDump.openFluidTapSource(side);
+    }
+
+    @Override
+    public FluidTapTransactionalSource openFluidNozzleSource(Direction side) {
+        return enderGarbageDump == null ? null : enderGarbageDump.openFluidNozzleSource(side);
+    }
+
+    public net.minecraft.world.MenuProvider enderGarbageBinMenuProvider() {
+        if (enderGarbageBin == null) return null;
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> enderGarbageBin.stillValid(player)
+                ? enderGarbageBin.createMenu(id, inventory) : null,
+            getBlockState().getBlock().asItem().getName(getBlockState().getBlock().asItem().getDefaultInstance()));
+    }
+
     public CatalogEnderGarbageDumpRuntime enderGarbageDump() {
         return enderGarbageDump;
     }
@@ -546,6 +582,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
+        if (StorageInserterInteractions.handles(entry)) return false;
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
     }
@@ -564,6 +601,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         double dy = player.getY() - (getBlockPos().getY() + 0.5);
         double dz = player.getZ() - (getBlockPos().getZ() + 0.5);
         return dx * dx + dy * dy + dz * dz <= 64.0;
+    }
+
+    /** Inserter targets use the current-owner and player gates, without an 8-block target cap. */
+    boolean canUseStorageInserterTarget(Player player) {
+        if (massStorage == null || !massStorageAutomationAllowed()) return false;
+        if (!(level instanceof ServerLevel serverLevel) || player == null
+                || player.level() != serverLevel) return false;
+        return !player.isSpectator() && player.mayBuild()
+                && serverLevel.mayInteract(player, getBlockPos());
     }
 
     private boolean storageAutomationAllowed() {
@@ -637,6 +683,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public IItemHandler itemHandler(Direction side) {
+        // Unsupported historical generic-shell covers remain recoverable, but never gate a Bin.
+        if (enderGarbageBin != null) return enderGarbageBin.itemHandler(side);
         IItemHandler raw = rawItemHandler(side);
         if (raw == null || side == null) return raw;
         var attachmentSide = toAttachmentSide(side);
@@ -651,6 +699,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IItemHandler rawItemHandler(Direction side) {
+        if (filter != null) return filter.items(side);
         if (extender != null) return extender.items(side);
         if (chest != null) return chestItems;
         if (drawer != null) return drawer.itemHandler(side);
@@ -685,6 +734,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        if (enderGarbageBin != null) return enderGarbageBin.fluidHandler();
         IFluidHandler raw = rawFluidHandler(side);
         if (raw == null || side == null) return raw;
         var attachmentSide = toAttachmentSide(side);
@@ -699,6 +749,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private IFluidHandler rawFluidHandler(Direction side) {
+        if (enderGarbageDump != null) return enderGarbageDump.fluidHandler();
+        if (filter != null) return filter.fluids(side);
         if (extender != null) return extender.fluids(side);
         // P12-E08 S3/B04: legacy portals relay sided fluid access to the paired portal's
         // neighbour through the dynamic facade, which re-resolves the live pair per operation.
@@ -772,6 +824,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
+        if (enderGarbageBin != null) throw new IllegalArgumentException("Ender Garbage Bin cannot host covers");
         attachments.install(toAttachmentSide(side), attachment);
     }
 
@@ -1540,6 +1593,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        // Legacy generic-shell covers are recoverable data, never an active Bin feature.
+        if (enderGarbageBin != null) {
+            enderGarbageBin.tick(observedServerTicks);
+            return;
+        }
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
@@ -1854,6 +1912,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private static final String VISUAL_STATE_NBT = "gt6modern_visual_state";
+    private static final String FILTER_RUNTIME_NBT = "gt6modern_filter_runtime";
     private static final String EXTENDER_RUNTIME_NBT = "gt6modern_extender_runtime";
     private static final String ATTACHMENT_VISUALS_NBT = "gt6modern_attachment_visuals";
     /** B04: compact client sensor panel payload key. */
@@ -1867,6 +1926,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         CompoundTag tag = new CompoundTag();
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
+        if (filter != null) tag.put(FILTER_RUNTIME_NBT, filter.save(registries));
         tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
         if (extender != null) {
             tag.put(EXTENDER_RUNTIME_NBT, extender.save());
@@ -1886,6 +1946,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+        if (filter != null && tag.contains(FILTER_RUNTIME_NBT, Tag.TAG_COMPOUND)) {
+            try {
+                filter.load(tag.getCompound(FILTER_RUNTIME_NBT), registries);
+                requestModelDataUpdate();
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed Filter runtime sync: {}", exception.getMessage());
+            }
+        }
         // B04: versioned full extender state, loaded silently (never via setters, so
         // client load cannot emit server notifications). Malformed payloads are ignored.
         if (extender != null && tag.contains(EXTENDER_RUNTIME_NBT, Tag.TAG_COMPOUND)) {
@@ -1920,6 +1988,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 LOGGER.warn("Ignoring malformed mass storage visual: {}", exception.getMessage());
             }
         }
+    }
+
+    @Override
+    public net.neoforged.neoforge.client.model.data.ModelData getModelData() {
+        return filter == null ? super.getModelData() : FilterModelData.data(filter.front(), filter.second());
     }
 
     @Override
@@ -2018,6 +2091,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E02 S2: covers are written before every family-specific early return, so the
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
+        if (enderGarbageBin != null) {
+            machine.put("ender_garbage_bin", enderGarbageBin.save(registries));
+        }
         if (chest != null) {
             machine.put("catalog_chest", chest.save(registries));
         }
@@ -2078,6 +2154,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (bedrockDrill != null) {
             machine.put("bedrock_drill", bedrockDrill.save(registries));
         }
+        if (filter != null) machine.put("filter", filter.save(registries));
         // B04: persist the extender/bridge double-facing state (versioned schema).
         if (extender != null) {
             machine.put("extender", extender.save());
@@ -2144,6 +2221,23 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (enderGarbageBin != null) {
+            if (machine.contains("ender_garbage_bin")) {
+                if (!machine.contains("ender_garbage_bin", Tag.TAG_COMPOUND)) {
+                    LOGGER.warn("Ignoring malformed ender_garbage_bin payload for {}", entry.id());
+                    return;
+                }
+                try {
+                    enderGarbageBin.load(machine.getCompound("ender_garbage_bin"), registries);
+                } catch (IllegalArgumentException exception) {
+                    LOGGER.warn("Ignoring corrupted ender_garbage_bin payload for {}: {}", entry.id(), exception.getMessage());
+                    return;
+                }
+            }
+            // Old generic-shell covers stay removable; this runtime never applies them.
+            readCovers(machine);
             return;
         }
         if (chest != null) {
@@ -2310,6 +2404,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-G03 S4 gap 5: restore the drill's energy/lubricant/stone type/output.
         if (bedrockDrill != null && machine.contains("bedrock_drill", Tag.TAG_COMPOUND)) {
             bedrockDrill.load(machine.getCompound("bedrock_drill"), registries);
+        }
+        if (filter != null && machine.contains("filter", Tag.TAG_COMPOUND)) {
+            try {
+                filter.load(machine.getCompound("filter"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Skipping corrupt Filter state for {}: {}", entry.id(), exception.getMessage());
+            }
         }
         // B04: restore the extender/bridge double-facing state; corrupt payloads fail
         // closed by keeping the previous valid facings (ExtenderRuntime.load is atomic).

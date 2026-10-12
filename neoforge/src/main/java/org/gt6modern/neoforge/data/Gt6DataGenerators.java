@@ -176,13 +176,25 @@ public final class Gt6DataGenerators {
             event.includeServer(),
             new B01WorldResourceRecipeProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(event.includeServer(),
+            new EnderGarbageBinCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new FluidPipelineCraftingRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(
             event.includeServer(),
+            new ItemPipelineCraftingRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(
+            event.includeServer(),
             new FluidPipeBundleCraftingRecipeProvider(event.getGenerator().getPackOutput())
+        );
+        event.getGenerator().addProvider(event.includeServer(),
+            new FilterBlockCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(
+            event.includeServer(),
+            new StorageInserterCraftingRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(
             event.includeServer(),
