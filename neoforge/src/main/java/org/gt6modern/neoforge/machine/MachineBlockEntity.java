@@ -1603,10 +1603,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (level instanceof ServerLevel serverLevel) {
             attachments.refreshHostState(side -> {
                 Direction direction = AttachmentDirections.direction(side);
-                return serverLevel.getSignal(getBlockPos().relative(direction), direction);
+                return extender != null && extender.supportsRedstone()
+                    ? ExtenderSignalAccess.redstoneIncoming(this, direction)
+                    : serverLevel.getSignal(getBlockPos().relative(direction), direction);
             });
             refreshMachineControl();
         }
+        if (extender != null) extender.tickSignals();
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).

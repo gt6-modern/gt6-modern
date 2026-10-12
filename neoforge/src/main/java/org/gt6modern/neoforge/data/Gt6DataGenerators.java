@@ -196,6 +196,8 @@ public final class Gt6DataGenerators {
             event.includeServer(),
             new StorageInserterCraftingRecipeProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(event.includeServer(),
+            new UniversalExtenderCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new ReviewedUniversalProcessingRecipeProvider(

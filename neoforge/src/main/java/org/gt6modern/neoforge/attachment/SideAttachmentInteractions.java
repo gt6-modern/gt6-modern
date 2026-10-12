@@ -696,6 +696,31 @@ public final class SideAttachmentInteractions {
             : 0;
     }
 
+    /** Source cover wrapper for universal relays: an output override may legitimately be zero. */
+    public static int relayWeakSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            Direction queryDirection, int nativeSignal) {
+        return overridesRelaySignal(level, pos, queryDirection)
+            ? weakSignal(level, pos, queryDirection) : nativeSignal;
+    }
+
+    public static int relayStrongSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            Direction queryDirection, int nativeSignal) {
+        return overridesRelaySignal(level, pos, queryDirection)
+            ? strongSignal(level, pos, queryDirection) : nativeSignal;
+    }
+
+    private static boolean overridesRelaySignal(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            Direction queryDirection) {
+        SideAttachmentHost host = host(level, pos);
+        if (host == null) return false;
+        SideAttachment attachment = host.attachments().attachment(
+            AttachmentDirections.attachmentSide(queryDirection.getOpposite())).orElse(null);
+        if (attachment == null) return false;
+        if (RedstoneEmitterCoverBehavior.ID.equals(attachment.id())) return true;
+        AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        return behavior instanceof CatalogAttachmentBehavior catalog && catalog.isProgressScale();
+    }
+
     static AttachmentBehavior behaviorForItem(ItemStack stack) {
         if (stack.is(Gt6Items.SELECTOR_TAG.get())) {
             int mode = stack.getOrDefault(

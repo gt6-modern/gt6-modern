@@ -283,6 +283,11 @@ public class MachineBlock extends BaseEntityBlock {
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
         if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity universal
+            && universal.extender() != null && universal.extender().supportsRedstone()) {
+            return SideAttachmentInteractions.relayWeakSignal(level, pos, direction,
+                universal.extender().weakSignal(direction));
+        }
         // P12-E02 S2: a redstone emitter cover reports through the host exactly like the
         // transport hosts do; without an emitter the attachment value is zero.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
@@ -342,11 +347,22 @@ public class MachineBlock extends BaseEntityBlock {
      */
     @Override
     protected boolean hasAnalogOutputSignal(BlockState state) {
-        return isPortal() || isChest() || isDrawer() || isLocker() || super.hasAnalogOutputSignal(state);
+        return isUniversalSignalRelay() || isPortal() || isChest() || isDrawer() || isLocker()
+            || super.hasAnalogOutputSignal(state);
+    }
+
+    private boolean isUniversalSignalRelay() {
+        if (entry == null) return false;
+        ExtenderRuntime.Profile profile = ExtenderRuntime.Profile.lookup(entry.legacyId(), entry.legacyClass());
+        return profile != null && profile.redstone;
     }
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (isUniversalSignalRelay() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+            && machine.extender() != null) {
+            return machine.extender().unsidedComparator();
+        }
         if (isChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.chest() != null) {
             return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.chest());
@@ -370,6 +386,10 @@ public class MachineBlock extends BaseEntityBlock {
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
         if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity universal
+            && universal.extender() != null && universal.extender().supportsRedstone()) {
+            return SideAttachmentInteractions.relayStrongSignal(level, pos, direction, 0);
+        }
         // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {

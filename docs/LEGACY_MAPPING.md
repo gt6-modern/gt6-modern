@@ -964,3 +964,10 @@ This named stage extends the earlier **item-only** recovery stage; it does not r
 - **INTENTIONAL_CHANGE:** simulation does not create an absent pool/row; safe saturation avoids long overflow; explicit bounded transfer sessions retain pre-operation amounts for rollback, including void-excess input. Old generic-shell covers remain recoverable but inactive, while all new Bin cover installation is rejected. See the matching [decision entry](DECISIONS.md#b04-ender-garbage-bin-and-dual-media-pool-boundaries-2026-10-12).
 
 The new `Trash.png` import and geometry provenance are recorded in [ASSET_PROVENANCE](topics/ASSET_PROVENANCE.md#b04-ender-garbage-bin-menu-and-source-geometry-2026-10-12). Current evidence and unperformed gates are separated in [PARITY_MATRIX](PARITY_MATRIX.md#b04-ender-garbage-bin-and-dual-media-recovery-candidate-2026-10-12).
+
+### B04 universal extender/bridge signal and acquisition stage (2026-10-12)
+
+- KEEP_LOGIC: Extender30255 caches front weak, other-five max and front comparator each loaded server tick; Bridge30755 performs per-query signals with the distinct weak-query/comparator-physical-side contracts. Comparator falls back to redstone only if the target has no analog override. Ordinary strong output remains0.
+- REWRITE_PLATFORM: loaded/current-host reads, existing zero-inclusive cover wrappers, vanilla two-call-site sided comparator adapter, actual-cycle termination and changed-output notifications. Existing schema1 facings, eight item/fluid profiles and sensor forwarding remain unchanged.
+- TRANSLATE_MODEL: source9-slot recipes1960/1975 use real SS26162 fluid and Pt25202 item medium pipes, SS quadruple casing/spring/gear/rotor, and registered30303 T3. Upstream circuit manufacture remains DEFERRED_RECIPE.
+- INTENTIONAL_CHANGE: directionless external30755 analog returns0; vanilla and GT directional consumers retain exact side semantics. Actual reentrant cycles fail closed. See the dated universal relay decision and stage report. No claim that all universal USB/control channels or the whole B04 package are complete.
