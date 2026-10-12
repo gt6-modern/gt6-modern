@@ -1649,3 +1649,7 @@
 - `neoforge/src/generated/resources/assets/gt6modern/models/item/machine/storage_item/8659.json`
 - `neoforge/src/generated/resources/data/gt6modern/loot_table/blocks/machine/storage_item/8659.json`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/material_bottle_crate/palladium.json`
+
+## B04 material bookshelf inherited wrench correction window (2026-10-13 04:00 UTC+8)
+
+Existing B04 owner GPTdot adds one exact production path to the material bookshelves/bottle-crates phase after a source-confirmed independent review finding: `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java`. This narrow window restores the inherited horizontal wrench target selection and 10000-work tool use for the 60 material and six existing wooden bookshelves, with regression coverage in the already claimed material native test file. Preserve source cover attachment/facing semantics; no general interaction framework or other product expansion. The 652-path phase becomes 653 product paths plus this CLAIMS coordination document (654 total). B01 remains PARTIAL/released; all other owners, shared windows and the no ACTIVE-package hard-cap rule remain unchanged.
