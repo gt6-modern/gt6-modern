@@ -42,6 +42,7 @@ public final class Gt6MachineCapabilities {
                     || machine.hopper() != null
                     || machine.massStorage() != null
                     || machine.enderGarbageDump() != null
+                    || machine.enderGarbageBin() != null
                     || (machine.filter() != null && machine.filter().profile().inventory()))
                 ? machine.itemHandler(side) : null
         );
@@ -52,6 +53,11 @@ public final class Gt6MachineCapabilities {
                 ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.LONG_DISTANCE_FLUID_PIPELINE.get(), LongDistanceFluidPipelineBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM),
+            (entity, side) -> entity instanceof MachineBlockEntity machine
+                && (machine.enderGarbageBin() != null || machine.enderGarbageDump() != null)
+                ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.LONG_DISTANCE_ITEM_PIPELINE.get(), LongDistanceItemPipelineBlockEntity::itemHandler);
         // P12-E08 S3: portal machines relay every sided access to the paired portal's

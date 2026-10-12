@@ -152,7 +152,7 @@ class CatalogChestWorldHostTest {
         assertFalse(others.isEmpty());
         for (MachineCatalogEntry e : others) {
             Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(e.id().toString())).get();
-            int expectedStackSize = ITEM_PIPELINE_ID.equals(e.id().toString()) ? 16 : 64;
+            int expectedStackSize = (ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709) ? 16 : 64;
             assertEquals(expectedStackSize, block.asItem().getDefaultInstance().getMaxStackSize(), e.id().toString());
         }
     }

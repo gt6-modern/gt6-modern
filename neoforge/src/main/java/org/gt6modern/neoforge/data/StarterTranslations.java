@@ -40,6 +40,12 @@ public final class StarterTranslations {
         addFluidContainerTranslations(translations, locale);
         addFluidPipelineSegmentTranslations(translations, locale);
         addMassStorageToolTranslations(translations, locale);
+        translations.put("tooltip.gt6modern.ender_garbage_bin.recovery", locale.equals(ZH_CN)
+            ? "投入的物品与流体可通过本存档共享的末影垃圾场回收" : "Items and fluids can be recovered through this save's Ender Garbage Dump");
+        translations.put("tooltip.gt6modern.ender_garbage_bin.redstone", locale.equals(ZH_CN)
+            ? "红石信号暂停物品处理并阻止流体输入" : "Redstone pauses item processing and blocks fluid input");
+        translations.put("tooltip.gt6modern.ender_garbage_bin.limits", locale.equals(ZH_CN)
+            ? "黑名单物品与超出池容量的部分会被销毁" : "Blacklisted items and amounts beyond the pool limits are lost");
         addFilterTranslations(translations, locale);
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");

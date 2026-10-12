@@ -8,6 +8,7 @@
 | Tool Crafting Table / Storage | `ToolCraftingTableMenu` / `ToolCraftingTableScreen` | No: variable source/storage slot grid with no progress, tank or energy widget |
 | Bumbliary | `BumbliaryMenu` / `BumbliaryScreen` | Existing G08 bee inventory and status; no new shared widget contract |
 | Bumblelyzer | `BumblelyzerMenu` / `BumblelyzerScreen` | Existing G08 bee analysis output; no new shared widget contract |
+| Ender Garbage Bin32709 | `EnderGarbageBinMenu` / `EnderGarbageBinScreen` | No: source nine-slot 3×3 inventory with no progress, tank, energy or shared widget state |
 | Filter blocks 30256–30259 | `FilterMenu` / `FilterScreen` (normal and prefix menu types) | No: display-only ghost/prefix samples, rule modes and independent output directions; no process, tank or energy widget |
 | Bronze Steam Engine | No menu; server-authoritative world interaction | No: a menu would be invented scope |
 
@@ -53,3 +54,5 @@ adds FilterScreen, and checks both actual `Gt6Menus.FILTER` and
 `Gt6Menus.FILTER_PREFIX` registrations. Filter layout/resource and server-menu
 tests remain separate evidence. Manual visual inspection is user-waived; this
 audit and automated binding check are not a client screenshot acceptance.
+
+B04 Ender Garbage Bin (2026-10-12) adds the sixth real screen and its exact menu registration. Its source trash texture and fixed nine-slot layout do not establish a shared GT6 widget contract with the five existing screens. The gate retains every existing screen and registration check and adds the Bin; no shared screen superclass or widget library is introduced. The integrated gate includes both Filter menu registrations and the Bin registration.

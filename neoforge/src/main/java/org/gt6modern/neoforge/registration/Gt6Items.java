@@ -436,7 +436,7 @@ public final class Gt6Items {
                         org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.handles(entry)
                             ? new Item.Properties().component(net.minecraft.core.component.DataComponents.BLOCK_STATE,
                                 org.gt6modern.neoforge.machine.LegacyColoredPanelMachineBlock.defaultItemState())
-                            : new Item.Properties())
+                            : entry.legacyId() == 32709 ? new Item.Properties().stacksTo(16) : new Item.Properties())
             );
             if (items.putIfAbsent(id, item) != null) {
                 throw new IllegalStateException("Duplicate machine BlockItem: " + id);

@@ -323,6 +323,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
             'src/main/java/org/gt6modern/neoforge/block/BumblelyzerScreen.java',
             'src/main/java/org/gt6modern/neoforge/block/BumbliaryScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java',
+            'src/main/java/org/gt6modern/neoforge/client/EnderGarbageBinScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/FilterScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/ToolCraftingTableScreen.java'
         ]
@@ -338,7 +339,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
         def clientSource = moduleRoot.toPath()
             .resolve('src/main/java/org/gt6modern/neoforge/client/Gt6Client.java')
             .getText('UTF-8')
-        ['BumbliaryScreen', 'BumblelyzerScreen', 'CrusherScreen', 'FilterScreen', 'ToolCraftingTableScreen'].each { String screen ->
+        ['BumbliaryScreen', 'BumblelyzerScreen', 'CrusherScreen', 'EnderGarbageBinScreen', 'FilterScreen', 'ToolCraftingTableScreen'].each { String screen ->
             if (!(clientSource =~ /event\.register\([\w.]+\.get\(\), ${screen}::new\)/)) {
                 throw new GradleException(
                     "Menu-screen pairing broken: ${screen} is not registered in " +
@@ -354,7 +355,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
                 )
             }
         }
-        logger.lifecycle('T113 UI extraction gate verified five reviewed real machine screens without a shared widget contract.')
+        logger.lifecycle('T113 UI extraction gate verified six reviewed real machine screens without a shared widget contract.')
     }
 }
 

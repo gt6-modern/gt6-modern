@@ -11,7 +11,7 @@ import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 /**
- * Locks the canonical five gem providers (lapis, diamond, emerald, coal,
+ * Locks the canonical six gem providers (lapis, ender_eye, diamond, emerald, coal,
  * nether_quartz) to their exact material and item identities, and proves no
  * {@code gem_legendary} or gem tier providers are declared alongside.
  */
@@ -19,6 +19,8 @@ class CatalogMaterialBindingsGemProviderTest {
     private static final List<CatalogMaterialBindings.VanillaProvider> GEMS = List.of(
         new CatalogMaterialBindings.VanillaProvider(
             MaterialId.gt6Modern("lapis"), "gem", NamespacedId.parse("minecraft:lapis_lazuli")),
+        new CatalogMaterialBindings.VanillaProvider(
+            MaterialId.gt6Modern("ender_eye"), "gem", NamespacedId.parse("minecraft:ender_eye")),
         new CatalogMaterialBindings.VanillaProvider(
             MaterialId.gt6Modern("diamond"), "gem", NamespacedId.parse("minecraft:diamond")),
         new CatalogMaterialBindings.VanillaProvider(
@@ -30,6 +32,8 @@ class CatalogMaterialBindingsGemProviderTest {
 
     @Test
     void gemProvidersCarryExactIdentities() {
+        assertEquals(GEMS, CatalogMaterialBindings.vanillaForms().stream()
+            .filter(provider -> provider.formPath().equals("gem")).toList());
         for (CatalogMaterialBindings.VanillaProvider expected : GEMS) {
             assertTrue(
                 CatalogMaterialBindings.vanillaForms().contains(expected),
@@ -39,6 +43,18 @@ class CatalogMaterialBindingsGemProviderTest {
                 CatalogMaterialBindings.vanillaItem(expected.materialId(), "gem"),
                 "gem provider identity mismatch for " + expected.materialId());
         }
+    }
+
+    @Test
+    void enderEyeUsesOnlyItsCanonicalVanillaGem() {
+        MaterialId eye = MaterialId.gt6Modern("ender_eye");
+        assertEquals(java.util.Optional.of(NamespacedId.parse("minecraft:ender_eye")),
+            CatalogMaterialBindings.vanillaItem(eye, "gem"));
+        assertTrue(CatalogMaterialBindings.vanillaItem(
+            MaterialId.gt6Modern("ender_pearl"), "gem").isEmpty());
+        assertTrue(CatalogMaterialBindings.vanillaItem(eye, "plate").isEmpty());
+        assertFalse(CompleteContentCatalog.loadDefault().supports(eye, "gem"),
+            "the canonical vanilla provider must not fabricate a catalog form variant");
     }
 
     @Test

@@ -59,7 +59,8 @@ public final class Gt6Client {
         org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
             if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock) {
                 org.gt6modern.core.machine.MachineCatalogEntry entry = machineBlock.entry();
-                if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)) {
+                if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
+                    || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
                         ? -1
@@ -77,7 +78,8 @@ public final class Gt6Client {
         org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
             if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock) {
                 org.gt6modern.core.machine.MachineCatalogEntry entry = machineBlock.entry();
-                if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)) {
+                if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
+                    || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
                         ? -1
@@ -157,6 +159,7 @@ public final class Gt6Client {
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(Gt6Menus.ENDER_GARBAGE_BIN.get(), EnderGarbageBinScreen::new);
         event.register(Gt6Menus.KINETIC_CRUSHER.get(), CrusherScreen::new);
         event.register(Gt6Menus.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableScreen::new);
         event.register(Gt6Menus.TOOL_CRAFTING_STORAGE.get(), ToolCraftingTableScreen::new);
