@@ -52,6 +52,8 @@ public final class Gt6MachineCapabilities {
                 ? machine.fluidHandler(side) : null);
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
             Gt6BlockEntities.LONG_DISTANCE_FLUID_PIPELINE.get(), LongDistanceFluidPipelineBlockEntity::fluidHandler);
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.LONG_DISTANCE_ITEM_PIPELINE.get(), LongDistanceItemPipelineBlockEntity::itemHandler);
         // P12-E08 S3: portal machines relay every sided access to the paired portal's
         // neighbour (null while unpaired, which NeoForge treats as "no capability").
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,

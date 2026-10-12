@@ -39,6 +39,10 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /** Deferred BlockEntity types for the first machine slice. */
 public final class Gt6BlockEntities {
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlockEntity>> LONG_DISTANCE_ITEM_PIPELINE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("long_distance_item_pipeline", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlockEntity::new,
+            Set.of(Gt6Blocks.machineBlocks().get(net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/storage_item/10060")).get()), null));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlockEntity>> LONG_DISTANCE_FLUID_PIPELINE =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("long_distance_fluid_pipeline", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.LongDistanceFluidPipelineBlockEntity::new,
@@ -339,6 +343,10 @@ public final class Gt6BlockEntities {
         net.minecraft.world.level.block.state.BlockState state
     ) {
         Block block = state.getBlock();
+        // Existing generic10060 saves retain the old family BE id; the saved state selects the new host.
+        if (block instanceof org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlock) {
+            return new org.gt6modern.neoforge.machine.LongDistanceItemPipelineBlockEntity(pos, state);
+        }
         if (block instanceof org.gt6modern.neoforge.machine.BatteryBoxBlock) {
             return new org.gt6modern.neoforge.machine.BatteryBoxBlockEntity(pos, state);
         }

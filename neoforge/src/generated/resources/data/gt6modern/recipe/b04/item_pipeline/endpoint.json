@@ -1,0 +1,74 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:platinum"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:transport/item_pipe/25202"
+      }
+    },
+    "Z": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hard_plastic"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pvc"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:teflon"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:bakelite"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:plastic"
+          },
+          "items": "gt6modern:form_plate"
+        }
+      ]
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "ZPZ",
+    "PMP",
+    "ZPZ"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/10060"
+  },
+  "source": {
+    "legacyLines": "906",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L906#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
