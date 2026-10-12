@@ -41,6 +41,13 @@ public class MachineBlockItem extends BlockItem {
 
     @Override
     public net.minecraft.world.InteractionResult place(net.minecraft.world.item.context.BlockPlaceContext context) {
+        if (FilterRuntime.supports(entry)) {
+            try {
+                FilterPortable.read(context.getItemInHand(), this, entry, context.getLevel().registryAccess());
+            } catch (IllegalArgumentException invalid) {
+                return net.minecraft.world.InteractionResult.FAIL;
+            }
+        }
         if (CatalogMassStorageRuntime.handles(entry)) {
             ItemStack stack = context.getItemInHand();
             try {
@@ -74,6 +81,7 @@ public class MachineBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
         java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        if (FilterRuntime.supports(entry)) FilterInteractions.appendTooltips(lines);
 
         if (CatalogMassStorageRuntime.handles(entry)) {
             int capacity = CatalogMassStorageRuntime.capacityFor(entry);

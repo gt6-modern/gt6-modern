@@ -1,148 +1,53 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.core.machine;
 
-import java.util.ArrayDeque;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
-/**
- * Loaded long-distance fluid pipeline topology, independent of platform fluid storage.
- * The world adapter owns one instance per level and removes nodes on break/unload.
- * Derived routes and sender claims are transient; only endpoint facing/stopped state
- * belongs in world persistence. Calls are confined to the authoritative server thread.
- *
- * <p>Semantics follow pinned GT6 3703e403 MultiTileEntityLongDistancePipelineFluid:
- * source-back entry, target-front connection, target-back output, one sender per
- * target, stopped-source gating and inclusive segment temperature limit.</p>
- */
+/** Fluid-compatible API over the shared two-medium long-distance topology. */
 public final class LongDistanceFluidPipelineNetwork {
-    private final Map<Position, Segment> segments = new HashMap<>();
-    private final Map<Position, Endpoint> endpoints = new HashMap<>();
-    private final Map<Position, Scan> scans = new HashMap<>();
-    private final Map<Position, Position> senders = new HashMap<>();
+    private final LongDistancePipelineNetwork network = new LongDistancePipelineNetwork();
 
     public void putSegment(Position position, Segment segment) {
-        Objects.requireNonNull(position, "position");
         Objects.requireNonNull(segment, "segment");
-        if (segment.equals(segments.get(position))) return;
-        endpoints.remove(position);
-        segments.put(position, segment);
-        invalidate(position);
+        network.putSegment(position(position), new LongDistancePipelineNetwork.Segment(
+            LongDistancePipelineNetwork.Medium.FLUID, segment.materialKey(), segment.maximumTemperatureK()));
     }
 
     public void putEndpoint(Position position, Direction facing, boolean stopped) {
-        Objects.requireNonNull(position, "position");
-        var replacement = new Endpoint(Objects.requireNonNull(facing, "facing"), stopped);
-        Endpoint previous = endpoints.put(position, replacement);
-        segments.remove(position);
-        // Legacy setStateOnOff does not release the sender's target claim.
-        if (previous == null || previous.facing() != facing) invalidate(position);
+        network.putEndpoint(position(position), LongDistancePipelineNetwork.Medium.FLUID,
+            LongDistancePipelineNetwork.Direction.valueOf(facing.name()), stopped);
     }
 
-    /** Removes a broken or unloaded node; restoring it triggers lazy rediscovery. */
-    public void remove(Position position) {
-        Objects.requireNonNull(position, "position");
-        boolean existed = segments.remove(position) != null;
-        existed |= endpoints.remove(position) != null;
-        if (existed) invalidate(position);
-    }
+    public void remove(Position position) { network.remove(position(position)); }
 
-    /** Resolves and claims the target, including for a simulated fill/tank-info query. */
     public Optional<Route> route(Position source) {
-        Objects.requireNonNull(source, "source");
-        Endpoint endpoint = endpoints.get(source);
-        if (endpoint == null || endpoint.stopped()) return Optional.empty();
-        // Legacy scanPipes blocks a receiver's new scan, but checkTarget reuses its existing route.
-        if (senders.containsKey(source) && !scans.containsKey(source)) return Optional.empty();
-        Scan scan = scans.computeIfAbsent(source, position -> scan(position, endpoint));
-        if (scan.route().isEmpty()) return Optional.empty();
-        Route route = scan.route().get();
-        Position owner = senders.putIfAbsent(route.target(), source);
-        return owner == null || owner.equals(source) ? scan.route() : Optional.empty();
+        return network.route(position(source)).map(route -> new Route(position(route.target()),
+            position(route.outputPosition()), Direction.valueOf(route.outputSide().name()),
+            route.maximumTemperatureK()));
     }
 
-    /** No fluid is stored here. The platform forwards fill to this route; drain stays unsupported. */
+    /** Inclusive thermal gate; inventory/tank information queries still claim receivers. */
     public Optional<Route> resolve(Position source, long fluidTemperatureK) {
         return route(source).filter(route -> fluidTemperatureK <= route.maximumTemperatureK());
     }
 
-    /** Explicit tool scan; does not claim the candidate or change stopped state. */
-    public void rescan(Position source) {
-        Objects.requireNonNull(source, "source");
-        Endpoint endpoint = endpoints.get(source);
-        if (endpoint == null || sender(source).isPresent()) return;
-        scans.put(source, scan(source, endpoint));
-    }
-
-    /** The sender whose cached candidate still points at this receiver. */
+    public void rescan(Position source) { network.rescan(position(source)); }
     public Optional<Position> sender(Position receiver) {
-        Objects.requireNonNull(receiver, "receiver");
-        Position source = senders.get(receiver);
-        if (source == null || !endpoints.containsKey(source)) return Optional.empty();
-        Scan cached = scans.get(source);
-        return cached != null && cached.route().filter(route -> route.target().equals(receiver)).isPresent()
-            ? Optional.of(source) : Optional.empty();
+        return network.sender(position(receiver)).map(LongDistanceFluidPipelineNetwork::position);
     }
-
-    /** Unscanned is empty; an unsuccessful scan hints at the source itself. */
     public Optional<Position> targetHint(Position source) {
-        Objects.requireNonNull(source, "source");
-        Scan cached = scans.get(source);
-        return cached == null ? Optional.empty() : Optional.of(cached.route().map(Route::target).orElse(source));
+        return network.targetHint(position(source)).map(LongDistanceFluidPipelineNetwork::position);
     }
 
-    private Scan scan(Position source, Endpoint endpoint) {
-        Set<Position> observed = new HashSet<>();
-        observed.add(source);
-        Position start = source.offset(endpoint.facing().opposite());
-        observed.add(start);
-        Segment material = segments.get(start);
-        if (material == null || material.maximumTemperatureK() <= 0) {
-            return new Scan(Optional.empty(), observed);
-        }
-
-        var pending = new ArrayDeque<Position>();
-        Set<Position> visited = new HashSet<>();
-        pending.add(start);
-        visited.add(start);
-        while (!pending.isEmpty()) {
-            Position current = pending.removeFirst();
-            for (Direction side : Direction.values()) {
-                Position adjacent = current.offset(side);
-                observed.add(adjacent);
-                if (adjacent.equals(source)) continue;
-                Segment next = segments.get(adjacent);
-                if (material.equals(next)) {
-                    if (visited.add(adjacent)) pending.addLast(adjacent);
-                    continue;
-                }
-                Endpoint target = endpoints.get(adjacent);
-                if (target != null && adjacent.offset(target.facing()).equals(current)) {
-                    var route = new Route(adjacent, adjacent.offset(target.facing().opposite()),
-                        target.facing(), material.maximumTemperatureK());
-                    return new Scan(Optional.of(route), observed);
-                }
-            }
-        }
-        return new Scan(Optional.empty(), observed);
+    private static LongDistancePipelineNetwork.Position position(Position position) {
+        Objects.requireNonNull(position, "position");
+        return new LongDistancePipelineNetwork.Position(position.x(), position.y(), position.z());
     }
 
-    private void invalidate(Position changed) {
-        var iterator = scans.entrySet().iterator();
-        while (iterator.hasNext()) {
-            var entry = iterator.next();
-            if (!entry.getValue().observed().contains(changed)) continue;
-            entry.getValue().route().ifPresent(route -> senders.remove(route.target(), entry.getKey()));
-            iterator.remove();
-        }
+    private static Position position(LongDistancePipelineNetwork.Position position) {
+        return new Position(position.x(), position.y(), position.z());
     }
-
-    private record Endpoint(Direction facing, boolean stopped) {}
-    private record Scan(Optional<Route> route, Set<Position> observed) {}
 
     public record Position(int x, int y, int z) {
         public Position offset(Direction direction) {

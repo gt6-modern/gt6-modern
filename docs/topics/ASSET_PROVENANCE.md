@@ -2725,3 +2725,14 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `E:/src/gt6-modern/.wt/f02/overlay/bottom.png` SHA-256 `E8CD54840D80BE4666AD4206FEDEC84054136518171A68E93E1F63ED4D6B6040`
   - `E:/src/gt6-modern/.wt/f02/overlay/side.png` SHA-256 `3078282A2680D2BDFE2B57A5A582CE928D3AC2B9B9AF41D8EDE9A8FB1C9056D2`
   - `E:/src/gt6-modern/.wt/f02/overlay/top.png` SHA-256 `3978EA9AFE6BFC3E2DE5C52BA70133B78FD51FF849C3461890B6C630DAAB777C`
+
+## B04 Filter block GUI and dynamic faces (2026-10-11)
+
+Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`. Both256×256GUI images were inspected as non-logo art and copied byte-for-byte under upstream `LICENSE.assets`/README default CC0 terms; logo-specific BY-NC assets are not included.
+
+| Modern path under `neoforge/src/main/resources/assets/gt6modern/` | Legacy path under `src/main/resources/assets/gregtech/` | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `textures/gui/machines/filter.png` | `textures/gui/machines/Filter.png` |1448|`9bd3bb6903a2c8b3b86a53eb76ffdbb143ac402dc8c3647e11a58a9a0a1728d9`|
+| `textures/gui/machines/filter_prefix.png` | `textures/gui/machines/FilterPrefix.png` |1022|`71abb855f0ce8454131319377afd3c944ccf41f44e8651f506cd77b9f54c5203`|
+
+`FilterModels` reuses the twelve already-imported `textures/block/machine/extenders/{filter_slots,filter_prefix}/{colored,overlay}/{in,out,side}.png` files without modification. The existing source trace above remains authoritative. Source galvanized tint is RGB250/240/240 (`MT.java:1731`); colored layers receive it once, white overlay layers remain untinted. No static model, item model, B10 generator or world texture is replaced. ModelData supplies physical-world faces, so horizontal blockstate rotations are not applied a second time to dynamic quads.

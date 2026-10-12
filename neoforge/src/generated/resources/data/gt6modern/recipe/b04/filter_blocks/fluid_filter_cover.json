@@ -1,0 +1,35 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "Q": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_1000"
+      }
+    },
+    "Z": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:zinc"
+        },
+        "items": "gt6modern:form_foil"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "Z Z",
+    " Q ",
+    "Z Z"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_1024"
+  },
+  "source": {
+    "legacyLines": "163",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L163#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
