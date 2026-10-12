@@ -920,4 +920,4 @@ The new controlled loaded-malformed-pair case and fresh 338 NeoForge focused tes
 
 **Decision.** Restore the static six-face shell only (ids 17201-17205 mapped to `largeboiler`), and do **not** port the live dial. This is an intentional difference: the dial is a per-tick, per-block dynamic overlay keyed to a fluid amount, which the D145 blockstate channel cannot express, and no barometer art is imported. The dial, the burst pressure readout and the rest of the large-boiler runtime belong to the boiler/steam runtime batch, not to static art.
 
->>>>>>> a461e4811 (docs(B10): record the large-boiler barometer difference and tighten its test)
+**Links.** `docs/topics/ASSET_PROVENANCE.md` (S9 multiblockmains largeboiler, authority = `NBT_TEXTURE`); `Loader_MultiTileEntities.java:1248-1252`; `TileEntityBase10MultiBlockBase.java:63-88,193`; `CS.java:615-618`; `MachineBlockAssetsProvider.buildS9MultiBlockMains`.
