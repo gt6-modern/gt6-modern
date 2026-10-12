@@ -3559,3 +3559,7 @@ Owner GPTdot；B04保持ACTIVE，B01保持PARTIAL；分支 `codex/b04-drawer-mas
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/standard_mass_storage/ultimet.json`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/standard_mass_storage/void_metal.json`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/standard_mass_storage/workers_alloy.json`
+
+Drawer/Mass necessary old-family count fixtures (2026-10-13 07:04 UTC+8): only 19→78 assertions, reflecting 59 added Standard variants. Existing runtime filtering and all assertions are preserved. This adds two product paths to the finite window (612 product paths plus CLAIMS, 613 total).
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/B04MassStorageHostWiringTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MassStorageDisplaySyncTest.java`
