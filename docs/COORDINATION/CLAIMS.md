@@ -2568,3 +2568,14 @@ Shared source/generator/model/locale/provenance consumers are restricted to thes
 - `docs/PARITY_MATRIX.md`
 - `docs/topics/ASSET_PROVENANCE.md`
 - `docs/reports/B04-NATIVE-WOOD-STORAGE-2026-10-12.md`
+
+### B04 native wood exact derived-accounting and stack-fixture addition (2026-10-13 05:39 UTC+8)
+
+Same owner and stage; six necessary exact paths are added to the208-path window (214 product paths plus CLAIMS =215). StarterMachineVariantTranslationTest retains all assertions while changing1735→1768 for33 new IDs. The three reviewed-content accounting files are only the existing generator's direct bilingual-count/digest outputs. The visual-family manifest is only the existing official script's deterministic output; no visual-completion status or algorithm changes. CatalogChestWorldHostTest's all-storage stack expectation gains the exact native identity mapping, preserving Dead7900227/default64 and foreign7800228/default64. Scanning current catalog1754/count1735/408 and furniture identity/type consumers found all other necessary current count/source-hash updates already within the original scope. Hash expectations must be derived from the frozen parent after excluding only the newly expanded34 set, with a stronger1753-row unchanged-parent gate; no other family's assertions are weakened.
+
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/StarterMachineVariantTranslationTest.java`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `docs/reports/screenshots/visual-families-manifest.json`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogChestWorldHostTest.java`
