@@ -34,7 +34,7 @@ Modern source: Minecraft1.21.1 `ComparatorBlock.getInputSignal`, NeoForge21.1.23
 - Loaded/current-host and double-chest-partner checks prevent reads that would load missing chunks. Bridge output-change polling schedules modern neighbor/comparator refresh while the returned signal remains query-time.
 
 # Validation
-Current status: integrated on four-PR main24d7f0; final focused/native regression and full test/build passed. Original-configuration full native capture and exact-head PR review remain pending.
+Current status: integrated on four-PR main24d7f0; final focused/native regression and full test/build passed. The one original-configuration full native capture is valid COMPLETE with1023 PASS /8 required FAIL; the post-evidence documentation head requires exact-head re-review.
 
 Executed prerequisite: baseline `65cacbc2cc7d6da4fb4a3721f59a2ba2ca6dc59b` `:neoforge:compileJava` PASS (4m1s,3 tasks). This bootstrapped the replacement executor's empty dependency cache and does not validate the candidate or the eventual four-PR merged main.
 
@@ -50,13 +50,21 @@ Final four-PR main24d7f0aa0492564df32eb11ab60c79bbd010fc7c was merged into the c
 
 Final combined code tree900250e6eb37271b822daf89f2e3e349b8a36c99 passed249 focused tests (core161 + NeoForge88), then64/64 official-command targeted native cases (the original41 plus23 Ender Bin/fluid/menu/recovery cases). Every case bound exact metadata and an official lime marker; cleanup and normal stop succeeded, process exited0, source unchanged. The later full `test build` passed in11m41s, exit0,56 tasks (31 executed /25 up-to-date):906 XML suites with4337 tests, zero failures/errors/skips.4334 tests executed fresh (core2026, NeoForge1980, migration328); the unchanged localization task reused3 earlier passing tests. This evidence does not include the separate unmerged Filter follow-up or imply an original-configuration full-native pass. Only documentation is updated after this validated code tree.
 
+The single original-configuration full native capture on published58601678e5b665c694cf2e3040d1d8ebefb4cb33 is **COMPLETE and valid:1031 tests,1023 PASS /8 required FAIL**, no optional failures/skips,1345.611 seconds, child/capture exit1, no timeout. COMPLETE, results.xml, discovery and raw console are present; official `validate_summary`, `require_complete_actual` and `validate_run` agree, with errors empty. All9 new cases and all64 affected targets passed within this full run, with no missing IDs. This remains an overall FAIL, not an all-green native gate.
+
+Six failures explicitly report normal-terrain, required-seed or actual-server-restart prerequisites: `naturallayeroresurvivesrealunloadandcanbesurvivalminedexactlyonce`, `naturalmaterialmarkerssurviverealchunkunloadandyieldexactlyonce`, `naturalnetherdepositlifecycle`, `naturaloverworlddepositlifecycle`, `normalterrainsuppliesrealtreeleavesandhandcollectiblesticks`, `verifytreeproductsafteractualserverrestart`. The other two, `catalogclockphysicallifecycle` and `drumclockphysicallifecycle`, fail at `oldSensor not removed`; their cause is unproved. They are not in the64 affected-target list and are not classified as old failures, environmental exemptions or flakes. No valid same-ID full-main baseline exists, so formal comparison is BLOCKED and was not run.
+
+A once-only, unchanged58601678-source two-case isolation subsequently passed2/2 with exact metadata, official lime markers, forced-region cleanup, normal stop and process exit0. Original900-tick case timeouts remained unchanged; the dedicated development server used the previously established180000ms startup watchdog rather than the full runner's default60000ms. The first external preflight stopped before JVM launch because validator import had created an untracked Python cache; that generated cache was retained with formal evidence and the source remained unchanged. Isolation proves those cases can pass separately; it neither explains the full-suite failures nor changes the1023/8 full result. The complete original full world/raw7040-file snapshot and source/JAR restoration chain are retained. No second full run was performed.
+
+Codex independently reviewed published58601678e5 and reported no major issues ([review](https://github.com/gt6-modern/gt6-modern/pull/401#issuecomment-6127315903)). PR401 remains draft; these final changes only record evidence in the report and parity section and require exact-head re-review.
+
 # Documentation updated
 Append-only stage sections in LEGACY_MAPPING, DECISIONS and PARITY_MATRIX; this report. No aggregate completion status is changed.
 
 # Risks / TODO
 - T3's existing standalone registration and ingredient identity are verified. Its catalog obtainability is still DEFERRED_RECIPE: supplied-ingredients→craft→place→signal is the acquisition acceptance boundary, not ore-to-circuit manufacturing.
 - All four merged stages are retained on24d7f0; the separate Filter follow-up is not included. A valid same-ID full-main native comparison is unavailable, so no zero-regression comparison is claimed.
-- One original-configuration full-native capture, final exact-head PR review and draft PR publication remain open. Current candidate independent static review found no substantiated P1/P2. This report is not a pass certificate.
+- The8 required full-native failures remain acceptance gaps; the two clock lifecycle causes remain unexplained. Final documentation-head exact review remains open. PR401 is published as draft; independent current-code reviews found no substantiated P1/P2. This report is not a pass certificate.
 
 # Next task
 Complete this stage's validation and independent review, then reassess B04's still-open package acceptance boundary. Do not mark the package complete from this stage alone.
