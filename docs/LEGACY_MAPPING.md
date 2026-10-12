@@ -908,3 +908,21 @@ Pinned source: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
 | Logistics filter hint surface | local runtime whitelist hints only | DROP_PENDING for actual LogisticsCore scheduling |
 
 See [D172](DECISIONS.md#d172--b04-four-filter-blocks-bounded-legacy-identity-and-modern-ghost-configuration-2026-10-11) and the [stage report](reports/B04-FILTER-BLOCKS-STAGE-2026-10-11.md). Existing canonical filter-cover items are recipe inputs; this does not equate a Filter block with the separately implemented side-cover function or broaden its coverage.
+
+
+## B04 Long Distance Item Pipeline 10060 — 2026-10-11 stage
+
+This stage is stacked on reviewed, unmerged Filter PR386 head `933d89d86dd5c9743371e533fddc960110ba0780`. It consumes that stage's25102 recipe and bending-cylinder crafting role; it does not inherit Storage Inserter PR385. B04 remains ACTIVE. See D173 and [stage report](reports/B04-LONG-DISTANCE-ITEM-PIPELINE-STAGE-2026-10-11.md).
+
+| Pinned legacy3703 symbol | Classification | Modern responsibility |
+| --- | --- | --- |
+| `MultiTileEntityLongDistancePipelineItem.java:53–305` | KEEP_LOGIC / REWRITE_PLATFORM | Shared item/fluid graph with distinct media, unique sender claims, source stop without claim release, receiver stop asymmetry and cached outbound reuse. Dedicated10060 loaded/current ItemHandler proxy; no local inventory, autonomous transfer, extraction, minimum distance or menu. |
+| `BlockLongDistPipe.java:32–48`, `Loader_Blocks.java:179–185` | TRANSLATE_MODEL | Existing `longdistpipe_01` becomes the sole item/meta0 segment. Four independently registered fluid segment IDs remain unchanged. Source item-segment recipe and existing item texture retained. |
+| `TileEntityBase09FacingSingle.java:47–97` | KEEP_LOGIC / REWRITE_PLATFORM | Six-way/defaultUP blockstate, real player pitch±65 placement, source wrench quadrant selection and tool payment. |
+| `MultiItemTool.java:433–528`, `GT_Tool_Wrench`/`GT_Tool_MonkeyWrench` and LV/MV/HV variants, `EnergyStat.java:108–153`, `GT_API_Proxy.java:1311–1364`, `MT.java:1713,1718–1719` | KEEP_LOGIC / REWRITE_PLATFORM / INTENTIONAL_CHANGE | Item-segment level3, eight real tool identities, material/tier quality, paid destruction and inventory-first collection. Modern full-fee admission, typed broken state and unprojected continuous mining speed are explicit D173 boundaries; fluid harvesting unchanged. |
+| `TileEntityBase06Covers.java:65–85,106–145,222–235,319–344,480–486`, `AbstractCoverAttachmentController`, `CoverControllerRedstone` | KEEP_LOGIC / REWRITE_PLATFORM | Six-side component, calling-side insertion filter/shutter, actual controller1005 installation/signal/inversion/removal and source tool priority. Receiver's own covers are not another incoming gate. Cover-only portable state; no endpoint inventory GUI. |
+| `TileEntityBase05Inventories.java:41–85,123–154` | KEEP_LOGIC | Endpoint has no local inventory and never spills or serializes remote inventory as block contents. |
+| `Loader_MultiTileEntities.java:906,1829,1837`, `MultiTileEntityPipeItem.java:76–82` | KEEP_LOGIC / TRANSLATE_MODEL | Exact25202 Platinum medium item-pipe, item segment and10060 endpoint crafting. Native acquisition consumes actual material components and existing Welder/Roll Bender runtimes.38625102 remains the sole Electrum recipe. |
+| `TileEntityBase01Root.java:162–176,211–224,237–247,295–306,344–347` | KEEP_LOGIC / INTENTIONAL_CHANGE | Correct source-back/target-front/output-back coordinates and target-facing sided capability. Modern loaded-only traversal differs from source scan's allowed chunk loading; D173. |
+
+World saves use a versioned endpoint identity/stop/hint/cover schema. Existing generic10060 world saves retain their family type entry through a narrow factory dispatch and identity-validated cover migration. No1.7 save conversion, new framework, tool-manufacturing claim, or package closure is implied.

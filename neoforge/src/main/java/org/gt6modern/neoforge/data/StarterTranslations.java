@@ -952,6 +952,8 @@ public final class StarterTranslations {
             "block.gt6modern." + entry.registryPath(),
             locale.equals(ZH_CN) ? entry.zhCn() : entry.enUs()
         ));
+        translations.put("block.gt6modern.longdistpipe_01", locale.equals(ZH_CN)
+            ? "长距离物品管道" : "Long Distance Item Pipeline");
         CompleteFluidCatalog.loadDefault().entries().forEach(entry -> {
             String path = entry.id().value().path();
             String name = locale.equals(ZH_CN) ? entry.zhCn() : entry.enUs();

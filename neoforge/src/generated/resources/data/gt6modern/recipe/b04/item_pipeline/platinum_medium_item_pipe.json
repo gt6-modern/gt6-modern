@@ -1,0 +1,38 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:platinum"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    },
+    "z": {
+      "tool": "craftingToolBendingCylinder"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PPP",
+    "wzh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:transport/item_pipe/25202"
+  },
+  "source": {
+    "legacyLines": "77",
+    "legacyPath": "src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeItem.java",
+    "legacySymbol": "addItemPipes",
+    "sourceEntryKey": "source/src/main/java/gregapi/tileentity/connectors/MultiTileEntityPipeItem.java#L77#addItemPipes@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

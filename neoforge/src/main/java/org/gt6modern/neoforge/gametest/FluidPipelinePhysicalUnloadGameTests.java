@@ -102,9 +102,10 @@ public final class FluidPipelinePhysicalUnloadGameTests {
             var newWitness = (LongDistanceFluidPipelineBlockEntity) level.getBlockEntity(witnessPos);
             require(newWitness != null && newWitness != oldWitness && newWitness.stopped(), "Fresh middle witness did not restore saved stop state");
             try {
-                var field = org.gt6modern.neoforge.machine.LongDistanceFluidPipelines.class.getDeclaredField("NETWORKS");
+                var field = org.gt6modern.neoforge.machine.LongDistancePipelines.class.getDeclaredField("NETWORKS");
                 field.setAccessible(true);
-                var network = ((java.util.Map<?, ?>) field.get(null)).get(level);
+                var media = (java.util.Map<?, ?>) ((java.util.Map<?, ?>) field.get(null)).get(level);
+                var network = media.get(org.gt6modern.core.machine.LongDistancePipelineNetwork.Medium.FLUID);
                 var unloaded = network.getClass().getDeclaredField("unloadedChunks"); unloaded.setAccessible(true);
                 var blocked = (java.util.Set<?>) unloaded.get(network);
                 var active = network.getClass().getDeclaredField("active"); active.setAccessible(true);
@@ -114,7 +115,7 @@ public final class FluidPipelinePhysicalUnloadGameTests {
                 var core = coreField.get(network);
                 var scansField = core.getClass().getDeclaredField("scans"); scansField.setAccessible(true);
                 var sendersField = core.getClass().getDeclaredField("senders"); sendersField.setAccessible(true);
-                var sourceKey = new org.gt6modern.core.machine.LongDistanceFluidPipelineNetwork.Position(
+                var sourceKey = new org.gt6modern.core.machine.LongDistancePipelineNetwork.Position(
                     sourcePos.getX(), sourcePos.getY(), sourcePos.getZ());
                 var diagnostic = new StringBuilder("PIPELINE_PHYSICAL_DIAG sourceSame=")
                     .append(level.getBlockEntity(sourcePos) == originalSource)

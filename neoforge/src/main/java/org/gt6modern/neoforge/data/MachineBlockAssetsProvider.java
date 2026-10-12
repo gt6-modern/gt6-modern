@@ -1172,7 +1172,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * unresolved for id 10060.
      */
     private static JsonObject s9ItemPipelineJson() {
-        return s9EndFaceCubeJson("pipelines/item", "front", "back");
+        JsonObject model = s9EndFaceCubeJson("pipelines/item", "front", "back");
+        // Only the source Platinum base is colored; the six overlay faces remain white.
+        model.getAsJsonArray("elements").get(0).getAsJsonObject().getAsJsonObject("faces")
+            .entrySet().forEach(face -> face.getValue().getAsJsonObject().addProperty("tintindex", 0));
+        return model;
     }
 
     /** Legacy extender look (MultiTileEntityExtender): in/out on the two ends, side elsewhere. */

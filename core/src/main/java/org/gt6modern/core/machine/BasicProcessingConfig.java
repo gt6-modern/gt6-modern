@@ -63,6 +63,8 @@ public record BasicProcessingConfig(
             recipeMapPath = "cryo_mixer";
         } else if (recipeMapPath.equals("pressurewasher")) {
             recipeMapPath = "pressure_washer";
+        } else if (recipeMapPath.equals("rollbender")) {
+            recipeMapPath = "roll_bender";
         }
         RecipeMapId recipeMapId = new RecipeMapId(catalogMap.namespace(), recipeMapPath);
         String acceptedSymbol = entry.energyAccepted().trim();

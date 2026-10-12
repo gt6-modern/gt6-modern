@@ -121,10 +121,12 @@ public final class Gt6Client {
 
     private static void registerPipelineBlockColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event) {
         event.register((state, world, pos, tint) -> pipelineColor(tint), pipelineEndpoint());
+        event.register((state, world, pos, tint) -> itemPipelineTint(tint), itemPipelineEndpoint());
     }
 
     private static void registerPipelineItemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event) {
         event.register((stack, tint) -> pipelineColor(tint), pipelineEndpoint());
+        event.register((stack, tint) -> itemPipelineTint(tint), itemPipelineEndpoint());
     }
 
     private static net.minecraft.world.level.block.Block pipelineEndpoint() {
@@ -138,6 +140,20 @@ public final class Gt6Client {
 
     private static int pipelineColor(int tint) {
         return tint == 0 ? org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(PIPELINE_MATERIAL).argb() : -1;
+    }
+
+    private static net.minecraft.world.level.block.Block itemPipelineEndpoint() {
+        return org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().get(
+            net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/storage_item/10060")).get();
+    }
+
+    private static final org.gt6modern.core.material.MaterialId ITEM_PIPELINE_MATERIAL = org.gt6modern.core.material.MaterialId.parse(
+        org.gt6modern.core.machine.MachineCatalog.loadDefault().entries().stream().filter(entry -> entry.legacyId() == 10060)
+            .findFirst().orElseThrow().materialId());
+
+    /** The platinum item endpoint has its own catalog tint; overlays remain white. */
+    public static int itemPipelineTint(int tintIndex) {
+        return tintIndex == 0 ? org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(ITEM_PIPELINE_MATERIAL).argb() : -1;
     }
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
@@ -173,6 +189,10 @@ public final class Gt6Client {
         );
         event.registerBlockEntityRenderer(
             Gt6BlockEntities.CATALOG_TRANSPORT.get(),
+            SideAttachmentRenderer::new
+        );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.LONG_DISTANCE_ITEM_PIPELINE.get(),
             SideAttachmentRenderer::new
         );
         // P12-E06: dedicated energy endpoint hosts carry the same cover renderer.
