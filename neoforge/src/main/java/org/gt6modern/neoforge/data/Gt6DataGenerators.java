@@ -184,6 +184,8 @@ public final class Gt6DataGenerators {
             event.includeServer(),
             new FluidPipeBundleCraftingRecipeProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(event.includeServer(),
+            new FilterBlockCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new ReviewedUniversalProcessingRecipeProvider(

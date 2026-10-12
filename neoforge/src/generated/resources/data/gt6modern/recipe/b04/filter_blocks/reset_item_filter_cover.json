@@ -1,0 +1,20 @@
+{
+  "type": "gt6modern:source_shapeless",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_1023"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_1023"
+  },
+  "source": {
+    "legacyLines": "133",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shapeless",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L133#CR.shapeless@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

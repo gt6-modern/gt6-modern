@@ -323,6 +323,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
             'src/main/java/org/gt6modern/neoforge/block/BumblelyzerScreen.java',
             'src/main/java/org/gt6modern/neoforge/block/BumbliaryScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/CrusherScreen.java',
+            'src/main/java/org/gt6modern/neoforge/client/FilterScreen.java',
             'src/main/java/org/gt6modern/neoforge/client/ToolCraftingTableScreen.java'
         ]
         if (screens != expected) {
@@ -337,7 +338,7 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
         def clientSource = moduleRoot.toPath()
             .resolve('src/main/java/org/gt6modern/neoforge/client/Gt6Client.java')
             .getText('UTF-8')
-        ['BumbliaryScreen', 'BumblelyzerScreen', 'CrusherScreen', 'ToolCraftingTableScreen'].each { String screen ->
+        ['BumbliaryScreen', 'BumblelyzerScreen', 'CrusherScreen', 'FilterScreen', 'ToolCraftingTableScreen'].each { String screen ->
             if (!(clientSource =~ /event\.register\([\w.]+\.get\(\), ${screen}::new\)/)) {
                 throw new GradleException(
                     "Menu-screen pairing broken: ${screen} is not registered in " +
@@ -345,7 +346,15 @@ def verifyMachineUiExtractionGate = tasks.register('verifyMachineUiExtractionGat
                 )
             }
         }
-        logger.lifecycle('T113 UI extraction gate verified four reviewed real machine screens without a shared widget contract.')
+        // B04: the one reviewed Filter screen serves two distinct real menus.
+        ['FILTER', 'FILTER_PREFIX'].each { String menu ->
+            if (!clientSource.contains("event.register(Gt6Menus.${menu}.get(), FilterScreen::new)")) {
+                throw new GradleException(
+                    "Menu-screen pairing broken: ${menu} is not registered with FilterScreen."
+                )
+            }
+        }
+        logger.lifecycle('T113 UI extraction gate verified five reviewed real machine screens without a shared widget contract.')
     }
 }
 

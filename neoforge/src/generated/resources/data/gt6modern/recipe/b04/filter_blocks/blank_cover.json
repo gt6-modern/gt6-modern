@@ -1,0 +1,44 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "Sh",
+    "Pd"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_1000"
+  },
+  "source": {
+    "legacyLines": "139",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L139#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

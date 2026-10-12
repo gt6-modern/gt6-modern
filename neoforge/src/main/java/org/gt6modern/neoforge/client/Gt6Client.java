@@ -36,7 +36,8 @@ public final class Gt6Client {
     static final List<BakedModelInstaller> BAKED_MODEL_INSTALLERS = List.of(
         CellModels::install,
         ToolMoldModels::install,
-        ToolJuicerModels::install);
+        ToolJuicerModels::install,
+        FilterModels::install);
 
     public static void bootstrap(IEventBus modEventBus) {
         TreePlantColors.bootstrap(modEventBus);
@@ -145,6 +146,8 @@ public final class Gt6Client {
         event.register(Gt6Menus.TOOL_CRAFTING_STORAGE.get(), ToolCraftingTableScreen::new);
         event.register(Gt6Menus.BUMBLIARY.get(), BumbliaryScreen::new);
         event.register(Gt6Menus.BUMBLELYZER.get(), BumblelyzerScreen::new);
+        event.register(Gt6Menus.FILTER.get(), FilterScreen::new);
+        event.register(Gt6Menus.FILTER_PREFIX.get(), FilterScreen::new);
     }
 
     private static void bindBakedModels(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {

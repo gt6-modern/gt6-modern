@@ -104,7 +104,7 @@ public class MachineBlock extends BaseEntityBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(
             HorizontalDirectionalBlock.FACING,
-            context.getHorizontalDirection().getOpposite()
+            FilterRuntime.supports(entry) ? context.getHorizontalDirection() : context.getHorizontalDirection().getOpposite()
         );
     }
 
@@ -112,6 +112,17 @@ public class MachineBlock extends BaseEntityBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
         net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && FilterRuntime.supports(entry)
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
+            try {
+                var configuration = FilterPortable.read(stack, asItem(), entry, level.registryAccess());
+                filterHost.filter().initializePlacement(placer);
+                configuration.ifPresent(value -> filterHost.filter().loadConfiguration(value, level.registryAccess()));
+            } catch (IllegalArgumentException ignored) {
+                // BlockItem preflight refuses malformed portable state before placement.
+            }
+            return;
+        }
         if (level.isClientSide || entry == null || !CatalogMassStorageRuntime.handles(entry)) {
             return;
         }
@@ -151,6 +162,11 @@ public class MachineBlock extends BaseEntityBlock {
             return java.util.List.of();
         }
         java.util.List<ItemStack> loot = super.getDrops(state, builder);
+        if (FilterRuntime.supports(entry)
+                && builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
+                && host.filter() != null) {
+            return FilterPortable.decorateDrops(loot, asItem(), host.filter(), builder.getLevel().registryAccess());
+        }
         if (entry == null || !CatalogMassStorageRuntime.handles(entry)) {
             return loot;
         }
@@ -178,6 +194,9 @@ public class MachineBlock extends BaseEntityBlock {
             SideAttachmentInteractions.useWithoutItem(level, pos, player, hitResult);
         if (coverResult != InteractionResult.PASS) {
             return coverResult;
+        }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
+            return FilterInteractions.useWithoutItem(level, pos, player, hitResult, filterHost.filter());
         }
         InteractionResult massStorageResult =
             MassStorageInteractions.useWithoutItem(state, level, pos, player, hitResult);
@@ -353,6 +372,9 @@ public class MachineBlock extends BaseEntityBlock {
             SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
         if (coverResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return coverResult;
+        }
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
+            return FilterInteractions.useItemOn(stack, level, pos, player, hand, hit, filterHost.filter());
         }
         net.minecraft.world.ItemInteractionResult massStorageResult = MassStorageToolInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
         if (massStorageResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {

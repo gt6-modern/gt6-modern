@@ -889,3 +889,22 @@ Legacy paths below are relative to `src/main/java/` at `GregTech6/gregtech6@3703
 - Relative [stage report](reports/B04-PORTAL-CROSS-WORLD-STAGE-2026-10-11.md).
 
 Validation: fresh full `test build` passed 4,047 Java tests (no failures/errors/skips); Python gate tests passed 53. The final original-configuration fresh-world native capture completed 896 cases: 892 PASS and the same four REQUIRED prerequisite failures as the real 882/878/4 main baseline; official compare exited 0 with 14 added passing portal cases and no new/missing/changed failures. Native capture exit 1 is retained because those four failures are real. The first complete 896/888/8 capture and its compare exit 1, followed by the four unchanged old unload cases passing in isolation, remain retained evidence; see the stage report for the full sequence.
+
+## B04 four Filter blocks30256–30259 (2026-10-11, D172)
+
+Pinned source: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+
+| Legacy symbol / source | Modern owner | Classification |
+| --- | --- | --- |
+| `MultiTileEntityFilter` item/fluid predicates, inversion and empty defaults; `MultiTileEntityFilterPrefix` unset-prefix behavior/fluid pass | core `filter/FilterProfile`, `FilterState` | KEEP_LOGIC |
+| Filter ghost sample click/relax/shift operations; `ST.equal` metadata/NBT contract | `FilterItemIdentities`, `FilterRuntime`, `FilterMenu` | TRANSLATE_MODEL; bounded modern variants in D172 |
+| `OreDictPrefix` membership/name-length ordering; `OreDictMaterial.fluid(293K,U,true)` and `FL` phase registration | `FilterPrefixResolver` | TRANSLATE_MODEL; reviewed providers only |
+| `MultiTileEntityExtender` double-facing delegation and no-chain mask | `FilterRuntime`, unchanged `ExtenderTargetResolver` | REWRITE_PLATFORM |
+| Filter NBT/world/item configuration and inverse placement | `FilterStateCodec`, `FilterPortable`, narrow MachineBlock/BlockItem/BE integration | TRANSLATE_MODEL |
+| Filter tool actions and `ContainerCommon` phantom-slot behavior | `FilterInteractions`, `FilterMenu`, registered menu/screen | REWRITE_PLATFORM |
+| Filter/FilterPrefix GUI textures; extender in/out/side rendering | `FilterScreen`, `FilterModels`, `FilterModelData` | REWRITE_PLATFORM; pinned art provenance retained |
+| `Loader_MultiTileEntities:1963–1967`, `MultiItemTechnological:133–139,162–163`, medium pipe recipes | `FilterBlockCraftingRecipeProvider` | KEEP_LOGIC |
+| `GT_Tool_BendingCylinder:43–45`, `loaders/a/Loader_Tools:145`, `ToolStats:178–187` | narrow `ToolCraftingStateAdapter` bending-cylinder bridge | TRANSLATE_MODEL |
+| Logistics filter hint surface | local runtime whitelist hints only | DROP_PENDING for actual LogisticsCore scheduling |
+
+See [D172](DECISIONS.md#d172--b04-four-filter-blocks-bounded-legacy-identity-and-modern-ghost-configuration-2026-10-11) and the [stage report](reports/B04-FILTER-BLOCKS-STAGE-2026-10-11.md). Existing canonical filter-cover items are recipe inputs; this does not equate a Filter block with the separately implemented side-cover function or broaden its coverage.
