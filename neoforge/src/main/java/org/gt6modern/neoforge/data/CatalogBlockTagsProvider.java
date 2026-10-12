@@ -27,6 +27,10 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
     @Override
     protected void addTags(HolderLookup.Provider lookupProvider) {
         CompleteContentCatalog catalog = CompleteContentCatalog.loadDefault();
+        for (var wood : org.gt6modern.core.machine.BookshelfVariant.values()) {
+            tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE).add(ResourceKey.create(
+                Registries.BLOCK, ResourceLocation.parse(wood.id().toString())));
+        }
         catalog.activeForms().stream()
             .filter(form -> form.kind() == org.gt6modern.core.content.ContentKind.BLOCK)
             .forEach(form -> add("forms/" + form.path(), form.registryPath()));

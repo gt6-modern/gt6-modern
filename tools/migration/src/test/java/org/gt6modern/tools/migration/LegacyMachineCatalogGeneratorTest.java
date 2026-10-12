@@ -30,7 +30,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_390, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_395, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -180,5 +180,47 @@ class LegacyMachineCatalogGeneratorTest {
             assertEquals(blockId, pool.get(id),
                 () -> "representative modern id changed for legacy id " + id);
         });
+    }
+    @Test
+    void onlyTheSixPinnedVanillaBookshelvesAreExpandedWithExplicitPlankTextures() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        assertEquals(Set.of(
+            "migration/generated/machine-catalog.json",
+            "migration/generated/machine-catalog-summary.json",
+            "migration/resolutions/006-t127e-machines.json",
+            "core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv"
+        ), generated.files().keySet());
+        JsonObject catalog = JsonParser.parseString(generated.files().get(
+            "migration/generated/machine-catalog.json")).getAsJsonObject();
+        String[] woods = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
+        Set<Integer> seen = new HashSet<>();
+        Set<String> otherBookshelves = new HashSet<>();
+        catalog.getAsJsonArray("machineDefinitions").forEach(element -> {
+            JsonObject machine = element.getAsJsonObject();
+            if (!machine.get("legacyClass").getAsString().equals("MultiTileEntityBookShelf")) return;
+            int id = machine.get("legacyId").getAsInt();
+            if (id < 7000 || id > 7005) {
+                otherBookshelves.add(machine.get("modernBlockId").getAsString());
+                return;
+            }
+            assertTrue(seen.add(id), "duplicate bookshelf source id " + id);
+            assertEquals("gt6modern:machine/storage_item/" + (id == 7000 ? "7000226" : id),
+                machine.get("modernBlockId").getAsString());
+            assertEquals("storage_item", machine.get("family").getAsString());
+            assertEquals("minecraft:block/" + woods[id - 7000] + "_planks",
+                machine.get("texture").getAsString());
+            assertEquals("", machine.get("materialExpression").getAsString());
+            assertEquals("", machine.get("materialId").getAsString());
+            assertEquals("2.0", machine.get("hardness").getAsString());
+            assertEquals("2.0", machine.get("resistance").getAsString());
+            assertEquals("150", machine.get("flammability").getAsString());
+            assertEquals(181, machine.get("sourceLine").getAsInt());
+            assertFalse(machine.get("hidden").getAsBoolean());
+        });
+        assertEquals(Set.of(7000, 7001, 7002, 7003, 7004, 7005), seen);
+        assertEquals(Set.of("gt6modern:machine/storage_item/7100188",
+            "gt6modern:machine/storage_item/7900227", "gt6modern:machine/storage_item/7800228"),
+            otherBookshelves);
     }
 }

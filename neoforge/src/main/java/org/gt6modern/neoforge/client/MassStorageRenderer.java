@@ -65,6 +65,10 @@ public final class MassStorageRenderer<T extends BlockEntity>
         if (!(blockEntity instanceof MachineBlockEntity machine)) {
             return;
         }
+        if (machine.bookshelf() != null) {
+            BookshelfRenderer.render(machine, poseStack, buffers, packedLight, packedOverlay);
+            return;
+        }
         MassStorageDisplayState display = machine.massStorageDisplay();
         if (display == null) {
             return;

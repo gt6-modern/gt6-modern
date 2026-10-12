@@ -83,7 +83,9 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     public MachineBlock(BlockBehaviour.Properties properties, MachineCatalogEntry entry) {
-        super(properties);
+        super(CatalogBookshelfRuntime.handles(entry)
+            ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().strength(2.0F, 2.0F)
+            : properties);
         this.machineId = entry.id();
         this.entry = entry;
         registerDefaultState(
@@ -199,6 +201,10 @@ public class MachineBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult
     ) {
+        if (CatalogBookshelfRuntime.handles(entry)) {
+            InteractionResult shelfResult = BookshelfInteractions.useWithoutItem(state, level, pos, player, hitResult);
+            if (shelfResult != InteractionResult.PASS) return shelfResult;
+        }
         // B04: an uncovered Inserter owns its click before cover installation handling.
         // Denied source clicks are consumed before any saved-cover mutation as well.
         if (StorageInserterInteractions.handles(entry)
@@ -283,6 +289,11 @@ public class MachineBlock extends BaseEntityBlock {
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
         if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
+        if (CatalogBookshelfRuntime.handles(entry)
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity shelfHost
+                && shelfHost.bookshelf() != null && shelfHost.bookshelf().weakSignal() > 0) {
+            return shelfHost.bookshelf().weakSignal();
+        }
         // P12-E02 S2: a redstone emitter cover reports through the host exactly like the
         // transport hosts do; without an emitter the attachment value is zero.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
@@ -397,6 +408,10 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        if (CatalogBookshelfRuntime.handles(entry)) {
+            var shelfResult = BookshelfInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+            if (shelfResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return shelfResult;
+        }
         if (StorageInserterInteractions.handles(entry)) {
             if (hand != net.minecraft.world.InteractionHand.MAIN_HAND
                     || !StorageInserterInteractions.canUse(level, pos, player)) {
@@ -483,9 +498,54 @@ public class MachineBlock extends BaseEntityBlock {
         BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.world.phys.shapes.CollisionContext context
     ) {
+        if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (entry != null && entry.legacyId() == 1102) return Block.box(0, 0, 0, 16, 14, 16);
         if (entry != null && entry.legacyId() == 1202) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
+    }
+
+    private static net.minecraft.world.phys.shapes.VoxelShape bookshelfShape(BlockState state) {
+        return state.getValue(HorizontalDirectionalBlock.FACING).getAxis() == net.minecraft.core.Direction.Axis.X
+            ? Block.box(2, 0, 0, 14, 16, 16) : Block.box(0, 0, 2, 16, 16, 14);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,
+            net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.phys.shapes.CollisionContext context) {
+        return CatalogBookshelfRuntime.handles(entry) ? bookshelfShape(state) : super.getShape(state, level, pos, context);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getBlockSupportShape(BlockState state,
+            net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (!CatalogBookshelfRuntime.handles(entry)) return super.getBlockSupportShape(state, level, pos);
+        // Source declares the four non-shelf faces solid, independently of its inset collision bounds.
+        var topBottom = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 0, 16, 1, 16), Block.box(0, 15, 0, 16, 16, 16));
+        return state.getValue(HorizontalDirectionalBlock.FACING).getAxis() == net.minecraft.core.Direction.Axis.X
+            ? net.minecraft.world.phys.shapes.Shapes.or(topBottom, Block.box(0, 0, 0, 16, 16, 1), Block.box(0, 0, 15, 16, 16, 16))
+            : net.minecraft.world.phys.shapes.Shapes.or(topBottom, Block.box(0, 0, 0, 1, 16, 16), Block.box(15, 0, 0, 16, 16, 16));
+    }
+
+    @Override
+    public float getEnchantPowerBonus(BlockState state, net.minecraft.world.level.LevelReader level, BlockPos pos) {
+        if (CatalogBookshelfRuntime.handles(entry)) {
+            return level.getBlockEntity(pos) instanceof MachineBlockEntity host && host.bookshelf() != null
+                ? host.bookshelf().enchantPowerBonus() : 0.0F;
+        }
+        return super.getEnchantPowerBonus(state, level, pos);
+    }
+
+    @Override
+    public int getFlammability(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.core.Direction direction) {
+        return CatalogBookshelfRuntime.handles(entry) ? 150 : super.getFlammability(state, level, pos, direction);
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.core.Direction direction) {
+        return CatalogBookshelfRuntime.handles(entry) ? 150 : super.getFireSpreadSpeed(state, level, pos, direction);
     }
 
     @Override
@@ -537,6 +597,9 @@ public class MachineBlock extends BaseEntityBlock {
                         })) {
                     Block.popResource(level, pos, stack);
                 }
+            }
+            if (machine.bookshelf() != null) {
+                for (ItemStack stack : machine.bookshelf().takeContentsForRemoval()) Block.popResource(level, pos, stack);
             }
             if (machine.enderGarbageBin() != null) machine.enderGarbageBin().removeWithoutRecovery();
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
