@@ -3617,3 +3617,7 @@ Drawer/Mass path-list correction (2026-10-13 07:11 UTC+8): initial extraction in
 
 Drawer/Mass item-state audit fixture (2026-10-13 07:13 UTC+8): add only `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`, the existing STATELESS_MACHINE_BLOCK count expression gains 118 to reflect this finite family under the unchanged production classification. Preserve the full registered==declared set-equality guard. Deduplicated window is now 662 product/source/test/generated/document paths plus CLAIMS = 663.
 - `neoforge/src/test/java/org/gt6modern/neoforge/item/Gt6ItemStateAuditTest.java`
+
+Drawer/Mass official locale-derived outputs (2026-10-13 07:18 UTC+8): add the two exact paths below, only actual output of the existing official datagen/reviewed-content generators for this family's 120 replayable names. Preserve all inherited keys and unrelated reconciliation fields; do not hand-edit counts or alter generation algorithms. The current B10 shared-window hold and parent-owned JVM lane remain in force. Deduplicated scope: 664 product/source/test/generated/document paths plus CLAIMS = 665.
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `migration/generated/community-translation-reconciliation.json`
