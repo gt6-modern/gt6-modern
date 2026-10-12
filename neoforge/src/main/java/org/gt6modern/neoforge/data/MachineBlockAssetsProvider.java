@@ -537,11 +537,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * in batch 4 - both swap their whole colored base to an animated colored_active
      * layer while running, carried by the S4Family.baseActive field.
      * The redstone sensors (21 rows, 31000-31023) each name their own
-     * machines/redstone/sensors/<name> colored/overlay set in batch 6.
-     * layer while running, carried by the S4Family.baseActive field;
-     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5.
+     * machines/redstone/sensors/<name> colored/overlay set in batch 6;
+     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5,
      * crystal_laser / crystal_laser_large 10130-10149 (MultiTileEntityCrystalCharger, 20 rows)
-     * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5.
+     * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5, and
+     * autotool_hammer 15001-15004 / autotool_igniter 15010-15015 (the AutoTool classes) in batch 6.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -613,6 +613,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // overlay/overlay_active front/back/side set, under machines/quantumenergizer/quantum_laser.
         Map.entry("quantum_energizer_laser",
             new S4Family("quantumenergizer/quantum_laser", "colored", "overlay_active", true)),
+        // MultiTileEntityAutoToolHammer / MultiTileEntityAutoToolIgniter: the hammer carries the
+        // full front/back/side set, the igniter only front/side (its getTexture2 picks front for
+        // the facing and side for everything else, so hasBack stays false).
+        Map.entry("autotool_hammer",
+            new S4Family("autotools/hammer", "colored", "overlay", true)),
+        Map.entry("autotool_igniter",
+            new S4Family("autotools/igniter", "colored", "overlay", false)),
         Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
         Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
         // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
@@ -1861,6 +1868,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(10121, "quantum_energizer_laser"), Map.entry(10122, "quantum_energizer_laser"),
         Map.entry(10123, "quantum_energizer_laser"), Map.entry(10124, "quantum_energizer_laser"),
         Map.entry(10125, "quantum_energizer_laser"),
+        // Auto tools: hammers 15001-15004 (MultiTileEntityAutoToolHammer) and igniters
+        // 15010-15015 (MultiTileEntityAutoToolIgniter) in machines/autotools.
+        Map.entry(15001, "autotool_hammer"), Map.entry(15002, "autotool_hammer"),
+        Map.entry(15003, "autotool_hammer"), Map.entry(15004, "autotool_hammer"),
+        Map.entry(15010, "autotool_igniter"), Map.entry(15011, "autotool_igniter"),
+        Map.entry(15012, "autotool_igniter"), Map.entry(15013, "autotool_igniter"),
+        Map.entry(15014, "autotool_igniter"), Map.entry(15015, "autotool_igniter"),
         Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
         Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
