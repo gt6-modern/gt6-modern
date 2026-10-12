@@ -2346,3 +2346,8 @@ The two SideAttachment paths are limited to four running detectors1015/1016/1017
 ## B04 Chest/Locker exact existing asset-test correction (2026-10-13 04:44 UTC+8)
 
 The existing B04 owner GPTdot adds exactly one product-test path: `neoforge/src/test/java/org/gt6modern/neoforge/data/MachineBlockAssetsProviderTest.java`. Its historical7300183 assertion explicitly expected untinted colored faces; the source-confirmed normal Locker colored layer now requires tint0. Change only that identity's expected tint, preserving4000185 and all unrelated assertions. The material Chest/Locker stage is now681 product paths plus CLAIMS (682 total). No production, provider, B10 family or other window is expanded. All prior ownership, B01 PARTIAL/released state and the no ACTIVE-package hard-cap rule remain unchanged.
+
+
+## B04 Chest/Locker exact catalog-count fixture correction (2026-10-13 04:45 UTC+8)
+
+After a complete relevant catalog/identity/translation/Locker-type test-source scan against frozen parent58cfda486, existing B04 owner GPTdot adds exactly `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`: only its two catalog-size assertions change1636→1754 for the118 added Chest/Locker identities. All unrelated energy/solar/runtime assertions remain unchanged. This is the only additional uncovered count fixture found by that scan; the already listed generator, B00 identity, item-audit, translations and Chest/Locker fixtures carry the remaining stage-specific updates. Stage scope is now682 product paths plus CLAIMS (683 total). No new production behavior/window or ownership change.
