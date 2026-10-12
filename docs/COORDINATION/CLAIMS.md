@@ -63,7 +63,7 @@
 - `neoforge/src/main/java/org/gt6modern/neoforge/client/Gt6Client.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/data/EnderGarbageBinCraftingRecipeProvider.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/data/Gt6DataGenerators.java`
-- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterLanguageProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/data/MachineBlockAssetsProvider.java`
 - `neoforge/src/main/resources/assets/gt6modern/textures/gui/machines/trash.png`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/ender_garbage_bin/32709.json`
