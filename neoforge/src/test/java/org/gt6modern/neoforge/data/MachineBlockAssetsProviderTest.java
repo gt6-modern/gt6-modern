@@ -266,7 +266,7 @@ class MachineBlockAssetsProviderTest {
         assertEquals(5, checked, "the five large-boiler mains");
 
         // The multiblockmains shape is a facing machine: S9Model.facing is the dispatch input
-        // that selects facingBlockstateJson over the single-default-variant blockstateJson, so
+        // that selects the facing blockstate form over the single-default-variant one, so
         // assert it directly - asserting the shape's own output would hold even if the
         // dispatch stopped asking for it.
         MachineCatalogEntry first = MachineCatalog.loadDefault().entries().stream()
@@ -276,11 +276,21 @@ class MachineBlockAssetsProviderTest {
             first, ResourceLocation.fromNamespaceAndPath("gt6modern", first.id().path())).facing(),
             "the large-boiler shape must request the facing blockstate");
 
-        JsonObject variants = MachineBlockAssetsProvider.facingBlockstateJson(
+        // These rows are hosted by the generic MachineBlock, whose FACING is horizontal-only
+        // (HorizontalDirectionalBlock.FACING), so the blockstate must carry exactly the four
+        // horizontal variants: the loader throws "Unknown value" for a facing=up/down value
+        // the property does not have.
+        JsonObject variants = MachineBlockAssetsProvider.horizontalFacingBlockstateJson(
             ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/multiblock_energy/17201"))
             .getAsJsonObject("variants");
-        assertEquals(6, variants.size(), "facing variants: " + variants.keySet());
+        assertEquals(4, variants.size(), "facing variants: " + variants.keySet());
         assertTrue(variants.has("facing=north"), "north variant present");
+        assertTrue(!variants.has("facing=up") && !variants.has("facing=down"),
+            "a horizontal-only machine must not emit vertical facings");
+        // The dedicated blocks that really carry BlockStateProperties.FACING keep six.
+        assertEquals(6, MachineBlockAssetsProvider.facingBlockstateJson(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/fluid_tank/10061"))
+            .getAsJsonObject("variants").size(), "the dedicated pipeline keeps six facings");
         // The single-default-variant form is what a non-facing machine would get instead.
         assertEquals(1, MachineBlockAssetsProvider.blockstateJson(
             ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/multiblock_energy/17201"))

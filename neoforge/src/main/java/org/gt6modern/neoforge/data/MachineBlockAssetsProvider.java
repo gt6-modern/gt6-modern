@@ -70,7 +70,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
                     ? facingMachineStateBlockstateJson(id)
                     : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP || (s9 != null && s9.facing())
-                        ? facingBlockstateJson(id) : blockstateJson(id),
+                        ? horizontalFacingBlockstateJson(id) : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
             ));
@@ -292,6 +292,35 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 case "east" -> facing.addProperty("y", 90);
                 case "up" -> facing.addProperty("x", 270);
                 case "down" -> facing.addProperty("x", 90);
+                default -> { }
+            }
+            variants.add("facing=" + side, facing);
+        }
+        root.add("variants", variants);
+        return root;
+    }
+
+    /**
+     * Horizontal-only facing blockstate for the rows hosted by the generic {@code
+     * MachineBlock}, whose state definition uses {@code HorizontalDirectionalBlock.FACING}
+     * (north/south/west/east). The six-direction form must not be used there: the loader
+     * rejects a value the property does not have - {@code BlockStateModelLoader.predicate}
+     * throws "Unknown value" when {@code Property#getValue} returns empty - so emitting
+     * {@code facing=up}/{@code facing=down} for a horizontal property breaks the model
+     * definitions at client load. The dedicated blocks that really carry
+     * {@code BlockStateProperties.FACING} (battery boxes, crystal chargers, packet
+     * converters, the long-distance fluid pipeline) keep {@link #facingBlockstateJson}.
+     */
+    static JsonObject horizontalFacingBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+        for (String side : List.of("north", "south", "west", "east")) {
+            JsonObject facing = new JsonObject();
+            facing.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+            switch (side) {
+                case "south" -> facing.addProperty("y", 180);
+                case "west" -> facing.addProperty("y", 270);
+                case "east" -> facing.addProperty("y", 90);
                 default -> { }
             }
             variants.add("facing=" + side, facing);
