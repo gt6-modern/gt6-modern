@@ -69,6 +69,10 @@ public final class MassStorageRenderer<T extends BlockEntity>
             BookshelfRenderer.render(machine, poseStack, buffers, packedLight, packedOverlay);
             return;
         }
+        if (machine.bottleCrate() != null) {
+            BottleCrateRenderer.render(machine.bottleCrate(), poseStack, buffers, packedLight, packedOverlay);
+            return;
+        }
         MassStorageDisplayState display = machine.massStorageDisplay();
         if (display == null) {
             return;

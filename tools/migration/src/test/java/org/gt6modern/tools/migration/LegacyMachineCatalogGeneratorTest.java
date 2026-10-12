@@ -30,7 +30,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_395, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_400, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -222,5 +222,29 @@ class LegacyMachineCatalogGeneratorTest {
         assertEquals(Set.of("gt6modern:machine/storage_item/7100188",
             "gt6modern:machine/storage_item/7900227", "gt6modern:machine/storage_item/7800228"),
             otherBookshelves);
+    }
+
+    @Test
+    void bottleCrateExpansionPreservesOakIdentityAndDoesNotTouchOtherFamilies() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        var rows = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json"))
+            .getAsJsonObject().getAsJsonArray("machineDefinitions");
+        java.util.Map<Integer, JsonObject> wood = new java.util.TreeMap<>();
+        rows.forEach(element -> {
+            var row = element.getAsJsonObject();
+            if (row.get("legacyClass").getAsString().equals("MultiTileEntityBottleCrate")
+                    && row.get("sourceLine").getAsInt() == 184) wood.put(row.get("legacyId").getAsInt(), row);
+        });
+        assertEquals(Set.of(8700, 8701, 8702, 8703, 8704, 8705), wood.keySet());
+        for (int i = 0; i < 6; i++) {
+            var row = wood.get(8700 + i);
+            assertEquals("gt6modern:machine/storage_item/" + (i == 0 ? "8700229" : Integer.toString(8700 + i)),
+                row.get("modernBlockId").getAsString());
+            assertEquals(Integer.toString(i), row.get("texture").getAsString());
+            assertEquals("", row.get("materialId").getAsString());
+            assertEquals("", row.get("materialExpression").getAsString());
+            assertEquals("0.5", row.get("hardness").getAsString());
+        }
     }
 }

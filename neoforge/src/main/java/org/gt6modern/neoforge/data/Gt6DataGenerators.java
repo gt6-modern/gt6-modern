@@ -192,6 +192,8 @@ public final class Gt6DataGenerators {
         );
         event.getGenerator().addProvider(event.includeServer(),
             new FilterBlockCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new BottleCrateCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new StorageInserterCraftingRecipeProvider(event.getGenerator().getPackOutput())

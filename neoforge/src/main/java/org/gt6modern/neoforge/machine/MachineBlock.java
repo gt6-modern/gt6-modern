@@ -58,6 +58,7 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (CatalogBottleCrateRuntime.handles(entry)) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry)) return 3;
         if (entry != null && entry.legacyClass().equals("MultiTileEntityLuminometer")) {
             return 0;
@@ -85,7 +86,8 @@ public class MachineBlock extends BaseEntityBlock {
     public MachineBlock(BlockBehaviour.Properties properties, MachineCatalogEntry entry) {
         super(CatalogBookshelfRuntime.handles(entry)
             ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().strength(2.0F, 2.0F)
-            : properties);
+            : CatalogBottleCrateRuntime.handles(entry)
+                ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion() : properties);
         this.machineId = entry.id();
         this.entry = entry;
         registerDefaultState(
@@ -125,6 +127,18 @@ public class MachineBlock extends BaseEntityBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state,
         net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
+        if (CatalogBottleCrateRuntime.handles(entry)) {
+            if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                    && host.bottleCrate() != null) {
+                try {
+                    BottleCratePortable.read(stack, asItem(), entry, level.registryAccess())
+                        .ifPresent(data -> host.bottleCrate().load(data, level.registryAccess()));
+                } catch (IllegalArgumentException invalid) {
+                    // BlockItem preflight refuses malformed envelopes before world or item mutation.
+                }
+            }
+            return;
+        }
         if (!level.isClientSide && FilterRuntime.supports(entry)
                 && level.getBlockEntity(pos) instanceof MachineBlockEntity filterHost && filterHost.filter() != null) {
             try {
@@ -175,6 +189,12 @@ public class MachineBlock extends BaseEntityBlock {
             return java.util.List.of();
         }
         java.util.List<ItemStack> loot = super.getDrops(state, builder);
+        if (CatalogBottleCrateRuntime.handles(entry)
+                && builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
+                && host.bottleCrate() != null) {
+            return BottleCratePortable.decorateDrops(loot, asItem(), entry,
+                host.bottleCrate().previewPortableState(builder.getLevel().registryAccess()));
+        }
         if (FilterRuntime.supports(entry)
                 && builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
                 && host.filter() != null) {
@@ -204,6 +224,9 @@ public class MachineBlock extends BaseEntityBlock {
         if (CatalogBookshelfRuntime.handles(entry)) {
             InteractionResult shelfResult = BookshelfInteractions.useWithoutItem(state, level, pos, player, hitResult);
             if (shelfResult != InteractionResult.PASS) return shelfResult;
+        }
+        if (CatalogBottleCrateRuntime.handles(entry)) {
+            return BottleCrateInteractions.useWithoutItem(level, pos, player, hitResult);
         }
         // B04: an uncovered Inserter owns its click before cover installation handling.
         // Denied source clicks are consumed before any saved-cover mutation as well.
@@ -288,7 +311,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
-        if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
+        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry)) return 0;
         if (CatalogBookshelfRuntime.handles(entry)
                 && level.getBlockEntity(pos) instanceof MachineBlockEntity shelfHost
                 && shelfHost.bookshelf() != null && shelfHost.bookshelf().weakSignal() > 0) {
@@ -380,7 +403,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
-        if (CatalogEnderGarbageBinRuntime.handles(entry)) return 0;
+        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry)) return 0;
         // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
@@ -392,7 +415,7 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     protected boolean isSignalSource(BlockState state) {
-        if (CatalogEnderGarbageBinRuntime.handles(entry)) return false;
+        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry)) return false;
         // P12-E02 S2: any catalog-identity machine can host a redstone emitter cover, which
         // reports through getSignal/getDirectSignal and notifies neighbours through
         // attachmentChanged(); since cover presence is not part of the block state, every such
@@ -411,6 +434,9 @@ public class MachineBlock extends BaseEntityBlock {
         if (CatalogBookshelfRuntime.handles(entry)) {
             var shelfResult = BookshelfInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
             if (shelfResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return shelfResult;
+        }
+        if (CatalogBottleCrateRuntime.handles(entry)) {
+            return BottleCrateInteractions.useItemOn(stack, level, pos, player, hand, hit);
         }
         if (StorageInserterInteractions.handles(entry)) {
             if (hand != net.minecraft.world.InteractionHand.MAIN_HAND
@@ -499,6 +525,7 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.phys.shapes.CollisionContext context
     ) {
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
+        if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
         if (entry != null && entry.legacyId() == 1102) return Block.box(0, 0, 0, 16, 14, 16);
         if (entry != null && entry.legacyId() == 1202) return Block.box(2, 2, 2, 14, 14, 14);
         return super.getCollisionShape(state, level, pos, context);
@@ -513,12 +540,14 @@ public class MachineBlock extends BaseEntityBlock {
     protected net.minecraft.world.phys.shapes.VoxelShape getShape(BlockState state,
             net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.phys.shapes.CollisionContext context) {
+        if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 6, 16);
         return CatalogBookshelfRuntime.handles(entry) ? bookshelfShape(state) : super.getShape(state, level, pos, context);
     }
 
     @Override
     protected net.minecraft.world.phys.shapes.VoxelShape getBlockSupportShape(BlockState state,
             net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        if (CatalogBottleCrateRuntime.handles(entry)) return net.minecraft.world.phys.shapes.Shapes.empty();
         if (!CatalogBookshelfRuntime.handles(entry)) return super.getBlockSupportShape(state, level, pos);
         // Source declares the four non-shelf faces solid, independently of its inset collision bounds.
         var topBottom = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 0, 16, 1, 16), Block.box(0, 15, 0, 16, 16, 16));
@@ -539,13 +568,13 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getFlammability(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
-        return CatalogBookshelfRuntime.handles(entry) ? 150 : super.getFlammability(state, level, pos, direction);
+        return CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFlammability(state, level, pos, direction);
     }
 
     @Override
     public int getFireSpreadSpeed(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
-        return CatalogBookshelfRuntime.handles(entry) ? 150 : super.getFireSpreadSpeed(state, level, pos, direction);
+        return CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFireSpreadSpeed(state, level, pos, direction);
     }
 
     @Override
@@ -600,6 +629,10 @@ public class MachineBlock extends BaseEntityBlock {
             }
             if (machine.bookshelf() != null) {
                 for (ItemStack stack : machine.bookshelf().takeContentsForRemoval()) Block.popResource(level, pos, stack);
+            }
+            if (machine.bottleCrate() != null) {
+                machine.bottleCrate().removeForRemoval(level.registryAccess());
+                machine.dropBottleCrateLegacyCovers(level, pos);
             }
             if (machine.enderGarbageBin() != null) machine.enderGarbageBin().removeWithoutRecovery();
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());

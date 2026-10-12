@@ -2807,3 +2807,14 @@ six-wood bookshelf decision in DECISIONS.md.
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_gray_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_GRAY_SIDE.png` | `bfd49fe2a992954eb15e04b8a07a6aaf114632cbc4780b6aa624812758485762` |
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_black_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_BLACK_BACK.png` | `2d886b8f2858cfe447ca34b438ea90342e5289765273b89781b0cad488d8e72a` |
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_black_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_BLACK_SIDE.png` | `f763e6737e43a4fc6b111e0e6c6622a338f877b806810f5a5810bc33dac4d957` |
+
+## B04 vanilla Bottle Crate art (2026-10-12)
+
+The three non-logo CC0 icons at pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`
+`src/main/resources/assets/gregtech/textures/blocks/iconsets/BOTTLECRATE_BOTTLE_CAP.png`,
+`BOTTLECRATE_BOTTLE_SIDES.png`, and `BOTTLECRATE_BOTTLE_TOP.png` are imported byte-for-byte
+as `assets/gt6modern/textures/block/machine/bottle_crate/bottle_cap.png`,
+`bottle_sides.png`, and `bottle_top.png`. The applicable source license is `LICENSE.assets`
+(CC0 1.0). Visual inspection found bottle outlines and plain orange caps, no logos.
+Six vanilla plank textures supply the corresponding wooden frame; actual fluid appearance
+uses the existing fluid atlas and tint. Source geometry is MultiTileEntityBottleCrate:158–209.

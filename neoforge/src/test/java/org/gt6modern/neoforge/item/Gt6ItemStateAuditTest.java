@@ -68,8 +68,8 @@ class Gt6ItemStateAuditTest {
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
         // G08 S4: +2 Bumbliary machine BlockItems; G08 S2: +5 Bumblelyzer tiers.
-        // B04 six-wood shelves add five stateless identities; contents drop separately.
-        assertEquals(1_356 + 36 + 2 + 5 + 5, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // B04: five new shelves, five new crates; all six portable crates own CustomData.
+        assertEquals(1_356 + 36 + 2 + 5 + 5 + 5 - 6, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         // G08 S3: +1 bumble hive BlockItem.
@@ -105,8 +105,13 @@ class Gt6ItemStateAuditTest {
         // G08 S4: +1 dungeon-chest BlockItem. G08 S7: +1 dungeon-safe BlockItem.
         assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1 + 1 + 1,
             counts.get(ItemStateOwnership.STATELESS_BLOCK));
-        assertEquals(2, Gt6ItemStateAudit.declarations().stream()
+        assertEquals(2 + 6, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
+        for (var wood : org.gt6modern.core.machine.BottleCrateState.WOODS) {
+            var declaration = Gt6ItemStateAudit.declarations().stream()
+                .filter(candidate -> candidate.itemId().toString().equals(wood.machineId())).findFirst().orElseThrow();
+            assertEquals(ItemStateOwnership.VANILLA_CUSTOM_DATA, declaration.ownership(), wood.name());
+        }
         for (int suffix : new int[] {0, 1, 2, 3, 4, 6000, 6001, 6002}) {
             var id = net.minecraft.resources.ResourceLocation.parse(
                 "gt6modern:standalone_multi_item_random_tools_" + suffix

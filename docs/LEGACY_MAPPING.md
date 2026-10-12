@@ -982,3 +982,16 @@ Pinned source commit `3703e40308c8c030763fd6297dea8b210d2a77b1`:
 | MultiTileEntityBookShelf dungeon-marker generation; wood7900/7800 and metal templates | DROP_PENDING | Separate B09/world-generation or future B04 variant work; not expanded or marked complete here. |
 
 Acceptance status belongs to the stage report; these mappings alone do not establish runtime parity or B04 completion.
+
+## B04 six vanilla Bottle Crates — candidate (2026-10-12)
+
+Pinned source: GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1.
+
+- **KEEP_LOGIC:** BottleCrate:104–128,227–239 and ST.add:1074–1128 → BottleCrateState/CatalogBottleCrateRuntime: nine world-aligned cells, whole-stack clicks, one-slot player return, source bottle filter and all-side item automation.
+- **TRANSLATE_MODEL:** BottleCrate:228–230 and TileEntityBase05Inventories:70–76 → versioned runtime/portable CustomData and native carrier loot/place. Item components are preserved; default fallback glass is not initial inventory. Removed/current-loaded-host ownership guards replace legacy runtime assumptions.
+- **REWRITE_PLATFORM:** BottleCrate:60–95,143–225 → MachineBlock/Entity/Item, BottleCrateInteractions and BottleCrateRenderer: separate collision/selection, no support/light obstruction/covers, synchronized occupied slots, fluid appearance, inherited horizontal wrench rotation. Source coordinate convention maps to modern opposite-yaw placement.
+- **KEEP_LOGIC / TRANSLATE_MODEL:** Loader_MultiTileEntities:184, LoaderWoodDictionary:51–56, CR:344–356 and LoaderOreDictReRegistrations:653,963–974 → narrow six-entry catalog expansion and BottleCrateCraftingRecipeProvider. Preserve old8700229, add8701–8705, exact3planks/2bolts/1glue, tool wear, native container remainders and nonmirrored layout.
+- **INTENTIONAL_CHANGE:** Existing Oak defaultstack64 compatibility, new five source stack16; all nonempty portable carriers single. Existing modern fixed filled-fluid bottles retain their natural stack1. Old Oak paid covers are private recovery-only state, never active cover policy. See [decision](DECISIONS.md#b04-six-vanilla-bottle-crates-full-stack-cells-and-portable-inventory-2026-10-12).
+- **DROP_PENDING:** Metal8600189, other source plank indices, third-party BoP/HBM display exceptions and upstream complete B02 bolt/glue/tool manufacturing. No unavailable cross-mod container is fabricated.
+
+The three directly imported CC0 sprites are recorded in [ASSET_PROVENANCE](topics/ASSET_PROVENANCE.md); the [stage report](reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md) distinguishes code, static review and executed gates.
