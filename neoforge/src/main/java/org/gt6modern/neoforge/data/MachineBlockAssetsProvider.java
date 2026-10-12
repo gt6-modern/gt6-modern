@@ -983,10 +983,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // (MultiTileEntityLargeHeatExchanger), steam turbines 17211-17214 and gas turbines
         // 17231-17234 (MultiTileEntityLargeTurbine(Steam|Gas)), and large dynamos 17221-17224
         // (MultiTileEntityLargeDynamo).
-        map.put(17197, "largeheatexchanger");
-        for (int i = 17211; i <= 17214; i++) map.put(i, "largeturbine");
-        for (int i = 17221; i <= 17224; i++) map.put(i, "largedynamo");
-        for (int i = 17231; i <= 17234; i++) map.put(i, "gasturbine");
+        map.put(17197, "large_heat_exchanger");
+        for (int i = 17211; i <= 17214; i++) map.put(i, "large_turbine");
+        for (int i = 17221; i <= 17224; i++) map.put(i, "large_dynamo");
+        for (int i = 17231; i <= 17234; i++) map.put(i, "gas_turbine");
         return Map.copyOf(map);
     }
 
