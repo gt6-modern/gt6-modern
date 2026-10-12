@@ -977,7 +977,7 @@ Restart-only acceptance helpers are explicitly opt-in through the MOD RegisterGa
 
 **Links.** `docs/topics/ASSET_PROVENANCE.md` (S9 multiblockmains largeboiler, authority = `NBT_TEXTURE`); `Loader_MultiTileEntities.java:1248-1252`; `TileEntityBase10MultiBlockBase.java:63-88,193`; `CS.java:615-618`; `MachineBlockAssetsProvider.buildS9MultiBlockMains`.
 
-### D173 — The large turbine's activity-driven front overlay is not ported (2026-10-11): the static multiblockmains shell for the heat exchanger, turbines and large dynamo is restored
+### D175 — The large turbine's activity-driven front overlay is not ported (2026-10-11): the static multiblockmains shell for the heat exchanger, turbines and large dynamo is restored
 
 **Context.** The loader gives the remaining multiblock_energy mains their texture name through `NBT_TEXTURE` (`Loader_MultiTileEntities`: large heat exchanger 17197 "largeheatexchanger", steam turbines 17211-17214 "largeturbine", large dynamos 17221-17224 "largedynamo", gas turbines 17231-17234 "gasturbine"), which `TileEntityBase10MultiBlockBase` resolves to `machines/multiblockmains/<name>/colored{,_front}/overlay{,_front}/{bottom,top,side}`. Beyond that static shell, `MultiTileEntityLargeTurbine.getTexture2` (lines 124-125) draws, on the facing side only and on every render pass after the base pass, `machines/multiblockmains/turbine_active` when `mActivity.mState > 0` and `turbine` otherwise - a separate iconset at the top of `multiblockmains/`, with `turbine_active.png.mcmeta` animation. `MultiTileEntityLargeTurbine` and `MultiTileEntityLargeDynamo` also return `SIDES_VALID` from `getValidSides()`, i.e. every face may be the front, unlike the boiler's `SIDES_HORIZONTAL`.
 
