@@ -2341,3 +2341,8 @@ The two SideAttachment paths are limited to four running detectors1015/1016/1017
 - `neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Items.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6BlockEntities.java`
 - `docs/COORDINATION/CLAIMS.md（本规划不写；父任务开工前自行登记现B04行）`
+
+
+## B04 Chest/Locker exact existing asset-test correction (2026-10-13 04:44 UTC+8)
+
+The existing B04 owner GPTdot adds exactly one product-test path: `neoforge/src/test/java/org/gt6modern/neoforge/data/MachineBlockAssetsProviderTest.java`. Its historical7300183 assertion explicitly expected untinted colored faces; the source-confirmed normal Locker colored layer now requires tint0. Change only that identity's expected tint, preserving4000185 and all unrelated assertions. The material Chest/Locker stage is now681 product paths plus CLAIMS (682 total). No production, provider, B10 family or other window is expanded. All prior ownership, B01 PARTIAL/released state and the no ACTIVE-package hard-cap rule remain unchanged.
