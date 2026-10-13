@@ -5010,3 +5010,14 @@ Exactly52 product/source/test/document/derived paths below, plus this CLAIMS fil
 - `docs/DECISIONS.md`
 - `docs/PARITY_MATRIX.md`
 - `docs/reports/B04-CONVEYOR-COVER-ACCEPTANCE-2026-10-13.md`
+
+
+## B04 two narrow regression fixtures (2026-10-13 10:30 UTC+8)
+
+Same B04 owner GPTdot; no additional package or owner, B01 stays PARTIAL and all dependency/write-conflict constraints remain. Add only the exact paths and test-only changes below. The current Barrel formal-native candidate stays frozen; these changes are prepared in their own existing stage trees and runtime checks wait for the sole JVM handoff.
+
+Drawer/Mass: add `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04WeightSensorGameTests.java` only to repair `actualGt6DrawerUsesSidedCapability`: use the actual six-direction `CatalogDrawerBlock.FACING` for the real Drawer fixture instead of `HorizontalDirectionalBlock.FACING`. Preserve the sensor's own horizontal facing, all weight/sided-access/output assertions, timeout and production sensor semantics. Drawer/Mass deduplicated scope becomes 669 product/source/test/generated/document paths plus CLAIMS = 670. This fixes a known fixture mismatch, not the separate unresolved LU formal-run finding; do not mark that finding resolved.
+
+Conveyor: add `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java` only so `unrelatedGenericBehaviorUnchanged` uses the still-generic `CoverRobotArm` fixture rather than Conveyor, whose tool-paid direction behavior is now explicitly implemented. Preserve every generic-behavior assertion and the whole ProgressScale contract. No RobotArm production activation or broader assertion weakening.
+
+The user confirmed continuation of the previously cancelled Mechanical Safe upload on 2026-10-13 10:29 UTC+8. Product publication may resume in its real dependency order using existing verified stage scopes and draft PR review workflow; this does not authorize merging PRs or changing other package ownership.
