@@ -5383,3 +5383,16 @@ The completed full-Java attempt at 8bd384d89bebb800d4c2627b9e073ad5fedf0df0 exec
 - `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java`
 
 Keep all other ITEM_MOVER generic assertions. Exclude only the exact Robot Arm family from the generic free-use expectation and positively assert its empty-hand/tool calls remain ignored with unchanged attachment, because paid platform handling owns that family. Replace the progress-scale unrelated-generic fixture with the real still-generic CoverRetrieverItem sibling while retaining handled/inversion assertions. No production changes, paid-tool relaxation, broad exclusions or assertion deletion. Commit separately, rerun core and full validation with exact head/cache evidence, and retain both original failing JUnit records.
+
+
+### B04 Retriever1031 isolated source preparation (2026-10-13 20:00 UTC+8)
+
+Within the existing B04 owner, reserve seven new files below for a separate isolated source-preparation branch while Robot Arm owns the sole JVM and frozen runtime tree. This does not claim another package. Read pinned legacy3703e403 and modern9d6b79fd source; do not edit the active Robot tree or shared integration files, run JVM/Gradle/datagen, register a provider or publish generated outputs. Initial tests remain NOT_RUN. Implement only exact1031 profile/identity/tool-cost/global-phase constants and a source-concordant unregistered crafting provider with independent tests/source evidence. Recipe is RPR/CQC: two Electrum curved plates, one LV piston12061, two circuit3 ingredients, one Item Filter1023, plus source-confirmed single-item reset. Circuit3 and natural piston manufacturing are not currently closed: do not synthesize tags, substitute higher tiers, register an unusable provider or claim natural acquisition. A later separately coordinated consumer must implement inbound pipe scan, direct external-source-to-cover-neighbor transfer and traversed-prefix accounting; reverse Conveyor/path-only routing is not equivalent. Document finite metadata identity and source boundaries without changing existing Filter Cover1023 intent or B01/B02 providers. Stop for a missing interface/path before expanding scope.
+
+- `core/src/main/java/org/gt6modern/core/attachment/RetrieverCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/RetrieverCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/retriever-cover-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/RetrieverCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/RetrieverCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/retriever-cover-recipe-source.tsv`
+- `docs/reports/B04-RETRIEVER-COVER-SOURCE-PREP-2026-10-13.md`
