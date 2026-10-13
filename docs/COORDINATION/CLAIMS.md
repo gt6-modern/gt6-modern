@@ -5226,3 +5226,13 @@ Register exactly eighteen expected changed outputs below for the already prepare
 - `migration/generated/reviewed-content-manifest.json`
 - `migration/generated/localization-qa.json`
 - `migration/generated/community-translation-reconciliation.json`
+
+
+### Key Safe main-state fail-closed review repair (2026-10-13 13:55 UTC+8)
+
+PR409 review r4255183404/r4255183411 confirms two main-state gaps distinct from paid-cover recovery. Within the original Key product scope, coordinate exactly four paths below. CatalogKeyLockedSafeRuntime exposes a narrow read-only unreadable-main-state predicate and rejects the impossible key_id=0/opened=true tuple before committing parsed inventory; existing raw-state preservation and atomic restoration remain in force. KeyLockedSafeBlock checks that main-state predicate as well as existing cover quarantine at onExplosionHit before vanilla loot/removal, preventing raw lock/inventory loss and duplicate empty shells. Preserve valid negative/nonzero keys, correct opened/closed states, fresh unbound defaults, authorized shared-menu behavior, and all Mechanical/Conveyor paths. No new framework, MBE/core changes, fabricated keys or silent raw-data discard. Existing RuntimeTest and family GameTests cover atomic failure, untouched raw save/resave, fail-closed interaction/harvest, real explosion/no-drop/no-removal and repair/reload returning to valid behavior. Key author prepares an independent small commit without JVM; Conveyor integrates only after its frozen fulltest terminates, then runs source-bound focused/actual native/restart and final candidate gates. Downstream Material final ref/PR is paused until the corrected parent is verified, while already issued immutable object uploads may finish without duplicate retry.
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogKeyLockedSafeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/KeyLockedSafeBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04KeyLockedSafeGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogKeyLockedSafeRuntimeTest.java`
