@@ -5353,3 +5353,8 @@ Existing narrow-hunk paths (14):
 - `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
 
 Tests must distinguish raw from sided indices, prove Queue/Drawer/Mass/component rollback and two pipe origins, current-owner/unload/alias rejection, clock and controller behavior, real tools and actual saved/restarted state. Native methods must be uniquely named and cover only implemented boundaries. Initial implementation is NOT_RUN until the sole validation window is handed off. Report an actual missing interface before adding any path or changing storage/energy/transfer frameworks. Only the new dedicated runtime report is writable documentation in this candidate window; broader stage ledger appendices and official generation need a separate final integration entry.
+
+
+### Robot Arm existing asset-lock integration (2026-10-13 18:53 UTC+8)
+
+Source inspection confirms the already existing `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java` enumerates all cover PNGs and the exact renderer texture calls, so the two pinned Robot Arm PNGs and renderer integration require a narrow update. Add this single test path to the isolated Robot Arm candidate window: retain all111 prior assets and checks unchanged, add the two exact pinned source/hash entries, change the expected PNG count111 to113, and add the matching robotArm.front/back renderer/animation assertions. Do not weaken equality, omit existing entries, use a wildcard count or regenerate locks from unverified candidate bytes. Same no-JVM/frozen-Pump conditions apply until handoff.
