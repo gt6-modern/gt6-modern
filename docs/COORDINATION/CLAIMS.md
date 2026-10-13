@@ -5655,3 +5655,68 @@ Reserve these three existing documentation paths for append-only Vent1022 finite
 - `docs/PARITY_MATRIX.md`
 
 Preserve every inherited stage and other owner's entries. Record the exact production/tested commit separately from the later docs-only head. Current evidence: official two-run generation at8978beec stable51677 resources/four new keys15999 and full4778 Java/build (4775 fresh plus3 locale cache); native r1 one FAIL/one capture INVALID/six NOT_RUN, r2 six PASS/two fixture FAIL, r3 eight actual PASS at2196c36e after independently reviewed fixture-only loaded-chunk and empty-dimension player-presence corrections. Keep historical worlds/logs and do not relabel them. Three-process original-world ABC and default formal are still pending at this reservation; write their real outcomes only when observed. Preserve exact source contracts, Bronze's weaker inherited fluid restrictions, custom dimensions/biomes/GC and natural recipe parts OPEN, no provider registration, embedded-player versus independent TCP distinction and waived manual visual acceptance. Do not claim whole B04 complete or all default formal tests green if environmental failures remain. The runtime report was already in scope; this adds only the three ledgers, not product code or generated resources. Root remains sole main CLAIMS writer; no merge authorization is added.
+
+
+### Drain1020 finite runtime source window (2026-10-13 23:59 UTC+8)
+
+Continue the same B04 ACTIVE implementation package, owner GPTdot, in a separate source-only candidate based on the reviewed PressureValve9b43d507. This is not another ACTIVE package or a claim that B04 is complete. Vent remains the sole JVM/Gradle/datagen owner; do not mutate its active checkout, Valve's frozen checkpoint, or other owners' files. Merge actual finalized parent evidence normally later, before serial validation.
+
+Reserve exactly38 paths: seven Drain-only source-prep imports from mixed2c174619 (never import its Valve files), sixteen new runtime/assets/tests/report paths, and fifteen narrow existing paths.
+
+Seven source-prep imports:
+- `core/src/main/java/org/gt6modern/core/attachment/DrainCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/DrainCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/drain-cover-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/drain-cover-recipe-source.tsv`
+- `docs/reports/B04-DRAIN-COVER-SOURCE-PREP-2026-10-13.md`
+
+Sixteen new paths:
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/DrainCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/DrainCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/DrainCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/DrainCoverTooltips.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/DrainCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/DrainCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/DrainCoverOwnedTargetTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/DrainCoverTextureResourceContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/DrainCoverTooltipsTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverRestartGameTests.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/front.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/back.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/sides.png`
+- `docs/reports/B04-DRAIN-COVER-RUNTIME-2026-10-13.md`
+
+Fifteen existing narrow paths:
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentRuntime.java`
+- `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/ComponentFluidPipeTank.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogFluidPipeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `docs/topics/ASSET_PROVENANCE.md`
+
+Finite host boundary: existing BronzeFluidPipe and CatalogTransport FLUID_PIPE only, current loaded owner and exact cover, refreshed controller before natural pre-work, signed global server tick phases. Do not implicitly add MachineBlockEntity/basic-processing/1202/relay/unknown handlers via Pump's broader support list.
+
+Implement only source-backed available consumers: rain100/10 with real weather/biome/temperature/exposure/support rules; vanilla source water/lava1000 with exact full owned acceptance before source removal; verified vanilla river/frozen-river source at mapped sea-level minus15 through sea-level,16000 without source deletion; real existing riverwater/sea_water/water_dirty surface-water blocks with their source outputs and partial acceptance; top walk-over exact Squid/squidink, Slime/slime and MagmaCube/blaze at20/5. Preserve source side then ANY first-positive/full-single-path semantics within the same owned host, or disclose narrower side-only behavior. Block-update notification must actually reach fluid hosts and defer safely to the next pre-work tick rather than reenter world deletion inside callbacks.
+
+Existing tank debit rollback is not credit rollback. Add only a narrow owned credit transaction in the existing tank/channel implementation, mutually exclusive with debit, retaining exact identity/components/quantity and Catalog receivedFrom state. World-source removal requires current-owner and original-block revalidation, exact full acceptance, rollback of only this session's credit on refusal/change/failure, and deferred neighbor notifications after a known-source commit. No generic framework, public drain-to-guess rollback, arbitrary mod handler atomicity claim or fake world provider. Protect Valve/Retriever opaque guards and existing exclusive-session invariants. Read all involved chunks without force-loading.
+
+Explicitly OPEN: XP/Mob/Sewage and blue/pink/compatibility slime fluids without real providers, GT quanta depletion and arbitrary IFluidBlock/gas world branches, optional biome/BlockMetaType mappings, hosts outside the two finite pipe families, full acquisition and whole B04 parity. Do not create registry fallbacks, fluid/block identities, energy/config fields or compatibility plugins. Existing recipe provider stays unregistered; do not run generation or edit Gt6DataGenerators/generated outputs/three final ledgers in this source window.
+
+Exact1020 interaction suppresses generic world-drain pseudo actions and free configuration; preserve genuine paid crowbar10000, controller and shape/permission rules. Catalog kind is WORLD_FLUID, not FLUID_MOVER. Keep all unrelated policy tests; move ProgressScale's unrelated free-inversion fixture to the still-generic real item1029 CoverRedstoneConductorIN rather than weakening assertions. Exact1020 six-side/outward policy tests must preserve catalog defaults.
+
+Three CC0 source PNGs are original16x16 opaque RGBA; Drain front SHA256 ea558072582225073d8199f12fa0e4a0b62c9da87f50108207431689b3667393, back3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9, sides0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689. Preserve original120 asset entries and hashes, add sorted three for exact123 and both count assertions. Use existing thin-panel transforms; no new geometry path required.
+
+Author tests for exact phase/stop/resume, rain/exposure, all known source identities, source versus flowing/waterlogged, full/partial/short acceptance, original-channel credit rollback and components, owner replacement/unload/no-force, exact entity callbacks, actual hit/paid interactions, packet/lifecycle and three-process original-world restart. Source-only tests are NOT_RUN until the sole JVM is explicitly handed off; do not inherit other stage PASS results. Stop and report any additional path/API needed before expanding scope. Root remains sole main CLAIMS writer; no merge authorization added.
