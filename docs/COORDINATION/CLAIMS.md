@@ -5812,3 +5812,33 @@ Exact new-file write reservation:
 - `docs/reports/B04-CRAFTING-COVER-SOURCE-PREP-2026-10-13.md`
 
 Prepare only exact1001 design-state handling using the existing attachment mode (six displayed designs with compatible interpretation of old legal mode values), the pinned vertical vanilla crafting-table/registered Blank1000 recipe provider and focused tests, six source-original CC0 texture assets and narrow texture mapping/tests, and a source-preparation report. This is NOT integrated runtime, generated output, native execution, acquisition completion, or B04 completion. Do not register the provider or change shared behavior/interaction/renderer/owner persistence files in this initial window. Those exact runtime/test paths will be reserved separately once concrete owner-boundary gaps are scoped. No JVM, datagen, new product PR, client-acceptance claim, or generic recovery framework. Existing IDs, legal host-side restrictions, paid chisel100/crowbar10000 source semantics and passive access policies must be preserved in later integration. Legacy reference remains pinned3703e40308c8c030763fd6297dea8b210d2a77b1/treea164302f62a326208fd2076de6fb7cdb0b4602ee; use it read-only at its current real checkout, never a symlink.
+
+
+### B04 Crafting Cover1001 runtime source window — 2026-10-13 18:02 UTC
+
+Owner: dot, same B04 package. Continue separately from source-preparation `da07ed08114a250a2bf989cdd10b8d70927f0919`/tree `e3052953245d5f94b146416b77c248766472f3a4`; no JVM while PR411 has the sole slot. Existing 13-path prep scope remains available for necessary integration corrections. Additional exact paths:
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentRuntime.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentBehaviorTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentRuntimeTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/CraftingCoverInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterItemModelProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/SideAttachmentComponentTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineAttachmentPlatformTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/ItemPipelineStateTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/BrassItemPipeBlockEntityTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntityTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntityTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverAcquisitionGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverRestartGameTests.java`
+- `docs/topics/ASSET_PROVENANCE.md`
+
+Implement exact1001 opening before generic held-item/sneak fallbacks, vanilla per-player CraftingMenu with source stillValid=true, paid chisel100 and crowbar10000, six visuals, correct existing item texture, and no per-tick action or passive state rewriting. Preserve normal authoritative reach/current-owner/permission/held-stack checks, seven existing concrete host families and their legal sides. Tests must exercise recipe consumption, normal crafting/remainders/close, independent grids, source menu lifetime, paid transitions/removal, supported old records and host contents through fresh-owner round-trip, unload and genuine process restart. Simulated/embedded players are not separate TCP-client proof.
+
+Compatibility is the existing schema/configuration and all previously valid signal/mode/slot values, including old legal numeric strings. Display modulo six without rewriting persisted values; only a paid chisel transition changes mode. Do not add a new schema, stricter decode, owner opaque-member framework, or modify the six owner production files. Existing malformed/future-payload catch-and-resave gaps in generic MachineBlockEntity/CoveredEnergyBlockEntity/LongDistanceItemPipelineBlockEntity are recorded as separate known limitations, not claimed solved by this stage. Preserve all prior identity-specific protections.
+
+Provider registration, generated model/recipe/accounting outputs, new localization, shared final ledgers, publication and full acceptance remain outside this source-only window until separately coordinated. ASSET_PROVENANCE append is limited to the six pinned source textures. No unrelated machine or cover changes; source-prep report must distinguish authored tests from executions. Runtime source will be independently reviewed and integrated with PR406/411 corrections and the pending Drain stage before final combined validation.
