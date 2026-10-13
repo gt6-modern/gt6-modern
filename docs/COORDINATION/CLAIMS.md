@@ -5071,3 +5071,18 @@ This is source-only parallel preparation, NOT_RUN and not a completed Pump consu
 ### Conveyor confirmed BatteryBox visual-packet review repair (2026-10-13 11:36 UTC+8)
 
 Extend the already registered `neoforge/src/main/java/org/gt6modern/neoforge/machine/CoveredEnergyBlockEntity.java` scope only for the confirmed P2 client packet-consumer seam: route `onDataPacket` through its existing `handleUpdateTag`, which already decodes `gt6modern_cover_visuals`. NeoForge21.1.230's default `onDataPacket` instead calls `loadWithComponents`, so BatteryBox currently ignores the visual-only installation/direction/removal packets. Preserve normal full-tag loading, the existing visual representation and all server-side energy/control/storage algorithms; do not add a rendering framework or more energy host eligibility. Add the actual `getUpdatePacket`→fresh client block entity `onDataPacket`→received-visual comparison to the previously registered Conveyor visual/host tests, covering install, screwdriver direction, removal and chunk initial tag independently. Brass already consumes its visuals in `loadAdditional`; no new Brass packet production change is authorized by this note. Runtime edits occur only after the current frozen test command terminates, with new evidence bound to the repaired candidate.
+
+
+### B04 Mechanical Safe legacy front-cover P2 repair integration (2026-10-13 12:03 UTC+8)
+
+Same B04 owner GPTdot; PR408 review r4254430211 requires preserving and returning old invalid front covers without blocking the safe menu. Extend only the existing Safe write window in the nine paths below. Safe author prepares the narrow migration repair in its independent tree; Conveyor author is the sole integration writer and JVM owner, combining exact source repair b7b3bed9acbd68d8abd094a44c1c7c4e784e272a with its current candidate after its first test run has terminated. Coordinate MachineBlockEntity hunks explicitly; preserve both Conveyor runtime and Safe migration, all five legal covers, owner/menu restrictions and historical stack sizes. Reuse existing paid-cover recovery: keep invalid front covers outside live policy/visual state, persist pending ownership, and drain once on real server tick or removal. No generic migration framework, new package claim, other Safe types or expanded host eligibility. Validate six-facing load/save and old schema, real menu/refund and pre-first-tick break, and the existing three-process restart sequence including pending-to-refunded persistence. Static review is not runtime acceptance; publish the PR fix only after source-bound validation. Key and later PR publication inherit the corrected Safe parent without overwriting shared state.
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MechanicalSafeBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MechanicalSafeGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MechanicalSafeRestartGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`
+- `docs/DECISIONS.md`
+- `docs/LEGACY_MAPPING.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md`
