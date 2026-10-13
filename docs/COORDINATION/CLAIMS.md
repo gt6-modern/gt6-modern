@@ -5774,3 +5774,19 @@ Retain the entire malformed incoming Chest envelope and paid-cover data, fail cl
 Initialize Locker detector-face bookkeeping even when no level is attached; world notifications remain server-only. Preserve the previous face removal edge across actual load-then-crowbar operations and complete coverless replacement. Rejected snapshots may not half-commit inventory/covers/mask. Add targeted real snapshots, cached ownership, physical lifecycle and detector/conductor removal regression coverage in the listed tests; do not fabricate native PASS or weaken payment/unload assertions.
 
 No JVM until an explicit serial slot is handed off; no remote publication before static review and the agreed real validation. Future publication updates the same PR411 branch and requests re-review on the new exact head. Forward-port the reviewed fix normally into the active combined Valve/Drain lineage before final combined acceptance. NativeWood and later stacked publication must inherit the corrected real parent rather than the obsolete fbdf tree. Three shared final ledgers and generated resources are not added by this fix window.
+
+
+### B04 PR406 review corrections — 2026-10-13 17:53 UTC
+
+Owner: dot, within the existing B04 package. This extends the PR406 integration window recorded above; it does not claim another package or relax dependency/write-conflict requirements.
+
+Codex findings on head `10ad860f17fbe011df0d1bfa03199a4bb169a202`: https://github.com/gt6-modern/gt6-modern/pull/406#discussion_r4261966984 and https://github.com/gt6-modern/gt6-modern/pull/406#discussion_r4261966999. Both are confirmed against source. Existing frozen integration test/build must reach a terminal state before source changes. Publication and merging remain blocked until correction, affected validation, and review of the updated head.
+
+Additional exact source/test write paths:
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogBookshelfRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BookshelfGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogBookshelfRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/recipe/OreDictionaryBookRegistryTest.java`
+
+Scope: restore paid wrench routing before ordinary slot interaction, without importing unrelated unmerged cover handlers; replace full inventory/component network projection with a bounded 28-slot visual-tier projection, preserving authoritative full-component disk persistence and atomic client projection decoding. Update tests that previously expected client inventory replication. Existing PR406 report/PARITY and official generated-output window remains as recorded above. No changes to MachineBlock, MachineBlockEntity, renderer, registry IDs, unrelated families, or another owner's files are authorized by this entry. After fixes, run affected unit and Bookshelf/Filter native integration tests on the exact corrected source; old native/ABC results remain historical. The temporary sole JVM remains with PR406 through the agreed validation, then transfers to the PR411 fix before the pending Valve/Drain validations.
