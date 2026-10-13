@@ -5192,3 +5192,8 @@ Legacy modern generic saves can retain paid Pump covers on Drawer/Hopper/Bookshe
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogDrawerBlock.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogHopperBlock.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java`
+
+
+### Pump paid Chest legacy-recovery durability boundary (2026-10-13 13:40 UTC+8)
+
+Independent review identifies the same insufficient-crowbar bypass in the inactive paid-cover recovery path of `neoforge/src/main/java/org/gt6modern/neoforge/machine/ChestInteractions.java`: it consumes chestLegacyCovers directly rather than central Pump dispatch. Add this one existing path only for exact12020–12029 Pump recovery: require a prepared tool state whose damage does not exceed maximum before removing the paid record or returning its item. Preserve Chest permissions, other covers' established behavior, item identity/state and exactly-once recovery; this is not new Chest Pump support or a new installation allowance. Extend the already claimed Pump lifecycle regression with real historical record loading and real Chest interaction, checking insufficient work leaves both tool/record intact and sufficient work returns once. No JVM or generation outside the root handoff.
