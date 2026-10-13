@@ -569,4 +569,103 @@ public final class B04MaterialStorageGameTests {
         } finally { clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 220, batch = "b04_material_storage")
+    public static void opaqueHistoricalCratesRejectVanillaFireEngineAndBossPermissionHooksUntilRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var fire = pos.east();
+        var floor = fire.below(); var originalFloor = level.getBlockState(floor);
+        require(level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOFIRETICK), "fire test requires ordinary doFireTick=true");
+        var wither = net.minecraft.world.entity.EntityType.WITHER.create(level);
+        var dragon = net.minecraft.world.entity.EntityType.ENDER_DRAGON.create(level);
+        require(wither != null && dragon != null, "missing unspawned boss permission fixtures");
+        try {
+            for (String identity : List.of("gt6modern:machine/storage_item/8700229", LEAD_CRATE)) {
+                for (boolean badCovers : new boolean[]{false, true}) for (boolean reused : new boolean[]{false, true}) {
+                    level.setBlockAndUpdate(fire, Blocks.AIR.defaultBlockState()); clear(level, pos);
+                    var host = B04StorageInserterGameTests.place(level, pos, identity, Direction.NORTH);
+                    if (reused) host.loadAdditional(historicalCrateSnapshot(host, level, 11), level.registryAccess());
+                    var supported = historicalCrateSnapshot(host, level, 7); var broken = supported.copy();
+                    if (badCovers) broken.getCompound("gt6modern_machine").putString("covers", "undecodable-paid-covers");
+                    else broken.getCompound("gt6modern_machine").getCompound("catalog_bottle_crate").putInt("schema_version", 91);
+                    host.loadAdditional(broken, level.registryAccess()); var original = broken.get("gt6modern_machine").copy();
+                    require(host.hasUnreadableBottleCrateSnapshot(), "opaque fire fixture failed");
+                    for (Direction side : Direction.values()) {
+                        require(host.getBlockState().getFlammability(level, pos, side) == 0
+                            && host.getBlockState().getFireSpreadSpeed(level, pos, side) == 0
+                            && !host.getBlockState().isFlammable(level, pos, side), "opaque crate advertises a burnable face");
+                        require(!net.minecraft.world.level.block.piston.PistonBaseBlock.isPushable(
+                            host.getBlockState(), level, pos, side, true, side), "opaque block entity became piston-pushable");
+                    }
+                    require(host.getBlockState().blocksMotion(), "fluid replacement precondition unexpectedly permits this crate");
+                    require(!host.getBlockState().is(BlockTags.ENDERMAN_HOLDABLE), "historical crate unexpectedly enters Enderman carry set");
+                    require(!host.getBlockState().canEntityDestroy(level, pos, wither)
+                        && !host.getBlockState().canEntityDestroy(level, pos, dragon), "opaque crate permits boss destruction");
+                    level.setBlockAndUpdate(floor, Blocks.NETHERRACK.defaultBlockState());
+                    level.setBlockAndUpdate(fire, Blocks.FIRE.defaultBlockState());
+                    // Deterministic direct calls to the real vanilla fire engine, not claimed as scheduled execution.
+                    for (int tick = 0; tick < 64; tick++) {
+                        var state = level.getBlockState(fire); require(state.is(Blocks.FIRE), "persistent fire fixture extinguished");
+                        state.tick(level, fire, net.minecraft.util.RandomSource.create(840410L + tick));
+                        require(level.getBlockEntity(pos) == host, "vanilla fire removed opaque historical crate");
+                    }
+                    require(original.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                        "fire exposure changed the complete opaque paid record");
+                    require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(),
+                        "opaque fire exposure emitted a stale refund or inventory");
+                    host.loadAdditional(supported, level.registryAccess()); require(!host.hasUnreadableBottleCrateSnapshot(), "fire guard did not release after supported recovery");
+                    for (Direction side : Direction.values()) {
+                        int expected = identity.equals(LEAD_CRATE) ? 0 : 150;
+                        require(host.getBlockState().getFlammability(level, pos, side) == expected
+                            && host.getBlockState().getFireSpreadSpeed(level, pos, side) == expected,
+                            "normal Oak/Lead fire contract changed after recovery");
+                    }
+                    require(host.getBlockState().canEntityDestroy(level, pos, wither)
+                        && host.getBlockState().canEntityDestroy(level, pos, dragon), "boss permission remains blocked for readable crate");
+                    for (int tick = 0; tick < 64 && level.getBlockEntity(pos) == host; tick++) {
+                        level.getBlockState(fire).tick(level, fire, net.minecraft.util.RandomSource.create(840410L + tick));
+                    }
+                    require(identity.equals(LEAD_CRATE) ? level.getBlockEntity(pos) == host : level.getBlockEntity(pos) != host,
+                        "real vanilla fire did not distinguish normal flammable Oak from material Lead");
+                    level.setBlockAndUpdate(fire, Blocks.AIR.defaultBlockState()); clear(level, pos);
+                }
+            }
+            helper.succeed();
+        } finally {
+            level.setBlockAndUpdate(fire, Blocks.AIR.defaultBlockState()); clear(level, pos);
+            level.setBlockAndUpdate(floor, originalFloor); wither.discard(); dragon.discard();
+        }
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 220, batch = "b04_material_storage")
+    public static void opaqueOakRetainsPaidSnapshotAcrossActualScheduledFireTicks(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var fire = pos.east();
+        var floor = fire.below(); var originalFloor = level.getBlockState(floor);
+        require(level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOFIRETICK), "scheduled fire requires ordinary doFireTick=true");
+        clear(level, pos); var host = B04StorageInserterGameTests.place(level, pos, "gt6modern:machine/storage_item/8700229", Direction.NORTH);
+        var broken = historicalCrateSnapshot(host, level, 7); broken.getCompound("gt6modern_machine").putString("catalog_bottle_crate", "future-main");
+        host.loadAdditional(broken, level.registryAccess()); var original = broken.get("gt6modern_machine").copy();
+        level.setBlockAndUpdate(floor, Blocks.NETHERRACK.defaultBlockState()); level.setBlockAndUpdate(fire, Blocks.FIRE.defaultBlockState());
+        long firstDue = scheduledMaterialFireTick(level, fire), started = level.getGameTime();
+        require(firstDue > started && firstDue <= started + 39, "vanilla fire did not enqueue its30..39tick initial update");
+        helper.startSequence().thenIdle(120).thenExecute(() -> {
+            try {
+                // No direct fire.tick call occurs in this test. A later queued deadline proves the engine ran and re-enqueued itself.
+                require(level.getGameTime() > firstDue && scheduledMaterialFireTick(level, fire) > firstDue,
+                    "scheduled fire did not actually execute and re-enqueue");
+                require(level.getBlockEntity(pos) == host && host.hasUnreadableBottleCrateSnapshot(), "scheduled fire destroyed isolated Oak");
+                require(original.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")), "scheduled fire lost paid snapshot bytes");
+                require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "scheduled fire emitted a premature refund");
+            } finally {
+                level.setBlockAndUpdate(fire, Blocks.AIR.defaultBlockState()); clear(level, pos); level.setBlockAndUpdate(floor, originalFloor);
+            }
+        }).thenSucceed();
+    }
+
+    private static long scheduledMaterialFireTick(ServerLevel level, BlockPos pos) {
+        var ticks = level.getChunkAt(pos).getBlockTicks();
+        require(ticks instanceof net.minecraft.world.ticks.LevelChunkTicks<?>, "fire chunk has no inspectable ordinary tick queue");
+        return ((net.minecraft.world.ticks.LevelChunkTicks<?>) ticks).getAll()
+            .filter(tick -> tick.pos().equals(pos) && tick.type() == Blocks.FIRE)
+            .mapToLong(net.minecraft.world.ticks.ScheduledTick::triggerTick).min().orElse(-1);
+    }
+
 }

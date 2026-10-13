@@ -576,6 +576,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getFlammability(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return 0;
         return MaterialStorageVariant.forEntry(entry).isPresent() ? 0
             : CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFlammability(state, level, pos, direction);
     }
@@ -583,8 +585,18 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getFireSpreadSpeed(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return 0;
         return MaterialStorageVariant.forEntry(entry).isPresent() ? 0
             : CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFireSpreadSpeed(state, level, pos, direction);
+    }
+
+    @Override
+    public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return false;
+        return super.canEntityDestroy(state, level, pos, entity);
     }
 
     @Override
