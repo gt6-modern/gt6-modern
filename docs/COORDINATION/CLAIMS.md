@@ -5396,3 +5396,11 @@ Within the existing B04 owner, reserve seven new files below for a separate isol
 - `neoforge/src/test/java/org/gt6modern/neoforge/data/RetrieverCoverCraftingRecipeProviderTest.java`
 - `neoforge/src/test/resources/org/gt6modern/neoforge/data/retriever-cover-recipe-source.tsv`
 - `docs/reports/B04-RETRIEVER-COVER-SOURCE-PREP-2026-10-13.md`
+
+
+### Robot Arm real sneaking-tool dispatch repair (2026-10-13 20:09 UTC+8)
+
+Native attempt at9d6b79fd stopped after27 results (6 PASS/21 FAIL), with a subsequent malformed empty-cover fixture load terminating the server and six cases NOT_RUN; keep the actual result manifest, crash and world. Independent source review confirms ServerPlayerGameMode secondary-use bypasses block dispatch for sneaking screwdriver on exact Robot covers; existing MassStorage routing explains its successful branch. Reserve this one new production path:
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RobotArmToolRoutingEvents.java`
+
+Add a narrow LOWEST RightClickBlock hook only for an uncancelled event with default useBlock, sneaking screwdriver, already-loaded/current finite host and exact live Robot cover on the clicked side. Permit normal block dispatch; do not directly charge, configure, install or bypass existing tool durability, authority, distance and permission checks. Preserve explicit DENY, cancellation, other cover/tool behavior and existing routing owners. Add positive and negative real-route assertions in the already reserved Robot lifecycle test; retain genuine Bookshelf COBBLESTONE manual-input fixture, which source confirms valid, rather than masking earlier failed-sequence errors. Correct only the independently demonstrated missing-cover load fixture after confirming expected removal. No execution during source edits; preserve original failures and rerun affected/full Robot native suite with exact head evidence.
