@@ -174,7 +174,7 @@ class CatalogBookshelfRuntimeTest {
     @Test void visualProjectionIsBoundedForTwentyEightLargeWrittenBooks() throws Exception {
         var server = runtime();
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        var page = net.minecraft.server.network.Filterable.passThrough(Component.literal("book text ".repeat(512)));
+        var page = net.minecraft.server.network.Filterable.<net.minecraft.network.chat.Component>passThrough(Component.literal("book text ".repeat(512)));
         book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
             net.minecraft.server.network.Filterable.passThrough("Large valid book"), "Author", 0,
             java.util.Collections.nCopies(16, page), true));

@@ -326,7 +326,7 @@ public final class B04BookshelfGameTests {
         MachineBlockEntity host = place(level, pos, BookshelfVariant.OAK, Direction.NORTH);
         try {
             ItemStack book = B04BookshelfLifecycleGameTests.writtenBook("large-tracking");
-            var page = net.minecraft.server.network.Filterable.passThrough(net.minecraft.network.chat.Component.literal("book text ".repeat(512)));
+            var page = net.minecraft.server.network.Filterable.<net.minecraft.network.chat.Component>passThrough(net.minecraft.network.chat.Component.literal("book text ".repeat(512)));
             book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
                 net.minecraft.server.network.Filterable.passThrough("Large valid book"), "Author", 0,
                 java.util.Collections.nCopies(16, page), true));
