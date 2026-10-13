@@ -222,6 +222,29 @@ class CatalogKeyLockedSafeRuntimeTest {
         assertFalse(again.hasUnreadableWorldState()); assertEquals(validUnbound, again.saveWorldState(REGISTRIES));
     }
 
+    @Test void absentLegacyPayloadExplicitlyReplacesFreshLiveAndOpaqueRuntimeState() {
+        for (int previous = 0; previous < 3; previous++) {
+            var live = runtime();
+            if (previous != 0) {
+                live.setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var valid = live.save(REGISTRIES); valid.putLong("key_id", Long.MIN_VALUE); valid.putBoolean("opened", true);
+                live.restoreWorldState(valid, REGISTRIES);
+                if (previous == 2) live.restoreWorldState(StringTag.valueOf("opaque main state"), REGISTRIES);
+            }
+            live.restoreWorldState(null, REGISTRIES);
+            assertEquals(0, live.keyId()); assertFalse(live.opened()); assertTrue(live.isEmpty());
+            assertFalse(live.hasUnreadableWorldState());
+            assertEquals(runtime().save(REGISTRIES), live.saveWorldState(REGISTRIES));
+            // An existing typed record is not the absence case, even with missing required fields.
+            for (String required : new String[] {"schema_version", "size", "key_id", "opened", "Items"}) {
+                var malformed = live.save(REGISTRIES); malformed.remove(required);
+                live.restoreWorldState(malformed, REGISTRIES);
+                assertTrue(live.hasUnreadableWorldState()); assertEquals(malformed, live.saveWorldState(REGISTRIES));
+                live.restoreWorldState(null, REGISTRIES);
+            }
+        }
+    }
+
     private static void assertRejectedAtomically(Consumer<CompoundTag> corruption) {
         AtomicInteger dirty = new AtomicInteger();
         var live = new CatalogKeyLockedSafeRuntime(dirty::incrementAndGet, player -> true);

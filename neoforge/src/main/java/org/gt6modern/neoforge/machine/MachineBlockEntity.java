@@ -84,8 +84,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final CatalogLockerRuntime locker;
     private final CatalogMechanicalSafeRuntime mechanicalSafe;
     private final CatalogKeyLockedSafeRuntime keyLockedSafe;
-    /** Matching keyed saves with an unsupported outer schema remain opaque, never fresh hosts. */
-    private CompoundTag keyLockedSafeUnreadableEnvelope;
+    /** Present unreadable keyed envelopes retain their original tag, never become fresh hosts. */
+    private Tag keyLockedSafeUnreadableEnvelope;
     private final CatalogBookshelfRuntime bookshelf;
     private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
@@ -2516,6 +2516,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
+        // A missing root can be a partial update and retains the historical no-op contract.
+        // Present unreadable data is different: never apply it, but retain its exact type and bytes.
+        Tag rawMachine = tag.get(MACHINE_DATA);
+        if (keyLockedSafe != null && rawMachine != null
+                && (!(rawMachine instanceof CompoundTag candidate)
+                    || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !candidate.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !candidate.contains(SCHEMA, Tag.TAG_INT)
+                    || candidate.getInt(SCHEMA) != 1 && candidate.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)) {
+            keyLockedSafeUnreadableEnvelope = rawMachine.copy();
+            LOGGER.warn("Preserving unreadable Key Locked Safe envelope for {} at {}; access and removal blocked.",
+                entry.id(), getBlockPos());
+            return;
+        }
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = tag.getCompound(MACHINE_DATA);
         if (survivalSteam != null) {
@@ -2538,16 +2552,6 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         int schemaVersion = machine.getInt(SCHEMA);
-        if (keyLockedSafe != null && machine.contains("key_locked_safe")
-                && machine.contains(MACHINE_ID, Tag.TAG_STRING)
-                && machine.getString(MACHINE_ID).equals(entry.id().toString())
-                && (!machine.contains(SCHEMA, Tag.TAG_INT)
-                    || schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION)) {
-            keyLockedSafeUnreadableEnvelope = machine.copy();
-            LOGGER.warn("Preserving unsupported Key Locked Safe envelope for {} at {}; access and removal blocked.",
-                entry.id(), getBlockPos());
-            return;
-        }
         if (schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION) {
             LOGGER.warn(
                 "Skipping machine {} save data: unsupported schema version {} (expected {})",
@@ -2572,7 +2576,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             // The supported envelope is now understood; a bad inner state stays independently opaque.
             keyLockedSafeUnreadableEnvelope = null;
             readKeyLockedSafePendingCovers(machine);
-            readCovers(machine);
+            if (!machine.contains("covers")) {
+                // No covers is how a complete empty layout is saved; do not replay cached covers.
+                commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
+            } else {
+                readCovers(machine);
+            }
             return;
         }
         if (mechanicalSafe != null) {

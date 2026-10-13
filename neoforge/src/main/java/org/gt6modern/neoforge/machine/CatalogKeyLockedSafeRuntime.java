@@ -132,7 +132,15 @@ public final class CatalogKeyLockedSafeRuntime implements Container {
 
     /** A corrupt saved lock/slot payload survives resave without becoming accessible. */
     public void restoreWorldState(Tag saved, HolderLookup.Provider registries) {
-        if (saved == null) return;
+        if (saved == null) {
+            // A validated legacy generic-shell envelope explicitly has no safe state.
+            // Loading into an existing host must replace its state, not retain old contents.
+            stacks.replaceAll(stack -> ItemStack.EMPTY);
+            lock.load(0, false);
+            unreadableWorldState = null;
+            setChanged();
+            return;
+        }
         try {
             if (!(saved instanceof CompoundTag compound)) throw new IllegalArgumentException("Invalid safe state");
             load(compound, registries);

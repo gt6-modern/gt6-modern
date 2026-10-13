@@ -610,6 +610,131 @@ class MachineBlockEntityTest {
         var twice = new CompoundTag(); restored.saveAdditional(twice, registries()); assertEquals(result, twice);
     }
 
+    @Test
+    void keyedEnvelopeMatrixSeparatesAbsenceSupportedStateAndOpaqueDataOnFreshAndReusedHosts() {
+        for (int schema : new int[] {1, 2, 99, -1, -2}) {
+            for (int identity = 0; identity < 4; identity++) for (int payload = 0; payload < 5; payload++) {
+                for (boolean reused : new boolean[] {false, true}) {
+                    var host = keyedSafe(net.minecraft.core.Direction.NORTH);
+                    if (reused) seedKeyedHost(host);
+                    var beforeMain = host.keyLockedSafe().save(registries());
+                    var beforeCovers = host.attachments().savePersistent();
+                    var machine = new CompoundTag();
+                    if (schema == -2) machine.putString("schema_version", "unknown");
+                    else if (schema != -1) machine.putInt("schema_version", schema);
+                    if (identity == 0) machine.putString("machine_id", host.entry().id().toString());
+                    else if (identity == 2) machine.putInt("machine_id", 3000180);
+                    else if (identity == 3) machine.putString("machine_id", "gt6modern:machine/storage_item/3001");
+                    var main = keyedSafe(net.minecraft.core.Direction.NORTH).keyLockedSafe().save(registries());
+                    main.putLong("key_id", Long.MIN_VALUE); main.putBoolean("opened", true);
+                    if (payload == 1) machine.put("key_locked_safe", main);
+                    else if (payload == 2) { main.remove("Items"); machine.put("key_locked_safe", main); }
+                    else if (payload == 3) machine.putString("key_locked_safe", "opaque lock and inventory");
+                    else if (payload == 4) machine.put("future_renamed_safe", main);
+                    machine.putString("unknown_paid_metadata", "preserve with unreadable outer data");
+                    var input = new CompoundTag(); input.put("gt6modern_machine", machine.copy());
+                    host.loadAdditional(input, registries());
+                    var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                    boolean opaqueOuter = identity != 0 || schema != 1 && schema != 2;
+                    String where = schema + "/" + identity + "/" + payload + "/" + reused;
+                    if (opaqueOuter) {
+                        assertTrue(host.hasUnreadableKeyLockedSafeState(), where);
+                        assertEquals(machine, saved.get("gt6modern_machine"), where);
+                        assertEquals(beforeMain, host.keyLockedSafe().save(registries()), "applied invalid main: " + where);
+                        assertEquals(beforeCovers, host.attachments().savePersistent(), "applied invalid covers: " + where);
+                        var fresh = keyedSafe(net.minecraft.core.Direction.NORTH); fresh.loadAdditional(saved, registries());
+                        var twice = new CompoundTag(); fresh.saveAdditional(twice, registries());
+                        assertEquals(machine, twice.get("gt6modern_machine"), where);
+                    } else {
+                        boolean opaqueMain = payload == 2 || payload == 3;
+                        assertEquals(opaqueMain, host.hasUnreadableKeyLockedSafeState(), where);
+                        if (opaqueMain) {
+                            assertEquals(machine.get("key_locked_safe"), saved.getCompound("gt6modern_machine").get("key_locked_safe"), where);
+                            assertEquals(beforeMain, host.keyLockedSafe().save(registries()), where);
+                        } else {
+                            assertEquals(payload == 1 ? Long.MIN_VALUE : 0, host.keyLockedSafe().keyId(), where);
+                            assertEquals(payload == 1, host.keyLockedSafe().opened(), where);
+                            assertTrue(host.keyLockedSafe().isEmpty(), where);
+                        }
+                        assertFalse(host.hasCovers(), where);
+                        assertFalse(host.hasUnrecoverableKeyLockedSafeCovers(), where);
+                        assertFalse(saved.getCompound("gt6modern_machine").contains("key_locked_safe_displaced_covers"), where);
+                        assertFalse(saved.getCompound("gt6modern_machine").contains("key_locked_safe_quarantined_covers"), where);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    void keyedMissingRootIsNoOpButPresentNonCompoundRootIsPreservedAndIsolated() {
+        for (boolean reused : new boolean[] {false, true}) {
+            var host = keyedSafe(net.minecraft.core.Direction.NORTH);
+            if (reused) seedKeyedHost(host);
+            var before = new CompoundTag(); host.saveAdditional(before, registries());
+            host.loadAdditional(new CompoundTag(), registries());
+            var after = new CompoundTag(); host.saveAdditional(after, registries());
+            assertEquals(before, after, "an absent root may be a partial update, not an empty world save");
+            for (net.minecraft.nbt.Tag raw : List.of(net.minecraft.nbt.StringTag.valueOf("future root"),
+                    net.minecraft.nbt.IntTag.valueOf(99), new net.minecraft.nbt.ListTag())) {
+                var input = new CompoundTag(); input.put("gt6modern_machine", raw.copy());
+                var mainBefore = host.keyLockedSafe().save(registries()); var coversBefore = host.attachments().savePersistent();
+                host.loadAdditional(input, registries());
+                assertTrue(host.hasUnreadableKeyLockedSafeState());
+                assertEquals(mainBefore, host.keyLockedSafe().save(registries()));
+                assertEquals(coversBefore, host.attachments().savePersistent());
+                var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                assertEquals(raw, saved.get("gt6modern_machine"));
+                host.loadAdditional(new CompoundTag(), registries());
+                var partial = new CompoundTag(); host.saveAdditional(partial, registries()); assertEquals(saved, partial);
+                var fresh = keyedSafe(net.minecraft.core.Direction.NORTH); fresh.loadAdditional(saved, registries());
+                var twice = new CompoundTag(); fresh.saveAdditional(twice, registries()); assertEquals(saved, twice);
+                host.loadAdditional(before, registries());
+                var recovered = new CompoundTag(); host.saveAdditional(recovered, registries()); assertEquals(before, recovered);
+            }
+        }
+    }
+
+    @Test
+    void keyedSupportedGenericReloadClearsAllCachedStateWithoutReplayingPaidCovers() {
+        for (int schema : new int[] {1, 2}) for (int prior = 0; prior < 4; prior++) {
+            var host = keyedSafe(net.minecraft.core.Direction.NORTH); seedKeyedHost(host);
+            var seeded = new CompoundTag(); host.saveAdditional(seeded, registries());
+            if (prior == 1) seeded.getCompound("gt6modern_machine").putString("key_locked_safe", "opaque main");
+            else if (prior == 2) seeded.getCompound("gt6modern_machine").putInt("schema_version", 99);
+            else if (prior == 3) {
+                var machine = seeded.getCompound("gt6modern_machine");
+                machine.putString("key_locked_safe_displaced_covers", "first opaque");
+                machine.put("covers", oneSafeCover()); // Two opaque slots plus a third live front.
+            }
+            host.loadAdditional(seeded, registries());
+            var generic = new CompoundTag(); var machine = new CompoundTag();
+            machine.putInt("schema_version", schema); machine.putString("machine_id", host.entry().id().toString());
+            generic.put("gt6modern_machine", machine); host.loadAdditional(generic, registries());
+            assertEquals(0, host.keyLockedSafe().keyId()); assertFalse(host.keyLockedSafe().opened()); assertTrue(host.keyLockedSafe().isEmpty());
+            assertFalse(host.hasUnreadableKeyLockedSafeState()); assertFalse(host.hasUnrecoverableKeyLockedSafeCovers());
+            assertFalse(host.hasCovers());
+            var expected = new CompoundTag(); keyedSafe(net.minecraft.core.Direction.NORTH).saveAdditional(expected, registries());
+            var saved = new CompoundTag(); host.saveAdditional(saved, registries()); assertEquals(expected, saved);
+            host.loadAdditional(saved, registries());
+            var twice = new CompoundTag(); host.saveAdditional(twice, registries()); assertEquals(saved, twice);
+        }
+    }
+
+    private static void seedKeyedHost(MachineBlockEntity host) {
+        host.keyLockedSafe().setItem(14, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.EMERALD, 9));
+        var saved = new CompoundTag(); host.saveAdditional(saved, registries()); var machine = saved.getCompound("gt6modern_machine");
+        machine.getCompound("key_locked_safe").putLong("key_id", -4242L);
+        machine.getCompound("key_locked_safe").putBoolean("opened", true);
+        machine.put("key_locked_safe_displaced_covers", oneSafeCover());
+        machine.putString("key_locked_safe_quarantined_covers", "previous opaque paid record");
+        var legal = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+        legal.install(org.gt6modern.core.attachment.AttachmentSide.SOUTH,
+            org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment());
+        machine.put("covers", legal.savePersistent()); host.loadAdditional(saved, registries());
+    }
+
     private static MachineBlockEntity keyedSafe(net.minecraft.core.Direction front) {
         var block = (KeyLockedSafeBlock) org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks()
             .get(net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/storage_item/3000180")).get();
