@@ -119,4 +119,13 @@ class CatalogBottleCrateRuntimeTest {
         assertThrows(IllegalArgumentException.class, () -> original.setItem(1, new ItemStack(Items.DIAMOND)));
         assertThrows(IllegalArgumentException.class, () -> original.setItem(1, new ItemStack(Items.POTION, 2)));
     }
+    @Test void materialCratesJoinTheExistingNineCellRuntimeOnly() {
+        int accepted = 0;
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            assertEquals(!variant.bookshelf(), CatalogBottleCrateRuntime.handles(variant.entry()));
+            if (!variant.bookshelf()) accepted++;
+        }
+        assertEquals(60, accepted);
+    }
+
 }

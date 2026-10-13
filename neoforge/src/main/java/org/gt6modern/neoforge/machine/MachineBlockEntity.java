@@ -289,7 +289,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.locker = CatalogLockerRuntime.handles(entry)
             ? new CatalogLockerRuntime(this::setChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
         this.bookshelf = CatalogBookshelfRuntime.handles(entry)
-            ? new CatalogBookshelfRuntime(this::bookshelfChanged, this::bookshelfSignalChanged,
+            ? new CatalogBookshelfRuntime(org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry)
+                .map(org.gt6modern.core.machine.MaterialStorageVariant::magical).orElse(false),
+                this::bookshelfChanged, this::bookshelfSignalChanged,
                 this::storageAutomationAllowed, this::bookshelfCanInsert, this::bookshelfCanExtract) : null;
         var hopperProfile = org.gt6modern.core.machine.storage.HopperProfile.forEntry(entry).orElse(null);
         this.hopper = hopperProfile == null ? null
@@ -1802,7 +1804,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             enderGarbageBin.tick(observedServerTicks);
             return;
         }
-        if (bottleCrate != null) return; // Historical Oak covers are retained only for recovery.
+        if (bottleCrate != null) return; // Historical Oak/Lead covers are retained only for recovery.
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
@@ -2721,7 +2723,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             }
             // Only the old Oak identity existed as a cover-capable generic shell. Paid covers
             // survive migration/resave and drop once on removal, but never operate this crate.
-            if (entry.legacyId() == 8700) readCovers(machine);
+            if (entry.id().toString().equals("gt6modern:machine/storage_item/8700229")
+                    || entry.id().toString().equals("gt6modern:machine/storage_item/8600189")) readCovers(machine);
             return;
         }
 

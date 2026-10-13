@@ -1,0 +1,41 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:octine"
+        },
+        "items": "gt6modern:form_casing_small"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:octine"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CdC",
+    "TCT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/8645"
+  },
+  "source": {
+    "legacyLines": "144",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L144#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

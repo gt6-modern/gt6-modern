@@ -87,4 +87,19 @@ class BottleCratePortableTest {
         assertEquals(8, view.insertItem(0, new ItemStack(Items.GLASS_BOTTLE, 8), false).getCount());
         assertThrows(IllegalStateException.class, () -> runtime.load(before, REGISTRIES));
     }
+    @Test void eachMaterialCarrierRetainsIdentityAndRejectsAnotherMaterialPayload() {
+        var variants = org.gt6modern.core.machine.MaterialStorageVariant.all().stream().filter(v -> !v.bookshelf()).toList();
+        var runtime = runtime(); runtime.setItem(8, new ItemStack(Items.GLASS_BOTTLE, 37));
+        for (var variant : variants) {
+            var entry = variant.entry();
+            var carrier = BottleCratePortable.decorateDrops(List.of(new ItemStack(Items.CHEST)), Items.CHEST, entry, runtime.save(REGISTRIES)).getFirst();
+            var state = BottleCratePortable.read(carrier, Items.CHEST, entry, REGISTRIES).orElseThrow();
+            assertEquals(runtime.save(REGISTRIES), state);
+            var other = variants.stream().filter(v -> !v.entry().id().equals(entry.id())).findFirst().orElseThrow().entry();
+            assertThrows(IllegalArgumentException.class, () -> BottleCratePortable.read(carrier, Items.CHEST, other, REGISTRIES));
+            assertEquals(1, carrier.getMaxStackSize());
+            assertTrue(BottleCratePortable.decorateDrops(List.of(), Items.CHEST, entry, state).isEmpty());
+        }
+    }
+
 }

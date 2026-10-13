@@ -74,7 +74,8 @@ public final class CatalogBottleCrateRuntime implements Container {
         this.active = Objects.requireNonNull(active, "active");
     }
 
-    public static boolean handles(MachineCatalogEntry entry) { return BottleCrateState.variant(entry).isPresent(); }
+    public static boolean handles(MachineCatalogEntry entry) { return BottleCrateState.variant(entry).isPresent()
+        || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).filter(variant -> !variant.bookshelf()).isPresent(); }
     public IItemHandler itemHandler() { return handler; }
     private boolean available() { return !removed && active.getAsBoolean(); }
 

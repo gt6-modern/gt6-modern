@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.machine;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -17,7 +18,7 @@ import org.gt6modern.core.machine.BookshelfState;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
 
-/** No GUI: front/back hit selection, authoritative item swaps and the two source tools. */
+/** No GUI: inherited wrench facing, front/back selection and authoritative book tools/swaps. */
 final class BookshelfInteractions {
     private BookshelfInteractions() {}
 
@@ -53,8 +54,25 @@ final class BookshelfInteractions {
         if (!(level.getBlockEntity(pos) instanceof MachineBlockEntity host) || host.bookshelf() == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (player.getItemInHand(hand) != held) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        // MultiTileEntityBookShelf delegates tools to FacingSingle before selecting a book slot.
+        if (ToolItemStateAdapter.supportsAction(held, "wrench")) {
+            Direction target = SensorPanelInteractions.wrenchTarget(hit.getDirection(),
+                hit.getLocation().x - pos.getX(), hit.getLocation().y - pos.getY(), hit.getLocation().z - pos.getZ());
+            if (target == null || target.getAxis().isVertical()) return ItemInteractionResult.FAIL;
+            if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+            if (!host.canUseStorage(player) || !player.mayUseItemAt(pos, hit.getDirection(), held)) return ItemInteractionResult.FAIL;
+            var prepared = ToolItemStateAdapter.prepareUse(held, "wrench", 10000L, level.random);
+            if (prepared.isEmpty()) return ItemInteractionResult.FAIL;
+            // Source tool rotation retains installed covers on their world sides. It also pays
+            // the full facing work when the selected valid direction equals the current one.
+            level.setBlock(pos, host.getBlockState().setValue(HorizontalDirectionalBlock.FACING, target), 3);
+            ToolItemStateAdapter.write(held, prepared.get());
+            broadcast(player);
+            return ItemInteractionResult.SUCCESS;
+        }
         int slot = slot(state, pos, hit);
-        if (slot < 0 || player.getItemInHand(hand) != held) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (slot < 0) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!host.canUseStorage(player)) return ItemInteractionResult.FAIL;
         CatalogBookshelfRuntime shelf = host.bookshelf();

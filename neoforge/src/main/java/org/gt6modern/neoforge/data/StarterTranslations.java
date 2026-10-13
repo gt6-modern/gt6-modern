@@ -196,7 +196,7 @@ public final class StarterTranslations {
         translations.put("tooltip.gt6modern.bookshelf.no_gui", locale.equals(ZH_CN)
             ? "28个单件储物格；点击书架前后两面存取" : "28 single-item slots; click either shelf face");
         translations.put("tooltip.gt6modern.bookshelf.tools", locale.equals(ZH_CN)
-            ? "钳子可取出物品；放大镜可查看物品" : "Pincers retrieve items; magnifying glass inspects them");
+            ? "扳手可调整朝向；钳子可取出物品；放大镜可查看物品" : "Wrench sets facing; pincers retrieve items; magnifying glass inspects them");
         translations.put("tooltip.gt6modern.filter.magnifying_glass", locale.equals(ZH_CN)
             ? "放大镜：查看模式与朝向" : "Magnifying glass: report mode and facings");
         translations.put("message.gt6modern.filter.cleared", locale.equals(ZH_CN)
@@ -1208,13 +1208,11 @@ public final class StarterTranslations {
         "machine/storage_item/500178",
         "machine/storage_item/4000185",
         "machine/storage_item/6000186",
-        "machine/storage_item/7100188",
         "machine/storage_item/7300183",
         "machine/storage_item/7500184",
         "machine/storage_item/8000190",
         "machine/storage_item/8200191",
         "machine/placeable/8400192",
-        "machine/storage_item/8600189",
         "machine/tool_machine/5000181",
         "machine/tool_machine/5500182"
     );
@@ -1616,6 +1614,8 @@ public final class StarterTranslations {
      * voltage tokens splice between them. Every piece is fail-closed in datagen.
      */
     private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
+        Map.entry("Bookshelf (", "书架（"),
+        Map.entry("Bottlecrate (", "瓶架（"),
         // B04 Loader_MultiTileEntities L134: source Mechanical + material + Safe.
         Map.entry("Mechanical ", "机械"),
         Map.entry("Key Locked ", "钥匙锁"),

@@ -37,7 +37,8 @@ public final class Gt6Client {
         CellModels::install,
         ToolMoldModels::install,
         ToolJuicerModels::install,
-        FilterModels::install);
+        FilterModels::install,
+        MaterialBookshelfModels::install);
 
     public static void bootstrap(IEventBus modEventBus) {
         TreePlantColors.bootstrap(modEventBus);
@@ -65,6 +66,7 @@ public final class Gt6Client {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
+                    || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
@@ -89,6 +91,7 @@ public final class Gt6Client {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
+                    || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()

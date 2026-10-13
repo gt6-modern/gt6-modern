@@ -143,7 +143,7 @@ class MachineBlockEntityTest {
     void machineCatalogHasAllTwentySixFamilies() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
-        assertEquals(1_518, catalog.size());
+        assertEquals(1_636, catalog.size());
     }
 
     @Test
@@ -202,7 +202,7 @@ class MachineBlockEntityTest {
         long solarEntries = catalog.entries().stream()
             .filter(MachineBlockEntity::isElectricSolarPanel).count();
         assertEquals(2, solarEntries);
-        assertEquals(1_518, catalog.size());
+        assertEquals(1_636, catalog.size());
         for (MachineCatalogEntry entry : catalog.entries()) {
             assertEquals(entry.legacyId() == 10050 || entry.legacyId() == 10051,
                 MachineBlockEntity.isElectricSolarPanel(entry), entry.id().toString());
@@ -845,4 +845,29 @@ class MachineBlockEntityTest {
 
     private static final EnergyTypeId HU = EnergyTypeId.gt6Modern("hu");
     private static final EnergyTypeId KU = EnergyTypeId.gt6Modern("ku");
+    @Test void materialStorageConstructsExistingRuntimesAndKeepsLegacyCoversPrivateOnCrates() {
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            var host = entity(variant.entry());
+            if (variant.bookshelf()) { assertNotNull(host.bookshelf()); assertNull(host.bottleCrate()); assertEquals(variant.magical() ? 1F : 0F, host.bookshelf().enchantPowerBonus()); }
+            else { assertNotNull(host.bottleCrate()); assertNull(host.bookshelf()); }
+        }
+        for (int legacyId : new int[]{7100, 8600}) {
+            var entry = MachineCatalog.loadDefault().getByLegacyId(legacyId).getFirst();
+            var host = entity(entry);
+            var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+            var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+            covers.install(org.gt6modern.core.attachment.AttachmentSide.UP,
+                org.gt6modern.neoforge.attachment.Gt6Attachments.REDSTONE_EMITTER.defaultAttachment());
+            saved.getCompound("gt6modern_machine").put("covers", covers.savePersistent());
+            host.loadAdditional(saved, registries());
+            if (legacyId == 8600) assertFalse(host.hasCovers()); else assertTrue(host.hasCovers());
+            var restored = new CompoundTag(); host.saveAdditional(restored, registries());
+            assertEquals(covers.savePersistent(), restored.getCompound("gt6modern_machine").getCompound("covers"));
+            var reload = entity(entry); reload.loadAdditional(restored, registries());
+            var again = new CompoundTag(); reload.saveAdditional(again, registries());
+            assertEquals(restored.getCompound("gt6modern_machine").get("covers"), again.getCompound("gt6modern_machine").get("covers"));
+        }
+    }
+
 }
