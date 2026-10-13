@@ -63,6 +63,10 @@ public final class SideAttachmentInteractions {
         if (!(blockEntity instanceof SideAttachmentHost host)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (!level.isClientSide && blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity safeHost
+                && safeHost.mechanicalSafe() != null && !safeHost.mechanicalSafe().allowInteraction(player)) {
+            return ItemInteractionResult.FAIL;
+        }
         Direction direction = hit.getDirection();
         AttachmentSide side = AttachmentDirections.attachmentSide(direction);
         SideAttachmentComponent component = host.attachments();
@@ -518,6 +522,10 @@ public final class SideAttachmentInteractions {
         if (host == null) {
             return InteractionResult.PASS;
         }
+        if (!level.isClientSide && host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity safeHost
+                && safeHost.mechanicalSafe() != null && !safeHost.mechanicalSafe().allowInteraction(player)) {
+            return InteractionResult.FAIL;
+        }
         Direction direction = hit.getDirection();
         AttachmentSide side = AttachmentDirections.attachmentSide(direction);
         SideAttachmentComponent component = host.attachments();
@@ -758,7 +766,7 @@ public final class SideAttachmentInteractions {
         throw new IllegalArgumentException("Not a resource filter: " + id);
     }
 
-    private static ItemStack returnedCover(SideAttachment installed) {
+    public static ItemStack returnedCover(SideAttachment installed) {
         if (Gt6Attachments.CATALOG.get(installed.id())
                 .filter(definition -> "CoverSelectorTag".equals(definition.legacyClass()))
                 .isPresent()) {

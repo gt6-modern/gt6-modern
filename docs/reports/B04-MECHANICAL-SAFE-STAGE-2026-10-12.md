@@ -1,0 +1,74 @@
+# B04 Mechanical Safe family stage — candidate 2026-10-12
+
+## Task
+B04 — Complete60-material Mechanical Safe family, mapped storage/inventory scope. KeyLocked Safe remains separate. This functional stage does not close B04.
+
+## Changed
+- Exactly60 registered source-material identities, including compatibility Lead representative2000179 and59 new IDs2001–2059.
+- Shared fifteen-slot gameplay core/runtime, world-only owner UUID, source first interaction and sneak placement semantics, no automation handler.
+- Dedicated six-facing shell for only this family; real server menu and native nonowner removal gate, source cover/front rules, wrench quality/wear and inventory-first shell harvest.
+- Source PGP/GOS/PGP crafting for all60 existing materials/forms, including both ANY.W members; source15-slot GUI, material-tinted six-texture model and canonical translations.
+- Unit and native tests for acquisition, owner/menu authority, component persistence, old64-stack compatibility, explosion scattering, genuine chunk reload and opt-in three-process restart.
+
+## Legacy references
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`:
+- `src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java`: L102 aMachine wrench; L134 Mechanical Safe template; L186–245 all60 metalset calls.
+- `gregtech/tileentity/inventories/MultiTileEntitySafeMechanical.java`: world owner UUID, first allowInteraction and sneak placement.
+- `gregapi/tileentity/inventories/MultiTileEntitySafe.java`:15 slots, GUI/front, no sided access, explosion override.
+- `gregapi/tileentity/base/TileEntityBase05Inventories`, `TileEntityBase09FacingSingle`, covered interaction superclass; `gregapi/block/multitileentity/MultiTileEntityBlock`: complete explosion/removal call chain.
+- `gregapi/gui/ContainerCommon.java`: fifteen-slot source geometry.
+- `gregtech/items/tools/machine/GT_Tool_Wrench`, MonkeyWrench and electric variants; `gregapi/item/multiitem/MultiItemTool`; `gregapi/GT_API_Proxy`: quality, wear, collection semantics.
+- `gregapi/data/ANY.java`: W includes ordinary and sintered tungsten.
+
+## Behavior preserved
+15 ordinary inventory slots; all source material identities and component inputs; normal unowned/sneak-owned placement; persistent exact UUID owner without offline expiry; first real side/tool/mining interaction claims; front-only GUI in all six directions; no item/fluid automation; wrench/monkey harvest roles and source wear; loose contents once on break/explosion; empty independent shell.
+
+The explosion override is not a content-destruction contract. It calls setToAir and therefore breakBlock scatter, bypassing the generic inventory's randomized trash step. Test expectations follow the full call chain.
+
+## Intentional differences
+- Keep the already-shipped representative's maximum item stack64 to preserve valid modern saved stacks. New materials use source16; every placed safe still has15×min(64,itemLimit).
+- New world NBT is versioned modern state, not promised legacy1.7 raw-NBT compatibility. Invalid owner-bearing payloads remain unavailable and preserve original data on resave.
+- Exact material-dependent continuous mining speed remains at the existing modern integration: B02 has no mToolSpeed profile interface. Source tool identity/quality/payment/drop rules are implemented; timing parity is not claimed.
+- Native server owner removal gate also applies in creative; no admin bypass is added.
+
+## Validation
+The initial standalone candidate passed official catalog generation and production/test compilation (BUILD SUCCESSFUL,1m31,15executed), producing1454 definitions with60 distinct Safe materials. An earlier invalid Gradle project path failed before task execution and was corrected. The integrated results below supersede that standalone count.
+
+Integrated with exact Bookshelf/BottleCrate production commit0c0cd6b0 in a separate worktree; later documentation-only acceptance commits through255187d7 are preserved. Independent integration review confirmed all1400 baseline IDs survive, only the Lead representative changes its intended material/hardness/resistance, and47 prior family-specific source/resource files remain byte-identical.
+
+- Official catalog generate+verify passed:1459definitions,60safe materials, digest648ce5d8de875b4ab86af6556ceca769dc1141b25c7f253d498604f892fa1103. The initial static merge was not used as generation evidence.
+- Official runData passed after adding the two missing strict Chinese literal pieces. A second complete run wrote0 files; all47,858 resource payload hashes were identical. Exactly60 component-backed safe recipes and60 concrete bilingual material names are generated.
+- Official ReviewedContent generate+verify passed, digest707b7858176733bf8fd470b1bedf1dd1f7aa5ac622fbbdd920dd2d7c220028c2. Official visual manifest/check:9245blocks,10families,0skipped.
+- Focused core10 passed. Platform61 passed in r2; after restoring dormant LootCrate32110 as the exact generic negative and adding a separate Safe assertion, all17 cases of the affected class passed. Migration8 unchanged cases passed and the2 identity cases passed after updating the precise expansion exclusion set.1387 unrelated baseline rows remain byte-identical. These are combined focused results, not a fresh full-suite pass.
+- Unchanged locale/UI gates passed:3locale catalogs/30,641translations and7reviewed screens. Earlier failure logs remain recorded:missing Chinese pieces, obsolete generic-Safe assertion, and stale two-wood-only byte-preservation lock.
+
+Read-only independent static review checked production source/API contracts against pinned source and cached NeoForge21.1.230 source. It identified missing wrench shell auto-collection; the candidate now implements the narrow inventory-first playerDestroy path. Source tooling verifies harvest eligibility is determined before removal/payment.
+
+`git -c core.whitespace=cr-at-eol diff --check`: passed before initial freeze. All edited/new implementation paths are checked against the approved354-path list. Asset hashes/dimensions and source/nonlogo provenance verified; legacy private checkout HEAD/tree verified clean.
+
+Native actors are ordinary in-process ServerPlayer packet listeners. They are not independent TCP clients, login/logout sessions, or proof of concurrent-client networking.
+
+### Targeted native and restart acceptance
+- Ten exact official native-command targets passed on commit `121f923bac914f7cc89e645a4eba23a6bfbb03f6`, tree `e4502d6a303c310e85291aeecdfd7a7f72ee89af`. The server stopped normally with exit0; source remained unchanged. This is targeted development evidence, not a default full-native gate.
+- Real survival CraftingMenu acquisition/place/open covered all60 materials. The other cases prove all15 component slots, all6 faces and unsided automation refusal, first-side claim and front-only menu, cover prohibition/rotation, wrench quality and physical fees, native nonowner destruction denial, one-shell collection, old64-stack saves, actual explosion scatter and physical chunk eviction/reload.
+- Three distinct server processes passed prepare, restored offline-owner harvest, and second-restart duplicate prevention on the same exact source. Each process completed normal save/stop/exit0. Six material hosts retained their six directions and exact owner UUID; the restored stranger could not remove them. Owner harvest recovered each of6 empty shell identities,21 diamonds and6 individually authored book identities exactly once. The third process verified no remaining hosts, late entities, duplicate drops or owner-bearing items.
+- Receipt/log evidence is retained as `safe-native-r1/targeted-result.json`, `restart-r1/receipt.json` and the associated native/phase logs. A normal exit alone is not a test pass.
+
+The dependency's separately captured default suite used Bookshelf/BottleCrate source72903920/treeaa642414, before Safe:1046 actual results,1040 PASS and6 required environment/restart prerequisite failures (VALID FAIL), including all24 new wood-family cases PASS. Its external report is `b04-combined-formal-native-20261012/REPORT.md`; it is not all-green evidence for this later candidate. The Safe default full-native suite was not rerun.
+
+Complete unfiltered `test build` passed on `095d52f30c32feae50f102d9c44db7bf9da0722e`, tree `76d60968e53db9c36c87eb15de5c547564ed3905`, with source unchanged and normal exit0. The effective4410 tests contain4407 fresh cases (core2046, NeoForge2029, migration332) plus3 localization cases FROM-CACHE; failures/errors/skips are all0. The invocation also passed aggregate catalog, ownership, locale, UI and resource verification. This source differs from the native/restart-tested121f only in three documentation files, including inherited final BottleCrate evidence.
+
+### Inherited BottleCrate review fixes
+The candidate also carries PR407's published follow-up `93af951e51a79be7867da6d9ef2022cb796639b6`, tree `73c498de11365c5376ee62706daca6ac7d66fe28`: unchanged empty-cell main-hand interaction now permits offhand evaluation, and empty crate harvests retain fresh-item component identity for stacking. All7 changed production/test files are BottleCrate-specific and are copied byte-for-byte from its validated dependency candidate; the9-path dependency change also includes its two evidence documents. Its29 focused unit cases and12 targeted native cases passed on that dependency candidate and are inherited evidence, not a rerun on this assembled Safe tree. Mechanical Safe production, its shared dispatch/menu/automation paths, catalog/resources and test files are unchanged. The4410-case aggregate and10-native/3-process Safe results above retain their stated source bindings; no new aggregate pass is inferred after this dependency-only integration.
+
+Pending: independent PR review and package-level multiplayer/client acceptance. Official generation, focused unit coverage, locale/UI gates, integrated compilation, targeted native gameplay and three-process persistence have passed as described above.
+
+
+## Documentation updated
+LEGACY_MAPPING.md, DECISIONS.md, PARITY_MATRIX.md and topics/ASSET_PROVENANCE.md.
+
+## Risks / TODO
+Independent PR review and package-level client/multiplayer acceptance remain pending. B02 material/tool mining-speed and upstream component-manufacturing chains are separate interfaces; acceptance supplies the source-required registered component forms. The60 materials are not deferred merely for being multiple data rows.
+
+## Next task
+Continue this same B04 stage through validation and independent draft-PR review; no new package begins.

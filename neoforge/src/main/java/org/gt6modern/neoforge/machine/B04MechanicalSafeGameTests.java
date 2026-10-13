@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+
+/** Native server entry points with ordinary in-process ServerPlayers; no TCP-client claim. */
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class B04MechanicalSafeGameTests {
+    static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+    static final String LEAD = "gt6modern:machine/storage_item/2000179";
+    static final BlockPos REL = new BlockPos(2, 2, 2);
+    static void require(boolean value, String reason) { if (!value) throw new GameTestAssertException(reason); }
+    static java.util.List<MachineCatalogEntry> entries() {
+        return MachineCatalog.loadDefault().entries().stream().filter(CatalogMechanicalSafeRuntime::handles).toList();
+    }
+    static ItemStack item(String id) {
+        var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
+        require(!stack.isEmpty(), "Unregistered item " + id); return stack;
+    }
+    static MachineBlockEntity place(ServerLevel level, BlockPos pos, String id, Direction front) {
+        var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(id)).get();
+        require(block instanceof MechanicalSafeBlock, "Safe must have dedicated six-facing shell " + id);
+        level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(MechanicalSafeBlock.FACING, front));
+        require(level.getBlockEntity(pos) instanceof MachineBlockEntity, "Safe host missing");
+        var host = (MachineBlockEntity) level.getBlockEntity(pos);
+        require(host.mechanicalSafe() != null, "Safe runtime missing"); return host;
+    }
+    static ServerPlayer player(ServerLevel level, BlockPos pos, UUID id) {
+        var cookie = CommonListenerCookie.createInitial(new GameProfile(id, "b04-safe"), false);
+        var player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
+        var connection = new Connection(PacketFlow.SERVERBOUND); new EmbeddedChannel(connection);
+        new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
+        player.setGameMode(GameType.SURVIVAL); player.setPos(Vec3.atCenterOf(pos).add(0, 0, 2)); return player;
+    }
+    static ServerPlayer player(ServerLevel level, BlockPos pos) { return player(level, pos, UUID.randomUUID()); }
+    static void close(ServerPlayer player) { B04StorageInserterGameTests.closePlayer(player); }
+    static void clear(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host && host.mechanicalSafe() != null) host.mechanicalSafe().clearContent();
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).forEach(net.minecraft.world.entity.Entity::discard);
+    }
+    static net.minecraft.world.InteractionResult click(ServerPlayer player, BlockPos pos, Direction side) {
+        return B04StorageInserterGameTests.click(player, pos, side, InteractionHand.MAIN_HAND);
+    }
+    static ItemStack wrench(String role, String material) {
+        ItemStack tool = item("gt6modern:standalone_tool_" + role);
+        ToolItemStateAdapter.write(tool, new ToolItemState(1, MaterialId.gt6Modern(material), MaterialId.gt6Modern("spruce"),
+            1_000_000, 0, 0, 0, 0, "default")); return tool;
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 150)
+    public static void allSixtyHaveFifteenSlotsAndNoAutomationOnAnyFaceOrUnsided(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        require(entries().size() == 60, "incomplete family");
+        for (var entry : entries()) {
+            var host = place(level, pos, entry.id().toString(), Direction.UP);
+            require(host.mechanicalSafe().getContainerSize() == 15 && host.mechanicalSafe().owner() == null, "bad initial state");
+            for (Direction side : Direction.values()) require(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side) == null,
+                "automatable safe " + entry.id() + "/" + side);
+            require(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null, "unsided automation leaked");
+            require(!((Object) host instanceof net.minecraft.world.Container), "vanilla hopper Container bypass");
+            clear(level, pos);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void sideFirstInteractionClaimsThenOnlyOwnerCanOpenAnyOfSixFronts(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var owner = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front);
+                click(owner, pos, front.getOpposite());
+                require(owner.getUUID().equals(host.mechanicalSafe().owner()), "side click must claim");
+                require(owner.containerMenu == owner.inventoryMenu, "back opened GUI");
+                require(!click(stranger, pos, front).consumesAction() && stranger.containerMenu == stranger.inventoryMenu, "nonowner opened menu");
+                require(click(owner, pos, front).consumesAction() && owner.containerMenu instanceof MechanicalSafeMenu, "owner front did not open " + front);
+                var menu = (MechanicalSafeMenu) owner.containerMenu;
+                require(menu.slots.size() == 51, "source fifteen slots missing");
+                host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 3));
+                menu.clicked(14, 0, ClickType.PICKUP, stranger);
+                require(host.mechanicalSafe().getItem(14).getCount() == 3 && menu.getCarried().isEmpty(), "forged viewer mutated safe");
+                menu.clicked(14, 0, ClickType.PICKUP, owner);
+                require(menu.getCarried().getCount() == 3, "owner could not take last slot");
+                menu.setCarried(new ItemStack(Items.DIAMOND, 4));
+                menu.clicked(-999, 0, ClickType.QUICK_CRAFT, owner);
+                menu.clicked(0, 1, ClickType.QUICK_CRAFT, owner); menu.clicked(1, 1, ClickType.QUICK_CRAFT, owner);
+                menu.clicked(-999, 2, ClickType.QUICK_CRAFT, owner);
+                require(host.mechanicalSafe().getItem(0).getCount() == 2 && host.mechanicalSafe().getItem(1).getCount() == 2
+                    && menu.getCarried().isEmpty(), "native drag must divide4 exactly");
+                menu.clicked(0, 0, ClickType.QUICK_MOVE, owner);
+                require(host.mechanicalSafe().getItem(0).isEmpty() && owner.getInventory().countItem(Items.DIAMOND) == 2, "native shift-click did not move exactly2");
+                owner.closeContainer(); owner.getInventory().clearContent();
+                host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 3));
+                menu.clicked(14, 0, ClickType.PICKUP, owner);
+                require(host.mechanicalSafe().getItem(14).getCount() == 3, "closed menu retained write access");
+                clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(owner); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void nativeNonOwnerDestructionIsDeniedAndOwnerWrenchCollectsOnlyShell(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var owner = player(level, pos); var stranger = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH); click(owner, pos, Direction.SOUTH);
+            host.mechanicalSafe().setItem(0, new ItemStack(Items.DIAMOND, 7));
+            var ownerTool = wrench("wrench", "steel"); owner.setItemInHand(InteractionHand.MAIN_HAND, ownerTool);
+            stranger.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+            stranger.gameMode.destroyBlock(pos); // Native return means handled, not necessarily removed.
+            require(level.getBlockEntity(pos) == host && host.mechanicalSafe().getItem(0).getCount() == 7, "denied removal lost contents");
+            require(ToolItemStateAdapter.read(stranger.getMainHandItem()).orElseThrow().damage() == 0, "denied removal charged tool");
+            require(owner.gameMode.destroyBlock(pos), "owner native removal failed");
+            require(level.isEmptyBlock(pos), "owner removal retained block");
+            require(owner.getInventory().countItem(item(LEAD).getItem()) == 1, "wrench did not collect shell");
+            require(ToolItemStateAdapter.read(ownerTool).orElseThrow().damage() == 400, "lead hardness8 wrench fee must be400");
+            int loose = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3))
+                .stream().filter(e -> e.getItem().is(Items.DIAMOND)).mapToInt(e -> e.getItem().getCount()).sum();
+            require(loose == 7 && owner.getInventory().countItem(Items.DIAMOND) == 0, "contents must scatter, not collect with shell");
+            require(host.mechanicalSafe().takeContentsForRemoval().isEmpty(), "removal replay duplicated contents");
+            helper.succeed();
+        } finally { close(owner); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void harvestUsesWrenchQualityAndMonkeyMiningRoleNeverVanillaPickaxe(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH); var state = host.getBlockState();
+            actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_PICKAXE));
+            require(!state.canHarvestBlock(level, pos, actor), "vanilla pickaxe substituted for source wrench");
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+            require(state.canHarvestBlock(level, pos, actor), "steel wrench failed lead");
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("monkey_wrench", "steel"));
+            require(state.canHarvestBlock(level, pos, actor), "monkey wrench mining inheritance missing");
+            var steel = entries().stream().filter(e -> e.materialId().equals("gt6modern:steel")).findFirst().orElseThrow();
+            clear(level, pos); host = place(level, pos, steel.id().toString(), Direction.NORTH);
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "lead"));
+            require(!host.getBlockState().canHarvestBlock(level, pos, actor), "under-quality lead wrench harvested steel");
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+    @GameTest(template = TEMPLATE)
+    public static void coverFrontProhibitionOwnerGateAndWrenchSixWayRotationAreNative(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front);
+                for (Direction side : Direction.values()) {
+                    var attachmentSide = org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(side);
+                    require(host.canInstallAttachment(attachmentSide) == (side != front), "cover front rule changed");
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()));
+                    click(actor, pos, side);
+                    require(host.attachments().attachment(attachmentSide).isPresent() == (side != front), "native cover policy mismatch");
+                    if (actor.containerMenu != actor.inventoryMenu) actor.closeContainer();
+                    host.attachments().remove(attachmentSide);
+                }
+                var target = front.getOpposite();
+                var side = org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(target);
+                stranger.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()));
+                click(stranger, pos, target);
+                require(host.attachments().attachment(side).isEmpty() && stranger.getMainHandItem().getCount() == 1, "nonowner installed cover");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+                click(actor, pos, target);
+                require(level.getBlockState(pos).getValue(MechanicalSafeBlock.FACING) == target, "native wrench cannot rotate to " + target);
+                require(ToolItemStateAdapter.read(actor.getMainHandItem()).orElseThrow().damage() == 100, "rotation source work fee changed");
+                clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+
+}

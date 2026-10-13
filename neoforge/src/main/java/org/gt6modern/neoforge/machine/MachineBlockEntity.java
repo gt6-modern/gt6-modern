@@ -82,6 +82,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
+    private final CatalogMechanicalSafeRuntime mechanicalSafe;
     private final CatalogBookshelfRuntime bookshelf;
     private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
@@ -143,7 +144,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
+        return mechanicalSafe != null || chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (filter != null && filter.profile().inventory())
@@ -220,10 +221,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
-            Gt6BlockEntities.familyType(entryOf((MachineBlock) state.getBlock()).family()),
+            Gt6BlockEntities.familyType(entryOf(state.getBlock()).family()),
             pos,
             state,
-            entryOf((MachineBlock) state.getBlock())
+            entryOf(state.getBlock())
         );
     }
 
@@ -236,8 +237,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         );
     }
 
-    private static MachineCatalogEntry entryOf(MachineBlock block) {
-        return entryOf(block.machineId());
+    private static MachineCatalogEntry entryOf(net.minecraft.world.level.block.Block block) {
+        if (block instanceof MechanicalSafeBlock safe) return safe.entry();
+        return entryOf(((MachineBlock) block).machineId());
     }
 
     private static MachineCatalogEntry entryOf(NamespacedId machineId) {
@@ -256,6 +258,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
+            ? new CatalogMechanicalSafeRuntime(this::setChanged, this::canUseStorage) : null;
         this.chest = CatalogChestRuntime.handles(entry)
             ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
         this.chestItems = chest == null ? null : createChestItemHandler();
@@ -424,6 +428,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: exposed extender/bridge runtime, or null for non-extender machines. */
     public FilterRuntime filter() { return filter; }
     public CatalogBookshelfRuntime bookshelf() { return bookshelf; }
+    public CatalogMechanicalSafeRuntime mechanicalSafe() { return mechanicalSafe; }
+
+    public net.minecraft.world.MenuProvider mechanicalSafeMenuProvider() {
+        if (mechanicalSafe == null) return null;
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> mechanicalSafe.stillValid(player)
+                ? new MechanicalSafeMenu(org.gt6modern.neoforge.registration.Gt6Menus.MECHANICAL_SAFE.get(),
+                    id, inventory, mechanicalSafe) : null,
+            getBlockState().getBlock().asItem().getName(getBlockState().getBlock().asItem().getDefaultInstance()));
+    }
 
     private boolean bookshelfCanInsert(Direction side, ItemStack stack) {
         return side == null || attachments.allowsItemInsert(toAttachmentSide(side), stack);
@@ -628,6 +642,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
         if (bottleCrate != null || StorageInserterInteractions.handles(entry)) return false;
+        if (mechanicalSafe != null) return side != toAttachmentSide(facing());
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
@@ -1840,6 +1855,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private Direction facing() {
+        if (mechanicalSafe != null && getBlockState().hasProperty(MechanicalSafeBlock.FACING)) {
+            return getBlockState().getValue(MechanicalSafeBlock.FACING);
+        }
         if (hopper != null && getBlockState().hasProperty(CatalogHopperBlock.FACING)) {
             return getBlockState().getValue(CatalogHopperBlock.FACING);
         }
@@ -2172,6 +2190,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E02 S2: covers are written before every family-specific early return, so the
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
+        if (mechanicalSafe != null) machine.put("mechanical_safe", mechanicalSafe.saveWorldState(registries));
         if (bookshelf != null) machine.put("catalog_bookshelf", bookshelf.save(registries));
         if (enderGarbageBin != null) {
             machine.put("ender_garbage_bin", enderGarbageBin.save(registries));
@@ -2304,6 +2323,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (mechanicalSafe != null) {
+            // Pre-runtime template saves have no safe payload and remain empty/unclaimed.
+            // A present malformed payload is retained, with interaction denied, rather than unlocked.
+            mechanicalSafe.restoreWorldState(machine.get("mechanical_safe"), registries);
+            readCovers(machine);
             return;
         }
         if (bookshelf != null) {

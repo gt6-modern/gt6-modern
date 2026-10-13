@@ -815,6 +815,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
             || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE;
         if (!s9Family) return null;
+        if (org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)) {
+            return new S9Model(s9FacingJson("safes/mechanical", false, true), true);
+        }
         String reactorSet = S9_REACTOR_CORES.get(entry.legacyClass());
         if (reactorSet != null) return new S9Model(s9ReactorCoreJson(reactorSet), true);
         String rodSet = S9_REACTOR_RODS.get(entry.legacyClass());

@@ -117,12 +117,12 @@ class CatalogChestWorldHostTest {
 
     @Test
     void nonChestStorageHostYieldsNullRuntimeHandlerProvider() {
-        // A fixed dormant generic host is the negative control; 10060 now has its own proxy runtime.
+        // Registered LootCrate32110 is dormant; do not use either implemented safe family as the negative control.
         MachineCatalogEntry nonChest = MachineCatalog.loadDefault()
-                .get(NamespacedId.parse("gt6modern:machine/storage_item/2000179")).orElseThrow();
+                .get(NamespacedId.parse("gt6modern:machine/storage_item/32110")).orElseThrow();
         assertEquals(MachineFamily.STORAGE_ITEM, nonChest.family());
-        assertEquals(2000, nonChest.legacyId());
-        assertEquals("MultiTileEntitySafeMechanical", nonChest.legacyClass());
+        assertEquals(32110, nonChest.legacyId());
+        assertEquals("MultiTileEntityLootCrate", nonChest.legacyClass());
         assertFalse(CatalogChestRuntime.handles(nonChest));
         Block registered = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(nonChest.id().toString())).get();
         assertEquals(MachineBlock.class, registered.getClass());
@@ -132,10 +132,36 @@ class CatalogChestWorldHostTest {
         assertEquals(MachineBlockEntity.class, entity.getClass());
         MachineBlockEntity be = assertInstanceOf(MachineBlockEntity.class, entity);
         assertNull(be.chest());
+        assertNull(be.mechanicalSafe());
         assertNull(be.itemHandler(null));
         assertNull(be.itemHandler(Direction.NORTH));
         assertNull(be.chestMenuProvider());
-        assertFalse(block.hasAnalogOutputSignal(block.defaultBlockState()));
+        assertFalse(block.defaultBlockState().hasAnalogOutputSignal());
+    }
+
+    @Test
+    void mechanicalSafeHasDedicatedHostWithoutChestRuntimeOrAutomation() {
+        // The old safe representative is a real15-slot runtime, still never a chest or automation host.
+        MachineCatalogEntry nonChest = MachineCatalog.loadDefault()
+                .get(NamespacedId.parse("gt6modern:machine/storage_item/2000179")).orElseThrow();
+        assertEquals(MachineFamily.STORAGE_ITEM, nonChest.family());
+        assertEquals(2000, nonChest.legacyId());
+        assertEquals("MultiTileEntitySafeMechanical", nonChest.legacyClass());
+        assertFalse(CatalogChestRuntime.handles(nonChest));
+        Block registered = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(nonChest.id().toString())).get();
+        assertEquals(MechanicalSafeBlock.class, registered.getClass());
+        MechanicalSafeBlock block = assertInstanceOf(MechanicalSafeBlock.class, registered);
+        BlockEntity entity = block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+        assertNotNull(entity);
+        assertEquals(MachineBlockEntity.class, entity.getClass());
+        MachineBlockEntity be = assertInstanceOf(MachineBlockEntity.class, entity);
+        assertNull(be.chest());
+        assertNotNull(be.mechanicalSafe());
+        assertEquals(15, be.mechanicalSafe().getContainerSize());
+        assertNull(be.itemHandler(null));
+        assertNull(be.itemHandler(Direction.NORTH));
+        assertNull(be.chestMenuProvider());
+        assertFalse(block.defaultBlockState().hasAnalogOutputSignal());
     }
 
     @Test
@@ -154,7 +180,8 @@ class CatalogChestWorldHostTest {
             Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(e.id().toString())).get();
             int expectedStackSize = org.gt6modern.core.machine.BookshelfVariant.forEntry(e)
                 .map(org.gt6modern.core.machine.BookshelfVariant::maxItemStack)
-                .orElse((ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709
+                .orElse(CatalogMechanicalSafeRuntime.handles(e) ? CatalogMechanicalSafeRuntime.maxItemStack(e)
+                    : (ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709
                     || CatalogBottleCrateRuntime.handles(e) && e.legacyId() != 8700) ? 16 : 64);
             assertEquals(expectedStackSize, block.asItem().getDefaultInstance().getMaxStackSize(), e.id().toString());
         }

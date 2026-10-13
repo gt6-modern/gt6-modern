@@ -748,6 +748,10 @@ public final class Gt6Blocks {
                             .noOcclusion(),
                         entry
                     )
+                    : org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
+                        ? new org.gt6modern.neoforge.machine.MechanicalSafeBlock(
+                            BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 4.0F),
+                                parseFloat(entry.resistance(), 6.0F)).sound(SoundType.METAL), entry)
                     : new MachineBlock(
                         BlockBehaviour.Properties.of()
                             .strength(

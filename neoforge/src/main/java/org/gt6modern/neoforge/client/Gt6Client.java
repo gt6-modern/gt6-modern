@@ -57,9 +57,12 @@ public final class Gt6Client {
         net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
     ) {
         org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
-            if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock) {
-                org.gt6modern.core.machine.MachineCatalogEntry entry = machineBlock.entry();
+            org.gt6modern.core.machine.MachineCatalogEntry entry =
+                block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
+                : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry() : null;
+            if (entry != null) {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
+                    || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
@@ -76,9 +79,12 @@ public final class Gt6Client {
         net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
     ) {
         org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
-            if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock) {
-                org.gt6modern.core.machine.MachineCatalogEntry entry = machineBlock.entry();
+            org.gt6modern.core.machine.MachineCatalogEntry entry =
+                block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
+                : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry() : null;
+            if (entry != null) {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
+                    || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
@@ -160,6 +166,7 @@ public final class Gt6Client {
 
     private static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(Gt6Menus.ENDER_GARBAGE_BIN.get(), EnderGarbageBinScreen::new);
+        event.register(Gt6Menus.MECHANICAL_SAFE.get(), MechanicalSafeScreen::new);
         event.register(Gt6Menus.KINETIC_CRUSHER.get(), CrusherScreen::new);
         event.register(Gt6Menus.TOOL_CRAFTING_TABLE.get(), ToolCraftingTableScreen::new);
         event.register(Gt6Menus.TOOL_CRAFTING_STORAGE.get(), ToolCraftingTableScreen::new);

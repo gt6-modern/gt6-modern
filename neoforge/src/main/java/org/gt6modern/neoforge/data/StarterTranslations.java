@@ -1204,7 +1204,6 @@ public final class StarterTranslations {
     private static final java.util.Set<String> UNTRACKED_MATERIAL_MACHINE_IDS = java.util.Set.of(
         "machine/storage_item/0177",
         "machine/storage_item/500178",
-        "machine/storage_item/2000179",
         "machine/storage_item/3000180",
         "machine/storage_item/4000185",
         "machine/storage_item/6000186",
@@ -1616,6 +1615,9 @@ public final class StarterTranslations {
      * voltage tokens splice between them. Every piece is fail-closed in datagen.
      */
     private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
+        // B04 Loader_MultiTileEntities L134: source Mechanical + material + Safe.
+        Map.entry("Mechanical ", "机械"),
+        Map.entry(" Safe", "保险箱"),
         Map.entry(" Anvil", "砧"),
         Map.entry(" Axle", "轴"),
         Map.entry(" Cable", "线缆"),
