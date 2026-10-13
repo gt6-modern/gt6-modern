@@ -5471,3 +5471,16 @@ Pinned1031 source accepts tool clicks and consumes cover right-click/sample capt
 - `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RetrieverToolRoutingEvents.java`
 
 Use LOWEST RightClickBlock only when uncancelled, useBlock DEFAULT, actual secondary use with a nonempty hand, hit position consistent, already-loaded/current supported Brass or Catalog item pipe, and clicked side exactly a live1031 Retriever. Set only useBlock TRUE to reach existing block handling; do not mutate state, consume sample or charge in the event itself. Preserve explicit DENY/cancellation, game-mode/permission/distance/paid-tool gates and every other cover. Respect quarantine by refusing the route; do not alter Robot or Mass routing events. Test real gameMode entry for source-permitted sneaking screwdriver/soft hammer/magnifier/crowbar and sample capture/consumption, and negative unauthorized/other-cover/cancel/DENY paths using already reserved native files. No JVM until handoff; no additional source paths.
+
+
+### Retriever official language outputs and serial validation (2026-10-13 21:24 UTC+8)
+
+Robot final e6005aa0 has completed execution, full durable archive verification and JVM/legacy release. After normal finite merge of its five final documents into the statically reviewed Retriever28ac606b candidate, grant Retriever the sole serial JVM for actual compile, focused/full Java, official generation and real native/ABC/formal validation. Preserve all source-head/cache distinctions, prior failed evidence and default formal environment failures. Do not start another JVM concurrently or rewrite an active frozen source. Registry/resource generation must use the official provider pipeline, not hand-edited JSON. Reserve only these six generated files for the eight real StarterTranslations Retriever message keys (expected15987 to15995), matching canonical locale coverage and reviewed payloadDigest:
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+
+Expected total resources remain51677; no recipes/tags/models/catalog identity/translationKeyCount/material/form/recipe count changes. Stop and report any additional path/count delta before keeping it, and rerun official generation independently for full hash stability. Keep Retriever recipe provider unregistered and circuit3/piston manufacture/acquisition OPEN. No independent TCP or client visual acceptance claim; source-only tests become PASS only upon actual execution. Existing dedicated runtime report and two-resource provenance window remain authorized; broader final stage-ledger appendices require a later reservation.
