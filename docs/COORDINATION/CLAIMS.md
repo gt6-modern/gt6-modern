@@ -5280,3 +5280,21 @@ Pinned legacy 3703e40308c8c030763fd6297dea8b210d2a77b1 defines only Robot Arm 12
 - `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/out.png`
 - `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/in.png.mcmeta`
 - `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/out.png.mcmeta`
+
+
+### Material Bottle Crate old-cover preservation repair (2026-10-13 17:35 UTC+8)
+
+PR410 exact256fc762 review r4256966807 confirms that Bottle Crate main-payload decode failure returns before old cover loading, so a later save drops independently valid paid covers. Source inspection confirms the shared Bottle load branch affects the existing Oak/Lead old-cover recovery identities. Reserve only the following existing paths, with MBE and MachineBlock changes strictly Bottle-only. Stage incoming historical live cover data off-host independently of valid/malformed/future crate decoding; valid or genuinely absent cover snapshots replace the prior private recovery layout instead of mixing or replaying cached records. A malformed-present cover record must retain its original raw Tag losslessly and be isolated from refund/tick/harvest and pre-loot explosion that would discard it, until an explicit valid snapshot replaces it. Keep readable paid-cover recovery exact-once and preserve the existing unreadable crate main-payload handling; do not solve this by simply swallowing codec failures or moving a lossy shared read earlier. Preserve old valid identity-list and compound formats and true optional fields; test malformed element/type/schema/identity/configuration without mistaking them for absence.
+
+Test bounded fresh/reused instances across crate valid/malformed/future and covers valid/absent/malformed, raw-save equality, isolation/no mixed old/new refund, valid repair/reload and exact-once paid recovery. New material variants remain without old automatic-cover eligibility. No Key/Safe/other-family changes, no generic codec/ownership framework or new identity. MachineBlock gates are limited to unreadable Bottle legacy cover preservation before native harvest or explosion loot. Documentation updates append only this stage and distinguish old full validation from new source-bound focused/native/restart results. The Material worker authors an independent small repair without JVM; Pump's current frozen run must reach terminal before any combined validation edit. Root remains sole CLAIMS writer. Chest/GT-wood final refs wait for a verified repaired Material parent; in-flight immutable objects finish once and are reused, with no unknown-write retries.
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlock.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialStorageGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialStorageLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04MaterialStorageRestartGameTests.java`
+- `docs/reports/B04-MATERIAL-BOOKSHELVES-BOTTLE-CRATES-2026-10-12.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/LEGACY_MAPPING.md`
