@@ -81,9 +81,19 @@ public final class B04BookshelfLifecycleGameTests {
             host.itemHandler(null).insertItem(5, new ItemStack(Items.LEVER), false);
             host.bookshelf().click(5, false, ItemStack.EMPTY, new Inventory(null));
             host.bookshelf().click(5, false, ItemStack.EMPTY, new Inventory(null));
+            require(host.bookshelf().redstoneDelay() == -1, "server latch setup failed");
+            CompoundTag beforeProjection = restored.bookshelf().save(level.registryAccess());
             restored.handleUpdateTag(host.getUpdateTag(level.registryAccess()), level.registryAccess());
-            require(restored.bookshelf().redstoneDelay() == -1, "client latch state lost");
-            require(ItemStack.isSameItemSameComponents(authored, restored.bookshelf().stackInSlot(0)), "client lost authored pages");
+            require(restored.bookshelf().redstoneDelay() == 107, "visual packet overwrote restored countdown");
+            require(beforeProjection.equals(restored.bookshelf().save(level.registryAccess())), "visual packet overwrote persistent inventory or signal state");
+            require(ItemStack.isSameItemSameComponents(authored, restored.bookshelf().stackInSlot(0)), "visual projection lost restored authored pages");
+            require(restored.bookshelf().stackInSlot(5).isEmpty(), "visual projection copied server lever inventory");
+            for (int slot = 0; slot < 28; slot++) {
+                require(restored.bookshelf().displayTier(slot) == host.bookshelf().displayTier(slot), "visual projection omitted server display tier");
+            }
+            MachineBlockEntity latched = new MachineBlockEntity(pos, host.getBlockState());
+            latched.loadWithComponents(host.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+            require(latched.bookshelf().redstoneDelay() == -1 && latched.bookshelf().stackInSlot(5).is(Items.LEVER), "full persistence lost server latch or lever");
             clear(level, pos);
         }
         helper.succeed();
