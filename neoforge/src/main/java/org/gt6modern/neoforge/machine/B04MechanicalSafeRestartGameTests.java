@@ -34,6 +34,10 @@ public final class B04MechanicalSafeRestartGameTests {
     private static final String PROCESS = UUID.randomUUID().toString();
     private static final BlockPos BASE = new BlockPos(12704, 100, 12704), MARKER = BASE.south(4);
     private static final ChunkPos CHUNK = new ChunkPos(BASE);
+    // A FULL-only chunk in process A cannot tick the refund before the real disk save.
+    private static final BlockPos COVER_POS = BASE.east(128);
+    private static final ChunkPos COVER_CHUNK = new ChunkPos(COVER_POS);
+    private static final AABB COVER_AREA = new AABB(COVER_POS).inflate(3);
     private static final TicketType<ChunkPos> TICKET = TicketType.create("b04_mechanical_safe_restart", Comparator.comparingLong(ChunkPos::toLong));
     private static final AABB AREA = new AABB(BASE).expandTowards(12, 3, 5).inflate(3);
     private static String id(int i) { return i == 0 ? LEAD : "gt6modern:machine/storage_item/" + (2000 + i); }
@@ -44,6 +48,11 @@ public final class B04MechanicalSafeRestartGameTests {
     private static void retain(ServerLevel level) {
         require(!level.getForcedChunks().contains(CHUNK.toLong()), "restart chunk already force-loaded");
         level.getChunkSource().addRegionTicket(TICKET, CHUNK, 2, CHUNK); level.getChunk(CHUNK.x, CHUNK.z);
+    }
+    private static void retainCover(ServerLevel level, int distance) {
+        require(!level.getForcedChunks().contains(COVER_CHUNK.toLong()), "migration chunk already force-loaded");
+        level.getChunkSource().addRegionTicket(TICKET, COVER_CHUNK, distance, COVER_CHUNK);
+        level.getChunk(COVER_CHUNK.x, COVER_CHUNK.z);
     }
     private static Container box(ServerLevel level) { return (Container) level.getBlockEntity(MARKER); }
     private static void marker(ServerLevel level, CompoundTag tag) {
@@ -68,6 +77,19 @@ public final class B04MechanicalSafeRestartGameTests {
         level.setBlockAndUpdate(MARKER, Blocks.CHEST.defaultBlockState()); var marker = new CompoundTag();
         marker.putString("run", run); marker.putUUID("owner", owner); marker.putString("prepare_process", PROCESS); marker.putString("phase", "prepared"); marker(level, marker);
         verifySafes(level, marker);
+        retainCover(level, 0);
+        require(!level.isPositionEntityTicking(COVER_POS) && level.isEmptyBlock(COVER_POS), "migration fixture must be fresh and non-ticking");
+        var legacy = place(level, COVER_POS, LEAD, Direction.NORTH);
+        legacy.loadAdditional(legacyLeadCoverSave(legacy, level), level.registryAccess());
+        var returningOwner = player(level, COVER_POS, owner);
+        try {
+            require(click(returningOwner, COVER_POS, Direction.NORTH).consumesAction()
+                && returningOwner.containerMenu instanceof MechanicalSafeMenu, "pre-refund old safe menu blocked");
+        } finally { close(returningOwner); }
+        requireFiveLegalMigratedCovers(legacy, Direction.NORTH);
+        var pending = new CompoundTag(); legacy.saveAdditional(pending, level.registryAccess());
+        require(pending.getCompound("gt6modern_machine").contains("mechanical_safe_displaced_covers", 10), "pre-restart refund not pending");
+        legacy.setChanged(); level.getChunkSource().save(true);
         com.mojang.logging.LogUtils.getLogger().info("B04_MECHANICAL_SAFE_RESTART_PREPARED process={} run={} safes=6; save-all flush and stop required", PROCESS, run);
         helper.succeed();
     }
@@ -83,14 +105,16 @@ public final class B04MechanicalSafeRestartGameTests {
     }
     @GameTest(template = TEMPLATE, templateNamespace = "gt6modern", manualOnly = true, timeoutTicks = 150)
     public static void verifyOfflineOwnerAfterRestartThenHarvestExactlyOnce(GameTestHelper helper) {
-        var level = helper.getLevel(); retain(level);
-        helper.startSequence().thenWaitUntil(() -> require(level.areEntitiesLoaded(CHUNK.toLong()) && level.isPositionEntityTicking(BASE),
-            "waiting for actual restart entity accessibility")).thenExecute(() -> verifyAndHarvest(level)).thenSucceed();
+        var level = helper.getLevel(); retain(level); retainCover(level, 2);
+        helper.startSequence().thenWaitUntil(() -> require(level.areEntitiesLoaded(CHUNK.toLong()) && level.isPositionEntityTicking(BASE)
+            && level.areEntitiesLoaded(COVER_CHUNK.toLong()) && level.isPositionEntityTicking(COVER_POS)
+            && looseShutters(level, COVER_POS) == 1,
+            "waiting for actual restart entity accessibility and first-tick cover refund")).thenExecute(() -> verifyAndHarvest(level)).thenSucceed();
     }
     private static void verifyAndHarvest(ServerLevel level) {
         var marker = marker(level);
         require(marker.getString("phase").equals("prepared") && !PROCESS.equals(marker.getString("prepare_process")), "distinct second process required");
-        verifySafes(level, marker); var actor = player(level, BASE, marker.getUUID("owner")); var stranger = player(level, BASE); int slot = 1;
+        verifySafes(level, marker); recoverMigratedCover(level, marker); var actor = player(level, BASE, marker.getUUID("owner")); var stranger = player(level, BASE); int slot = 1;
         try {
             var tool = wrench("wrench", "tungsten");
             for (int i = 0; i < 6; i++) {
@@ -116,10 +140,33 @@ public final class B04MechanicalSafeRestartGameTests {
         verifyRecovered(level, marker.getString("run")); marker.putString("phase", "removed"); marker.putString("remove_process", PROCESS); marker(level, marker);
         com.mojang.logging.LogUtils.getLogger().info("B04_MECHANICAL_SAFE_RESTART_REMOVED process={} previousProcess={} run={} shells=6 diamond=21 books=6; save-all flush and stop required", PROCESS, marker.getString("prepare_process"), marker.getString("run"));
     }
+    private static void recoverMigratedCover(ServerLevel level, CompoundTag marker) {
+        require(level.getBlockEntity(COVER_POS) instanceof MachineBlockEntity, "persisted migration host missing");
+        var host = (MachineBlockEntity) level.getBlockEntity(COVER_POS);
+        requireFiveLegalMigratedCovers(host, Direction.NORTH);
+        require(marker.getUUID("owner").equals(host.mechanicalSafe().owner()), "migrated offline owner lost");
+        var owner = player(level, COVER_POS, marker.getUUID("owner")); var stranger = player(level, COVER_POS);
+        try {
+            require(!click(stranger, COVER_POS, Direction.NORTH).consumesAction(), "migrated safe permitted nonowner menu");
+            stranger.gameMode.destroyBlock(COVER_POS);
+            require(level.getBlockEntity(COVER_POS) == host, "migrated safe permitted nonowner removal");
+            require(click(owner, COVER_POS, Direction.NORTH).consumesAction() && owner.containerMenu instanceof MechanicalSafeMenu,
+                "migrated returning owner menu blocked");
+        } finally { close(owner); close(stranger); }
+        require(looseShutters(level, COVER_POS) == 1, "restart migration refund must return exactly one cover");
+        for (ItemEntity entity : level.getEntitiesOfClass(ItemEntity.class, COVER_AREA)) {
+            require(entity.getItem().is(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()), "unexpected migration drop");
+            box(level).setItem(26, entity.getItem().copy()); entity.discard();
+        }
+        var saved = new CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+        require(!saved.getCompound("gt6modern_machine").contains("mechanical_safe_displaced_covers"), "refunded cover still persisted as pending");
+    }
+
     private static void verifyRecovered(ServerLevel level, String run) {
-        int diamonds = 0, books = 0, shells = 0; int[] bookCounts = new int[6], shellCounts = new int[6];
+        int diamonds = 0, books = 0, shells = 0, refundedCovers = 0; int[] bookCounts = new int[6], shellCounts = new int[6];
         for (int slot = 1; slot < box(level).getContainerSize(); slot++) {
             ItemStack stack = box(level).getItem(slot); if (stack.isEmpty()) continue;
+            if (stack.is(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get())) { refundedCovers += stack.getCount(); continue; }
             if (stack.is(Items.DIAMOND)) { diamonds += stack.getCount(); continue; }
             if (stack.is(Items.WRITTEN_BOOK)) {
                 boolean match = false; for (int i = 0; i < 6; i++) if (ItemStack.isSameItemSameComponents(stack, B04BookshelfLifecycleGameTests.writtenBook(run + i))) { match = true; bookCounts[i] += stack.getCount(); }
@@ -129,16 +176,23 @@ public final class B04MechanicalSafeRestartGameTests {
             require(safe, "unexpected or owner-bearing shell"); shells += stack.getCount();
         }
         for (int i = 0; i < 6; i++) require(bookCounts[i] == 1 && shellCounts[i] == 1, "restart lost or duplicated material/book identity " + i);
+        require(refundedCovers == 1, "migrated paid cover lost or duplicated after restart");
         require(diamonds == 21 && books == 6 && shells == 6, "restart recovery accounting mismatch " + diamonds + "/" + books + "/" + shells);
     }
     @GameTest(template = TEMPLATE, templateNamespace = "gt6modern", manualOnly = true, timeoutTicks = 150)
     public static void verifyThirdProcessHasNoDuplicateRemovalOrOwnerBearingItems(GameTestHelper helper) {
-        var level = helper.getLevel(); retain(level); var marker = marker(level);
+        var level = helper.getLevel(); retain(level); retainCover(level, 2); var marker = marker(level);
         require(marker.getString("phase").equals("removed") && !PROCESS.equals(marker.getString("remove_process")) && !PROCESS.equals(marker.getString("prepare_process")), "distinct third process required");
-        helper.startSequence().thenWaitUntil(() -> require(level.areEntitiesLoaded(CHUNK.toLong()) && level.isPositionEntityTicking(BASE),
+        helper.startSequence().thenWaitUntil(() -> require(level.areEntitiesLoaded(CHUNK.toLong()) && level.isPositionEntityTicking(BASE)
+            && level.areEntitiesLoaded(COVER_CHUNK.toLong()) && level.isPositionEntityTicking(COVER_POS),
             "waiting for third-process entity accessibility")).thenExecuteFor(20, () -> {
             for (int i = 0; i < 6; i++) require(level.isEmptyBlock(pos(i)), "removed safe reappeared");
             require(level.getEntitiesOfClass(ItemEntity.class, AREA).isEmpty(), "removal replayed drops"); verifyRecovered(level, marker.getString("run"));
+            require(level.getEntitiesOfClass(ItemEntity.class, COVER_AREA).isEmpty(), "migration refund replayed after second restart");
+            require(level.getBlockEntity(COVER_POS) instanceof MachineBlockEntity, "migrated host disappeared");
+            var migrated = (MachineBlockEntity) level.getBlockEntity(COVER_POS);
+            requireFiveLegalMigratedCovers(migrated, Direction.NORTH);
+            require(marker.getUUID("owner").equals(migrated.mechanicalSafe().owner()), "second restart lost migrated owner");
         }).thenExecute(() -> com.mojang.logging.LogUtils.getLogger().info("B04_MECHANICAL_SAFE_RESTART_VERIFIED process={} previousProcess={} run={} duplicateDrops=false", PROCESS, marker.getString("remove_process"), marker.getString("run"))).thenSucceed();
     }
 }

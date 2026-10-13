@@ -96,6 +96,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     // Historical Oak generic-shell covers are recoverable data, never public host policy/visuals.
     private SideAttachmentComponent bottleCrateLegacyCovers;
+    /** Displaced pre-runtime safe covers: persistent recovery only, never live cover policy. */
+    private SideAttachmentComponent mechanicalSafeLegacyCovers;
     private final SideAttachmentComponent attachments =
         new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::attachmentChanged);
     /**
@@ -548,6 +550,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, bottleCrateLegacyCovers);
             bottleCrateLegacyCovers = null;
         }
+    }
+
+    /** First server tick or removal returns paid covers displaced by the Safe front rule. */
+    void dropMechanicalSafeLegacyCovers(Level level, BlockPos pos) {
+        if (level.isClientSide || mechanicalSafeLegacyCovers == null) return;
+        var pending = mechanicalSafeLegacyCovers;
+        mechanicalSafeLegacyCovers = null;
+        setChanged();
+        org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, pending);
     }
 
     private void bottleCrateChanged() {
@@ -1566,6 +1577,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
+        blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
         blockEntity.tickServer(level);
         blockEntity.syncVisualState(level);
     }
@@ -2095,6 +2107,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** P12-E02 S2: writes the complete cover payload for every machine family. */
     private void writeCovers(CompoundTag machine) {
+        if (mechanicalSafeLegacyCovers != null) {
+            machine.put("mechanical_safe_displaced_covers", mechanicalSafeLegacyCovers.savePersistent());
+        }
         if (bottleCrateLegacyCovers != null) {
             machine.put("covers", bottleCrateLegacyCovers.savePersistent());
             return;
@@ -2176,6 +2191,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             bottleCrateLegacyCovers.loadPersistent(staged.savePersistent());
             setChanged();
             return;
+        }
+        if (mechanicalSafe != null) {
+            // Generic Lead shells accepted a paid cover on every face. Keep the current
+            // front out of live policy/visuals immediately, even before the first tick.
+            AttachmentSide front = toAttachmentSide(facing());
+            staged.remove(front).ifPresent(displaced -> {
+                if (mechanicalSafeLegacyCovers == null) {
+                    mechanicalSafeLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                }
+                mechanicalSafeLegacyCovers.install(front, displaced);
+            });
         }
         attachments.loadPersistent(staged.savePersistent());
         attachmentChanged();
@@ -2329,6 +2355,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             // Pre-runtime template saves have no safe payload and remain empty/unclaimed.
             // A present malformed payload is retained, with interaction denied, rather than unlocked.
             mechanicalSafe.restoreWorldState(machine.get("mechanical_safe"), registries);
+            // Saving/unloading before the refund tick must retain recovery. Successful
+            // post-refund snapshots omit this field, so reload cannot issue it again.
+            mechanicalSafeLegacyCovers = null;
+            if (machine.contains("mechanical_safe_displaced_covers", Tag.TAG_COMPOUND)) {
+                var pending = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                pending.loadPersistent(machine.getCompound("mechanical_safe_displaced_covers"));
+                mechanicalSafeLegacyCovers = pending;
+            }
             readCovers(machine);
             return;
         }

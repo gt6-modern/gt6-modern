@@ -189,6 +189,7 @@ public final class MechanicalSafeBlock extends BaseEntityBlock {
                 // Also used by vanilla explosion removal: no Inventory-base random trash step.
                 for (ItemStack stack : machine.mechanicalSafe().takeContentsForRemoval()) Block.popResource(level, pos, stack);
                 SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
+                machine.dropMechanicalSafeLegacyCovers(level, pos);
             }
         }
         super.onRemove(state, level, pos, replacement, moving);

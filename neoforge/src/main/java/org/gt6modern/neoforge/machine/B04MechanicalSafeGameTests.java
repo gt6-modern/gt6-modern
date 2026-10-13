@@ -206,4 +206,81 @@ public final class B04MechanicalSafeGameTests {
         } finally { close(actor); close(stranger); clear(level, pos); }
     }
 
+    /** The shipped generic Lead host saved this envelope and accepted covers on all faces. */
+    static net.minecraft.nbt.CompoundTag legacyLeadCoverSave(MachineBlockEntity host, ServerLevel level) {
+        var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+        var machine = saved.getCompound("gt6modern_machine"); machine.remove("mechanical_safe");
+        var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+        var shutter = org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment()
+            .withState(org.gt6modern.core.attachment.AttachmentFields.of("mode", "inverted"));
+        for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) covers.install(side, shutter);
+        machine.put("covers", covers.savePersistent()); return saved;
+    }
+    static void requireFiveLegalMigratedCovers(MachineBlockEntity host, Direction front) {
+        for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) {
+            var installed = host.attachments().attachment(side);
+            boolean legal = side != org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(front);
+            require(installed.isPresent() == legal, "migration violated front/side cover rule " + front + "/" + side);
+            if (legal) require(installed.orElseThrow().state().require("mode").equals("inverted"), "legal cover state changed");
+        }
+    }
+    static int looseShutters(ServerLevel level, BlockPos pos) {
+        return level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).stream()
+            .filter(e -> e.getItem().is(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()))
+            .mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void migratedLeadFrontCoverDoesNotBlockMenuAndRefundsOnce(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var owner = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front);
+                host.loadAdditional(legacyLeadCoverSave(host, level), level.registryAccess());
+                requireFiveLegalMigratedCovers(host, front);
+                require(click(owner, pos, front).consumesAction() && owner.containerMenu instanceof MechanicalSafeMenu,
+                    "legacy front cover blocked first owner menu before refund tick"); owner.closeContainer();
+                require(!click(stranger, pos, front).consumesAction() && stranger.containerMenu == stranger.inventoryMenu,
+                    "migration bypassed owner gate");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()));
+                click(owner, pos, front); owner.closeContainer();
+                require(owner.getMainHandItem().getCount() == 1, "front installation consumed a new cover");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                requireFiveLegalMigratedCovers(host, front);
+                var beforeTick = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(beforeTick, level.registryAccess());
+                require(beforeTick.getCompound("gt6modern_machine").contains("mechanical_safe_displaced_covers", 10),
+                    "unreturned paid front cover was not persisted");
+                host.loadAdditional(beforeTick, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseShutters(level, pos) == 1, "first refund must return exactly one paid front cover");
+                var afterTick = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(afterTick, level.registryAccess());
+                require(!afterTick.getCompound("gt6modern_machine").contains("mechanical_safe_displaced_covers"), "refund remained pending");
+                host.loadAdditional(afterTick, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseShutters(level, pos) == 1, "post-refund save/reload duplicated cover");
+                requireFiveLegalMigratedCovers(host, front);
+                clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(owner); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void migratedLeadFrontCoverReturnsBeforeFirstTickBreak(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var owner = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            host.loadAdditional(legacyLeadCoverSave(host, level), level.registryAccess());
+            owner.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+            require(owner.gameMode.destroyBlock(pos) && level.isEmptyBlock(pos), "pre-tick native harvest failed");
+            require(looseShutters(level, pos) == 6, "break must return five live and one pending paid covers");
+            host.dropMechanicalSafeLegacyCovers(level, pos);
+            require(looseShutters(level, pos) == 6, "replayed recovery duplicated front cover");
+            require(owner.getInventory().countItem(item(LEAD).getItem()) == 1, "legacy safe shell duplicated or lost");
+            helper.succeed();
+        } finally { close(owner); clear(level, pos); }
+    }
+
 }

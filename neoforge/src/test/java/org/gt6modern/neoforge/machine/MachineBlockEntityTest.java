@@ -338,6 +338,69 @@ class MachineBlockEntityTest {
         );
     }
 
+    @Test
+    void mechanicalSafeMigrationKeepsFiveLegalCoversAndPersistsTheDisplacedFrontBeforeTick() {
+        for (var front : net.minecraft.core.Direction.values()) {
+            MachineBlockEntity restored = safe(front);
+            var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+            var shutter = org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment()
+                .withState(org.gt6modern.core.attachment.AttachmentFields.of("mode", "inverted"));
+            for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) covers.install(side, shutter);
+            CompoundTag old = new CompoundTag(), machine = new CompoundTag();
+            machine.putInt("schema_version", 2);
+            machine.putString("machine_id", restored.entry().id().toString());
+            machine.put("covers", covers.savePersistent());
+            old.put("gt6modern_machine", machine); // Genuine old generic-shell envelope: no mechanical_safe payload.
+            restored.loadAdditional(old, registries());
+            assertNull(restored.mechanicalSafe().owner());
+            for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) {
+                boolean legal = side != org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(front);
+                assertEquals(legal, restored.attachments().attachment(side).isPresent(), front + "/" + side);
+                if (legal) assertEquals(shutter, restored.attachments().attachment(side).orElseThrow());
+            }
+            CompoundTag savedBeforeTick = new CompoundTag();
+            restored.saveAdditional(savedBeforeTick, registries());
+            var pending = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+            pending.loadPersistent(savedBeforeTick.getCompound("gt6modern_machine")
+                .getCompound("mechanical_safe_displaced_covers"));
+            assertEquals(shutter, pending.attachment(
+                org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(front)).orElseThrow());
+            MachineBlockEntity reloaded = safe(front);
+            reloaded.loadAdditional(savedBeforeTick, registries());
+            CompoundTag savedAgain = new CompoundTag();
+            reloaded.saveAdditional(savedAgain, registries());
+            assertEquals(savedBeforeTick, savedAgain, "unload/reload before refund must preserve one pending cover");
+        }
+    }
+
+    @Test
+    void mechanicalSafeLegacyIdentityOnlyCoverListAlsoExcludesOnlyTheFront() {
+        MachineBlockEntity restored = safe(net.minecraft.core.Direction.NORTH);
+        CompoundTag old = new CompoundTag(), machine = new CompoundTag();
+        machine.putInt("schema_version", 1);
+        machine.putString("machine_id", restored.entry().id().toString());
+        var covers = new net.minecraft.nbt.ListTag();
+        for (String side : List.of("north", "south")) {
+            var cover = new CompoundTag(); cover.putString("side", side);
+            cover.putString("id", "gt6modern:shutter_cover"); covers.add(cover);
+        }
+        machine.put("covers", covers); old.put("gt6modern_machine", machine);
+        restored.loadAdditional(old, registries());
+        assertTrue(restored.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.NORTH).isEmpty());
+        assertTrue(restored.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.SOUTH).isPresent());
+        var saved = new CompoundTag(); restored.saveAdditional(saved, registries());
+        assertTrue(saved.getCompound("gt6modern_machine").contains("mechanical_safe_displaced_covers", 10));
+    }
+
+    private static MachineBlockEntity safe(net.minecraft.core.Direction front) {
+        var block = (MechanicalSafeBlock) org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks()
+            .get(net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/storage_item/2000179")).get();
+        return (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO,
+            block.defaultBlockState().setValue(MechanicalSafeBlock.FACING, front));
+    }
+
     private static net.minecraft.core.RegistryAccess registries() {
         return net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
             net.minecraft.core.registries.BuiltInRegistries.REGISTRY

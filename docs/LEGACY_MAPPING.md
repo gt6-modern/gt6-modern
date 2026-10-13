@@ -1008,5 +1008,6 @@ The three directly imported CC0 sprites are recorded in [ASSET_PROVENANCE](topic
 | Safe.onExploded→MultiTileEntityBlock.breakBlock→TileEntityBase05Inventories.breakBlock | REWRITE_PLATFORM | Safe block onRemove scatters every remaining slot once; no random trash |
 | GT_Tool_Wrench/MonkeyWrench and electric variants; MultiItemTool; GT_API_Proxy harvest collection | TRANSLATE_MODEL | Existing tool state plus safe-specific MechanicalSafeHarvest and inventory-first shell drops; B02 material mining-speed profile remains open |
 | ContainerCommon15-slot geometry and textures/gui/chests/15.png | REWRITE_PLATFORM | Registered menu/screen and verified non-logo CC0 asset |
+| TileEntityBase06Covers.onTickFirst/checkCoverValidity + MultiTileEntitySafe.allowCovers; shipped modern2000179 generic cover envelope | REWRITE_PLATFORM | PR408 repair: stage only the invalid front as inactive versioned recovery; first-tick/removal return, pre-refund persistence and post-refund exact-once reload; preserve legal covers |
 
 Pinned commit3703e40308c8c030763fd6297dea8b210d2a77b1. KeyLocked Safe and B09 DungeonSafe are unchanged. See stage report for validation status.
