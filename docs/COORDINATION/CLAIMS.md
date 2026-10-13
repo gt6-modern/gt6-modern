@@ -5739,3 +5739,38 @@ Run two separate official generation invocations and compare all51677 resource h
 Before validation, reconcile parent integration normally: retain Vent's exact ALLOW_ALL test and latest unrelated generic-fixture replacement; add PressureValve's separately reviewed exact2000 assertions without deleting parent cases. Test source freeze must include full actual parent, not an old provisional tree. Preserve genuine future-mask/partial opaque snapshots, owned transaction session behavior, actual hit geometry and loaded-only dispatch; no general compatibility or thermal damage-type parity claims beyond the report.
 
 Compile/focused/full tests, actual native/lifecycle, three independent original-world ABC processes, and default formal gates must report real terminal outcomes on precise heads. Keep failed worlds/logs/XML and fresh versus reused distinctions. Existing Vent/other-stage results do not count as PressureValve validation. No independent TCP or natural acquisition is implied. Final evidence ledgers will be reserved separately; root remains sole main CLAIMS writer. This handoff adds no merge authorization.
+
+
+### PR406 main integration after Filter merge (2026-10-14 01:27 UTC+8)
+
+The user requested merging fully reviewed PRs. PR402 entered main via3563ee61 with exact head0686773. PR406 head10ad860f now has a real merge conflict; no conflict override or unreviewed merge is allowed. Reserve these eight existing paths for a normal isolated merge of current main into the existing Bookshelf branch:
+- `docs/PARITY_MATRIX.md`
+- `docs/reports/B04-VANILLA-BOOKSHELVES-2026-10-12.md`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+
+Only PARITY has a textual stage-append conflict: retain both complete independent stage entries. Four generated accounting files must be derived by the official generators, never guessed or hand-merged. The automatically merged en_us/zh_cn currently contain15254 keys (main15247 plus Bookshelf7), including Filter's any_material key. Preserve all main product fixes and current AGENTS/CLAIMS through a real merge; do not overwrite a prior product tree. Code and source translations currently merge automatically. Report any further conflicting product path before editing it.
+
+After Valve's current full build reaches a terminal result and explicitly releases the sole JVM, this isolated PR406 integration receives a temporary serial validation slot: two independent official generation passes with whole-resource hash comparison, Bookshelf/Filter focused and root test/build. Keep actual heads, fresh versus reused results and all failure evidence; previous4366/14native/ABC3 are historical, not new merged-head execution. Coordinate the exact main baseline with the merge owner before running. Publish only a reviewed minimal integration head, request Codex re-review, and merge only after the user's complete-review conditions are met. Root remains sole main CLAIMS writer.
+
+### PR411 paid Chest recovery and Locker detector review fixes (2026-10-14 01:27 UTC+8)
+
+PR411 fbdf5262/tree900df418, parent Materialdf8, received two concrete review findings: discussion_r4261755466 (undecodable historical paid Chest covers lose raw data) and discussion_r4261755477 (Locker restored detector-face mask missing before first cover removal). Reserve only these eight existing paths in an independent candidate based on that exact published head:
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/ChestInteractions.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogChestWorldHostTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogDrawerLockerWorldHostTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ChestLockerLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ChestLockerGameTests.java`
+- `docs/reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md`
+
+Retain the entire malformed incoming Chest envelope and paid-cover data, fail closed for affected inventory/cached capabilities/menu/tools/destruction/explosion/fire/boss paths, and stage valid full recovery before committing inventory plus covers. A valid complete coverless snapshot clears old recovery state; a partial update must not silently discard the old opaque envelope. Preserve all earlier Safe/Key/Bottle/Material protections and Chest deposit-before-remove pool semantics. No new generic codec/framework.
+
+Initialize Locker detector-face bookkeeping even when no level is attached; world notifications remain server-only. Preserve the previous face removal edge across actual load-then-crowbar operations and complete coverless replacement. Rejected snapshots may not half-commit inventory/covers/mask. Add targeted real snapshots, cached ownership, physical lifecycle and detector/conductor removal regression coverage in the listed tests; do not fabricate native PASS or weaken payment/unload assertions.
+
+No JVM until an explicit serial slot is handed off; no remote publication before static review and the agreed real validation. Future publication updates the same PR411 branch and requests re-review on the new exact head. Forward-port the reviewed fix normally into the active combined Valve/Drain lineage before final combined acceptance. NativeWood and later stacked publication must inherit the corrected real parent rather than the obsolete fbdf tree. Three shared final ledgers and generated resources are not added by this fix window.
