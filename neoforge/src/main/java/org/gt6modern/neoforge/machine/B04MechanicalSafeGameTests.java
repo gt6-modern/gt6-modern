@@ -283,4 +283,97 @@ public final class B04MechanicalSafeGameTests {
         } finally { close(owner); clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void unreadablePaidCoverPreservesOwnerInventoryAndRejectsHarvestAndExplosion(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var owner = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front); click(owner, pos, front); owner.closeContainer();
+                host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                var raw = new net.minecraft.nbt.CompoundTag(); raw.putInt("schema_version", Integer.MAX_VALUE);
+                raw.putString("paid_identity", "must remain byte-for-byte NBT-equivalent");
+                saved.getCompound("gt6modern_machine").put("mechanical_safe_displaced_covers", raw.copy());
+                host.loadAdditional(saved, level.registryAccess());
+                require(host.hasUnrecoverableMechanicalSafeCovers(), "unsupported pending was not quarantined");
+                require(owner.getUUID().equals(host.mechanicalSafe().owner()), "cover recovery changed owner");
+                require(click(owner, pos, front).consumesAction() && owner.containerMenu instanceof MechanicalSafeMenu,
+                    "unreadable cover must not deny owner inventory access");
+                var menu = (MechanicalSafeMenu) owner.containerMenu;
+                menu.clicked(14, 0, ClickType.PICKUP, stranger);
+                require(host.mechanicalSafe().getItem(14).getCount() == 7, "stranger mutated quarantined host");
+                menu.clicked(14, 0, ClickType.PICKUP, owner);
+                require(menu.getCarried().getCount() == 7, "owner could not retrieve contents");
+                menu.clicked(14, 0, ClickType.PICKUP, owner); owner.closeContainer();
+                require(!click(stranger, pos, front).consumesAction(), "quarantine bypassed owner menu gate");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+                owner.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && host.mechanicalSafe().getItem(14).getCount() == 7,
+                    "native harvest removed quarantined host");
+                require(ToolItemStateAdapter.read(owner.getMainHandItem()).orElseThrow().damage() == 0, "denied harvest charged wrench");
+                require(owner.getInventory().countItem(item(LEAD).getItem()) == 0, "denied harvest generated shell");
+                for (var mode : new net.minecraft.world.level.Explosion.BlockInteraction[] {
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    var center = Vec3.atCenterOf(pos);
+                    var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1.0F, false, mode);
+                    var shellDrops = new java.util.ArrayList<ItemStack>();
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shellDrops.add(stack.copy()));
+                    require(level.getBlockEntity(pos) == host && shellDrops.isEmpty(), "explosion deleted record or generated free shell");
+                }
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                var resaved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(resaved, level.registryAccess());
+                require(raw.equals(resaved.getCompound("gt6modern_machine").get("mechanical_safe_displaced_covers")), "raw pending changed");
+                host.loadAdditional(resaved, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(host.hasUnrecoverableMechanicalSafeCovers() && looseShutters(level, pos) == 0,
+                    "unreadable record was dropped or fabricated a cover");
+                require(owner.getUUID().equals(host.mechanicalSafe().owner()) && host.mechanicalSafe().getItem(14).getCount() == 7,
+                    "reload changed owner or inventory");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(owner); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void readableQuarantineReloadRefundsOnceBesideNewDisplacedFront(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var owner = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            var saved = legacyLeadCoverSave(host, level);
+            var raw = new net.minecraft.nbt.CompoundTag(); raw.putInt("schema_version", Integer.MAX_VALUE);
+            saved.getCompound("gt6modern_machine").put("mechanical_safe_displaced_covers", raw.copy());
+            host.loadAdditional(saved, level.registryAccess());
+            requireFiveLegalMigratedCovers(host, Direction.NORTH);
+            require(click(owner, pos, Direction.NORTH).consumesAction(), "new front migration failed beside opaque pending"); owner.closeContainer();
+            host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+            var before = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(before, level.registryAccess());
+            var machine = before.getCompound("gt6modern_machine");
+            require(raw.equals(machine.get("mechanical_safe_quarantined_covers")), "new front overwrote opaque original");
+            var supportedRecord = machine.getCompound("mechanical_safe_displaced_covers").copy();
+            MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseShutters(level, pos) == 1 && host.hasUnrecoverableMechanicalSafeCovers(), "known pending must refund without losing opaque");
+            var after = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(after, level.registryAccess());
+            host.loadAdditional(after, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseShutters(level, pos) == 1, "known pending replayed after reload");
+            // Simulate restoring the supported schema/registration before reload, not guessing a paid identity.
+            after.getCompound("gt6modern_machine").put("mechanical_safe_quarantined_covers", supportedRecord);
+            host.loadAdditional(after, level.registryAccess());
+            require(!host.hasUnrecoverableMechanicalSafeCovers(), "readable quarantine remained permanently locked");
+            require(owner.getUUID().equals(host.mechanicalSafe().owner()) && host.mechanicalSafe().getItem(14).getCount() == 7,
+                "recovered quarantine changed owner/inventory");
+            MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseShutters(level, pos) == 2, "recovered paid record did not refund exactly once");
+            var recovered = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(recovered, level.registryAccess());
+            require(!recovered.getCompound("gt6modern_machine").contains("mechanical_safe_quarantined_covers"), "recovered quarantine persisted");
+            host.loadAdditional(recovered, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseShutters(level, pos) == 2, "recovered quarantine duplicated on reload");
+            owner.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel")); owner.gameMode.destroyBlock(pos);
+            require(level.isEmptyBlock(pos) && looseShutters(level, pos) == 7, "successful recovery did not restore normal harvest");
+            helper.succeed();
+        } finally { close(owner); clear(level, pos); }
+    }
+
 }

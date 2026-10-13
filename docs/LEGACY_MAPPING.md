@@ -1011,3 +1011,6 @@ The three directly imported CC0 sprites are recorded in [ASSET_PROVENANCE](topic
 | TileEntityBase06Covers.onTickFirst/checkCoverValidity + MultiTileEntitySafe.allowCovers; shipped modern2000179 generic cover envelope | REWRITE_PLATFORM | PR408 repair: stage only the invalid front as inactive versioned recovery; first-tick/removal return, pre-refund persistence and post-refund exact-once reload; preserve legal covers |
 
 Pinned commit3703e40308c8c030763fd6297dea8b210d2a77b1. KeyLocked Safe and B09 DungeonSafe are unchanged. See stage report for validation status.
+
+
+PR408 unreadable recovery follow-up: the versioned modern cover payload is staged and caught before committing. Opaque paid records retain their exact NBT Tag and block native harvest/explosion deletion until their schema/registration can be restored; owner inventory access stays available. One independent quarantine slot preserves an opaque original alongside a newly displaced valid front. This is a modern persistence boundary, not a new legacy behavior or raw 1.7 NBT compatibility promise. The two-opaque-plus-live-front external saturation boundary preserves all three records and may still obstruct the front menu; see the decision and stage report.

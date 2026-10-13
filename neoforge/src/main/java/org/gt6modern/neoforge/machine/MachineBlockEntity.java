@@ -98,6 +98,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SideAttachmentComponent bottleCrateLegacyCovers;
     /** Displaced pre-runtime safe covers: persistent recovery only, never live cover policy. */
     private SideAttachmentComponent mechanicalSafeLegacyCovers;
+    private Tag mechanicalSafeUnreadableLegacyCovers;
+    private SideAttachmentComponent mechanicalSafeQuarantinedCovers;
+    private Tag mechanicalSafeUnreadableQuarantinedCovers;
+    private boolean mechanicalSafeLegacyCoverOverflow;
     private final SideAttachmentComponent attachments =
         new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::attachmentChanged);
     /**
@@ -552,13 +556,52 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
-    /** First server tick or removal returns paid covers displaced by the Safe front rule. */
+    /** Unreadable paid-cover records must stay with the host until their codec is available. */
+    boolean hasUnrecoverableMechanicalSafeCovers() {
+        return mechanicalSafeUnreadableLegacyCovers != null
+            || mechanicalSafeUnreadableQuarantinedCovers != null || mechanicalSafeLegacyCoverOverflow;
+    }
+
+    /** Only fully decoded records can return items; clear each before exposing its drops. */
     void dropMechanicalSafeLegacyCovers(Level level, BlockPos pos) {
-        if (level.isClientSide || mechanicalSafeLegacyCovers == null) return;
+        if (level.isClientSide) return;
         var pending = mechanicalSafeLegacyCovers;
+        var quarantined = mechanicalSafeQuarantinedCovers;
+        if (pending == null && quarantined == null) return;
         mechanicalSafeLegacyCovers = null;
+        mechanicalSafeQuarantinedCovers = null;
         setChanged();
-        org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, pending);
+        if (pending != null) org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, pending);
+        if (quarantined != null) org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, quarantined);
+    }
+
+    /** Decode off-host: even a late host_state failure must never commit a partial paid record. */
+    private SideAttachmentComponent stageMechanicalSafePendingCover(Tag payload) {
+        if (payload == null) return null;
+        var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+        try {
+            if (!(payload instanceof CompoundTag compound)) {
+                throw new IllegalArgumentException("Pending covers are not a compound");
+            }
+            staged.loadPersistent(compound);
+            return staged;
+        } catch (Exception exception) {
+            LOGGER.warn("Preserving unreadable paid Safe covers for {} at {}: {}. Harvest/explosion removal is "
+                + "blocked; restore the missing attachment registration or supported schema and reload to recover.",
+                entry.id(), getBlockPos(), exception.getMessage());
+            return null;
+        }
+    }
+
+    private void readMechanicalSafePendingCovers(CompoundTag machine) {
+        Tag pending = machine.get("mechanical_safe_displaced_covers");
+        mechanicalSafeLegacyCovers = stageMechanicalSafePendingCover(pending);
+        mechanicalSafeUnreadableLegacyCovers = pending != null && mechanicalSafeLegacyCovers == null ? pending.copy() : null;
+        Tag quarantined = machine.get("mechanical_safe_quarantined_covers");
+        mechanicalSafeQuarantinedCovers = stageMechanicalSafePendingCover(quarantined);
+        mechanicalSafeUnreadableQuarantinedCovers = quarantined != null && mechanicalSafeQuarantinedCovers == null
+            ? quarantined.copy() : null;
+        mechanicalSafeLegacyCoverOverflow = false;
     }
 
     private void bottleCrateChanged() {
@@ -2107,8 +2150,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** P12-E02 S2: writes the complete cover payload for every machine family. */
     private void writeCovers(CompoundTag machine) {
-        if (mechanicalSafeLegacyCovers != null) {
+        if (mechanicalSafeUnreadableLegacyCovers != null) {
+            machine.put("mechanical_safe_displaced_covers", mechanicalSafeUnreadableLegacyCovers.copy());
+        } else if (mechanicalSafeLegacyCovers != null) {
             machine.put("mechanical_safe_displaced_covers", mechanicalSafeLegacyCovers.savePersistent());
+        }
+        if (mechanicalSafeUnreadableQuarantinedCovers != null) {
+            machine.put("mechanical_safe_quarantined_covers", mechanicalSafeUnreadableQuarantinedCovers.copy());
+        } else if (mechanicalSafeQuarantinedCovers != null) {
+            machine.put("mechanical_safe_quarantined_covers", mechanicalSafeQuarantinedCovers.savePersistent());
         }
         if (bottleCrateLegacyCovers != null) {
             machine.put("covers", bottleCrateLegacyCovers.savePersistent());
@@ -2196,11 +2246,35 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             // Generic Lead shells accepted a paid cover on every face. Keep the current
             // front out of live policy/visuals immediately, even before the first tick.
             AttachmentSide front = toAttachmentSide(facing());
-            staged.remove(front).ifPresent(displaced -> {
-                if (mechanicalSafeLegacyCovers == null) {
-                    mechanicalSafeLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+            staged.attachment(front).ifPresent(displaced -> {
+                // A previously unreadable pending record and a newly displaced paid cover
+                // have independent slots. Never overwrite either with the other.
+                if (mechanicalSafeUnreadableLegacyCovers != null
+                        && mechanicalSafeUnreadableQuarantinedCovers == null && mechanicalSafeQuarantinedCovers == null) {
+                    mechanicalSafeUnreadableQuarantinedCovers = mechanicalSafeUnreadableLegacyCovers;
+                    mechanicalSafeUnreadableLegacyCovers = null;
                 }
-                mechanicalSafeLegacyCovers.install(front, displaced);
+                if (mechanicalSafeUnreadableLegacyCovers == null
+                        && (mechanicalSafeLegacyCovers == null || mechanicalSafeLegacyCovers.attachment(front).isEmpty())) {
+                    if (mechanicalSafeLegacyCovers == null) {
+                        mechanicalSafeLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                    }
+                    mechanicalSafeLegacyCovers.install(front, displaced);
+                    staged.remove(front);
+                } else if (mechanicalSafeUnreadableQuarantinedCovers == null
+                        && (mechanicalSafeQuarantinedCovers == null || mechanicalSafeQuarantinedCovers.attachment(front).isEmpty())) {
+                    if (mechanicalSafeQuarantinedCovers == null) {
+                        mechanicalSafeQuarantinedCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                    }
+                    mechanicalSafeQuarantinedCovers.install(front, displaced);
+                    staged.remove(front);
+                } else {
+                    // Not produced by supported saves: two occupied slots plus another live
+                    // front. Keep that live cover too; do not claim this external damage healed.
+                    mechanicalSafeLegacyCoverOverflow = true;
+                    LOGGER.warn("Safe {} at {} has two occupied paid-cover records and an extra live front; "
+                        + "preserving all three and blocking removal. Restore the records and reload.", entry.id(), getBlockPos());
+                }
             });
         }
         attachments.loadPersistent(staged.savePersistent());
@@ -2357,12 +2431,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             mechanicalSafe.restoreWorldState(machine.get("mechanical_safe"), registries);
             // Saving/unloading before the refund tick must retain recovery. Successful
             // post-refund snapshots omit this field, so reload cannot issue it again.
-            mechanicalSafeLegacyCovers = null;
-            if (machine.contains("mechanical_safe_displaced_covers", Tag.TAG_COMPOUND)) {
-                var pending = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
-                pending.loadPersistent(machine.getCompound("mechanical_safe_displaced_covers"));
-                mechanicalSafeLegacyCovers = pending;
-            }
+            readMechanicalSafePendingCovers(machine);
             readCovers(machine);
             return;
         }

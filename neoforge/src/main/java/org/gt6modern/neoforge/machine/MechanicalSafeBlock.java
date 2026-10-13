@@ -132,7 +132,8 @@ public final class MechanicalSafeBlock extends BaseEntityBlock {
     @Override protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
         if (level instanceof ServerLevel server) {
             MachineBlockEntity machine = host(server, pos);
-            if (machine == null || !machine.mechanicalSafe().allowInteraction(player)) return 0;
+            if (machine == null || machine.hasUnrecoverableMechanicalSafeCovers()
+                    || !machine.mechanicalSafe().allowInteraction(player)) return 0;
         }
         return Math.max(super.getDestroyProgress(state, player, level, pos), 0.0001F);
     }
@@ -143,7 +144,8 @@ public final class MechanicalSafeBlock extends BaseEntityBlock {
     @Override public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
             boolean willHarvest, FluidState fluid) {
         MachineBlockEntity machine = host(level, pos);
-        if (!level.isClientSide && (machine == null || !machine.mechanicalSafe().allowInteraction(player))) return false;
+        if (!level.isClientSide && (machine == null || machine.hasUnrecoverableMechanicalSafeCovers()
+                || !machine.mechanicalSafe().allowInteraction(player))) return false;
         ItemStack toolStack = player == null ? ItemStack.EMPTY : player.getMainHandItem();
         var tool = MechanicalSafeHarvest.tool(toolStack, state.getDestroySpeed(level, pos));
         boolean removed = super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
@@ -181,6 +183,14 @@ public final class MechanicalSafeBlock extends BaseEntityBlock {
         }
         state.spawnAfterBreak(server, pos, tool, false);
         if (event.getDroppedExperience() > 0) popExperience(server, pos, event.getDroppedExperience());
+    }
+    @Override protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
+        MachineBlockEntity machine = host(level, pos);
+        // Vanilla emits shell loot before onBlockExploded: guard this earlier entry point
+        // so retaining an unreadable record cannot create duplicate shell drops.
+        if (machine != null && machine.hasUnrecoverableMechanicalSafeCovers()) return;
+        super.onExplosionHit(state, level, pos, explosion, dropConsumer);
     }
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide) {
