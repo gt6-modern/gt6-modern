@@ -5374,3 +5374,12 @@ After Pump explicitly releases the sole JVM and its final parent is normally mer
 - `docs/DECISIONS.md`
 - `docs/PARITY_MATRIX.md`
 - `docs/topics/ASSET_PROVENANCE.md`
+
+
+### Robot Arm generic-behavior regression fixtures (2026-10-13 19:51 UTC+8)
+
+The completed full-Java attempt at 8bd384d89bebb800d4c2627b9e073ad5fedf0df0 executed2107 core tests with2105 PASS and two existing generic-fixture failures; preserve that failed attempt and do not count prior NeoForge focused XML as fresh full-run evidence. Reserve exactly these two existing test paths for narrow compatibility assertions after the currently frozen remaining-module run reaches a terminal state:
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentBehaviorTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java`
+
+Keep all other ITEM_MOVER generic assertions. Exclude only the exact Robot Arm family from the generic free-use expectation and positively assert its empty-hand/tool calls remain ignored with unchanged attachment, because paid platform handling owns that family. Replace the progress-scale unrelated-generic fixture with the real still-generic CoverRetrieverItem sibling while retaining handled/inversion assertions. No production changes, paid-tool relaxation, broad exclusions or assertion deletion. Commit separately, rerun core and full validation with exact head/cache evidence, and retain both original failing JUnit records.
