@@ -440,4 +440,133 @@ public final class B04MaterialStorageGameTests {
         } finally { close(actor); clear(level, pos); }
         helper.succeed();
     }
+    static net.minecraft.nbt.CompoundTag historicalCrateSnapshot(MachineBlockEntity host, ServerLevel level, int count) {
+        var snapshot = host.saveWithFullMetadata(level.registryAccess());
+        var machine = new net.minecraft.nbt.CompoundTag(); machine.putInt("schema_version", 2);
+        machine.putString("machine_id", host.entry().id().toString());
+        var runtime = new CatalogBottleCrateRuntime(() -> {}, actor -> false, () -> false);
+        runtime.setItem(0, bottles(count, "incoming-paid-crate"));
+        machine.put("catalog_bottle_crate", runtime.save(level.registryAccess()));
+        machine.put("covers", B04MaterialStorageLifecycleGameTests.paidCovers());
+        snapshot.put("gt6modern_machine", machine); return snapshot;
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 300, batch = "b04_material_storage")
+    public static void historicalCratesKeepOpaqueSnapshotsThroughRealEntryPointsAndRecoverPaidCoversOnce(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            for (String identity : List.of("gt6modern:machine/storage_item/8700229", LEAD_CRATE)) {
+                for (int schema : new int[]{1, 2}) for (boolean reused : new boolean[]{false, true}) {
+                    for (int mode = 0; mode < 10; mode++) {
+                        clear(level, pos); var host = B04StorageInserterGameTests.place(level, pos, identity, Direction.NORTH);
+                        if (reused) host.loadAdditional(historicalCrateSnapshot(host, level, 11), level.registryAccess());
+                        var cached = host.itemHandler(Direction.UP);
+                        var supported = historicalCrateSnapshot(host, level, 7);
+                        var broken = supported.copy(); var machine = broken.getCompound("gt6modern_machine");
+                        machine.putInt("schema_version", schema);
+                        switch (mode) {
+                            case 0 -> machine.putString("catalog_bottle_crate", "unreadable-bottles");
+                            case 1 -> machine.getCompound("catalog_bottle_crate").putInt("schema_version", 91);
+                            case 2 -> machine.getCompound("catalog_bottle_crate").putInt("size", -1);
+                            case 3 -> machine.putString("covers", "unreadable-paid-covers");
+                            case 4 -> machine.getCompound("covers").putInt("schema_version", 91);
+                            case 5 -> machine.getCompound("covers").getList("sides", 10).getCompound(0)
+                                .putString("id", "gt6modern:unknown_paid_cover");
+                            case 6 -> {
+                                var bad = new net.minecraft.nbt.ListTag(); bad.add(net.minecraft.nbt.StringTag.valueOf("wrong-side-type"));
+                                machine.getCompound("covers").put("sides", bad);
+                            }
+                            case 7 -> machine.getCompound("covers").putString("host_state", "wrong-host-state-type");
+                            case 8 -> { machine.putInt("schema_version", 91); machine.remove("catalog_bottle_crate"); }
+                            case 9 -> broken.putString("gt6modern_machine", "unreadable-complete-root");
+                            default -> throw new AssertionError();
+                        }
+                        var expected = broken.get("gt6modern_machine").copy();
+                        host.loadAdditional(broken, level.registryAccess());
+                        require(host.hasUnreadableBottleCrateSnapshot(), "bad historical crate was not isolated mode=" + mode);
+                        require(cached != null && cached.getStackInSlot(0).isEmpty()
+                            && cached.extractItem(0, 64, false).isEmpty(), "cached handler exposed stale bottles");
+                        require(cached.insertItem(0, bottles(3, "blocked-insert"), false).getCount() == 3, "opaque crate accepted automation");
+                        actor.setItemInHand(InteractionHand.MAIN_HAND, bottles(3, "blocked-click"));
+                        var offered = actor.getMainHandItem().copy(); clickCrate(actor, pos, 0);
+                        require(ItemStack.matches(offered, actor.getMainHandItem()), "opaque crate changed player bottles");
+                        var wrench = B04KeyLockedSafeGameTests.wrench("wrench", "steel"); actor.setItemInHand(InteractionHand.MAIN_HAND, wrench);
+                        var originalWrench = wrench.copy(); click(actor, pos, Direction.EAST);
+                        require(ItemStack.matches(originalWrench, actor.getMainHandItem())
+                            && host.getBlockState().getValue(HorizontalDirectionalBlock.FACING) == Direction.NORTH,
+                            "opaque crate rotated or consumed wrench payment");
+                        actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(identity.equals(LEAD_CRATE) ? Items.WOODEN_PICKAXE : Items.WOODEN_AXE));
+                        actor.gameMode.destroyBlock(pos); require(level.getBlockEntity(pos) == host, "opaque crate allowed mining");
+                        for (var modeExplosion : new net.minecraft.world.level.Explosion.BlockInteraction[]{
+                                net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+                                net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                            var center = Vec3.atCenterOf(pos); var shells = new ArrayList<ItemStack>();
+                            var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1, false, modeExplosion);
+                            host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                            require(level.getBlockEntity(pos) == host && shells.isEmpty(), "opaque crate exploded before preservation gate");
+                            host.getBlockState().getBlock().onBlockExploded(host.getBlockState(), level, pos, explosion);
+                            require(level.getBlockEntity(pos) == host, "direct explosion removal lost opaque crate");
+                        }
+                        host.dropBottleCrateLegacyCovers(level, pos);
+                        MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                        require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(),
+                            "opaque crate emitted stale cover refund or loose items");
+                        var saved = host.saveWithFullMetadata(level.registryAccess());
+                        require(expected.equals(saved.get("gt6modern_machine")), "opaque incoming record was changed on resave");
+                        clear(level, pos); host = B04StorageInserterGameTests.place(level, pos, identity, Direction.NORTH);
+                        host.loadAdditional(saved, level.registryAccess());
+                        require(host.hasUnreadableBottleCrateSnapshot()
+                            && expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                            "fresh reload lost original opaque record");
+                        host.loadAdditional(supported, level.registryAccess());
+                        require(!host.hasUnreadableBottleCrateSnapshot()
+                            && ItemStack.matches(bottles(7, "incoming-paid-crate"), host.bottleCrate().getItem(0)),
+                            "supported snapshot did not replace stale inventory");
+                        B04MaterialStorageLifecycleGameTests.assertInactiveCrateCovers(level, host);
+                        var readable = host.saveWithFullMetadata(level.registryAccess()); host.loadAdditional(readable, level.registryAccess());
+                        require(actor.gameMode.destroyBlock(pos) && level.isEmptyBlock(pos), "recovered historical crate cannot be harvested");
+                        host.dropBottleCrateLegacyCovers(level, pos); host.dropBottleCrateLegacyCovers(level, pos);
+                        var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3));
+                        for (var cover : List.of(Gt6Items.SHUTTER_COVER.get(), Gt6Items.REDSTONE_EMITTER_COVER.get())) {
+                            require(drops.stream().filter(e -> e.getItem().is(cover)).mapToInt(e -> e.getItem().getCount()).sum() == 1,
+                                "paid cover was lost or refunded more than once");
+                        }
+                        var carriers = drops.stream().filter(e -> e.getItem().is(item(identity).getItem())).toList();
+                        require(carriers.size() == 1 && carriers.getFirst().getItem().getCount() == 1, "recovered crate shell was lost or duplicated");
+                        var carrier = carriers.getFirst().getItem();
+                        var state = BottleCratePortable.read(carrier, carrier.getItem(), host.entry(), level.registryAccess()).orElseThrow();
+                        var restored = new CatalogBottleCrateRuntime(() -> {}, player -> false, () -> false); restored.load(state, level.registryAccess());
+                        require(ItemStack.matches(bottles(7, "incoming-paid-crate"), restored.getItem(0)), "recovered portable bottle components changed");
+                    }
+                }
+            }
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE, batch = "b04_material_storage")
+    public static void historicalCrateSupportedEmptySnapshotClearsOldBottlesAndPaidRefunds(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        try {
+            for (String identity : List.of("gt6modern:machine/storage_item/8700229", LEAD_CRATE)) {
+                for (int schema : new int[]{1, 2}) {
+                    clear(level, pos); var host = B04StorageInserterGameTests.place(level, pos, identity, Direction.NORTH);
+                    var original = historicalCrateSnapshot(host, level, 11); host.loadAdditional(original, level.registryAccess());
+                    var broken = original.copy(); broken.getCompound("gt6modern_machine").putString("covers", "unreadable");
+                    host.loadAdditional(broken, level.registryAccess()); require(host.hasUnreadableBottleCrateSnapshot(), "opaque reset fixture failed");
+                    var generic = original.copy(); var machine = generic.getCompound("gt6modern_machine");
+                    machine.putInt("schema_version", schema); machine.remove("catalog_bottle_crate"); machine.remove("covers");
+                    host.loadAdditional(generic, level.registryAccess());
+                    require(!host.hasUnreadableBottleCrateSnapshot() && host.bottleCrate().isEmpty(), "generic empty snapshot retained old bottles");
+                    var saved = host.saveWithFullMetadata(level.registryAccess()); host.loadAdditional(saved, level.registryAccess());
+                    level.destroyBlock(pos, true); host.dropBottleCrateLegacyCovers(level, pos);
+                    var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3));
+                    require(drops.size() == 1 && ItemStack.isSameItemSameComponents(drops.getFirst().getItem(), item(identity)),
+                        "generic empty snapshot replayed stale covers or bottle carrier state");
+                }
+            }
+            helper.succeed();
+        } finally { clear(level, pos); }
+    }
+
 }

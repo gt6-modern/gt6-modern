@@ -192,6 +192,8 @@ public class MachineBlock extends BaseEntityBlock {
         if (entry != null && entry.legacyId() == 32710) {
             return java.util.List.of();
         }
+        if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return java.util.List.of();
         java.util.List<ItemStack> loot = super.getDrops(state, builder);
         if (CatalogBottleCrateRuntime.handles(entry)
                 && builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
@@ -359,6 +361,8 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.level.Explosion explosion,
         java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
         MachineBlockEntity machine = level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be : null;
+        if (machine != null && machine.hasUnreadableBottleCrateSnapshot()
+                && explosion.getBlockInteraction() != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
         if (explosion.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK
             || machine == null || machine.massStorageRemoval() == null) {
             super.onExplosionHit(state, level, pos, explosion, dropConsumer);
@@ -596,6 +600,8 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
         boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.hasUnreadableBottleCrateSnapshot()) return false;
         if (!level.isClientSide && !player.isCreative() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
             && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
@@ -614,6 +620,8 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.hasUnreadableBottleCrateSnapshot()) return false;
         if (isMaterialBookshelf()) return player != null && MechanicalSafeHarvest.canHarvest(
             entry, player.getMainHandItem(), state.getDestroySpeed(level, pos));
         return super.canHarvestBlock(state, level, pos, player);
@@ -653,6 +661,8 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     public void onBlockExploded(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.Explosion explosion) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.hasUnreadableBottleCrateSnapshot()) return;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.enderGarbageBin() != null) machine.enderGarbageBin().onExploded();
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine

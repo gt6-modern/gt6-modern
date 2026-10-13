@@ -870,4 +870,124 @@ class MachineBlockEntityTest {
         }
     }
 
+    @Test void historicalCrateMainAndPaidCoversAreOneAtomicSnapshotAcrossFreshAndReusedHosts() {
+        for (String identity : List.of("gt6modern:machine/storage_item/8700229", "gt6modern:machine/storage_item/8600189")) {
+            var entry = MachineCatalog.loadDefault().entries().stream()
+                .filter(candidate -> candidate.id().toString().equals(identity)).findFirst().orElseThrow();
+            for (int outer : new int[]{1, 2}) for (boolean reused : new boolean[]{false, true}) {
+                for (int mainCase = 0; mainCase < 5; mainCase++) for (int coverCase = 0; coverCase < 11; coverCase++) {
+                    var host = entity(entry);
+                    if (reused) host.loadAdditional(materialCrateSnapshot(entry, 11), registries());
+                    var cached = host.itemHandler(null);
+                    CompoundTag incoming = materialCrateSnapshot(entry, 3);
+                    var machine = incoming.getCompound("gt6modern_machine");
+                    machine.putInt("schema_version", outer);
+                    if (mainCase == 1) machine.remove("catalog_bottle_crate");
+                    if (mainCase == 2) machine.putString("catalog_bottle_crate", "opaque-main");
+                    if (mainCase == 3) machine.getCompound("catalog_bottle_crate").putInt("schema_version", 91);
+                    if (mainCase == 4) machine.getCompound("catalog_bottle_crate").putInt("size", -1);
+                    if (coverCase == 1) machine.remove("covers");
+                    if (coverCase == 2) machine.put("covers", new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                        org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {}).savePersistent());
+                    if (coverCase == 3) machine.put("covers", new net.minecraft.nbt.ListTag());
+                    if (coverCase == 4) machine.putString("covers", "opaque-covers");
+                    if (coverCase == 5) machine.getCompound("covers").putInt("schema_version", 91);
+                    if (coverCase == 6) machine.getCompound("covers").putString("sides", "not-a-list");
+                    if (coverCase == 7) machine.getCompound("covers").putString("host_state", "not-a-compound");
+                    if (coverCase == 8) {
+                        var list = new net.minecraft.nbt.ListTag(); list.add(net.minecraft.nbt.StringTag.valueOf("bad-side"));
+                        machine.getCompound("covers").put("sides", list);
+                    }
+                    if (coverCase == 9) {
+                        var list = new net.minecraft.nbt.ListTag(); var row = new CompoundTag();
+                        row.putString("side", "up"); row.putString("id", "gt6modern:unknown_paid_cover");
+                        list.add(row); machine.put("covers", list);
+                    }
+                    if (coverCase == 10) {
+                        var list = new net.minecraft.nbt.ListTag(); var row = new CompoundTag();
+                        row.putString("side", "up"); row.putString("id", org.gt6modern.neoforge.attachment.Gt6Attachments.REDSTONE_EMITTER.defaultAttachment().id().toString());
+                        list.add(row); machine.put("covers", list);
+                    }
+                    boolean rejected = mainCase >= 2 || coverCase >= 4 && coverCase <= 9;
+                    String context = identity + "/" + outer + "/" + reused + "/" + mainCase + "/" + coverCase;
+                    host.loadAdditional(incoming, registries());
+                    assertEquals(rejected, host.hasUnreadableBottleCrateSnapshot(), context);
+                    var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                    assertFalse(host.hasCovers(), context);
+                    if (rejected) {
+                        assertEquals(machine, saved.get("gt6modern_machine"), context);
+                        assertTrue(cached.getStackInSlot(0).isEmpty(), context);
+                        assertTrue(cached.extractItem(0, 64, false).isEmpty(), context);
+                        assertEquals(2, cached.insertItem(0, new net.minecraft.world.item.ItemStack(
+                            net.minecraft.world.item.Items.GLASS_BOTTLE, 2), false).getCount(), context);
+                        // Missing outer data is a partial update, never an instruction to clear isolation.
+                        host.loadAdditional(new CompoundTag(), registries());
+                        var noOp = new CompoundTag(); host.saveAdditional(noOp, registries());
+                        assertEquals(machine, noOp.get("gt6modern_machine"), context);
+                        var reload = entity(entry); reload.loadAdditional(saved, registries());
+                        var resaved = new CompoundTag(); reload.saveAdditional(resaved, registries());
+                        assertEquals(machine, resaved.get("gt6modern_machine"), context);
+                        assertTrue(reload.hasUnreadableBottleCrateSnapshot(), context);
+                        // A fully supported replacement restores the actual incoming inventory and paid cover.
+                        host.loadAdditional(materialCrateSnapshot(entry, 7), registries());
+                        assertFalse(host.hasUnreadableBottleCrateSnapshot(), context);
+                        assertEquals(7, host.bottleCrate().getItem(0).getCount(), context);
+                        var restored = new CompoundTag(); host.saveAdditional(restored, registries());
+                        assertEquals(materialCrateSnapshot(entry, 7).getCompound("gt6modern_machine").get("covers"),
+                            restored.getCompound("gt6modern_machine").get("covers"), context);
+                    } else {
+                        assertEquals(mainCase == 1 ? 0 : 3, host.bottleCrate().getItem(0).getCount(), context);
+                        var expectedCovers = (coverCase == 0 || coverCase == 10) ? materialCrateSnapshot(entry, 3).getCompound("gt6modern_machine").get("covers")
+                            : new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                                org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {}).savePersistent();
+                        assertEquals(expectedCovers, saved.getCompound("gt6modern_machine").get("covers"), context);
+                    }
+                }
+            }
+        }
+    }
+
+    @Test void historicalCrateOpaqueOuterEnvelopesRetainTheirExactTypeAndRecoverThroughEmptyLegacySnapshots() {
+        for (int legacyId : new int[]{8700, 8600}) {
+            var entry = MachineCatalog.loadDefault().getByLegacyId(legacyId).getFirst();
+            for (boolean reused : new boolean[]{false, true}) for (int mode = 0; mode < 6; mode++) {
+                var host = entity(entry);
+                if (reused) host.loadAdditional(materialCrateSnapshot(entry, 11), registries());
+                var incoming = materialCrateSnapshot(entry, 3); var machine = incoming.getCompound("gt6modern_machine");
+                switch (mode) {
+                    case 0 -> incoming.putString("gt6modern_machine", "original-raw-root");
+                    case 1 -> { machine.putInt("schema_version", 9); machine.remove("catalog_bottle_crate"); }
+                    case 2 -> machine.remove("schema_version");
+                    case 3 -> machine.putString("schema_version", "2");
+                    case 4 -> machine.putString("machine_id", "gt6modern:machine/storage_item/foreign");
+                    case 5 -> machine.remove("machine_id");
+                    default -> throw new AssertionError();
+                }
+                host.loadAdditional(incoming, registries()); assertTrue(host.hasUnreadableBottleCrateSnapshot());
+                var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                assertEquals(incoming.get("gt6modern_machine"), saved.get("gt6modern_machine"));
+                var legacy = materialCrateSnapshot(entry, 1); var clear = legacy.getCompound("gt6modern_machine");
+                clear.remove("catalog_bottle_crate"); clear.remove("covers");
+                host.loadAdditional(legacy, registries()); assertFalse(host.hasUnreadableBottleCrateSnapshot());
+                assertTrue(host.bottleCrate().isEmpty());
+                var reset = new CompoundTag(); host.saveAdditional(reset, registries());
+                assertEquals(new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                    org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {}).savePersistent(),
+                    reset.getCompound("gt6modern_machine").get("covers"));
+            }
+        }
+    }
+
+    private static CompoundTag materialCrateSnapshot(MachineCatalogEntry entry, int bottles) {
+        var donor = entity(entry);
+        donor.bottleCrate().setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GLASS_BOTTLE, bottles));
+        var snapshot = new CompoundTag(); donor.saveAdditional(snapshot, registries());
+        var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+        covers.install(org.gt6modern.core.attachment.AttachmentSide.UP,
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REDSTONE_EMITTER.defaultAttachment());
+        snapshot.getCompound("gt6modern_machine").put("covers", covers.savePersistent());
+        return snapshot;
+    }
+
 }

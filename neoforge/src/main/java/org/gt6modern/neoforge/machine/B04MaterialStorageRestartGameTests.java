@@ -93,10 +93,10 @@ public final class B04MaterialStorageRestartGameTests {
         }
         ItemStack oldShelf = item(LEAD_SHELF); oldShelf.setCount(64); container(level, MARKER).setItem(1, oldShelf);
         ItemStack oldCrate = item(LEAD_CRATE); oldCrate.setCount(64); container(level, MARKER).setItem(2, oldCrate);
-        CompoundTag tag = new CompoundTag(); tag.putString("run", run); tag.putString("prepare_process", PROCESS); tag.putString("phase", "prepared"); marker(level, tag);
+        CompoundTag tag = new CompoundTag(); tag.putString("run", run); tag.putString("prepare_process", PROCESS); tag.putString("phase", "prepared"); prepareOpaqueCrates(level, tag); marker(level, tag);
         helper.startSequence().thenIdle(15).thenExecute(() -> {
-            verifyHosts(level, run); verifyOldStacks(level);
-            com.mojang.logging.LogUtils.getLogger().info("B04_MATERIAL_STORAGE_RESTART_PREPARED process={} run={} shelves=5 crates=5 paidCovers=4 countdown=107; save-all flush and stop required", PROCESS, run);
+            verifyHosts(level, run); verifyOldStacks(level); verifyOpaqueCrates(level, tag);
+            com.mojang.logging.LogUtils.getLogger().info("B04_MATERIAL_STORAGE_RESTART_PREPARED process={} run={} shelves=5 crates=5 paidCovers=4 opaqueHistoricalCrates=2 countdown=107; save-all flush and stop required", PROCESS, run);
         }).thenSucceed();
     }
 
@@ -106,7 +106,7 @@ public final class B04MaterialStorageRestartGameTests {
         String run = tag.getString("run"), previous = tag.getString("prepare_process");
         require(tag.getString("phase").equals("prepared") && !run.isEmpty(), "missing prepared phase");
         require(!previous.isEmpty() && !PROCESS.equals(previous), "first verify requires a distinct process token");
-        verifyHosts(level, run); verifyOldStacks(level);
+        verifyHosts(level, run); verifyOldStacks(level); recoverOpaqueCrates(level, tag);
         for (int i = 0; i < representatives().size(); i++) {
             var host = (MachineBlockEntity) level.getBlockEntity(pos(i));
             // The old shelf's paid UP shutter is deliberately closed; use an uncovered
@@ -129,8 +129,8 @@ public final class B04MaterialStorageRestartGameTests {
         verifyRecovered(level, run);
         tag.putString("remove_process", PROCESS); tag.putString("phase", "removed"); marker(level, tag);
         helper.startSequence().thenIdle(15).thenExecute(() -> {
-            require(level.getEntitiesOfClass(ItemEntity.class, AREA).isEmpty(), "removal replayed extra drops"); verifyRecovered(level, run);
-            com.mojang.logging.LogUtils.getLogger().info("B04_MATERIAL_STORAGE_RESTART_REMOVED process={} previousProcess={} run={} shelves=5 carriers=5 paidCovers=4; save-all flush and stop required", PROCESS, previous, run);
+            require(level.getEntitiesOfClass(ItemEntity.class, AREA).isEmpty(), "removal replayed extra drops"); verifyRecovered(level, run); verifyOpaqueRecovered(level);
+            com.mojang.logging.LogUtils.getLogger().info("B04_MATERIAL_STORAGE_RESTART_REMOVED process={} previousProcess={} run={} shelves=5 carriers=5 paidCovers=4 recoveredOpaqueCarriers=2 recoveredOpaqueCovers=4; save-all flush and stop required", PROCESS, previous, run);
         }).thenSucceed();
     }
 
@@ -142,9 +142,9 @@ public final class B04MaterialStorageRestartGameTests {
         require(!previous.isEmpty() && !PROCESS.equals(previous) && !PROCESS.equals(tag.getString("prepare_process")), "second verify requires a third distinct process token");
         helper.startSequence().thenExecuteFor(20, () -> {
             for (int i = 0; i < representatives().size(); i++) require(level.isEmptyBlock(pos(i)), "removed material furniture reappeared");
-            require(level.getEntitiesOfClass(ItemEntity.class, AREA).isEmpty(), "saved removal replayed world drops"); verifyRecovered(level, run); verifyOldStacks(level);
+            require(level.getEntitiesOfClass(ItemEntity.class, AREA).isEmpty(), "saved removal replayed world drops"); verifyRecovered(level, run); verifyOldStacks(level); verifyOpaqueRecovered(level);
         }).thenExecute(() -> com.mojang.logging.LogUtils.getLogger().info(
-            "B04_MATERIAL_STORAGE_RESTART_VERIFIED process={} previousProcess={} prepareProcess={} run={} shelves=5 carriers=5 paidCovers=4 duplicateDrops=false",
+            "B04_MATERIAL_STORAGE_RESTART_VERIFIED process={} previousProcess={} prepareProcess={} run={} shelves=5 carriers=5 paidCovers=4 recoveredOpaqueCarriers=2 recoveredOpaqueCovers=4 duplicateDrops=false",
             PROCESS, previous, tag.getString("prepare_process"), run)).thenSucceed();
     }
 
@@ -201,4 +201,81 @@ public final class B04MaterialStorageRestartGameTests {
             }
         }
     }
+    private static final List<String> OPAQUE_IDENTITIES = List.of(LEAD_CRATE, "gt6modern:machine/storage_item/8700229");
+    private static final BlockPos OPAQUE_RECOVERED = BASE.east(4).south(10);
+    private static BlockPos opaquePos(int index) { return BASE.east(index * 2).south(12); }
+    private static final AABB OPAQUE_AREA = new AABB(BASE.south(12)).expandTowards(3, 3, 0).inflate(1);
+
+    private static void prepareOpaqueCrates(ServerLevel level, CompoundTag marker) {
+        require(level.isEmptyBlock(OPAQUE_RECOVERED), "opaque recovery chest occupied");
+        level.setBlockAndUpdate(OPAQUE_RECOVERED, Blocks.CHEST.defaultBlockState());
+        for (int i = 0; i < OPAQUE_IDENTITIES.size(); i++) {
+            require(level.isEmptyBlock(opaquePos(i)), "opaque restart fixture occupied");
+            var host = B04StorageInserterGameTests.place(level, opaquePos(i), OPAQUE_IDENTITIES.get(i), Direction.NORTH);
+            var supported = historicalCrateSnapshot(host, level, 7);
+            var broken = supported.copy(); var machine = broken.getCompound("gt6modern_machine");
+            if (i == 0) machine.getCompound("catalog_bottle_crate").putInt("schema_version", 91);
+            else machine.putString("covers", "preserve-paid-cover-record-through-real-restart");
+            host.loadAdditional(broken, level.registryAccess()); host.setChanged();
+            marker.put("opaque_expected_" + i, machine.copy());
+            marker.put("opaque_supported_" + i, supported.copy());
+        }
+        verifyOpaqueCrates(level, marker);
+    }
+
+    private static void verifyOpaqueCrates(ServerLevel level, CompoundTag marker) {
+        for (int i = 0; i < OPAQUE_IDENTITIES.size(); i++) {
+            require(level.getBlockEntity(opaquePos(i)) instanceof MachineBlockEntity, "opaque host missing across restart");
+            var host = (MachineBlockEntity) level.getBlockEntity(opaquePos(i));
+            require(host.hasUnreadableBottleCrateSnapshot(), "restart normalized unknown historical crate data");
+            require(marker.getCompound("opaque_expected_" + i).equals(
+                host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")), "restart changed complete opaque incoming envelope");
+            var handler = host.itemHandler(Direction.UP);
+            require(handler != null && handler.getStackInSlot(0).isEmpty() && handler.extractItem(0, 64, false).isEmpty()
+                && handler.insertItem(0, new ItemStack(Items.GLASS_BOTTLE, 2), false).getCount() == 2,
+                "restart allowed automation through opaque crate");
+            host.dropBottleCrateLegacyCovers(level, opaquePos(i));
+        }
+        require(level.getEntitiesOfClass(ItemEntity.class, OPAQUE_AREA).isEmpty(), "opaque restart emitted a premature paid refund");
+    }
+
+    private static void recoverOpaqueCrates(ServerLevel level, CompoundTag marker) {
+        verifyOpaqueCrates(level, marker);
+        for (int i = 0; i < OPAQUE_IDENTITIES.size(); i++) {
+            var host = (MachineBlockEntity) level.getBlockEntity(opaquePos(i));
+            host.loadAdditional(marker.getCompound("opaque_supported_" + i), level.registryAccess());
+            require(!host.hasUnreadableBottleCrateSnapshot()
+                && ItemStack.matches(bottles(7, "incoming-paid-crate"), host.bottleCrate().getItem(0)),
+                "supported restart recovery failed exact incoming inventory");
+            assertInactiveCrateCovers(level, host);
+            level.destroyBlock(opaquePos(i), true); host.dropBottleCrateLegacyCovers(level, opaquePos(i));
+        }
+        int slot = 0;
+        for (var drop : level.getEntitiesOfClass(ItemEntity.class, OPAQUE_AREA)) {
+            require(slot < 27, "opaque recovery overflow"); container(level, OPAQUE_RECOVERED).setItem(slot++, drop.getItem().copy()); drop.discard();
+        }
+        verifyOpaqueRecovered(level);
+    }
+
+    private static void verifyOpaqueRecovered(ServerLevel level) {
+        var stacks = new java.util.ArrayList<ItemStack>();
+        for (int slot = 0; slot < 27; slot++) stacks.add(container(level, OPAQUE_RECOVERED).getItem(slot));
+        require(stacks.stream().mapToInt(ItemStack::getCount).sum() == 6, "opaque recovery must conserve2 carriers+4 paid covers");
+        for (var cover : List.of(Gt6Items.SHUTTER_COVER.get(), Gt6Items.REDSTONE_EMITTER_COVER.get())) {
+            require(stacks.stream().filter(s -> s.is(cover)).mapToInt(ItemStack::getCount).sum() == 2,
+                "opaque restart lost or replayed paid cover refunds");
+        }
+        for (String identity : OPAQUE_IDENTITIES) {
+            var matches = stacks.stream().filter(s -> s.is(item(identity).getItem())).toList();
+            require(matches.size() == 1 && matches.getFirst().getCount() == 1, "opaque restart carrier identity/count changed");
+            var carrier = matches.getFirst(); var entry = org.gt6modern.core.machine.MachineCatalog.loadDefault().entries().stream()
+                .filter(e -> e.id().toString().equals(identity)).findFirst().orElseThrow();
+            var state = BottleCratePortable.read(carrier, carrier.getItem(), entry, level.registryAccess()).orElseThrow();
+            var runtime = new CatalogBottleCrateRuntime(() -> {}, player -> false, () -> false); runtime.load(state, level.registryAccess());
+            require(ItemStack.matches(bottles(7, "incoming-paid-crate"), runtime.getItem(0)), "opaque restart lost exact bottle components");
+        }
+        for (int i = 0; i < OPAQUE_IDENTITIES.size(); i++) require(level.isEmptyBlock(opaquePos(i)), "recovered opaque host reappeared");
+        require(level.getEntitiesOfClass(ItemEntity.class, OPAQUE_AREA).isEmpty(), "opaque restart replayed duplicate drops");
+    }
+
 }

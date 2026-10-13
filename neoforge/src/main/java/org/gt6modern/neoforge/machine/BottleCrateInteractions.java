@@ -32,6 +32,7 @@ final class BottleCrateInteractions {
         if (!(level.getBlockEntity(pos) instanceof MachineBlockEntity machine) || machine.bottleCrate() == null) {
             return InteractionResult.PASS;
         }
+        if (machine.hasUnreadableBottleCrateSnapshot()) return InteractionResult.FAIL;
         ItemStack held = player.getItemInHand(hand);
         if (ToolItemStateAdapter.supportsAction(held, "wrench")) {
             Direction target = SensorPanelInteractions.wrenchTarget(hit.getDirection(),
