@@ -5630,3 +5630,18 @@ Read-only inspection after the Vent candidate checkpoint confirms two inherited 
 - `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
 
 Use a truly still-generic family (e.g. current CoverDrain, without asserting it must remain generic forever) for the unrelated progress fixture, keeping handled/inversion assertions. Add a positive exact Vent ALLOW_ALL policy expectation in the all-family selector contract, preserving every other family assertion and keeping the dedicated Vent ignored-interaction checks. Do not weaken tests, change production or alter the active Retriever tree. CatalogAttachmentBehaviorTest was inspected and its current explicit family table does not include Vent, so it needs no change for this finding. Keep PressureValve's separately authorized expectation change distinct, then merge both final parent fixes normally. Re-run static delta review and actual tests when the sole JVM is handed over; existing source-only archive remains a historical candidate, not proof of these newer changes.
+
+
+### Vent official language generation and serial validation handoff (2026-10-13 22:53 UTC+8)
+
+Retriever final production9c38b10d completed14 native, three independent JVM ABC, default formal1314/1306/8 unchanged environment failures and final4761 Java/build; its JVM is stopped. After its final documentation head is delivered and normally merged into reviewed Vent5ef7bea0, and after the real legacy checkout is explicitly released and moved, Vent receives the sole serial JVM. Do not copy or relabel Retriever evidence as Vent validation. Use existing verified shared toolchain/cache and an independent project cache; preserve frozen run heads, actual failures, fresh versus reused results and stopped worlds. No other simultaneous JVM.
+
+Reserve only these six official generated outputs for the four actual Vent message keys (expected15995 to15999) and corresponding canonical locale metadata/reviewed payloadDigest:
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+
+Run official generation independently twice and compare all resource hashes; expected51677 generated resources unchanged. No hand edits, recipe/tag/model/catalog identity/translationKeyCount/form/material counts changes, or provider registration. Stop and report additional outputs before retaining them. The candidate's three source PNGs and118 asset lock remain source scope, not justification for broad generated changes. Vent finite three-native-dimension/three-host contract, custom biome/GC and natural parts/acquisition OPEN, Bronze weaker inherited fluid limits, independent TCP NOT_RUN and no client visual acceptance remain explicit. Compile/focused/full tests then actual native/ABC/default formal gates must report only real results. Final three ledger appendices will be reserved separately.
