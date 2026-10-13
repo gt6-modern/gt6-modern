@@ -5859,3 +5859,135 @@ Owner: dot, existing Crafting1001 runtime source window. Add exactly `neoforge/s
 Owner: dot, same Crafting1001 runtime source window. Add exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java` for routing paid crowbar recovery of an already-installed exact1001 before ordinary bookshelf slot interaction. This path also has the separately isolated PR406 correction; preserve that correction when combining the branches before validation.
 
 Static review of78a62d8f found the shared Crafting handler wrongly requires new-installation permission even for recovery of a retained paid cover. Normal Bookshelf rotation can retain a cover on its new book face, and historical Drawer/Hopper front covers already have a source-defined paid recovery path. In the previously reserved Crafting handler/tests, separate current-owner/reach/held-stack/permission checks from new-installation/ordinary-use side restrictions, allowing only existing exact1001 paid crowbar recovery on those faces. Do not expand legal installation sides or bypass cancellation/access rules. Verify via actual block/game-mode dispatch for rotated Bookshelf and retained Drawer/Hopper front cover, including insufficient payment. No new owner persistence or generic recovery framework. No JVM until separately granted.
+
+
+### B04 PR411 comparator isolation follow-up — 2026-10-13 19:07 UTC
+
+Owner: dot, existing PR411 correction window, no new paths. Codex on actual81574da1 found https://github.com/gt6-modern/gt6-modern/pull/411#discussion_r4262819950: opaque Chest still exposes cached inventory through comparator output and does not notify output changes on entering/leaving isolation. Within the existing MachineBlock/MachineBlockEntity/host-test/native-lifecycle/report reservation, gate this comparator output and notify after the opaque state is set or cleared using the existing setChanged neighbour-output contract. Add actual comparator/lamp transition regressions and preserve whole owner snapshots and normal Chest behavior. Source-only until PR406 releases the sole JVM; new source must be validated and re-reviewed before merging.
+
+### B04 combined review-fix and remaining cover integration — 2026-10-13 19:07 UTC
+
+Owner: dot, same B04 package, an isolated descendant of frozen Valve4e5cabe12dfc2460e7b96e481d3a7dedbf846135. No new package claim. Reuse that existing checkout and build area rather than duplicating a full resource tree; preserve old source commits and execution evidence. Initial work is source-only while PR406/411 own the serial JVM. Current/future source changes from those correction tasks must be reconciled before final validation.
+
+Exact integration write window (union of previously reserved stage paths and the confirmed missing mainline corrections):
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentRuntime.java`
+- `core/src/main/java/org/gt6modern/core/attachment/CraftingCoverState.java`
+- `core/src/main/java/org/gt6modern/core/attachment/DrainCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentBehaviorTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentRuntimeTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CraftingCoverStateTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/DrainCoverProfileTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/drain-cover-source.tsv`
+- `docs/DECISIONS.md`
+- `docs/LEGACY_MAPPING.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/reports/B04-COMBINED-COVERS-INTEGRATION-2026-10-13.md`
+- `docs/reports/B04-CRAFTING-COVER-SOURCE-PREP-2026-10-13.md`
+- `docs/reports/B04-DRAIN-COVER-RUNTIME-2026-10-13.md`
+- `docs/reports/B04-DRAIN-COVER-SOURCE-PREP-2026-10-13.md`
+- `docs/reports/B04-FILTER-REVIEW-FOLLOWUP-2026-10-12.md`
+- `docs/reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md`
+- `docs/reports/B04-VANILLA-BOOKSHELVES-2026-10-12.md`
+- `docs/topics/ASSET_PROVENANCE.md`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/models/item/standalone_multi_item_technological_1001.json`
+- `neoforge/src/generated/resources/assets/gt6modern/models/item/standalone_multi_item_technological_1020.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/crafting_cover/1001.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/drain_cover/1020.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/filter_blocks/fluids.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/filter_blocks/items.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/filter_blocks/items_fluids.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/filter_blocks/prefix.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/filter_blocks/reset_fluid_filter_cover.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/filter_blocks/reset_item_filter_cover.json`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverAcquisitionGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverRestartGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverRestartGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/CraftingCoverInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/DrainCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/DrainCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/CraftingCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/DrainCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/DrainCoverTooltips.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/FilterScreen.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/CraftingCoverCraftingRecipeProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/FilterBlockCraftingRecipeProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/Gt6DataGenerators.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterItemModelProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BookshelfGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04BookshelfLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ChestLockerGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04ChestLockerLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04FilterAcquisitionGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04FilterGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogBookshelfRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogDrawerBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogHopperBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/ChestInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/EnergyEndpointCoverGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogFluidPipeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/ComponentFluidPipeTank.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/0.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/1.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/2.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/3.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/4.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/5.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/back.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/front.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/sides.png`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/DrainCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/DrainCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/SideAttachmentComponentTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/CraftingCoverTextureTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/DrainCoverTextureResourceContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/DrainCoverTooltipsTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/FilterScreenResourcesTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/CraftingCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/FilterBlockCraftingRecipeProviderTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogBookshelfRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogChestWorldHostTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogDrawerLockerWorldHostTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/FilterRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/ItemPipelineStateTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineAttachmentPlatformTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/recipe/OreDictionaryBookRegistryTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/BrassItemPipeBlockEntityTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntityTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntityTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/DrainCoverOwnedTargetTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/drain-cover-recipe-source.tsv`
+
+Order and boundaries:
+1. Forward-port the missing Filter402 product paths from the real path-limited10ad860f→40f12a4a integration diff. Its dedicated Filter code/tests and six recipe outputs remain pre-fix in the Valve/Drain/Crafting branches. Preserve later StarterTranslations entries and add only the missing any_material entry. Do not import stale coordination/rebaseline files or pretend incomplete original0686773 ancestors are present.
+2. Bring the actual reviewed PR411 correction and its new comparator follow-up forward, preserving later MachineBlock barrel/box/chest/drawer fire and material-wrench-storage rules, existing owner guards, and deposit-before-remove. Preserve all report histories; never relabel prior runs as combined-head results.
+3. Bring PR406 compact-visual production/tests and necessary corrected fixtures forward. The Valve branch already has paid wrench handling plus later paid-cover dispatch: retain it rather than replacing BookshelfInteractions with an older version.
+4. Normally merge Drain79e02dc9 and Crafting4f842601. Resolve additively: Vent/Valve/Drain ALLOW_ALL tests, Drain's CoverRedstoneConductorIN generic fixture, exact Crafting handler, Drain generic exclusion/NONE guards, and both provenance sections. Keep the existing conditional finite Drain environment/event-loading limits, source thermal differences and all stated unsupported dependencies.
+5. Register only the two prepared Drain/Crafting recipe providers in Gt6DataGenerators, integrate the real existing legacy item texture mappings for1001/1020 (both existing generated item models currently use iron_nugget), and generate only from official tools once the JVM is granted. The enumerated generated outputs may change only as official output; do not hand-edit counts/digests or replace newer outputs with old branch versions. If additional paths change, stop and extend the exact window before committing them.
+6. Freeze a real combined head, review conflicts semantically, perform focused corrections/policy tests, two independent official generation passes and a combined test/build. Run affected native behavior and still-unrun Valve/Drain/Crafting/restart stages serially. Reuse only unchanged-code evidence with explicit original-head attribution; do not claim unrun whole-head passes or independent TCP proof. Final shared ledgers are append-only after measured results. Publication/merge remains subject to the actual latest review/dependency requirements.
+
+Do not write main product files directly, change another owner's code, delete worlds/evidence, introduce source/build/world symlinks, invent Git ancestry, broaden finite-stage promises, or launch a second JVM. Preserve user-pending cleanup/cancellation boundaries.
