@@ -4952,3 +4952,22 @@ Exactly52 product/source/test/document/derived paths below, plus this CLAIMS fil
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6994_to_6995.json`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6993_to_6994.json`
 - `neoforge/src/generated/resources/data/gt6modern/recipe/b04/item_barrel_box/convert_6996_to_6993.json`
+
+
+## B04 Conveyor Cover initial exact-path window (2026-10-13 08:30 UTC+8)
+
+同一 B04 owner GPTdot；内部实现者 implement_b04_conveyor_covers。独立分支 `b04/conveyor-covers-20261013` / source-only parent `3fa412a0744b57f3dbdebeeb93e21c6b1fac0a16`。本轮只登记已核实必需的十档 core/获取/名称窗口；runtime、视觉、生成产物及其测试待实际接缝逐路径确认后追加，不预占计划全部 hook。本族完整目标仍含真实安装、server tick、保存、视觉、原生与三进程验收；此次登记不是缩减产品要求或完成声明。主实现者唯一写 Gt6DataGenerators；不同独立树不改前序验证树。当前唯一重型 JVM 属 Drawer，所有 Java/Gradle/datagen/native 为 NOT_RUN 且须根明确交接。Safe 发布等待未解除，禁止产品发布/评论/合并；保留 B01 PARTIAL、B10及其他全部条目，无三ACTIVE数量cap，依赖与写冲突约束继续有效。官方 neoforge/build.gradle runData --output 为 src/generated/resources，配方及语言派生不得误写 main/resources；正式生成窗口后追加十 recipe / en_us / zh_cn / coverage 实际路径。Motor 制造仍 B02 提供方边界；B04 relay 宿主尾项仍本包后续责任。
+
+- `core/src/main/java/org/gt6modern/core/attachment/ConveyorCoverProfile.java`
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/test/java/org/gt6modern/core/attachment/ConveyorCoverProfileTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentBehaviorTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/conveyor-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/ConveyorCoverCraftingRecipeProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/Gt6DataGenerators.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/ConveyorCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/attachment/conveyor-recipes-source.tsv`
+- `tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyFormContentCatalogGenerator.java`
+- `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyFormContentCatalogGeneratorTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterLanguageProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/LocalizationResourcesTest.java`
