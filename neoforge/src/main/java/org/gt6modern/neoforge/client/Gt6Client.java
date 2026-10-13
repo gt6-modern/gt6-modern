@@ -51,6 +51,8 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerF04ItemColors);
         modEventBus.addListener(Gt6Client::registerMassStorageBlockColors);
         modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
+        modEventBus.addListener(Gt6Client::registerLargeBoilerBlockColors);
+        modEventBus.addListener(Gt6Client::registerLargeBoilerItemColors);
     }
 
     private static void registerMassStorageBlockColors(
@@ -91,10 +93,53 @@ public final class Gt6Client {
         });
     }
 
-    private static void registerF04BlockColors(
+    /**
+     * Per-material tint for the large-boiler multiblock mains (17201-17205). Their models'
+     * colored layer is a grayscale mask and the five tiers are otherwise identical, so the
+     * base pass's tintindex 0 resolves to the catalog material's colour. The same five ids
+     * are the only rows this registration covers (scoped to this B10 change); every other
+     * registration is untouched.
+     */
+    private static void registerLargeBoilerBlockColors(
         net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
     ) {
-        org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock
+                && isLargeBoiler(machineBlock.entry())) {
+                event.register((state, world, pos, tint) -> tint == 0 ? largeBoilerColor(machineBlock.entry()) : -1,
+                    block.get());
+            }
+        });
+    }
+
+    private static void registerLargeBoilerItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock
+                && isLargeBoiler(machineBlock.entry())) {
+                event.register((stack, tint) -> tint == 0 ? largeBoilerColor(machineBlock.entry()) : -1,
+                    block.get().asItem());
+            }
+        });
+    }
+
+    private static boolean isLargeBoiler(org.gt6modern.core.machine.MachineCatalogEntry entry) {
+        return entry.family() == org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY
+            && entry.legacyClass().equals("MultiTileEntityLargeBoiler");
+    }
+
+    private static int largeBoilerColor(org.gt6modern.core.machine.MachineCatalogEntry entry) {
+        String material = entry.materialId();
+        return material.isEmpty()
+            ? -1
+            : org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                org.gt6modern.core.material.MaterialId.parse(material)).argb();
+    }
+
+    private static void registerF04BlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {        org.gt6modern.neoforge.registration.Gt6Blocks.catalogStandaloneBlocks().forEach((id, block) -> {
             if (org.gt6modern.neoforge.data.StandaloneBlockColors.contains(id.getPath())) {
                 event.register(org.gt6modern.neoforge.data.StandaloneBlockColors::block, block.get());
             }

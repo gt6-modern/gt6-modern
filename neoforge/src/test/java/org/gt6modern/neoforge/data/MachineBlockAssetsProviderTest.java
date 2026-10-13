@@ -358,4 +358,42 @@ class MachineBlockAssetsProviderTest {
             }
         }
     }
+    /**
+     * The large boiler rows carry five distinct catalog materials but one shared grayscale
+     * shell, so the provider must give the base pass tintindex 0 (letting the client colour it)
+     * and the overlay pass must stay untinted. Also pins the five material ids the client
+     * registration resolves, so a catalog change that collapses them would fail here.
+     */
+    @Test
+    void largeBoilerMainsTintTheirBasePassPerMaterial() throws IOException {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+            "gt6modern", "machine/multiblock_energy/17201");
+        JsonObject model = MachineBlockAssetsProvider.s9MultiBlockMainJson("multiblockmains/large_boiler");
+        JsonArray elements = model.getAsJsonArray("elements");
+        assertEquals(2, elements.size(), "base pass plus overlay pass");
+        JsonObject baseFaces = elements.get(0).getAsJsonObject().getAsJsonObject("faces");
+        JsonObject overlayFaces = elements.get(1).getAsJsonObject().getAsJsonObject("faces");
+        for (String side : new String[] {"north", "south", "west", "east", "up", "down"}) {
+            assertEquals(0, baseFaces.getAsJsonObject(side).get("tintindex").getAsInt(),
+                "base pass must be tintable on " + side);
+            assertTrue(!overlayFaces.getAsJsonObject(side).has("tintindex"),
+                "overlay pass must stay untinted on " + side);
+        }
+
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(17201, "gt6modern:stainless_steel");
+        expected.put(17202, "gt6modern:titanium");
+        expected.put(17203, "gt6modern:tungstensteel");
+        expected.put(17204, "gt6modern:adamantium");
+        expected.put(17205, "gt6modern:invar");
+        var seen = new java.util.LinkedHashSet<String>();
+        for (var entry : expected.entrySet()) {
+            MachineCatalogEntry row = MachineCatalog.loadDefault().entries().stream()
+                .filter((e) -> e.legacyId() == entry.getKey())
+                .findFirst().orElseThrow();
+            assertEquals(entry.getValue(), row.materialId(), "material of " + entry.getKey());
+            seen.add(row.materialId());
+        }
+        assertEquals(5, seen.size(), "the five boilers must stay five distinct materials");
+    }
 }

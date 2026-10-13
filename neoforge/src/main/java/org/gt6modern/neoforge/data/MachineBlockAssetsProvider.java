@@ -1094,7 +1094,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
      * set on the facing side. No active variants (structure state has no D145 channel).
      */
-    private static JsonObject s9MultiBlockMainJson(String dir) {
+    static JsonObject s9MultiBlockMainJson(String dir) {
         String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1124,6 +1124,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
                 face.addProperty("cullface", side);
+                // The colored layer is a grayscale tint mask and the tiers are otherwise
+                // identical, so the base pass carries tintindex 0 and Gt6Client registers the
+                // per-material colour for these ids. The overlay pass stays untinted.
+                if (!overlay) face.addProperty("tintindex", 0);
                 faces.add(side, face);
             }
             element.add("faces", faces); elements.add(element);
