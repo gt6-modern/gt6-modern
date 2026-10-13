@@ -5463,3 +5463,11 @@ Reserve two additional exact existing block paths solely to preserve these opaqu
 - `neoforge/src/main/java/org/gt6modern/neoforge/transport/BrassItemPipeBlock.java`
 
 Keep production mutation within the now37-path candidate window. Test fresh and reused owners, malformed/future raw snapshots, unchanged unknown fields and paid cover persistence, cached capability refusal, valid complete recovery, no ordinary/free repair or destruction bypass. Current validation remains NOT_RUN until the sole JVM handoff.
+
+
+### Retriever exact secondary-use event routing (2026-10-13 20:59 UTC+8)
+
+Pinned1031 source accepts tool clicks and consumes cover right-click/sample capture without excluding sneaking, while vanilla secondary use skips the block route for held items. Reserve one additional new path, bringing the finite candidate to38 paths:
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RetrieverToolRoutingEvents.java`
+
+Use LOWEST RightClickBlock only when uncancelled, useBlock DEFAULT, actual secondary use with a nonempty hand, hit position consistent, already-loaded/current supported Brass or Catalog item pipe, and clicked side exactly a live1031 Retriever. Set only useBlock TRUE to reach existing block handling; do not mutate state, consume sample or charge in the event itself. Preserve explicit DENY/cancellation, game-mode/permission/distance/paid-tool gates and every other cover. Respect quarantine by refusing the route; do not alter Robot or Mass routing events. Test real gameMode entry for source-permitted sneaking screwdriver/soft hammer/magnifier/crowbar and sample capture/consumption, and negative unauthorized/other-cover/cancel/DENY paths using already reserved native files. No JVM until handoff; no additional source paths.
