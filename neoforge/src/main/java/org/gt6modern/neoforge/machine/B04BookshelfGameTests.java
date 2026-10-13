@@ -304,7 +304,8 @@ public final class B04BookshelfGameTests {
                     };
                     require(click(player, pos, face, 0.1, 0.25).consumesAction(), "wrench did not consume valid facing click");
                     require(level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING) == expected, "slot swallowed inherited wrench rotation");
-                    B04MassStorageToolGameTests.assertWear(helper, wrench, before, 10000);
+                    // FacingSingle returns 10000 work; source wrench ratio 100 charges 100 damage.
+                    B04MassStorageToolGameTests.assertWear(helper, wrench, before, 100);
                     require(ItemStack.isSameItemSameComponents(content, host.bookshelf().stackInSlot(6))
                         && ItemStack.isSameItemSameComponents(content, host.bookshelf().stackInSlot(20)), "wrench extracted a stored book");
                     ItemStack paid = wrench.copy();
