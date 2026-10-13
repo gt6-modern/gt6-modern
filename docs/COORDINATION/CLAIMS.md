@@ -5452,3 +5452,14 @@ Pinned resources and their exact provenance/lock window (4):
 - `docs/topics/ASSET_PROVENANCE.md`
 
 Copy only pinned legacy3703e403 CC0 LICENSE.assets 16x16 static PNGs: normal SHA256 c4b860dcc9d973fe0d457204d5e0e106e86e09e4c96d7758004d64a09ceff3bd; inverted6b6b96a216f6b914c0d21758314902fd5e6a24191f0d5398c694a8404722e1aa. No invented animation or mcmeta. Append only these two resources and their source/license to provenance; inspect the existing full-cover lock and, where its enumeration requires, preserve all113 old entries and add exact two hashes/renderer assertions with count115. Do not weaken locks or rewrite prior stages. No LEGACY_MAPPING/DECISIONS/PARITY_MATRIX edits until final integration reservation. Circuit3 and piston natural manufacture remain blocked; no natural-acquisition completion claim.
+
+
+### Retriever malformed-envelope durable preservation hooks (2026-10-13 20:38 UTC+8)
+
+Source inspection of the two pipe loadAdditional methods confirms atomic cover-load rejection alone is not lossless for a fresh owner: its subsequent save would lose the incoming paid-cover snapshot. In the already reserved two pipe BE paths, keep an opaque copy of the entire incoming BE CompoundTag only for demonstrated1031-related malformed/future envelopes, write it back unchanged, stop tick/IO and reject existing as well as newly acquired capability mutation and cover tools while quarantined. A valid complete snapshot must clear quarantine atomically; do not broaden this into a new generic storage framework or change unrelated pipe behavior. Structurally valid but unparseable sample text can remain verbatim in the existing1031 configuration with fail-closed transfer, invalid magnifier feedback and deliberate paid sample-clear recovery; never interpret invalid as empty/all-pass.
+
+Reserve two additional exact existing block paths solely to preserve these opaque1031 hosts across ordinary harvest/pre-loot, direct explosion and entity destruction (and existing applicable vanilla fire hooks, if flammable); preserve all other block behavior and normal chunk unload/reload. Verify no duplicate refund/drop or destructive bypass, using the existing validated storage guard patterns, not arbitrary world removal suppression.
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BrassItemPipeBlock.java`
+
+Keep production mutation within the now37-path candidate window. Test fresh and reused owners, malformed/future raw snapshots, unchanged unknown fields and paid cover persistence, cached capability refusal, valid complete recovery, no ordinary/free repair or destruction bypass. Current validation remains NOT_RUN until the sole JVM handoff.
