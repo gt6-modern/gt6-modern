@@ -5236,3 +5236,8 @@ PR409 review r4255183404/r4255183411 confirms two main-state gaps distinct from 
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/KeyLockedSafeBlock.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04KeyLockedSafeGameTests.java`
 - `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogKeyLockedSafeRuntimeTest.java`
+
+
+### Key Safe invalid-present outer-envelope preservation (2026-10-13 13:57 UTC+8)
+
+The bounded review also confirms that matching-machine saves carrying key_locked_safe can hit MachineBlockEntity's unsupported/missing/non-numeric outer schema early return, leave a fresh empty/unbound runtime, and overwrite the original lock/Items on the next save. Extend only the existing `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java` Key hunk and the same already claimed Runtime/KeyBlock/tests: retain a copy of the original complete invalid-present Key outer CompoundTag for lossless resave and isolate interaction, rebind, harvest and pre-loot explosion until a valid supported envelope is explicitly restored. Do not rewrite unknown schema as supported or silently discard unknown fields. Preserve all non-Key family parsing and valid legacy schema1/2 generic records without a Key main-state tag; those are not malformed-present Key data. Recovery must atomically replace quarantine only after complete successful validation. Test matching identity with absent/wrong-type/unsupported outer schema, original data equality after save, no unauthorized rebinding or drops, and correct-envelope recovery with original key/inventory. No generic loader framework or extra JVM; include in the same independent small Key repair and source-bound combined regression.
