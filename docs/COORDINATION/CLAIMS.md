@@ -5047,3 +5047,8 @@ Same B04 owner and serial shared-writer rules. Add exactly the following20 paths
 - `migration/generated/community-translation-reconciliation.json`
 - `migration/generated/localization-qa.json`
 - `migration/generated/reviewed-content-manifest.json`
+
+
+### Conveyor loaded-neighbour control refresh (2026-10-13 11:08 UTC+8)
+
+Add exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/CoveredEnergyBlockEntity.java` for the existing BatteryBox Conveyor consumer. Its final `refreshMachineControl` and `refreshAttachmentHostState` currently read `Level.getSignal` before the transfer's loaded-only check. Only when the current host actually carries one of the exact ten Conveyor covers, feed both refreshes the existing `CatalogTransportBlockEntity.loadedSignalView` contract. Preserve all other hosts' existing behavior, attachment eligibility, item/energy algorithms, persistence and controller semantics; no new energy host or generic control framework. Validate an unloaded neighbouring chunk through the real BatteryBox tick/cover-control consumer. This one verified path extends the preceding20-path registration; it does not permit additional energy files or change any package ownership.
