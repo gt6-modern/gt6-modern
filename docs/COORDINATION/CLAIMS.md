@@ -5513,3 +5513,42 @@ Source constraints: Vent global signed%360==30+60*side, stopped gate,256000mB en
 - `neoforge/src/test/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProviderTest.java`
 - `neoforge/src/test/resources/org/gt6modern/neoforge/data/drain-cover-recipe-source.tsv`
 - `docs/reports/B04-DRAIN-COVER-SOURCE-PREP-2026-10-13.md`
+
+
+### B04 Vent1022 isolated finite-runtime candidate (2026-10-13 21:58 UTC+8)
+
+Reserve only these25 candidate paths, in addition to normal import of the seven reviewed Vent-prep new files. Base a separate sparse candidate on current Retriever0ce9d8d5 and cherry-pick only Ventc30e1b69's seven-file delta, preserving the latest115-entry asset-lock fixes and Retriever protections. Retriever remains sole JVM owner: no JVM/Gradle/datagen, active-tree writes, generated output, public branch publication or recipe registration from this candidate until explicit handoff. Initially all compile/tests/native are NOT_RUN; retain actual branch/head boundaries. No other package claim.
+
+Finite hosts: existing BronzeFluidPipe; CatalogTransport FLUID_PIPE; MachineBlockEntity only entry.family()==BASIC_PROCESSING with real basicProcessing runtime. Exclude formed multiblocks, survival1202, relays/extenders/filter proxies, item pipes and unknown capabilities. Reuse existing host covered-face then null/ANY fill handlers through a narrow owned/current/loaded adapter, first positive acceptance stops even if partial; do not unwrap tanks or change FluidStorage, capability registration, Gt6Fluids or basic machine APIs. Preserve Catalog existing temperature/gas/recipe/state limits. Bronze lane has its own existing weaker supported-fluid contract; do not falsely claim new thermal/gas guarantees. Exact core Vent access policy allows inherited connections and interaction ignores generic free inversion/direction; only paid crowbar10000 is a cover tool action, other tools retain ordinary host dispatch. No invented screwdriver/soft-hammer modes or free removal.
+
+Server pre-work after controller refresh uses server.getTickCount signed%360==30+60*side and host stopped gates, produces at most256000mB on phase. Require already-loaded adjacent chunk; noncollision nonliquid is collectible even if not literal air, with no adjacent forced load. Only three native dimensions choose registered air/netherair/enderair; custom dimension/biome and GC parity remain OPEN. Do not synthesize energy/source fluid or imply natural parts manufacture. Provider remains unregistered; the source contract alone is not acquisition closure.
+
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/test/java/org/gt6modern/core/attachment/VentCoverProfileTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `docs/topics/ASSET_PROVENANCE.md`
+- `docs/reports/B04-VENT-COVER-SOURCE-PREP-2026-10-13.md`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/VentCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/VentCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/VentCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/VentCoverTooltips.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04VentCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04VentCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04VentCoverRestartGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/VentCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/VentCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/VentCoverTextureResourceContractTest.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/vent/front.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/vent/back.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/vent/sides.png`
+- `docs/reports/B04-VENT-COVER-RUNTIME-STAGE-2026-10-13.md`
+
+Copy only legacy3703e403 CC0 LICENSE.assets static16x16 vent PNGs: front SHA2561a900f4d7210e53c4dd9cfd396937112d2030b3e597bca909dda8260cb9eb921; back3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9; sides0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689. Append only their actual source/license to provenance. Preserve all115 old lock entries and add exact three hashes with both enumeration/table counts118, no weakened assertions or generated lock assumptions. Render source front/back/thin sides without falsely closing actual fluid connection. Languages only StarterTranslations source now, no hand-written generated JSON. Six official language/manifest paths and final shared stage ledgers require a later reservation.
+
+Test natural global phase across six sides and three native dimensions, collision/liquid refusal versus nonair-open geometry, stopped/controller, full/partial/face-refusal-to-ANY with no second fill after partial, exact family/no multiblock, current-owner and real unload/no force-load, paid interaction and preserved host tools, persisted cover/gas and independent JVM phases. No synthetic production tick or cached result relabeling. Stop for any extra path/interface before expansion.
