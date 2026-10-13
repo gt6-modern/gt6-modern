@@ -693,4 +693,84 @@ public final class B04KeyLockedSafeGameTests {
         } finally { close(actor); clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void unreadableKeyedLiveCoversQuarantineWholeSnapshotsBeforeCommitAndRecoverExactlyOnce(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            for (int schema : new int[] {1, 2}) {
+                clear(level, pos); var donor = place(level, pos, LEAD, Direction.NORTH);
+                donor.loadAdditional(legacyKeyedLeadCoverSave(donor, level), level.registryAccess());
+                unlock(actor, pos, Direction.NORTH, -991887L); donor.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var supported = new net.minecraft.nbt.CompoundTag(); donor.saveAdditional(supported, level.registryAccess());
+                supported.getCompound("gt6modern_machine").putInt("schema_version", schema);
+                supported.getCompound("gt6modern_machine").putString("future_paid_metadata", "whole snapshot must survive");
+                var legal = supported.getCompound("gt6modern_machine").getCompound("covers");
+                var future = legal.copy(); future.putInt("schema_version", 99);
+                var unknown = legal.copy(); unknown.getList("sides", 10).getCompound(0).putString("id", "gt6modern:unavailable_paid_cover");
+                var badConfig = legal.copy(); badConfig.getList("sides", 10).getCompound(0).putString("configuration", "opaque configuration");
+                var badMode = legal.copy(); badMode.getList("sides", 10).getCompound(0).getCompound("state").putString("mode", "unavailable_mode");
+                var lateError = legal.copy(); lateError.put("host_state", new net.minecraft.nbt.CompoundTag());
+                var wrongHostType = legal.copy(); wrongHostType.putString("host_state", "opaque host state");
+                var wrongElements = new net.minecraft.nbt.ListTag(); wrongElements.add(net.minecraft.nbt.StringTag.valueOf("paid cover"));
+                var lossyElements = legal.copy(); lossyElements.put("sides", wrongElements.copy());
+                var legacyUnknown = new net.minecraft.nbt.ListTag(); var entry = new net.minecraft.nbt.CompoundTag();
+                entry.putString("side", "south"); entry.putString("id", "gt6modern:unavailable_paid_cover"); legacyUnknown.add(entry);
+                for (net.minecraft.nbt.Tag raw : java.util.List.of(net.minecraft.nbt.StringTag.valueOf("opaque covers"),
+                        wrongElements, future, unknown, badConfig, badMode, lateError, wrongHostType, lossyElements, legacyUnknown)) {
+                    for (boolean reused : new boolean[] {false, true}) {
+                        clear(level, pos); var host = place(level, pos, LEAD, Direction.NORTH);
+                        if (reused) {
+                            host.loadAdditional(legacyKeyedLeadCoverSave(host, level), level.registryAccess());
+                            unlock(actor, pos, Direction.NORTH, -4422L); host.keyLockedSafe().setItem(14, new ItemStack(Items.EMERALD, 9));
+                        }
+                        var previousMain = host.keyLockedSafe().save(level.registryAccess());
+                        var previousCovers = host.attachments().savePersistent();
+                        var broken = supported.copy(); broken.getCompound("gt6modern_machine").put("covers", raw.copy());
+                        var expected = broken.getCompound("gt6modern_machine").copy();
+                        host.loadAdditional(broken, level.registryAccess());
+                        require(host.hasUnreadableKeyLockedSafeState() && previousMain.equals(host.keyLockedSafe().save(level.registryAccess()))
+                            && previousCovers.equals(host.attachments().savePersistent()), "invalid covers partially committed a mixed snapshot");
+                        require(!click(actor, pos, Direction.NORTH).consumesAction(), "invalid live covers exposed cached menu");
+                        for (long offered : new long[] {0, -991887L}) {
+                            actor.setItemInHand(InteractionHand.MAIN_HAND, key(offered));
+                            require(!click(actor, pos, Direction.UP).consumesAction(), "invalid live covers accepted key or minted blank");
+                            require(org.gt6modern.neoforge.item.DungeonKeyItem.getKeyId(actor.getMainHandItem()) == offered, "opaque cover state changed offered key");
+                        }
+                        actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel")); actor.gameMode.destroyBlock(pos);
+                        require(level.getBlockEntity(pos) == host, "invalid live covers allowed harvest");
+                        actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                        for (var mode : new net.minecraft.world.level.Explosion.BlockInteraction[] {
+                                net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+                                net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                            var center = Vec3.atCenterOf(pos); var shells = new java.util.ArrayList<ItemStack>();
+                            var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1, false, mode);
+                            host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                            require(level.getBlockEntity(pos) == host && shells.isEmpty(), "invalid live covers lost paid envelope before loot");
+                        }
+                        MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                        var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                        require(expected.equals(saved.get("gt6modern_machine")), "unreadable live covers were discarded or replaced with cached layout");
+                        require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(),
+                            "quarantined snapshot replayed cached pending refund or inventory");
+                        clear(level, pos); host = place(level, pos, LEAD, Direction.NORTH); host.loadAdditional(saved, level.registryAccess());
+                        var twice = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(twice, level.registryAccess());
+                        require(expected.equals(twice.get("gt6modern_machine")) && host.hasUnreadableKeyLockedSafeState(), "fresh reload lost unreadable paid envelope");
+                        host.loadAdditional(supported, level.registryAccess());
+                        require(!host.hasUnreadableKeyLockedSafeState() && host.keyLockedSafe().keyId() == -991887L
+                            && host.keyLockedSafe().opened() && host.keyLockedSafe().getItem(14).getCount() == 7,
+                            "readable recovery did not restore exact incoming lock and inventory");
+                        requireFiveLegalKeyedCovers(host, Direction.NORTH);
+                        require(click(actor, pos, Direction.NORTH).consumesAction(), "recovered open safe lost its menu"); actor.closeContainer();
+                        MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                        require(looseKeyedShutters(level, pos) == 1, "recovered pending record failed once-only refund");
+                        var after = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(after, level.registryAccess());
+                        host.loadAdditional(after, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                        require(looseKeyedShutters(level, pos) == 1, "recovered pending refund replayed");
+                    }
+                }
+            }
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
 }

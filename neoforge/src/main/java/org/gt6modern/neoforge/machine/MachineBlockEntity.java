@@ -2260,6 +2260,38 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** Keyed full snapshots must validate paid live covers before any host-state commit. */
+    private SideAttachmentComponent stageKeyLockedSafeLiveCovers(Tag payload) {
+        var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+        if (payload == null) return staged;
+        if (payload instanceof CompoundTag compound) {
+            // The shared codec's getList fallback would otherwise silently turn a wrong
+            // element type into an empty layout; optional host_state must not lose its type.
+            if (!(compound.get("sides") instanceof net.minecraft.nbt.ListTag sides)
+                    || !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND
+                    || compound.contains("host_state") && !compound.contains("host_state", Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException("Malformed keyed live-cover layout");
+            }
+            staged.loadPersistent(compound);
+        } else if (payload instanceof net.minecraft.nbt.ListTag legacy) {
+            if (!legacy.isEmpty() && legacy.getElementType() != Tag.TAG_COMPOUND) {
+                throw new IllegalArgumentException("Malformed keyed legacy cover list");
+            }
+            for (int index = 0; index < legacy.size(); index++) {
+                CompoundTag cover = legacy.getCompound(index);
+                if (!cover.contains("side", Tag.TAG_STRING) || !cover.contains("id", Tag.TAG_STRING)) {
+                    throw new IllegalArgumentException("Malformed keyed legacy cover identity");
+                }
+                var side = AttachmentSide.parse(cover.getString("side"));
+                var id = org.gt6modern.core.attachment.AttachmentId.parse(cover.getString("id"));
+                staged.install(side, Gt6Attachments.REGISTRY.require(id).defaultAttachment());
+            }
+        } else {
+            throw new IllegalArgumentException("Unsupported keyed live-cover tag type");
+        }
+        return staged;
+    }
+
     /**
      * P12-E02 S2: restores the complete cover payload from the versioned codec, and still accepts
      * the legacy side+id list (identity only) so an old save loads instead of failing. Callers run
@@ -2571,16 +2603,25 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (keyLockedSafe != null) {
+            SideAttachmentComponent stagedCovers;
+            try {
+                stagedCovers = stageKeyLockedSafeLiveCovers(machine.get("covers"));
+            } catch (Exception exception) {
+                // Keep the whole incoming snapshot: neither its main state nor its pending
+                // refunds can be combined with the previous host's still-live attachments.
+                keyLockedSafeUnreadableEnvelope = machine.copy();
+                LOGGER.warn("Preserving unreadable Key Locked Safe live covers for {} at {}: {}; access and removal blocked.",
+                    entry.id(), getBlockPos(), exception.getMessage());
+                return;
+            }
             // Earlier generic template hosts have no lock payload: empty, unbound and closed.
             keyLockedSafe.restoreWorldState(machine.get("key_locked_safe"), registries);
             // The supported envelope is now understood; a bad inner state stays independently opaque.
             keyLockedSafeUnreadableEnvelope = null;
             readKeyLockedSafePendingCovers(machine);
-            if (!machine.contains("covers")) {
-                // No covers is how a complete empty layout is saved; do not replay cached covers.
-                commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
-            } else {
-                readCovers(machine);
+            commitStagedCovers(stagedCovers);
+            if (machine.get("covers") instanceof net.minecraft.nbt.ListTag legacy && !legacy.isEmpty()) {
+                LOGGER.warn("Upgraded legacy side+id cover payload for {}; the old format did not persist cover configuration", entry.id());
             }
             return;
         }
