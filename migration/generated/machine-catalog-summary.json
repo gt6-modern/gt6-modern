@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "legacyCommit": "3703e40308c8c030763fd6297dea8b210d2a77b1",
-  "machineDefinitionCount": 1390,
+  "machineDefinitionCount": 1395,
   "families": {
     "autotool": 10,
     "basic_processing": 247,
@@ -26,12 +26,12 @@
     "portal": 19,
     "sensor": 21,
     "steam_engine": 28,
-    "storage_item": 44,
+    "storage_item": 49,
     "tool_machine": 204,
     "transport": 12
   },
   "resolutions": {
-    "MIGRATED": 1350,
+    "MIGRATED": 1355,
     "PHASE_13_COMPAT": 40
   },
   "recipeMappedMachineCount": 321,

@@ -41,6 +41,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
+            if (bookshelf.isPresent()) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, bookshelfModelJson(bookshelf.get().woodName()), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             String hopperDirectory = hopperTextureDirectory(entry);
             if (hopperDirectory != null) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
@@ -195,6 +203,53 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(id.getPath() + ".json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    /** Source MultiTileEntityBookShelf passes1–6, canonical facing NORTH. */
+    static JsonObject bookshelfModelJson(String wood) {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("wood", "minecraft:block/" + wood + "_planks");
+        textures.addProperty("particle", "#wood");
+        model.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        elements.add(bookshelfElement(0, 0, 0, 16, 1, 16));
+        elements.add(bookshelfElement(0, 15, 0, 16, 16, 16));
+        elements.add(bookshelfElement(0, 1, 0, 1, 15, 16));
+        elements.add(bookshelfElement(15, 1, 0, 16, 15, 16));
+        elements.add(bookshelfElement(1, 1, 7, 15, 15, 9));
+        elements.add(bookshelfElement(1, 7, 1, 15, 9, 15));
+        model.add("elements", elements);
+        return model;
+    }
+
+    private static JsonObject bookshelfElement(int x0, int y0, int z0, int x1, int y1, int z1) {
+        JsonObject element = new JsonObject();
+        JsonArray from = new JsonArray(); from.add(x0); from.add(y0); from.add(z0);
+        JsonArray to = new JsonArray(); to.add(x1); to.add(y1); to.add(z1);
+        element.add("from", from); element.add("to", to);
+        JsonObject faces = new JsonObject();
+        for (String side : List.of("north", "south", "east", "west", "up", "down")) {
+            JsonObject face = new JsonObject(); face.addProperty("texture", "#wood");
+            faces.add(side, face);
+        }
+        element.add("faces", faces);
+        return element;
+    }
+
+    static JsonObject bookshelfBlockstateJson(ResourceLocation id) {
+        JsonObject state = new JsonObject();
+        JsonObject variants = new JsonObject();
+        String[] sides = {"north", "east", "south", "west"};
+        for (int i = 0; i < sides.length; i++) {
+            JsonObject variant = new JsonObject();
+            variant.addProperty("model", id.getNamespace() + ":block/" + id.getPath());
+            if (i > 0) variant.addProperty("y", i * 90);
+            variants.add("facing=" + sides[i], variant);
+        }
+        state.add("variants", variants);
+        return state;
     }
 
     @Override

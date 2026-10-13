@@ -191,6 +191,10 @@ public final class StarterTranslations {
             ? "扳手：设置主面朝向" : "Wrench: set primary facing");
         translations.put("tooltip.gt6modern.filter.monkey_wrench", locale.equals(ZH_CN)
             ? "活动扳手：设置副面朝向" : "Monkey wrench: set secondary facing");
+        translations.put("tooltip.gt6modern.bookshelf.no_gui", locale.equals(ZH_CN)
+            ? "28个单件储物格；点击书架前后两面存取" : "28 single-item slots; click either shelf face");
+        translations.put("tooltip.gt6modern.bookshelf.tools", locale.equals(ZH_CN)
+            ? "钳子可取出物品；放大镜可查看物品" : "Pincers retrieve items; magnifying glass inspects them");
         translations.put("tooltip.gt6modern.filter.magnifying_glass", locale.equals(ZH_CN)
             ? "放大镜：查看模式与朝向" : "Magnifying glass: report mode and facings");
         translations.put("message.gt6modern.filter.cleared", locale.equals(ZH_CN)
@@ -1370,6 +1374,17 @@ public final class StarterTranslations {
     }
 
     static String replayParameterizedMachineName(MachineCatalogEntry entry, boolean chinese) {
+        var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
+        if (bookshelf.isPresent()) {
+            return switch (bookshelf.get()) {
+                case OAK -> chinese ? "橡木书架" : "Oak Bookshelf";
+                case SPRUCE -> chinese ? "云杉木书架" : "Spruce Bookshelf";
+                case BIRCH -> chinese ? "白桦木书架" : "Birch Bookshelf";
+                case JUNGLE -> chinese ? "丛林木书架" : "Jungle Bookshelf";
+                case ACACIA -> chinese ? "金合欢木书架" : "Acacia Bookshelf";
+                case DARK_OAK -> chinese ? "深色橡木书架" : "Dark Oak Bookshelf";
+            };
+        }
         StringBuilder english = new StringBuilder();
         StringBuilder simplified = new StringBuilder();
         java.util.regex.Matcher voltage = java.util.regex.Pattern.compile("VN\\[(\\d+)\\]").matcher("");

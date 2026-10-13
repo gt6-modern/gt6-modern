@@ -38,6 +38,13 @@ public final class LegacyMachineCatalogGenerator {
         "migration/resolutions/006-t127e-machines.json";
     private static final String LEGACY_LOADER =
         "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java";
+    private static final String LEGACY_WOOD_LOADER =
+        "src/main/java/gregapi/load/LoaderWoodDictionary.java";
+    private static final int VANILLA_BOOKSHELF_LINE = 181;
+    private static final List<String> VANILLA_BOOKSHELF_WOODS =
+        List.of("oak", "spruce", "birch", "jungle", "acacia", "dark_oak");
+    private static final List<String> VANILLA_BOOKSHELF_WOOD_SYMBOLS =
+        List.of("Oak", "Spruce", "Birch", "Jungle", "Acacia", "DarkOak");
     private static final Pattern A_CLASS_MARKER = Pattern.compile(
         "aClass\\s*=\\s*(MultiTileEntity[A-Za-z0-9_]+)\\.class"
     );
@@ -189,17 +196,21 @@ public final class LegacyMachineCatalogGenerator {
         }
         Path legacyRoot = root.resolve("legacy-reference");
         String loaderSource;
+        String woodSource;
         try (LegacyGitBlobDigests blobDigests = LegacyGitBlobDigests.open(legacyRoot)) {
             loaderSource = new String(
                 blobDigests.content(legacyCommit, LEGACY_LOADER), StandardCharsets.UTF_8);
+            woodSource = new String(
+                blobDigests.content(legacyCommit, LEGACY_WOOD_LOADER), StandardCharsets.UTF_8);
         }
         verifyPinnedMachineVocabulary(root, loaderSource);
+        verifyPinnedVanillaBookshelves(loaderSource, woodSource);
 
         Map<String, String> materialIds = materialIds(materialCatalog);
         List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds);
-        if (machines.size() != 1390) {
-            throw new IllegalArgumentException("Expected 1390 machine variants, found " + machines.size());
+        if (machines.size() != 1395) {
+            throw new IllegalArgumentException("Expected 1395 machine variants, found " + machines.size());
         }
         verifyFamiliesComplete(machines);
 
@@ -212,6 +223,27 @@ public final class LegacyMachineCatalogGenerator {
         files.put(MACHINE_RESOURCE, machineTsv(machines));
         files.put(RESOLUTION_FILE, json(resolutions));
         return new GeneratedFiles(files);
+    }
+
+    /** Expand only the six vanilla plank identities, never the other 294 wood indices. */
+    private static void verifyPinnedVanillaBookshelves(String loaderSource, String woodSource) {
+        List<String> loader = loaderSource.lines().toList();
+        String registration = loader.get(VANILLA_BOOKSHELF_LINE - 1).replaceAll("\\s+", "");
+        if (!registration.startsWith("for(inti=0;i<100;i++)aRegistry.add(\"WoodenBookshelf\","
+                + "\"Storage\",i+7000,32751,MultiTileEntityBookShelf.class,0,16,aWooden,")
+                || !registration.contains("NBT_TEXTURE,i,")
+                || registration.contains("NBT_MATERIAL")) {
+            throw new IllegalArgumentException("Pinned vanilla bookshelf registration drifted at line 181");
+        }
+        List<String> woods = woodSource.lines().toList();
+        for (int index = 0; index < VANILLA_BOOKSHELF_WOODS.size(); index++) {
+            String plank = woods.get(50 + index).replaceAll("\\s+", "");
+            if (!plank.contains("newPlankEntry(ST.make(Blocks.planks,1," + index + "),")
+                    || !plank.contains("MT.WOODS." + VANILLA_BOOKSHELF_WOOD_SYMBOLS.get(index)
+                        + "," + index + ")")) {
+                throw new IllegalArgumentException("Pinned vanilla plank identity drifted at index " + index);
+            }
+        }
     }
 
     private static void verifyPinnedMachineVocabulary(Path root, String headline) throws IOException {
@@ -270,7 +302,9 @@ public final class LegacyMachineCatalogGenerator {
             if (mat.find()) materialSymbol = mat.group(1);
             Matcher add = A_REGISTRY_ADD.matcher(line);
             if (!add.find()) continue;
-            LoopExpansion expansion = loopBodies.get(index);
+            boolean vanillaBookshelf = index + 1 == VANILLA_BOOKSHELF_LINE;
+            LoopExpansion expansion = vanillaBookshelf
+                ? new LoopExpansion("i", 0, VANILLA_BOOKSHELF_WOODS.size()) : loopBodies.get(index);
             int unrollCount = expansion == null ? 0 : expansion.limit() - expansion.first() - 1;
             for (int unrollIndex = 0; unrollIndex <= unrollCount; unrollIndex++) {
                 String effectiveLine = unrollIndex == 0 ? line
@@ -323,6 +357,13 @@ public final class LegacyMachineCatalogGenerator {
                     materialId = resolveMaterial(materialIds, materialSymbol);
                 }
                 String texture = matchString(effectiveLine, NBT_TOUCH_STRING, "");
+                if (vanillaBookshelf) {
+                    // No NBT_MATERIAL is set by this source row: its actual default is MT.NULL,
+                    // not the Plastic aMat left over from an unrelated earlier registration.
+                    materialExpression = "";
+                    materialId = "";
+                    texture = "minecraft:block/" + VANILLA_BOOKSHELF_WOODS.get(unrollIndex) + "_planks";
+                }
                 String recipeMap = matchString(effectiveLine, NBT_RECIPEMAP, "");
                 String energyAccepted = matchGroup(effectiveLine, NBT_ENERGY_ACCEPTED, 1, "");
                 String energyEmitted = matchGroup(effectiveLine, NBT_ENERGY_EMITTED, 1, "");
@@ -352,6 +393,9 @@ public final class LegacyMachineCatalogGenerator {
                 String resolution = resolutionOf(legacyClass);
                 String modernBlockId = "gt6modern:machine/" + family + '/' + legacyId
                     + (dynamicId ? '-' + (index + 1) : "");
+                if (vanillaBookshelf && unrollIndex == 0) {
+                    modernBlockId = "gt6modern:machine/storage_item/7000226";
+                }
                 String recipeMapId = recipeMap.isEmpty() ? "" : "gt6modern:recipe_map/" + recipeMap.toLowerCase(Locale.ROOT);
 
                 result.add(new MachineInfo(

@@ -964,3 +964,21 @@ This named stage extends the earlier **item-only** recovery stage; it does not r
 - **INTENTIONAL_CHANGE:** simulation does not create an absent pool/row; safe saturation avoids long overflow; explicit bounded transfer sessions retain pre-operation amounts for rollback, including void-excess input. Old generic-shell covers remain recoverable but inactive, while all new Bin cover installation is rejected. See the matching [decision entry](DECISIONS.md#b04-ender-garbage-bin-and-dual-media-pool-boundaries-2026-10-12).
 
 The new `Trash.png` import and geometry provenance are recorded in [ASSET_PROVENANCE](topics/ASSET_PROVENANCE.md#b04-ender-garbage-bin-menu-and-source-geometry-2026-10-12). Current evidence and unperformed gates are separated in [PARITY_MATRIX](PARITY_MATRIX.md#b04-ender-garbage-bin-and-dual-media-recovery-candidate-2026-10-12).
+
+## B04 six vanilla wood bookshelves7000–7005 (candidate 2026-10-12)
+
+Pinned source commit `3703e40308c8c030763fd6297dea8b210d2a77b1`:
+
+| Legacy source/symbol | Classification | Modern boundary |
+|---|---|---|
+| `gregtech/loaders/b/Loader_MultiTileEntities.java:181`, `gregapi/load/LoaderWoodDictionary.java:51–56` | TRANSLATE_MODEL | Six explicit identities in BookshelfVariant and the narrowly pinned LegacyMachineCatalogGenerator expansion; historical Oak registry retained; five added identities. |
+| `gregapi/block/multitileentity/MultiTileEntityRegistry.java:208`, `gregapi/util/CR.java:161–169,344,355–356` | KEEP_LOGIC | BookshelfCraftingRecipeProvider, six same-species planks plus actual saw/file/soft-hammer and nonmirrored source crafting. |
+| `gregapi/tileentity/inventories/MultiTileEntityBookShelf.java:174–265,352–369`; `gregapi/util/UT.java:1734–1743` | KEEP_LOGIC / REWRITE_PLATFORM | BookshelfState point mapping/timer/latch, CatalogBookshelfRuntime28×1 stacks, native tool/use interactions, weak redstone, covers and sided automation. |
+| `MultiTileEntityBookShelf.java:63–93,144–169` | TRANSLATE_MODEL / REWRITE_PLATFORM | Versioned modern stacks/components and signal save/client update; real enchant-power hook and source normal/enchanted points. |
+| `gregapi/load/LoaderBookList.java:33–53`; `gregtech/items/MultiItemBooks.java:45–68`; direct BOOK_REGISTER entries in `MultiItemRandomTools.java` and `MultiItemTechnological.java`; `Loader_Recipes_OreDict.java:168` | KEEP_LOGIC | One bounded BookshelfSourceItems/OreDictionaryBookRegistry authority for current registered base items, separate point classification, preserved record reload behavior. |
+| `MultiTileEntityBookShelf.java:288–349`; `gregtech/loaders/a/Loader_Others.java:59–179`; `gregapi/wooddict/PlankEntry.java:120` | REWRITE_PLATFORM | Six baked wood frames, two-face28slot dynamic source geometry/UV/tints and40 unchanged CC0 texture imports. |
+| Source item stack16 vs published modern Oak64 | INTENTIONAL_CHANGE | Existing Oak64 retained for save compatibility; new five16. See bookshelf decision. |
+| Loader_Others BOOK_GT_BACK/SIDE for display tier12 | INTENTIONAL_CHANGE | Uncertain logo-derivative licensing: reuse verified CC0 colored-book source textures with blue tint; source geometry preserved, pixel equivalence not claimed. |
+| MultiTileEntityBookShelf dungeon-marker generation; wood7900/7800 and metal templates | DROP_PENDING | Separate B09/world-generation or future B04 variant work; not expanded or marked complete here. |
+
+Acceptance status belongs to the stage report; these mappings alone do not establish runtime parity or B04 completion.

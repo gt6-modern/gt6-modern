@@ -82,6 +82,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
+    private final CatalogBookshelfRuntime bookshelf;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
     private final CatalogHopperRuntime hopper;
 
@@ -139,7 +140,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || drawer != null || locker != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
+        return chest != null || drawer != null || locker != null || bookshelf != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (filter != null && filter.profile().inventory())
@@ -259,6 +260,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             ? new CatalogDrawerRuntime(this::setChanged, this::canUseStorage, this::facing, this::storageAutomationAllowed) : null;
         this.locker = CatalogLockerRuntime.handles(entry)
             ? new CatalogLockerRuntime(this::setChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
+        this.bookshelf = CatalogBookshelfRuntime.handles(entry)
+            ? new CatalogBookshelfRuntime(this::bookshelfChanged, this::bookshelfSignalChanged,
+                this::storageAutomationAllowed, this::bookshelfCanInsert, this::bookshelfCanExtract) : null;
         var hopperProfile = org.gt6modern.core.machine.storage.HopperProfile.forEntry(entry).orElse(null);
         this.hopper = hopperProfile == null ? null
             : new CatalogHopperRuntime(hopperProfile.queue(), hopperProfile.slots(), this::setChanged,
@@ -414,6 +418,26 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** B04: exposed extender/bridge runtime, or null for non-extender machines. */
     public FilterRuntime filter() { return filter; }
+    public CatalogBookshelfRuntime bookshelf() { return bookshelf; }
+
+    private boolean bookshelfCanInsert(Direction side, ItemStack stack) {
+        return side == null || attachments.allowsItemInsert(toAttachmentSide(side), stack);
+    }
+    private boolean bookshelfCanExtract(Direction side, ItemStack stack) {
+        return side == null || attachments.allowsItemExtract(toAttachmentSide(side), stack);
+    }
+    private void bookshelfChanged() {
+        setChanged();
+        if (level != null && !level.isClientSide && storageAutomationAllowed()) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 2);
+        }
+    }
+    private void bookshelfSignalChanged() {
+        if (level != null && !level.isClientSide && storageAutomationAllowed()) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 2);
+            level.updateNeighborsAt(getBlockPos(), getBlockState().getBlock());
+        }
+    }
 
     public ExtenderRuntime extender() {
         return extender;
@@ -583,6 +607,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
         if (StorageInserterInteractions.handles(entry)) return false;
+        if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
     }
@@ -701,6 +726,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private IItemHandler rawItemHandler(Direction side) {
         if (filter != null) return filter.items(side);
         if (extender != null) return extender.items(side);
+        if (bookshelf != null) return bookshelf.itemHandler(side);
         if (chest != null) return chestItems;
         if (drawer != null) return drawer.itemHandler(side);
         if (locker != null) return locker.itemHandler();
@@ -1593,6 +1619,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private void tickServer(Level level) {
         observedServerTicks++;
+        if (bookshelf != null) {
+            if (bookshelf.redstoneDelay() > 0) setChanged();
+            bookshelf.tick();
+        }
         // Legacy generic-shell covers are recoverable data, never an active Bin feature.
         if (enderGarbageBin != null) {
             enderGarbageBin.tick(observedServerTicks);
@@ -1926,6 +1956,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         CompoundTag tag = new CompoundTag();
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
+        if (bookshelf != null) tag.put("catalog_bookshelf", bookshelf.saveVisual(registries));
         if (filter != null) tag.put(FILTER_RUNTIME_NBT, filter.save(registries));
         tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
         if (extender != null) {
@@ -1946,6 +1977,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+        if (bookshelf != null && tag.contains("catalog_bookshelf", Tag.TAG_COMPOUND)) {
+            try { bookshelf.loadVisual(tag.getCompound("catalog_bookshelf"), registries); }
+            catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed bookshelf sync: {}", exception.getMessage());
+            }
+        }
         if (filter != null && tag.contains(FILTER_RUNTIME_NBT, Tag.TAG_COMPOUND)) {
             try {
                 filter.load(tag.getCompound(FILTER_RUNTIME_NBT), registries);
@@ -2091,6 +2128,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E02 S2: covers are written before every family-specific early return, so the
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
+        if (bookshelf != null) machine.put("catalog_bookshelf", bookshelf.save(registries));
         if (enderGarbageBin != null) {
             machine.put("ender_garbage_bin", enderGarbageBin.save(registries));
         }
@@ -2221,6 +2259,21 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (bookshelf != null) {
+            if (machine.contains("catalog_bookshelf")) {
+                if (!machine.contains("catalog_bookshelf", Tag.TAG_COMPOUND)) {
+                    LOGGER.warn("Ignoring malformed bookshelf payload for {}", entry.id());
+                    return;
+                }
+                try { bookshelf.load(machine.getCompound("catalog_bookshelf"), registries); }
+                catch (IllegalArgumentException exception) {
+                    LOGGER.warn("Ignoring corrupted bookshelf payload for {}: {}", entry.id(), exception.getMessage());
+                    return;
+                }
+            }
+            readCovers(machine);
             return;
         }
         if (enderGarbageBin != null) {

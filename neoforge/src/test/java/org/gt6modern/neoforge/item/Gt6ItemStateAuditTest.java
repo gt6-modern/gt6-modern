@@ -68,7 +68,8 @@ class Gt6ItemStateAuditTest {
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
         // G08 S4: +2 Bumbliary machine BlockItems; G08 S2: +5 Bumblelyzer tiers.
-        assertEquals(1_356 + 36 + 2 + 5, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // B04 six-wood shelves add five stateless identities; contents drop separately.
+        assertEquals(1_356 + 36 + 2 + 5 + 5, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         // G08 S3: +1 bumble hive BlockItem.

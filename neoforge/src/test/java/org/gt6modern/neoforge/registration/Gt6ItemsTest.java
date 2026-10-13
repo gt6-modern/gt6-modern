@@ -58,7 +58,7 @@ class Gt6ItemsTest {
         // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
         assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
-        assertEquals(1_390, Gt6Items.catalogMachineBlockItems().size());
+        assertEquals(1_395, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),

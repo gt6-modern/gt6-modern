@@ -2746,3 +2746,64 @@ Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
 - Source and destination: 256×256 PNG, 1005 bytes, SHA-256 `02290a67e9d380e02ee3eead184863fb37da88286553a14216a371b846ba4a61`.
 - Use: dedicated Bin32709 Screen with the source 3×3 slot coordinates from `gregapi/gui/ContainerCommon.java:125–135`; machine title and player-inventory label use existing translations. The import does not claim completed real-client visual acceptance.
 - The six `textures/block/machine/endergarbage/bin/{colored,overlay}/{bottom,top,side}.png` files already imported and recorded under issue #377 are reused unchanged. The exact32709 model now expresses `MultiTileEntityEnderGarbageBin.setBlockBounds2/getTexture2`: full-width top slab y12–16 and x/z1–15 body y0–12, colored/overlay layers, no body-top face, and tintindex0 only on colored faces. No new block texture, alternate item parent, boiler geometry or global model refactor is part of this stage.
+
+
+## B04 six-wood bookshelf dynamic content (2026-10-12)
+
+Pinned source: GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`.
+Each of the following40 PNGs is an unchanged copy under the default CC0 1.0
+dedication in pinned `LICENSE.assets`; `LICENSE.logos` was separately checked.
+A contact-sheet inspection of all40 actual images found no GregTech logo.
+Only path case/layout changes; runtime tint/UV follows Loader_Others and
+MultiTileEntityBookShelf. Minecraft plank/cobblestone textures are referenced,
+not copied. No generated replacement artwork is used.
+
+BOOK_GT_BACK.png and BOOK_GT_SIDE.png are deliberately not imported: the latter
+contains a gear-like emblem whose logo-derivative licensing is uncertain.
+Only source display tier12 uses the unchanged CC0 BOOK_COLORED_BACK/SIDE
+textures below with blue tint, preserving its physical source geometry. This
+is a documented visual difference, not a claim of pixel parity. See the B04
+six-wood bookshelf decision in DECISIONS.md.
+
+| Modern destination | Pinned source path | Source = destination SHA-256 |
+|---|---|---|
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_vanilla_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_VANILLA_BACK.png` | `7a689c6da06230625b764edd0ea1c232f799496aa1a10a88602b65726e7f1267` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_vanilla_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_VANILLA_SIDE.png` | `719f76bc82b62259d1efdc0b343ac8fc80a88b0e3e3223a03985a3d564429428` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_enchanted_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_ENCHANTED_BACK.png` | `51a9dad8a498ae3079d06dc092d0ad285446ed8c41180bf85f68159d3432bd95` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_enchanted_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_ENCHANTED_SIDE.png` | `6bd03cb28664dcde273f718562bd77dd7ba449acd09df777121f3d72fa7aa55b` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_colored_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_COLORED_BACK.png` | `b3acc7f088c015bd02c743d6f73f9656fa49ccf92bfd460746e4ed5db2f696cf` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_colored_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_COLORED_SIDE.png` | `539ed37448ebad135bf9828b9fa728f3fc94c538a3390403e11b0fc374dfebea` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_matdict_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_MATDICT_BACK.png` | `23e8624e9471041effacf18b5f5a01ef509d5e3b06f46e39313c452a81e025c9` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_matdict_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_MATDICT_SIDE.png` | `cd4b67a4139595e4f2545f7e67c0e400f1eff4add4346acf12238054bd8b0f50` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_thaumonomicon_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_THAUMONOMICON_BACK.png` | `4eeafe2e2bc56e16c5f9098fd4927c2c31b5f60c27e71acc6b951b14d45e244d` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_thaumonomicon_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_THAUMONOMICON_SIDE.png` | `16b1e571dfd64293cdf1ff99baa24fa34493c66b137150a667ecb7a30f01d157` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/scroll_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/SCROLL_BACK.png` | `9d40b5bcef9238a1f3c2beb6307945f79154b79751cdedfc54445f1618d62954` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/scroll_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/SCROLL_SIDE.png` | `e67f4da99eb08c83868dfa65919e2769898e5058c9f8a02e952eb0977e1caf42` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_BACK.png` | `fb7f8c2a1a4c4b073b84bb790ea697ee98230441fc63aad889bb9c14b7300c99` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_SIDE.png` | `25851373a1d76c2ccdcd694bfa50cf0d3584685e1175d65248a88fa9b991a096` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_red_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_RED_BACK.png` | `62d72abcf54d159eda58db69634cbecf876678bab51ac1ef979041013aaf3da5` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_red_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_RED_SIDE.png` | `9f3a3185fda7c008900f66f39c5755488202ee37971b38fa391aaf557478dc27` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_green_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_GREEN_BACK.png` | `f7db54896f016fb33e8fdc3203957fff7cfd3506d9d77d083051ee5bdc192faf` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_green_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_GREEN_SIDE.png` | `651bc02d0ec747e9d5e4621f4279acf1e4c220645174f0975f61f2b7887a4c1b` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_blue_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_BLUE_BACK.png` | `db85c858296845b9dedcae357ce5116d85c90679596f54e4ceddf575ad3dbba2` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/folder_blue_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FOLDER_BLUE_SIDE.png` | `ab26fcb7b684281563c501e717b85c645b2cbeba4ff8f0ad33b8d84ddeb908f1` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/record_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/RECORD_BACK.png` | `df2f8ed00ef134db992ffb9539335ea0f320f42e1a794d266ce55f10106df232` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/record_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/RECORD_SIDE.png` | `0ea0525c5346e6308de7aa40537e33145f3b52ed2bd7de018a40478cb54f0585` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/frame_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FRAME_BACK.png` | `0c5547e32f230c28480da88edf3d1d155bf3bfd79d74ac548f6a0a84d6c71767` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/frame_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/FRAME_SIDE.png` | `ecd1151dc65f433c9798817edb750f3cf7eacc252dc18a724d498abbc9a78056` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tablet_computer_metallic_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TABLET_COMPUTER_METALLIC_BACK.png` | `6b92386824ec403c5025bd1ab6ddc4f3fd2b59c0ad052fcd8dab6b01c16a805d` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tablet_computer_metallic_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TABLET_COMPUTER_METALLIC_SIDE.png` | `a28a40ad6ad14c94829cb86e64e38aff4b0a8ad3f5c0e8383a07eba610379e66` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/extruder_shape_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/EXTRUDER_SHAPE_BACK.png` | `d419bbdac792c25c7bb4169f2628039849ed5fd3dde949ae9af2f3582ce9fd6a` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/extruder_shape_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/EXTRUDER_SHAPE_SIDE.png` | `ed0dc3370225bb65e1e8ac9fdf020ab12c00ee33222eace5ed9564671452f3ae` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_dusty_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_DUSTY_BACK.png` | `b086215bd4e830b13f2d2380042454f0b4d27da298e6a9b43c3ec13a0b2ecc13` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/book_dusty_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/BOOK_DUSTY_SIDE.png` | `efe7123ccf11b8e8879d68c8e062821d73219d4cd9c6fbc61fcd6f1a04b518f9` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/hard_drive_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/HARD_DRIVE_BACK.png` | `f0c53b1e4faea41fa69748df2e252483fc4acd01f1006e03c6361198e179ca8a` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/hard_drive_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/HARD_DRIVE_SIDE.png` | `b3b336b2b8d8c4205f590ae24f6bac3be8d1bf6e7164221096adf61b9404d389` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/extruder_simple_shape_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/EXTRUDER_SIMPLE_SHAPE_BACK.png` | `9f532236fbc56841aac85d1f5aba86de0841adf6402237c96fee18493110872d` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/extruder_simple_shape_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/EXTRUDER_SIMPLE_SHAPE_SIDE.png` | `af95f2b32776da9c8e89ded131078ccc33194ea74c3750a8f6160114ea558384` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_white_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_WHITE_BACK.png` | `3fe66ef4261333f76f30d136af6ecea4caef51f2d696cdda1c82d1de1d522a14` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_white_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_WHITE_SIDE.png` | `cdfc7dac8433d43693958371d6ce24700c558f4f6b7ca6e3828e67277dc3803f` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_gray_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_GRAY_BACK.png` | `cf6291b418a0fde59f667e74c47b3a4038461fe90efc24cac3594082b7045fbd` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_gray_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_GRAY_SIDE.png` | `bfd49fe2a992954eb15e04b8a07a6aaf114632cbc4780b6aa624812758485762` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_black_back.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_BLACK_BACK.png` | `2d886b8f2858cfe447ca34b438ea90342e5289765273b89781b0cad488d8e72a` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/books/tape_black_side.png` | `src/main/resources/assets/gregtech/textures/blocks/books/TAPE_BLACK_SIDE.png` | `f763e6737e43a4fc6b111e0e6c6622a338f877b806810f5a5810bc33dac4d957` |

@@ -39,6 +39,7 @@ public final class Gt6MachineCapabilities {
                 && (CatalogChestRuntime.handles(machine.entry())
                     || CatalogDrawerRuntime.handles(machine.entry())
                     || CatalogLockerRuntime.handles(machine.entry())
+                    || machine.bookshelf() != null
                     || machine.hopper() != null
                     || machine.massStorage() != null
                     || machine.enderGarbageDump() != null

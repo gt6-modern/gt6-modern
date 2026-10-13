@@ -31,7 +31,8 @@ public class MachineBlockItem extends BlockItem {
     private final MachineCatalogEntry entry;
 
     public MachineBlockItem(Block block, MachineCatalogEntry entry, Properties properties) {
-        super(block, properties);
+        super(block, org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
+            .filter(variant -> variant.maxItemStack() == 16).isPresent() ? properties.stacksTo(16) : properties);
         this.entry = Objects.requireNonNull(entry, "entry");
     }
 
@@ -82,6 +83,7 @@ public class MachineBlockItem extends BlockItem {
         java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
         if (FilterRuntime.supports(entry)) FilterInteractions.appendTooltips(lines);
+        if (CatalogBookshelfRuntime.handles(entry)) BookshelfInteractions.appendTooltips(lines);
 
         if (CatalogMassStorageRuntime.handles(entry)) {
             int capacity = CatalogMassStorageRuntime.capacityFor(entry);
