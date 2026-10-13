@@ -4969,5 +4969,44 @@ Exactly52 product/source/test/document/derived paths below, plus this CLAIMS fil
 - `neoforge/src/test/resources/org/gt6modern/neoforge/attachment/conveyor-recipes-source.tsv`
 - `tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyFormContentCatalogGenerator.java`
 - `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyFormContentCatalogGeneratorTest.java`
-- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterLanguageProvider.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
 - `neoforge/src/test/java/org/gt6modern/neoforge/LocalizationResourcesTest.java`
+
+### Conveyor verified consumer/restore paths (2026-10-13 08:32 UTC+8)
+
+核实现有调用后追加以下必需路径。Bookshelf/Drawer/Locker/Hopper恢复复用raw侧handler，不写其runtime；MassStorage只同次抽取未交付whole的owned-state恢复，sealed/partial/filter不放宽。两item pipes回真实raw库存且保receivedFrom；BatteryBox不改能源算法。HopperWorldRuntime只公开现EjectionTarget复用，危险目标规则不改；Pool只加精确accepted。未知或relay所有权不泛开，B04 relay仍后续本包尾项。SideAttachmentComponent仅管道锁进口更新与已有保存visual通路；不会启用其他TRANSFER_ITEM。ConveyorCoverTooltips仅精确10既有item的客户端tooltip，不新注册身份。四资源固定legacy3703 CC0；现有asset lock若实际受影响先单独补登记。新增GameTests门全部NOT_RUN；不冒称现有Test helper为world tick证据。StarterTranslations替换无需修改的StarterLanguageProvider，因为后者只委托catalog；新keys统一经过原coverage消费者。
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/ConveyorCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/ConveyorCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentComponent.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/HopperItemTransfer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/HopperWorldRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/EnderGarbageItemPool.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogMassStorageRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogItemPipeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BrassItemPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/ConveyorCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/ConveyorCoverTooltips.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04ConveyorCoverAcquisitionGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04ConveyorCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04ConveyorCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04ConveyorCoverRestartGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/ConveyorCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/ConveyorCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/ConveyorCoverTextureTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/ConveyorCoverTextureResourceContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/ConveyorCoverTooltipsTest.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/in.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/in.png.mcmeta`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/out.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/out.png.mcmeta`
+- `docs/topics/ASSET_PROVENANCE.md`
+- `docs/LEGACY_MAPPING.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/reports/B04-CONVEYOR-COVER-ACCEPTANCE-2026-10-13.md`
