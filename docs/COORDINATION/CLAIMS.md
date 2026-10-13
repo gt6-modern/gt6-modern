@@ -5562,3 +5562,62 @@ After the ongoing final9c38b10d Java/build run reaches a terminal state, permit 
 - `docs/PARITY_MATRIX.md`
 
 Bind actual results to their run heads, distinguish fresh execution from cache, and retain first-failure/correction history. Current confirmed9c38b10d evidence:14 native PASS, three independent JVM ABC r2 PASS on same world with distinct process IDs, and default formal1314/1306 PASS/8 required environment FAIL (same prior two fire/seed/terrain/restart preconditions, not all-green). Earlier4761 Java PASS is bound to0ce9d8d5; final9c38 build is still pending at reservation time and must not be relabeled until actual completion. Official two-run generation51677 resources/hash stable and exact eight language keys15995 are separate source-bound evidence. Explain controlled post-PASS marker-read tickets in the ABC driver and do not use them to claim consumer no-force; that property is tested separately. Unknown handler/commit-after-throw contract, registered AttachmentType deletion NOT_COVERED, independent TCP NOT_RUN, recipe unregistered and natural circuit3/piston acquisition OPEN remain explicit. Cover/packet/quarantine/native fixture repairs must not be erased from history. Final durable checkpoint must include complete current overlay, actual source chain and retained real shallow facts plus stopped worlds/evidence, with official roundtrip restoration verification before completion claims.
+
+
+### B04 PressureValve2000 isolated finite-runtime candidate (2026-10-13 22:47 UTC+8)
+
+Reserve38 paths within existing B04 ownership: import only the seven Valve prep files from2c174619 (never Drain files), add16 runtime/test/resource/report files and touch15 existing paths narrowly. Create a separate sparse candidate based on reviewed Vent b308f1f8 with normal merge of Retriever9c38b10d, preserving both ancestors and later final-parent fixes. No changes to active validation trees. Retriever retains sole JVM until explicit handoff; candidate compile/Java/native/ABC/datagen initially NOT_RUN. No recipe registration/generated output/shared three-ledger edits or public branch publication in this window.
+
+Finite hosts are BronzeFluidPipe and Catalog FLUID_PIPE with exactly one tank; reject4/9 channels, other hosts, and neighboring fluid pipe installation/connection. Server post-work, local loaded-instance age>2 and not stopped: first disconnect the covered face, then compare actual long storedAmount/capacity for full. Use a Valve-specific typed owned source wrapping existing ComponentFluidPipeTank.TransferSession, exact same-identity outstanding rollback and current/loaded owner, no sided-admission self-rejection after disconnection, no flushOnRemoval and no change to global storage/flow/temperature/receivedFrom. Handle actual long quantities through bounded typed int pieces without losing clamp remainder. Target classification must distinguish unavailable, supported tank, present unsupported/refusing handler and confirmed no tank. Any actual/unknown tank refusal stays tank branch; never turn a Pump resolver null into permission to erase gas. Only confirmed no tank plus no collision and known catalog GAS permits exhaust. Effects only after actual successful exhaust; no speculative sound/damage.
+
+Use actual fluid temperature, source range[-2,+3], heat>320/frost<260, multiplier2/cap10 and existing ToolThermalProtection exact exemptions. Source no-TFC multiplier is1, not initialization80. Document modern hotFloor/freeze damage-type/tag/death-message differences versus plain legacy heat/frost rather than claiming exact type parity; unknown external fluid gas/temperature remains unsupported. No new global damage/protection framework.
+
+Source mConnections persists independently from covers: post-tick disconnection survives cover removal. Add only a versioned pressure_valve_disconnect compound (schema_version exact int1, mask exact int0..63, no extra keys) in the existing complete pipe payload. Missing new field means0 only when loading a complete old pipe payload; partial root updates must preserve existing state. Invalid/future/wrong-type/extra-key mask Tag must be copied and saved losslessly, never replaced with0 or thrown away on fresh-owner save. Its unreadable state stops relevant tick/cached and new side+unsided IO/owned sessions/tools/ordinary harvest/drop/explosion/entity destruction until valid complete recovery. Keep original fluid/components and existing Retriever opaque handling independent. Preserve normal chunk unload; forced worldedit replacement is outside this contract. Post-tick only sets the target bit; removing cover does not clear it. Exact Valve or retained historical-mask face may use the existing authorized host wrench10000 path for deliberate reconnect/disconnect, with permission/distance/hit/current-owner and prepared durability state checked before atomic mask/payment application; neighbor-fluid-pipe remains prohibited while Valve exists. Other faces/tools retain current modern behavior. Core exact2000 generic interaction/action must not invent a mode/consumer, and connection ALLOW_ALL delegates precise face policy to the actual host rather than pretending permanent generic false matches source timing. Keep every other family assertion intact.
+
+Source geometry: covered host selection is full cube, but collision is original host plus six-oriented4x4x8 Valve cuboid; nonopaque/nonsolid does not mean zero collision. Render exact front/holder sides without an extra full-face panel. Copy two pinned legacy3703e403 CC0 LICENSE.assets16x16 PNGs, front SHA256 c387e4fdee1e12821557f20e469168b38b0d173416bf94054bea6867c61f5f5e and side edb1753aff88e8694a099f7803a285cf43aaf8bb75c2959f3e6f87c62ec51255. Preserve all118 inherited assets, add two exact hashes/renderer/bounds assertions and120 counts with sorted table. Append only these resource sources/licenses to ASSET_PROVENANCE. Language source only; official generation later. Provider stays unregistered and natural Brass/tool acquisition OPEN.
+
+Imported seven prep paths (tests/report may gain exact runtime contracts):
+- `core/src/main/java/org/gt6modern/core/attachment/PressureValveCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/PressureValveCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/pressure-valve-cover-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/PressureValveCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PressureValveCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/pressure-valve-cover-recipe-source.tsv`
+- `docs/reports/B04-PRESSURE-VALVE-COVER-SOURCE-PREP-2026-10-13.md`
+
+New16 candidate paths:
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/PressureValveCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/PressureValveCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/PressureValveOwnedSource.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/PressureValveTankSource.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveRestartGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/PressureValveCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/PressureValveCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/PressureValveTankSourceTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/PressureValveCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/PressureValveCoverTooltips.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/PressureValveCoverTextureResourceContractTest.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pressurevalve/front.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pressurevalve/side.png`
+- `docs/reports/B04-PRESSURE-VALVE-COVER-RUNTIME-2026-10-13.md`
+
+Existing15 narrow-hunk paths:
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogFluidPipeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/TransportAttachmentGeometry.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlock.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/TransportAttachmentGeometryTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `docs/topics/ASSET_PROVENANCE.md`
+- `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
+
+Tests must distinguish local age2/3, pre/post order, stop/resume, full vs capacity-1, long above int max, refusal/short execute/rollback/components, presence-aware unknown neighbors, no force-load/current-owner, independent saved disconnect mask and paid manual reconnect, unknown mask fresh/reused preservation/valid recovery, actual thermal protection/range and geometry. Native only proves implemented finite cases; actual restart needs three independent processes. Do not simulate production ticks or reuse old PASS under new hashes. Stop and report any missing API/path before expanding scope.
