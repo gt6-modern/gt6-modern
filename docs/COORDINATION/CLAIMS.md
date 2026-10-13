@@ -5100,3 +5100,11 @@ Same B04 owner GPTdot. Historical3000180 used a generic template permitting fron
 - `docs/reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md`
 - `docs/DECISIONS.md`
 - `docs/PARITY_MATRIX.md`
+
+
+### Conveyor exact tool-durability consumer repair (2026-10-13 12:42 UTC+8)
+
+The first source-bound native lifecycle run found that Drawer/Hopper public crowbar handlers remove a Conveyor before its exact consumer can enforce sufficient tool durability. Add only the two production paths below to the same B04 Conveyor window. For the exact ten Conveyor identities12040–12049 only, bypass this premature generic removal branch and route through existing SideAttachmentInteractions Conveyor handling, preserving all other cover behavior, host access checks and paid item return. Queue shares the verified Hopper path. Do not relax tool cost, manufacture free removal, expand eligibility or refactor generic cover behavior. Expand already-claimed lifecycle tests across real Drawer/Hopper/Queue hosts for insufficient remaining durability, sufficient paid removal and exactly-once refund. Edit only after the currently frozen Safe ABC reaches a terminal result; all new assertions and production must be rerun against the new candidate before publication.
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogDrawerBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogHopperBlock.java`
