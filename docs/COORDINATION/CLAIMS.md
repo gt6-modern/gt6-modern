@@ -5298,3 +5298,8 @@ Test bounded fresh/reused instances across crate valid/malformed/future and cove
 - `docs/DECISIONS.md`
 - `docs/PARITY_MATRIX.md`
 - `docs/LEGACY_MAPPING.md`
+
+
+### Material Bottle atomic whole-record clarification (2026-10-13 17:36 UTC+8)
+
+The same confirmed path is bounded to original Oak8700229 and Lead8600189. Use one copied raw incoming envelope quarantine for those identities when either present crate main or present covers cannot be fully decoded, rather than allow a partial main/cover commit or replay of cached private state. Fully stage both components before committing; preserve malformed/future input losslessly and isolate all player, automation, ordinary harvest, pre-loot/direct explosion and pending-refund paths until a valid supported snapshot atomically replaces it. Genuine supported old generic records with missing crate payload remain legitimate empty shells and missing covers an empty layout; a genuinely absent outer update field remains no-op. Do not silently normalize malformed-present fields or discard unknown record data. Document the deliberate fail-closed behavior and distinguish a correctable opaque save from ordinary usable inventory. This refines the prior independent staging description without expanding beyond those two legacy Bottle identities. Add only `neoforge/src/main/java/org/gt6modern/neoforge/machine/BottleCrateInteractions.java` for the corresponding click/wrench quarantine gate. Existing registered Lifecycle tests are optional if the GameTests/Restart and MBE unit files fully cover the bounded matrix; no unrelated path is added. The existing MachineBlock and MBE gates must preserve all other families and higher-stage storage behavior during later combination.
