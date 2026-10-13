@@ -368,7 +368,7 @@ class MachineBlockAssetsProviderTest {
     void largeBoilerMainsTintTheirBasePassPerMaterial() throws IOException {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
             "gt6modern", "machine/multiblock_energy/17201");
-        JsonObject model = MachineBlockAssetsProvider.s9MultiBlockMainJson("multiblockmains/large_boiler");
+        JsonObject model = MachineBlockAssetsProvider.s9MultiBlockMainJson("multiblockmains/large_boiler", true);
         JsonArray elements = model.getAsJsonArray("elements");
         assertEquals(2, elements.size(), "base pass plus overlay pass");
         JsonObject baseFaces = elements.get(0).getAsJsonObject().getAsJsonObject("faces");

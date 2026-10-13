@@ -805,7 +805,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop(),
             tail == 6000186 || tail == 6200187 || (tail >= 6983 && tail <= 6999)), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
-        if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
+        if (main != null) return new S9Model(s9MultiBlockMainJson(main, isLargeBoilerMains(tail)), true);
         String part = S9_PART_CUBES.get(tail);
         if (part != null) return new S9Model(s7CubeOverlayJson(new S7Texture(part, "top", "bottom", "side", false)), false);
         S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
@@ -1094,7 +1094,18 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
      * set on the facing side. No active variants (structure state has no D145 channel).
      */
-    static JsonObject s9MultiBlockMainJson(String dir) {
+    /** The five large-boiler mains (17201-17205), the only rows Gt6Client tints. */
+    static boolean isLargeBoilerMains(int tail) {
+        return tail >= 17201 && tail <= 17205;
+    }
+
+    /**
+     * @param tintBase whether the base pass carries tintindex 0. Only the large-boiler mains
+     *     set it: they carry five distinct catalog materials behind one grayscale shell, and
+     *     the agreed client registration covers exactly those five ids. Everything else that
+     *     shares this shape (multiblock storage, processors) stays untinted.
+     */
+    static JsonObject s9MultiBlockMainJson(String dir, boolean tintBase) {
         String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1124,10 +1135,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
                 face.addProperty("cullface", side);
-                // The colored layer is a grayscale tint mask and the tiers are otherwise
-                // identical, so the base pass carries tintindex 0 and Gt6Client registers the
-                // per-material colour for these ids. The overlay pass stays untinted.
-                if (!overlay) face.addProperty("tintindex", 0);
+                if (tintBase && !overlay) face.addProperty("tintindex", 0);
                 faces.add(side, face);
             }
             element.add("faces", faces); elements.add(element);
