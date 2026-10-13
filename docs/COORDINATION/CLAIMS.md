@@ -5021,3 +5021,29 @@ Drawer/Mass: add `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04Weigh
 Conveyor: add `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java` only so `unrelatedGenericBehaviorUnchanged` uses the still-generic `CoverRobotArm` fixture rather than Conveyor, whose tool-paid direction behavior is now explicitly implemented. Preserve every generic-behavior assertion and the whole ProgressScale contract. No RobotArm production activation or broader assertion weakening.
 
 The user confirmed continuation of the previously cancelled Mechanical Safe upload on 2026-10-13 10:29 UTC+8. Product publication may resume in its real dependency order using existing verified stage scopes and draft PR review workflow; this does not authorize merging PRs or changing other package ownership.
+
+
+### Conveyor verified generated outputs and existing asset lock (2026-10-13 10:37 UTC+8)
+
+Same B04 owner and serial shared-writer rules. Add exactly the following20 paths after checking the actual providers. Ten recipes and seven bilingual keys use official runData output under src/generated/resources; never hand-edit generated files. The three form catalog outputs may change only the exact12040–12049 full names, preserving all unrelated identities and existing DEFERRED acquisition verdicts; unchanged summary output stays untouched. SpecializedCoverAssetLockTest may only extend107→109 source-pinned cover PNGs, their two mcmeta contracts and actual Conveyor front/back surface calls; preserve all other locks. ReviewedContentGenerator reads generated en/zh: the last three localization/manifest outputs may only reflect the seven keys, canonical counts and resulting payload digest. Do not change reviewed recipes, progression or completion verdicts. All generation/JVM waits for root's explicit single-lane handoff; this registration is not a test-pass or completion claim.
+
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12040.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12041.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12042.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12043.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12044.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12045.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12046.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12047.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12048.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/conveyor_cover/12049.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `migration/generated/form-item-block-catalog.json`
+- `migration/generated/form-item-block-summary.json`
+- `core/src/main/resources/org/gt6modern/core/content/generated/form-item-block-catalog.tsv`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
