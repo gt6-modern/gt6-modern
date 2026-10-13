@@ -171,6 +171,76 @@ class CatalogBookshelfRuntimeTest {
         assertThrows(IllegalArgumentException.class, () -> loaded.load(future, REGISTRIES));
     }
 
+    @Test void visualProjectionIsBoundedForTwentyEightLargeWrittenBooks() throws Exception {
+        var server = runtime();
+        ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
+        var page = net.minecraft.server.network.Filterable.passThrough(Component.literal("book text ".repeat(512)));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
+            net.minecraft.server.network.Filterable.passThrough("Large valid book"), "Author", 0,
+            java.util.Collections.nCopies(16, page), true));
+        for (int slot = 0; slot < 28; slot++) assertTrue(server.itemHandler(null).insertItem(slot, book.copy(), false).isEmpty());
+        assertTrue(server.displayTier(0) > 0, "large-book fixture must have a rendered tier");
+        CompoundTag persisted = server.save(REGISTRIES);
+        assertTrue(encodedSize(persisted) > 1_000_000, "fixture must expose full-inventory packet amplification");
+        CompoundTag visual = server.saveVisual(REGISTRIES);
+        assertEquals(java.util.Set.of("schema_version", "size", "display_tiers"), visual.getAllKeys());
+        assertTrue(encodedSize(visual) < 256, "visual payload must remain fixed-size");
+        var client = runtime();
+        client.loadVisual(visual, REGISTRIES);
+        var restored = runtime();
+        restored.load(persisted, REGISTRIES);
+        for (int slot = 0; slot < 28; slot++) {
+            assertEquals(server.displayTier(slot), client.displayTier(slot));
+            assertTrue(client.stackInSlot(slot).isEmpty());
+            assertTrue(ItemStack.isSameItemSameComponents(book, restored.stackInSlot(slot)));
+            assertTrue(ItemStack.isSameItemSameComponents(book, server.stackInSlot(slot)));
+        }
+        assertEquals(persisted, server.save(REGISTRIES));
+    }
+
+    @Test void visualDecodeIsAtomicAndCannotOverwritePersistentInventoryOrRedstone() {
+        var server = runtime();
+        server.itemHandler(null).insertItem(0, new ItemStack(Items.BOOK), false);
+        CompoundTag valid = server.saveVisual(REGISTRIES);
+        var client = runtime();
+        client.itemHandler(null).insertItem(0, new ItemStack(Items.ENCHANTED_BOOK), false);
+        client.click(1, false, new ItemStack(Items.LEVER), new Inventory(null));
+        client.click(1, false, ItemStack.EMPTY, new Inventory(null));
+        CompoundTag before = client.save(REGISTRIES);
+        client.loadVisual(valid, REGISTRIES);
+        assertEquals(server.displayTier(0), client.displayTier(0));
+        assertEquals(before, client.save(REGISTRIES));
+        for (int invalid = 0; invalid < 6; invalid++) {
+            CompoundTag bad = valid.copy();
+            switch (invalid) {
+                case 0 -> bad.putInt("schema_version", 2);
+                case 1 -> bad.putInt("size", 27);
+                case 2 -> bad.remove("display_tiers");
+                case 3 -> bad.putIntArray("display_tiers", new int[27]);
+                case 4 -> { int[] tiers = new int[28]; tiers[27] = -1; bad.putIntArray("display_tiers", tiers); }
+                case 5 -> { int[] tiers = new int[28]; tiers[27] = 256; bad.putIntArray("display_tiers", tiers); }
+                default -> throw new AssertionError();
+            }
+            assertThrows(IllegalArgumentException.class, () -> client.loadVisual(bad, REGISTRIES));
+            assertEquals(server.displayTier(0), client.displayTier(0));
+            assertEquals(before, client.save(REGISTRIES));
+        }
+        valid.getIntArray("display_tiers")[0] = 255;
+        assertEquals(server.displayTier(0), client.displayTier(0), "decoded tiers must be detached from the packet");
+        client.loadVisual(runtime().saveVisual(REGISTRIES), REGISTRIES);
+        assertEquals(0, client.displayTier(0), "empty replacement must clear the previous display");
+        assertEquals(before, client.save(REGISTRIES));
+        client.load(before, REGISTRIES);
+        assertEquals(org.gt6modern.neoforge.recipe.OreDictionaryBookRegistry.tier(client.stackInSlot(0)).orElseThrow(),
+            client.displayTier(0), "persistent load must discard the old client projection");
+    }
+
+    private static int encodedSize(CompoundTag tag) throws java.io.IOException {
+        var bytes = new java.io.ByteArrayOutputStream();
+        try (var output = new java.io.DataOutputStream(bytes)) { net.minecraft.nbt.NbtIo.write(tag, output); }
+        return bytes.size();
+    }
+
     @Test void cachedHandlersObserveCoversAndOwnershipAndRemovalDropsOnce() {
         AtomicBoolean active = new AtomicBoolean(true), cover = new AtomicBoolean(false);
         var shelf = new CatalogBookshelfRuntime(() -> {}, () -> {}, active::get,

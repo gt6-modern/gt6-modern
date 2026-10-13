@@ -88,7 +88,9 @@ class OreDictionaryBookRegistryTest {
             () -> {}, () -> {}, () -> false, (side, item) -> false, (side, item) -> false);
         client.loadVisual(packet, REGISTRIES);
         assertEquals(30, client.displayTier(0));
-        assertTrue(client.stackInSlot(0).is(net.minecraft.world.item.Items.MUSIC_DISC_13));
+        assertTrue(client.stackInSlot(0).isEmpty(), "visual projection must not copy server inventory");
+        assertTrue(server.stackInSlot(0).is(net.minecraft.world.item.Items.MUSIC_DISC_13));
+        assertFalse(packet.contains("Items"));
         assertEquals(0, client.enchantPowerBonus());
     }
 
