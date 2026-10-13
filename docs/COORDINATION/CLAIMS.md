@@ -5178,3 +5178,8 @@ Exact hunk limits: CatalogAttachmentBehavior only ten Pump screwdriver/outward v
 - `docs/DECISIONS.md`
 - `docs/PARITY_MATRIX.md`
 - `docs/topics/ASSET_PROVENANCE.md`
+
+
+### Pump BasicProcessing component-preserving fluid persistence seam (2026-10-13 13:28 UTC+8)
+
+The actual BasicProcessing fluid provider currently saves only fluid identity and amount, losing transferred FluidStack components on reload. Extend the already claimed BasicProcessingFluidStorage.java hunk to schema2 full FluidStack serialization with registry access and backward-compatible schema1 fluidId/amount loading. Add exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/BasicProcessingMachineRuntime.java` only to pass its already available registries into the existing fluids.save/load calls. Preserve input/output separation, per-tank capacities and ordering, recipes, ongoing work, energy algorithms and all unrelated machine state. MachineBlockEntity already forwards registries and needs no additional persistence change for this seam. Use existing claimed BasicProcessingFluidStorageTest and Pump native/restart tests to verify real registered water with CUSTOM_NAME/CUSTOM_DATA, exact per-tank components/amounts, legacy schema1, malformed/unavailable payload handling and no silent conversion into plain fluid. No arbitrary provider expansion, new fluid registry, or generic tank serialization framework. This remains independent candidate preparation with no JVM until handoff, and must merge the final parent before validation.
