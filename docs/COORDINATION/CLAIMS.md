@@ -5313,3 +5313,43 @@ PR410 exact10db21bc review r4257332045 confirms that original Oak8700229's fire 
 ### Material opaque old-Bottle entity-destruction hook (2026-10-13 18:18 UTC+8)
 
 The same bounded source audit confirms WitherBoss and EnderDragon use the block canEntityDestroy hook before direct destroyBlock/removeBlock, bypassing harvest and explosion gates. Extend only the already claimed MachineBlock.java with one canEntityDestroy override: reject solely when this host hasUnreadableBottleCrateSnapshot, otherwise preserve the original superclass result. Existing B04MaterialStorageGameTests.java may verify that policy with real unspawned Wither/Dragon instances and valid-repair compatibility; label this as the real consumer permission hook, not a full spawned-boss encounter. Preserve all ordinary readable block behavior, and do not add unrelated entity/tick frameworks. Existing Enderman tag exclusion and piston/fluid contracts require no new production override. Same six-path small repair and sole Pump JVM window apply.
+
+
+### B04 Robot Arm isolated runtime candidate window (2026-10-13 18:38 UTC+8)
+
+The sixteen-file preparation aa190936 has independent static review and a verified recovery artifact. Continue within the same B04 owner in an isolated Robot Arm tree, based on Pump ca6035f5 plus its own preparation. Pump remains the sole JVM/Gradle/datagen owner and its source remains frozen: do not edit its tree or run a second JVM. This window permits an independent runtime candidate, not final combination/publication; normally merge any final Pump follow-ups before later execution. The recipe provider remains unregistered, generated files and B01 circuit/provider work remain outside this scope. Do not claim acquisition or entire B04 completion.
+
+Implement exactly ten identities12080–12089 and four direction/signed-slot modes. A designated endpoint uses true raw slot numbers and any-face source permissions, not accessible-slot membership; the other endpoint uses real physical sided order. Queue raw0/input and raw-last/output need explicit reverse mapping from its public0/1, not raw1=last. Drawer designated slots use owned144-slot storage plus any-face cover predicates, while ordinary endpoints retain the compressed sided map. Bookshelf/Locker/Battery retain actual slot and item restrictions; Mass/Barrel/Box retain virtual0/input and1/whole-count output with existing exact snapshot rollback. Both item-pipe lanes preserve their separate policy, original receivedFrom/recordInput behavior and source-proven physical fallback semantics; simulations may not alter origin. Use fresh operation-scoped views and existing ownedSource/current/loadedChunk helpers with exact raw-slot/component/outstanding restitution; do not change shared transfer algorithms or add a generic transaction framework.
+
+Known local runtimes only; never query unknown capabilities, follow relay/part/delegate aliases, or fallback from unknown BE to world ejection. Keep an explicit owner identity set including both vanilla double-chest halves; current same-level loaded owners are required and intersecting sets are rejected. Preserve raw Container/WorldlyContainer permission semantics for whitelisted exact vanilla inventories. No public reversed-write capability, energy logic changes, catch-up, synthetic tick or broadened automatic eligibility. Exact tools: crowbar10000, monkeywrench1000, screwdriver200, magnifier1, with actual sufficient-durability/permission/distance checks before mutation and source pipe-IN rules. Legacy unsupported covers may be paid-recovered but not newly installed/configured. Four host pre-tick hooks preserve controller-refresh/cover/preexisting machine order; signalView extension is exact Robot family only. Keep original Safe/Key/Bottle quarantine and other owners' hunks untouched.
+
+New paths (11):
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RobotArmCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RobotArmCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RobotArmItemEndpoints.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/RobotArmCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/RobotArmCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/RobotArmItemEndpointsTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/RobotArmCoverBehaviorTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RobotArmCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RobotArmCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RobotArmCoverRestartGameTests.java`
+- `docs/reports/B04-ROBOT-ARM-COVER-RUNTIME-2026-10-13.md`
+
+Existing narrow-hunk paths (14):
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentComponent.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/ConveyorCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BatteryBoxBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogDrawerBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogHopperBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/ChestInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BrassItemPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+
+Tests must distinguish raw from sided indices, prove Queue/Drawer/Mass/component rollback and two pipe origins, current-owner/unload/alias rejection, clock and controller behavior, real tools and actual saved/restarted state. Native methods must be uniquely named and cover only implemented boundaries. Initial implementation is NOT_RUN until the sole validation window is handed off. Report an actual missing interface before adding any path or changing storage/energy/transfer frameworks. Only the new dedicated runtime report is writable documentation in this candidate window; broader stage ledger appendices and official generation need a separate final integration entry.
