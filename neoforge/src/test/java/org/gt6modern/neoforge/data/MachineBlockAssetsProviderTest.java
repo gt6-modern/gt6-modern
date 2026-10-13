@@ -260,12 +260,12 @@ class MachineBlockAssetsProviderTest {
      * getTexture2 only calls super), and boiler_steam is the small boiler tank's set.
      * Loader_MultiTileEntities registers these rows with NBT_TEXTURE "largeboiler" and
      * TileEntityBase10MultiBlockBase resolves
-     * machines/multiblockmains/largeboiler/colored{,_front}/overlay{,_front}/{bottom,top,side}
+     * machines/multiblockmains/large_boiler/colored (modern directory; the loader's NBT_TEXTURE name is "large_boiler"){,_front}/overlay{,_front}/{bottom,top,side}
      * from it - which is what ASSET_PROVENANCE states is the authority for this batch.
      */
     @Test
     void largeBoilerMainsUseTheNbtTextureMultiblockMainsShape() throws IOException {
-        String dir = "multiblockmains/largeboiler";
+        String dir = "multiblockmains/large_boiler";
         String base = "gt6modern:block/machine/" + dir + "/";
         // The shape's front/back/side naming, mirroring TileEntityBase10MultiBlockBase
         // (colored + colored_front for the base layer, overlay + overlay_front for the overlay).
