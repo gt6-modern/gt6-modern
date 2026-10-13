@@ -79,16 +79,16 @@
   ],
   "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "back": "gt6modern:block/machine/multiblockmains/largeheatexchanger/colored/side",
-    "bottom": "gt6modern:block/machine/multiblockmains/largeheatexchanger/colored/bottom",
-    "front": "gt6modern:block/machine/multiblockmains/largeheatexchanger/colored_front/side",
-    "overlay_back": "gt6modern:block/machine/multiblockmains/largeheatexchanger/overlay/side",
-    "overlay_bottom": "gt6modern:block/machine/multiblockmains/largeheatexchanger/overlay/bottom",
-    "overlay_front": "gt6modern:block/machine/multiblockmains/largeheatexchanger/overlay_front/side",
-    "overlay_side": "gt6modern:block/machine/multiblockmains/largeheatexchanger/overlay/side",
-    "overlay_top": "gt6modern:block/machine/multiblockmains/largeheatexchanger/overlay/top",
-    "particle": "gt6modern:block/machine/multiblockmains/largeheatexchanger/colored/side",
-    "side": "gt6modern:block/machine/multiblockmains/largeheatexchanger/colored/side",
-    "top": "gt6modern:block/machine/multiblockmains/largeheatexchanger/colored/top"
+    "back": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/colored/side",
+    "bottom": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/colored/bottom",
+    "front": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/colored_front/side",
+    "overlay_back": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/overlay/side",
+    "overlay_bottom": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/overlay/bottom",
+    "overlay_front": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/overlay_front/side",
+    "overlay_side": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/overlay/side",
+    "overlay_top": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/overlay/top",
+    "particle": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/colored/side",
+    "side": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/colored/side",
+    "top": "gt6modern:block/machine/multiblockmains/large_heat_exchanger/colored/top"
   }
 }
