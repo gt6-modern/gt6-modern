@@ -5141,3 +5141,40 @@ Same B04 owner GPTdot, independent Pump stage, no additional ACTIVE package. Ext
 ### Safe paid-cover unreadable-payload review follow-up (2026-10-13 13:15 UTC+8)
 
 PR408 review r4254870248 confirms that strict displaced-cover decoding can escape loadAdditional for malformed tags, missing attachment identities or unsupported schema; Key has the same bounded pattern. Within the already registered Mechanical/Key repair paths, use staged decoding with caught failures and lossless raw Tag copies, preserving ordinary owner/key/closed/menu/inventory state. Keep the original pending slot and one independent opaque quarantine slot per Safe kind, not a generic records framework. Known paid covers may still refund exactly once while unreadable data is preserved across save/load; a repaired/readable quarantine may decode on a later load and refund once. Only while unreadable paid-cover data exists, isolate native harvesting and explosion removal, including onExplosionHit before its loot generation, so corrupt data is not discarded and empty-shell drops cannot be duplicated. Normal owner/key-authorized menu access remains unchanged. Never manufacture items from unknown payloads or silently overwrite a full slot. The unsupported externally forged combination of two unreadable slots plus another live invalid front cover retains that live record and remains isolated with diagnostics. Production changes are confined to existing MachineBlockEntity, MechanicalSafeBlock and KeyLockedSafeBlock; regressions use existing MachineBlockEntityTest and the two family GameTests plus their already claimed documentation. Conveyor is the sole integration writer/JVM owner and must preserve Chest/Bottle/Key/Mechanical pending paths when combining small commits. New malformed-payload fixes require source-bound compilation, unit and actual native tests before republishing; earlier valid-payload evidence is not relabeled as testing this new repair.
+
+
+### Pump bounded shared-consumer candidate window (2026-10-13 13:21 UTC+8)
+
+Same B04 owner GPTdot, no new package. Permit the twenty-nine exact existing paths below only in the independent Pump candidate tree while Conveyor's validation tree remains frozen and solely owned by its author. This is parallel candidate preparation, not concurrent edits to the same tree or an extra JVM. Main currently lists B02 GATED/unclaimed and fluid ports belonging to B04; this window does not claim B02 manufacturing or change processing recipes/energy algorithms. Before final integration and testing, normally merge the final Conveyor/Safe/Key fixes and preserve each narrow hunk; never replace shared files with old whole-tree overlays. Root remains sole main CLAIMS writer; Conveyor keeps sole JVM/datagen lane until explicit handoff.
+
+Exact hunk limits: CatalogAttachmentBehavior only ten Pump screwdriver/outward visuals; SideAttachment interactions/components only exact Pump eligibility, same existing authorization/distance/current-host/paid tools, pipe IN normalization and old paid-cover recovery. Existing Conveyor guarantees must remain intact. MachineBlockEntity only exact BasicProcessing/1202 Pump tick before existing processing, loaded-only control reads, and narrow true sided owned-source access. CatalogTransportBlockEntity and BronzeFluidPipeBlockEntity only Pump pre-normal-distribution, existing supported loaded endpoint/side policies, pipe-IN normalization and loaded control. CatalogFluidPipeRuntime only a bounded same-call original-channel debit/rollback, preserving received masks, capacities and thermal/routing algorithms; do not expose the runtime class broadly. BasicProcessingFluidStorage only per-original-output-tank debit tracking and exact undelivered rollback, keeping public output fill/input drain prohibited, with identity/duplicate/over-restore rejection. Reuse existing FluidTapTransactionalSource and TransactionalFluidTransfer; no new generic transaction/clock framework. Renderer only Pump's pinned front/back; generator registration only existing Pump recipes; StarterTranslations only Pump keys; Form generator only exact12020–12029 full names/PUV1 preserving other identities and acquisition verdicts. Tests below only corresponding Pump regressions and necessary independently enumerated asset/language counts; do not weaken old assertions. Four docs are Pump-only appendices. Generated files are not manually edited and will be registered separately before official generation. Actual per-channel/per-tank recovery, real host tick and acquisition, components, filter/control/loaded boundaries, real recipes and restart must be validated later; no completion claim from source preparation.
+
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentComponent.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogFluidPipeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BasicProcessingFluidStorage.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/Gt6DataGenerators.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyFormContentCatalogGenerator.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentBehaviorTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/SideAttachmentComponentTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/CompleteAttachmentPlatformTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/BasicProcessingFluidStorageTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/CatalogFluidPipeRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/BronzeFluidPipeBlockEntityTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineAttachmentHostTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineAttachmentPlatformTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineRuntimeCoverRegressionTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/LocalizationResourcesTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/AssetCoverageLockTest.java`
+- `tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyFormContentCatalogGeneratorTest.java`
+- `docs/LEGACY_MAPPING.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/topics/ASSET_PROVENANCE.md`
