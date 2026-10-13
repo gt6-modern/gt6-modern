@@ -5052,3 +5052,17 @@ Same B04 owner and serial shared-writer rules. Add exactly the following20 paths
 ### Conveyor loaded-neighbour control refresh (2026-10-13 11:08 UTC+8)
 
 Add exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/CoveredEnergyBlockEntity.java` for the existing BatteryBox Conveyor consumer. Its final `refreshMachineControl` and `refreshAttachmentHostState` currently read `Level.getSignal` before the transfer's loaded-only check. Only when the current host actually carries one of the exact ten Conveyor covers, feed both refreshes the existing `CatalogTransportBlockEntity.loadedSignalView` contract. Preserve all other hosts' existing behavior, attachment eligibility, item/energy algorithms, persistence and controller semantics; no new energy host or generic control framework. Validate an unloaded neighbouring chunk through the real BatteryBox tick/cover-control consumer. This one verified path extends the preceding20-path registration; it does not permit additional energy files or change any package ownership.
+
+
+## B04 Pump Cover independent source preparation window (2026-10-13 11:22 UTC+8)
+
+Same B04 owner GPTdot, no new package/owner. Prepare the ten existing Pump identities12020–12029 in an independent sparse stage based on validated Barrel `ce5976631c50af1c4aa96df9dce0ef6849b766fd`; inherit the final Conveyor parent before shared integration or validation. Only the six new paths below are claimed now. They do not overlap Conveyor's active shared files. Fixed legacy3703 defines global phase5/20ticks, literal250×4^i transfer budgets and `TXO/dPw/OMT` recipes with real material components and retained/damaged screwdriver+wrench. No cable substitution, no new registrations or global clock framework. Motor/natural material production remains its real B02 provider boundary.
+
+This is source-only parallel preparation, NOT_RUN and not a completed Pump consumer. Do not edit shared behavior, hooks, existing storage/processing, generators, translations, assets or generated outputs until their exact necessary paths are separately registered and the Conveyor writer hands them off. No extra JVM/Gradle/datagen/legacy clone; Conveyor has the sole runtime-validation lane. Ordinary machine/tank provider and owned recovery contracts must be verified before the runtime stage; pipe-only tests cannot establish all-host coverage. No PR merge authorization.
+
+- `core/src/main/java/org/gt6modern/core/attachment/PumpCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/PumpCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/pump-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/PumpCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PumpCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/attachment/pump-recipes-source.tsv`
