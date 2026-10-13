@@ -5621,3 +5621,12 @@ Existing15 narrow-hunk paths:
 - `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
 
 Tests must distinguish local age2/3, pre/post order, stop/resume, full vs capacity-1, long above int max, refusal/short execute/rollback/components, presence-aware unknown neighbors, no force-load/current-owner, independent saved disconnect mask and paid manual reconnect, unknown mask fresh/reused preservation/valid recovery, actual thermal protection/range and geometry. Native only proves implemented finite cases; actual restart needs three independent processes. Do not simulate production ticks or reuse old PASS under new hashes. Stop and report any missing API/path before expanding scope.
+
+
+### Vent inherited generic-fixture integration (2026-10-13 22:49 UTC+8)
+
+Read-only inspection after the Vent candidate checkpoint confirms two inherited tests still assume Vent is generic: ProgressScaleAttachmentTest selects CoverVent for free-use inversion; B04SelectorAttachmentLogicTest assigns all FLUID_MOVER the directional policy. Reserve exactly these two existing test paths in the separate Vent candidate before its JVM handoff:
+- `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
+
+Use a truly still-generic family (e.g. current CoverDrain, without asserting it must remain generic forever) for the unrelated progress fixture, keeping handled/inversion assertions. Add a positive exact Vent ALLOW_ALL policy expectation in the all-family selector contract, preserving every other family assertion and keeping the dedicated Vent ignored-interaction checks. Do not weaken tests, change production or alter the active Retriever tree. CatalogAttachmentBehaviorTest was inspected and its current explicit family table does not include Vent, so it needs no change for this finding. Keep PressureValve's separately authorized expectation change distinct, then merge both final parent fixes normally. Re-run static delta review and actual tests when the sole JVM is handed over; existing source-only archive remains a historical candidate, not proof of these newer changes.
