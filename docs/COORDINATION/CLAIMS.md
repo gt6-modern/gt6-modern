@@ -5991,3 +5991,20 @@ Order and boundaries:
 6. Freeze a real combined head, review conflicts semantically, perform focused corrections/policy tests, two independent official generation passes and a combined test/build. Run affected native behavior and still-unrun Valve/Drain/Crafting/restart stages serially. Reuse only unchanged-code evidence with explicit original-head attribution; do not claim unrun whole-head passes or independent TCP proof. Final shared ledgers are append-only after measured results. Publication/merge remains subject to the actual latest review/dependency requirements.
 
 Do not write main product files directly, change another owner's code, delete worlds/evidence, introduce source/build/world symlinks, invent Git ancestry, broaden finite-stage promises, or launch a second JVM. Preserve user-pending cleanup/cancellation boundaries.
+
+
+### B04 PR407 normal main integration — 2026-10-13 20:10 UTC
+
+Owner: dot, same B04 package. PR406 was merged normally as main3687f5cebef13243be6385ac489edf732cfbac8b after latest77496fb0 review and requirements. PR407 head93af951e51a79be7867da6d9ef2022cb796639b6 is now based on main and has merge conflicts; preserve its real ancestry and normally merge latest main. Read-only merge establishes actual base10ad860f and exactly five conflicts: PARITY plus four derived JSON files; no Java conflicts. Reserve these eight paths for this isolated integration and truthful validation reporting:
+- `docs/PARITY_MATRIX.md`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `docs/reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md`
+
+Preserve both PARITY append histories and main's exact paid-wrench/compact Bookshelf repairs, plus all Bottle code and prior evidence. The clean language merge has15260 keys; neither old side's accounting/digest is valid. Generate outputs only through official runData/generateReviewedContent, repeat to establish deterministic bytes, and inspect additional drift before extending scope. Do not hand-edit counts/digests, overwrite newer outputs with an old branch, or claim the conflict-bearing preview as a valid tree. Reuse the retired Bookshelf checkout only after its archive worker explicitly hands it off; keep old heads, worlds, logs and archive receipts. No new full checkout or source/build/world symlink.
+
+Source-only conflict preparation may proceed inside this window; official generation and all JVM validation remain blocked until measured disk headroom meets the existing budgets and the serial slot is granted. Then run focused Bottle/Bookshelf/shared-host contracts, affected native regressions and the required combined test/build; keep old restart/full-suite evidence tied to its actual inputs. Publish only the resolved validated normal-merge candidate, request fresh Codex review and satisfy repository/dependency conditions before merging. Root remains sole main CLAIMS writer; combined Valve/Drain/Crafting validation uses its separate frozen checkout and no concurrent shared-file writer. No world/evidence deletion is authorized by this entry.
