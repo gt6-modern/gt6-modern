@@ -5404,3 +5404,51 @@ Native attempt at9d6b79fd stopped after27 results (6 PASS/21 FAIL), with a subse
 - `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RobotArmToolRoutingEvents.java`
 
 Add a narrow LOWEST RightClickBlock hook only for an uncancelled event with default useBlock, sneaking screwdriver, already-loaded/current finite host and exact live Robot cover on the clicked side. Permit normal block dispatch; do not directly charge, configure, install or bypass existing tool durability, authority, distance and permission checks. Preserve explicit DENY, cancellation, other cover/tool behavior and existing routing owners. Add positive and negative real-route assertions in the already reserved Robot lifecycle test; retain genuine Bookshelf COBBLESTONE manual-input fixture, which source confirms valid, rather than masking earlier failed-sequence errors. Correct only the independently demonstrated missing-cover load fixture after confirming expected removal. No execution during source edits; preserve original failures and rerun affected/full Robot native suite with exact head evidence.
+
+
+### B04 Retriever1031 isolated finite-runtime candidate (2026-10-13 20:35 UTC+8)
+
+The existing B04 owner may implement this separate sparse candidate based on Robot89b40ffa plus reviewed Retriever prep d0184566 while Robot retains the sole JVM and frozen tree. No JVM/Gradle/datagen, writes into Robot, generated outputs, recipe registration, B01/B02 provider changes or broad shared-document rewriting. All execution initially NOT_RUN. Exact scope: inbound connected/capacity-eligible item-pipe scan, external source directly to cover-side neighbor, one successful1–64 slot pair and traversed-prefix accounting, not reverse Conveyor or path-only routing. Keep Catalog and Brass networks independent, source excluding pipe inventories, phase global signed%20==15 and gated pending-resume consumption. Reuse finite current-owner transactional endpoints and same-package Conveyor worldTarget without modifying their semantics. SignalView extension is exact1031 only. Carrier+variant sampling ignores optional data; add only a minimal metadata-only FilterItemIdentities extraction while preserving all existing Filter block behavior. No sample accepts all even inverted; real paid tools, server authority, permissions and no ordinary insertion/extraction through the Retriever face. Strict typed old-generic migration and new schema; malformed or future snapshots must fail closed and remain losslessly preserved, including paid covers, rather than disappear on fresh-owner save. Packet exposes only validated visual inversion, no raw sample; use existing server magnifier feedback for installed sample, static exact1031 tooltip only. Preserve other family/platform routing, controller-before-cover-before-existing-machine order, current loaded owner and no forced adjacent chunk loading. Native tests must distinguish genuine unload from FULL inaccessibility, paired client lifecycle from same-epoch anti-replay, independent process restart from synthetic tests, and failed/source-bound evidence from fresh PASS. Stop for any additional path/interface before expansion.
+
+Existing narrow-hunk source/test paths (16):
+- `core/src/main/java/org/gt6modern/core/attachment/CatalogAttachmentBehavior.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CatalogAttachmentBehaviorTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/ProgressScaleAttachmentTest.java`
+- `core/src/test/java/org/gt6modern/core/attachment/B04SelectorAttachmentLogicTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentComponent.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/SideAttachmentInteractions.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/ConveyorCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/BrassItemPipeBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogItemPipeRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/FilterItemIdentities.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/SideAttachmentComponentTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/FilterItemIdentitiesTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/LocalizationResourcesTest.java`
+
+New source/test/report paths (15):
+- `core/src/main/java/org/gt6modern/core/attachment/RetrieverCoverState.java`
+- `core/src/test/java/org/gt6modern/core/attachment/RetrieverCoverStateTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RetrieverCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/RetrieverCoverSamples.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/RetrieverPipeNetwork.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RetrieverCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RetrieverCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04RetrieverCoverRestartGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/RetrieverCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/RetrieverCoverTooltips.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/RetrieverCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/RetrieverCoverSamplesTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/RetrieverCoverTextureTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/RetrieverCoverTooltipsTest.java`
+- `docs/reports/B04-RETRIEVER-COVER-RUNTIME-2026-10-13.md`
+
+Pinned resources and their exact provenance/lock window (4):
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/retrieveritem/normal.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/retrieveritem/inverted.png`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java`
+- `docs/topics/ASSET_PROVENANCE.md`
+
+Copy only pinned legacy3703e403 CC0 LICENSE.assets 16x16 static PNGs: normal SHA256 c4b860dcc9d973fe0d457204d5e0e106e86e09e4c96d7758004d64a09ceff3bd; inverted6b6b96a216f6b914c0d21758314902fd5e6a24191f0d5398c694a8404722e1aa. No invented animation or mcmeta. Append only these two resources and their source/license to provenance; inspect the existing full-cover lock and, where its enumeration requires, preserve all113 old entries and add exact two hashes/renderer assertions with count115. Do not weaken locks or rewrite prior stages. No LEGACY_MAPPING/DECISIONS/PARITY_MATRIX edits until final integration reservation. Circuit3 and piston natural manufacture remain blocked; no natural-acquisition completion claim.
