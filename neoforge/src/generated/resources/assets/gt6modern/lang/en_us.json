@@ -7756,6 +7756,7 @@
   "form.gt6modern.wire_gt15": "15x %1$s Wire",
   "form.gt6modern.wire_gt16": "16x %1$s Wire",
   "gui.gt6modern.filter.allow_short": "Allow",
+  "gui.gt6modern.filter.any_material": "Any material",
   "gui.gt6modern.filter.blacklist": "Blacklist filter",
   "gui.gt6modern.filter.block_short": "Block",
   "gui.gt6modern.filter.direction.down": "Down",

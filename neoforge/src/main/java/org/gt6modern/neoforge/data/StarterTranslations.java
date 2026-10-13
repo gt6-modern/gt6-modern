@@ -159,6 +159,8 @@ public final class StarterTranslations {
             ? "按前缀过滤物品；流体不受本过滤器限制" : "Filters item prefixes; fluids pass this filter");
         translations.put("gui.gt6modern.filter.prefix", locale.equals(ZH_CN)
             ? "已选前缀：%1$s" : "Selected prefix: %1$s");
+        translations.put("gui.gt6modern.filter.any_material", locale.equals(ZH_CN)
+            ? "任意材料" : "Any material");
         translations.put("gui.gt6modern.filter.prefix_unset", locale.equals(ZH_CN)
             ? "未选择前缀：拦截所有物品" : "No prefix selected: all items are blocked");
         translations.put("gui.gt6modern.filter.prefix_hint", locale.equals(ZH_CN)
