@@ -5790,3 +5790,25 @@ Additional exact source/test write paths:
 - `neoforge/src/test/java/org/gt6modern/neoforge/recipe/OreDictionaryBookRegistryTest.java`
 
 Scope: restore paid wrench routing before ordinary slot interaction, without importing unrelated unmerged cover handlers; replace full inventory/component network projection with a bounded 28-slot visual-tier projection, preserving authoritative full-component disk persistence and atomic client projection decoding. Update tests that previously expected client inventory replication. Existing PR406 report/PARITY and official generated-output window remains as recorded above. No changes to MachineBlock, MachineBlockEntity, renderer, registry IDs, unrelated families, or another owner's files are authorized by this entry. After fixes, run affected unit and Bookshelf/Filter native integration tests on the exact corrected source; old native/ABC results remain historical. The temporary sole JVM remains with PR406 through the agreed validation, then transfers to the PR411 fix before the pending Valve/Drain validations.
+
+
+### B04 Crafting Cover1001 source preparation — 2026-10-13 17:54 UTC
+
+Owner: dot, inside the existing B04 package. Parallel source preparation only; it does not reserve a separate ACTIVE package. Base is the frozen Valve integration `4e5cabe12dfc2460e7b96e481d3a7dedbf846135`; current PR406/411 corrections must be incorporated before final combined acceptance or publication.
+
+Exact new-file write reservation:
+- `core/src/main/java/org/gt6modern/core/attachment/CraftingCoverState.java`
+- `core/src/test/java/org/gt6modern/core/attachment/CraftingCoverStateTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/CraftingCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/CraftingCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/CraftingCoverTexture.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/CraftingCoverTextureTest.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/0.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/1.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/2.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/3.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/4.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/5.png`
+- `docs/reports/B04-CRAFTING-COVER-SOURCE-PREP-2026-10-13.md`
+
+Prepare only exact1001 design-state handling using the existing attachment mode (six displayed designs with compatible interpretation of old legal mode values), the pinned vertical vanilla crafting-table/registered Blank1000 recipe provider and focused tests, six source-original CC0 texture assets and narrow texture mapping/tests, and a source-preparation report. This is NOT integrated runtime, generated output, native execution, acquisition completion, or B04 completion. Do not register the provider or change shared behavior/interaction/renderer/owner persistence files in this initial window. Those exact runtime/test paths will be reserved separately once concrete owner-boundary gaps are scoped. No JVM, datagen, new product PR, client-acceptance claim, or generic recovery framework. Existing IDs, legal host-side restrictions, paid chisel100/crowbar10000 source semantics and passive access policies must be preserved in later integration. Legacy reference remains pinned3703e40308c8c030763fd6297dea8b210d2a77b1/treea164302f62a326208fd2076de6fb7cdb0b4602ee; use it read-only at its current real checkout, never a symlink.
