@@ -5113,3 +5113,26 @@ The first source-bound native lifecycle run found that Drawer/Hopper public crow
 ### Conveyor rotated Bookshelf tool dispatch repair (2026-10-13 12:46 UTC+8)
 
 Add exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java` for the confirmed rotated-host consumer defect. Real wrench rotation preserves world-side covers, so a previously legal side Conveyor can become front/back; clicking its book-slot center currently consumes crowbar/screwdriver before the cover handler. After the existing identity and held-stack checks, only when the hit face already has an exact12040–12049 Conveyor and the tool is crowbar/screwdriver, return PASS_TO_DEFAULT_BLOCK_INTERACTION so the existing MachineBlock and SideAttachmentInteractions enforce owner/distance/held-item/tool-cost checks and handle the cover. Keep wrench, normal book slots and all other covers unchanged. Do not grant new installation faces or bypass access checks. Extend the existing claimed Conveyor lifecycle test with actual legal installation, wrench rotation, book-slot-center sufficient/insufficient work and exactly-once paid return. The current frozen Safe ABC must finish before edits; validate the repaired candidate, not its predecessor. This is one bounded B04 consumer path, not a generic bookshelf interaction rewrite.
+
+
+### B04 Pump independent runtime-source preparation (2026-10-13 13:02 UTC+8)
+
+Same B04 owner GPTdot, independent Pump stage, no additional ACTIVE package. Extend its six previously registered files with exactly the seventeen new paths below while Conveyor's integration tree and sole JVM remain frozen. This is uncompiled source preparation, not a completed Pump runtime or permission to edit any shared consumer/generator. Implement source-pinned ten identities12020–12029 and phase5/20tick budgets, tooltip/texture and tests against the real existing APIs; defer any needed shared hook until separately registered and handed off. Reuse FluidTapTransactionalSource/TransactionalFluidTransfer instead of a new generic transfer framework. All extraction requires known owned rollback and actual sided policies; BasicProcessing may debit multiple same-fluid output tanks and must later preserve each exact tank debit, not expose public output fill. Unknown/relay ownership remains unsupported, ordinary provider and B04 relay gaps are not relabeled done. The verified planned host set is Catalog fluid pipes, Bronze fluid pipe, BasicProcessing local fluids and1202 water input; real storage tanks are endpoints, not automatically cover hosts. Boiler UP restriction concerns water filling, not installation. No world-fluid, air deletion or garbage-pool behavior. Fixed legacy CC0 assets must match pinned bytes and use real front/back consumers after later integration. New native fixtures must use actual recipes/result-slot take, naturally ticking real pipes/tanks, a real20351 Mixer ricewater recipe and actual boiler supply, not injected output/getter-only proof. Preserve no-JVM/no shared writes until root hands off; current checkpoint must clearly remain INCOMPLETE/NOT_RUN. No PR merge authorization.
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/PumpCoverRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/PumpCoverHosts.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/PumpCoverTexture.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/PumpCoverTooltips.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/PumpCoverRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/attachment/PumpCoverHostContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/PumpCoverTextureTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/PumpCoverTextureResourceContractTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/PumpCoverTooltipsTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PumpCoverAcquisitionGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PumpCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PumpCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PumpCoverRestartGameTests.java`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/in.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/in.png.mcmeta`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/out.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/out.png.mcmeta`
