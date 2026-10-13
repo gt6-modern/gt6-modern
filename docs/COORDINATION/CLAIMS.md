@@ -5108,3 +5108,8 @@ The first source-bound native lifecycle run found that Drawer/Hopper public crow
 
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogDrawerBlock.java`
 - `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogHopperBlock.java`
+
+
+### Conveyor rotated Bookshelf tool dispatch repair (2026-10-13 12:46 UTC+8)
+
+Add exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/BookshelfInteractions.java` for the confirmed rotated-host consumer defect. Real wrench rotation preserves world-side covers, so a previously legal side Conveyor can become front/back; clicking its book-slot center currently consumes crowbar/screwdriver before the cover handler. After the existing identity and held-stack checks, only when the hit face already has an exact12040–12049 Conveyor and the tool is crowbar/screwdriver, return PASS_TO_DEFAULT_BLOCK_INTERACTION so the existing MachineBlock and SideAttachmentInteractions enforce owner/distance/held-item/tool-cost checks and handle the cover. Keep wrench, normal book slots and all other covers unchanged. Do not grant new installation faces or bypass access checks. Extend the existing claimed Conveyor lifecycle test with actual legal installation, wrench rotation, book-slot-center sufficient/insufficient work and exactly-once paid return. The current frozen Safe ABC must finish before edits; validate the repaired candidate, not its predecessor. This is one bounded B04 consumer path, not a generic bookshelf interaction rewrite.
