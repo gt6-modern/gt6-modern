@@ -2810,6 +2810,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             }
         } catch (Exception exception) {
             chestUnreadableEnvelope = incoming.copy();
+            setChanged(); // Notify comparator consumers only after the opaque gate is active.
             LOGGER.warn("Preserving unreadable Chest snapshot for {} at {}: {}; access and removal blocked.",
                 entry.id(), getBlockPos(), exception.getMessage());
             return;
@@ -2819,6 +2820,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         chest.load(stagedMain.save(registries), registries);
         commitStagedCovers(stagedCovers);
         chestUnreadableEnvelope = null;
+        setChanged(); // Earlier load callbacks still saw opaque state; now publish restored output.
     }
 
     /** A rejected Locker update cannot replace just inventory or just the detector faces. */

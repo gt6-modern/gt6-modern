@@ -421,4 +421,64 @@ public final class B04ChestLockerLifecycleGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 160, batch = "b04_chest_locker_lifecycle")
+    public static void opaqueChestRefreshesRealComparatorAndLampOnEntryAndCompleteRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var comparator = pos.east(); var lamp = pos.east(2);
+        var host = place(level, pos, entry(true, "lead"), Direction.NORTH);
+        var cleanup = new Runnable() {
+            private boolean done;
+            @Override public void run() {
+                if (done) return; done = true;
+                clear(level, lamp); clear(level, comparator); clear(level, comparator.below()); clear(level, pos);
+            }
+        };
+        helper.testInfo.addListener(new GameTestListener() {
+            @Override public void testStructureLoaded(GameTestInfo info) { }
+            @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+            @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+            @Override public void testAddedForRerun(GameTestInfo oldInfo, GameTestInfo newInfo, GameTestRunner runner) { cleanup.run(); }
+        });
+        level.setBlockAndUpdate(comparator.below(), Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(comparator, Blocks.COMPARATOR.defaultBlockState()
+            .setValue(net.minecraft.world.level.block.ComparatorBlock.FACING, Direction.WEST));
+        level.setBlockAndUpdate(lamp, Blocks.REDSTONE_LAMP.defaultBlockState());
+        // Real inventory callbacks drive the initial comparator; no manual neighbour updates.
+        for (int slot = 0; slot < 54; slot++) host.chest().setItem(slot, new ItemStack(Items.DIAMOND, 64));
+        var supported = host.saveWithFullMetadata(level.registryAccess());
+        supported.getCompound("gt6modern_machine").put("covers", paidCovers());
+        host.loadAdditional(supported, level.registryAccess());
+        var sequence = helper.startSequence().thenIdle(8);
+        for (int mode = 0; mode < 2; mode++) {
+            final int corrupt = mode;
+            var rejected = supported.copy();
+            if (corrupt == 0) rejected.getCompound("gt6modern_machine").putString("covers", "unreadable paid cover");
+            else rejected.getCompound("gt6modern_machine").putString("catalog_chest", "unreadable paid inventory");
+            var expected = rejected.get("gt6modern_machine").copy();
+            sequence.thenExecute(() -> {
+                require(level.getBlockEntity(comparator) instanceof net.minecraft.world.level.block.entity.ComparatorBlockEntity,
+                    "real comparator fixture is absent");
+                require(((net.minecraft.world.level.block.entity.ComparatorBlockEntity) level.getBlockEntity(comparator)).getOutputSignal() == 15
+                    && level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT), "readable Chest did not power real consumer");
+                host.loadAdditional(rejected, level.registryAccess());
+                require(host.hasUnreadableChestSnapshot() && host.getBlockState().getAnalogOutputSignal(level, pos) == 0,
+                    "opaque Chest exposes previous inventory fullness");
+                require(expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")), "comparator transition changed opaque owner");
+            }).thenIdle(8).thenExecute(() -> {
+                require(((net.minecraft.world.level.block.entity.ComparatorBlockEntity) level.getBlockEntity(comparator)).getOutputSignal() == 0
+                    && !level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT), "entering isolation did not refresh comparator and lamp");
+                host.loadAdditional(supported, level.registryAccess());
+                require(!host.hasUnreadableChestSnapshot() && host.getBlockState().getAnalogOutputSignal(level, pos) == 15,
+                    "complete recovery did not restore readable fullness");
+            }).thenIdle(8).thenExecute(() -> {
+                require(((net.minecraft.world.level.block.entity.ComparatorBlockEntity) level.getBlockEntity(comparator)).getOutputSignal() == 15
+                    && level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT), "leaving isolation did not refresh comparator and lamp");
+                require(host.chest().getItem(0).getCount() == 64 && host.chest().getItem(53).getCount() == 64,
+                    "comparator isolation consumed inventory");
+                assertInactiveChestCovers(level, host);
+            });
+        }
+        sequence.thenSucceed();
+    }
+
 }

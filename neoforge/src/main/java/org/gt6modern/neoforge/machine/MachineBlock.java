@@ -395,7 +395,8 @@ public class MachineBlock extends BaseEntityBlock {
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         if (isChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.chest() != null) {
-            return AbstractContainerMenu.getRedstoneSignalFromContainer(machine.chest());
+            return machine.hasUnreadableChestSnapshot() ? 0
+                : AbstractContainerMenu.getRedstoneSignalFromContainer(machine.chest());
         }
         if (isDrawer() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.drawer() != null) {

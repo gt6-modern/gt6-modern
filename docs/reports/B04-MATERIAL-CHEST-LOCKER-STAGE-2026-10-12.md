@@ -233,3 +233,42 @@ Retained evidence directories are `focused-r1`, `focused-r2`, `fullbuild-r1`,
 `restart-r1` in the correction checkpoint. Both failed native attempts retain their
 original logs, reports and worlds (25/28 at `aba3f026`, 27/28 at `21b105a9`).
 The successful final run does not erase those failures or convert earlier results.
+
+
+### Comparator isolation review follow-up (2026-10-13)
+
+Latest review on published `81574da1` found one remaining observable channel:
+[opaque Chest comparator output](https://github.com/gt6-modern/gt6-modern/pull/411#discussion_r4262819950).
+The material Chest analog-output branch now returns zero while its owner is opaque.
+Snapshot rejection calls the existing `setChanged` after activating isolation;
+complete recovery calls it again after inventory/covers commit and the opaque flag
+clears. NeoForge `BlockEntity.setChanged` already invokes
+`updateNeighbourForOutputSignal`, so no extra notification framework is introduced.
+Earlier recovery callbacks occur while the flag is still active and cannot replace
+that final notification. Other Chest/Locker and storage-family branches are unchanged.
+
+The existing host unit suite gains an observer test for flag-before-notification
+ordering and partial-update no-op behavior. A native test places a real comparator
+and downstream lamp before normal inventory updates, then verifies 15→0→15 twice
+for rejected covers and rejected inventory. It checks stored comparator output,
+actual lamp state, untouched inventory and exact opaque-owner data; no manual
+neighbour trigger is used to make the regression pass. This follow-up is a fresh
+change from `81574da1`; compilation and runtime validation are pending its exclusive
+JVM slot. Prior `679ca6` results do not test this comparator correction.
+
+
+Comparator follow-up acceptance is now established on exact source
+`f09f98c29680eeb5ef5265c5050301bec486b8cc`, tree
+`57d7c26839effd40fd614edf4aa1e1f707884a21`:
+- Related host/interaction units passed **78 fresh tests**, including flag-before-
+  notification ordering; stale unrelated XML is not counted as fresh.
+- The real comparator/lamp regression passed alone, then the entire affected
+  `B04ChestLockerLifecycleGameTests` class passed **8/8 methods**. Both runs have
+  exact official test metadata, lime markers, unchanged source and normal exit 0.
+- Final incremental `test build --no-build-cache` passed **4,504 total Java
+  results: 2,110 fresh NeoForge tests and 2,394 up-to-date unaffected-module results**,
+  with zero failures, errors or skips (7 tasks executed, 49 up-to-date).
+- Source was confirmed clean at terminal completion before this documentation-only
+  update. No extra datagen or unrelated native suite was run. The prior 28-method
+  native suite and three-process restart remain evidence for `679ca6`, not fresh
+  executions of this comparator correction. All earlier failed runs remain retained.

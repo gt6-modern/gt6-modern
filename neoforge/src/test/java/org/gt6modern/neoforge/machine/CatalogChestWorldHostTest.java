@@ -603,4 +603,24 @@ class CatalogChestWorldHostTest {
         }
     }
 
+    @Test void opaqueChestTransitionNotifiesAfterItsComparatorGateChanges() {
+        var host = newHost("gt6modern:machine/storage_item/0177");
+        host.chest().setItem(0, new ItemStack(Items.DIAMOND, 64));
+        var supported = host.saveWithoutMetadata(REGISTRIES);
+        var rejected = supported.copy(); rejected.getCompound("gt6modern_machine").putString("covers", "opaque paid cover");
+        var observed = new java.util.ArrayList<Boolean>();
+        host.observeChangedForTest(() -> observed.add(host.hasUnreadableChestSnapshot()));
+        host.loadAdditional(rejected, REGISTRIES);
+        assertFalse(observed.isEmpty());
+        assertTrue(observed.getLast(), "entry notification must see opaque comparator gate");
+        assertEquals(rejected.get("gt6modern_machine"), host.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
+        observed.clear(); host.loadAdditional(new CompoundTag(), REGISTRIES);
+        assertTrue(observed.isEmpty(), "missing-root partial update must not toggle the gate");
+        host.loadAdditional(supported, REGISTRIES);
+        assertFalse(observed.isEmpty());
+        assertFalse(observed.getLast(), "restoration must notify after clearing the opaque comparator gate");
+        assertEquals(64, host.chest().getItem(0).getCount());
+        assertTrue(host.chest().getItem(0).is(Items.DIAMOND));
+    }
+
 }
