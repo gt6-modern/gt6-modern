@@ -79,6 +79,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final SurvivalSteamRuntime survivalSteam;
     /** Ordinary Chest world-host runtime, or null for every non-chest machine. */
     private final CatalogChestRuntime chest;
+    private final org.gt6modern.core.machine.MaterialChestLockerVariant chestLockerVariant;
+    private final MaterialChestOpeners chestOpeners;
+    private SideAttachmentComponent chestLegacyCovers;
+    private boolean chestLockerExplosionApplied;
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
@@ -128,6 +132,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * validated processing state (including its stopped flag) has committed.
      */
     private boolean suppressMachineControl;
+    /** Transient faces also retain one removal edge for source strong-power neighbour updates. */
+    private int lockerRunningDetectorFaces;
 
     @Override
     public SideAttachmentComponent attachments() {
@@ -150,7 +156,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
-        if (enderGarbageBin != null || bottleCrate != null) return false;
+        if (enderGarbageBin != null || bottleCrate != null || isMaterialChest()) return false;
         return switch (requirement) {
             case ITEM -> itemCapable();
             case FLUID -> fluidCapable();
@@ -193,6 +199,31 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state = getBlockState();
         level.sendBlockUpdated(getBlockPos(), state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         level.updateNeighborsAt(getBlockPos(), state.getBlock());
+        notifyLockerRunningDetectorNeighbours(state);
+    }
+
+    private void notifyLockerRunningDetectorNeighbours(BlockState state) {
+        if (!isMaterialLocker()) return;
+        int currentFaces = 0;
+        for (AttachmentSide side : AttachmentSide.values()) {
+            var installed = attachments.attachment(side).orElse(null);
+            if (installed != null && Gt6Attachments.REGISTRY.require(installed.id())
+                    instanceof org.gt6modern.core.attachment.CatalogAttachmentBehavior catalog
+                    && SideAttachmentComponent.isLockerRunningDetector(catalog.definition())) {
+                currentFaces |= 1 << side.ordinal();
+            }
+        }
+        int changedFaces = currentFaces | lockerRunningDetectorFaces;
+        lockerRunningDetectorFaces = currentFaces;
+        for (AttachmentSide side : AttachmentSide.values()) {
+            if ((changedFaces & (1 << side.ordinal())) == 0) continue;
+            Direction direction = org.gt6modern.neoforge.attachment.AttachmentDirections.direction(side);
+            BlockPos conductor = getBlockPos().relative(direction);
+            // Source Base01Root.doBlockUpdate also notifies neighbours of adjacent normal cubes.
+            if (level.hasChunkAt(conductor) && level.getBlockState(conductor).isRedstoneConductor(level, conductor)) {
+                level.updateNeighborsAtExceptFromFacing(conductor, state.getBlock(), direction.getOpposite());
+            }
+        }
     }
 
     private static AttachmentSide toAttachmentSide(Direction direction) {
@@ -256,6 +287,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private static MachineCatalogEntry entryOf(net.minecraft.world.level.block.Block block) {
         if (block instanceof MechanicalSafeBlock safe) return safe.entry();
         if (block instanceof KeyLockedSafeBlock safe) return safe.entry();
+        if (block instanceof CatalogLockerBlock lockerBlock) return lockerBlock.entry();
         return entryOf(((MachineBlock) block).machineId());
     }
 
@@ -275,13 +307,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.chestLockerVariant = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).orElse(null);
+        this.chestOpeners = isMaterialChest() ? new MaterialChestOpeners(this) : null;
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
             ? new CatalogMechanicalSafeRuntime(this::setChanged, this::canUseStorage) : null;
         this.keyLockedSafe = CatalogKeyLockedSafeRuntime.handles(entry)
             ? new CatalogKeyLockedSafeRuntime(this::setChanged,
                 player -> keyLockedSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
         this.chest = CatalogChestRuntime.handles(entry)
-            ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
+            ? new CatalogChestRuntime(this::setChanged, this::chestStillValid,
+                player -> { if (chestOpeners != null) chestOpeners.start(player); },
+                player -> { if (chestOpeners != null) chestOpeners.stop(player); }) : null;
         this.chestItems = chest == null ? null : createChestItemHandler();
         this.drawer = CatalogDrawerRuntime.handles(entry)
             ? new CatalogDrawerRuntime(this::setChanged, this::canUseStorage, this::facing, this::storageAutomationAllowed) : null;
@@ -581,6 +617,53 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return locker;
     }
 
+    public boolean isMaterialChest() { return chestLockerVariant != null && chestLockerVariant.chest(); }
+    public boolean isMaterialLocker() { return chestLockerVariant != null && chestLockerVariant.locker(); }
+    public boolean lockerRunning() { return isMaterialLocker() && locker != null && !locker.isEmpty(); }
+    public boolean lockerRunningPossible() { return lockerRunning(); }
+    public boolean lockerRunningActively() { return lockerRunning(); }
+    public boolean lockerRunningPassively() { return lockerRunning(); }
+    public boolean lockerRunningSuccessfully() { return lockerRunning(); }
+    public float materialChestLid(float partialTick) { return chestOpeners == null ? 0 : chestOpeners.openness(partialTick); }
+    int materialChestOpenerCount() { return chestOpeners == null ? 0 : chestOpeners.count(); }
+    void recheckMaterialChestOpeners() { if (chestOpeners != null) chestOpeners.recheck(); }
+    public static void clientTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity host) {
+        if (host.chestOpeners != null) host.chestOpeners.clientTick();
+    }
+    boolean hasChestLegacyCover(AttachmentSide side) {
+        return chestLegacyCovers != null && chestLegacyCovers.attachment(side).isPresent();
+    }
+    java.util.Optional<org.gt6modern.core.attachment.SideAttachment> removeChestLegacyCover(AttachmentSide side) {
+        return chestLegacyCovers == null ? java.util.Optional.empty() : chestLegacyCovers.remove(side);
+    }
+    void dropChestLegacyCovers(Level level, BlockPos pos) {
+        if (chestLegacyCovers != null) {
+            org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, chestLegacyCovers);
+            chestLegacyCovers = null;
+        }
+    }
+    /** Base05Inventories trashes selected whole slots into the overworld pool exactly once. */
+    void applyChestLockerExplosion(net.minecraft.util.RandomSource random) {
+        if (level instanceof ServerLevel server) {
+            applyChestLockerExplosion(random, EnderGarbageItemPool.get(server));
+        }
+    }
+
+    // Minimal no-world seam for deterministic source-contract unit tests.
+    void applyChestLockerExplosion(net.minecraft.util.RandomSource random, EnderGarbageItemPool pool) {
+        if (chestLockerVariant == null || chestLockerExplosionApplied) return;
+        chestLockerExplosionApplied = true;
+        net.minecraft.world.Container inventory = isMaterialChest() ? chest : locker;
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (random.nextInt(3) != 0) {
+                ItemStack stack = inventory.getItem(slot);
+                pool.deposit(stack, stack.getCount());
+                inventory.removeItemNoUpdate(slot);
+            }
+        }
+        inventory.setChanged();
+    }
+
     public CatalogBottleCrateRuntime bottleCrate() { return bottleCrate; }
 
     private boolean isHistoricalCoveredBottleCrate() {
@@ -786,7 +869,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
-        if (bottleCrate != null || StorageInserterInteractions.handles(entry)) return false;
+        if (bottleCrate != null || isMaterialChest() || StorageInserterInteractions.handles(entry)) return false;
         if (mechanicalSafe != null || keyLockedSafe != null) return side != toAttachmentSide(facing());
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
@@ -827,8 +910,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public boolean chestStillValid(Player player) {
         if (chest == null || level == null || player == null) return false;
-        if (level.isClientSide || isRemoved()) return false;
-        if (getLevel().getBlockEntity(getBlockPos()) != this) return false;
+        if (level.isClientSide || isRemoved() || chunkUnloaded) return false;
+        if (!storageAutomationAllowed()) return false;
         if (player.level() != getLevel()) return false;
         if (player.isSpectator()) return false;
         if (!player.mayBuild()) return false;
@@ -892,6 +975,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // Unsupported historical generic-shell covers remain recoverable, but never gate a Bin.
         if (enderGarbageBin != null) return enderGarbageBin.itemHandler(side);
         if (bottleCrate != null) return bottleCrate.itemHandler();
+        if (isMaterialChest()) return chestItems;
         IItemHandler raw = rawItemHandler(side);
         if (raw == null || side == null) return raw;
         var attachmentSide = toAttachmentSide(side);
@@ -1033,7 +1117,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
-        if (enderGarbageBin != null || bottleCrate != null) throw new IllegalArgumentException("This storage cannot host covers");
+        if (enderGarbageBin != null || bottleCrate != null || isMaterialChest()) throw new IllegalArgumentException("This storage cannot host covers");
         attachments.install(toAttachmentSide(side), attachment);
     }
 
@@ -1717,6 +1801,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
         blockEntity.dropKeyLockedSafeLegacyCovers(level, pos);
         blockEntity.tickServer(level);
+        // Source Base06Covers invokes detector post after this host's ordinary tick.
+        if (blockEntity.isMaterialLocker()) {
+            blockEntity.attachments.refreshLockerRunningDetectors(blockEntity.lockerRunning());
+        }
         blockEntity.syncVisualState(level);
     }
 
@@ -1816,7 +1904,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             enderGarbageBin.tick(observedServerTicks);
             return;
         }
-        if (bottleCrate != null) return; // Historical Oak/Lead covers are retained only for recovery.
+        if (bottleCrate != null || isMaterialChest()) return; // Historical paid covers are recovery-only.
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
@@ -2004,7 +2092,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (!solar.snapshot().equals(before)) setChanged();
     }
 
-    private Direction facing() {
+    public Direction facing() {
+        if (isMaterialLocker() && getBlockState().hasProperty(CatalogLockerBlock.FACING)) {
+            return getBlockState().getValue(CatalogLockerBlock.FACING);
+        }
         if ((mechanicalSafe != null || keyLockedSafe != null) && getBlockState().hasProperty(MechanicalSafeBlock.FACING)) {
             return getBlockState().getValue(MechanicalSafeBlock.FACING);
         }
@@ -2146,6 +2237,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
+        if (chestOpeners != null) tag.putInt("gt6modern_chest_openers", chestOpeners.count());
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
         if (bookshelf != null) tag.put("catalog_bookshelf", bookshelf.saveVisual(registries));
@@ -2170,6 +2262,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
         clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
+        if (chestOpeners != null && tag.contains("gt6modern_chest_openers", Tag.TAG_INT)) {
+            chestOpeners.receive(tag.getInt("gt6modern_chest_openers"));
+        }
         if (bookshelf != null && tag.contains("catalog_bookshelf", Tag.TAG_COMPOUND)) {
             try { bookshelf.loadVisual(tag.getCompound("catalog_bookshelf"), registries); }
             catch (IllegalArgumentException exception) {
@@ -2264,6 +2359,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             machine.put("mechanical_safe_quarantined_covers", mechanicalSafeUnreadableQuarantinedCovers.copy());
         } else if (mechanicalSafeQuarantinedCovers != null) {
             machine.put("mechanical_safe_quarantined_covers", mechanicalSafeQuarantinedCovers.savePersistent());
+        }
+        if (chestLegacyCovers != null) {
+            machine.put("covers", chestLegacyCovers.savePersistent());
+            return;
         }
         if (bottleCrateLegacyCovers != null) {
             machine.put("covers", bottleCrateLegacyCovers.savePersistent());
@@ -2404,6 +2503,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * preserved, and the whole swap produces exactly one change notification.
      */
     private void commitStagedCovers(SideAttachmentComponent staged) {
+        if (isMaterialChest()) {
+            if (chestLegacyCovers == null) chestLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+            chestLegacyCovers.loadPersistent(staged.savePersistent());
+            setChanged();
+            return;
+        }
         if (bottleCrate != null) {
             if (bottleCrateLegacyCovers == null) {
                 bottleCrateLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);

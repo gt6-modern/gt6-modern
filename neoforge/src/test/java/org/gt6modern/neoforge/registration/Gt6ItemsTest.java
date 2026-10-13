@@ -58,7 +58,7 @@ class Gt6ItemsTest {
         // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
         assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
-        assertEquals(1_636, Gt6Items.catalogMachineBlockItems().size());
+        assertEquals(1_754, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),
@@ -145,6 +145,30 @@ class Gt6ItemsTest {
             UnsupportedOperationException.class,
             () -> Gt6Items.catalogTransportItems().clear()
         );
+    }
+
+    @Test
+    void allChestLockerItemsKeepExactIdentityStackLimitsAndTranslatedHints() {
+        var variants = org.gt6modern.core.machine.MaterialChestLockerVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var id = ResourceLocation.parse(variant.entry().id().toString());
+            var stack = new net.minecraft.world.item.ItemStack(Gt6Items.catalogMachineBlockItems().get(id).get());
+            assertEquals(variant.maxItemStack(), stack.getMaxStackSize(), id.toString());
+            var item = (org.gt6modern.neoforge.machine.MachineBlockItem) stack.getItem();
+            assertEquals(variant.entry(), item.entry());
+            var tooltip = new java.util.ArrayList<net.minecraft.network.chat.Component>();
+            item.appendHoverText(stack, net.minecraft.world.item.Item.TooltipContext.EMPTY, tooltip,
+                net.minecraft.world.item.TooltipFlag.NORMAL);
+            var keys = tooltip.stream().map(net.minecraft.network.chat.Component::getContents)
+                .filter(net.minecraft.network.chat.contents.TranslatableContents.class::isInstance)
+                .map(net.minecraft.network.chat.contents.TranslatableContents.class::cast)
+                .map(net.minecraft.network.chat.contents.TranslatableContents::getKey)
+                .collect(Collectors.toSet());
+            assertTrue(keys.containsAll(variant.chest()
+                ? Set.of("tooltip.gt6modern.material_chest.pincers", "tooltip.gt6modern.material_chest.wrench")
+                : Set.of("tooltip.gt6modern.material_locker.interact")), id.toString());
+        }
     }
 
     private static ResourceLocation id(String path) {

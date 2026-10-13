@@ -84,6 +84,16 @@ public final class StarterTranslations {
             ? "无界面：点击格子存取整叠瓶子；扳手调整朝向" : "No GUI: click a cell to store or take a full bottle stack; wrench sets facing");
         translations.put("tooltip.gt6modern.key_locked_safe.key_controlled", locale.equals(ZH_CN)
             ? "钥匙控制" : "Key controlled");
+        translations.put("tooltip.gt6modern.material_chest.pincers", locale.equals(ZH_CN)
+            ? "用钳子取出物品" : "Use pincers to take out items");
+        translations.put("tooltip.gt6modern.material_chest.wrench", locale.equals(ZH_CN)
+            ? "用扳手调整水平朝向" : "Use a wrench to set horizontal facing");
+        translations.put("tooltip.gt6modern.material_locker.interact", locale.equals(ZH_CN)
+            ? "点击正面交换盔甲；用扳手调整六向朝向" : "Click the front to swap armor; use a wrench to set any of six facings");
+        translations.put("message.gt6modern.cover.running_detector.when_true", locale.equals(ZH_CN)
+            ? "条件为真时输出" : "Emits when condition is true");
+        translations.put("message.gt6modern.cover.running_detector.when_false", locale.equals(ZH_CN)
+            ? "条件为假时输出" : "Emits when condition is false");
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
@@ -1198,17 +1208,15 @@ public final class StarterTranslations {
 
     /**
      * Machine ids whose pinned definition parametrizes {@code aMat} through an
-     * unrolled caller loop ({@code metalset(...)} materials, the chest/locker
-     * family loops and the hopper/scaffold loops). The generated catalog row
+     * unresolved caller loop ({@code metalset(...)} products outside the migrated
+     * Chest/Locker/Safe/furniture families and the hopper/scaffold loops). The generated catalog row
      * carries no material identity, so a per-variant name is unreplayable and
      * the entry keeps the family + legacy-id placeholder from getName().
      */
     private static final java.util.Set<String> UNTRACKED_MATERIAL_MACHINE_IDS = java.util.Set.of(
-        "machine/storage_item/0177",
         "machine/storage_item/500178",
         "machine/storage_item/4000185",
         "machine/storage_item/6000186",
-        "machine/storage_item/7300183",
         "machine/storage_item/7500184",
         "machine/storage_item/8000190",
         "machine/storage_item/8200191",
@@ -1614,6 +1622,8 @@ public final class StarterTranslations {
      * voltage tokens splice between them. Every piece is fail-closed in datagen.
      */
     private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
+        Map.entry(" Chest", "箱子"),
+        Map.entry("Locker (", "装备柜（"),
         Map.entry("Bookshelf (", "书架（"),
         Map.entry("Bottlecrate (", "瓶架（"),
         // B04 Loader_MultiTileEntities L134: source Mechanical + material + Safe.

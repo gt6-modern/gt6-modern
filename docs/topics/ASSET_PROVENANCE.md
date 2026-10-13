@@ -2843,3 +2843,35 @@ No new asset import. The existing twelve `assets/gt6modern/textures/block/machin
 This stage imports no PNG. It reuses the existing41 source-verified non-logo CC0 material texture sets at `assets/gt6modern/textures/block/material_family/<set>/casingmachine.png` and `casingmachine_overlay.png` (82 existing files), sourced from pinned GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1 `src/main/resources/assets/gregtech/textures/blocks/materialicons/<SET>/casingMachine.png` / `casingMachine_OVERLAY.png`. Existing per-file provenance remains authoritative. CompleteMaterialAppearance selects each material's actual texture family/RGBA; frame base is tinted, overlay is not. The source fallback references are MultiTileEntityBookShelf:65–74 and MultiTileEntityBottleCrate:60–66. Existing bookshelf book and bottle-crate content sprites/renderers are reused unchanged. Only Bookshelf:329–339 applies GLOWING to the frame; BottleCrate:143 does not. Automated resource/model checks do not represent actual client observation.
 
 Material-stage automatic acceptance passed the real model reload installer, item/world frame wrapping, tint/overlay/fullbright checks and deterministic48,806-resource rerun. Official visual-family derivation records10 families/9422 blockstates with0 skipped; actual-client capture status was not changed. No extra art import or visual observation is implied.
+
+## B04 sixty-material metal Chest and normal Locker (2026-10-12)
+
+Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+The two 64×64 RGBA sheets below were inspected as actual images: metal panels,
+borders and latch, with no GregTech logo or derivative. Both are copied byte-for-byte
+under the pinned `LICENSE.assets` default CC0 1.0 dedication. Their alpha channels
+contain only 0 and 255. No artwork is repainted or generated.
+
+| Modern path | Pinned legacy path | SHA-256 |
+| --- | --- | --- |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/metal_colored.png` | `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/metalchest.colored.png` | `bab03ea9a433e056c2f409ee2420ee158c2f0ef10c202f4122cc8b74f0a38b85` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/metal_plain.png` | `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/metalchest.plain.png` | `a56077a276dabe1d428f9f28748237a458a419c2603c45e804f14988cd28889f` |
+
+`MultiTileEntityChest.MultiTileEntityModelChest` supplies lid14×5×14,
+bottom14×10×14 and lock2×4×1 with UV offsets0/0,0/19,0/0 respectively.
+`MaterialChestRenderer` reuses the modern vanilla single-chest baked cubes,
+restoring source part offsets and source Y/Z inversion so the unchanged sheet
+retains its front/back and top/bottom orientation. The closed inventory model
+uses the same UVs in 0–16 JSON coordinates. Colored receives solid material RGB;
+plain remains white; neither sheet is emissive, including GLOWING materials.
+
+The existing ten `textures/block/machine/lockers/normal/{colored,overlay}/`
+`{bottom,top,front,back,side}.png` files are reused unchanged; their recorded CC0
+source provenance remains authoritative. Source `MultiTileEntityLocker.getTexture2`
+tests bottom/top before front/back: UP/DOWN facing therefore leaves top/bottom
+fixed and uses side on all four horizontal faces. Only the material-tinted
+colored quads of a GLOWING Locker receive fullbright; the overlay retains
+ordinary lighting and neither block gains world light emission. These are
+implementation and automated verification contracts, not actual-client observation.
+
+Chest/Locker automated acceptance passed actual animated vertex/closed-item UV, tint, ambient/plain overlay and colored-only Locker fullbright tests. Official resource repetition left all49,400 byte hashes unchanged; derived census is10 families/9540 blockstates with0 skipped. This does not change waived actual-client observation or capture markers.

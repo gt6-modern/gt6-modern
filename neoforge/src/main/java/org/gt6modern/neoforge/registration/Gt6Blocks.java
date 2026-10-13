@@ -756,6 +756,11 @@ public final class Gt6Blocks {
                         ? new org.gt6modern.neoforge.machine.KeyLockedSafeBlock(
                             BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 4.0F),
                                 parseFloat(entry.resistance(), 6.0F)).sound(SoundType.METAL), entry)
+                    : org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry)
+                        .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::locker).isPresent()
+                        ? new org.gt6modern.neoforge.machine.CatalogLockerBlock(
+                            BlockBehaviour.Properties.of().strength(parseFloat(entry.hardness(), 4.0F),
+                                parseFloat(entry.resistance(), 6.0F)).sound(SoundType.METAL), entry)
                     : new MachineBlock(
                         BlockBehaviour.Properties.of()
                             .strength(

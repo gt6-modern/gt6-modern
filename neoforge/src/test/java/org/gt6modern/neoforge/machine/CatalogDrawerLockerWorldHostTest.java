@@ -50,15 +50,15 @@ class CatalogDrawerLockerWorldHostTest {
     private static final String DRAWER = "gt6modern:machine/storage_item/4000185";
     private static final String LOCKER = "gt6modern:machine/storage_item/7300183";
 
-    private static MachineBlock blockFor(String id) {
+    private static net.minecraft.world.level.block.BaseEntityBlock blockFor(String id) {
         Supplier<Block> supplier = Gt6Blocks.machineBlocks()
                 .get(ResourceLocation.parse(id));
         assertNotNull(supplier, "no registered block for " + id);
-        return (MachineBlock) supplier.get();
+        return (net.minecraft.world.level.block.BaseEntityBlock) supplier.get();
     }
 
     private static MachineBlockEntity newHost(String id) {
-        MachineBlock block = blockFor(id);
+        net.minecraft.world.level.block.BaseEntityBlock block = blockFor(id);
         return (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
     }
 
@@ -364,6 +364,54 @@ class CatalogDrawerLockerWorldHostTest {
         assertEquals(1, lockerInsert.getCount());
         assertTrue(lockerHandler.extractItem(0, 1, false).isEmpty());
         assertEquals(2, lockerHost.locker().getItem(0).getCount());
+    }
+
+    @Test void sixtyOrdinaryLockersHaveSixFacingSourceDefaultAndOnlyOldOneKeepsComparator() {
+        for (var variant : org.gt6modern.core.machine.MaterialChestLockerVariant.all()) {
+            if (!variant.locker()) continue;
+            var block = blockFor(variant.entry().id().toString());
+            assertTrue(block instanceof CatalogLockerBlock);
+            assertEquals(Direction.UP, block.defaultBlockState().getValue(CatalogLockerBlock.FACING));
+            for (Direction facing : Direction.values()) {
+                var state = block.defaultBlockState().setValue(CatalogLockerBlock.FACING, facing);
+                var host = (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO, state);
+                assertEquals(facing, host.facing());
+                assertFalse(host.lockerRunning());
+                host.locker().setItem(0, new ItemStack(Items.IRON_BOOTS));
+                assertTrue(host.lockerRunningPossible()); assertTrue(host.lockerRunningActively());
+                assertTrue(host.lockerRunningPassively()); assertTrue(host.lockerRunningSuccessfully());
+                assertEquals(variant.entry().legacyId() == 7300, state.hasAnalogOutputSignal());
+                assertFalse(host.supportsMachineControl());
+                for (AttachmentSide side : AttachmentSide.values()) assertTrue(host.canInstallAttachment(side));
+            }
+        }
+    }
+
+    @Test void fourDetectorsKeepRawStateInvertOnceAndDoNotEnableOtherCatalogCovers() {
+        var component = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        var sides = new AttachmentSide[] {AttachmentSide.NORTH, AttachmentSide.SOUTH, AttachmentSide.WEST, AttachmentSide.EAST};
+        var names = new String[] {"possible", "passively", "actively", "successfully"};
+        for (int i = 0; i < names.length; i++) component.install(sides[i], Gt6Attachments.REGISTRY.require(
+            org.gt6modern.core.attachment.AttachmentId.gt6Modern("cover_detector_running_" + names[i])).defaultAttachment());
+        for (boolean occupied : new boolean[] {false, true, false}) {
+            component.refreshLockerRunningDetectors(occupied);
+            for (AttachmentSide side : sides) {
+                var attachment = component.attachment(side).orElseThrow();
+                var behavior = (org.gt6modern.core.attachment.CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(attachment.id());
+                assertEquals(occupied ? 15 : 0, behavior.progressScaleWeakSignal(attachment));
+                assertEquals(0, behavior.progressScaleStrongSignal(attachment));
+                assertTrue(component.configureLockerRunningDetector(side, "cutter"));
+                assertTrue(component.configureLockerRunningDetector(side, "screwdriver"));
+                attachment = component.attachment(side).orElseThrow();
+                assertEquals(occupied ? 0 : 15, behavior.progressScaleWeakSignal(attachment));
+                assertEquals(occupied ? 0 : 15, behavior.progressScaleStrongSignal(attachment));
+                component.refreshLockerRunningDetectors(occupied);
+                assertEquals(occupied ? 0 : 15, behavior.progressScaleWeakSignal(component.attachment(side).orElseThrow()));
+                assertTrue(component.configureLockerRunningDetector(side, "magnifyingglass"));
+                component.configureLockerRunningDetector(side, "cutter");
+                component.configureLockerRunningDetector(side, "screwdriver");
+            }
+        }
     }
 
 }

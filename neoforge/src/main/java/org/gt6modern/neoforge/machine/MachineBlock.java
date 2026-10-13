@@ -59,7 +59,7 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override
     public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
-        if (CatalogBottleCrateRuntime.handles(entry)) return 0;
+        if (CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry)) return 3;
         if (entry != null && entry.legacyClass().equals("MultiTileEntityLuminometer")) {
             return 0;
@@ -85,7 +85,11 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     public MachineBlock(BlockBehaviour.Properties properties, MachineCatalogEntry entry) {
-        super(MaterialStorageVariant.forEntry(entry).isPresent()
+        super(org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry)
+            .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent()
+            ? properties.sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion()
+                .strength(Float.parseFloat(entry.hardness()), Float.parseFloat(entry.resistance())).requiresCorrectToolForDrops()
+            : MaterialStorageVariant.forEntry(entry).isPresent()
             ? properties.sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion()
                 .strength(Float.parseFloat(entry.hardness()), Float.parseFloat(entry.resistance())).requiresCorrectToolForDrops()
             : CatalogBookshelfRuntime.handles(entry)
@@ -317,7 +321,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.core.Direction direction) {
-        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry)) return 0;
+        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         if (CatalogBookshelfRuntime.handles(entry)
                 && level.getBlockEntity(pos) instanceof MachineBlockEntity shelfHost
                 && shelfHost.bookshelf() != null && shelfHost.bookshelf().weakSignal() > 0) {
@@ -411,7 +415,7 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     protected int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level,
         BlockPos pos, net.minecraft.core.Direction direction) {
-        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry)) return 0;
+        if (CatalogEnderGarbageBinRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
         // P12-E02 S2: the emitter's strong signal, mirroring the transport hosts.
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.hasCovers()) {
@@ -439,6 +443,10 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.item.ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit
     ) {
+        if (isMaterialChest()) {
+            var chestResult = ChestInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
+            if (chestResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return chestResult;
+        }
         if (CatalogBookshelfRuntime.handles(entry)) {
             var shelfResult = BookshelfInteractions.useItemOn(stack, state, level, pos, player, hand, hit);
             if (shelfResult != net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return shelfResult;
@@ -532,6 +540,7 @@ public class MachineBlock extends BaseEntityBlock {
         BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
         net.minecraft.world.phys.shapes.CollisionContext context
     ) {
+        if (isMaterialChest()) return Block.box(1, 0, 1, 15, 14, 15);
         if (CatalogBookshelfRuntime.handles(entry)) return bookshelfShape(state);
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 10, 16);
         if (entry != null && entry.legacyId() == 1102) return Block.box(0, 0, 0, 16, 14, 16);
@@ -549,13 +558,14 @@ public class MachineBlock extends BaseEntityBlock {
             net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.world.phys.shapes.CollisionContext context) {
         if (CatalogBottleCrateRuntime.handles(entry)) return Block.box(0, 0, 0, 16, 6, 16);
+        if (isMaterialChest()) return Block.box(1, 0, 1, 15, 14, 15);
         return CatalogBookshelfRuntime.handles(entry) ? bookshelfShape(state) : super.getShape(state, level, pos, context);
     }
 
     @Override
     protected net.minecraft.world.phys.shapes.VoxelShape getBlockSupportShape(BlockState state,
             net.minecraft.world.level.BlockGetter level, BlockPos pos) {
-        if (CatalogBottleCrateRuntime.handles(entry)) return net.minecraft.world.phys.shapes.Shapes.empty();
+        if (CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return net.minecraft.world.phys.shapes.Shapes.empty();
         if (!CatalogBookshelfRuntime.handles(entry)) return super.getBlockSupportShape(state, level, pos);
         // Source declares the four non-shelf faces solid, independently of its inset collision bounds.
         var topBottom = net.minecraft.world.phys.shapes.Shapes.or(Block.box(0, 0, 0, 16, 1, 16), Block.box(0, 15, 0, 16, 16, 16));
@@ -675,6 +685,9 @@ public class MachineBlock extends BaseEntityBlock {
     public void onBlockExploded(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.Explosion explosion) {
         if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
                 && machine.hasUnreadableBottleCrateSnapshot()) return;
+        if (!level.isClientSide && isMaterialChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
+            host.applyChestLockerExplosion(level.random);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.enderGarbageBin() != null) machine.enderGarbageBin().onExploded();
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
@@ -713,6 +726,7 @@ public class MachineBlock extends BaseEntityBlock {
             }
             if (machine.enderGarbageBin() != null) machine.enderGarbageBin().removeWithoutRecovery();
             SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
+            if (machine.isMaterialChest()) machine.dropChestLegacyCovers(level, pos);
             if (machine.chest() != null) {
                 for (ItemStack stack : machine.chest().takeContentsForRemoval()) {
                     Block.popResource(level, pos, stack);
@@ -797,6 +811,19 @@ public class MachineBlock extends BaseEntityBlock {
         }
     }
 
+    private boolean isMaterialChest() {
+        return org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry)
+            .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent();
+    }
+
+    @Override protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
+            net.minecraft.util.RandomSource random) {
+        if (isMaterialChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
+            host.recheckMaterialChestOpeners();
+        }
+        super.tick(state, level, pos, random);
+    }
+
     private boolean isElectricSolarPanel() {
         return entry != null && (entry.legacyId() == 10050 || entry.legacyId() == 10051);
     }
@@ -808,7 +835,12 @@ public class MachineBlock extends BaseEntityBlock {
         BlockState state,
         BlockEntityType<T> type
     ) {
-        if (level.isClientSide || entry == null) return null;
+        if (entry == null) return null;
+        if (level.isClientSide) {
+            if (!isMaterialChest() || type != Gt6BlockEntities.familyType(entry.family())) return null;
+            return (tickLevel, tickPos, tickState, tickEntity) -> MachineBlockEntity.clientTick(
+                tickLevel, tickPos, tickState, (MachineBlockEntity) tickEntity);
+        }
         BlockEntityType<?> familyType = Gt6BlockEntities.familyType(entry.family());
         if (familyType == null || familyType != type) return null;
         return (BlockEntityTicker<T>) (BlockEntityTicker<?>) (

@@ -51,6 +51,8 @@ public final class CatalogChestRuntime implements Container {
     private final NonNullList<ItemStack> stacks = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
     private final Runnable changed;
     private final Predicate<Player> validPlayer;
+    private final java.util.function.Consumer<Player> opened;
+    private final java.util.function.Consumer<Player> closed;
 
     private final ItemStackHandler itemHandler = new ItemStackHandler(stacks) {
         @Override
@@ -119,9 +121,19 @@ public final class CatalogChestRuntime implements Container {
      * @param validPlayer owner validity predicate, delegated verbatim by {@link #stillValid(Player)}
      */
     public CatalogChestRuntime(Runnable changed, Predicate<Player> validPlayer) {
+        this(changed, validPlayer, player -> {}, player -> {});
+    }
+
+    public CatalogChestRuntime(Runnable changed, Predicate<Player> validPlayer,
+            java.util.function.Consumer<Player> opened, java.util.function.Consumer<Player> closed) {
+        this.opened = Objects.requireNonNull(opened, "opened");
+        this.closed = Objects.requireNonNull(closed, "closed");
         this.changed = Objects.requireNonNull(changed, "changed");
         this.validPlayer = Objects.requireNonNull(validPlayer, "validPlayer");
     }
+
+    @Override public void startOpen(Player player) { opened.accept(player); }
+    @Override public void stopOpen(Player player) { closed.accept(player); }
 
     /** Exposes the shared 54-slot capability view. */
     public IItemHandler itemHandler() {
@@ -136,8 +148,8 @@ public final class CatalogChestRuntime implements Container {
     /**
      * Null-safe selector for the ordinary Chest host. Returns true only for a non-null
      * catalog entry whose exact {@code legacyClass} is {@code MultiTileEntityChest}, which
-     * currently matches storage_item/0177, storage_item/500178 and storage_item/32745.
-     * The first two remain unexpanded material templates (legacy source IDs 0 and 500).
+     * matches the 60 metal products and the unchanged reinforced-wood/loot representatives.
+     * The reinforced-wood template remains unexpanded outside the metal stage.
      * This is the sole selector reused by the block, block entity, capability and item.
      */
     public static boolean handles(MachineCatalogEntry entry) {
