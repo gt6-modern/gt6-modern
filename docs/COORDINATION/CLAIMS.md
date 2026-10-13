@@ -5066,3 +5066,8 @@ This is source-only parallel preparation, NOT_RUN and not a completed Pump consu
 - `neoforge/src/main/java/org/gt6modern/neoforge/data/PumpCoverCraftingRecipeProvider.java`
 - `neoforge/src/test/java/org/gt6modern/neoforge/data/PumpCoverCraftingRecipeProviderTest.java`
 - `neoforge/src/test/resources/org/gt6modern/neoforge/attachment/pump-recipes-source.tsv`
+
+
+### Conveyor confirmed BatteryBox visual-packet review repair (2026-10-13 11:36 UTC+8)
+
+Extend the already registered `neoforge/src/main/java/org/gt6modern/neoforge/machine/CoveredEnergyBlockEntity.java` scope only for the confirmed P2 client packet-consumer seam: route `onDataPacket` through its existing `handleUpdateTag`, which already decodes `gt6modern_cover_visuals`. NeoForge21.1.230's default `onDataPacket` instead calls `loadWithComponents`, so BatteryBox currently ignores the visual-only installation/direction/removal packets. Preserve normal full-tag loading, the existing visual representation and all server-side energy/control/storage algorithms; do not add a rendering framework or more energy host eligibility. Add the actual `getUpdatePacket`→fresh client block entity `onDataPacket`→received-visual comparison to the previously registered Conveyor visual/host tests, covering install, screwdriver direction, removal and chunk initial tag independently. Brass already consumes its visuals in `loadAdditional`; no new Brass packet production change is authorized by this note. Runtime edits occur only after the current frozen test command terminates, with new evidence bound to the repaired candidate.
