@@ -260,12 +260,12 @@ class MachineBlockAssetsProviderTest {
      * getTexture2 only calls super), and boiler_steam is the small boiler tank's set.
      * Loader_MultiTileEntities registers these rows with NBT_TEXTURE "largeboiler" and
      * TileEntityBase10MultiBlockBase resolves
-     * machines/multiblockmains/largeboiler/colored{,_front}/overlay{,_front}/{bottom,top,side}
+     * machines/multiblockmains/large_boiler/colored (modern directory; the loader's NBT_TEXTURE name is "large_boiler"){,_front}/overlay{,_front}/{bottom,top,side}
      * from it - which is what ASSET_PROVENANCE states is the authority for this batch.
      */
     @Test
     void largeBoilerMainsUseTheNbtTextureMultiblockMainsShape() throws IOException {
-        String dir = "multiblockmains/largeboiler";
+        String dir = "multiblockmains/large_boiler";
         String base = "gt6modern:block/machine/" + dir + "/";
         // The shape's front/back/side naming, mirroring TileEntityBase10MultiBlockBase
         // (colored + colored_front for the base layer, overlay + overlay_front for the overlay).
@@ -368,10 +368,10 @@ class MachineBlockAssetsProviderTest {
     @Test
     void remainingMultiblockEnergyMainsResolveTheirNbtTextureDirectories() throws IOException {
         java.util.Map<Integer, String> expected = new java.util.HashMap<>();
-        expected.put(17197, "largeheatexchanger");
-        for (int i = 17211; i <= 17214; i++) expected.put(i, "largeturbine");
-        for (int i = 17221; i <= 17224; i++) expected.put(i, "largedynamo");
-        for (int i = 17231; i <= 17234; i++) expected.put(i, "gasturbine");
+        expected.put(17197, "large_heat_exchanger");
+        for (int i = 17211; i <= 17214; i++) expected.put(i, "large_turbine");
+        for (int i = 17221; i <= 17224; i++) expected.put(i, "large_dynamo");
+        for (int i = 17231; i <= 17234; i++) expected.put(i, "gas_turbine");
         assertEquals(13, expected.size(), "thirteen rows beyond the large boiler");
 
         MachineCatalog catalog = MachineCatalog.loadDefault();
@@ -404,7 +404,7 @@ class MachineBlockAssetsProviderTest {
         assertEquals(18, energyRows, "eighteen multiblock_energy rows exist in the catalog");
 
         // Every texture each of these families references must be packaged.
-        for (String dir : new String[] {"largeturbine", "gasturbine", "largedynamo", "largeheatexchanger"}) {
+        for (String dir : new String[] {"large_turbine", "gas_turbine", "large_dynamo", "large_heat_exchanger"}) {
             for (String layer : new String[] {"colored", "colored_front", "overlay", "overlay_front"}) {
                 for (String face : new String[] {"bottom", "top", "side"}) {
                     String path = "/assets/gt6modern/textures/block/machine/multiblockmains/"
@@ -427,11 +427,11 @@ class MachineBlockAssetsProviderTest {
     @Test
     void everyMultiblockEnergyMainMatchesItsCommittedGeneratedModel() throws IOException {
         java.util.Map<Integer, String> expected = new java.util.HashMap<>();
-        for (int i = 17201; i <= 17205; i++) expected.put(i, "largeboiler");
-        expected.put(17197, "largeheatexchanger");
-        for (int i = 17211; i <= 17214; i++) expected.put(i, "largeturbine");
-        for (int i = 17221; i <= 17224; i++) expected.put(i, "largedynamo");
-        for (int i = 17231; i <= 17234; i++) expected.put(i, "gasturbine");
+        for (int i = 17201; i <= 17205; i++) expected.put(i, "large_boiler");
+        expected.put(17197, "large_heat_exchanger");
+        for (int i = 17211; i <= 17214; i++) expected.put(i, "large_turbine");
+        for (int i = 17221; i <= 17224; i++) expected.put(i, "large_dynamo");
+        for (int i = 17231; i <= 17234; i++) expected.put(i, "gas_turbine");
 
         int checked = 0;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
