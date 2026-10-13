@@ -5645,3 +5645,13 @@ Reserve only these six official generated outputs for the four actual Vent messa
 - `migration/generated/reviewed-content-manifest.json`
 
 Run official generation independently twice and compare all resource hashes; expected51677 generated resources unchanged. No hand edits, recipe/tag/model/catalog identity/translationKeyCount/form/material counts changes, or provider registration. Stop and report additional outputs before retaining them. The candidate's three source PNGs and118 asset lock remain source scope, not justification for broad generated changes. Vent finite three-native-dimension/three-host contract, custom biome/GC and natural parts/acquisition OPEN, Bronze weaker inherited fluid limits, independent TCP NOT_RUN and no client visual acceptance remain explicit. Compile/focused/full tests then actual native/ABC/default formal gates must report only real results. Final three ledger appendices will be reserved separately.
+
+
+### Vent final evidence ledgers (2026-10-13 23:55 UTC+8)
+
+Reserve these three existing documentation paths for append-only Vent1022 finite-consumer evidence after the current serial validation reaches its actual terminal results:
+- `docs/LEGACY_MAPPING.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+
+Preserve every inherited stage and other owner's entries. Record the exact production/tested commit separately from the later docs-only head. Current evidence: official two-run generation at8978beec stable51677 resources/four new keys15999 and full4778 Java/build (4775 fresh plus3 locale cache); native r1 one FAIL/one capture INVALID/six NOT_RUN, r2 six PASS/two fixture FAIL, r3 eight actual PASS at2196c36e after independently reviewed fixture-only loaded-chunk and empty-dimension player-presence corrections. Keep historical worlds/logs and do not relabel them. Three-process original-world ABC and default formal are still pending at this reservation; write their real outcomes only when observed. Preserve exact source contracts, Bronze's weaker inherited fluid restrictions, custom dimensions/biomes/GC and natural recipe parts OPEN, no provider registration, embedded-player versus independent TCP distinction and waived manual visual acceptance. Do not claim whole B04 complete or all default formal tests green if environmental failures remain. The runtime report was already in scope; this adds only the three ledgers, not product code or generated resources. Root remains sole main CLAIMS writer; no merge authorization is added.
