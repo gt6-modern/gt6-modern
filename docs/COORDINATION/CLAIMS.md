@@ -5202,3 +5202,27 @@ Independent review identifies the same insufficient-crowbar bypass in the inacti
 ### Conveyor historical Chest recovery durability companion fix (2026-10-13 13:44 UTC+8)
 
 The same independently confirmed Chest inactive paid-cover path also carries exact12040–12049 Conveyor records, bypassing central sufficient-work checks. Extend Conveyor's scope by exactly `neoforge/src/main/java/org/gt6modern/neoforge/machine/ChestInteractions.java`, plus its already registered MachineBlockEntity.java for a package-private immutable Optional<AttachmentId> chestLegacyCoverId(side) query, coordinated with the Pump candidate's identical getter signature. For exact Conveyor only, reject a prepared crowbar state above maximum durability before removing the inactive record or refunding; preserve permissions, other covers and no-new-Chest-installation semantics. Current fulltest remains frozen until terminal; then add the existing Conveyor lifecycle regression using actual old Chest NBT loadStatic and real block interaction,99/100 remaining work, inactive record preservation and exactly-once return, and rerun source-bound validation. Pump and Conveyor changes live in separate candidates and must be normally merged preserving both exact predicates; no whole-file replacement or extra JVM.
+
+
+### Pump official generated output window (2026-10-13 13:45 UTC+8)
+
+Register exactly eighteen expected changed outputs below for the already prepared Pump candidate. Generate only after normal inheritance of final Conveyor/Safe/Key and explicit sole-JVM/datagen handoff. Use the actual existing form/runData/reviewed-content providers, never hand-edit generated files or copy stale aggregate outputs over a newer parent. Ten new recipe files are expected to add ten to the predecessor's51667 generated-resource count; eight Pump bilingual keys and exact12020–12029 full display names affect existing locale files. Form catalogs may change only those full names, preserving identities, counts, ownership and DEFERRED acquisition verdicts. Reviewed outputs may change only resulting locale counts/digest, not progression or completion verdicts. The form-item-block-summary.json provider output is expected unchanged for name-only corrections; if it changes, report the exact cause and scope before retaining that diff. Require repeat official generation with zero write/remove and stable hashes. Registration is not evidence that generation or tests ran.
+
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12020.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12021.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12022.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12023.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12024.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12025.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12026.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12027.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12028.json`
+- `neoforge/src/generated/resources/data/gt6modern/recipe/b04/pump_cover/12029.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `core/src/main/resources/org/gt6modern/core/content/generated/form-item-block-catalog.tsv`
+- `migration/generated/form-item-block-catalog.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/community-translation-reconciliation.json`
