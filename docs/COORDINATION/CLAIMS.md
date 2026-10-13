@@ -5358,3 +5358,19 @@ Tests must distinguish raw from sided indices, prove Queue/Drawer/Mass/component
 ### Robot Arm existing asset-lock integration (2026-10-13 18:53 UTC+8)
 
 Source inspection confirms the already existing `neoforge/src/test/java/org/gt6modern/neoforge/data/SpecializedCoverAssetLockTest.java` enumerates all cover PNGs and the exact renderer texture calls, so the two pinned Robot Arm PNGs and renderer integration require a narrow update. Add this single test path to the isolated Robot Arm candidate window: retain all111 prior assets and checks unchanged, add the two exact pinned source/hash entries, change the expected PNG count111 to113, and add the matching robotArm.front/back renderer/animation assertions. Do not weaken equality, omit existing entries, use a wildcard count or regenerate locks from unverified candidate bytes. Same no-JVM/frozen-Pump conditions apply until handoff.
+
+
+### Robot Arm runtime official outputs and stage ledger window (2026-10-13 19:29 UTC+8)
+
+After Pump explicitly releases the sole JVM and its final parent is normally merged, the isolated Robot Arm runtime may run official generation and validation. Reserve only these six generated output files plus four append-only stage ledgers, in addition to its existing dedicated runtime report. Expected language change is five real Robot messages: en/zh/coverage15982 to15987 and the matching canonical locale availability/key counts. Reviewed content may update payloadDigest but not catalog translationKeyCount or recipe/material/form counts. Existing item identities, catalog summaries, recipes, tags, models and all other generated paths should have zero diff. Stop and report any actual additional output before keeping it; do not hand-edit generated JSON. Recipe provider remains unregistered and B01/circuit provider manufacturing remains outside this window, so no acquisition-complete claim is allowed. Append source mapping, behavior/host boundaries, tests with exact source hashes/cache and environment-failure distinctions, and pinned resource provenance only; preserve all prior stages and other owners. Run generation separately from dependent classpath packaging when needed, repeat independently for stable zero-write/hash proof, then report actual—not predicted—counts. No simultaneous JVM or edits to the still-frozen Pump tree.
+
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `docs/LEGACY_MAPPING.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+- `docs/topics/ASSET_PROVENANCE.md`
