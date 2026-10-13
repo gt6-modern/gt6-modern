@@ -1014,3 +1014,16 @@ Pinned commit3703e40308c8c030763fd6297dea8b210d2a77b1. KeyLocked Safe and B09 Du
 
 
 PR408 unreadable recovery follow-up: the versioned modern cover payload is staged and caught before committing. Opaque paid records retain their exact NBT Tag and block native harvest/explosion deletion until their schema/registration can be restored; owner inventory access stays available. One independent quarantine slot preserves an opaque original alongside a newly displaced valid front. This is a modern persistence boundary, not a new legacy behavior or raw 1.7 NBT compatibility promise. The two-opaque-plus-live-front external saturation boundary preserves all three records and may still obstruct the front menu; see the decision and stage report.
+
+## B04 Key Locked Safe material family (2026-10-12 candidate)
+
+| Fixed legacy source | Classification | Modern contract |
+| --- | --- | --- |
+| Loader_MultiTileEntities L135, L186–245 | TRANSLATE_MODEL | 60 identities/materials with exact ×2 hardness/resistance; compatible Lead3000180 and new3001–3059; nonmirrored PGP/OGS/PGP source recipes |
+| MultiTileEntitySafeKeyLocked L49–101; Behavior_Key L44–63 | KEEP_LOGIC | KeyLockedSafeState and CatalogKeyLockedSafeRuntime preserve first binding, key equality, toggle, open-only blank clone without toggle, and no owner |
+| MultiTileEntitySafe L75–118; inventory/root/cover interaction gates | REWRITE_PLATFORM | Six-facing KeyLockedSafeBlock, source-first any-side/sneak keys, menu validity on each write, closed-state cover/mining rejection, no automation, once-only inventory scattering |
+| SafeKeyLocked L103–123 | REWRITE_PLATFORM | Existing 12 CC0 layers, six facings and open/closed model states with material tint; shared15-slot UI |
+| Source item max16 versus published3000180 max64 | INTENTIONAL_CHANGE | Preserve old Lead stacks64; only59 new identities use16; see Key Locked Safe decision |
+| MultiItemRandomTools L589–598 blank-key manufacture | DROP_PENDING | Existing source-key placeholder/B09 acquisition interface remains deferred; B04 consumes existing nonzero B09 dungeon keys, creates no blank recipe or new key identity |
+
+See [candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md). Official1518-entry catalog/resource generation, repeat zero-delta,108 focused cases,11 native cases,3 distinct-process restart phases and final4432-case Java test/build passed. These are this candidate's own results; upstream/client/TCP/formal full-GameTest boundaries remain in the report.

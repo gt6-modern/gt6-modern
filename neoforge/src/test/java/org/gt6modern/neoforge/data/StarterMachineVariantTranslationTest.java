@@ -45,7 +45,7 @@ class StarterMachineVariantTranslationTest {
             assertTrue(english.containsKey(key), "missing en_us variant key: " + key);
             assertTrue(chinese.containsKey(key), "missing zh_cn variant key: " + key);
         }
-        assertEquals(1435, generated, "replayable machine variant count");
+        assertEquals(1495, generated, "replayable machine variant count");
     }
 
     @Test
@@ -94,7 +94,7 @@ class StarterMachineVariantTranslationTest {
             variantKeys++;
             assertFalse(key.contains("/"), "slash-normalized variant key: " + key);
         }
-        assertEquals(1435, variantKeys, "published variant keys");
+        assertEquals(1495, variantKeys, "published variant keys");
         assertEquals(
             "Automatic Hammer (Bronze)",
             en.value("machine.gt6modern.variant.machine.autotool.15001"));
@@ -111,7 +111,7 @@ class StarterMachineVariantTranslationTest {
             assertFalse(en.value(key).isBlank(), "blank en_us: " + key);
             assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
         }
-        assertEquals(1435, variantKeys, "published variant keys");
+        assertEquals(1495, variantKeys, "published variant keys");
         assertTrue(en.value("machine.gt6modern.variant.machine.energy_converter.1512")
             .contains("Steam Turbine"));
         assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")
@@ -172,4 +172,23 @@ class StarterMachineVariantTranslationTest {
         assertEquals(60, count);
     }
 
+
+    @Test
+    void sixtyKeyLockedNamesUseConcreteMaterialsAndBothLocales() {
+        var en = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var zh = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        int count = 0;
+        for (var entry : MachineCatalog.loadDefault().entries()) {
+            if (!org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)) continue;
+            count++;
+            String key = StarterTranslations.machineVariantTranslationKey(entry);
+            assertTrue(en.get(key).startsWith("Key Locked ") && en.get(key).endsWith(" Safe"));
+            assertTrue(zh.get(key).startsWith("钥匙锁") && zh.get(key).endsWith("保险箱"));
+        }
+        assertEquals(60, count);
+        assertEquals("Key Locked Lead Safe", en.get("machine.gt6modern.variant.machine.storage_item.3000180"));
+        assertEquals("钥匙锁铅保险箱", zh.get("machine.gt6modern.variant.machine.storage_item.3000180"));
+        assertEquals("Key controlled", en.get("tooltip.gt6modern.key_locked_safe.key_controlled"));
+        assertEquals("钥匙控制", zh.get("tooltip.gt6modern.key_locked_safe.key_controlled"));
+    }
 }

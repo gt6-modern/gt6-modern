@@ -83,6 +83,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
     private final CatalogMechanicalSafeRuntime mechanicalSafe;
+    private final CatalogKeyLockedSafeRuntime keyLockedSafe;
     private final CatalogBookshelfRuntime bookshelf;
     private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
@@ -102,6 +103,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SideAttachmentComponent mechanicalSafeQuarantinedCovers;
     private Tag mechanicalSafeUnreadableQuarantinedCovers;
     private boolean mechanicalSafeLegacyCoverOverflow;
+    /** Keyed safe recovery is independent of its lock and of Mechanical ownership. */
+    private SideAttachmentComponent keyLockedSafeLegacyCovers;
+    private Tag keyLockedSafeUnreadableLegacyCovers;
+    private SideAttachmentComponent keyLockedSafeQuarantinedCovers;
+    private Tag keyLockedSafeUnreadableQuarantinedCovers;
+    private boolean keyLockedSafeLegacyCoverOverflow;
     private final SideAttachmentComponent attachments =
         new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::attachmentChanged);
     /**
@@ -150,7 +157,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return mechanicalSafe != null || chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
+        return mechanicalSafe != null || keyLockedSafe != null || chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (filter != null && filter.profile().inventory())
@@ -245,6 +252,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     private static MachineCatalogEntry entryOf(net.minecraft.world.level.block.Block block) {
         if (block instanceof MechanicalSafeBlock safe) return safe.entry();
+        if (block instanceof KeyLockedSafeBlock safe) return safe.entry();
         return entryOf(((MachineBlock) block).machineId());
     }
 
@@ -266,6 +274,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.entry = entry;
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
             ? new CatalogMechanicalSafeRuntime(this::setChanged, this::canUseStorage) : null;
+        this.keyLockedSafe = CatalogKeyLockedSafeRuntime.handles(entry)
+            ? new CatalogKeyLockedSafeRuntime(this::setChanged, this::canUseStorage) : null;
         this.chest = CatalogChestRuntime.handles(entry)
             ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
         this.chestItems = chest == null ? null : createChestItemHandler();
@@ -435,6 +445,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public FilterRuntime filter() { return filter; }
     public CatalogBookshelfRuntime bookshelf() { return bookshelf; }
     public CatalogMechanicalSafeRuntime mechanicalSafe() { return mechanicalSafe; }
+    public CatalogKeyLockedSafeRuntime keyLockedSafe() { return keyLockedSafe; }
+
+    public net.minecraft.world.MenuProvider keyLockedSafeMenuProvider() {
+        if (keyLockedSafe == null) return null;
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> keyLockedSafe.stillValid(player)
+                ? new MechanicalSafeMenu(org.gt6modern.neoforge.registration.Gt6Menus.MECHANICAL_SAFE.get(),
+                    id, inventory, keyLockedSafe) : null,
+            getBlockState().getBlock().asItem().getName(getBlockState().getBlock().asItem().getDefaultInstance()));
+    }
+
 
     public net.minecraft.world.MenuProvider mechanicalSafeMenuProvider() {
         if (mechanicalSafe == null) return null;
@@ -604,6 +625,54 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         mechanicalSafeLegacyCoverOverflow = false;
     }
 
+    /** Unreadable paid-cover records must stay with the host until their codec is available. */
+    boolean hasUnrecoverableKeyLockedSafeCovers() {
+        return keyLockedSafeUnreadableLegacyCovers != null
+            || keyLockedSafeUnreadableQuarantinedCovers != null || keyLockedSafeLegacyCoverOverflow;
+    }
+
+    /** Only fully decoded records can return items; clear each before exposing its drops. */
+    void dropKeyLockedSafeLegacyCovers(Level level, BlockPos pos) {
+        if (level.isClientSide) return;
+        var pending = keyLockedSafeLegacyCovers;
+        var quarantined = keyLockedSafeQuarantinedCovers;
+        if (pending == null && quarantined == null) return;
+        keyLockedSafeLegacyCovers = null;
+        keyLockedSafeQuarantinedCovers = null;
+        setChanged();
+        if (pending != null) org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, pending);
+        if (quarantined != null) org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, quarantined);
+    }
+
+    /** Decode off-host: even a late host_state failure must never commit a partial paid record. */
+    private SideAttachmentComponent stageKeyLockedSafePendingCover(Tag payload) {
+        if (payload == null) return null;
+        var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+        try {
+            if (!(payload instanceof CompoundTag compound)) {
+                throw new IllegalArgumentException("Pending covers are not a compound");
+            }
+            staged.loadPersistent(compound);
+            return staged;
+        } catch (Exception exception) {
+            LOGGER.warn("Preserving unreadable paid Key Locked Safe covers for {} at {}: {}. Harvest/explosion removal is "
+                + "blocked; restore the missing attachment registration or supported schema and reload to recover.",
+                entry.id(), getBlockPos(), exception.getMessage());
+            return null;
+        }
+    }
+
+    private void readKeyLockedSafePendingCovers(CompoundTag machine) {
+        Tag pending = machine.get("key_locked_safe_displaced_covers");
+        keyLockedSafeLegacyCovers = stageKeyLockedSafePendingCover(pending);
+        keyLockedSafeUnreadableLegacyCovers = pending != null && keyLockedSafeLegacyCovers == null ? pending.copy() : null;
+        Tag quarantined = machine.get("key_locked_safe_quarantined_covers");
+        keyLockedSafeQuarantinedCovers = stageKeyLockedSafePendingCover(quarantined);
+        keyLockedSafeUnreadableQuarantinedCovers = quarantined != null && keyLockedSafeQuarantinedCovers == null
+            ? quarantined.copy() : null;
+        keyLockedSafeLegacyCoverOverflow = false;
+    }
+
     private void bottleCrateChanged() {
         setChanged();
         if (level != null && !level.isClientSide && !isRemoved() && !chunkUnloaded) {
@@ -696,7 +765,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
         if (bottleCrate != null || StorageInserterInteractions.handles(entry)) return false;
-        if (mechanicalSafe != null) return side != toAttachmentSide(facing());
+        if (mechanicalSafe != null || keyLockedSafe != null) return side != toAttachmentSide(facing());
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
@@ -990,6 +1059,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private MachineVisualState computeVisualState() {
+        if (keyLockedSafe != null) return keyLockedSafe.opened() ? MachineVisualState.ACTIVE : MachineVisualState.IDLE;
         if (visualStateSource != null) return visualStateSource.get();
         if (basicProcessing != null) {
             return MachineVisualState.fromProcessing(basicProcessing.state().phase());
@@ -1621,6 +1691,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         MachineBlockEntity blockEntity
     ) {
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
+        blockEntity.dropKeyLockedSafeLegacyCovers(level, pos);
         blockEntity.tickServer(level);
         blockEntity.syncVisualState(level);
     }
@@ -1910,7 +1981,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private Direction facing() {
-        if (mechanicalSafe != null && getBlockState().hasProperty(MechanicalSafeBlock.FACING)) {
+        if ((mechanicalSafe != null || keyLockedSafe != null) && getBlockState().hasProperty(MechanicalSafeBlock.FACING)) {
             return getBlockState().getValue(MechanicalSafeBlock.FACING);
         }
         if (hopper != null && getBlockState().hasProperty(CatalogHopperBlock.FACING)) {
@@ -2150,6 +2221,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** P12-E02 S2: writes the complete cover payload for every machine family. */
     private void writeCovers(CompoundTag machine) {
+        if (keyLockedSafeUnreadableLegacyCovers != null) {
+            machine.put("key_locked_safe_displaced_covers", keyLockedSafeUnreadableLegacyCovers.copy());
+        } else if (keyLockedSafeLegacyCovers != null) {
+            machine.put("key_locked_safe_displaced_covers", keyLockedSafeLegacyCovers.savePersistent());
+        }
+        if (keyLockedSafeUnreadableQuarantinedCovers != null) {
+            machine.put("key_locked_safe_quarantined_covers", keyLockedSafeUnreadableQuarantinedCovers.copy());
+        } else if (keyLockedSafeQuarantinedCovers != null) {
+            machine.put("key_locked_safe_quarantined_covers", keyLockedSafeQuarantinedCovers.savePersistent());
+        }
         if (mechanicalSafeUnreadableLegacyCovers != null) {
             machine.put("mechanical_safe_displaced_covers", mechanicalSafeUnreadableLegacyCovers.copy());
         } else if (mechanicalSafeLegacyCovers != null) {
@@ -2277,6 +2358,41 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 }
             });
         }
+        if (keyLockedSafe != null) {
+            // Generic Lead3000180 shells accepted a paid cover on every face. Keep the current
+            // front out of live policy/visuals immediately, even before the first tick.
+            AttachmentSide front = toAttachmentSide(facing());
+            staged.attachment(front).ifPresent(displaced -> {
+                // A previously unreadable pending record and a newly displaced paid cover
+                // have independent slots. Never overwrite either with the other.
+                if (keyLockedSafeUnreadableLegacyCovers != null
+                        && keyLockedSafeUnreadableQuarantinedCovers == null && keyLockedSafeQuarantinedCovers == null) {
+                    keyLockedSafeUnreadableQuarantinedCovers = keyLockedSafeUnreadableLegacyCovers;
+                    keyLockedSafeUnreadableLegacyCovers = null;
+                }
+                if (keyLockedSafeUnreadableLegacyCovers == null
+                        && (keyLockedSafeLegacyCovers == null || keyLockedSafeLegacyCovers.attachment(front).isEmpty())) {
+                    if (keyLockedSafeLegacyCovers == null) {
+                        keyLockedSafeLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                    }
+                    keyLockedSafeLegacyCovers.install(front, displaced);
+                    staged.remove(front);
+                } else if (keyLockedSafeUnreadableQuarantinedCovers == null
+                        && (keyLockedSafeQuarantinedCovers == null || keyLockedSafeQuarantinedCovers.attachment(front).isEmpty())) {
+                    if (keyLockedSafeQuarantinedCovers == null) {
+                        keyLockedSafeQuarantinedCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                    }
+                    keyLockedSafeQuarantinedCovers.install(front, displaced);
+                    staged.remove(front);
+                } else {
+                    // Not produced by supported saves: two occupied slots plus another live
+                    // front. Keep that live cover too; do not claim this external damage healed.
+                    keyLockedSafeLegacyCoverOverflow = true;
+                    LOGGER.warn("Key Locked Safe {} at {} has two occupied paid-cover records and an extra live front; "
+                        + "preserving all three and blocking removal. Restore the records and reload.", entry.id(), getBlockPos());
+                }
+            });
+        }
         attachments.loadPersistent(staged.savePersistent());
         attachmentChanged();
     }
@@ -2291,6 +2407,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
         if (mechanicalSafe != null) machine.put("mechanical_safe", mechanicalSafe.saveWorldState(registries));
+        if (keyLockedSafe != null) machine.put("key_locked_safe", keyLockedSafe.saveWorldState(registries));
         if (bookshelf != null) machine.put("catalog_bookshelf", bookshelf.save(registries));
         if (enderGarbageBin != null) {
             machine.put("ender_garbage_bin", enderGarbageBin.save(registries));
@@ -2423,6 +2540,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (keyLockedSafe != null) {
+            // Earlier generic template hosts have no lock payload: empty, unbound and closed.
+            keyLockedSafe.restoreWorldState(machine.get("key_locked_safe"), registries);
+            readKeyLockedSafePendingCovers(machine);
+            readCovers(machine);
             return;
         }
         if (mechanicalSafe != null) {

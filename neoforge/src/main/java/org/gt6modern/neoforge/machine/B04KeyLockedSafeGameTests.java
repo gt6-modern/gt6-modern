@@ -1,0 +1,427 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.machine;
+
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
+import org.gt6modern.neoforge.registration.Gt6Blocks;
+
+/** Native server entry points with ordinary in-process ServerPlayers; no TCP-client claim. */
+@GameTestHolder("gt6modern")
+@PrefixGameTestTemplate(false)
+public final class B04KeyLockedSafeGameTests {
+    public static final String TEMPLATE = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace";
+    public static final String LEAD = "gt6modern:machine/storage_item/3000180";
+    public static final BlockPos REL = new BlockPos(2, 2, 2);
+    public static void require(boolean value, String reason) { if (!value) throw new GameTestAssertException(reason); }
+    public static java.util.List<MachineCatalogEntry> entries() {
+        return MachineCatalog.loadDefault().entries().stream().filter(CatalogKeyLockedSafeRuntime::handles).toList();
+    }
+    public static ItemStack item(String id) {
+        var stack = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)));
+        require(!stack.isEmpty(), "Unregistered item " + id); return stack;
+    }
+    public static MachineBlockEntity place(ServerLevel level, BlockPos pos, String id, Direction front) {
+        var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(id)).get();
+        require(block instanceof KeyLockedSafeBlock, "Safe must have dedicated six-facing shell " + id);
+        level.setBlockAndUpdate(pos, block.defaultBlockState().setValue(KeyLockedSafeBlock.FACING, front));
+        require(level.getBlockEntity(pos) instanceof MachineBlockEntity, "Safe host missing");
+        var host = (MachineBlockEntity) level.getBlockEntity(pos);
+        require(host.keyLockedSafe() != null, "Safe runtime missing"); return host;
+    }
+    public static ServerPlayer player(ServerLevel level, BlockPos pos, UUID id) {
+        var cookie = CommonListenerCookie.createInitial(new GameProfile(id, "b04-safe"), false);
+        var player = new ServerPlayer(level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
+        var connection = new Connection(PacketFlow.SERVERBOUND); new EmbeddedChannel(connection);
+        new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
+        player.setGameMode(GameType.SURVIVAL); player.setPos(Vec3.atCenterOf(pos).add(0, 0, 2)); return player;
+    }
+    public static ServerPlayer player(ServerLevel level, BlockPos pos) { return player(level, pos, UUID.randomUUID()); }
+    public static void close(ServerPlayer player) { B04StorageInserterGameTests.closePlayer(player); }
+    public static void clear(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host && host.keyLockedSafe() != null) host.keyLockedSafe().clearContent();
+        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).forEach(net.minecraft.world.entity.Entity::discard);
+    }
+    public static net.minecraft.world.InteractionResult click(ServerPlayer player, BlockPos pos, Direction side) {
+        return B04StorageInserterGameTests.click(player, pos, side, InteractionHand.MAIN_HAND);
+    }
+    public static ItemStack wrench(String role, String material) {
+        ItemStack tool = item("gt6modern:standalone_tool_" + role);
+        ToolItemStateAdapter.write(tool, new ToolItemState(1, MaterialId.gt6Modern(material), MaterialId.gt6Modern("spruce"),
+            1_000_000, 0, 0, 0, 0, "default")); return tool;
+    }
+
+    public static ItemStack key(long id) {
+        return org.gt6modern.neoforge.item.DungeonKeyItem.createStack(
+            org.gt6modern.neoforge.item.DungeonKeyItems.BRASS_KEY.get(), id, "key fixture");
+    }
+    public static void unlock(ServerPlayer player, BlockPos pos, Direction side, long key) {
+        player.setItemInHand(InteractionHand.MAIN_HAND, key(key));
+        require(click(player, pos, side).consumesAction(), "key failed");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 150)
+    public static void allSixtyStartClosedWithFifteenSlotsAndNoAutomationOnAnyFaceOrUnsided(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            require(entries().size() == 60, "incomplete family");
+            for (var entry : entries()) {
+                var host = place(level, pos, entry.id().toString(), Direction.UP);
+                require(host.keyLockedSafe().getContainerSize() == 15 && host.keyLockedSafe().keyId() == 0
+                    && !host.keyLockedSafe().opened(), "bad initial state");
+                require(!click(actor, pos, Direction.UP).consumesAction() && actor.containerMenu == actor.inventoryMenu,
+                    "unbound safe must begin closed");
+                unlock(actor, pos, Direction.DOWN, 813L);
+                require(host.keyLockedSafe().opened(), "a brass key must bind every material safe");
+                for (Direction side : Direction.values()) {
+                    require(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, side) == null, "item automation leaked");
+                    require(level.getCapability(Capabilities.FluidHandler.BLOCK, pos, side) == null, "fluid automation leaked");
+                }
+                require(level.getCapability(Capabilities.ItemHandler.BLOCK, pos, null) == null, "unsided item automation leaked");
+                require(level.getCapability(Capabilities.FluidHandler.BLOCK, pos, null) == null, "unsided fluid automation leaked");
+                require(!((Object) host instanceof net.minecraft.world.Container), "vanilla hopper Container bypass");
+                clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void keysWorkOnAllFacesIncludingSneakingAndWrongKeyMayUseAnOpenFront(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front);
+                for (Direction side : Direction.values()) {
+                    actor.setShiftKeyDown(true); unlock(actor, pos, side, 73);
+                    require(host.keyLockedSafe().opened(), "sneak key did not open on " + side);
+                    require(level.getBlockState(pos).getValue(MachineBlock.VISUAL_STATE) == MachineVisualState.ACTIVE, "open model state not synchronized");
+                    actor.setShiftKeyDown(false); unlock(actor, pos, side, 73);
+                    require(!host.keyLockedSafe().opened(), "matching key did not close");
+                    require(level.getBlockState(pos).getValue(MachineBlock.VISUAL_STATE) == MachineVisualState.IDLE, "closed model state not synchronized");
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, key(74)); click(actor, pos, side);
+                    require(!host.keyLockedSafe().opened() && host.keyLockedSafe().keyId() == 73, "wrong key changed lock");
+                }
+                actor.setShiftKeyDown(false); unlock(actor, pos, front.getOpposite(), 73);
+                actor.setItemInHand(InteractionHand.MAIN_HAND, key(74));
+                require(click(actor, pos, front).consumesAction() && actor.containerMenu instanceof MechanicalSafeMenu,
+                    "wrong-key fallback should permit ordinary GUI while open");
+                require(host.keyLockedSafe().keyId() == 73 && host.keyLockedSafe().opened(), "wrong key rebound lock");
+                actor.closeContainer(); actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); clear(level, pos);
+            }
+            helper.succeed();
+        } finally { actor.setShiftKeyDown(false); close(actor); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void openingPermitsAnyPlayerButRelockingImmediatelyRevokesBothMenusAndAllMutationPaths(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var first = player(level, pos); var second = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front); unlock(first, pos, front.getOpposite(), 55);
+                require(!click(second, pos, front.getOpposite()).consumesAction() && second.containerMenu == second.inventoryMenu, "back face opened GUI");
+                require(click(first, pos, front).consumesAction() && first.containerMenu instanceof MechanicalSafeMenu, "first menu absent");
+                require(click(second, pos, front).consumesAction() && second.containerMenu instanceof MechanicalSafeMenu, "open safe acquired an owner gate");
+                var a = (MechanicalSafeMenu) first.containerMenu; var b = (MechanicalSafeMenu) second.containerMenu;
+                host.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 3));
+                b.clicked(14, 0, ClickType.PICKUP, second);
+                require(b.getCarried().getCount() == 3, "other player could not access open safe");
+                b.clicked(14, 0, ClickType.PICKUP, second);
+                a.setCarried(new ItemStack(Items.EMERALD, 4));
+                a.clicked(-999, 0, ClickType.QUICK_CRAFT, first); a.clicked(0, 1, ClickType.QUICK_CRAFT, first);
+                unlock(second, pos, front.getOpposite(), 55); // Source has no owner: either player may relock.
+                var snapshot = host.keyLockedSafe().save(level.registryAccess());
+                require(!a.stillValid(first) && !b.stillValid(second), "relocked menu still valid");
+                a.clicked(1, 1, ClickType.QUICK_CRAFT, first); a.clicked(-999, 2, ClickType.QUICK_CRAFT, first);
+                for (ClickType type : ClickType.values()) {
+                    a.clicked(14, 0, type, first); b.clicked(14, 0, type, second);
+                }
+                require(a.quickMoveStack(first, 14).isEmpty() && b.quickMoveStack(second, 14).isEmpty(), "locked shift-click succeeded");
+                require(snapshot.equals(host.keyLockedSafe().save(level.registryAccess())) && a.getCarried().getCount() == 4
+                    && b.getCarried().isEmpty(), "locking mid-drag/click changed contents");
+                a.setCarried(ItemStack.EMPTY); first.closeContainer(); second.closeContainer(); clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(first); close(second); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void explicitBlankFixtureMintsOrClonesOnlyOpenLocksWithoutToggling(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos); var other = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            actor.setItemInHand(InteractionHand.MAIN_HAND, key(0));
+            require(click(actor, pos, Direction.DOWN).consumesAction(), "blank fixture failed to mint");
+            long id = org.gt6modern.neoforge.item.DungeonKeyItem.getKeyId(actor.getMainHandItem());
+            require(id != 0 && id == host.keyLockedSafe().keyId() && host.keyLockedSafe().opened(), "mint did not bind and open");
+            other.setItemInHand(InteractionHand.MAIN_HAND, key(0)); click(other, pos, Direction.EAST);
+            require(org.gt6modern.neoforge.item.DungeonKeyItem.getKeyId(other.getMainHandItem()) == id
+                && host.keyLockedSafe().opened(), "blank clone must preserve opened");
+            click(actor, pos, Direction.WEST); require(!host.keyLockedSafe().opened(), "original key failed to relock");
+            ItemStack clone = other.getMainHandItem().copy(); other.setItemInHand(InteractionHand.MAIN_HAND, key(0));
+            click(other, pos, Direction.UP);
+            require(org.gt6modern.neoforge.item.DungeonKeyItem.getKeyId(other.getMainHandItem()) == 0 && !host.keyLockedSafe().opened(), "closed safe allowed clone");
+            other.setItemInHand(InteractionHand.MAIN_HAND, clone); click(other, pos, Direction.SOUTH);
+            require(host.keyLockedSafe().opened(), "cloned key does not control same lock");
+            helper.succeed();
+        } finally { close(actor); close(other); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void closedSafeBlocksNativeMiningAndCoversButAnyPlayerCanRotateAndHarvestAfterUnlock(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            var south = org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(Direction.SOUTH);
+            ItemStack tool = wrench("wrench", "steel"); stranger.setItemInHand(InteractionHand.MAIN_HAND, tool);
+            click(stranger, pos, Direction.SOUTH); stranger.gameMode.destroyBlock(pos);
+            require(level.getBlockEntity(pos) == host && host.getBlockState().getValue(KeyLockedSafeBlock.FACING) == Direction.NORTH,
+                "closed safe allowed rotate/mining");
+            require(ToolItemStateAdapter.read(tool).orElseThrow().damage() == 0, "denied tool action was charged");
+            stranger.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()));
+            click(stranger, pos, Direction.SOUTH);
+            var hit = new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos), Direction.SOUTH, pos, false);
+            org.gt6modern.neoforge.attachment.SideAttachmentInteractions.useItemOn(stranger.getMainHandItem(), level, pos, stranger, hit);
+            require(host.attachments().attachment(south).isEmpty() && stranger.getMainHandItem().getCount() == 1, "closed safe cover gate bypassed");
+            unlock(actor, pos, Direction.DOWN, 501);
+            click(stranger, pos, Direction.SOUTH); require(host.attachments().attachment(south).isPresent(), "open safe forbids other player's cover");
+            stranger.setItemInHand(InteractionHand.MAIN_HAND, tool); click(stranger, pos, Direction.SOUTH);
+            require(level.getBlockState(pos).getValue(KeyLockedSafeBlock.FACING) == Direction.SOUTH && host.attachments().attachment(south).isEmpty(), "new front did not eject cover");
+            for (Direction front : Direction.values()) {
+                click(stranger, pos, front);
+                require(level.getBlockState(pos).getValue(KeyLockedSafeBlock.FACING) == front, "six-way wrench failed " + front);
+                require(!host.canInstallAttachment(org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(front)), "front accepted cover");
+            }
+            host.keyLockedSafe().setItem(0, new ItemStack(Items.DIAMOND, 7));
+            long before = ToolItemStateAdapter.read(tool).orElseThrow().damage();
+            require(stranger.gameMode.destroyBlock(pos) && level.isEmptyBlock(pos), "other player cannot harvest opened safe");
+            require(stranger.getInventory().countItem(item(LEAD).getItem()) == 1, "wrench failed to collect only shell");
+            require(ToolItemStateAdapter.read(tool).orElseThrow().damage() - before == 400, "source lead wrench fee changed");
+            var loose = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3));
+            require(loose.stream().filter(e -> e.getItem().is(Items.DIAMOND)).mapToInt(e -> e.getItem().getCount()).sum() == 7,
+                "inventory not scattered exactly once");
+            require(loose.stream().filter(e -> e.getItem().is(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()))
+                .mapToInt(e -> e.getItem().getCount()).sum() == 1, "cover not dropped exactly once");
+            require(host.keyLockedSafe().takeContentsForRemoval().isEmpty(), "removal replay duplicates inventory");
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+    /** Genuine old generic3000180 envelope: six paid covers and no Key Locked Safe payload. */
+    static net.minecraft.nbt.CompoundTag legacyKeyedLeadCoverSave(MachineBlockEntity host, ServerLevel level) {
+        var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+        var machine = saved.getCompound("gt6modern_machine"); machine.remove("key_locked_safe");
+        var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+        var shutter = org.gt6modern.neoforge.attachment.Gt6Attachments.SHUTTER.defaultAttachment()
+            .withState(org.gt6modern.core.attachment.AttachmentFields.of("mode", "inverted"));
+        for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) covers.install(side, shutter);
+        machine.put("covers", covers.savePersistent()); return saved;
+    }
+    static void requireFiveLegalKeyedCovers(MachineBlockEntity host, Direction front) {
+        for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) {
+            var installed = host.attachments().attachment(side);
+            boolean legal = side != org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(front);
+            require(installed.isPresent() == legal, "keyed migration front/side rule " + front + "/" + side);
+            if (legal) require(installed.orElseThrow().state().require("mode").equals("inverted"), "legal keyed cover state changed");
+        }
+    }
+    static int looseKeyedShutters(ServerLevel level, BlockPos pos) {
+        return level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).stream()
+            .filter(e -> e.getItem().is(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()))
+            .mapToInt(e -> e.getItem().getCount()).sum();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void migratedKeyedLeadFrontCoverPreservesLockAndRefundsOnce(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front);
+                host.loadAdditional(legacyKeyedLeadCoverSave(host, level), level.registryAccess());
+                requireFiveLegalKeyedCovers(host, front);
+                require(host.keyLockedSafe().keyId() == 0 && !host.keyLockedSafe().opened(), "migration unlocked or bound old generic safe");
+                require(!click(actor, pos, front).consumesAction() && actor.containerMenu == actor.inventoryMenu, "migration bypassed closed gate");
+                unlock(actor, pos, front, 441992L);
+                require(click(stranger, pos, front).consumesAction() && stranger.containerMenu instanceof MechanicalSafeMenu,
+                    "displaced front cover still blocked shared open menu"); stranger.closeContainer();
+                actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()));
+                click(actor, pos, front); actor.closeContainer();
+                require(actor.getMainHandItem().getCount() == 1, "front installation consumed a new cover");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                unlock(actor, pos, front, 441992L); // Re-lock before saving/refunding; recovery must not unlock.
+                var beforeTick = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(beforeTick, level.registryAccess());
+                require(beforeTick.getCompound("gt6modern_machine").contains("key_locked_safe_displaced_covers", 10), "paid front cover not persisted");
+                host.loadAdditional(beforeTick, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(host.keyLockedSafe().keyId() == 441992L && !host.keyLockedSafe().opened(), "refund changed persisted lock");
+                require(looseKeyedShutters(level, pos) == 1, "first refund must return exactly one paid front cover");
+                var afterTick = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(afterTick, level.registryAccess());
+                require(!afterTick.getCompound("gt6modern_machine").contains("key_locked_safe_displaced_covers"), "refund remained pending");
+                host.loadAdditional(afterTick, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseKeyedShutters(level, pos) == 1, "post-refund reload duplicated cover");
+                requireFiveLegalKeyedCovers(host, front);
+                clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void migratedKeyedLeadFrontCoverReturnsOnUnlockedPreTickRemoval(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            host.loadAdditional(legacyKeyedLeadCoverSave(host, level), level.registryAccess());
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+            actor.gameMode.destroyBlock(pos);
+            require(level.getBlockEntity(pos) == host && host.keyLockedSafe().keyId() == 0
+                && !host.keyLockedSafe().opened(), "migration bypassed locked native removal");
+            require(looseKeyedShutters(level, pos) == 0, "failed locked removal drained covers");
+            unlock(actor, pos, Direction.NORTH, 771881L);
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+            require(actor.gameMode.destroyBlock(pos) && level.isEmptyBlock(pos), "pre-tick keyed harvest failed");
+            require(looseKeyedShutters(level, pos) == 6, "break must return five live and one pending covers");
+            host.dropKeyLockedSafeLegacyCovers(level, pos);
+            require(looseKeyedShutters(level, pos) == 6, "replayed keyed recovery duplicated front cover");
+            require(actor.getInventory().countItem(item(LEAD).getItem()) == 1, "keyed shell duplicated or lost");
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void unreadableKeyedPaidCoverPreservesSharedLockAndRejectsHarvestAndExplosion(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (Direction front : Direction.values()) {
+                var host = place(level, pos, LEAD, front); unlock(actor, pos, front, -778813L);
+                host.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                var raw = new net.minecraft.nbt.CompoundTag(); raw.putInt("schema_version", Integer.MAX_VALUE);
+                raw.putString("paid_identity", "must remain byte-for-byte NBT-equivalent");
+                saved.getCompound("gt6modern_machine").put("key_locked_safe_displaced_covers", raw.copy());
+                host.loadAdditional(saved, level.registryAccess());
+                require(host.hasUnrecoverableKeyLockedSafeCovers(), "unsupported pending was not quarantined");
+                require(host.keyLockedSafe().keyId() == -778813L && host.keyLockedSafe().opened(), "cover recovery changed shared lock");
+                require(click(actor, pos, front).consumesAction() && actor.containerMenu instanceof MechanicalSafeMenu,
+                    "unreadable cover must not deny open inventory access");
+                var menu = (MechanicalSafeMenu) actor.containerMenu;
+                menu.clicked(14, 0, ClickType.PICKUP, stranger);
+                require(host.keyLockedSafe().getItem(14).getCount() == 7, "another player forged this viewer menu");
+                menu.clicked(14, 0, ClickType.PICKUP, actor);
+                require(menu.getCarried().getCount() == 7, "actor could not retrieve contents");
+                menu.clicked(14, 0, ClickType.PICKUP, actor); actor.closeContainer();
+                require(click(stranger, pos, front).consumesAction() && stranger.containerMenu instanceof MechanicalSafeMenu,
+                    "opaque recovery added an actor restriction to an open shared safe"); stranger.closeContainer();
+                actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+                actor.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && host.keyLockedSafe().getItem(14).getCount() == 7,
+                    "native harvest removed quarantined host");
+                require(ToolItemStateAdapter.read(actor.getMainHandItem()).orElseThrow().damage() == 0, "denied harvest charged wrench");
+                require(actor.getInventory().countItem(item(LEAD).getItem()) == 0, "denied harvest generated shell");
+                for (var mode : new net.minecraft.world.level.Explosion.BlockInteraction[] {
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    var center = Vec3.atCenterOf(pos);
+                    var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1.0F, false, mode);
+                    var shellDrops = new java.util.ArrayList<ItemStack>();
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shellDrops.add(stack.copy()));
+                    require(level.getBlockEntity(pos) == host && shellDrops.isEmpty(), "explosion deleted record or generated free shell");
+                }
+                unlock(actor, pos, front, -778813L); // Cover recovery must not prevent normal re-locking.
+                require(!host.keyLockedSafe().opened() && !click(stranger, pos, front).consumesAction(),
+                    "opaque recovery bypassed the closed gate");
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                var resaved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(resaved, level.registryAccess());
+                require(raw.equals(resaved.getCompound("gt6modern_machine").get("key_locked_safe_displaced_covers")), "raw pending changed");
+                host.loadAdditional(resaved, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(host.hasUnrecoverableKeyLockedSafeCovers() && looseKeyedShutters(level, pos) == 0,
+                    "unreadable record was dropped or fabricated a cover");
+                require(host.keyLockedSafe().keyId() == -778813L && !host.keyLockedSafe().opened()
+                    && host.keyLockedSafe().getItem(14).getCount() == 7, "reload changed key, closed state or inventory");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void readableKeyedQuarantineReloadRefundsOnceWithoutUnlocking(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            var saved = legacyKeyedLeadCoverSave(host, level);
+            var raw = new net.minecraft.nbt.CompoundTag(); raw.putInt("schema_version", Integer.MAX_VALUE);
+            saved.getCompound("gt6modern_machine").put("key_locked_safe_displaced_covers", raw.copy());
+            host.loadAdditional(saved, level.registryAccess());
+            requireFiveLegalKeyedCovers(host, Direction.NORTH);
+            require(host.keyLockedSafe().keyId() == 0 && !host.keyLockedSafe().opened(), "migration unlocked old generic safe");
+            unlock(actor, pos, Direction.NORTH, -778813L);
+            require(click(actor, pos, Direction.NORTH).consumesAction(), "new front migration failed beside opaque pending"); actor.closeContainer();
+            unlock(actor, pos, Direction.NORTH, -778813L);
+            host.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+            var before = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(before, level.registryAccess());
+            var machine = before.getCompound("gt6modern_machine");
+            require(raw.equals(machine.get("key_locked_safe_quarantined_covers")), "new front overwrote opaque original");
+            var supportedRecord = machine.getCompound("key_locked_safe_displaced_covers").copy();
+            MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseKeyedShutters(level, pos) == 1 && host.hasUnrecoverableKeyLockedSafeCovers(), "known pending must refund without losing opaque");
+            var after = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(after, level.registryAccess());
+            host.loadAdditional(after, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseKeyedShutters(level, pos) == 1, "known pending replayed after reload");
+            // Simulate restoring the supported schema/registration before reload, not guessing a paid identity.
+            after.getCompound("gt6modern_machine").put("key_locked_safe_quarantined_covers", supportedRecord);
+            host.loadAdditional(after, level.registryAccess());
+            require(!host.hasUnrecoverableKeyLockedSafeCovers(), "readable quarantine remained permanently locked");
+            require(host.keyLockedSafe().keyId() == -778813L && !host.keyLockedSafe().opened()
+                && host.keyLockedSafe().getItem(14).getCount() == 7, "recovered quarantine changed key/closed/inventory");
+            MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseKeyedShutters(level, pos) == 2, "recovered paid record did not refund exactly once");
+            var recovered = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(recovered, level.registryAccess());
+            require(!recovered.getCompound("gt6modern_machine").contains("key_locked_safe_quarantined_covers"), "recovered quarantine persisted");
+            host.loadAdditional(recovered, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+            require(looseKeyedShutters(level, pos) == 2, "recovered quarantine duplicated on reload");
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel")); actor.gameMode.destroyBlock(pos);
+            require(level.getBlockEntity(pos) == host && !host.keyLockedSafe().opened(), "recovery bypassed locked removal");
+            unlock(actor, pos, Direction.NORTH, -778813L);
+            actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel")); actor.gameMode.destroyBlock(pos);
+            require(level.isEmptyBlock(pos) && looseKeyedShutters(level, pos) == 7, "successful recovery did not restore normal harvest");
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
+}

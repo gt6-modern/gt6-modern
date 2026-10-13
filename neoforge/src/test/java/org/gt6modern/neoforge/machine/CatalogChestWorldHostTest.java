@@ -181,6 +181,7 @@ class CatalogChestWorldHostTest {
             int expectedStackSize = org.gt6modern.core.machine.BookshelfVariant.forEntry(e)
                 .map(org.gt6modern.core.machine.BookshelfVariant::maxItemStack)
                 .orElse(CatalogMechanicalSafeRuntime.handles(e) ? CatalogMechanicalSafeRuntime.maxItemStack(e)
+                    : CatalogKeyLockedSafeRuntime.handles(e) ? CatalogKeyLockedSafeRuntime.maxItemStack(e)
                     : (ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709
                     || CatalogBottleCrateRuntime.handles(e) && e.legacyId() != 8700) ? 16 : 64);
             assertEquals(expectedStackSize, block.asItem().getDefaultInstance().getMaxStackSize(), e.id().toString());

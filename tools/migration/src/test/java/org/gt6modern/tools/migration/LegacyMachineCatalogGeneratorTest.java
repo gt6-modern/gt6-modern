@@ -30,7 +30,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_459, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_518, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -249,7 +249,7 @@ class LegacyMachineCatalogGeneratorTest {
     }
 
     @Test
-    void allSixtyMechanicalMaterialCallsBecomeIdentitiesWithoutExpandingKeyLockedSafes() throws IOException {
+    void allSixtyMechanicalMaterialCallsRemainIndependentFromKeyLockedSafes() throws IOException {
         var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
         var catalog = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json")).getAsJsonObject();
         Set<Integer> ids = new HashSet<>(); Set<String> materials = new HashSet<>();
@@ -272,7 +272,97 @@ class LegacyMachineCatalogGeneratorTest {
             }
             if (id == 2026) assertEquals("gt6modern:tungsten", machine.get("materialId").getAsString());
         }
-        assertEquals(60, ids.size()); assertEquals(60, materials.size()); assertEquals(1, keyLocked);
+        assertEquals(60, ids.size()); assertEquals(60, materials.size()); assertEquals(60, keyLocked);
+    }
+
+
+    @Test
+    void keyedSafeSixtySourceCallsHaveIndependentExactMaterialsHardnessAndStableIdentities() throws IOException {
+        // Independent expected matrix transcribed from pinned Loader L186–245 and MT/ANY names.
+        // L135 doubles both source strength values, uses 15 slots, PGP/OGS/PGP, no mirror.
+        String[] expected = {
+            "0|MT.Pb|gt6modern:lead|8.0|8.0",
+            "1|MT.Al|gt6modern:aluminium|4.0|4.0",
+            "2|MT.Au|gt6modern:gold|6.0|6.0",
+            "3|MT.Ag|gt6modern:silver|6.0|6.0",
+            "4|MT.Pt|gt6modern:platinum|4.0|4.0",
+            "5|MT.TinAlloy|gt6modern:tin_alloy|6.0|6.0",
+            "6|MT.Invar|gt6modern:invar|8.0|8.0",
+            "7|MT.Electrum|gt6modern:electrum|6.0|6.0",
+            "8|MT.Brass|gt6modern:brass|5.0|5.0",
+            "9|MT.Bronze|gt6modern:bronze|14.0|14.0",
+            "10|MT.Steel|gt6modern:steel|12.0|12.0",
+            "11|MT.StainlessSteel|gt6modern:stainless_steel|10.0|10.0",
+            "12|MT.Ti|gt6modern:titanium|18.0|18.0",
+            "13|MT.Cr|gt6modern:chromium|8.0|8.0",
+            "14|MT.TungstenSteel|gt6modern:tungstensteel|25.0|25.0",
+            "15|MT.Ir|gt6modern:iridium|30.0|30.0",
+            "16|MT.Bi|gt6modern:bismuth|8.0|8.0",
+            "17|MT.TungstenCarbide|gt6modern:tungsten_carbide|25.0|25.0",
+            "18|MT.HSLA|gt6modern:hsla_steel|12.0|12.0",
+            "19|MT.SteelGalvanized|gt6modern:steel_galvanized|12.0|12.0",
+            "20|MT.GildedIron|gt6modern:gilded_iron|12.0|12.0",
+            "21|MT.Co|gt6modern:cobalt|8.0|8.0",
+            "22|MT.Ni|gt6modern:nickel|8.0|8.0",
+            "23|MT.Ge|gt6modern:germanium|8.0|8.0",
+            "24|MT.MeteoricSteel|gt6modern:meteoric_steel|16.0|16.0",
+            "25|MT.Knightmetal|gt6modern:knightmetal|14.0|14.0",
+            "26|ANY.W|gt6modern:tungsten|20.0|20.0",
+            "27|MT.Thaumium|gt6modern:thaumium|18.0|18.0",
+            "28|MT.VoidMetal|gt6modern:void_metal|60.0|60.0",
+            "29|MT.Os|gt6modern:osmium_elemental|18.0|18.0",
+            "30|MT.Desh|gt6modern:desh|30.0|30.0",
+            "31|MT.DuraniumAlloy|gt6modern:duranium|40.0|40.0",
+            "32|MT.TritaniumAlloy|gt6modern:tritanium|60.0|60.0",
+            "33|MT.Ad|gt6modern:adamantium|200.0|200.0",
+            "34|MT.Bedrock_HSLA_Alloy|gt6modern:bedrock_hsla_alloy|200.0|200.0",
+            "35|MT.Draconium|gt6modern:draconium|100.0|100.0",
+            "36|MT.DraconiumAwakened|gt6modern:draconium_awakened|200.0|200.0",
+            "37|MT.Constantan|gt6modern:constantan|8.0|8.0",
+            "38|MT.Ardite|gt6modern:ardite|4.0|4.0",
+            "39|MT.Manyullyn|gt6modern:manyullyn|8.0|8.0",
+            "40|MT.Manasteel|gt6modern:manasteel|18.0|18.0",
+            "41|MT.ElvenElementium|gt6modern:elven_elementium|60.0|60.0",
+            "42|MT.Terrasteel|gt6modern:terrasteel|30.0|30.0",
+            "43|MT.Meteorite|gt6modern:meteorite|14.0|14.0",
+            "44|MT.Syrmorite|gt6modern:syrmorite|8.0|8.0",
+            "45|MT.Octine|gt6modern:octine|16.0|16.0",
+            "46|MT.Mn|gt6modern:manganese|12.0|12.0",
+            "47|MT.Sb|gt6modern:antimony|8.0|8.0",
+            "48|MT.Ultimet|gt6modern:ultimet|25.0|25.0",
+            "49|MT.Mo|gt6modern:molybdenum|12.0|12.0",
+            "50|MT.Infinity|gt6modern:infinity|200.0|200.0",
+            "51|MT.Netherite|gt6modern:netherite|20.0|20.0",
+            "52|MT.TungstenAlloy|gt6modern:hsla_tungsten_alloy|16.0|16.0",
+            "53|MT.Efrine|gt6modern:efrine|16.0|16.0",
+            "54|MT.Lumium|gt6modern:lumium|4.0|4.0",
+            "55|MT.DeshAlloy|gt6modern:workers_alloy|30.0|30.0",
+            "56|MT.BismuthBronze|gt6modern:bismuth_bronze|16.0|16.0",
+            "57|MT.ArsenicCopper|gt6modern:arsenic_copper|15.0|15.0",
+            "58|MT.ArsenicBronze|gt6modern:arsenic_bronze|16.0|16.0",
+            "59|MT.Pd|gt6modern:palladium|30.0|30.0",
+        };
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        var catalog = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json")).getAsJsonObject();
+        var actual = new java.util.TreeMap<Integer, JsonObject>();
+        for (var element : catalog.getAsJsonArray("machineDefinitions")) {
+            var row = element.getAsJsonObject();
+            if (row.get("legacyClass").getAsString().equals("MultiTileEntitySafeKeyLocked")) {
+                assertTrue(actual.put(row.get("legacyId").getAsInt(), row) == null, "duplicate keyed identity");
+            }
+        }
+        assertEquals(60, actual.size());
+        for (String line : expected) {
+            String[] fields = line.split("\\|"); int offset = Integer.parseInt(fields[0]);
+            var row = actual.get(3000 + offset); assertTrue(row != null, line);
+            assertEquals("gt6modern:machine/storage_item/" + (offset == 0 ? "3000180" : Integer.toString(3000 + offset)), row.get("modernBlockId").getAsString());
+            assertEquals(fields[1], row.get("materialExpression").getAsString());
+            assertEquals(fields[2], row.get("materialId").getAsString());
+            assertEquals(fields[3], row.get("hardness").getAsString());
+            assertEquals(fields[4], row.get("resistance").getAsString());
+            assertEquals("storage_item", row.get("family").getAsString());
+            assertEquals(135, row.get("sourceLine").getAsInt());
+        }
     }
 
 }

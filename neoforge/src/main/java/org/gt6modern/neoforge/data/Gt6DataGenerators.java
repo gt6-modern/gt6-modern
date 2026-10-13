@@ -180,6 +180,8 @@ public final class Gt6DataGenerators {
             new EnderGarbageBinCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new MechanicalSafeCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new KeyLockedSafeCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new FluidPipelineCraftingRecipeProvider(event.getGenerator().getPackOutput())
