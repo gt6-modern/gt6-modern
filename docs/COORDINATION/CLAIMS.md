@@ -5086,3 +5086,17 @@ Same B04 owner GPTdot; PR408 review r4254430211 requires preserving and returnin
 - `docs/LEGACY_MAPPING.md`
 - `docs/PARITY_MATRIX.md`
 - `docs/reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md`
+
+
+### B04 Key Locked Safe legacy front-cover migration repair (2026-10-13 12:33 UTC+8)
+
+Same B04 owner GPTdot. Historical3000180 used a generic template permitting front covers; the current Key consumer handles covers before menu interaction. Independently prepare this bounded repair in the existing Key stage while Conveyor retains the sole frozen integration tree and JVM lane. Only the eight existing-scope paths below may change. MachineBlockEntity uses separate keyed pending-cover ownership and existing versioned covers serialization/drop machinery; detach only the invalid current-front cover from live state, persist it, and drain exactly once on real tick or removal. Preserve Mechanical Safe's new pending recovery hunks and all Chest/Bottle paths when inheriting the repaired parent. Preserve the five legal covers and all key/lock state; migration must never unlock the safe. No catalog/assets/locale/count changes, generic migration framework or new package slot. Unit/native tests cover old schema1 and versioned schema2, six facing directions, locked and unlocked states, real menu access after proper unlock, tick refund and pre-first-tick harvest, and real three-process pending/refunded persistence with no replay. Old validation does not prove this new candidate; publication remains paused until the corrected Mechanical parent and Key repair are actually validated. No JVM starts without explicit lane handoff, and no PR merge is authorized.
+
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/KeyLockedSafeBlock.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04KeyLockedSafeGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/B04KeyLockedSafeRestartGameTests.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`
+- `docs/reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md`
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
