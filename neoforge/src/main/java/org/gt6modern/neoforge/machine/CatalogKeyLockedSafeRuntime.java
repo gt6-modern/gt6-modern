@@ -56,6 +56,8 @@ public final class CatalogKeyLockedSafeRuntime implements Container {
 
     public long keyId() { return lock.keyId(); }
     public boolean opened() { return lock.opened(); }
+    /** Opaque lock/inventory state must survive every ordinary destructive entry point. */
+    boolean hasUnreadableWorldState() { return unreadableWorldState != null; }
 
     private boolean canUseHost(Player player) {
         return !removed && unreadableWorldState == null && player != null && validPlayer.test(player);
@@ -173,6 +175,7 @@ public final class CatalogKeyLockedSafeRuntime implements Container {
         }
         long key = tag.getLong("key_id");
         boolean opened = tag.getBoolean("opened");
+        if (key == 0 && opened) throw new IllegalArgumentException("Unbound Key Locked Safe cannot be opened");
         if (!(tag.get("Items") instanceof ListTag items)
                 || !items.isEmpty() && items.getElementType() != Tag.TAG_COMPOUND) {
             throw new IllegalArgumentException("Malformed Key Locked Safe item list");
@@ -185,8 +188,16 @@ public final class CatalogKeyLockedSafeRuntime implements Container {
             if (slot < 0 || slot >= SLOT_COUNT || !draft.get(slot).isEmpty()) {
                 throw new IllegalArgumentException("Invalid or repeated safe slot: " + slot);
             }
-            ItemStack stack = ItemStack.parse(registries, item).orElseThrow(
-                () -> new IllegalArgumentException("Malformed safe item at slot " + slot));
+            // ItemStack's count codec defaults malformed values to one. Reject a present
+            // invalid count before decoding; absent count retains Minecraft's legal default.
+            if (item.contains("count") && (!item.contains("count", Tag.TAG_INT)
+                    || item.getInt("count") < 1 || item.getInt("count") > 99)) {
+                throw new IllegalArgumentException("Malformed safe item count at slot " + slot);
+            }
+            // ItemStack.parse accepts partial component patches. A paid inventory must
+            // retain the complete original payload instead of silently dropping bad components.
+            ItemStack stack = ItemStack.CODEC.parse(registries.createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE), item)
+                .result().orElseThrow(() -> new IllegalArgumentException("Malformed safe item at slot " + slot));
             if (stack.isEmpty() || stack.getCount() > getMaxStackSize(stack)) {
                 throw new IllegalArgumentException("Invalid safe item count at slot " + slot);
             }

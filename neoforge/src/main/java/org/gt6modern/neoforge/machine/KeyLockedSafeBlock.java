@@ -203,7 +203,8 @@ public final class KeyLockedSafeBlock extends BaseEntityBlock {
         MachineBlockEntity machine = host(level, pos);
         // Vanilla emits shell loot before onBlockExploded: guard this earlier entry point
         // so retaining an unreadable record cannot create duplicate shell drops.
-        if (machine != null && machine.hasUnrecoverableKeyLockedSafeCovers()) return;
+        if (machine != null && (machine.hasUnreadableKeyLockedSafeState()
+                || machine.hasUnrecoverableKeyLockedSafeCovers())) return;
         super.onExplosionHit(state, level, pos, explosion, dropConsumer);
     }
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {

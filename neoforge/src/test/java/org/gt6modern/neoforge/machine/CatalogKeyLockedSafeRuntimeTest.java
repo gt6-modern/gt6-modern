@@ -129,6 +129,7 @@ class CatalogKeyLockedSafeRuntimeTest {
         assertRejectedAtomically(tag -> tag.putLong("opened", 1));
         assertRejectedAtomically(tag -> tag.remove("key_id"));
         assertRejectedAtomically(tag -> tag.remove("opened"));
+        assertRejectedAtomically(tag -> { tag.putLong("key_id", 0); tag.putBoolean("opened", true); });
         assertRejectedAtomically(tag -> tag.putInt("schema_version", 2));
         assertRejectedAtomically(tag -> tag.putInt("size", 16));
         assertRejectedAtomically(tag -> tag.remove("Items"));
@@ -147,6 +148,16 @@ class CatalogKeyLockedSafeRuntimeTest {
             items.add(items.getCompound(0).copy());
         });
         assertRejectedAtomically(tag -> tag.getList("Items", 10).getCompound(0).putInt("count", 65));
+        for (int count : new int[] {0, -1, 100, Integer.MAX_VALUE}) {
+            assertRejectedAtomically(tag -> tag.getList("Items", 10).getCompound(0).putInt("count", count));
+        }
+        assertRejectedAtomically(tag -> tag.getList("Items", 10).getCompound(0).putString("count", "7"));
+        for (String component : new String[] {"gt6modern:unavailable_safe_component", "minecraft:damage"}) {
+            assertRejectedAtomically(tag -> {
+                var patch = new CompoundTag(); patch.putString(component, "invalid component payload");
+                tag.getList("Items", 10).getCompound(0).put("components", patch);
+            });
+        }
     }
 
     @Test void removalScattersEverySlotExactlyOnceWithoutExportingLockState() {
@@ -162,6 +173,53 @@ class CatalogKeyLockedSafeRuntimeTest {
         assertTrue(runtime.takeContentsForRemoval().isEmpty());
         assertEquals(KEY, runtime.keyId()); assertFalse(runtime.stillValid(null));
         assertTrue(runtime.save(REGISTRIES).getList("Items", 10).isEmpty());
+    }
+
+    @Test void unreadableMainStateRetainsOriginalTagAndCanRecoverOnlyThroughReadableReload() {
+        for (boolean opened : new boolean[] {false, true}) {
+            var source = runtime(); source.setItem(14, new ItemStack(Items.DIAMOND, 7));
+            var valid = source.save(REGISTRIES); valid.putLong("key_id", KEY); valid.putBoolean("opened", opened);
+            var future = valid.copy(); future.putInt("schema_version", Integer.MAX_VALUE);
+            var brokenInventory = valid.copy(); brokenInventory.putString("Items", "opaque inventory");
+            var badCount = valid.copy(); badCount.getList("Items", 10).getCompound(0).putInt("count", 100);
+            var badComponent = valid.copy(); var patch = new CompoundTag(); patch.putString("minecraft:damage", "not a number");
+            badComponent.getList("Items", 10).getCompound(0).put("components", patch);
+            for (net.minecraft.nbt.Tag raw : java.util.List.of(future, brokenInventory, badCount, badComponent, StringTag.valueOf("opaque safe"))) {
+                var live = runtime(); live.load(valid, REGISTRIES);
+                live.restoreWorldState(raw, REGISTRIES);
+                assertTrue(live.hasUnreadableWorldState());
+                assertEquals(valid, live.save(REGISTRIES), "failed decode partially replaced live lock or inventory");
+                assertEquals(raw, live.saveWorldState(REGISTRIES));
+                var reloaded = runtime(); reloaded.restoreWorldState(live.saveWorldState(REGISTRIES), REGISTRIES);
+                assertTrue(reloaded.hasUnreadableWorldState());
+                assertEquals(raw, reloaded.saveWorldState(REGISTRIES));
+                reloaded.restoreWorldState(valid, REGISTRIES);
+                assertFalse(reloaded.hasUnreadableWorldState());
+                assertEquals(KEY, reloaded.keyId()); assertEquals(opened, reloaded.opened());
+                assertEquals(valid, reloaded.saveWorldState(REGISTRIES));
+            }
+        }
+    }
+
+    @Test void absentItemCountKeepsMinecraftDefaultOne() {
+        var source = runtime(); source.setItem(14, new ItemStack(Items.DIAMOND));
+        var saved = source.save(REGISTRIES); saved.getList("Items", 10).getCompound(0).remove("count");
+        var restored = runtime(); restored.load(saved, REGISTRIES);
+        assertEquals(1, restored.getItem(14).getCount());
+        assertFalse(restored.hasUnreadableWorldState());
+    }
+
+    @Test void zeroKeyOpenedPayloadIsOpaqueRatherThanSilentlyUnlockedOrRewritten() {
+        var donor = runtime(); donor.setItem(14, new ItemStack(Items.DIAMOND, 7));
+        var broken = donor.save(REGISTRIES); broken.putBoolean("opened", true);
+        var restored = runtime(); restored.restoreWorldState(broken, REGISTRIES);
+        assertTrue(restored.hasUnreadableWorldState());
+        assertEquals(0, restored.keyId()); assertFalse(restored.opened()); assertTrue(restored.isEmpty());
+        assertEquals(broken, restored.saveWorldState(REGISTRIES));
+        var again = runtime(); again.restoreWorldState(restored.saveWorldState(REGISTRIES), REGISTRIES);
+        assertTrue(again.hasUnreadableWorldState()); assertEquals(broken, again.saveWorldState(REGISTRIES));
+        var validUnbound = donor.save(REGISTRIES); again.restoreWorldState(validUnbound, REGISTRIES);
+        assertFalse(again.hasUnreadableWorldState()); assertEquals(validUnbound, again.saveWorldState(REGISTRIES));
     }
 
     private static void assertRejectedAtomically(Consumer<CompoundTag> corruption) {

@@ -84,6 +84,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final CatalogLockerRuntime locker;
     private final CatalogMechanicalSafeRuntime mechanicalSafe;
     private final CatalogKeyLockedSafeRuntime keyLockedSafe;
+    /** Matching keyed saves with an unsupported outer schema remain opaque, never fresh hosts. */
+    private CompoundTag keyLockedSafeUnreadableEnvelope;
     private final CatalogBookshelfRuntime bookshelf;
     private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
@@ -275,7 +277,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
             ? new CatalogMechanicalSafeRuntime(this::setChanged, this::canUseStorage) : null;
         this.keyLockedSafe = CatalogKeyLockedSafeRuntime.handles(entry)
-            ? new CatalogKeyLockedSafeRuntime(this::setChanged, this::canUseStorage) : null;
+            ? new CatalogKeyLockedSafeRuntime(this::setChanged,
+                player -> keyLockedSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
         this.chest = CatalogChestRuntime.handles(entry)
             ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
         this.chestItems = chest == null ? null : createChestItemHandler();
@@ -446,6 +449,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public CatalogBookshelfRuntime bookshelf() { return bookshelf; }
     public CatalogMechanicalSafeRuntime mechanicalSafe() { return mechanicalSafe; }
     public CatalogKeyLockedSafeRuntime keyLockedSafe() { return keyLockedSafe; }
+
+    boolean hasUnreadableKeyLockedSafeState() {
+        return keyLockedSafeUnreadableEnvelope != null
+            || keyLockedSafe != null && keyLockedSafe.hasUnreadableWorldState();
+    }
 
     public net.minecraft.world.MenuProvider keyLockedSafeMenuProvider() {
         if (keyLockedSafe == null) return null;
@@ -1690,6 +1698,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
+        // Do not consume cached pending covers while their complete disk envelope is opaque.
+        if (blockEntity.keyLockedSafeUnreadableEnvelope != null) return;
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
         blockEntity.dropKeyLockedSafeLegacyCovers(level, pos);
         blockEntity.tickServer(level);
@@ -2400,6 +2410,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (keyLockedSafeUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, keyLockedSafeUnreadableEnvelope.copy());
+            return;
+        }
         CompoundTag machine = new CompoundTag();
         machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         machine.putString(MACHINE_ID, entry.id().toString());
@@ -2524,6 +2538,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         int schemaVersion = machine.getInt(SCHEMA);
+        if (keyLockedSafe != null && machine.contains("key_locked_safe")
+                && machine.contains(MACHINE_ID, Tag.TAG_STRING)
+                && machine.getString(MACHINE_ID).equals(entry.id().toString())
+                && (!machine.contains(SCHEMA, Tag.TAG_INT)
+                    || schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION)) {
+            keyLockedSafeUnreadableEnvelope = machine.copy();
+            LOGGER.warn("Preserving unsupported Key Locked Safe envelope for {} at {}; access and removal blocked.",
+                entry.id(), getBlockPos());
+            return;
+        }
         if (schemaVersion != 1 && schemaVersion != PERSISTENCE_SCHEMA_VERSION) {
             LOGGER.warn(
                 "Skipping machine {} save data: unsupported schema version {} (expected {})",
@@ -2545,6 +2569,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (keyLockedSafe != null) {
             // Earlier generic template hosts have no lock payload: empty, unbound and closed.
             keyLockedSafe.restoreWorldState(machine.get("key_locked_safe"), registries);
+            // The supported envelope is now understood; a bad inner state stays independently opaque.
+            keyLockedSafeUnreadableEnvelope = null;
             readKeyLockedSafePendingCovers(machine);
             readCovers(machine);
             return;

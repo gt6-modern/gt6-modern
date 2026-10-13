@@ -424,4 +424,169 @@ public final class B04KeyLockedSafeGameTests {
         } finally { close(actor); clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void unreadableKeyedMainStateSurvivesExplosionsUntilExactReadableRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (boolean opened : new boolean[] {false, true}) {
+                var initial = place(level, pos, LEAD, Direction.NORTH); unlock(actor, pos, Direction.NORTH, Long.MIN_VALUE);
+                if (!opened) unlock(actor, pos, Direction.NORTH, Long.MIN_VALUE);
+                initial.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var supported = new net.minecraft.nbt.CompoundTag(); initial.saveAdditional(supported, level.registryAccess());
+                var valid = supported.getCompound("gt6modern_machine").getCompound("key_locked_safe");
+                var future = valid.copy(); future.putInt("schema_version", Integer.MAX_VALUE);
+                var badItems = valid.copy(); badItems.putString("Items", "unknown inventory representation");
+                var badCount = valid.copy(); badCount.getList("Items", 10).getCompound(0).putInt("count", 100);
+                var unknownComponent = valid.copy(); var unknownPatch = new net.minecraft.nbt.CompoundTag();
+                unknownPatch.putString("gt6modern:unavailable_safe_component", "paid component");
+                unknownComponent.getList("Items", 10).getCompound(0).put("components", unknownPatch);
+                var badComponent = valid.copy(); var badPatch = new net.minecraft.nbt.CompoundTag();
+                badPatch.putString("minecraft:damage", "not a number");
+                badComponent.getList("Items", 10).getCompound(0).put("components", badPatch);
+                for (net.minecraft.nbt.Tag raw : java.util.List.of(future, badItems, badCount, unknownComponent,
+                        badComponent, net.minecraft.nbt.StringTag.valueOf("opaque safe"))) {
+                    clear(level, pos); var host = place(level, pos, LEAD, Direction.NORTH);
+                    var broken = supported.copy(); broken.getCompound("gt6modern_machine").put("key_locked_safe", raw.copy());
+                    host.loadAdditional(broken, level.registryAccess());
+                    require(host.hasUnreadableKeyLockedSafeState(), "malformed main state was accepted or discarded");
+                    require(!click(actor, pos, Direction.NORTH).consumesAction(), "opaque main state granted menu access");
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, key(Long.MIN_VALUE));
+                    require(!click(actor, pos, Direction.SOUTH).consumesAction(), "opaque main state accepted a key");
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    require(host.hasUnreadableKeyLockedSafeState() && !host.keyLockedSafe().allowInteraction(actor), "key bypassed opaque state");
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel")); actor.gameMode.destroyBlock(pos);
+                    require(level.getBlockEntity(pos) == host && ToolItemStateAdapter.read(actor.getMainHandItem()).orElseThrow().damage() == 0,
+                        "opaque main state allowed harvest or charged its denied tool");
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    for (var mode : new net.minecraft.world.level.Explosion.BlockInteraction[] {
+                            net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+                            net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                        var center = Vec3.atCenterOf(pos);
+                        var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1, false, mode);
+                        var shells = new java.util.ArrayList<ItemStack>();
+                        host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                        require(level.getBlockEntity(pos) == host && shells.isEmpty(), "explosion removed opaque main state or emitted shell");
+                    }
+                    MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                    var resaved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(resaved, level.registryAccess());
+                    require(raw.equals(resaved.getCompound("gt6modern_machine").get("key_locked_safe")), "opaque main record changed on save");
+                    host.loadAdditional(resaved, level.registryAccess());
+                    require(raw.equals(host.keyLockedSafe().saveWorldState(level.registryAccess())), "opaque main record changed on reload");
+                    require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(),
+                        "denied removal emitted loose contents");
+                    // The fixture restores the original supported record, never invents a password or an owner.
+                    host.loadAdditional(supported, level.registryAccess());
+                    require(!host.hasUnreadableKeyLockedSafeState() && host.keyLockedSafe().keyId() == Long.MIN_VALUE
+                        && host.keyLockedSafe().opened() == opened && host.keyLockedSafe().getItem(14).getCount() == 7,
+                        "supported recovery changed original lock or inventory");
+                    require(click(stranger, pos, Direction.NORTH).consumesAction() == opened, "supported recovery changed shared opened gate");
+                    stranger.closeContainer();
+                    var center = Vec3.atCenterOf(pos);
+                    var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1, false,
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY);
+                    var shells = new java.util.ArrayList<ItemStack>();
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                    int diamonds = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).stream()
+                        .filter(entity -> entity.getItem().is(Items.DIAMOND)).mapToInt(entity -> entity.getItem().getCount()).sum();
+                    require(level.isEmptyBlock(pos) && diamonds == 7 && shells.stream().mapToInt(ItemStack::getCount).sum() == 1,
+                        "readable open/closed safe no longer has ordinary once-only explosion removal");
+                    require(host.keyLockedSafe().takeContentsForRemoval().isEmpty(), "recovered explosion replayed inventory");
+                }
+                clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void zeroKeyOpenedSaveRemainsOpaqueAndCannotBindOrExposeInventory(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var donor = place(level, pos, LEAD, Direction.NORTH); donor.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+            var valid = new net.minecraft.nbt.CompoundTag(); donor.saveAdditional(valid, level.registryAccess());
+            var broken = valid.copy(); broken.getCompound("gt6modern_machine").getCompound("key_locked_safe").putBoolean("opened", true);
+            clear(level, pos); var host = place(level, pos, LEAD, Direction.NORTH); host.loadAdditional(broken, level.registryAccess());
+            require(host.hasUnreadableKeyLockedSafeState() && !host.keyLockedSafe().opened() && host.keyLockedSafe().isEmpty(),
+                "invalid unbound/open state committed inventory or opened the safe");
+            require(!click(actor, pos, Direction.NORTH).consumesAction(), "invalid unbound/open state exposed menu");
+            for (long offered : new long[] {0, 998811L}) {
+                actor.setItemInHand(InteractionHand.MAIN_HAND, key(offered)); click(actor, pos, Direction.UP);
+                require(org.gt6modern.neoforge.item.DungeonKeyItem.getKeyId(actor.getMainHandItem()) == offered,
+                    "opaque state minted or changed an offered key");
+                require(host.keyLockedSafe().keyId() == 0 && !host.keyLockedSafe().opened(), "opaque zero/open state allowed rebinding");
+            }
+            actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+            require(saved.getCompound("gt6modern_machine").get("key_locked_safe")
+                .equals(broken.getCompound("gt6modern_machine").get("key_locked_safe")), "invalid zero/open raw record was rewritten");
+            host.loadAdditional(saved, level.registryAccess()); require(host.hasUnreadableKeyLockedSafeState(), "reload forgot zero/open quarantine");
+            host.loadAdditional(valid, level.registryAccess());
+            require(!host.hasUnreadableKeyLockedSafeState() && host.keyLockedSafe().keyId() == 0 && !host.keyLockedSafe().opened(),
+                "valid unbound/closed state failed recovery");
+            unlock(actor, pos, Direction.NORTH, -998811L);
+            require(host.keyLockedSafe().keyId() == -998811L && host.keyLockedSafe().opened()
+                && host.keyLockedSafe().getItem(14).getCount() == 7, "valid fresh-state binding no longer works");
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void unsupportedKeyedOuterEnvelopePreservesUnknownDataAndCachedPendingUntilRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (int corruption = 0; corruption < 3; corruption++) {
+                clear(level, pos); var host = place(level, pos, LEAD, Direction.NORTH);
+                host.loadAdditional(legacyKeyedLeadCoverSave(host, level), level.registryAccess());
+                unlock(actor, pos, Direction.NORTH, -551882L); host.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var supported = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(supported, level.registryAccess());
+                var broken = supported.copy(); var raw = broken.getCompound("gt6modern_machine");
+                if (corruption == 0) raw.putInt("schema_version", 99);
+                else if (corruption == 1) raw.remove("schema_version");
+                else raw.putString("schema_version", "unknown schema");
+                raw.putString("future_paid_metadata", "preserve the entire envelope without schema normalization");
+                host.loadAdditional(broken, level.registryAccess());
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(host.hasUnreadableKeyLockedSafeState() && looseKeyedShutters(level, pos) == 0,
+                    "unsupported envelope became fresh or drained cached pending cover");
+                require(!click(stranger, pos, Direction.NORTH).consumesAction(), "cached opened state bypassed opaque envelope");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, key(889999L));
+                require(!click(actor, pos, Direction.SOUTH).consumesAction(), "opaque outer envelope accepted rebinding");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                var resaved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(resaved, level.registryAccess());
+                require(raw.equals(resaved.getCompound("gt6modern_machine")), "unsupported envelope lost fields or changed schema");
+                clear(level, pos); host = place(level, pos, LEAD, Direction.NORTH); host.loadAdditional(resaved, level.registryAccess());
+                actor.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel")); actor.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && !host.keyLockedSafe().allowInteraction(actor), "fresh host allowed opaque removal/access");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                actor.setItemInHand(InteractionHand.MAIN_HAND, key(-551882L));
+                require(!click(actor, pos, Direction.UP).consumesAction(), "fresh opaque envelope accepted a key");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                for (var mode : new net.minecraft.world.level.Explosion.BlockInteraction[] {
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    var center = Vec3.atCenterOf(pos); var shells = new java.util.ArrayList<ItemStack>();
+                    var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1, false, mode);
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                    require(level.getBlockEntity(pos) == host && shells.isEmpty(), "explosion lost opaque outer data or emitted shell");
+                }
+                var twice = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(twice, level.registryAccess());
+                require(raw.equals(twice.getCompound("gt6modern_machine")), "fresh opaque envelope changed after blocked key/explosion");
+                host.loadAdditional(supported, level.registryAccess());
+                require(!host.hasUnreadableKeyLockedSafeState() && host.keyLockedSafe().keyId() == -551882L
+                    && host.keyLockedSafe().opened() && host.keyLockedSafe().getItem(14).getCount() == 7, "supported envelope failed exact recovery");
+                requireFiveLegalKeyedCovers(host, Direction.NORTH);
+                require(click(stranger, pos, Direction.NORTH).consumesAction(), "recovered open safe lost shared access"); stranger.closeContainer();
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseKeyedShutters(level, pos) == 1, "recovered pending cover missing or duplicated");
+                var recovered = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(recovered, level.registryAccess());
+                host.loadAdditional(recovered, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseKeyedShutters(level, pos) == 1, "recovered outer pending replayed after reload");
+            }
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+
+
 }
