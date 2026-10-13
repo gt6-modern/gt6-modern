@@ -397,4 +397,77 @@ public final class B04ChestLockerGameTests {
         int count = 0; for (int slot = 0; slot < handler.getSlots(); slot++) count += handler.getStackInSlot(slot).getCount(); return count;
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 200, batch = "b04_chest_locker")
+    public static void reloadedStableDetectorsNotifyConductorsOnCrowbarAndCoverlessReplacement(GameTestHelper helper) {
+        var level = helper.getLevel(); var base = helper.absolutePos(REL); var actor = player(level, base);
+        List<MachineBlockEntity> hosts = new ArrayList<>();
+        String[] names = {"possible", "passively", "actively", "successfully"};
+        cleanupWhenFinished(helper, () -> {
+            close(actor);
+            for (int i = 0; i < names.length; i++) {
+                var pos = base.east(i % 2 * 4).south(i / 2 * 4);
+                clear(level, pos); clear(level, pos.east()); clear(level, pos.east(2));
+            }
+        });
+        var sequence = helper.startSequence();
+        for (int mode = 0; mode < 8; mode++) {
+            final boolean inverted = (mode & 1) != 0;
+            final boolean replace = (mode & 2) != 0;
+            final boolean stableTick = (mode & 4) != 0;
+            sequence.thenExecute(() -> {
+                hosts.clear();
+                for (int i = 0; i < names.length; i++) {
+                    var pos = base.east(i % 2 * 4).south(i / 2 * 4);
+                    clear(level, pos); clear(level, pos.east()); clear(level, pos.east(2));
+                    var host = place(level, pos, entry(false, "gold"), Direction.UP); hosts.add(host);
+                    if (!inverted) host.locker().setItem(0, named(Items.DIAMOND_BOOTS, 1, "stable detector"));
+                    host.attachments().install(AttachmentSide.EAST, org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY.require(
+                        org.gt6modern.core.attachment.AttachmentId.gt6Modern("cover_detector_running_" + names[i])).defaultAttachment());
+                    host.attachments().refreshLockerRunningDetectors(!inverted);
+                    // Place the real consumer before the strong-output transition. A lamp's
+                    // default state is unlit; direct setBlock bypasses getStateForPlacement.
+                    level.setBlockAndUpdate(pos.east(), Blocks.STONE.defaultBlockState());
+                    level.setBlockAndUpdate(pos.east(2), Blocks.REDSTONE_LAMP.defaultBlockState());
+                    host.attachments().configureLockerRunningDetector(AttachmentSide.EAST, "cutter");
+                    if (inverted) host.attachments().configureLockerRunningDetector(AttachmentSide.EAST, "screwdriver");
+                }
+            }).thenIdle(3).thenExecute(() -> {
+                for (int i = 0; i < hosts.size(); i++) {
+                    var original = hosts.get(i); var pos = original.getBlockPos();
+                    require(level.getBlockState(pos.east(2)).getValue(RedstoneLampBlock.LIT), "reload fixture is not powered");
+                    var saved = original.saveWithFullMetadata(level.registryAccess());
+                    var decoded = net.minecraft.world.level.block.entity.BlockEntity.loadStatic(pos, original.getBlockState(), saved, level.registryAccess());
+                    require(decoded instanceof MachineBlockEntity, "Locker native decode failed");
+                    var host = (MachineBlockEntity) decoded;
+                    level.removeBlockEntity(pos); level.setBlockEntity(host); hosts.set(i, host);
+                    var stable = host.attachments().savePersistent();
+                    // Cover removal is either the first post-load operation or follows one
+                    // explicitly stable host tick; neither path may rely on a state transition.
+                    if (stableTick) MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                    require(stable.equals(host.attachments().savePersistent()), "saved detector unexpectedly transitioned before removal");
+                    require(host.getBlockState().getDirectSignal(level, pos, Direction.WEST) == 15, "loaded detector signal changed");
+                    var rejected = saved.copy(); rejected.getCompound("gt6modern_machine").putString("catalog_locker", "invalid");
+                    rejected.getCompound("gt6modern_machine").remove("covers");
+                    host.loadAdditional(rejected, level.registryAccess());
+                    require(stable.equals(host.attachments().savePersistent()), "rejected snapshot half-cleared detector");
+                    if (replace) {
+                        var coverless = saved.copy(); coverless.getCompound("gt6modern_machine").remove("covers");
+                        host.loadAdditional(coverless, level.registryAccess());
+                    } else {
+                        actor.setPos(Vec3.atCenterOf(pos).add(0, 0, 1));
+                        actor.setItemInHand(InteractionHand.MAIN_HAND, tool("crowbar"));
+                        var before = actor.getMainHandItem().copy(); click(actor, pos, Direction.EAST);
+                        assertWork(before, actor.getMainHandItem(), "crowbar", 10000);
+                    }
+                    require(host.attachments().attachment(AttachmentSide.EAST).isEmpty(), "loaded detector removal failed");
+                    require(host.locker().isEmpty() == inverted, "cover removal altered Locker inventory");
+                }
+            }).thenIdle(6).thenExecute(() -> {
+                for (var host : hosts) require(!level.getBlockState(host.getBlockPos().east(2)).getValue(RedstoneLampBlock.LIT),
+                    "restored detector removal failed to update consumer behind conductor");
+            });
+        }
+        sequence.thenSucceed();
+    }
+
 }

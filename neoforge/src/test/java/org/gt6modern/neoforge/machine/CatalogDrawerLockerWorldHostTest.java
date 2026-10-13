@@ -414,4 +414,41 @@ class CatalogDrawerLockerWorldHostTest {
         }
     }
 
+    @Test void restoredDetectorFacesExistBeforeLevelAndRejectedSnapshotsDoNotHalfCommit() throws Exception {
+        var mask = MachineBlockEntity.class.getDeclaredField("lockerRunningDetectorFaces");
+        mask.setAccessible(true);
+        for (String name : new String[]{"possible", "passively", "actively", "successfully"}) {
+            for (AttachmentSide side : AttachmentSide.values()) {
+                var source = newHost(LOCKER);
+                source.locker().setItem(0, new ItemStack(Items.DIAMOND_BOOTS));
+                source.attachments().install(side, Gt6Attachments.REGISTRY.require(
+                    org.gt6modern.core.attachment.AttachmentId.gt6Modern("cover_detector_running_" + name)).defaultAttachment());
+                source.attachments().refreshLockerRunningDetectors(true);
+                source.attachments().configureLockerRunningDetector(side, "cutter");
+                var saved = source.saveWithoutMetadata(REGISTRIES);
+                var loaded = newHost(LOCKER); loaded.loadAdditional(saved, REGISTRIES);
+                assertEquals(1 << side.ordinal(), mask.getInt(loaded));
+                var baseline = loaded.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine").copy();
+                for (int mode = 0; mode < 4; mode++) {
+                    var bad = saved.copy(); var machine = bad.getCompound("gt6modern_machine");
+                    switch (mode) {
+                        case 0 -> machine.putString("covers", "bad cover");
+                        case 1 -> machine.getCompound("covers").putInt("schema_version", 99);
+                        case 2 -> machine.putString("catalog_locker", "bad inventory");
+                        case 3 -> machine.getCompound("catalog_locker").putInt("schema_version", 99);
+                        default -> throw new AssertionError(mode);
+                    }
+                    loaded.loadAdditional(bad, REGISTRIES);
+                    assertEquals(baseline, loaded.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
+                    assertEquals(1 << side.ordinal(), mask.getInt(loaded));
+                }
+                var coverless = saved.copy(); coverless.getCompound("gt6modern_machine").remove("covers");
+                loaded.loadAdditional(coverless, REGISTRIES);
+                assertEquals(0, mask.getInt(loaded));
+                assertTrue(loaded.attachments().attachment(side).isEmpty());
+                assertTrue(loaded.locker().getItem(0).is(Items.DIAMOND_BOOTS));
+            }
+        }
+    }
+
 }

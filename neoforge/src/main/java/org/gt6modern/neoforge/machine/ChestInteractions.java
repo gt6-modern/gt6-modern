@@ -29,6 +29,7 @@ final class ChestInteractions {
         if (!(level.getBlockEntity(pos) instanceof MachineBlockEntity host) || !host.isMaterialChest()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        if (host.hasUnreadableChestSnapshot()) return ItemInteractionResult.FAIL;
         if (player.getItemInHand(hand) != held) return ItemInteractionResult.FAIL;
         String action = ToolItemStateAdapter.supportsAction(held, "wrench") ? "wrench"
             : ToolItemStateAdapter.supportsAction(held, "pincers") ? "pincers"

@@ -127,7 +127,26 @@ public final class B04ChestLockerLifecycleGameTests {
                 foreign.getCompound("gt6modern_machine").putString("machine_id", entry(chest(entry), entry.materialId().equals("gt6modern:lead") ? "gold" : "lead").id().toString());
                 foreign.getCompound("gt6modern_machine").remove(chest(entry) ? "catalog_chest" : "catalog_locker");
                 host.loadWithComponents(foreign, level.registryAccess());
-                require(own.equals(host.saveWithFullMetadata(level.registryAccess())), "foreign material envelope changed host");
+                require(ItemStack.matches(first, inventory(host).getItem(0))
+                    && ItemStack.matches(last, inventory(host).getItem(chest(entry) ? 53 : 3)), "foreign material envelope changed live inventory");
+                if (chest(entry)) {
+                    require(host.hasUnreadableChestSnapshot()
+                        && foreign.get("gt6modern_machine").equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                        "foreign Chest owner was not retained whole");
+                    require(stale.getStackInSlot(0).isEmpty() && stale.extractItem(0, 64, false).isEmpty(), "foreign Chest owner exposes old contents");
+                    require(!own.getCompound("gt6modern_machine").contains("covers"), "fresh Chest fixture unexpectedly has covers");
+                    var normalizedOwn = own.copy();
+                    normalizedOwn.getCompound("gt6modern_machine").put("covers",
+                        new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+                            org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {}).savePersistent());
+                    host.loadWithComponents(own, level.registryAccess());
+                    require(!host.hasUnreadableChestSnapshot() && normalizedOwn.equals(host.saveWithFullMetadata(level.registryAccess())),
+                        "supported Chest owner failed complete recovery before removal");
+                    for (var side : AttachmentSide.values()) require(!host.hasChestLegacyCover(side)
+                        && host.attachments().attachment(side).isEmpty(), "coverless recovery installed or retained a cover");
+                } else {
+                    require(own.equals(host.saveWithFullMetadata(level.registryAccess())), "foreign Locker envelope changed host");
+                }
                 var state = host.getBlockState(); level.destroyBlock(pos, true);
                 if (chest(entry)) require(host.chest().takeContentsForRemoval().isEmpty(), "Chest teardown replayed contents");
                 else require(host.locker().takeContentsForRemoval().isEmpty(), "Locker teardown replayed contents");
@@ -275,4 +294,131 @@ public final class B04ChestLockerLifecycleGameTests {
             }
         }).thenSucceed();
     }
+    @GameTest(template = TEMPLATE, timeoutTicks = 200, batch = "b04_chest_locker_lifecycle")
+    public static void opaquePaidChestSnapshotBlocksCachedAccessToolsAndDestructionUntilWholeRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            for (int mode = 0; mode < 6; mode++) {
+                clear(level, pos);
+                for (var dropped : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3))) dropped.discard();
+                var host = place(level, pos, entry(true, "lead"), Direction.NORTH);
+                host.chest().setItem(0, named(Items.COAL, 3, "prior owner"));
+                var prior = host.saveWithFullMetadata(level.registryAccess());
+                prior.getCompound("gt6modern_machine").put("covers", paidCovers());
+                host.loadAdditional(prior, level.registryAccess());
+                var cached = level.getCapability(Capabilities.ItemHandler.BLOCK, pos, Direction.NORTH);
+                require(cached != null && cached.getStackInSlot(0).getCount() == 3, "live cached fixture unavailable");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); click(actor, pos, Direction.NORTH);
+                var oldMenu = actor.containerMenu;
+                require(oldMenu != actor.inventoryMenu, "Chest menu did not open before rejection");
+                var supported = prior.copy();
+                var donor = new CatalogChestRuntime(() -> {}, player -> false);
+                donor.setItem(0, named(Items.DIAMOND, 7, "incoming paid owner"));
+                supported.getCompound("gt6modern_machine").put("catalog_chest", donor.save(level.registryAccess()));
+                var incoming = supported.copy(); var machine = incoming.getCompound("gt6modern_machine");
+                switch (mode) {
+                    case 0 -> machine.getCompound("covers").putInt("schema_version", 99);
+                    case 1 -> machine.getCompound("covers").getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putString("id", "missing:paid_cover");
+                    case 2 -> machine.putString("covers", "opaque paid covers");
+                    case 3 -> machine.getCompound("covers").putString("sides", "malformed list");
+                    case 4 -> machine.putString("catalog_chest", "opaque inventory");
+                    case 5 -> incoming.putString("gt6modern_machine", "opaque owner");
+                    default -> throw new AssertionError(mode);
+                }
+                var expected = incoming.get("gt6modern_machine").copy();
+                host.loadAdditional(incoming, level.registryAccess());
+                require(host.hasUnreadableChestSnapshot() && !oldMenu.stillValid(actor), "opaque Chest kept old menu authority");
+                actor.closeContainer();
+                require(cached.getStackInSlot(0).isEmpty() && cached.extractItem(0, 64, false).isEmpty(), "cached handler exposes old owner");
+                var offered = named(Items.EMERALD, 2, "blocked insert");
+                require(ItemStack.matches(offered, cached.insertItem(0, offered, false)), "opaque Chest accepts cached insertion");
+                require(!cached.isItemValid(0, offered) && !host.canOpenChest(actor), "opaque Chest access remains enabled");
+                for (String role : new String[]{"wrench", "pincers", "crowbar"}) {
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, tool(role)); var before = actor.getMainHandItem().copy();
+                    click(actor, pos, Direction.NORTH);
+                    require(ItemStack.matches(before, actor.getMainHandItem()), "opaque Chest charged " + role);
+                }
+                require(host.getBlockState().getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING) == Direction.NORTH,
+                    "opaque Chest rotated");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+                var beforeMining = host.getBlockState();
+                require(!beforeMining.canHarvestBlock(level, pos, actor), "opaque Chest remains harvestable");
+                // NeoForge's game-mode wrapper returns true even when removeBlock is denied.
+                // Observe the actual owner/state/data and drops after the real player call.
+                actor.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && level.getBlockState(pos).equals(beforeMining)
+                    && expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                    "opaque Chest mining changed block or paid owner");
+                require(level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "opaque Chest mining emitted drops");
+                for (var interaction : new Explosion.BlockInteraction[]{Explosion.BlockInteraction.DESTROY, Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    var center = Vec3.atCenterOf(pos); var shells = new ArrayList<ItemStack>();
+                    var explosion = new Explosion(level, null, center.x, center.y, center.z, 1, false, interaction);
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                    require(level.getBlockEntity(pos) == host && shells.isEmpty(), "opaque Chest pre-loot explosion lost owner");
+                    host.getBlockState().getBlock().onBlockExploded(host.getBlockState(), level, pos, explosion);
+                    require(level.getBlockEntity(pos) == host, "opaque Chest direct explosion lost owner");
+                }
+                require(!host.getBlockState().getBlock().canEntityDestroy(host.getBlockState(), level, pos, actor), "opaque Chest permits entity destruction");
+                require(host.getBlockState().getBlock().getFlammability(host.getBlockState(), level, pos, Direction.UP) == 0
+                    && host.getBlockState().getBlock().getFireSpreadSpeed(host.getBlockState(), level, pos, Direction.UP) == 0, "opaque Chest fire protection missing");
+                host.dropChestLegacyCovers(level, pos);
+                host.applyChestLockerExplosion(RandomSource.create(42), new EnderGarbageItemPool());
+                require(host.chest().getItem(0).is(Items.COAL) && host.chest().getItem(0).getCount() == 3, "opaque Chest consumed previous inventory");
+                host.loadAdditional(new CompoundTag(), level.registryAccess());
+                var saved = host.saveWithFullMetadata(level.registryAccess());
+                require(expected.equals(saved.get("gt6modern_machine")), "partial update or save altered rejected owner");
+                require(level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "opaque Chest emitted stale refunds");
+                var decoded = BlockEntity.loadStatic(pos, host.getBlockState(), saved, level.registryAccess());
+                require(decoded instanceof MachineBlockEntity, "opaque Chest failed native reload");
+                level.removeBlockEntity(pos); level.setBlockEntity(decoded); host = (MachineBlockEntity) decoded;
+                require(host.hasUnreadableChestSnapshot() && expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                    "native reload normalized opaque owner");
+                require(cached.extractItem(0, 64, false).isEmpty(), "replaced old owner cached handler became usable");
+                host.loadAdditional(supported, level.registryAccess());
+                require(!host.hasUnreadableChestSnapshot() && ItemStack.matches(donor.getItem(0), host.chest().getItem(0)), "complete recovery failed");
+                assertInactiveChestCovers(level, host);
+                require(actor.gameMode.destroyBlock(pos) && level.isEmptyBlock(pos), "repaired Chest remains unbreakable");
+                host.dropChestLegacyCovers(level, pos); host.dropChestLegacyCovers(level, pos);
+                var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3));
+                for (var cover : List.of(Gt6Items.SHUTTER_COVER.get(), Gt6Items.REDSTONE_EMITTER_COVER.get())) {
+                    require(drops.stream().filter(e -> e.getItem().is(cover)).mapToInt(e -> e.getItem().getCount()).sum() == 1,
+                        "recovery lost or duplicated paid cover");
+                }
+                require(drops.stream().filter(e -> ItemStack.isSameItemSameComponents(e.getItem(), donor.getItem(0)))
+                    .mapToInt(e -> e.getItem().getCount()).sum() == 7, "recovery lost or duplicated paid inventory");
+            }
+        } finally { close(actor); clear(level, pos); }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, batch = "b04_chest_locker_lifecycle")
+    public static void completeCoverlessChestRecoveryNeverReplaysPreviousPaidOwner(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        try {
+            for (int schema : new int[]{1, 2}) for (boolean genericShell : new boolean[]{false, true}) {
+                clear(level, pos);
+                for (var dropped : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3))) dropped.discard();
+                var host = loadOldCovers(level, pos, place(level, pos, entry(true, "lead"), Direction.NORTH));
+                host.chest().setItem(0, named(Items.DIAMOND, 7, "old paid owner"));
+                var saved = host.saveWithFullMetadata(level.registryAccess());
+                var broken = saved.copy(); broken.getCompound("gt6modern_machine").putString("covers", "unreadable");
+                host.loadAdditional(broken, level.registryAccess());
+                var replacement = saved.copy(); var machine = replacement.getCompound("gt6modern_machine");
+                machine.putInt("schema_version", schema); machine.remove("covers");
+                if (genericShell) machine.remove("catalog_chest");
+                else machine.put("catalog_chest", new CatalogChestRuntime(() -> {}, player -> false).save(level.registryAccess()));
+                host.loadAdditional(replacement, level.registryAccess());
+                require(!host.hasUnreadableChestSnapshot() && host.chest().isEmpty(), "complete empty recovery retained prior owner");
+                var reloaded = BlockEntity.loadStatic(pos, host.getBlockState(), host.saveWithFullMetadata(level.registryAccess()), level.registryAccess());
+                require(reloaded instanceof MachineBlockEntity, "empty recovery native reload failed");
+                level.removeBlockEntity(pos); level.setBlockEntity(reloaded); host = (MachineBlockEntity) reloaded;
+                level.destroyBlock(pos, true); host.dropChestLegacyCovers(level, pos);
+                var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3));
+                require(drops.size() == 1 && drops.getFirst().getItem().is(item(host.entry().id().toString()).getItem()),
+                    "coverless recovery replayed old paid covers or inventory");
+            }
+        } finally { clear(level, pos); }
+        helper.succeed();
+    }
+
 }

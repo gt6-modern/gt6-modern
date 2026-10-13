@@ -105,3 +105,131 @@ semantics are retained. No AGENTS/CLAIMS or unrelated-family changes are added.
 Only static reconstruction and exact Git verification were run for this
 publication. The historical executions above are not fresh executions on the
 new stacked head, and B04 remains open.
+
+
+## PR411 paid-cover and restored-detector review corrections (2026-10-13)
+
+Candidate is a narrow forward change from published `fbdf526207a93554e12a5bd0cfb60dead1410a35`
+(tree `900df418287e75c24d5fdf1e3c7d0eb4f5b04497`, Material parent `df8e0bbe`).
+The two review findings are [paid covers](https://github.com/gt6-modern/gt6-modern/pull/411#discussion_r4261755466)
+and [restored detector removal](https://github.com/gt6-modern/gt6-modern/pull/411#discussion_r4261755477).
+
+- Material Chest stages both the complete inventory and paid cover layout before committing
+  either. Rejected outer/inner/cover tags are copied as a whole incoming owner and resaved
+  unchanged. A missing root is a no-op. Opaque owners deny cached inventory access, existing
+  menus, tool payment/recovery, mining, pre-loot and direct explosions, fire and entity
+  destruction. Valid complete recovery replaces both components; a coverless snapshot
+  clears old refunds, and the supported old generic empty shell clears old contents.
+- Locker stages both components before replacement. Cover-face bookkeeping is populated
+  during restoration without a level; only actual server-side changes notify neighbours.
+  The previous face remains available for the first loaded crowbar removal and coverless
+  replacement, including the conductor's other neighbours.
+- Earlier Safe/Key/Bottle isolation code is retained. Chest explosion pool deposit still
+  occurs before slot removal; opaque Chest owners do not consume that inventory or guard.
+  No resources, new schemas, shared codec or generic framework are added.
+
+Regression additions use the existing two host unit-test classes and existing native
+Chest/Locker classes. Unit cases cover twelve malformed envelope/cover/inventory forms,
+caller-copy isolation, partial updates, save/reload/recovery and empty reset, plus all four
+running detectors on six faces and rejected atomic replacements. Native cases exercise
+cached capabilities and menus, unpaid tools, player/explosion destruction, physical
+BlockEntity decode/replacement, exact paid refunds and inventory once, empty reset, and
+four detector types in normal/inverted states with immediate crowbar or complete
+coverless removal behind a real stone conductor and redstone lamp.
+
+Validation at source preparation: `git diff --check` passed. No JVM, Gradle, datagen or
+server was launched for this candidate; fresh compile/unit/native validation and
+independent review remain pending. Every earlier execution in this report remains
+historical evidence for its exact stated source and is not a PASS for this correction.
+
+
+Review follow-up: the restored-detector native matrix explicitly includes both zero host
+ticks before removal and one stable host tick before removal. Each mode covers all four
+detector types, normal/inverted state and crowbar/complete-coverless replacement (32
+physical host cases). The eight sequential phases retain the 200-tick timeout for 72
+scheduled idle ticks. Both actual timing paths remain unexecuted pending the exclusive
+JVM slot; static review is not native runtime evidence.
+
+
+### First exact-head execution and fixture diagnosis (2026-10-13)
+
+At `aba3f026`/tree `dd4d39e5`, fresh focused tests passed 77/77 and root
+`test build --no-build-cache` passed 4,503 Java tests in 936 fresh XML reports
+(44 executed tasks, 12 up-to-date). The 28-case native run completed **25 PASS,
+3 FAIL**, with exact declaring paths, normal server exit 0 and unchanged source.
+Its failure logs, result and world remain retained; no all-native PASS is claimed.
+
+Three bounded test corrections follow the observed failures:
+
+1. The existing representative-removal test expected a rejected foreign Chest
+   envelope to resave the previous owner. Whole-incoming preservation now requires
+   retaining the foreign record while keeping prior live contents inaccessible.
+   The test checks both invariants, then explicitly restores the complete supported
+   owner before retaining every original once-only removal/drop assertion.
+2. Actual NeoForge 21.1.230 `ServerPlayerGameMode.destroyBlock` invokes `removeBlock`,
+   whose `onDestroyedByPlayer` result controls removal, but returns true from its
+   survival branch even when removal was denied. The new test's `!destroyBlock`
+   condition was therefore incorrect. It keeps the real player call and strictly
+   checks non-harvestability, identical block/entity, exact saved opaque owner and
+   zero drops instead of interpreting that wrapper boolean as removal.
+3. Actual `RedstoneLampBlock` defaults to `LIT=false`; `getStateForPlacement` and
+   `neighborChanged` calculate input. Direct placement of its default state after
+   a strong detector was already configured left no transition to light it. The
+   fixture now places stone and lamp before cutter/inversion changes, so real cover
+   notifications must light the consumer. The strict powered prerequisite, both
+   zero-/one-tick load paths and falling-edge checks remain unchanged.
+
+These changes are confined to the two existing native classes and this report;
+production code is unchanged. New-head static review and fresh affected execution
+remain pending. The prior 25/28 result is not rewritten or promoted to a pass.
+
+
+At `21b105a9`/tree `aff74831`, fresh affected tests passed 77/77. The second native
+run completed **27/28 PASS** with normal exit 0 and unchanged source. All three
+new regression methods, including 32 restored detector cases, and all four
+Material isolation/fire regressions passed. Representative removal alone stopped
+at its newly added complete-recovery equality assertion. Inspection established
+one expected normalization: the original fresh coverless Chest omits `covers`,
+whereas successful complete recovery stores the codec's explicit empty component.
+The correction first proves the original field is absent, adds only the standard
+empty component to an expected copy, retains whole-NBT equality, and additionally
+requires every public/private cover face to be empty. Production is unchanged;
+the 27/28 failure and world remain preserved. The corrected single native case,
+whole 28-case group and three-process restart remain pending on the next head.
+
+
+### Final corrected-source acceptance (2026-10-13)
+
+Final executed source is `679ca6a1259d317103787cdedbb02dc95bf73fd0`, tree
+`5581298dd37b3dbadb61d29172d318a277085630`. Production code is unchanged from
+`7eb45770`; subsequent source changes only corrected and strengthened native fixtures.
+All executions below finished before this documentation-only evidence update.
+
+- The corrected representative-removal case passed alone with exact official test
+  metadata and lime marker, normal exit 0 and unchanged source.
+- The complete selected **28/28 native methods passed** on that same head. This
+  includes all 21 original Chest/Locker targets, all three new regression methods,
+  and four inherited Material opaque/empty-reset/fire regressions. Acquisition
+  recorded its exact declaring class/method, 120 products and 124 actual crafts.
+  The detector method covers 32 host cases: four kinds, normal/inverted output,
+  crowbar/complete-coverless replacement and zero/one stable tick after reload.
+  Test assertions/timeouts remain enforced. Server exited normally with code 0;
+  source/head remained unchanged. This selected suite is not a full formal run.
+- Existing three-process Chest/Locker restart passed prepare, first restart with
+  once-only removal, and second restart with player stacks and no replay. The
+  saved run and previous-process chain matched across three distinct process IDs;
+  each server exited normally with code 0. This is dedicated-server evidence,
+  not independent TCP multiplayer or manual-client validation.
+- Final incremental `test build --no-build-cache` passed with 4,503 total Java
+  results: **2,109 NeoForge tests ran fresh** and **2,394 results remained from
+  up-to-date unaffected module tasks**. There were zero failures, errors or skips.
+  Do not call all 4,503 fresh on this head. The earlier all-fresh 4,503 run belongs
+  to `aba3f026`, and focused fresh 77/77 belongs to `aba3f026` and `21b105a9`.
+- `git diff --check` passed and the executed source remained clean. No datagen,
+  unrelated full-world formal suite or claim of complete B04 delivery was added.
+
+Retained evidence directories are `focused-r1`, `focused-r2`, `fullbuild-r1`,
+`fullbuild-r2`, `native-r1`, `native-r2`, `native-single-r3`, `native-r3` and
+`restart-r1` in the correction checkpoint. Both failed native attempts retain their
+original logs, reports and worlds (25/28 at `aba3f026`, 27/28 at `21b105a9`).
+The successful final run does not erase those failures or convert earlier results.

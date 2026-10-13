@@ -520,4 +520,87 @@ class CatalogChestWorldHostTest {
         assertTrue(second.chest().getItem(0).is(Items.COAL));
     }
 
+    @Test void rejectedPaidChestSnapshotStaysWholeAndInertUntilCompleteRecovery() {
+        for (int mode = 0; mode < 12; mode++) {
+            var host = newHost("gt6modern:machine/storage_item/0177");
+            host.chest().setItem(0, new ItemStack(Items.COAL, 3));
+            var old = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+            old.install(AttachmentSide.NORTH, filter("minecraft:diamond"));
+            CompoundTag good = host.saveWithoutMetadata(REGISTRIES);
+            good.getCompound("gt6modern_machine").put("covers", old.savePersistent());
+            host.loadAdditional(good, REGISTRIES);
+            var donor = newHost("gt6modern:machine/storage_item/0177");
+            donor.chest().setItem(0, new ItemStack(Items.DIAMOND, 7));
+            CompoundTag incoming = donor.saveWithoutMetadata(REGISTRIES);
+            incoming.getCompound("gt6modern_machine").put("covers", old.savePersistent());
+            CompoundTag supported = incoming.copy();
+            CompoundTag machine = incoming.getCompound("gt6modern_machine");
+            CompoundTag covers = machine.getCompound("covers");
+            switch (mode) {
+                case 0 -> covers.putInt("schema_version", 99);
+                case 1 -> covers.getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putString("id", "missing:paid_cover");
+                case 2 -> machine.putString("covers", "opaque paid record");
+                case 3 -> covers.putString("sides", "not a list");
+                case 4 -> { var malformed = new net.minecraft.nbt.ListTag(); malformed.add(net.minecraft.nbt.StringTag.valueOf("paid")); covers.put("sides", malformed); }
+                case 5 -> covers.putString("host_state", "opaque state");
+                case 6 -> machine.putString("catalog_chest", "opaque inventory");
+                case 7 -> machine.putInt("schema_version", 99);
+                case 8 -> machine.putString("machine_id", "missing:chest");
+                case 9 -> incoming.putString("gt6modern_machine", "opaque whole owner");
+                case 10 -> covers.getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putInt("state", 1);
+                case 11 -> { var malformed = new net.minecraft.nbt.ListTag(); malformed.add(net.minecraft.nbt.StringTag.valueOf("paid")); machine.put("covers", malformed); }
+                default -> throw new AssertionError(mode);
+            }
+            var expected = incoming.get("gt6modern_machine").copy();
+            host.loadAdditional(incoming, REGISTRIES);
+            assertTrue(host.hasUnreadableChestSnapshot(), "mode " + mode);
+            assertEquals(3, host.chest().getItem(0).getCount());
+            assertTrue(host.chest().getItem(0).is(Items.COAL));
+            assertFalse(host.hasChestLegacyCover(AttachmentSide.NORTH));
+            assertTrue(host.removeChestLegacyCover(AttachmentSide.NORTH).isEmpty());
+            var pool = new EnderGarbageItemPool();
+            host.applyChestLockerExplosion(net.minecraft.util.RandomSource.create(42), pool);
+            assertEquals(3, host.chest().getItem(0).getCount());
+            // A metadata/client-style partial update must not reinterpret the opaque owner.
+            host.loadAdditional(new CompoundTag(), REGISTRIES);
+            assertEquals(expected, host.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
+            incoming.putString("gt6modern_machine", "caller mutation");
+            assertEquals(expected, host.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
+            var reloaded = newHost("gt6modern:machine/storage_item/0177");
+            reloaded.loadAdditional(host.saveWithoutMetadata(REGISTRIES), REGISTRIES);
+            assertTrue(reloaded.hasUnreadableChestSnapshot());
+            assertTrue(reloaded.chest().isEmpty());
+            assertEquals(expected, reloaded.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
+            host.loadAdditional(supported, REGISTRIES);
+            assertFalse(host.hasUnreadableChestSnapshot());
+            assertTrue(host.chest().getItem(0).is(Items.DIAMOND));
+            assertEquals(7, host.chest().getItem(0).getCount());
+            assertEquals(filter("minecraft:diamond"), host.removeChestLegacyCover(AttachmentSide.NORTH).orElseThrow());
+            assertTrue(host.removeChestLegacyCover(AttachmentSide.NORTH).isEmpty());
+        }
+    }
+
+    @Test void supportedCoverlessChestSnapshotResetsOldRecoveryAndGenericShellIsEmpty() {
+        for (int schema : new int[]{1, 2}) for (boolean genericShell : new boolean[]{false, true}) {
+            var host = newHost("gt6modern:machine/storage_item/0177");
+            host.chest().setItem(0, new ItemStack(Items.DIAMOND, 7));
+            var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+            covers.install(AttachmentSide.NORTH, filter("minecraft:diamond"));
+            var saved = host.saveWithoutMetadata(REGISTRIES);
+            saved.getCompound("gt6modern_machine").put("covers", covers.savePersistent());
+            host.loadAdditional(saved, REGISTRIES);
+            var broken = saved.copy(); broken.getCompound("gt6modern_machine").putString("covers", "opaque");
+            host.loadAdditional(broken, REGISTRIES);
+            var replacement = newHost("gt6modern:machine/storage_item/0177").saveWithoutMetadata(REGISTRIES);
+            replacement.getCompound("gt6modern_machine").putInt("schema_version", schema);
+            if (genericShell) replacement.getCompound("gt6modern_machine").remove("catalog_chest");
+            host.loadAdditional(replacement, REGISTRIES);
+            assertFalse(host.hasUnreadableChestSnapshot());
+            assertTrue(host.chest().isEmpty());
+            assertFalse(host.hasChestLegacyCover(AttachmentSide.NORTH));
+            host.loadAdditional(host.saveWithoutMetadata(REGISTRIES), REGISTRIES);
+            assertTrue(host.removeChestLegacyCover(AttachmentSide.NORTH).isEmpty());
+        }
+    }
+
 }

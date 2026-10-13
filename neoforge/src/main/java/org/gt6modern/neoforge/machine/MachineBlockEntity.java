@@ -82,6 +82,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final org.gt6modern.core.machine.MaterialChestLockerVariant chestLockerVariant;
     private final MaterialChestOpeners chestOpeners;
     private SideAttachmentComponent chestLegacyCovers;
+    /** Whole rejected Chest snapshot, preserved without exposing stale inventory or paid covers. */
+    private Tag chestUnreadableEnvelope;
     private boolean chestLockerExplosionApplied;
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
@@ -191,7 +193,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (massStorage != null) {
             massStorage.adjacentInventoryChanged(Direction.DOWN);
         }
-        if (level == null || level.isClientSide) return;
+        if (level == null || level.isClientSide) {
+            // Disk restoration runs before setLevel; retain the first removal edge too.
+            lockerRunningDetectorFaces = currentLockerRunningDetectorFaces();
+            return;
+        }
         if (!suppressMachineControl) {
             refreshMachineControl();
         }
@@ -202,8 +208,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         notifyLockerRunningDetectorNeighbours(state);
     }
 
-    private void notifyLockerRunningDetectorNeighbours(BlockState state) {
-        if (!isMaterialLocker()) return;
+    private int currentLockerRunningDetectorFaces() {
+        if (!isMaterialLocker()) return 0;
         int currentFaces = 0;
         for (AttachmentSide side : AttachmentSide.values()) {
             var installed = attachments.attachment(side).orElse(null);
@@ -213,6 +219,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 currentFaces |= 1 << side.ordinal();
             }
         }
+        return currentFaces;
+    }
+
+    private void notifyLockerRunningDetectorNeighbours(BlockState state) {
+        if (!isMaterialLocker()) return;
+        int currentFaces = currentLockerRunningDetectorFaces();
         int changedFaces = currentFaces | lockerRunningDetectorFaces;
         lockerRunningDetectorFaces = currentFaces;
         for (AttachmentSide side : AttachmentSide.values()) {
@@ -630,13 +642,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public static void clientTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity host) {
         if (host.chestOpeners != null) host.chestOpeners.clientTick();
     }
+    boolean hasUnreadableChestSnapshot() { return chestUnreadableEnvelope != null; }
     boolean hasChestLegacyCover(AttachmentSide side) {
-        return chestLegacyCovers != null && chestLegacyCovers.attachment(side).isPresent();
+        return !hasUnreadableChestSnapshot() && chestLegacyCovers != null && chestLegacyCovers.attachment(side).isPresent();
     }
     java.util.Optional<org.gt6modern.core.attachment.SideAttachment> removeChestLegacyCover(AttachmentSide side) {
-        return chestLegacyCovers == null ? java.util.Optional.empty() : chestLegacyCovers.remove(side);
+        return hasUnreadableChestSnapshot() || chestLegacyCovers == null
+            ? java.util.Optional.empty() : chestLegacyCovers.remove(side);
     }
     void dropChestLegacyCovers(Level level, BlockPos pos) {
+        if (hasUnreadableChestSnapshot()) return;
         if (chestLegacyCovers != null) {
             org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, chestLegacyCovers);
             chestLegacyCovers = null;
@@ -651,7 +666,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     // Minimal no-world seam for deterministic source-contract unit tests.
     void applyChestLockerExplosion(net.minecraft.util.RandomSource random, EnderGarbageItemPool pool) {
-        if (chestLockerVariant == null || chestLockerExplosionApplied) return;
+        if (chestLockerVariant == null || chestLockerExplosionApplied || hasUnreadableChestSnapshot()) return;
         chestLockerExplosionApplied = true;
         net.minecraft.world.Container inventory = isMaterialChest() ? chest : locker;
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
@@ -909,7 +924,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public boolean chestStillValid(Player player) {
-        if (chest == null || level == null || player == null) return false;
+        if (chest == null || hasUnreadableChestSnapshot() || level == null || player == null) return false;
         if (level.isClientSide || isRemoved() || chunkUnloaded) return false;
         if (!storageAutomationAllowed()) return false;
         if (player.level() != getLevel()) return false;
@@ -965,7 +980,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean chestAutomationAllowed() {
-        if (chest == null || isRemoved() || chunkUnloaded) return false;
+        if (chest == null || hasUnreadableChestSnapshot() || isRemoved() || chunkUnloaded) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
         var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
         return chunk != null && chunk.getBlockEntities().get(getBlockPos()) == this;
@@ -2373,6 +2388,39 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** Chest/Locker snapshots decode paid covers before committing either component. */
+    private SideAttachmentComponent stageChestLockerCovers(Tag payload) {
+        var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+        if (payload == null) return staged;
+        if (payload instanceof CompoundTag compound) {
+            // The shared codec's getList fallback would otherwise silently turn a wrong
+            // element type into an empty layout; optional host_state must not lose its type.
+            if (!(compound.get("sides") instanceof net.minecraft.nbt.ListTag sides)
+                    || !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND
+                    || compound.contains("host_state") && !compound.contains("host_state", Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException("Malformed Chest/Locker cover layout");
+            }
+            staged.loadPersistent(compound);
+        } else if (payload instanceof net.minecraft.nbt.ListTag legacy) {
+            if (!legacy.isEmpty() && legacy.getElementType() != Tag.TAG_COMPOUND) {
+                throw new IllegalArgumentException("Malformed Chest/Locker legacy cover list");
+            }
+            for (int index = 0; index < legacy.size(); index++) {
+                CompoundTag cover = legacy.getCompound(index);
+                if (!cover.contains("side", Tag.TAG_STRING) || !cover.contains("id", Tag.TAG_STRING)) {
+                    throw new IllegalArgumentException("Malformed Chest/Locker legacy cover identity");
+                }
+                var side = AttachmentSide.parse(cover.getString("side"));
+                var id = org.gt6modern.core.attachment.AttachmentId.parse(cover.getString("id"));
+                staged.install(side, Gt6Attachments.REGISTRY.require(id).defaultAttachment());
+            }
+        } else {
+            throw new IllegalArgumentException("Unsupported Chest/Locker cover tag type");
+        }
+        return staged;
+    }
+
+
     /** Historical Oak/Lead snapshots stage paid covers without applying cover policies. */
     private SideAttachmentComponent stageBottleCrateLegacyCovers(Tag payload) {
         var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
@@ -2594,6 +2642,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (chestUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, chestUnreadableEnvelope.copy());
+            return;
+        }
         if (bottleCrateUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, bottleCrateUnreadableEnvelope.copy());
             return;
@@ -2736,10 +2788,68 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         bottleCrateUnreadableEnvelope = null;
     }
 
+    /** Material Chest restores the full owner or keeps the incoming snapshot opaque. */
+    private void loadMaterialChestSnapshot(Tag incoming, HolderLookup.Provider registries) {
+        SideAttachmentComponent stagedCovers;
+        var stagedMain = new CatalogChestRuntime(() -> { }, player -> false);
+        try {
+            if (!(incoming instanceof CompoundTag machine)
+                    || !machine.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !machine.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !machine.contains(SCHEMA, Tag.TAG_INT)
+                    || machine.getInt(SCHEMA) != 1 && machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION) {
+                throw new IllegalArgumentException("Unsupported material Chest envelope");
+            }
+            stagedCovers = stageChestLockerCovers(machine.get("covers"));
+            Tag main = machine.get("catalog_chest");
+            if (main != null) {
+                if (!(main instanceof CompoundTag compound)) {
+                    throw new IllegalArgumentException("Malformed Chest inventory");
+                }
+                stagedMain.load(compound, registries);
+            }
+        } catch (Exception exception) {
+            chestUnreadableEnvelope = incoming.copy();
+            LOGGER.warn("Preserving unreadable Chest snapshot for {} at {}: {}; access and removal blocked.",
+                entry.id(), getBlockPos(), exception.getMessage());
+            return;
+        }
+        // An identified old empty shell has no inventory. A coverless full snapshot is
+        // genuinely empty recovery, rather than permission to retain the previous covers.
+        chest.load(stagedMain.save(registries), registries);
+        commitStagedCovers(stagedCovers);
+        chestUnreadableEnvelope = null;
+    }
+
+    /** A rejected Locker update cannot replace just inventory or just the detector faces. */
+    private void loadMaterialLockerSnapshot(CompoundTag machine, HolderLookup.Provider registries) {
+        SideAttachmentComponent stagedCovers;
+        var stagedMain = new CatalogLockerRuntime(() -> { }, player -> false, () -> false);
+        try {
+            stagedCovers = stageChestLockerCovers(machine.get("covers"));
+            Tag main = machine.get("catalog_locker");
+            if (main != null) {
+                if (!(main instanceof CompoundTag compound)) {
+                    throw new IllegalArgumentException("Malformed Locker inventory");
+                }
+                stagedMain.load(compound, registries);
+            }
+        } catch (Exception exception) {
+            LOGGER.warn("Ignoring invalid complete Locker snapshot for {}: {}", entry.id(), exception.getMessage());
+            return;
+        }
+        locker.load(stagedMain.save(registries), registries);
+        commitStagedCovers(stagedCovers);
+    }
+
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (isMaterialChest() && rawMachine != null) {
+            loadMaterialChestSnapshot(rawMachine, registries);
+            return;
+        }
         if (isHistoricalCoveredBottleCrate() && rawMachine != null) {
             loadHistoricalBottleCrateSnapshot(rawMachine, registries);
             return;
@@ -2920,6 +3030,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
 
         if (locker != null) {
+            if (isMaterialLocker()) {
+                loadMaterialLockerSnapshot(machine, registries);
+                return;
+            }
             if (!machine.contains("catalog_locker")) {
                 readCovers(machine);
                 return;
