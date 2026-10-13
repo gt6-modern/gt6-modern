@@ -5720,3 +5720,22 @@ Exact1020 interaction suppresses generic world-drain pseudo actions and free con
 Three CC0 source PNGs are original16x16 opaque RGBA; Drain front SHA256 ea558072582225073d8199f12fa0e4a0b62c9da87f50108207431689b3667393, back3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9, sides0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689. Preserve original120 asset entries and hashes, add sorted three for exact123 and both count assertions. Use existing thin-panel transforms; no new geometry path required.
 
 Author tests for exact phase/stop/resume, rain/exposure, all known source identities, source versus flowing/waterlogged, full/partial/short acceptance, original-channel credit rollback and components, owner replacement/unload/no-force, exact entity callbacks, actual hit/paid interactions, packet/lifecycle and three-process original-world restart. Source-only tests are NOT_RUN until the sole JVM is explicitly handed off; do not inherit other stage PASS results. Stop and report any additional path/API needed before expanding scope. Root remains sole main CLAIMS writer; no merge authorization added.
+
+
+### PressureValve official language generation and conditional serial handoff (2026-10-14 00:53 UTC+8)
+
+Reviewed source-only PressureValve9b43d507 is frozen and recoverably archived; no JVM result is claimed yet. Vent's final actual production/evidence parent must be delivered and normally merged first, preserving Retriever final ledgers and Vent's later fixture/policy changes. Vent retains the sole JVM until its final build, durable archive verification and explicit release. Only after that release and the real legacy checkout handoff may PressureValve take the serial JVM. Drain remains a separate source-only candidate and may not run Java/Gradle concurrently.
+
+Reserve these six official generated paths for the five real PressureValve message keys (four tooltips plus unsupported-host message), expected canonical15999 to16004:
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+
+Run two separate official generation invocations and compare all51677 resource hashes. Keep exact generated accounting and reviewed payloadDigest; no hand-edited generated files, recipes/tags/models/catalog identity/material counts or provider registration. Stop and report any unexpected output before retaining it. Source PNGs and exact120 asset lock stay within prior scope.
+
+Before validation, reconcile parent integration normally: retain Vent's exact ALLOW_ALL test and latest unrelated generic-fixture replacement; add PressureValve's separately reviewed exact2000 assertions without deleting parent cases. Test source freeze must include full actual parent, not an old provisional tree. Preserve genuine future-mask/partial opaque snapshots, owned transaction session behavior, actual hit geometry and loaded-only dispatch; no general compatibility or thermal damage-type parity claims beyond the report.
+
+Compile/focused/full tests, actual native/lifecycle, three independent original-world ABC processes, and default formal gates must report real terminal outcomes on precise heads. Keep failed worlds/logs/XML and fresh versus reused distinctions. Existing Vent/other-stage results do not count as PressureValve validation. No independent TCP or natural acquisition is implied. Final evidence ledgers will be reserved separately; root remains sole main CLAIMS writer. This handoff adds no merge authorization.
