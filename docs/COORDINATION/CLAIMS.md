@@ -5256,3 +5256,27 @@ Historical/source review confirms the same save-loss path when Key's MACHINE_DAT
 ### Key live-cover atomic validation and raw preservation (2026-10-13 15:33 UTC+8)
 
 PR409 review r4255842289 confirms that Key's supported envelope commits runtime/pending before the shared readCovers logs and ignores malformed present live covers, losing paid records on fresh saves or retaining stale records on reused instances. Within the existing MachineBlockEntity.java Key-only hunk, stage and fully validate live covers before any runtime, pending or live-cover commit. Present decode failure preserves the complete incoming raw envelope through the existing quarantine and returns without applying partial state or ticking/refunding it. Do not change other families' readCovers or shared codec. Validate outer schemas1/2 against absent/valid identity-list/valid versioned compound/valid empty list, malformed tag or list elements/fields, missing registry identities, invalid/duplicate sides and invalid schema/configuration/host-state fields, on fresh and reused instances. In particular, reject a present sides list with non-compound elements and a wrong-typed present host_state rather than allowing NBT default-empty reads to discard data. Preserve genuinely optional absent fields according to the existing supported format; malformed-present is not absence. Valid absent live covers clears old live state, valid payload applies only after complete staging. Extend only the already claimed MachineBlockEntityTest.java and B04KeyLockedSafeGameTests.java for raw resave equality, no old/new mixed refunds, permissions/pre-loot isolation and explicit valid repair. This is one bounded Key decoder, not a new generic migration framework. Prepare small source/test commit without JVM; preserve current Conveyor formal freeze, then run affected source-bound Key gates before republishing.
+
+
+### B04 Robot Arm independent source preparation (2026-10-13 16:32 UTC+8)
+
+GPTdot retains the existing B04 ownership; this is a bounded parallel subtask, not a new package claim. Reserve only the following 16 new paths for isolated source preparation based on the validated Conveyor candidate, with final integration after the Pump parent is stable. No edits to shared registration, tick/signal/interaction paths, existing translation/provenance/coordination documents, B01 circuit providers or generated outputs in this stage. No JVM, Gradle, datagen or runtime/event subscriber activation; Conveyor remains sole heavy validation owner until an explicit handoff to Pump. New recipe provider is unregistered. Report NOT_RUN and unconnected status accurately.
+
+Pinned legacy 3703e40308c8c030763fd6297dea8b210d2a77b1 defines only Robot Arm 12080–12089, global intervals 512 through1, at most one successful slot pair and64 items, no energy fee. Preserve signed source/target raw-slot selection, independent direction, pipe inward restrictions, exact tool work and any-face permission semantics at the designated slot endpoint; do not treat sided index as raw slot or reuse Conveyor real-face assertions unchanged. CR.DEF_REV excludes MIR, so asymmetric CCC/MSM/PES recipe must reject its mirror. Motor12000–12009 and piston12060–12069 identities already exist; no new identities. Circuit0–5 bindings are missing, circuit6 has30306, existing7/8 are empty,9 missing, and native high-tier providers/manufacturing remain unresolved. Keep source higher-tier-to-lower-tier acceptance; do not fake provider availability or alter B01 in this window. Asset copies require byte-exact pinned origin/license records in the new dedicated report. Shared host/runtime adapter scope and necessary low-tier circuit binding coordination require a later explicit exact-path integration entry.
+
+- `core/src/main/java/org/gt6modern/core/attachment/RobotArmCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/RobotArmCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/robot-arm-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/RobotArmCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/RobotArmCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/attachment/robot-arm-recipes-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/RobotArmCoverTexture.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/RobotArmCoverTextureTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/client/RobotArmCoverTextureResourceContractTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/attachment/robot-arm-circuit-providers-source.tsv`
+- `docs/reports/B04-ROBOT-ARM-COVER-PREPARATION-2026-10-13.md`
+- `docs/reports/B04-ROBOT-ARM-COVER-ASSET-SOURCES-2026-10-13.md`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/in.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/out.png`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/in.png.mcmeta`
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/out.png.mcmeta`
