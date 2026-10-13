@@ -5484,3 +5484,32 @@ Robot final e6005aa0 has completed execution, full durable archive verification 
 - `migration/generated/reviewed-content-manifest.json`
 
 Expected total resources remain51677; no recipes/tags/models/catalog identity/translationKeyCount/material/form/recipe count changes. Stop and report any additional path/count delta before keeping it, and rerun official generation independently for full hash stability. Keep Retriever recipe provider unregistered and circuit3/piston manufacture/acquisition OPEN. No independent TCP or client visual acceptance claim; source-only tests become PASS only upon actual execution. Existing dedicated runtime report and two-resource provenance window remain authorized; broader final stage-ledger appendices require a later reservation.
+
+
+### B04 fluid-cover independent source preparation (2026-10-13 21:32 UTC+8)
+
+Within existing B04 ownership, prepare Vent1022, PressureValve2000 and Drain1020 in separate sparse source-only branches while Retriever holds the sole JVM. Reserve only these21 new files (seven per family). No integration/shared source edits, JVM/Gradle/datagen, provider registration, generated files, world mutation, fake fluid/provider/tag, or extra package claim. Read pinned legacy3703e403 directly, use modern fixed source parent, label every authored test NOT_RUN. Profile/recipe contracts are preparatory and do not constitute runtime, environment collection, acquisition or natural manufacturing completion.
+
+Source constraints: Vent global signed%360==30+60*side, stopped gate,256000mB environment air and covered-face then ANY first-positive acceptance; actual air/netherair/enderair exist, custom dimensions remain explicit limits. PressureValve only single-tank fluid pipes, rejects adjacent fluid pipes, post-tick host-local age>2, full-only tank transfer and conditional gas exhaust (never fallback when an existing tank refuses); preserve actual fluid temperature/frost/heat protection semantics as future consumer requirements. Drain has independent rain/world-fluid/block-update/XP/entity/biome branches and full-accept-before-destructive-commit; do not present a rain/water subset or generic action as complete. The three covers inherit host tool forwarding rather than inventing screwdriver mode or soft-hammer setting; crowbar10000 is distinct from crafting wrench800/screwdriver400. Exact legacy recipes: Drain RRR/RwR/RRR eight ANY.Iron sticks plus wrench; Vent RRR/RXR/RRR eight ANY.Iron sticks plus ANY.Iron rotor; Valve TCT/wPd two Brass screws, Brass curved plate and Brass plate plus wrench/screwdriver. ANY.Iron is the source iron/steel family, not only elemental iron or all metals; CR.DEF_REV is not mirror. Preserve real tool remainders. If an ingredient/tag/interface is absent, leave provider unregistered and report rather than expand scope. Natural part manufacturing and external worlds remain OPEN. Do not add textures before source hashes/license and separate exact resource window are confirmed.
+
+- `core/src/main/java/org/gt6modern/core/attachment/VentCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/VentCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/vent-cover-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/VentCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/VentCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/vent-cover-recipe-source.tsv`
+- `docs/reports/B04-VENT-COVER-SOURCE-PREP-2026-10-13.md`
+- `core/src/main/java/org/gt6modern/core/attachment/PressureValveCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/PressureValveCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/pressure-valve-cover-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/PressureValveCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/PressureValveCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/pressure-valve-cover-recipe-source.tsv`
+- `docs/reports/B04-PRESSURE-VALVE-COVER-SOURCE-PREP-2026-10-13.md`
+- `core/src/main/java/org/gt6modern/core/attachment/DrainCoverProfile.java`
+- `core/src/test/java/org/gt6modern/core/attachment/DrainCoverProfileTest.java`
+- `core/src/test/resources/org/gt6modern/core/attachment/drain-cover-source.tsv`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProvider.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/data/DrainCoverCraftingRecipeProviderTest.java`
+- `neoforge/src/test/resources/org/gt6modern/neoforge/data/drain-cover-recipe-source.tsv`
+- `docs/reports/B04-DRAIN-COVER-SOURCE-PREP-2026-10-13.md`
