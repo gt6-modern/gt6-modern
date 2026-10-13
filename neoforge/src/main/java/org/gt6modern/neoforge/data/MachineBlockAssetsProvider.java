@@ -70,7 +70,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
                     ? facingMachineStateBlockstateJson(id)
                     : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP || (s9 != null && s9.facing())
-                        ? horizontalFacingBlockstateJson(id) : blockstateJson(id),
+                        ? (isHorizontalMachineBlock(id)
+                            ? horizontalFacingBlockstateJson(id) : facingBlockstateJson(id))
+                        : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
             ));
@@ -311,6 +313,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * {@code BlockStateProperties.FACING} (battery boxes, crystal chargers, packet
      * converters, the long-distance fluid pipeline) keep {@link #facingBlockstateJson}.
      */
+    /**
+     * Whether this row is hosted by the generic {@code MachineBlock}. Its state definition uses
+     * {@code HorizontalDirectionalBlock.FACING}, so its blockstate must emit only the four
+     * horizontal variants. Every other catalog block that reaches the facing branch is a
+     * dedicated class carrying the six-direction {@code BlockStateProperties.FACING} (the
+     * battery boxes, chargers, packet converters and both long-distance pipelines), and keeps
+     * the six-direction form.
+     */
+    static boolean isHorizontalMachineBlock(ResourceLocation id) {
+        java.util.function.Supplier<net.minecraft.world.level.block.Block> supplier =
+            Gt6Blocks.machineBlocks().get(id);
+        return supplier != null
+            && supplier.get() instanceof org.gt6modern.neoforge.machine.MachineBlock;
+    }
     static JsonObject horizontalFacingBlockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
         JsonObject variants = new JsonObject();
