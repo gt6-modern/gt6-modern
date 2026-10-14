@@ -248,6 +248,93 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * The quantum energizer lasers 10121-10125 (MultiTileEntityQuantumEnergizerLaser) declare
+     * the S4 front/back/side set with an overlay_active layer under
+     * machines/quantumenergizer/quantum_laser. They previously fell through to the placeholder.
+     * Their rows are hosted by the generic MachineBlock, so unlike the converter-hosted lasers
+     * the active model really is reachable through the idle/active blockstate variants.
+     */
+    @Test
+    void quantumEnergizerLaserIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10121; tail <= 10125; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("quantumenergizer/quantum_laser", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/quantumenergizer/quantum_laser/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
+
+    /**
+     * The crystal chargers 10130-10149 (MultiTileEntityCrystalCharger / ...Large) and the ZPM
+     * dechargers 11170/11171 declare their S4 icon sets under machines/energystorages. The
+     * chargers name only front/side (hasBack=false), the dechargers name all three; the legacy
+     * overlay_blinking layer is not ported because D145 exposes exactly two states.
+     */
+    @Test
+    void crystalChargerAndZpmRowsResolveToTheirOwnCustomIconFamilies() {
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(101301015, "energystorages/crystal_laser");
+        for (int i = 10131; i <= 10139; i++) expected.put(i, "energystorages/crystal_laser");
+        expected.put(101401016, "energystorages/crystal_laser_large");
+        for (int i = 10141; i <= 10149; i++) expected.put(i, "energystorages/crystal_laser_large");
+        expected.put(11170, "energystorages/zpm_quantum");
+        expected.put(11171, "energystorages/zpm_electricity");
+        assertEquals(22, expected.size(), "twenty chargers plus two dechargers");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/crystal_charger/" + entry.getKey());
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + entry.getKey());
+            assertEquals(entry.getValue(), family.dir(), "family dir for " + entry.getKey());
+            assertEquals("colored", family.baseActive(), "base layer for " + entry.getKey());
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + entry.getKey());
+        }
+        // Only the chargers lack a back face; the dechargers name all three.
+        assertEquals(false, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/crystal_charger/10131")).hasBack());
+        assertEquals(true, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/crystal_charger/11170")).hasBack());
+
+        // Every referenced texture must be packaged.
+        for (String dir : new String[] {"crystal_laser", "crystal_laser_large",
+            "zpm_electricity", "zpm_quantum"}) {
+            boolean back = dir.startsWith("zpm");
+            for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+                for (String face : new String[] {"front", "side", "back"}) {
+                    if (face.equals("back") && !back) continue;
+                    String path = "/assets/gt6modern/textures/block/machine/energystorages/"
+                        + dir + "/" + layer + "/" + face + ".png";
+                    try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                        assertTrue(stream != null, "missing imported texture: " + path);
+                    } catch (java.io.IOException exception) {
+                        throw new AssertionError(path, exception);
+                    }
+                }
+            }
+        }
+    }
+
+    /**
      * The 21 redstone sensors (31000-31023) each declare their own
      * machines/redstone/sensors/<name> set with colored/overlay front/back/side and no active
      * layer. They all share the stainless-steel material, so their icons carry the difference.

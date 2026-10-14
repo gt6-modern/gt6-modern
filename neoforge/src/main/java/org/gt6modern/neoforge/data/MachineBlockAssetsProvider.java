@@ -538,6 +538,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * layer while running, carried by the S4Family.baseActive field.
      * The redstone sensors (21 rows, 31000-31023) each name their own
      * machines/redstone/sensors/<name> colored/overlay set in batch 6.
+     * layer while running, carried by the S4Family.baseActive field;
+     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5.
+     * crystal_laser / crystal_laser_large 10130-10149 (MultiTileEntityCrystalCharger, 20 rows)
+     * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -593,6 +597,22 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("electrometer", new S4Family("redstone/sensors/electrometer", "colored", "overlay", true)),
         Map.entry("tachometer", new S4Family("redstone/sensors/tachometer", "colored", "overlay", true)),
         Map.entry("laserometer", new S4Family("redstone/sensors/laserometer", "colored", "overlay", true)),
+        // Crystal chargers (MultiTileEntityCrystalCharger / ...Large) and the ZPM dechargers.
+        // The chargers name only front/side (hasBack=false, so back reuses side); the ZPM
+        // dechargers name all three. Legacy overlay_blinking is not ported - D145 exposes
+        // exactly two presentation states.
+        Map.entry("crystal_laser",
+            new S4Family("energystorages/crystal_laser", "colored", "overlay_active", false)),
+        Map.entry("crystal_laser_large",
+            new S4Family("energystorages/crystal_laser_large", "colored", "overlay_active", false)),
+        Map.entry("zpm_electricity",
+            new S4Family("energystorages/zpm_electricity", "colored", "overlay_active", true)),
+        Map.entry("zpm_quantum",
+            new S4Family("energystorages/zpm_quantum", "colored", "overlay_active", true)),
+        // MultiTileEntityQuantumEnergizerLaser (10121-10125) declares the same colored/
+        // overlay/overlay_active front/back/side set, under machines/quantumenergizer/quantum_laser.
+        Map.entry("quantum_energizer_laser",
+            new S4Family("quantumenergizer/quantum_laser", "colored", "overlay_active", true)),
         Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
         Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
         // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
@@ -1823,6 +1843,24 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(31016, "tpsmeter"), Map.entry(31017, "playercounter"), Map.entry(31018, "progressmeter"),
         Map.entry(31019, "tachometer"), Map.entry(31020, "geigercounter"), Map.entry(31021, "laserometer"),
         Map.entry(31022, "kilobucketometer"), Map.entry(31023, "kilogibblometer"),
+        // Crystal chargers: tier 0 uses the composite ids and tiers 1-9 the plain ones.
+        Map.entry(101301015, "crystal_laser"), Map.entry(101401016, "crystal_laser_large"),
+        Map.entry(11170, "zpm_quantum"), Map.entry(11171, "zpm_electricity"),
+        // Tiers 1-9 of both charger sizes; tier 0 above uses the composite ids.
+        Map.entry(10131, "crystal_laser"), Map.entry(10132, "crystal_laser"),
+        Map.entry(10133, "crystal_laser"), Map.entry(10134, "crystal_laser"),
+        Map.entry(10135, "crystal_laser"), Map.entry(10136, "crystal_laser"),
+        Map.entry(10137, "crystal_laser"), Map.entry(10138, "crystal_laser"),
+        Map.entry(10139, "crystal_laser"),
+        Map.entry(10141, "crystal_laser_large"), Map.entry(10142, "crystal_laser_large"),
+        Map.entry(10143, "crystal_laser_large"), Map.entry(10144, "crystal_laser_large"),
+        Map.entry(10145, "crystal_laser_large"), Map.entry(10146, "crystal_laser_large"),
+        Map.entry(10147, "crystal_laser_large"), Map.entry(10148, "crystal_laser_large"),
+        Map.entry(10149, "crystal_laser_large"),
+        // Quantum energizer lasers (MultiTileEntityQuantumEnergizerLaser).
+        Map.entry(10121, "quantum_energizer_laser"), Map.entry(10122, "quantum_energizer_laser"),
+        Map.entry(10123, "quantum_energizer_laser"), Map.entry(10124, "quantum_energizer_laser"),
+        Map.entry(10125, "quantum_energizer_laser"),
         Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
         Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
