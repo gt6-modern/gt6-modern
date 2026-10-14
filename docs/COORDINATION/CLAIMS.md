@@ -6030,3 +6030,17 @@ Write only the isolated PR407 checkout. The separate combined317ed75b checkout r
 
 
 B04 PR407 bounded-display window addendum — 2026-10-14 08:59 UTC: add exactly `docs/DECISIONS.md` as the ninth path. Append a dated amendment immediately below the existing 2026-10-12 Bottle Crate presentation bullet, preserving its historical wording and every other decision. Explicitly supersede only the old full-item-snapshot display contract with fixed nine-cell visual projection, document third-party component-dependent cosmetic fallback, unchanged full server persistence/portable ownership and unchanged Minecraft1.21.1 normalized UV semantics. This is the scoped consequence of review4268584474, not permission for unrelated decisions or registry/asset changes. All other isolation, review and serial-JVM conditions above remain unchanged.
+
+
+### B04 combined native fixture corrections — 2026-10-14 10:07 UTC
+
+Owner: dot, existing B04 package, isolated descendant of frozen317ed75b2113e1dbdfe7de57a94a0e52497368a0. Retain failed native55-r2 evidence (27 pass,23 fail,one crash-started,4 unattempted); do not relabel it. Reserve exactly these five paths for source-backed fixture corrections and reporting:
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04CraftingCoverLifecycleGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04DrainCoverWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveWorldGameTests.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/attachment/B04PressureValveLifecycleGameTests.java`
+- `docs/reports/B04-COMBINED-COVERS-INTEGRATION-2026-10-13.md`
+
+Correct only: NeoForge cancellation already forces useBlock/useItem FALSE; Drain default owners must be outside vanilla GameTest's persistent structure-ticket footprint while retaining their own transient tickets and no-persistent assertion; seven immediate Valve cases must wait on actual owner age>2, not generic Vent fresh-tick readiness; real24B source to10B drum must conserve10B accepted+14B retained using saved long amounts (the next tick skips the non-full source); absent registered GAS<260K must produce an explicit individual GameTest failure instead of uncaught server-crashing Optional exception. Do not invent a fluid, change phase/temperature gates, disable the case, or count unavailable cold-native coverage as PASS. No production/runtime/catalog/registry change is authorized by this fixture window. Preserve the dedicated age1/2/3 threshold case and all strict ownership/unload checks.
+
+Root-reviewed external proposal is44 additions/15 deletions across four test holders, with exact317 base hashes; require independent review, new real source commit/binding/checkpoint and source-specific rerun before any result claim. PR407 owns the sole JVM until explicit normal release. Source-only corrections may proceed in the isolated combined checkout, but do not touch PR407 files or its genuine legacy checkout. No source/build/world symlinks, evidence/world deletion, all-red reclassification, or main product writes. Future integration of the separate Bottle visual fix requires its own reviewed baseline.
