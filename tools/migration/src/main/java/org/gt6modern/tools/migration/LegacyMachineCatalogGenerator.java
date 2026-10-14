@@ -202,6 +202,7 @@ public final class LegacyMachineCatalogGenerator {
                 blobDigests.content(legacyCommit, LEGACY_LOADER), StandardCharsets.UTF_8);
             woodSource = new String(
                 blobDigests.content(legacyCommit, LEGACY_WOOD_LOADER), StandardCharsets.UTF_8);
+            verifyBottleCrateWoodDictionary(woodSource);
         }
         verifyPinnedMachineVocabulary(root, loaderSource);
         verifyPinnedVanillaBookshelves(loaderSource, woodSource);
@@ -209,8 +210,8 @@ public final class LegacyMachineCatalogGenerator {
         Map<String, String> materialIds = materialIds(materialCatalog);
         List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds);
-        if (machines.size() != 1395) {
-            throw new IllegalArgumentException("Expected 1395 machine variants, found " + machines.size());
+        if (machines.size() != 1400) {
+            throw new IllegalArgumentException("Expected 1400 machine variants, found " + machines.size());
         }
         verifyFamiliesComplete(machines);
 
@@ -242,6 +243,26 @@ public final class LegacyMachineCatalogGenerator {
                     || !plank.contains("MT.WOODS." + VANILLA_BOOKSHELF_WOOD_SYMBOLS.get(index)
                         + "," + index + ")")) {
                 throw new IllegalArgumentException("Pinned vanilla plank identity drifted at index " + index);
+            }
+        }
+    }
+
+    private static void verifyBottleCrateLoop(String line) {
+        String compact = line.replaceAll("\\s+", "");
+        for (String required : List.of("for(inti=0;i<300;i++)", "i+8700,32751,MultiTileEntityBottleCrate.class,0,16",
+                "NBT_TEXTURE,i", "\"sfr\",\"PGP\",\"BPB\"", "'B',OP.bolt.dat(ANY.Wood)", "'G',OD.itemGlue")) {
+            if (!compact.contains(required)) throw new IllegalArgumentException("Pinned Bottle Crate loop drifted: " + required);
+        }
+    }
+
+    private static void verifyBottleCrateWoodDictionary(String source) {
+        List<String> lines = source.lines().toList();
+        String[] names = {"Oak", "Spruce", "Birch", "Jungle", "Acacia", "DarkOak"};
+        for (int index = 0; index < names.length; index++) {
+            String compact = lines.get(50 + index).replaceAll("\\s+", "");
+            if (!compact.contains("newPlankEntry(ST.make(Blocks.planks,1," + index + ")")
+                    || !compact.contains("MT.WOODS." + names[index] + "," + index + ")")) {
+                throw new IllegalArgumentException("Pinned Bottle Crate vanilla plank identity drifted: " + index);
             }
         }
     }
@@ -303,8 +324,10 @@ public final class LegacyMachineCatalogGenerator {
             Matcher add = A_REGISTRY_ADD.matcher(line);
             if (!add.find()) continue;
             boolean vanillaBookshelf = index + 1 == VANILLA_BOOKSHELF_LINE;
-            LoopExpansion expansion = vanillaBookshelf
-                ? new LoopExpansion("i", 0, VANILLA_BOOKSHELF_WOODS.size()) : loopBodies.get(index);
+            boolean vanillaBottleCrates = index + 1 == 184;
+            if (vanillaBottleCrates) verifyBottleCrateLoop(line);
+            LoopExpansion expansion = vanillaBookshelf ? new LoopExpansion("i", 0, VANILLA_BOOKSHELF_WOODS.size())
+                : vanillaBottleCrates ? new LoopExpansion("i", 0, 6) : loopBodies.get(index);
             int unrollCount = expansion == null ? 0 : expansion.limit() - expansion.first() - 1;
             for (int unrollIndex = 0; unrollIndex <= unrollCount; unrollIndex++) {
                 String effectiveLine = unrollIndex == 0 ? line
@@ -363,6 +386,12 @@ public final class LegacyMachineCatalogGenerator {
                     materialExpression = "";
                     materialId = "";
                     texture = "minecraft:block/" + VANILLA_BOOKSHELF_WOODS.get(unrollIndex) + "_planks";
+                }
+                if (vanillaBottleCrates) {
+                    // No NBT_MATERIAL exists in this loop; never inherit the preceding Plastic box.
+                    materialExpression = "";
+                    materialId = "";
+                    texture = Integer.toString(unrollIndex);
                 }
                 String recipeMap = matchString(effectiveLine, NBT_RECIPEMAP, "");
                 String energyAccepted = matchGroup(effectiveLine, NBT_ENERGY_ACCEPTED, 1, "");

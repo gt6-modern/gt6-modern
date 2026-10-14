@@ -47,7 +47,7 @@ class B00MachineIdentityTest {
         });
 
         int totalDefinitions = catalog.getAsJsonArray("machineDefinitions").size();
-        assertEquals(1395, totalDefinitions, "total machineDefinitions count");
+        assertEquals(1400, totalDefinitions, "total machineDefinitions count");
 
         int axleCount = 0;
         int metalAxleCount = 0;
@@ -97,29 +97,32 @@ class B00MachineIdentityTest {
     }
 
     @Test
-    void bookshelfExpansionKeepsEveryOtherShippedCatalogRowByteIdentical()
+    void twoVanillaStorageExpansionsKeepEveryOtherShippedCatalogRowByteIdentical()
             throws IOException, NoSuchAlgorithmException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         var generated = LegacyMachineCatalogGenerator.generate(root);
         String tsv = generated.files().get(
             "core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
-        Set<String> bookshelfIds = Set.of("gt6modern:machine/storage_item/7000226",
+        Set<String> expandedStorageIds = Set.of("gt6modern:machine/storage_item/7000226",
             "gt6modern:machine/storage_item/7001", "gt6modern:machine/storage_item/7002",
             "gt6modern:machine/storage_item/7003", "gt6modern:machine/storage_item/7004",
-            "gt6modern:machine/storage_item/7005");
+            "gt6modern:machine/storage_item/7005",
+            "gt6modern:machine/storage_item/8700229", "gt6modern:machine/storage_item/8701",
+            "gt6modern:machine/storage_item/8702", "gt6modern:machine/storage_item/8703",
+            "gt6modern:machine/storage_item/8704", "gt6modern:machine/storage_item/8705");
         StringBuilder unchanged = new StringBuilder("schemaVersion\t1\n");
         int rowCount = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))),
                 StandardCharsets.UTF_8);
-            if (bookshelfIds.contains(id)) continue;
+            if (expandedStorageIds.contains(id)) continue;
             unchanged.append(line).append('\n');
             rowCount++;
         }
-        assertEquals(1_389, rowCount);
-        // Approved fresh-main f4ca9da: original TSV minus the corrected Oak representative.
+        assertEquals(1_388, rowCount);
+        // Pinned pre-expansion eaf9af81: original TSV minus exactly the two corrected Oak representatives.
         // This protects every field and the ordering of all unrelated shipped identities.
-        assertEquals("ddb344df1cf71e8f209399c2b96e7d01ce6ac489b28062f6c7414f4431fa850b",
+        assertEquals("a082b1f1fb47eaa3154a54c07b918793caf3e6fa4bf94ff7b2eac14e41ba7639",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }

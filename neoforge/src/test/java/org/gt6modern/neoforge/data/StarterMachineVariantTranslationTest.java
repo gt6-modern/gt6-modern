@@ -45,7 +45,7 @@ class StarterMachineVariantTranslationTest {
             assertTrue(english.containsKey(key), "missing en_us variant key: " + key);
             assertTrue(chinese.containsKey(key), "missing zh_cn variant key: " + key);
         }
-        assertEquals(1370, generated, "replayable machine variant count");
+        assertEquals(1375, generated, "replayable machine variant count");
     }
 
     @Test
@@ -94,7 +94,7 @@ class StarterMachineVariantTranslationTest {
             variantKeys++;
             assertFalse(key.contains("/"), "slash-normalized variant key: " + key);
         }
-        assertEquals(1370, variantKeys, "published variant keys");
+        assertEquals(1375, variantKeys, "published variant keys");
         assertEquals(
             "Automatic Hammer (Bronze)",
             en.value("machine.gt6modern.variant.machine.autotool.15001"));
@@ -111,7 +111,7 @@ class StarterMachineVariantTranslationTest {
             assertFalse(en.value(key).isBlank(), "blank en_us: " + key);
             assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
         }
-        assertEquals(1370, variantKeys, "published variant keys");
+        assertEquals(1375, variantKeys, "published variant keys");
         assertTrue(en.value("machine.gt6modern.variant.machine.energy_converter.1512")
             .contains("Steam Turbine"));
         assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")

@@ -80,6 +80,8 @@ public final class StarterTranslations {
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         addMachineVariantTranslations(translations, locale);
+        translations.put("tooltip.gt6modern.bottle_crate.interact", locale.equals(ZH_CN)
+            ? "无界面：点击格子存取整叠瓶子；扳手调整朝向" : "No GUI: click a cell to store or take a full bottle stack; wrench sets facing");
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
@@ -1384,6 +1386,13 @@ public final class StarterTranslations {
                 case ACACIA -> chinese ? "金合欢木书架" : "Acacia Bookshelf";
                 case DARK_OAK -> chinese ? "深色橡木书架" : "Dark Oak Bookshelf";
             };
+        }
+        var bottleWood = org.gt6modern.core.machine.BottleCrateState.variant(entry);
+        if (bottleWood.isPresent()) {
+            int index = bottleWood.get().index();
+            String[] en = {"Oak", "Spruce", "Birch", "Jungle", "Acacia", "Dark Oak"};
+            String[] zh = {"橡木", "云杉木", "白桦木", "丛林木", "金合欢木", "深色橡木"};
+            return chinese ? zh[index] + "瓶架" : en[index] + " Bottle Crate";
         }
         StringBuilder english = new StringBuilder();
         StringBuilder simplified = new StringBuilder();

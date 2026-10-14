@@ -83,6 +83,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
     private final CatalogBookshelfRuntime bookshelf;
+    private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
     private final CatalogHopperRuntime hopper;
 
@@ -92,6 +93,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * transports; that plus {@link SideAttachmentHost} is what makes the machine a real cover
      * host for the interaction, policy and rendering paths.
      */
+    // Historical Oak generic-shell covers are recoverable data, never public host policy/visuals.
+    private SideAttachmentComponent bottleCrateLegacyCovers;
     private final SideAttachmentComponent attachments =
         new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::attachmentChanged);
     /**
@@ -130,7 +133,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
-        if (enderGarbageBin != null) return false;
+        if (enderGarbageBin != null || bottleCrate != null) return false;
         return switch (requirement) {
             case ITEM -> itemCapable();
             case FLUID -> fluidCapable();
@@ -140,7 +143,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || drawer != null || locker != null || bookshelf != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
+        return chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (filter != null && filter.profile().inventory())
@@ -258,6 +261,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.chestItems = chest == null ? null : createChestItemHandler();
         this.drawer = CatalogDrawerRuntime.handles(entry)
             ? new CatalogDrawerRuntime(this::setChanged, this::canUseStorage, this::facing, this::storageAutomationAllowed) : null;
+        this.bottleCrate = CatalogBottleCrateRuntime.handles(entry)
+            ? new CatalogBottleCrateRuntime(this::bottleCrateChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
         this.locker = CatalogLockerRuntime.handles(entry)
             ? new CatalogLockerRuntime(this::setChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
         this.bookshelf = CatalogBookshelfRuntime.handles(entry)
@@ -522,6 +527,22 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return locker;
     }
 
+    public CatalogBottleCrateRuntime bottleCrate() { return bottleCrate; }
+
+    void dropBottleCrateLegacyCovers(Level level, BlockPos pos) {
+        if (bottleCrateLegacyCovers != null) {
+            org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, bottleCrateLegacyCovers);
+            bottleCrateLegacyCovers = null;
+        }
+    }
+
+    private void bottleCrateChanged() {
+        setChanged();
+        if (level != null && !level.isClientSide && !isRemoved() && !chunkUnloaded) {
+            level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
+        }
+    }
+
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
     public CatalogHopperRuntime hopper() {
         return hopper;
@@ -606,7 +627,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
-        if (StorageInserterInteractions.handles(entry)) return false;
+        if (bottleCrate != null || StorageInserterInteractions.handles(entry)) return false;
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
@@ -710,6 +731,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public IItemHandler itemHandler(Direction side) {
         // Unsupported historical generic-shell covers remain recoverable, but never gate a Bin.
         if (enderGarbageBin != null) return enderGarbageBin.itemHandler(side);
+        if (bottleCrate != null) return bottleCrate.itemHandler();
         IItemHandler raw = rawItemHandler(side);
         if (raw == null || side == null) return raw;
         var attachmentSide = toAttachmentSide(side);
@@ -730,6 +752,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (chest != null) return chestItems;
         if (drawer != null) return drawer.itemHandler(side);
         if (locker != null) return locker.itemHandler();
+        if (bottleCrate != null) return bottleCrate.itemHandler();
         if (hopper != null) return hopper.itemHandler(side);
         if (massStorage != null) return massStorage.itemHandler(side);
 
@@ -850,7 +873,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
-        if (enderGarbageBin != null) throw new IllegalArgumentException("Ender Garbage Bin cannot host covers");
+        if (enderGarbageBin != null || bottleCrate != null) throw new IllegalArgumentException("This storage cannot host covers");
         attachments.install(toAttachmentSide(side), attachment);
     }
 
@@ -1628,6 +1651,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             enderGarbageBin.tick(observedServerTicks);
             return;
         }
+        if (bottleCrate != null) return; // Historical Oak covers are retained only for recovery.
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
@@ -1958,6 +1982,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
         if (bookshelf != null) tag.put("catalog_bookshelf", bookshelf.saveVisual(registries));
         if (filter != null) tag.put(FILTER_RUNTIME_NBT, filter.save(registries));
+        if (bottleCrate != null) tag.put("gt6modern_bottle_crate_visual", bottleCrate.saveVisual(registries));
         tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
         if (extender != null) {
             tag.put(EXTENDER_RUNTIME_NBT, extender.save());
@@ -1981,6 +2006,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             try { bookshelf.loadVisual(tag.getCompound("catalog_bookshelf"), registries); }
             catch (IllegalArgumentException exception) {
                 LOGGER.warn("Ignoring malformed bookshelf sync: {}", exception.getMessage());
+            }
+        }
+        if (bottleCrate != null && tag.contains("gt6modern_bottle_crate_visual", Tag.TAG_COMPOUND)) {
+            try {
+                bottleCrate.loadVisual(tag.getCompound("gt6modern_bottle_crate_visual"), registries);
+            } catch (IllegalArgumentException exception) {
+                LOGGER.warn("Ignoring malformed Bottle Crate visual: {}", exception.getMessage());
             }
         }
         if (filter != null && tag.contains(FILTER_RUNTIME_NBT, Tag.TAG_COMPOUND)) {
@@ -2045,6 +2077,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** P12-E02 S2: writes the complete cover payload for every machine family. */
     private void writeCovers(CompoundTag machine) {
+        if (bottleCrateLegacyCovers != null) {
+            machine.put("covers", bottleCrateLegacyCovers.savePersistent());
+            return;
+        }
         if (hasCovers()) {
             machine.put("covers", attachments.savePersistent());
         }
@@ -2115,6 +2151,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * preserved, and the whole swap produces exactly one change notification.
      */
     private void commitStagedCovers(SideAttachmentComponent staged) {
+        if (bottleCrate != null) {
+            if (bottleCrateLegacyCovers == null) {
+                bottleCrateLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+            }
+            bottleCrateLegacyCovers.loadPersistent(staged.savePersistent());
+            setChanged();
+            return;
+        }
         attachments.loadPersistent(staged.savePersistent());
         attachmentChanged();
     }
@@ -2141,6 +2185,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (locker != null) {
             machine.put("catalog_locker", locker.save(registries));
         }
+        if (bottleCrate != null) machine.put("catalog_bottle_crate", bottleCrate.save(registries));
         if (hopper != null) {
             machine.put("catalog_hopper", hopper.save(registries));
         }
@@ -2329,6 +2374,25 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 return;
             }
             readCovers(machine);
+            return;
+        }
+
+        if (bottleCrate != null) {
+            if (machine.contains("catalog_bottle_crate")) {
+                if (!machine.contains("catalog_bottle_crate", Tag.TAG_COMPOUND)) {
+                    LOGGER.warn("Ignoring malformed bottle crate payload for {}", entry.id());
+                    return;
+                }
+                try {
+                    bottleCrate.load(machine.getCompound("catalog_bottle_crate"), registries);
+                } catch (IllegalArgumentException exception) {
+                    LOGGER.warn("Ignoring corrupted bottle crate payload for {}: {}", entry.id(), exception.getMessage());
+                    return;
+                }
+            }
+            // Only the old Oak identity existed as a cover-capable generic shell. Paid covers
+            // survive migration/resave and drop once on removal, but never operate this crate.
+            if (entry.legacyId() == 8700) readCovers(machine);
             return;
         }
 
