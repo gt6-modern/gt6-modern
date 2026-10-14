@@ -168,9 +168,11 @@ public final class CatalogBookshelfRuntime {
         return tag;
     }
 
-    /** Exact source display IDs accompany real contents; clients do not rebuild server record registration. */
+    /** Fixed-size display projection; full book components stay in persistent server state. */
     public CompoundTag saveVisual(HolderLookup.Provider registries) {
-        CompoundTag tag = save(registries);
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("schema_version", SCHEMA_VERSION);
+        tag.putInt("size", SLOT_COUNT);
         int[] tiers = new int[SLOT_COUNT];
         for (int slot = 0; slot < SLOT_COUNT; slot++) tiers[slot] = displayTier(slot);
         tag.putIntArray("display_tiers", tiers);
@@ -178,11 +180,15 @@ public final class CatalogBookshelfRuntime {
     }
 
     public void loadVisual(CompoundTag tag, HolderLookup.Provider registries) {
+        if (!tag.contains("schema_version", Tag.TAG_INT) || tag.getInt("schema_version") != SCHEMA_VERSION
+                || !tag.contains("size", Tag.TAG_INT) || tag.getInt("size") != SLOT_COUNT) {
+            throw new IllegalArgumentException("Invalid bookshelf visual schema");
+        }
         if (!tag.contains("display_tiers", Tag.TAG_INT_ARRAY)) throw new IllegalArgumentException("Missing bookshelf display tiers");
         int[] tiers = tag.getIntArray("display_tiers");
         if (tiers.length != SLOT_COUNT) throw new IllegalArgumentException("Wrong bookshelf display tier count");
         for (int tier : tiers) if (tier < 0 || tier > 255) throw new IllegalArgumentException("Invalid bookshelf display tier");
-        load(tag, registries);
+        // Validate everything before publishing; never overwrite inventory or redstone state.
         clientDisplayTiers = tiers.clone();
     }
 

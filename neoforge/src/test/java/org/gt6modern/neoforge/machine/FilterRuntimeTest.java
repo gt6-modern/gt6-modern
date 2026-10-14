@@ -133,6 +133,41 @@ class FilterRuntimeTest {
         assertFalse(runtime.relaxRule(0));
     }
 
+    @Test void fluidRulesFollowSourceRegistryIdentityAcrossComponentsAndPersistence() {
+        // Pinned MultiTileEntityFilter.java:106–112 unwraps FluidStack to Fluid;
+        // line 265 stores FL.display(tFluid.getFluid()), not stack NBT.
+        for (FilterProfile profile : new FilterProfile[] {FilterProfile.FLUIDS, FilterProfile.BOTH}) {
+            var runtime = runtime(profile);
+            FluidStack alpha = new FluidStack(Fluids.WATER, 500);
+            alpha.set(DataComponents.CUSTOM_NAME, Component.literal("alpha"));
+            FluidStack beta = new FluidStack(Fluids.WATER, 900);
+            beta.set(DataComponents.CUSTOM_NAME, Component.literal("beta"));
+            assertFalse(FluidStack.isSameFluidSameComponents(alpha, beta));
+            assertTrue(runtime.setFluidRule(0, alpha));
+            CompoundTag saved = runtime.save(REGISTRIES);
+            assertFalse(runtime.setFluidRule(0, beta), "same fluid ID must not change source rule");
+            assertEquals(saved, runtime.save(REGISTRIES));
+            assertEquals(500, alpha.getAmount());
+            assertEquals("alpha", alpha.get(DataComponents.CUSTOM_NAME).getString());
+            var restored = runtime(profile);
+            restored.load(saved, REGISTRIES);
+            assertEquals(FilterState.Rule.fluid("minecraft:water"), restored.state().rule(0));
+            for (FluidStack variant : new FluidStack[] {alpha, beta, new FluidStack(Fluids.WATER, 1)}) {
+                String id = BuiltInRegistries.FLUID.getKey(variant.getFluid()).toString();
+                assertTrue(restored.state().allowsFluid(id));
+            }
+            assertFalse(restored.state().allowsFluid("minecraft:lava"));
+            restored.toggleInverted();
+            CompoundTag inverted = restored.save(REGISTRIES);
+            runtime.load(inverted, REGISTRIES);
+            for (FluidStack variant : new FluidStack[] {alpha, beta, new FluidStack(Fluids.WATER, 1)}) {
+                assertFalse(runtime.state().allowsFluid(BuiltInRegistries.FLUID.getKey(variant.getFluid()).toString()));
+            }
+            assertTrue(runtime.state().allowsFluid("minecraft:lava"));
+            assertEquals(inverted, runtime.save(REGISTRIES));
+        }
+    }
+
     @Test void malformedConfigurationIndicesAndUnsupportedMediaDoNotReplaceLiveState() {
         var runtime = runtime(FilterProfile.ITEMS);
         assertTrue(runtime.setItemRule(0, new ItemStack(Items.IRON_INGOT)));

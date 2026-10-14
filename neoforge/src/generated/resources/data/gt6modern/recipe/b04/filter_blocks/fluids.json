@@ -16,9 +16,14 @@
       }
     },
     "Z": {
-      "ingredient": {
-        "item": "gt6modern:standalone_multi_item_technological_1024"
-      }
+      "ingredient": [
+        {
+          "item": "gt6modern:standalone_multi_item_technological_1024"
+        },
+        {
+          "item": "gt6modern:fluid_filter_cover"
+        }
+      ]
     },
     "h": {
       "tool": "craftingToolHardHammer"

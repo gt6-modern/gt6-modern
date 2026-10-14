@@ -7756,6 +7756,7 @@
   "form.gt6modern.wire_gt15": "%1$s·15x线材",
   "form.gt6modern.wire_gt16": "%1$s·16x线材",
   "gui.gt6modern.filter.allow_short": "放行",
+  "gui.gt6modern.filter.any_material": "任意材料",
   "gui.gt6modern.filter.blacklist": "黑名单过滤",
   "gui.gt6modern.filter.block_short": "拦截",
   "gui.gt6modern.filter.direction.down": "下",

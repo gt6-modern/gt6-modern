@@ -2,6 +2,8 @@
 
 > 2026-10-03 发布说明：Owner 已批准将方案写入仓库执行。当前认领与验收以 [正式交付计划](../PLANS/PROJECT-DELIVERY-2026-10-03.md) 和 [CLAIMS 当前看板](../COORDINATION/CLAIMS.md#current-delivery-board) 为准。本文保留核对时的基线、建议和完整历史映射；数字不自动代表后续 main。
 
+> 2026-10-13（UTC+8）并行规则更新：Owner 已取消全仓 ACTIVE 实现包数量硬上限；本文 §8.1 的三包建议仅保留为历史，不再约束认领。现行依赖、owner、精确写入范围和共享文件冲突约束以正式交付计划与 CLAIMS 为准。
+
 核对日期：2026-10-02 22:04 UTC（2026-10-03 06:04 UTC+8）。
 仓库：[gt6-modern/gt6-modern](https://github.com/gt6-modern/gt6-modern)。
 现代基线：`241aecc6d05ded784e83f284af6685cfa7e27ed8`，即合并 [#360](https://github.com/gt6-modern/gt6-modern/pull/360) 后的 main；核对结束时主分支仍在此提交。
