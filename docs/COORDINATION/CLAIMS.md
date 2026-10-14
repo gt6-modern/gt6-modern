@@ -6008,3 +6008,22 @@ Owner: dot, same B04 package. PR406 was merged normally as main3687f5cebef13243b
 Preserve both PARITY append histories and main's exact paid-wrench/compact Bookshelf repairs, plus all Bottle code and prior evidence. The clean language merge has15260 keys; neither old side's accounting/digest is valid. Generate outputs only through official runData/generateReviewedContent, repeat to establish deterministic bytes, and inspect additional drift before extending scope. Do not hand-edit counts/digests, overwrite newer outputs with an old branch, or claim the conflict-bearing preview as a valid tree. Reuse the retired Bookshelf checkout only after its archive worker explicitly hands it off; keep old heads, worlds, logs and archive receipts. No new full checkout or source/build/world symlink.
 
 Source-only conflict preparation may proceed inside this window; official generation and all JVM validation remain blocked until measured disk headroom meets the existing budgets and the serial slot is granted. Then run focused Bottle/Bookshelf/shared-host contracts, affected native regressions and the required combined test/build; keep old restart/full-suite evidence tied to its actual inputs. Publish only the resolved validated normal-merge candidate, request fresh Codex review and satisfy repository/dependency conditions before merging. Root remains sole main CLAIMS writer; combined Valve/Drain/Crafting validation uses its separate frozen checkout and no concurrent shared-file writer. No world/evidence deletion is authorized by this entry.
+
+
+### B04 PR407 bounded bottle visual synchronization correction — 2026-10-14 08:49 UTC
+
+Owner: dot, existing B04 owner; latest PR407 head32feb06daf52d6dbeca644a849bffd29a6253400. Codex review4268584474 identifies full ItemStack component payloads in Bottle Crate tracking updates. Reserve only these eight existing paths for a narrow client visual projection, matching renderer and client occupancy prediction, regression tests and truthful report:
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/CatalogBottleCrateRuntime.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/client/BottleCrateRenderer.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/BottleCrateInteractions.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/CatalogBottleCrateRuntimeTest.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B04BottleCrateGameTests.java`
+- `docs/reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md`
+
+Preserve authoritative full server inventory, save/load and portable ItemStack components exactly; only client-bound tracking/update representation and client prediction may change. Bound the nine-slot visual data; preserve empty/filled glass, fluid identity and potion appearance without serializing arbitrary carried components. No registry, catalog, recipes, translations, asset imports or generated-output changes are authorized. Validate large-component packet bounds, atomic client-only decoding and full server save/portable retention, plus affected native click/render-data behavior.
+
+Review4268584485's UV scaling claim must be judged against exact Minecraft1.21.1 API: TextureAtlasSprite directly interpolates normalized coordinates and vanilla FaceBakery divides model UVs by16 before access. Do not multiply existing normalized inputs by16 merely to satisfy that claim; preserve source evidence and request re-review.
+
+Write only the isolated PR407 checkout. The separate combined317ed75b checkout remains frozen for its current evidence; no concurrent edits there. Its later forward-port of this fix requires a new explicit source baseline. Combined validation owns the serial JVM until normal shutdown/release; PR407 source work may proceed without JVM, then uses the same queue. Preserve prior outcomes and archives. Root remains the sole main CLAIMS writer. Publish corrected source only after review and actual tests, request latest-head Codex review, and merge only after all applicable findings and repository/dependency gates are resolved. No world/evidence deletion or broad framework refactor.
