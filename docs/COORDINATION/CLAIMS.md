@@ -6044,3 +6044,28 @@ Owner: dot, existing B04 package, isolated descendant of frozen317ed75b2113e1dbd
 Correct only: NeoForge cancellation already forces useBlock/useItem FALSE; Drain default owners must be outside vanilla GameTest's persistent structure-ticket footprint while retaining their own transient tickets and no-persistent assertion; seven immediate Valve cases must wait on actual owner age>2, not generic Vent fresh-tick readiness; real24B source to10B drum must conserve10B accepted+14B retained using saved long amounts (the next tick skips the non-full source); absent registered GAS<260K must produce an explicit individual GameTest failure instead of uncaught server-crashing Optional exception. Do not invent a fluid, change phase/temperature gates, disable the case, or count unavailable cold-native coverage as PASS. No production/runtime/catalog/registry change is authorized by this fixture window. Preserve the dedicated age1/2/3 threshold case and all strict ownership/unload checks.
 
 Root-reviewed external proposal is44 additions/15 deletions across four test holders, with exact317 base hashes; require independent review, new real source commit/binding/checkpoint and source-specific rerun before any result claim. PR407 owns the sole JVM until explicit normal release. Source-only corrections may proceed in the isolated combined checkout, but do not touch PR407 files or its genuine legacy checkout. No source/build/world symlinks, evidence/world deletion, all-red reclassification, or main product writes. Future integration of the separate Bottle visual fix requires its own reviewed baseline.
+
+
+### B04 root coordination update — 2026-10-14 10:30 UTC
+
+PR407 is MERGED at `0abc9ee5bb96da18d219cb2abc5387bbeec4c8c4`, ordinary parents `2d58c087b1715f3a147af552f9b31903555a6588` + reviewed `2c8382e67696cf026c1dd74dcec990ca3413154e`. Latest-head Codex clean: https://github.com/gt6-modern/gt6-modern/pull/407#issuecomment-6166185559 ; all four review threads resolved. Tested product tree `cc2108be347a7c1fa50af0e8f1b26ea97b56e7b9`: 66 focused, 4,396 full Java, 21 targeted native PASS with clean lifecycle. Native21 is not full-default native or TCP evidence. Branch retained. Close the PR407 correction write window.
+
+Combined fixture baseline `8a8311ca19d2a2d8314e4db1ea56cfee8100dda2` remains separate. Native55-r3 was interrupted by session transport loss: 38 lime, 2 red, 41 submitted, no terminal receipt. Original process state UNKNOWN; no normal shutdown or full acceptance claim. Full partial evidence preserved. Do not start another JVM pending reliable lifecycle/isolation resolution. Within the existing Drain holder + combined report window, permit source-only correction of demonstrated fixture prerequisites: use a real lava-accepting finite-capacity host for the lava short-capacity case; preserve natural mob physics, remove autonomous goals rather than NoAI, assert non-peaceful difficulty for the future fresh test world. Retain all source conservation, exact fluid, actual collision callback, 20/5 timing and non-vacuous per-species yield checks. No production or catalog changes. New commit and fresh validation required; no old result relabeling.
+
+Reserve root-owned PR408 integration window on `agent/dot/b04-mechanical-safes-stacked` (verify actual branch before writing), beginning from actual Safe head `0c1e1b0f85dcf61d4565d58b02709c9d1a7287a9` and latest main including this coordination update. Preserve true merge-base `93af951e51a79be7867da6d9ef2022cb796639b6` and real ordered parents Safe + main. Inherit main-only paths verbatim, including all Bottle bounded visuals, Bookshelf wrench/compact and Filter fixes; do not import unrelated combined/source features. Root remains sole CLAIMS author.
+
+Explicit overlapping resolution paths:
+- `docs/DECISIONS.md`
+- `docs/PARITY_MATRIX.md`
+- `migration/generated/community-translation-reconciliation.json`
+- `migration/generated/localization-qa.json`
+- `migration/generated/reviewed-content-manifest.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/coverage/zh_cn.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/en_us.json`
+- `neoforge/src/generated/resources/assets/gt6modern/lang/zh_cn.json`
+- `neoforge/src/main/java/org/gt6modern/neoforge/data/StarterTranslations.java`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/MachineBlockEntity.java`
+- `neoforge/src/test/java/org/gt6modern/neoforge/machine/MachineBlockEntityTest.java`
+- Safe integration evidence may append only to its existing Safe stage report, after verifying its exact path.
+
+Current preflight has 11 overlaps and 5 conflicts, including two automatically merged gameplay/test files. Preserve Safe quarantine, unreadable-record guards, exact-once pending refunds, ownership/facing plus Bottle saveVisual/loadVisual and large-packet regressions. Resolve parity prose by retaining both sides' evidence and historical source attribution. Generated conflicts require official generation and a second deterministic pass, not hand-edited accounting. Source-only preparation may proceed now; JVM/datagen/build/native execution is blocked as above. Fresh-source tests, new-head Codex re-review and normal repository requirements remain mandatory before any future merge. No PR408 publication or merge is claimed here.
