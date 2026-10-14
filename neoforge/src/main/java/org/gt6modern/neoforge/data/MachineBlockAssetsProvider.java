@@ -468,7 +468,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * kinetic_rotation 24777-24897 (MultiTileEntityEngineRotation, 13 rows) and
      * transformer_rotation 24778-24898 (MultiTileEntityTransformerRotation, 13 rows)
      * in batch 4 - both swap their whole colored base to an animated colored_active
-     * layer while running, carried by the S4Family.baseActive field.
+     * layer while running, carried by the S4Family.baseActive field;
+     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -500,6 +501,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("flux_rotation", new S4Family("dynamos/flux_rotation", "colored", "overlay_active", true)),
         Map.entry("magnet_flux", new S4Family("magnets/magnet_flux", "colored", "overlay_active", true)),
         Map.entry("laser_flux", new S4Family("lasers/laser_flux", "colored", "overlay_active", true)),
+        // MultiTileEntityQuantumEnergizerLaser (10121-10125) declares the same colored/
+        // overlay/overlay_active front/back/side set, under machines/quantumenergizer/quantum_laser.
+        Map.entry("quantum_energizer_laser",
+            new S4Family("quantumenergizer/quantum_laser", "colored", "overlay_active", true)),
         Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
         Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
         // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
@@ -1686,6 +1691,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(11034, "magnet_flux"), Map.entry(11035, "magnet_flux"),
         Map.entry(11101, "laser_flux"), Map.entry(11102, "laser_flux"), Map.entry(11103, "laser_flux"),
         Map.entry(11104, "laser_flux"), Map.entry(11105, "laser_flux"),
+        // Quantum energizer lasers (MultiTileEntityQuantumEnergizerLaser).
+        Map.entry(10121, "quantum_energizer_laser"), Map.entry(10122, "quantum_energizer_laser"),
+        Map.entry(10123, "quantum_energizer_laser"), Map.entry(10124, "quantum_energizer_laser"),
+        Map.entry(10125, "quantum_energizer_laser"),
         Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
         Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),

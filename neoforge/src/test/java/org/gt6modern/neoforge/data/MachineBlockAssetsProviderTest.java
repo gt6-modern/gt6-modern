@@ -246,4 +246,40 @@ class MachineBlockAssetsProviderTest {
         assertEquals("#left", baseFaces.getAsJsonObject("east").get("texture").getAsString());
         assertEquals("#right", baseFaces.getAsJsonObject("west").get("texture").getAsString());
     }
+
+    /**
+     * The quantum energizer lasers 10121-10125 (MultiTileEntityQuantumEnergizerLaser) declare
+     * the S4 front/back/side set with an overlay_active layer under
+     * machines/quantumenergizer/quantum_laser. They previously fell through to the placeholder.
+     * Their rows are hosted by the generic MachineBlock, so unlike the converter-hosted lasers
+     * the active model really is reachable through the idle/active blockstate variants.
+     */
+    @Test
+    void quantumEnergizerLaserIdsResolveToTheirOwnCustomIconFamily() {
+        for (int tail = 10121; tail <= 10125; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/laser_chain/" + tail);
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + tail);
+            assertEquals("quantumenergizer/quantum_laser", family.dir(), "family dir for " + tail);
+            assertEquals("colored", family.baseActive(), "base layer for " + tail);
+            assertEquals("overlay_active", family.overlayActive(), "overlay layer for " + tail);
+            assertEquals(null, MachineBlockAssetsProvider.s6GeneratorDir(id),
+                "id " + tail + " must not be a burning generator");
+        }
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        for (String layer : new String[] {"colored", "overlay", "overlay_active"}) {
+            for (String face : new String[] {"front", "back", "side"}) {
+                String path = "/assets/gt6modern/textures/block/machine/quantumenergizer/quantum_laser/"
+                    + layer + "/" + face + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                } catch (java.io.IOException exception) {
+                    throw new AssertionError(path, exception);
+                }
+            }
+        }
+    }
 }
