@@ -5,9 +5,10 @@
 > for package boundaries, dependencies and acceptance: B00–B11 are twelve base
 > packages, B12 is optional compatibility, and B13 is release hardening.
 > New claims belong only in the current board at the top of
-> [CLAIMS.md](COORDINATION/CLAIMS.md), with at most three ACTIVE implementation
-> packages. Preserve and reconcile existing in-flight ownership before new
-> claims. The task descriptions below retain behavioral requirements and
+> [CLAIMS.md](COORDINATION/CLAIMS.md). ACTIVE implementation packages have no
+> repository-wide numeric cap; dependencies, accountable ownership, exact write
+> scope and shared-file conflict constraints still apply. Preserve and reconcile
+> existing in-flight ownership before new claims. The task descriptions below retain behavioral requirements and
 > historical evidence; they do not authorize new T/P12 micro-slice claims.
 > The old forty-package count, 32–50 sizing rule and 3/5/10-task batches are
 > superseded. Historical status/count/date statements are not current progress.
@@ -1333,8 +1334,9 @@ merely because package IDs changed.
 `PHASE12-capability-packages.md`, `SURVIVAL-M1-2026-09-08.md` and
 `TEN-TASKS-2026-09-08.md` are historical plans. Their forty-package denominator,
 32–50 sizing restriction and earlier parallel batches no longer govern new
-claims. Use the current CLAIMS board, with at most three ACTIVE implementation
-packages. Preserve existing in-flight owners and reconcile overlapping work
+claims. Use the current CLAIMS board; there is no repository-wide numeric cap
+on ACTIVE implementation packages. Verify dependencies, preserve existing
+in-flight owners and declare exact write scope with overlapping work reconciled
 before opening a new claim. Source files, ledger keys, audit slices and
 sub-agent roles are internal checkpoints, not additional project tasks.
 
@@ -1752,9 +1754,10 @@ The delivery package is the unit of ownership and completion. Use the B00–B13
 boundaries in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`; B00–B11 are the
 twelve base packages. There is no 32–50 package-count requirement. Each package
 has one accountable owner in the current CLAIMS board, a defined dependency
-boundary and full runtime/presentation acceptance criteria. At most three
-implementation packages may be ACTIVE. Existing in-flight claims retain their
-owners while being mapped and reconciled; rebaselining is not a takeover.
+boundary and full runtime/presentation acceptance criteria. ACTIVE implementation
+packages have no repository-wide numeric cap; dependencies and exact write-scope
+and shared-file conflict constraints still apply. Existing in-flight claims
+retain their owners while being mapped and reconciled; rebaselining is not a takeover.
 
 Keep the logic, platform wiring, recipes, networking, UI, assets/localization,
 persistence and tests required for one working capability in that package.

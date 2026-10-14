@@ -31,7 +31,9 @@ public class MachineBlockItem extends BlockItem {
     private final MachineCatalogEntry entry;
 
     public MachineBlockItem(Block block, MachineCatalogEntry entry, Properties properties) {
-        super(block, properties);
+        super(block, org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
+            .filter(variant -> variant.maxItemStack() == 16).isPresent()
+            || CatalogBottleCrateRuntime.handles(entry) && entry.legacyId() != 8700 ? properties.stacksTo(16) : properties);
         this.entry = Objects.requireNonNull(entry, "entry");
     }
 
@@ -41,6 +43,13 @@ public class MachineBlockItem extends BlockItem {
 
     @Override
     public net.minecraft.world.InteractionResult place(net.minecraft.world.item.context.BlockPlaceContext context) {
+        if (CatalogBottleCrateRuntime.handles(entry)) {
+            try {
+                BottleCratePortable.read(context.getItemInHand(), this, entry, context.getLevel().registryAccess());
+            } catch (IllegalArgumentException invalid) {
+                return net.minecraft.world.InteractionResult.FAIL;
+            }
+        }
         if (FilterRuntime.supports(entry)) {
             try {
                 FilterPortable.read(context.getItemInHand(), this, entry, context.getLevel().registryAccess());
@@ -82,6 +91,10 @@ public class MachineBlockItem extends BlockItem {
         java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
         if (FilterRuntime.supports(entry)) FilterInteractions.appendTooltips(lines);
+        if (CatalogBookshelfRuntime.handles(entry)) BookshelfInteractions.appendTooltips(lines);
+        if (CatalogBottleCrateRuntime.handles(entry)) {
+            lines.add(Component.translatable("tooltip.gt6modern.bottle_crate.interact"));
+        }
 
         if (CatalogMassStorageRuntime.handles(entry)) {
             int capacity = CatalogMassStorageRuntime.capacityFor(entry);

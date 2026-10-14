@@ -41,6 +41,26 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
+            if (bookshelf.isPresent()) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, bookshelfModelJson(bookshelf.get().woodName()), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
+            var bottleWood = org.gt6modern.core.machine.BottleCrateState.variant(entry);
+            if (bottleWood.isPresent()) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                JsonObject states = facingBlockstateJson(id);
+                states.getAsJsonObject("variants").remove("facing=up");
+                states.getAsJsonObject("variants").remove("facing=down");
+                writes.add(DataProvider.saveStable(cache, states, assets.resolve("blockstates").resolve(path + ".json")));
+                writes.add(DataProvider.saveStable(cache, bottleCrateModel(bottleWood.get().name()),
+                    assets.resolve("models/block").resolve(path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(path + ".json")));
+                continue;
+            }
             String hopperDirectory = hopperTextureDirectory(entry);
             if (hopperDirectory != null) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
@@ -195,6 +215,53 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(id.getPath() + ".json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    /** Source MultiTileEntityBookShelf passes1–6, canonical facing NORTH. */
+    static JsonObject bookshelfModelJson(String wood) {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("wood", "minecraft:block/" + wood + "_planks");
+        textures.addProperty("particle", "#wood");
+        model.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        elements.add(bookshelfElement(0, 0, 0, 16, 1, 16));
+        elements.add(bookshelfElement(0, 15, 0, 16, 16, 16));
+        elements.add(bookshelfElement(0, 1, 0, 1, 15, 16));
+        elements.add(bookshelfElement(15, 1, 0, 16, 15, 16));
+        elements.add(bookshelfElement(1, 1, 7, 15, 15, 9));
+        elements.add(bookshelfElement(1, 7, 1, 15, 9, 15));
+        model.add("elements", elements);
+        return model;
+    }
+
+    private static JsonObject bookshelfElement(int x0, int y0, int z0, int x1, int y1, int z1) {
+        JsonObject element = new JsonObject();
+        JsonArray from = new JsonArray(); from.add(x0); from.add(y0); from.add(z0);
+        JsonArray to = new JsonArray(); to.add(x1); to.add(y1); to.add(z1);
+        element.add("from", from); element.add("to", to);
+        JsonObject faces = new JsonObject();
+        for (String side : List.of("north", "south", "east", "west", "up", "down")) {
+            JsonObject face = new JsonObject(); face.addProperty("texture", "#wood");
+            faces.add(side, face);
+        }
+        element.add("faces", faces);
+        return element;
+    }
+
+    static JsonObject bookshelfBlockstateJson(ResourceLocation id) {
+        JsonObject state = new JsonObject();
+        JsonObject variants = new JsonObject();
+        String[] sides = {"north", "east", "south", "west"};
+        for (int i = 0; i < sides.length; i++) {
+            JsonObject variant = new JsonObject();
+            variant.addProperty("model", id.getNamespace() + ":block/" + id.getPath());
+            if (i > 0) variant.addProperty("y", i * 90);
+            variants.add("facing=" + sides[i], variant);
+        }
+        state.add("variants", variants);
+        return state;
     }
 
     @Override
@@ -815,6 +882,41 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         String plainStorage = S9_STORAGE_PLAIN.get(tail);
         if (plainStorage != null) return new S9Model(s9PlainCubeJson(plainStorage), false);
         return null;
+    }
+
+    /** Nine wooden source render parts; bottles are dynamic geometry in BottleCrateRenderer. */
+    static JsonObject bottleCrateModel(String wood) {
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        root.addProperty("ambientocclusion", false);
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", "minecraft:block/" + wood + "_planks");
+        textures.addProperty("wood", "minecraft:block/" + wood + "_planks");
+        for (String layer : List.of("bottle_cap", "bottle_sides", "bottle_top")) {
+            textures.addProperty(layer, "gt6modern:block/machine/bottle_crate/" + layer);
+        }
+        root.add("textures", textures);
+        int[][] boxes = {{1,0,1,15,1,15}, {1,1,5,15,5,6}, {1,1,10,15,5,11},
+            {5,1,1,6,4,15}, {10,1,1,11,4,15}, {0,0,0,1,8,16}, {15,0,0,16,8,16},
+            {1,5,0,15,7,1}, {1,5,15,15,7,16}};
+        JsonArray elements = new JsonArray();
+        for (int[] bounds : boxes) {
+            JsonObject element = new JsonObject();
+            JsonArray from = new JsonArray(), to = new JsonArray();
+            for (int axis = 0; axis < 3; axis++) { from.add(bounds[axis]); to.add(bounds[axis + 3]); }
+            element.add("from", from);
+            element.add("to", to);
+            JsonObject faces = new JsonObject();
+            for (String side : List.of("down", "up", "north", "south", "west", "east")) {
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#wood");
+                faces.add(side, face);
+            }
+            element.add("faces", faces);
+            elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
     }
 
     /** Source Bin render passes: full-width top slab and inset body, each with two layers. */

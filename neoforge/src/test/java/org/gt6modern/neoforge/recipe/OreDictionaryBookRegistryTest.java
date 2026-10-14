@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.recipe;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,6 +22,11 @@ import org.junit.jupiter.api.Test;
 class OreDictionaryBookRegistryTest {
     private static final RegistryAccess REGISTRIES =
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    @org.junit.jupiter.api.AfterEach
+    void restoreSourceBase() {
+        OreDictionaryBookRegistry.publish(OreDictionaryBookRegistry.prepareSource(List.of(), OreDictionaryBookRegistry.baseEntries()));
+    }
+
     @Test
     void sourceSnapshotStartsFromBaseAndUsesLegacyItemIdentityWithoutComponents() {
         var protectedDisc = stack("minecraft:music_disc_13", Map.of(component("test:variant"), "1"));
@@ -66,6 +72,27 @@ class OreDictionaryBookRegistryTest {
             "Invalid universal recipe gt6modern:malformed:"));
 
         assertEquals(30, OreDictionaryBookRegistry.tier(oldDisc).orElseThrow());
+    }
+
+    @Test
+    void serverRecordDisplayTierSurvivesClientRegistryWithoutReloadRecords() {
+        var record = stack("minecraft:music_disc_13", Map.of());
+        OreDictionaryBookRegistry.publish(OreDictionaryBookRegistry.prepareSource(List.of(record), OreDictionaryBookRegistry.baseEntries()));
+        var server = new org.gt6modern.neoforge.machine.CatalogBookshelfRuntime(
+            () -> {}, () -> {}, () -> true, (side, item) -> true, (side, item) -> true);
+        server.itemHandler(null).insertItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MUSIC_DISC_13), false);
+        var packet = server.saveVisual(REGISTRIES);
+        assertEquals(30, packet.getIntArray("display_tiers")[0]);
+        OreDictionaryBookRegistry.publish(OreDictionaryBookRegistry.prepareSource(List.of(), OreDictionaryBookRegistry.baseEntries()));
+        assertTrue(OreDictionaryBookRegistry.tier(record).isEmpty());
+        var client = new org.gt6modern.neoforge.machine.CatalogBookshelfRuntime(
+            () -> {}, () -> {}, () -> false, (side, item) -> false, (side, item) -> false);
+        client.loadVisual(packet, REGISTRIES);
+        assertEquals(30, client.displayTier(0));
+        assertTrue(client.stackInSlot(0).isEmpty(), "visual projection must not copy server inventory");
+        assertTrue(server.stackInSlot(0).is(net.minecraft.world.item.Items.MUSIC_DISC_13));
+        assertFalse(packet.contains("Items"));
+        assertEquals(0, client.enchantPowerBonus());
     }
 
     private static RecipeItemStack stack(String id, Map<NamespacedId, String> components) {

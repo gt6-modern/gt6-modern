@@ -18,8 +18,9 @@ import org.gt6modern.core.registry.NamespacedId;
 
 /** Reload-owned modern snapshot of the legacy book/record texture-tier side effect. */
 public final class OreDictionaryBookRegistry {
-    /** Non-OreDict entries are currently empty; every prepare starts from this authority. */
-    private static final Map<NamespacedId, Integer> BASE_ENTRIES = Map.of();
+    /** Fixed source declarations; record additions remain owned by each successful reload. */
+    private static final Map<NamespacedId, Integer> BASE_ENTRIES = BookshelfSourceItems.entries().entrySet().stream()
+        .collect(java.util.stream.Collectors.toUnmodifiableMap(Map.Entry::getKey, entry -> entry.getValue().tier()));
     private static volatile Map<NamespacedId, Integer> entries = BASE_ENTRIES;
 
     private OreDictionaryBookRegistry() {}
@@ -60,6 +61,16 @@ public final class OreDictionaryBookRegistry {
         Integer tier = entries.get(NamespacedId.parse(id.toString()));
         return tier == null ? OptionalInt.empty() : OptionalInt.of(tier);
     }
+
+    /** Source enchanting membership, independent of display tier and item components. */
+    public static int enchantPoints(ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        NamespacedId id = NamespacedId.parse(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
+        var profile = BookshelfSourceItems.entries().get(id);
+        return entries.containsKey(id) && profile != null ? profile.enchantPoints() : 0;
+    }
+
+    static Map<NamespacedId, Integer> baseEntries() { return BASE_ENTRIES; }
 
     static OptionalInt tier(RecipeItemStack stack) {
         Integer tier = entries.get(stack.itemId());
