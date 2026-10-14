@@ -43,8 +43,8 @@ public final class FilterBlockCraftingRecipeProvider implements DataProvider {
             "Z", material("foil", "zinc"), "Q", item(cover(1000))), COVERS, 162, "CR.shaped"));
         recipes.put("fluid_filter_cover", shaped(cover(1024), List.of("Z Z", " Q ", "Z Z"), Map.of(
             "Z", material("foil", "zinc"), "Q", item(cover(1000))), COVERS, 163, "CR.shaped"));
-        recipes.put("reset_item_filter_cover", reset(cover(1023), COVERS, 133));
-        recipes.put("reset_fluid_filter_cover", reset(cover(1024), COVERS, 134));
+        recipes.put("reset_item_filter_cover", reset(cover(1023), filterCover(1023), COVERS, 133));
+        recipes.put("reset_fluid_filter_cover", reset(cover(1024), filterCover(1024), COVERS, 134));
         recipes.put("electrum_medium_item_pipe", pipe(ITEM_PIPE, "electrum", "MultiTileEntityPipeItem", 77));
         recipes.put("galvanized_medium_fluid_pipe", pipe(FLUID_PIPE, "steel_galvanized", "MultiTileEntityPipeFluid", 94));
         return Collections.unmodifiableMap(recipes);
@@ -53,12 +53,12 @@ public final class FilterBlockCraftingRecipeProvider implements DataProvider {
     private static JsonObject filter(int id, int line, List<String> pattern, boolean robust, boolean fluidOnly) {
         Map<String, JsonObject> keys = new LinkedHashMap<>();
         keys.put("M", material(robust ? "casing_machine_double" : "casing_machine", "steel_galvanized"));
-        keys.put("Z", item(cover(fluidOnly ? 1024 : 1023)));
+        keys.put("Z", filterCover(fluidOnly ? 1024 : 1023));
         keys.put("h", tool("craftingToolHardHammer"));
         keys.put("w", tool("craftingToolWrench"));
         if (id != 30256) keys.put("X", item(FLUID_PIPE));
         if (id != 30257) keys.put("Y", item(ITEM_PIPE));
-        if (id == 30258) keys.put("F", item(cover(1024)));
+        if (id == 30258) keys.put("F", filterCover(1024));
         return shaped(machine(id), pattern, keys, MACHINES, line, "aRegistry.add");
     }
 
@@ -88,10 +88,14 @@ public final class FilterBlockCraftingRecipeProvider implements DataProvider {
     }
 
     private static JsonObject reset(String item, String path, int line) {
+        return reset(item, item(item), path, line);
+    }
+
+    private static JsonObject reset(String item, JsonObject input, String path, int line) {
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "gt6modern:source_shapeless");
         JsonArray ingredients = new JsonArray();
-        ingredients.add(item(item));
+        ingredients.add(input);
         recipe.add("ingredients", ingredients);
         recipe.add("result", result(item));
         recipe.add("source", source(path, line, "CR.shapeless"));
@@ -124,6 +128,16 @@ public final class FilterBlockCraftingRecipeProvider implements DataProvider {
         ingredient.addProperty("item", id);
         JsonObject binding = new JsonObject();
         binding.add("ingredient", ingredient);
+        return binding;
+    }
+
+    /** Catalog and detached functional covers are the same source IL.Cover_Filter identity. */
+    private static JsonObject filterCover(int id) {
+        JsonArray alternatives = new JsonArray();
+        alternatives.add(item(cover(id)).get("ingredient"));
+        alternatives.add(item("gt6modern:" + (id == 1023 ? "item" : "fluid") + "_filter_cover").get("ingredient"));
+        JsonObject binding = new JsonObject();
+        binding.add("ingredient", alternatives);
         return binding;
     }
 

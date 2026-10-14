@@ -2,9 +2,14 @@
   "type": "gt6modern:source_shapeless",
   "ingredients": [
     {
-      "ingredient": {
-        "item": "gt6modern:standalone_multi_item_technological_1023"
-      }
+      "ingredient": [
+        {
+          "item": "gt6modern:standalone_multi_item_technological_1023"
+        },
+        {
+          "item": "gt6modern:item_filter_cover"
+        }
+      ]
     }
   ],
   "result": {

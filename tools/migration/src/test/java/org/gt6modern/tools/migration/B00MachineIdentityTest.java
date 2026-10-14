@@ -9,6 +9,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
+import java.util.HexFormat;
+import java.util.Set;
 import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
@@ -41,7 +47,7 @@ class B00MachineIdentityTest {
         });
 
         int totalDefinitions = catalog.getAsJsonArray("machineDefinitions").size();
-        assertEquals(1390, totalDefinitions, "total machineDefinitions count");
+        assertEquals(1400, totalDefinitions, "total machineDefinitions count");
 
         int axleCount = 0;
         int metalAxleCount = 0;
@@ -88,5 +94,36 @@ class B00MachineIdentityTest {
             gearBoxCount++;
         }
         assertEquals(13, gearBoxCount, "13 Custom Gearbox ids");
+    }
+
+    @Test
+    void twoVanillaStorageExpansionsKeepEveryOtherShippedCatalogRowByteIdentical()
+            throws IOException, NoSuchAlgorithmException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        String tsv = generated.files().get(
+            "core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
+        Set<String> expandedStorageIds = Set.of("gt6modern:machine/storage_item/7000226",
+            "gt6modern:machine/storage_item/7001", "gt6modern:machine/storage_item/7002",
+            "gt6modern:machine/storage_item/7003", "gt6modern:machine/storage_item/7004",
+            "gt6modern:machine/storage_item/7005",
+            "gt6modern:machine/storage_item/8700229", "gt6modern:machine/storage_item/8701",
+            "gt6modern:machine/storage_item/8702", "gt6modern:machine/storage_item/8703",
+            "gt6modern:machine/storage_item/8704", "gt6modern:machine/storage_item/8705");
+        StringBuilder unchanged = new StringBuilder("schemaVersion\t1\n");
+        int rowCount = 0;
+        for (String line : tsv.lines().skip(1).toList()) {
+            String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))),
+                StandardCharsets.UTF_8);
+            if (expandedStorageIds.contains(id)) continue;
+            unchanged.append(line).append('\n');
+            rowCount++;
+        }
+        assertEquals(1_388, rowCount);
+        // Pinned pre-expansion eaf9af81: original TSV minus exactly the two corrected Oak representatives.
+        // This protects every field and the ordering of all unrelated shipped identities.
+        assertEquals("a082b1f1fb47eaa3154a54c07b918793caf3e6fa4bf94ff7b2eac14e41ba7639",
+            HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+                .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }
 }

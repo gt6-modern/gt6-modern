@@ -152,7 +152,10 @@ class CatalogChestWorldHostTest {
         assertFalse(others.isEmpty());
         for (MachineCatalogEntry e : others) {
             Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(e.id().toString())).get();
-            int expectedStackSize = (ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709) ? 16 : 64;
+            int expectedStackSize = org.gt6modern.core.machine.BookshelfVariant.forEntry(e)
+                .map(org.gt6modern.core.machine.BookshelfVariant::maxItemStack)
+                .orElse((ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709
+                    || CatalogBottleCrateRuntime.handles(e) && e.legacyId() != 8700) ? 16 : 64);
             assertEquals(expectedStackSize, block.asItem().getDefaultInstance().getMaxStackSize(), e.id().toString());
         }
     }

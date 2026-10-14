@@ -964,3 +964,34 @@ This named stage extends the earlier **item-only** recovery stage; it does not r
 - **INTENTIONAL_CHANGE:** simulation does not create an absent pool/row; safe saturation avoids long overflow; explicit bounded transfer sessions retain pre-operation amounts for rollback, including void-excess input. Old generic-shell covers remain recoverable but inactive, while all new Bin cover installation is rejected. See the matching [decision entry](DECISIONS.md#b04-ender-garbage-bin-and-dual-media-pool-boundaries-2026-10-12).
 
 The new `Trash.png` import and geometry provenance are recorded in [ASSET_PROVENANCE](topics/ASSET_PROVENANCE.md#b04-ender-garbage-bin-menu-and-source-geometry-2026-10-12). Current evidence and unperformed gates are separated in [PARITY_MATRIX](PARITY_MATRIX.md#b04-ender-garbage-bin-and-dual-media-recovery-candidate-2026-10-12).
+
+## B04 six vanilla wood bookshelves7000–7005 (candidate 2026-10-12)
+
+Pinned source commit `3703e40308c8c030763fd6297dea8b210d2a77b1`:
+
+| Legacy source/symbol | Classification | Modern boundary |
+|---|---|---|
+| `gregtech/loaders/b/Loader_MultiTileEntities.java:181`, `gregapi/load/LoaderWoodDictionary.java:51–56` | TRANSLATE_MODEL | Six explicit identities in BookshelfVariant and the narrowly pinned LegacyMachineCatalogGenerator expansion; historical Oak registry retained; five added identities. |
+| `gregapi/block/multitileentity/MultiTileEntityRegistry.java:208`, `gregapi/util/CR.java:161–169,344,355–356` | KEEP_LOGIC | BookshelfCraftingRecipeProvider, six same-species planks plus actual saw/file/soft-hammer and nonmirrored source crafting. |
+| `gregapi/tileentity/inventories/MultiTileEntityBookShelf.java:174–265,352–369`; `gregapi/util/UT.java:1734–1743` | KEEP_LOGIC / REWRITE_PLATFORM | BookshelfState point mapping/timer/latch, CatalogBookshelfRuntime28×1 stacks, native tool/use interactions, weak redstone, covers and sided automation. |
+| `MultiTileEntityBookShelf.java:63–93,144–169` | TRANSLATE_MODEL / REWRITE_PLATFORM | Versioned modern stacks/components and signal save/client update; real enchant-power hook and source normal/enchanted points. |
+| `gregapi/load/LoaderBookList.java:33–53`; `gregtech/items/MultiItemBooks.java:45–68`; direct BOOK_REGISTER entries in `MultiItemRandomTools.java` and `MultiItemTechnological.java`; `Loader_Recipes_OreDict.java:168` | KEEP_LOGIC | One bounded BookshelfSourceItems/OreDictionaryBookRegistry authority for current registered base items, separate point classification, preserved record reload behavior. |
+| `MultiTileEntityBookShelf.java:288–349`; `gregtech/loaders/a/Loader_Others.java:59–179`; `gregapi/wooddict/PlankEntry.java:120` | REWRITE_PLATFORM | Six baked wood frames, two-face28slot dynamic source geometry/UV/tints and40 unchanged CC0 texture imports. |
+| Source item stack16 vs published modern Oak64 | INTENTIONAL_CHANGE | Existing Oak64 retained for save compatibility; new five16. See bookshelf decision. |
+| Loader_Others BOOK_GT_BACK/SIDE for display tier12 | INTENTIONAL_CHANGE | Uncertain logo-derivative licensing: reuse verified CC0 colored-book source textures with blue tint; source geometry preserved, pixel equivalence not claimed. |
+| MultiTileEntityBookShelf dungeon-marker generation; wood7900/7800 and metal templates | DROP_PENDING | Separate B09/world-generation or future B04 variant work; not expanded or marked complete here. |
+
+Acceptance status belongs to the stage report; these mappings alone do not establish runtime parity or B04 completion.
+
+## B04 six vanilla Bottle Crates — candidate (2026-10-12)
+
+Pinned source: GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1.
+
+- **KEEP_LOGIC:** BottleCrate:104–128,227–239 and ST.add:1074–1128 → BottleCrateState/CatalogBottleCrateRuntime: nine world-aligned cells, whole-stack clicks, one-slot player return, source bottle filter and all-side item automation.
+- **TRANSLATE_MODEL:** BottleCrate:228–230 and TileEntityBase05Inventories:70–76 → versioned runtime/portable CustomData and native carrier loot/place. Item components are preserved; default fallback glass is not initial inventory. Removed/current-loaded-host ownership guards replace legacy runtime assumptions.
+- **REWRITE_PLATFORM:** BottleCrate:60–95,143–225 → MachineBlock/Entity/Item, BottleCrateInteractions and BottleCrateRenderer: separate collision/selection, no support/light obstruction/covers, synchronized occupied slots, fluid appearance, inherited horizontal wrench rotation. Source coordinate convention maps to modern opposite-yaw placement.
+- **KEEP_LOGIC / TRANSLATE_MODEL:** Loader_MultiTileEntities:184, LoaderWoodDictionary:51–56, CR:344–356 and LoaderOreDictReRegistrations:653,963–974 → narrow six-entry catalog expansion and BottleCrateCraftingRecipeProvider. Preserve old8700229, add8701–8705, exact3planks/2bolts/1glue, tool wear, native container remainders and nonmirrored layout.
+- **INTENTIONAL_CHANGE:** Existing Oak defaultstack64 compatibility, new five source stack16; all nonempty portable carriers single. Existing modern fixed filled-fluid bottles retain their natural stack1. Old Oak paid covers are private recovery-only state, never active cover policy. See [decision](DECISIONS.md#b04-six-vanilla-bottle-crates-full-stack-cells-and-portable-inventory-2026-10-12).
+- **DROP_PENDING:** Metal8600189, other source plank indices, third-party BoP/HBM display exceptions and upstream complete B02 bolt/glue/tool manufacturing. No unavailable cross-mod container is fabricated.
+
+The three directly imported CC0 sprites are recorded in [ASSET_PROVENANCE](topics/ASSET_PROVENANCE.md); the [stage report](reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md) distinguishes code, static review and executed gates.

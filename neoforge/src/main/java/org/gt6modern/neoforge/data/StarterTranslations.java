@@ -80,6 +80,8 @@ public final class StarterTranslations {
         addColoredClayPitTranslations(translations, locale);
         addCompleteCatalogTranslations(translations, locale);
         addMachineVariantTranslations(translations, locale);
+        translations.put("tooltip.gt6modern.bottle_crate.interact", locale.equals(ZH_CN)
+            ? "无界面：点击格子存取整叠瓶子；扳手调整朝向" : "No GUI: click a cell to store or take a full bottle stack; wrench sets facing");
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
@@ -159,6 +161,8 @@ public final class StarterTranslations {
             ? "按前缀过滤物品；流体不受本过滤器限制" : "Filters item prefixes; fluids pass this filter");
         translations.put("gui.gt6modern.filter.prefix", locale.equals(ZH_CN)
             ? "已选前缀：%1$s" : "Selected prefix: %1$s");
+        translations.put("gui.gt6modern.filter.any_material", locale.equals(ZH_CN)
+            ? "任意材料" : "Any material");
         translations.put("gui.gt6modern.filter.prefix_unset", locale.equals(ZH_CN)
             ? "未选择前缀：拦截所有物品" : "No prefix selected: all items are blocked");
         translations.put("gui.gt6modern.filter.prefix_hint", locale.equals(ZH_CN)
@@ -189,6 +193,10 @@ public final class StarterTranslations {
             ? "扳手：设置主面朝向" : "Wrench: set primary facing");
         translations.put("tooltip.gt6modern.filter.monkey_wrench", locale.equals(ZH_CN)
             ? "活动扳手：设置副面朝向" : "Monkey wrench: set secondary facing");
+        translations.put("tooltip.gt6modern.bookshelf.no_gui", locale.equals(ZH_CN)
+            ? "28个单件储物格；点击书架前后两面存取" : "28 single-item slots; click either shelf face");
+        translations.put("tooltip.gt6modern.bookshelf.tools", locale.equals(ZH_CN)
+            ? "钳子可取出物品；放大镜可查看物品" : "Pincers retrieve items; magnifying glass inspects them");
         translations.put("tooltip.gt6modern.filter.magnifying_glass", locale.equals(ZH_CN)
             ? "放大镜：查看模式与朝向" : "Magnifying glass: report mode and facings");
         translations.put("message.gt6modern.filter.cleared", locale.equals(ZH_CN)
@@ -1368,6 +1376,24 @@ public final class StarterTranslations {
     }
 
     static String replayParameterizedMachineName(MachineCatalogEntry entry, boolean chinese) {
+        var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
+        if (bookshelf.isPresent()) {
+            return switch (bookshelf.get()) {
+                case OAK -> chinese ? "橡木书架" : "Oak Bookshelf";
+                case SPRUCE -> chinese ? "云杉木书架" : "Spruce Bookshelf";
+                case BIRCH -> chinese ? "白桦木书架" : "Birch Bookshelf";
+                case JUNGLE -> chinese ? "丛林木书架" : "Jungle Bookshelf";
+                case ACACIA -> chinese ? "金合欢木书架" : "Acacia Bookshelf";
+                case DARK_OAK -> chinese ? "深色橡木书架" : "Dark Oak Bookshelf";
+            };
+        }
+        var bottleWood = org.gt6modern.core.machine.BottleCrateState.variant(entry);
+        if (bottleWood.isPresent()) {
+            int index = bottleWood.get().index();
+            String[] en = {"Oak", "Spruce", "Birch", "Jungle", "Acacia", "Dark Oak"};
+            String[] zh = {"橡木", "云杉木", "白桦木", "丛林木", "金合欢木", "深色橡木"};
+            return chinese ? zh[index] + "瓶架" : en[index] + " Bottle Crate";
+        }
         StringBuilder english = new StringBuilder();
         StringBuilder simplified = new StringBuilder();
         java.util.regex.Matcher voltage = java.util.regex.Pattern.compile("VN\\[(\\d+)\\]").matcher("");
