@@ -1982,7 +1982,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
         if (bookshelf != null) tag.put("catalog_bookshelf", bookshelf.saveVisual(registries));
         if (filter != null) tag.put(FILTER_RUNTIME_NBT, filter.save(registries));
-        if (bottleCrate != null) tag.put("gt6modern_bottle_crate_visual", bottleCrate.save(registries));
+        if (bottleCrate != null) tag.put("gt6modern_bottle_crate_visual", bottleCrate.saveVisual(registries));
         tag.put(ATTACHMENT_VISUALS_NBT, attachments.createVisualUpdateTag());
         if (extender != null) {
             tag.put(EXTENDER_RUNTIME_NBT, extender.save());
@@ -2010,7 +2010,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (bottleCrate != null && tag.contains("gt6modern_bottle_crate_visual", Tag.TAG_COMPOUND)) {
             try {
-                bottleCrate.load(tag.getCompound("gt6modern_bottle_crate_visual"), registries);
+                bottleCrate.loadVisual(tag.getCompound("gt6modern_bottle_crate_visual"), registries);
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn("Ignoring malformed Bottle Crate visual: {}", exception.getMessage());
             }

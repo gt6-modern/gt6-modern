@@ -6,6 +6,8 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Predicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -14,6 +16,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.machine.BottleCrateState;
 import org.gt6modern.core.machine.MachineCatalogEntry;
@@ -28,6 +35,12 @@ public final class CatalogBottleCrateRuntime implements Container {
     private final BooleanSupplier active;
     private boolean removed;
     private CompoundTag removedState;
+    private Visual[] clientVisuals;
+    /** Immutable appearance only; never an inventory or portable ItemStack representation. */
+    public record Visual(boolean occupied, boolean filled, int fluidId, int tintOverride) {}
+    private static final Visual EMPTY_VISUAL = new Visual(false, false, 0, 0);
+    private static final Visual GLASS_VISUAL = new Visual(true, false, 0, 0);
+    private static final int VISUAL_WORDS_PER_SLOT = 3;
     private final IItemHandler handler = new IItemHandler() {
         @Override public int getSlots() { return SLOT_COUNT; }
         @Override public ItemStack getStackInSlot(int slot) {
@@ -178,6 +191,77 @@ public final class CatalogBottleCrateRuntime implements Container {
         if (isEmpty()) return;
         for (int slot = 0; slot < SLOT_COUNT; slot++) stacks.set(slot, ItemStack.EMPTY);
         setChanged();
+    }
+
+    public Visual visual(int slot) {
+        BottleCrateState.validateSlot(slot);
+        return clientVisuals == null ? projectVisual(stacks.get(slot)) : clientVisuals[slot];
+    }
+
+    /** Client prediction uses display occupancy; server decisions always use authoritative stacks. */
+    public boolean isOccupiedForInteraction(int slot, boolean clientSide) {
+        BottleCrateState.validateSlot(slot);
+        return clientSide ? visual(slot).occupied() : !stacks.get(slot).isEmpty();
+    }
+
+    private static Visual projectVisual(ItemStack stack) {
+        if (stack.isEmpty()) return EMPTY_VISUAL;
+        if (stack.is(Items.GLASS_BOTTLE)) return GLASS_VISUAL;
+        FluidStack contents = FluidUtil.getFluidHandler(stack.copyWithCount(1))
+            .map(handler -> handler.getFluidInTank(0)).orElse(FluidStack.EMPTY);
+        var fluid = contents.isEmpty() ? Fluids.WATER : contents.getFluid();
+        int tint = 0;
+        PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
+        if (potion != null) tint = 0xff000000 | potion.getColor();
+        if (stack.is(Items.EXPERIENCE_BOTTLE)) tint = 0xff000000 | new PotionContents(Potions.LEAPING).getColor();
+        return new Visual(true, true, BuiltInRegistries.FLUID.getId(fluid), tint);
+    }
+
+    /** Fixed 27-integer projection; item and fluid components stay in server persistence. */
+    public CompoundTag saveVisual(HolderLookup.Provider registries) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("schema_version", 1);
+        tag.putInt("size", SLOT_COUNT);
+        int[] cells = new int[SLOT_COUNT * VISUAL_WORDS_PER_SLOT];
+        for (int slot = 0; slot < SLOT_COUNT; slot++) {
+            Visual visual = projectVisual(stacks.get(slot));
+            int offset = slot * VISUAL_WORDS_PER_SLOT;
+            cells[offset] = visual.occupied() ? visual.filled() ? 2 : 1 : 0;
+            cells[offset + 1] = visual.fluidId();
+            cells[offset + 2] = visual.tintOverride();
+        }
+        tag.putIntArray("cells", cells);
+        return tag;
+    }
+
+    /** Atomically update only the client display; never overwrite stacks or notify the server. */
+    public void loadVisual(CompoundTag tag, HolderLookup.Provider registries) {
+        if (!tag.contains("schema_version", Tag.TAG_INT) || tag.getInt("schema_version") != 1
+                || !tag.contains("size", Tag.TAG_INT) || tag.getInt("size") != SLOT_COUNT
+                || !tag.contains("cells", Tag.TAG_INT_ARRAY)) {
+            throw new IllegalArgumentException("Invalid bottle crate visual schema");
+        }
+        int[] cells = tag.getIntArray("cells");
+        if (cells.length != SLOT_COUNT * VISUAL_WORDS_PER_SLOT) {
+            throw new IllegalArgumentException("Wrong bottle crate visual cell count");
+        }
+        Visual[] draft = new Visual[SLOT_COUNT];
+        for (int slot = 0; slot < SLOT_COUNT; slot++) {
+            int offset = slot * VISUAL_WORDS_PER_SLOT;
+            int kind = cells[offset], fluidId = cells[offset + 1], tint = cells[offset + 2];
+            if (kind < 0 || kind > 2 || kind != 2 && (fluidId != 0 || tint != 0)
+                    || tint != 0 && tint >>> 24 != 0xff) {
+                throw new IllegalArgumentException("Invalid bottle crate visual cell");
+            }
+            if (kind == 2) {
+                var fluid = BuiltInRegistries.FLUID.byId(fluidId);
+                if (fluid == null || fluid == Fluids.EMPTY || BuiltInRegistries.FLUID.getId(fluid) != fluidId) {
+                    throw new IllegalArgumentException("Unknown bottle crate visual fluid");
+                }
+                draft[slot] = new Visual(true, true, fluidId, tint);
+            } else draft[slot] = kind == 1 ? GLASS_VISUAL : EMPTY_VISUAL;
+        }
+        clientVisuals = draft;
     }
 
     public CompoundTag save(HolderLookup.Provider registries) {

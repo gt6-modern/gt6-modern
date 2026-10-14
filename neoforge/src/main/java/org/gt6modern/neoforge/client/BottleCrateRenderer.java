@@ -8,20 +8,14 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidUtil;
 import org.gt6modern.neoforge.machine.CatalogBottleCrateRuntime;
 
-/** Source BottleCrate render passes 9–35, using actual inventory contents and modern fluid appearance. */
+/** Source BottleCrate render passes 9–35, using bounded server appearance and registered fluid visuals. */
 public final class BottleCrateRenderer {
     private BottleCrateRenderer() {}
 
@@ -31,18 +25,14 @@ public final class BottleCrateRenderer {
         TextureAtlasSprite top = sprite(texture("bottle_top"));
         TextureAtlasSprite cap = sprite(texture("bottle_cap"));
         for (int slot = 0; slot < CatalogBottleCrateRuntime.SLOT_COUNT; slot++) {
-            ItemStack stack = crate.getItem(slot);
-            if (stack.isEmpty()) continue;
+            var visual = crate.visual(slot);
+            if (!visual.occupied()) continue;
             float x = 1 + 5 * (slot % 3), z = 1 + 5 * (slot / 3);
-            if (!stack.is(Items.GLASS_BOTTLE)) {
-                FluidStack contents = FluidUtil.getFluidHandler(stack.copyWithCount(1))
-                    .map(handler -> handler.getFluidInTank(0)).orElse(FluidStack.EMPTY);
-                if (contents.isEmpty()) contents = new FluidStack(Fluids.WATER, 250);
+            if (visual.filled()) {
+                // Components are deliberately absent; registered-fluid appearance is client-owned.
+                FluidStack contents = new FluidStack(BuiltInRegistries.FLUID.byId(visual.fluidId()), 250);
                 IClientFluidTypeExtensions appearance = IClientFluidTypeExtensions.of(contents.getFluid());
-                int color = appearance.getTintColor(contents);
-                PotionContents potion = stack.get(DataComponents.POTION_CONTENTS);
-                if (potion != null) color = 0xff000000 | potion.getColor();
-                if (stack.is(Items.EXPERIENCE_BOTTLE)) color = 0xff000000 | new PotionContents(Potions.LEAPING).getColor();
+                int color = visual.tintOverride() == 0 ? appearance.getTintColor(contents) : visual.tintOverride();
                 TextureAtlasSprite fluid = sprite(appearance.getStillTexture(contents));
                 box(poseStack, buffers.getBuffer(Sheets.translucentCullBlockSheet()),
                     x + 0.16F, 1, z + 0.16F, x + 4 - 0.16F, 12, z + 4 - 0.16F,
@@ -79,6 +69,7 @@ public final class BottleCrateRenderer {
             TextureAtlasSprite texture = side == Direction.UP ? top : sides;
             for (float[] point : points) {
                 // Legacy block textures use absolute block-local UVs; the CC0 sheet contains all three columns.
+                // Minecraft 1.21.1 sprite interpolation consumes normalized 0..1 coordinates.
                 float u = side.getAxis() == Direction.Axis.X ? point[2] : point[0];
                 float v = side == Direction.UP ? point[2] : 1 - point[1];
                 output.addVertex(poses.last(), point[0], point[1], point[2]).setColor(color)
