@@ -92,3 +92,35 @@ Complete the published independent review. The complete default full GameTest ca
 ## Next task
 
 B04 Mechanical Safe is the next separately owned storage stage. Finish this candidate's published review; the six full-native prerequisite failures and broader B04 acceptance remain open.
+
+## Main integration and fresh recovery validation (2026-10-14)
+
+The normal local merge is `fcff60f8451b8f20cb4ede375edaddaf7a67fca4`, tree `0ac49f372328c3d16c78a22af6630704e364cd96`, with real parents `93af951e51a79be7867da6d9ef2022cb796639b6` (PR407) and `95d1b0b6152eee46556d0efc9c8e746d4d82c1f1` (main). The actual base is `10ad860f17fbe011df0d1bfa03199a4bb169a202`. These new results bind this committed merge, not an unresolved index or the historical source IDs above. Main's late Bookshelf wrench-priority and compact large-written-book update fixes are retained byte-for-byte.
+
+### Restoration and merge resolution
+
+The original PR406 checkpoint was downloaded through Library and verified against its recorded 57,005,621-byte size and SHA256 `486942e3462cf1e7c76a543266eaf9a9d5bef0c7df3ffbc01f039e3528a4c455`. Its complete 71,158-entry manifest and source tree were checked. Genuine missing GitHub commit/tree/blob objects were recovered with exact object hashes; no ancestry was synthesized. Inherited shallow boundaries and incomplete historical trees remain explicitly recorded.
+
+The normal merge produced five conflicts: PARITY and four generated JSON files. PARITY resolution removed only the three conflict-marker lines and retained both appended histories. No Java file conflicted. The four derived entries were resolved only through official generators. The two historical CRLF Java blobs remain raw-identical to Git even though current LF attributes make them appear modified; they were neither normalized nor hidden. `gradlew.bat` retains its documented checkout conversion.
+
+### Independent official generation
+
+Two actual `:neoforge:runData --rerun --no-build-cache` executions and two separate actual `:migration-tools:generateReviewedContent --rerun --no-build-cache` executions completed. All 47,643 outputs were byte-identical across complete passes: 47,562 resource payloads, 42 HashCache records and 39 migration outputs. The second runData reported zero writes/removals; reviewed-content generation rewrites files unconditionally, so its criterion is zero added, removed or byte-changed outputs. Both `en_us` and `zh_cn` contain 15,260 keys. Only the four reserved generated conflict files changed; locale payloads were already correctly auto-merged.
+
+Dependency hydration is preparation evidence, not a test result. The first offline runData attempt downloaded official Mojang assets directly, then failed before provider execution on an uncached NeoForge configuration artifact. An approved online `prepareDataRun` filled that artifact; the new offline retry succeeded. The failed attempt and all preparation logs are retained. Gradle's `--offline` option is not represented as proof of network isolation.
+
+### Fresh Java and native results
+
+- Focused Java: 88 fresh tests, zero failures/errors/skips: core20, NeoForge61, migration7. All 17 XML suites were newly generated.
+- Full Java and build: 4,391 fresh tests, zero failures/errors/skips: core2040, localization3, migration331, NeoForge2017. All 914 XML suites were newly generated. Each of the four module test tasks was explicitly invoked with `--rerun`, followed by `build --no-build-cache`; root lifecycle `test --rerun` alone was not used as a freshness claim. Build exit0 in10m31s, with36 executed tasks and20 up-to-date dependencies. Reused compilation/preparation tasks are not represented as fresh test execution.
+- Targeted native20 r2: all20 exact metadata-bound official lime-marker results passed. The selection comprises12 Bottle Crate cases, six explicitly newly selected shared Bookshelf seams (source acquisition, all-six-host persistence, destruction, physical unload, real hopper and real item-pipe), and the late wrench/large-packet regressions. This is a current annotation-derived selection, not a recovered historical driver.
+- Native lifecycle: the exact nine-chunk removal was acknowledged, the force-load query was empty, normal stop was acknowledged, players/worlds were saved, and launcher/driver exits were0 without forced termination. Actual server PID166/start_ticks2317133 was captured at readiness. Complete before/ready/after process sweeps ran inside the same driver invocation with stable observer and PID1 identities; no Java process survived normal stop. The full Java build separately recorded an equivalent same-invocation empty post-run sweep before releasing the serial JVM lane.
+- Native20 r1 is preserved separately: all20 behavior cases and cleanup/normal stop passed, but its original driver did not capture actual server identity. Later cross-exec empty process sweeps cannot prove visibility into that original namespace. Its OS lifecycle qualification remains UNVERIFIED; the complete r2 is a new execution, not a relabeling of r1.
+
+All 67,861 modern tracked payloads were bound before and after these new runs, with unchanged commit/index tree and the documented checkout exception. Real legacy source was pinned at `3703e40308c8c030763fd6297dea8b210d2a77b1` / tree `a164302f62a326208fd2076de6fb7cdb0b4602ee`. No source, build or world symlinks were used.
+
+### Evidence and remaining boundaries
+
+The exact committed source, genuine legacy source/Git, generation/preparation logs and proofs are in `PR407-normal-merge-fcff60f8-generation-checkpoint.tar.gz` (123,583,049 bytes; SHA256 `12d827a1a68bc0e3f7a4508eab793d3a6147c15a27dcb28bd32f834bdf7c57d3`), verified through an official Library roundtrip. Fresh focused/full XML, both stopped native worlds/logs/transcripts, the original and corrected driver versions, process receipts and full source bindings are retained separately in `PR407-fcff60f8-fresh-validation-evidence-20261014.tar.gz` (88,772,369 bytes; SHA256 `39efca0a9aab63148db1e93f3b98e6c4ac0c431e8a7d740f7f7fd35e6d2e7a96`). Its official Library roundtrip verified all 1,119 manifest files. Ephemeral RCON password-bearing `server.properties` files are deliberately excluded from uploaded evidence.
+
+This section does not supersede the historical full-default native VALID_FAIL or manufacture a same-ID-main baseline. The fresh native run remains targeted development evidence (`full_gate=false`, startup watchdog180000ms); no new default full-native acceptance, real TCP-client execution or client screenshot is claimed. Publication and independent review of the latest integration remain separate gates before any PR merge or broader B04 completion claim.
