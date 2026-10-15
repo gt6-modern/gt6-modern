@@ -1027,3 +1027,24 @@ The live `covers` field now has the same loss-free failure boundary as the two i
 Precedence is explicit: an opaque outer machine envelope wins over all inner saves and pauses cached refunds/ticking; inside a supported outer envelope, opaque owner/inventory state and live covers each preserve their own slot, independently of decoded pending refunds. A missing whole root is a partial-update no-op. A supported authoritative envelope with no `covers` field clears the old live set and live quarantine; a successfully decoded live payload replaces them. Pending refunds remain independent and drain exactly once even while live covers are opaque.
 
 Mechanical Safe ticks retain attachment host-state refresh and pending refunds, but return before generic catalog energy production/emission. The source inventory has no generator behavior. No core energy rule, generic attachment codec, other storage-family dispatch or new persistent schema is changed. This restores the intended source behavior and adds no gameplay divergence.
+
+### D174 - Redstone sensor cube art follows the block facing, not the B04 panel facing (2026-10-14)
+
+**Context.** The 21 redstone sensors (31000-31023) render their imported
+machines/redstone/sensors/<name>/{colored,overlay}/{front,back,side} sets through the S4
+mapping, so their front layer follows the block state facing. The modern B04 sensor panel also
+carries its own block-entity state: MachineBlockEntity.sensorFrontFacing() defaults to the
+opposite of the block facing and setSensorFacings() can move it independently, and
+SensorPanelRenderer draws the readout text from it.
+
+**Decision.** The cube art keeps following the block facing, as the pinned legacy does:
+MultiTileEntitySensor.getTexture2 selects getTextureFront() when aSide == mFacing,
+getTextureBack() when aSide == OPOS[mFacing], and getTextureSide()/getOverlaySide() on every
+other face. The panel facing is a separate modern presentation concern: it drives the
+block-entity text readout, not the six face textures, and no legacy icon layout depends on it.
+
+**Consequence.** A wrench that only moves the B04 panel facing does not re-orient the sensor front
+texture; re-orienting the art requires turning the block itself. Tying the cube art to the panel
+facing would need the block state to expose that facing, which it does not.
+
+**Links.** docs/topics/ASSET_PROVENANCE.md (S9 redstone sensors)
