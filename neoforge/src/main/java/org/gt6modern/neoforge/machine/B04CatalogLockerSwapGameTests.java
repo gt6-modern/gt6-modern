@@ -31,7 +31,7 @@ public class B04CatalogLockerSwapGameTests {
     public static void realArmorSlotAndTwoPlayerSwap(GameTestHelper helper) {
         Block block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/storage_item/7300183")).get();
         BlockPos rel = new BlockPos(1, 2, 1);
-        helper.setBlock(rel, block);
+        helper.setBlock(rel, block.defaultBlockState().setValue(CatalogLockerBlock.FACING, Direction.NORTH));
         BlockPos abs = helper.absolutePos(rel);
         var level = helper.getLevel();
         MachineBlockEntity host = (MachineBlockEntity) level.getBlockEntity(abs);

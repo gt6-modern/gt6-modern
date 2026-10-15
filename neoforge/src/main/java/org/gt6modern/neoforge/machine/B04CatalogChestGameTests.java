@@ -147,6 +147,10 @@ public final class B04CatalogChestGameTests {
             require(raw.getStackInSlot(7).getCount() == beforeCount,
                     "simulate extract mutated storage for " + id);
 
+            if (host.isMaterialChest()) {
+                require(!host.canInstallAttachment(AttachmentSide.NORTH), "metal Chest must reject new cover");
+                require(handlerAt(level, abs, Direction.NORTH) != null, "metal Chest lost ungated side");
+            } else {
             host.attachments().install(AttachmentSide.NORTH, filter("minecraft:diamond"));
             IItemHandler coveredNorth = handlerAt(level, abs, Direction.NORTH);
             require(coveredNorth != null, "north covered handler null for " + id);
@@ -161,6 +165,7 @@ public final class B04CatalogChestGameTests {
             require(accepted.isEmpty(), "south accepted nothing for " + id);
             require(host.chest().getItem(20).isEmpty(), "south cover mutated storage during simulate for " + id);
 
+            }
             index++;
         }
         helper.succeed();

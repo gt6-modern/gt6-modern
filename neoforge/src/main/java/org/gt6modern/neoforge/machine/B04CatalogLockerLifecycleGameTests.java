@@ -44,12 +44,12 @@ public final class B04CatalogLockerLifecycleGameTests {
         if (!condition) throw new GameTestAssertException(message);
     }
 
-    private static MachineBlock blockFor(String id) {
+    private static CatalogLockerBlock blockFor(String id) {
         var supplier = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(id));
         require(supplier != null, "no registered block for " + id);
         Block block = supplier.get();
-        require(block instanceof MachineBlock, "not a machine block: " + id);
-        return (MachineBlock) block;
+        require(block instanceof CatalogLockerBlock, "not a machine block: " + id);
+        return (CatalogLockerBlock) block;
     }
 
     private static SideAttachment filter(String itemId) {
@@ -94,7 +94,7 @@ public final class B04CatalogLockerLifecycleGameTests {
             cache.getChunk(chunkPos.x, chunkPos.z, ChunkStatus.FULL, true);
             require(level.getBlockState(far).isAir(), "far fixture position not air");
 
-            MachineBlock block = blockFor(CHEST_ID);
+            CatalogLockerBlock block = blockFor(CHEST_ID);
             level.setBlock(far, block.defaultBlockState(), Block.UPDATE_ALL);
             placed.add(far);
 

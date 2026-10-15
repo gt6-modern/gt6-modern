@@ -38,7 +38,8 @@ public final class Gt6Client {
         ToolMoldModels::install,
         ToolJuicerModels::install,
         FilterModels::install,
-        MaterialBookshelfModels::install);
+        MaterialBookshelfModels::install,
+        MaterialLockerModels::install);
 
     public static void bootstrap(IEventBus modEventBus) {
         TreePlantColors.bootstrap(modEventBus);
@@ -61,12 +62,14 @@ public final class Gt6Client {
             org.gt6modern.core.machine.MachineCatalogEntry entry =
                 block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
                 : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry()
-                : block.get() instanceof org.gt6modern.neoforge.machine.KeyLockedSafeBlock keySafeBlock ? keySafeBlock.entry() : null;
+                : block.get() instanceof org.gt6modern.neoforge.machine.KeyLockedSafeBlock keySafeBlock ? keySafeBlock.entry()
+                : block.get() instanceof org.gt6modern.neoforge.machine.CatalogLockerBlock lockerBlock ? lockerBlock.entry() : null;
             if (entry != null) {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
+                    || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
@@ -86,12 +89,14 @@ public final class Gt6Client {
             org.gt6modern.core.machine.MachineCatalogEntry entry =
                 block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
                 : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry()
-                : block.get() instanceof org.gt6modern.neoforge.machine.KeyLockedSafeBlock keySafeBlock ? keySafeBlock.entry() : null;
+                : block.get() instanceof org.gt6modern.neoforge.machine.KeyLockedSafeBlock keySafeBlock ? keySafeBlock.entry()
+                : block.get() instanceof org.gt6modern.neoforge.machine.CatalogLockerBlock lockerBlock ? lockerBlock.entry() : null;
             if (entry != null) {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
+                    || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()

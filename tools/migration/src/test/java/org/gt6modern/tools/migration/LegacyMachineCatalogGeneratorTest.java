@@ -30,7 +30,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_636, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_754, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -388,6 +388,101 @@ class LegacyMachineCatalogGeneratorTest {
                 assertEquals("", row.get("flammability").getAsString());
             }
             for (String field : java.util.List.of("materialId", "materialExpression", "hardness", "resistance")) assertEquals(safe.get(field), key.get(field));
+        }
+    }
+
+    @Test void chestAndLockerReplayAllSixtyPinnedMaterialsWithRawStrengthAndStableOldIds() throws IOException {
+        // Independent Loader L186–245 matrix; no derivation from another generated family.
+        String[] expected = {
+            "0|MT.Pb|lead|4.0|4.0",
+            "1|MT.Al|aluminium|2.0|2.0",
+            "2|MT.Au|gold|3.0|3.0",
+            "3|MT.Ag|silver|3.0|3.0",
+            "4|MT.Pt|platinum|2.0|2.0",
+            "5|MT.TinAlloy|tin_alloy|3.0|3.0",
+            "6|MT.Invar|invar|4.0|4.0",
+            "7|MT.Electrum|electrum|3.0|3.0",
+            "8|MT.Brass|brass|2.5|2.5",
+            "9|MT.Bronze|bronze|7.0|7.0",
+            "10|MT.Steel|steel|6.0|6.0",
+            "11|MT.StainlessSteel|stainless_steel|5.0|5.0",
+            "12|MT.Ti|titanium|9.0|9.0",
+            "13|MT.Cr|chromium|4.0|4.0",
+            "14|MT.TungstenSteel|tungstensteel|12.5|12.5",
+            "15|MT.Ir|iridium|15.0|15.0",
+            "16|MT.Bi|bismuth|4.0|4.0",
+            "17|MT.TungstenCarbide|tungsten_carbide|12.5|12.5",
+            "18|MT.HSLA|hsla_steel|6.0|6.0",
+            "19|MT.SteelGalvanized|steel_galvanized|6.0|6.0",
+            "20|MT.GildedIron|gilded_iron|6.0|6.0",
+            "21|MT.Co|cobalt|4.0|4.0",
+            "22|MT.Ni|nickel|4.0|4.0",
+            "23|MT.Ge|germanium|4.0|4.0",
+            "24|MT.MeteoricSteel|meteoric_steel|8.0|8.0",
+            "25|MT.Knightmetal|knightmetal|7.0|7.0",
+            "26|ANY.W|tungsten|10.0|10.0",
+            "27|MT.Thaumium|thaumium|9.0|9.0",
+            "28|MT.VoidMetal|void_metal|30.0|30.0",
+            "29|MT.Os|osmium_elemental|9.0|9.0",
+            "30|MT.Desh|desh|15.0|15.0",
+            "31|MT.DuraniumAlloy|duranium|20.0|20.0",
+            "32|MT.TritaniumAlloy|tritanium|30.0|30.0",
+            "33|MT.Ad|adamantium|100.0|100.0",
+            "34|MT.Bedrock_HSLA_Alloy|bedrock_hsla_alloy|100.0|100.0",
+            "35|MT.Draconium|draconium|50.0|50.0",
+            "36|MT.DraconiumAwakened|draconium_awakened|100.0|100.0",
+            "37|MT.Constantan|constantan|4.0|4.0",
+            "38|MT.Ardite|ardite|2.0|2.0",
+            "39|MT.Manyullyn|manyullyn|4.0|4.0",
+            "40|MT.Manasteel|manasteel|9.0|9.0",
+            "41|MT.ElvenElementium|elven_elementium|30.0|30.0",
+            "42|MT.Terrasteel|terrasteel|15.0|15.0",
+            "43|MT.Meteorite|meteorite|7.0|7.0",
+            "44|MT.Syrmorite|syrmorite|4.0|4.0",
+            "45|MT.Octine|octine|8.0|8.0",
+            "46|MT.Mn|manganese|6.0|6.0",
+            "47|MT.Sb|antimony|4.0|4.0",
+            "48|MT.Ultimet|ultimet|12.5|12.5",
+            "49|MT.Mo|molybdenum|6.0|6.0",
+            "50|MT.Infinity|infinity|100.0|100.0",
+            "51|MT.Netherite|netherite|10.0|10.0",
+            "52|MT.TungstenAlloy|hsla_tungsten_alloy|8.0|8.0",
+            "53|MT.Efrine|efrine|8.0|8.0",
+            "54|MT.Lumium|lumium|2.0|2.0",
+            "55|MT.DeshAlloy|workers_alloy|15.0|15.0",
+            "56|MT.BismuthBronze|bismuth_bronze|8.0|8.0",
+            "57|MT.ArsenicCopper|arsenic_copper|7.5|7.5",
+            "58|MT.ArsenicBronze|arsenic_bronze|8.0|8.0",
+            "59|MT.Pd|palladium|15.0|15.0",
+        };
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        var rows = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json"))
+            .getAsJsonObject().getAsJsonArray("machineDefinitions");
+        var actual = new java.util.HashMap<Integer, JsonObject>();
+        for (var raw : rows) {
+            var row = raw.getAsJsonObject();
+            if (Set.of(132, 138).contains(row.get("sourceLine").getAsInt())) {
+                assertTrue(actual.put(row.get("legacyId").getAsInt(), row) == null, "duplicate Chest/Locker source id");
+            }
+        }
+        assertEquals(120, actual.size());
+        for (String line : expected) {
+            String[] fields = line.split("\\|"); int offset = Integer.parseInt(fields[0]);
+            for (int base : new int[]{0, 7300}) {
+                var row = actual.get(base + offset); assertTrue(row != null, line);
+                assertEquals("gt6modern:machine/storage_item/" + (offset == 0 ? (base == 0 ? "0177" : "7300183") : Integer.toString(base + offset)), row.get("modernBlockId").getAsString());
+                assertEquals(fields[1], row.get("materialExpression").getAsString());
+                assertEquals("gt6modern:" + fields[2], row.get("materialId").getAsString());
+                assertEquals(fields[3], row.get("hardness").getAsString());
+                assertEquals(fields[4], row.get("resistance").getAsString());
+                assertEquals("storage_item", row.get("family").getAsString());
+                assertEquals(base == 0 ? 132 : 138, row.get("sourceLine").getAsInt());
+                assertEquals(base == 0 ? "MultiTileEntityChest" : "MultiTileEntityLocker", row.get("legacyClass").getAsString());
+                assertEquals(base == 0 ? "metalchest" : "", row.get("texture").getAsString());
+                assertEquals(base == 0 ? 32745 : 32751, row.get("creativeTabId").getAsInt());
+                assertEquals("", row.get("flammability").getAsString());
+                assertFalse(row.get("hidden").getAsBoolean());
+            }
         }
     }
 

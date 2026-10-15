@@ -35,12 +35,29 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         MachineCatalog catalog = MachineCatalog.loadDefault();
+        Path chestLockerAssets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+        writes.add(DataProvider.saveStable(cache, materialChestClosedModel(),
+            chestLockerAssets.resolve("models/block/machine/storage_item/metal_chest_closed.json")));
+        writes.add(DataProvider.saveStable(cache, materialLockerModel(true),
+            chestLockerAssets.resolve("models/block/machine/storage_item/locker_vertical.json")));
         for (MachineCatalogEntry entry : catalog.entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            var chestLocker = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry);
+            if (chestLocker.isPresent()) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                boolean chest = chestLocker.orElseThrow().chest();
+                writes.add(DataProvider.saveStable(cache, chest ? bookshelfBlockstateJson(id) : materialLockerBlockstate(id),
+                    assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, chest ? materialChestWorldModel() : materialLockerModel(false),
+                    assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, chest ? materialChestItemModel() : itemJson(id),
+                    assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             var materialStorage = org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry);
             if (materialStorage.isPresent()) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
@@ -258,6 +275,94 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             }
         }
         return model;
+    }
+
+    /** Empty world shell: the shared storage renderer owns the complete animated metal chest. */
+    static JsonObject materialChestWorldModel() {
+        JsonObject model = new JsonObject();
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", "gt6modern:block/machine/chests/metal_colored");
+        model.add("textures", textures);
+        model.add("elements", new JsonArray());
+        return model;
+    }
+
+    static JsonObject materialChestItemModel() {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "gt6modern:block/machine/storage_item/metal_chest_closed");
+        return model;
+    }
+
+    /** Closed source cuboids, facing NORTH, with the unchanged 64x64 entity-sheet UVs. */
+    static JsonObject materialChestClosedModel() {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        model.addProperty("render_type", "minecraft:cutout");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("base", "gt6modern:block/machine/chests/metal_colored");
+        textures.addProperty("overlay", "gt6modern:block/machine/chests/metal_plain");
+        textures.addProperty("particle", "#base");
+        model.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        // Source renderer flips Y/Z. The static item additionally turns SOUTH to NORTH.
+        for (boolean overlay : new boolean[]{false, true}) {
+            elements.add(chestCuboid(1, 9, 1, 15, 14, 15, 14, 5, 14, 0, 0, overlay));
+            elements.add(chestCuboid(7, 7, 0, 9, 11, 1, 2, 4, 1, 0, 0, overlay));
+            elements.add(chestCuboid(1, 0, 1, 15, 10, 15, 14, 10, 14, 0, 19, overlay));
+        }
+        model.add("elements", elements);
+        return model;
+    }
+
+    private static JsonObject chestCuboid(int x0, int y0, int z0, int x1, int y1, int z1,
+            int width, int height, int depth, int u, int v, boolean overlay) {
+        JsonObject element = new JsonObject();
+        JsonArray from = new JsonArray(); from.add(x0); from.add(y0); from.add(z0);
+        JsonArray to = new JsonArray(); to.add(x1); to.add(y1); to.add(z1);
+        element.add("from", from); element.add("to", to);
+        JsonObject faces = new JsonObject();
+        faces.add("up", chestFace(u + depth, v, u + depth + width, v + depth, 180, overlay));
+        faces.add("down", chestFace(u + depth + width, v + depth, u + depth + 2 * width, v, 180, overlay));
+        faces.add("east", chestFace(u, v + depth, u + depth, v + depth + height, 0, overlay));
+        faces.add("north", chestFace(u + depth, v + depth, u + depth + width, v + depth + height, 0, overlay));
+        faces.add("west", chestFace(u + depth + width, v + depth, u + 2 * depth + width, v + depth + height, 0, overlay));
+        faces.add("south", chestFace(u + 2 * depth + width, v + depth, u + 2 * depth + 2 * width, v + depth + height, 0, overlay));
+        element.add("faces", faces);
+        return element;
+    }
+
+    private static JsonObject chestFace(int u0, int v0, int u1, int v1, int rotation, boolean overlay) {
+        JsonObject face = new JsonObject();
+        face.addProperty("texture", overlay ? "#overlay" : "#base");
+        JsonArray uv = new JsonArray(); uv.add(u0 / 4F); uv.add(v0 / 4F); uv.add(u1 / 4F); uv.add(v1 / 4F);
+        face.add("uv", uv);
+        if (rotation != 0) face.addProperty("rotation", rotation);
+        if (!overlay) face.addProperty("tintindex", 0);
+        return face;
+    }
+
+    /** Source tests bottom/top before front/back, even when the Locker faces UP or DOWN. */
+    static JsonObject materialLockerModel(boolean vertical) {
+        JsonObject model = s9FacingJson("lockers/normal", true, true);
+        if (vertical) {
+            for (var raw : model.getAsJsonArray("elements")) {
+                var faces = raw.getAsJsonObject().getAsJsonObject("faces");
+                boolean overlay = faces.getAsJsonObject("up").get("texture").getAsString().startsWith("#overlay_");
+                for (String side : List.of("north", "south", "east", "west")) {
+                    faces.getAsJsonObject(side).addProperty("texture", overlay ? "#overlay_side" : "#side");
+                }
+            }
+        }
+        return model;
+    }
+
+    static JsonObject materialLockerBlockstate(ResourceLocation id) {
+        JsonObject state = bookshelfBlockstateJson(id);
+        JsonObject vertical = new JsonObject();
+        vertical.addProperty("model", "gt6modern:block/machine/storage_item/locker_vertical");
+        state.getAsJsonObject("variants").add("facing=up", vertical);
+        state.getAsJsonObject("variants").add("facing=down", vertical.deepCopy());
+        return state;
     }
 
     /** Reuses the existing source frame geometry; only the base layer carries material tint. */
