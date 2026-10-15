@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -20,6 +21,138 @@ class LegacyMachineCatalogGeneratorTest {
     static void requireLegacyReferenceSources() {
         LegacyReferenceAvailability.assumePresent();
     }
+    @Test
+    void pinnedTierMaterialsResolveWithoutChangingTheirSourceExpressions() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        var rows = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json"))
+            .getAsJsonObject().getAsJsonArray("machineDefinitions");
+        var expected = java.util.Map.of(
+            "Electric_T", new String[]{"tin_alloy", "steel_galvanized", "aluminium", "stainless_steel",
+                "chromium", "titanium", "iridium", "osmium_elemental", "trinitanium", "trinaquadalloy"},
+            "Kinetic_T", new String[]{"wood", "bronze", "steel", "titanium", "tungstensteel"},
+            "Heat_T", new String[]{"stone", "steel", "invar", "titanium", "tungsten_carbide"},
+            "Flux_T", new String[]{"tin", "lead", "invar", "electrum", "enderium_base", "enderium"});
+        int resolved = 0;
+        int representatives = 0;
+        for (var element : rows) {
+            JsonObject row = element.getAsJsonObject();
+            String expression = row.get("materialExpression").getAsString();
+            if (!expression.startsWith("MT.DATA.")) continue;
+            var match = java.util.regex.Pattern.compile("MT\\.DATA\\.(\\w+)\\[(i|\\d+)]").matcher(expression);
+            assertTrue(match.matches(), expression);
+            int tier = match.group(2).equals("i") ? 0 : Integer.parseInt(match.group(2));
+            assertEquals("gt6modern:" + expected.get(match.group(1))[tier], row.get("materialId").getAsString(), expression);
+            if (match.group(2).equals("i")) representatives++;
+            resolved++;
+        }
+        assertEquals(395, resolved);
+        assertEquals(4, representatives);
+    }
+
+    @Test
+    void everyRegisteredEnergyValueMatchesPinnedSourceAndTsv() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        JsonObject catalog = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json"))
+            .getAsJsonObject();
+        java.util.List<String> source;
+        try (var blobs = LegacyGitBlobDigests.open(root.resolve("legacy-reference"))) {
+            source = new String(blobs.content(catalog.get("legacyCommit").getAsString(),
+                "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java"),
+                java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+        }
+        var tsv = generated.files().get("core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv")
+            .lines().skip(1).map(line -> line.split("\\t", -1)).toList();
+        int index = 0;
+        int changedInputs = 0;
+        int changedOutputs = 0;
+        int changedCapacities = 0;
+        int boxes = 0;
+        for (var element : catalog.getAsJsonArray("machineDefinitions")) {
+            JsonObject row = element.getAsJsonObject();
+            int sourceLine = row.get("sourceLine").getAsInt();
+            int legacyId = row.get("legacyId").getAsInt();
+            String registration = source.get(sourceLine - 1);
+            if (Set.of(894, 895, 970, 971).contains(sourceLine)) {
+                registration = registration.replaceAll("\\bi\\b", Integer.toString(legacyId % 10));
+            }
+            String[] fields = tsv.get(index++);
+            for (String key : java.util.List.of("input", "output", "capacity")) {
+                var token = java.util.regex.Pattern.compile("\\bNBT_" + key.toUpperCase(java.util.Locale.ROOT)
+                    + "\\s*,\\s*([^,)]+)").matcher(registration);
+                boolean present = token.find();
+                String expression = present ? token.group(1).replaceAll("\\s+", "") : "";
+                String expected = !present && key.equals("output") ? ""
+                    : Long.toString(independentPinnedEnergy(expression));
+                assertEquals(expected, row.get(key).getAsString(), legacyId + ":" + key + ":" + expression);
+                int column = key.equals("input") ? 15 : key.equals("output") ? 16 : 17;
+                String decoded = fields[column].equals("-") ? "" : new String(
+                    java.util.Base64.getUrlDecoder().decode(fields[column]), java.nio.charset.StandardCharsets.UTF_8);
+                assertEquals(expected, decoded, legacyId + ": TSV " + key);
+                if (present && !expression.matches("[0-9_]+[Ll]?")) {
+                    if (key.equals("input")) changedInputs++;
+                    if (key.equals("output")) changedOutputs++;
+                    if (key.equals("capacity")) changedCapacities++;
+                }
+            }
+            if (Set.of(894, 895, 970, 971, 1000, 1001).contains(sourceLine)) {
+                assertEquals(0L, row.get("capacity").getAsLong(), "No capacity in battery/charger registration");
+                boxes++;
+            }
+        }
+        assertEquals(tsv.size(), index);
+        assertEquals(159, changedInputs);
+        assertEquals(114, changedOutputs);
+        assertEquals(38, changedCapacities);
+        assertEquals(42, boxes);
+    }
+
+    // Independent fixture arithmetic: constants are asserted against pinned CS.java below.
+    private static long independentPinnedEnergy(String expression) {
+        if (expression.isEmpty()) return 0L;
+        String value = expression.replace("STEAM_PER_EU", "2").replace("RF_PER_EU", "4");
+        var voltage = java.util.regex.Pattern.compile("(VMAX|VREC|V)\\[(\\d+)]").matcher(value);
+        if (voltage.find()) {
+            long amount = 8L << (2 * Integer.parseInt(voltage.group(2)));
+            if (voltage.group(1).equals("VMAX")) amount *= 2;
+            value = voltage.replaceFirst(Long.toString(amount));
+        }
+        String[] factors = value.replace("_", "").replaceAll("[Ll]$", "").split("[*/]");
+        long first = Long.parseLong(factors[0]);
+        return factors.length == 1 ? first : value.contains("*") ? first * Long.parseLong(factors[1])
+            : first / Long.parseLong(factors[1]);
+    }
+
+    @Test
+    void boundedEnergyParserUsesPinnedConstantsAndRejectsPartialTokens() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        LegacyMachineCatalogGenerator.CatalogParameters parameters;
+        String commit = "3703e40308c8c030763fd6297dea8b210d2a77b1";
+        try (var blobs = LegacyGitBlobDigests.open(root.resolve("legacy-reference"))) {
+            parameters = LegacyMachineCatalogGenerator.CatalogParameters.fromSources(
+                new String(blobs.content(commit, "src/main/java/gregapi/data/MT.java"), java.nio.charset.StandardCharsets.UTF_8),
+                new String(blobs.content(commit, "src/main/java/gregapi/data/CS.java"), java.nio.charset.StandardCharsets.UTF_8));
+        }
+        assertEquals(2L, parameters.steamPerEu());
+        assertEquals(4L, parameters.rfPerEu());
+        for (int tier = 0; tier < 16; tier++) {
+            assertEquals(8L << (2 * tier), parameters.energy("V[" + tier + "]"));
+            assertEquals(8L << (2 * tier), parameters.energy("VREC[" + tier + "]"));
+            assertEquals(16L << (2 * tier), parameters.energy("VMAX[" + tier + "]"));
+        }
+        for (String value : java.util.List.of("", "3_200_000L", "2_000_000_000_000L", "V [ 7 ]",
+                "VMAX[1]", "V[1]/2", "V[5]*RF_PER_EU", "24*STEAM_PER_EU", "112/STEAM_PER_EU",
+                "V[5]*800000", "18000 * VREC[6]")) {
+            assertEquals(independentPinnedEnergy(value.replaceAll("\\s+", "")), parameters.energy(value), value);
+        }
+        for (String value : java.util.List.of("V", "V[i]", "V[16]", "123unknown", "32+8", "OTHER[1]")) {
+            assertThrows(IllegalArgumentException.class, () -> parameters.energy(value), value);
+        }
+        assertThrows(IllegalArgumentException.class, () -> parameters.materialSymbol("MT.DATA.Electric_T[i]"));
+        assertThrows(IllegalArgumentException.class, () -> parameters.materialSymbol("MT.DATA.Electric_T[16]"));
+    }
+
     @Test
     void completeCatalogIsDeterministicWithExactVariantCount() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
@@ -94,7 +227,7 @@ class LegacyMachineCatalogGeneratorTest {
     /**
      * Issue #359: the pinned BatteryBox/CrystalCharger registration loops are
      * expanded so every voltage tier 0..9 has its own identity, while the tier-0
-     * representative rows stay byte-identical and no unrelated loop is unrolled.
+     * representative identities stay stable and no unrelated loop is unrolled.
      */
     @Test
     void unrolledLoopRowsCoverEveryBatteryBoxAndChargerTier() throws IOException {
