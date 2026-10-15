@@ -82,6 +82,8 @@ public final class StarterTranslations {
         addMachineVariantTranslations(translations, locale);
         translations.put("tooltip.gt6modern.bottle_crate.interact", locale.equals(ZH_CN)
             ? "无界面：点击格子存取整叠瓶子；扳手调整朝向" : "No GUI: click a cell to store or take a full bottle stack; wrench sets facing");
+        translations.put("tooltip.gt6modern.key_locked_safe.key_controlled", locale.equals(ZH_CN)
+            ? "钥匙控制" : "Key controlled");
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
@@ -1206,7 +1208,6 @@ public final class StarterTranslations {
     private static final java.util.Set<String> UNTRACKED_MATERIAL_MACHINE_IDS = java.util.Set.of(
         "machine/storage_item/0177",
         "machine/storage_item/500178",
-        "machine/storage_item/3000180",
         "machine/storage_item/4000185",
         "machine/storage_item/6000186",
         "machine/storage_item/7100188",
@@ -1619,6 +1620,7 @@ public final class StarterTranslations {
     private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
         // B04 Loader_MultiTileEntities L134: source Mechanical + material + Safe.
         Map.entry("Mechanical ", "机械"),
+        Map.entry("Key Locked ", "钥匙锁"),
         Map.entry(" Safe", "保险箱"),
         Map.entry(" Anvil", "砧"),
         Map.entry(" Axle", "轴"),

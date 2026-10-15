@@ -33,6 +33,7 @@ public class MachineBlockItem extends BlockItem {
     public MachineBlockItem(Block block, MachineCatalogEntry entry, Properties properties) {
         super(block, CatalogMechanicalSafeRuntime.handles(entry)
             ? properties.stacksTo(CatalogMechanicalSafeRuntime.maxItemStack(entry))
+            : CatalogKeyLockedSafeRuntime.handles(entry) ? properties.stacksTo(CatalogKeyLockedSafeRuntime.maxItemStack(entry))
             : org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
             .filter(variant -> variant.maxItemStack() == 16).isPresent()
             || CatalogBottleCrateRuntime.handles(entry) && entry.legacyId() != 8700 ? properties.stacksTo(16) : properties);
@@ -92,6 +93,7 @@ public class MachineBlockItem extends BlockItem {
     public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
         java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        if (CatalogKeyLockedSafeRuntime.handles(entry)) lines.add(Component.translatable("tooltip.gt6modern.key_locked_safe.key_controlled"));
         if (FilterRuntime.supports(entry)) FilterInteractions.appendTooltips(lines);
         if (CatalogBookshelfRuntime.handles(entry)) BookshelfInteractions.appendTooltips(lines);
         if (CatalogBottleCrateRuntime.handles(entry)) {

@@ -61,6 +61,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(path + ".json")));
                 continue;
             }
+            if (org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, keyLockedSafeBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, keyLockedSafeModel(false), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, keyLockedSafeModel(true), assets.resolve("models/block/" + path + "_open.json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             String hopperDirectory = hopperTextureDirectory(entry);
             if (hopperDirectory != null) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
@@ -215,6 +223,33 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item").resolve(id.getPath() + ".json")));
         }
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    /** Six source directions with a closed/open model, reusing the existing visual state channel. */
+    static JsonObject keyLockedSafeBlockstateJson(ResourceLocation id) {
+        var directions = facingBlockstateJson(id).getAsJsonObject("variants");
+        JsonObject result = new JsonObject(), variants = new JsonObject();
+        for (var direction : directions.entrySet()) {
+            for (String state : List.of("idle", "active")) {
+                var model = direction.getValue().getAsJsonObject().deepCopy();
+                if (state.equals("active")) model.addProperty("model", "gt6modern:block/" + id.getPath() + "_open");
+                variants.add(direction.getKey() + ",machine_state=" + state, model);
+            }
+        }
+        result.add("variants", variants);
+        return result;
+    }
+
+    static JsonObject keyLockedSafeModel(boolean opened) {
+        JsonObject model = s9FacingJson("safes/keylocked", false, true);
+        if (opened) {
+            var textures = model.getAsJsonObject("textures");
+            for (String name : List.copyOf(textures.keySet())) {
+                textures.addProperty(name, textures.get(name).getAsString()
+                    .replace("/colored/", "/colored_open/").replace("/overlay/", "/overlay_open/"));
+            }
+        }
+        return model;
     }
 
     /** Source MultiTileEntityBookShelf passes1–6, canonical facing NORTH. */

@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=down,machine_state=active": {
+      "model": "gt6modern:block/machine/storage_item/3014_open",
+      "x": 90
+    },
+    "facing=down,machine_state=idle": {
+      "model": "gt6modern:block/machine/storage_item/3014",
+      "x": 90
+    },
+    "facing=east,machine_state=active": {
+      "model": "gt6modern:block/machine/storage_item/3014_open",
+      "y": 90
+    },
+    "facing=east,machine_state=idle": {
+      "model": "gt6modern:block/machine/storage_item/3014",
+      "y": 90
+    },
+    "facing=north,machine_state=active": {
+      "model": "gt6modern:block/machine/storage_item/3014_open"
+    },
+    "facing=north,machine_state=idle": {
+      "model": "gt6modern:block/machine/storage_item/3014"
+    },
+    "facing=south,machine_state=active": {
+      "model": "gt6modern:block/machine/storage_item/3014_open",
+      "y": 180
+    },
+    "facing=south,machine_state=idle": {
+      "model": "gt6modern:block/machine/storage_item/3014",
+      "y": 180
+    },
+    "facing=up,machine_state=active": {
+      "model": "gt6modern:block/machine/storage_item/3014_open",
+      "x": 270
+    },
+    "facing=up,machine_state=idle": {
+      "model": "gt6modern:block/machine/storage_item/3014",
+      "x": 270
+    },
+    "facing=west,machine_state=active": {
+      "model": "gt6modern:block/machine/storage_item/3014_open",
+      "y": 270
+    },
+    "facing=west,machine_state=idle": {
+      "model": "gt6modern:block/machine/storage_item/3014",
+      "y": 270
+    }
+  }
+}

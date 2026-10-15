@@ -64,7 +64,8 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide && blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity safeHost
-                && safeHost.mechanicalSafe() != null && !safeHost.mechanicalSafe().allowInteraction(player)) {
+                && (safeHost.mechanicalSafe() != null && !safeHost.mechanicalSafe().allowInteraction(player)
+                    || safeHost.keyLockedSafe() != null && !safeHost.keyLockedSafe().allowInteraction(player))) {
             return ItemInteractionResult.FAIL;
         }
         Direction direction = hit.getDirection();
@@ -523,7 +524,8 @@ public final class SideAttachmentInteractions {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide && host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity safeHost
-                && safeHost.mechanicalSafe() != null && !safeHost.mechanicalSafe().allowInteraction(player)) {
+                && (safeHost.mechanicalSafe() != null && !safeHost.mechanicalSafe().allowInteraction(player)
+                    || safeHost.keyLockedSafe() != null && !safeHost.keyLockedSafe().allowInteraction(player))) {
             return InteractionResult.FAIL;
         }
         Direction direction = hit.getDirection();
