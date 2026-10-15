@@ -6145,3 +6145,13 @@ Owner 于 2026-10-16 明确要求处理 B00 未完成项。沿用原 B00 owner G
 ### B00 #404 旧目录快照回归追加 — 2026-10-16 06:02 UTC+8
 
 正式 build 在 B00MachineIdentityTest 的旧整行 SHA-256 断言处失败。该快照钉住 eaf9af81 的材料/能源占位值；本次已逐字段对照固定旧版验证的 395 个 materialId、159 个 input、114 个 output、38 个 capacity 更正会合法改变该快照。仅追加上述单个测试文件窗口：保留 1,388 行、原 12 个 storage 排除项、每个字段及行序的完整哈希覆盖，更新已核验目录的固定快照并保留旧基线说明；不得删除断言、屏蔽字段或将运行时结果当期望值。产品源码与生成范围不扩大。原失败 XML/回执保留，修正后重新运行完整门禁；当前尚未通过 build。
+
+
+### B00 / B04 pinned-legacy CI checkout window — 2026-10-16 06:32 UTC+8
+
+Owner: GPTdot, coordinating the existing B00 baseline and B04 validation work. This addendum supplements the existing rows; it changes no package owner, status, dependency or completion claim. Exact shared write window:
+
+- `.github/workflows/ci.yml`: supply the read-only `GregTech6/gregtech6` source at the repository-pinned commit `3703e40308c8c030763fd6297dea8b210d2a77b1` to the existing CI source validators before they run; the observed missing-source failure is hosted CI run `38815462700`. No source-validator bypass, assertion reduction, changed legacy pin, permission expansion, secret requirement, dependency upgrade or replacement of test/build commands.
+
+No current claim explicitly reserves this workflow path. GPTdot is the single writer for this narrow correction, serialized across B00 #424 and B04 #408 validation. The workflow implementation is a separate reviewed change; this documentation registration does not assert that CI is green. Recheck latest main and competing claims before applying it.
+
