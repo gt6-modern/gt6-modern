@@ -182,3 +182,48 @@ results above retain their exact historical source bindings; PR408's results are
 not relabeled as keyed integration results. No publication, renewed external
 review or merged-main acceptance is claimed. Natural blank-key acquisition and
 whole-package B04 completion remain open as described above.
+
+
+## Key-only ticker and pending-cover shape repair (2026-10-15; execution pending)
+
+Static follow-up to frozen integration `19d2cf42f93f1d6fc027a7926614a84c01d89432`
+(tree `d18c48e3a5e35154917c644cbd87fe2733bdfe56`), published predecessor
+`d4748df6d98d12c398cd3f0bf510de8a0835b922`.
+
+- All sixty source Key Locked Safes (legacy3000–3059; Lead alias3000180) declare
+  no energy input/output/capacity. Their real shared-host ticker now returns
+  after legal attachment host-state/control work, before generic fallback
+  heat production and neighbor receiver queries. Outer quarantine, pending
+  refunds and visual synchronization retain their existing boundaries.
+- Pending displaced/quarantined cover components reuse the existing Key live
+  compound preflight. Nonempty non-compound `sides` lists and present wrong-type
+  `host_state` cannot be normalized into empty/default data by shared NBT getters.
+  Each unreadable pending record stays independently opaque; valid live covers,
+  lock/inventory and a separately readable pending refund remain usable.
+- Added one Java matrix test for both pending slots, both outer schemas,
+  fresh/reused hosts, exact raw round-trip, defensive input/output copies and
+  supported recovery. Added three ordinary native cases: all60 registered
+  tickers for300 idle ticks (including buffer/overflow and idle chunk dirtiness),
+  a real heat-accepting crucible neighbor, legal cover-controller signal/visual
+  work, and malformed pending recovery with independent once-only refunds,
+  shared-key/blank-clone behavior and exact harvest payment.
+- Audited existing Key load/save, destruction, ownership and key/payment gates:
+  whole live-envelope quarantine still precedes commits; opaque pending data
+  blocks harvest/explosion before loot; decoded refunds clear before drops;
+  open-only cloning does not toggle or consume a key; no ownership gate is added.
+  No additional confirmed in-scope production defect was found in these paths.
+
+Legacy reference remains `3703e40308c8c030763fd6297dea8b210d2a77b1`:
+`gregtech/loaders/b/Loader_MultiTileEntities.java` `metalset` L135/L186–245;
+`gregtech/tileentity/inventories/MultiTileEntitySafeKeyLocked.java`;
+`gregapi/tileentity/inventories/MultiTileEntitySafe.java`;
+`gregtech/items/behaviors/Behavior_Key.java`. Existing pure-core lock semantics
+are unchanged; this repair belongs entirely to NeoForge dispatch/persistence.
+No intentional gameplay difference is introduced.
+
+Validation: source/static inspection and `git diff --check` only. Compilation,
+focused Java, native tests, restart, full `test` and `build` are **NOT RUN** for
+this repair because the parent owns the serial JVM validation lane. Prior
+results above are historical and do not validate these additions. Private build
+outputs were not restored or executed. Mechanical/Book/Drawer/Locker and generic
+placeholder dispatch are outside this Key-only repair.

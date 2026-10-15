@@ -1027,3 +1027,6 @@ PR408 unreadable recovery follow-up: the versioned modern cover payload is stage
 | MultiItemRandomTools L589–598 blank-key manufacture | DROP_PENDING | Existing source-key placeholder/B09 acquisition interface remains deferred; B04 consumes existing nonzero B09 dungeon keys, creates no blank recipe or new key identity |
 
 See [candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md). Official1518-entry catalog/resource generation, repeat zero-delta,108 focused cases,11 native cases,3 distinct-process restart phases and final4432-case Java test/build passed. These are this candidate's own results; upstream/client/TCP/formal full-GameTest boundaries remain in the report.
+
+
+PR408 live-cover/tick correction (2026-10-15): pinned `gregapi/tileentity/base/TileEntityBase06Covers.onTickFirst`, `onTick`, `checkCoverValidity` and `gregapi/tileentity/inventories/MultiTileEntitySafe.allowCovers` remain REWRITE_PLATFORM. Mechanical Safe preserves its cover refresh/refund lifecycle without invoking generic energy generation. Unreadable modern live `covers` tags are preserved independently of recovery slots; Safe-only shape checks avoid lossy default decoding. No raw legacy NBT compatibility or broader storage-family completion is claimed.
