@@ -994,3 +994,23 @@ Restart-only acceptance helpers are explicitly opt-in through the MOD RegisterGa
 - **Presentation amendment (2026-10-14):** Replace full item display snapshots with a fixed nine-cell projection containing occupancy, empty-glass/filled state, synchronized fluid registry ID, and potion/XP color. GT6 component-independent registered-fluid appearance is preserved; third-party component-dependent cosmetic appearance falls back to the registered fluid's base appearance. Complete server inventories, world saves, and portable carriers remain unchanged. Client interaction prediction reads visual occupancy; server interaction decisions remain authoritative. Sprite UV coordinates are unchanged.
 
 Pinned source: GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1, MultiTileEntityBottleCrate:60–95,104–128,143–239; Loader_MultiTileEntities:184; LoaderWoodDictionary:51–56; TileEntityBase05Inventories:70–76,107; TileEntityBase07Paintable:107–108; TileEntityBase09FacingSingle:65–82; ST.add:1074–1128; UT:1746–1771; CS:486,639; LoaderOreDictReRegistrations:653,963–974. Execution status belongs to the [stage report](reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md).
+### D174 - Redstone sensor cube art follows the block facing, not the B04 panel facing (2026-10-14)
+
+**Context.** The 21 redstone sensors (31000-31023) render their imported
+machines/redstone/sensors/<name>/{colored,overlay}/{front,back,side} sets through the S4
+mapping, so their front layer follows the block state facing. The modern B04 sensor panel also
+carries its own block-entity state: MachineBlockEntity.sensorFrontFacing() defaults to the
+opposite of the block facing and setSensorFacings() can move it independently, and
+SensorPanelRenderer draws the readout text from it.
+
+**Decision.** The cube art keeps following the block facing, as the pinned legacy does:
+MultiTileEntitySensor.getTexture2 selects getTextureFront() when aSide == mFacing,
+getTextureBack() when aSide == OPOS[mFacing], and getTextureSide()/getOverlaySide() on every
+other face. The panel facing is a separate modern presentation concern: it drives the
+block-entity text readout, not the six face textures, and no legacy icon layout depends on it.
+
+**Consequence.** A wrench that only moves the B04 panel facing does not re-orient the sensor front
+texture; re-orienting the art requires turning the block itself. Tying the cube art to the panel
+facing would need the block state to expose that facing, which it does not.
+
+**Links.** docs/topics/ASSET_PROVENANCE.md (S9 redstone sensors)

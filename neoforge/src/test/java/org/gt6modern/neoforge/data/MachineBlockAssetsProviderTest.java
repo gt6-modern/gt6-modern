@@ -333,4 +333,64 @@ class MachineBlockAssetsProviderTest {
             }
         }
     }
+
+    /**
+     * The 21 redstone sensors (31000-31023) each declare their own
+     * machines/redstone/sensors/<name> set with colored/overlay front/back/side and no active
+     * layer. They all share the stainless-steel material, so their icons carry the difference.
+     */
+    @Test
+    void redstoneSensorRowsResolveToTheirOwnCustomIconFamilies() {
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(31000, "redstone/sensors/thermometer");
+        expected.put(31001, "redstone/sensors/gibblometer");
+        expected.put(31002, "redstone/sensors/luminometer");
+        expected.put(31003, "redstone/sensors/chronometer");
+        expected.put(31004, "redstone/sensors/itemometer");
+        expected.put(31005, "redstone/sensors/stackometer");
+        expected.put(31006, "redstone/sensors/fluidometer");
+        expected.put(31007, "redstone/sensors/bucketometer");
+        expected.put(31010, "redstone/sensors/lightweightometer");
+        expected.put(31011, "redstone/sensors/mediumweightometer");
+        expected.put(31012, "redstone/sensors/heavyweightometer");
+        expected.put(31013, "redstone/sensors/superheavyweightometer");
+        expected.put(31015, "redstone/sensors/electrometer");
+        expected.put(31016, "redstone/sensors/tpsmeter");
+        expected.put(31017, "redstone/sensors/playercounter");
+        expected.put(31018, "redstone/sensors/progressmeter");
+        expected.put(31019, "redstone/sensors/tachometer");
+        expected.put(31020, "redstone/sensors/geigercounter");
+        expected.put(31021, "redstone/sensors/laserometer");
+        expected.put(31022, "redstone/sensors/kilobucketometer");
+        expected.put(31023, "redstone/sensors/kilogibblometer");
+        assertEquals(21, expected.size(), "twenty-one sensor rows");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/sensor/" + entry.getKey());
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + entry.getKey());
+            assertEquals(entry.getValue(), family.dir(), "family dir for " + entry.getKey());
+            assertEquals("colored", family.baseActive(), "base layer for " + entry.getKey());
+            assertEquals("overlay", family.overlayActive(), "overlay layer for " + entry.getKey());
+            assertEquals(true, family.hasBack(), "sensors name a back face: " + entry.getKey());
+        }
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // The six referenced textures of every sensor must be packaged.
+        for (var entry : expected.entrySet()) {
+            for (String layer : new String[] {"colored", "overlay"}) {
+                for (String face : new String[] {"front", "back", "side"}) {
+                    String path = "/assets/gt6modern/textures/block/machine/" + entry.getValue()
+                        + "/" + layer + "/" + face + ".png";
+                    try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                        assertTrue(stream != null, "missing imported texture: " + path);
+                    } catch (java.io.IOException exception) {
+                        throw new AssertionError(path, exception);
+                    }
+                }
+            }
+        }
+    }
 }
