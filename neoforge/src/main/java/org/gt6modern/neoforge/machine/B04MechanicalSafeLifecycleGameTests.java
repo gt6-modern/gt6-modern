@@ -90,6 +90,56 @@ public final class B04MechanicalSafeLifecycleGameTests {
         } finally { close(actor); clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void unreadableWorldStateSurvivesExplosionUntilSupportedReload(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var donor = place(level, pos, LEAD, Direction.DOWN);
+            click(actor, pos, Direction.DOWN); actor.closeContainer();
+            donor.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+            var supported = new net.minecraft.nbt.CompoundTag(); donor.saveAdditional(supported, level.registryAccess());
+            var original = supported.getCompound("gt6modern_machine").getCompound("mechanical_safe");
+            var unsupported = original.copy(); unsupported.putInt("schema_version", Integer.MAX_VALUE);
+            var malformed = original.copy(); malformed.putString("owner", actor.getUUID().toString());
+            clear(level, pos);
+            for (net.minecraft.nbt.Tag raw : java.util.List.of(unsupported, malformed, net.minecraft.nbt.StringTag.valueOf("bad safe"))) {
+                for (var mode : new Explosion.BlockInteraction[] {Explosion.BlockInteraction.DESTROY, Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    // Start from a fresh host: no previously decoded inventory can mask data loss.
+                    var host = place(level, pos, LEAD, Direction.DOWN);
+                    var broken = supported.copy(); broken.getCompound("gt6modern_machine").put("mechanical_safe", raw.copy());
+                    host.loadAdditional(broken, level.registryAccess());
+                    require(host.mechanicalSafe().hasUnreadableWorldState() && host.mechanicalSafe().isEmpty(), "opaque restore was not isolated");
+                    require(!host.hasUnrecoverableMechanicalSafeCovers(), "cover guard masked world-state regression");
+                    require(!host.mechanicalSafe().allowInteraction(actor), "opaque owner state allowed interaction");
+                    var center = Vec3.atCenterOf(pos);
+                    var explosion = new Explosion(level, null, center.x, center.y, center.z, 1.0F, false, mode);
+                    var shellDrops = new java.util.ArrayList<ItemStack>();
+                    for (int attempt = 0; attempt < 2; attempt++) {
+                        host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shellDrops.add(stack.copy()));
+                        require(level.getBlockEntity(pos) == host && shellDrops.isEmpty(), "explosion lost opaque safe or duplicated shell");
+                        require(level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "blocked explosion dropped contents");
+                        var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                        require(raw.equals(saved.getCompound("gt6modern_machine").get("mechanical_safe")), "opaque safe changed on resave");
+                        host.loadAdditional(saved, level.registryAccess());
+                    }
+                    // A now-supported restore releases the guard and retains normal source drops.
+                    host.loadAdditional(supported.copy(), level.registryAccess());
+                    require(!host.mechanicalSafe().hasUnreadableWorldState(), "supported reload stayed locked");
+                    require(actor.getUUID().equals(host.mechanicalSafe().owner()), "supported reload lost owner");
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shellDrops.add(stack.copy()));
+                    require(level.isEmptyBlock(pos), "supported safe became explosion-proof");
+                    int contents = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).stream()
+                        .filter(e -> e.getItem().is(Items.DIAMOND)).mapToInt(e -> e.getItem().getCount()).sum();
+                    require(contents == 7 && host.mechanicalSafe().takeContentsForRemoval().isEmpty(), "supported reload lost or duplicated contents");
+                    require(shellDrops.stream().mapToInt(ItemStack::getCount).sum() == 1, "supported safe shell count changed");
+                    for (ItemStack shell : shellDrops) require(ItemStack.isSameItemSameComponents(shell, item(LEAD)), "opaque state leaked onto shell");
+                    clear(level, pos);
+                }
+            }
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
     @GameTest(template = TEMPLATE, batch = "b04_mechanical_safe_lifecycle", timeoutTicks = 700)
     public static void physicalChunkReloadKeepsOwnerAndRejectsStaleMenuEvenAfterClearRemoved(GameTestHelper helper) {
         var level = helper.getLevel(); var pos = new BlockPos(924000, 200, 924000); var chunk = new ChunkPos(pos);

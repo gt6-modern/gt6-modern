@@ -147,6 +147,35 @@ class CatalogMechanicalSafeRuntimeTest {
         assertRejectedAtomically(tag -> tag.getList("Items", 10).getCompound(0).putInt("count", 65));
     }
 
+    @Test void opaqueWorldStateIsPreservedUntilASupportedRestore() {
+        var donor = runtime();
+        donor.setItem(14, new ItemStack(Items.DIAMOND, 7));
+        CompoundTag supported = donor.save(REGISTRIES);
+        supported.putUUID("owner", OWNER);
+        CompoundTag unsupported = supported.copy();
+        unsupported.putInt("schema_version", Integer.MAX_VALUE);
+        CompoundTag malformed = supported.copy();
+        malformed.putString("owner", OWNER.toString());
+        for (net.minecraft.nbt.Tag raw : java.util.List.of(unsupported, malformed, StringTag.valueOf("bad safe"))) {
+            var restored = runtime();
+            assertFalse(restored.hasUnreadableWorldState());
+            restored.restoreWorldState(raw, REGISTRIES);
+            assertTrue(restored.hasUnreadableWorldState());
+            assertTrue(restored.isEmpty());
+            assertEquals(raw, restored.saveWorldState(REGISTRIES));
+            if (raw instanceof CompoundTag) assertNotSame(raw, restored.saveWorldState(REGISTRIES));
+            var reloaded = runtime();
+            reloaded.restoreWorldState(restored.saveWorldState(REGISTRIES), REGISTRIES);
+            assertTrue(reloaded.hasUnreadableWorldState());
+            assertEquals(raw, reloaded.saveWorldState(REGISTRIES));
+            reloaded.restoreWorldState(supported, REGISTRIES);
+            assertFalse(reloaded.hasUnreadableWorldState());
+            assertEquals(OWNER, reloaded.owner());
+            assertEquals(7, reloaded.getItem(14).getCount());
+            assertEquals(supported, reloaded.saveWorldState(REGISTRIES));
+        }
+    }
+
     @Test void removalScattersEverySlotExactlyOnceWithoutResettingTheWorldOwner() {
         var runtime = runtime();
         for (int slot = 0; slot < 15; slot++) runtime.setItem(slot, new ItemStack(Items.DIAMOND, slot + 1));
