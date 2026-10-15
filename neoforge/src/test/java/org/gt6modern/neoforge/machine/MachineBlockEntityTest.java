@@ -533,6 +533,92 @@ class MachineBlockEntityTest {
         var twice = new CompoundTag(); restored.saveAdditional(twice, registries()); assertEquals(result, twice);
     }
 
+    @Test
+    void mechanicalSafeOuterEnvelopeRoundTripsWithoutApplyingRejectedData() {
+        var original = safe(net.minecraft.core.Direction.NORTH);
+        original.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+        var supported = new CompoundTag(); original.saveAdditional(supported, registries());
+        var owner = java.util.UUID.randomUUID();
+        supported.getCompound("gt6modern_machine").getCompound("mechanical_safe").putUUID("owner", owner);
+        supported.getCompound("gt6modern_machine").put("covers", oneSafeCover());
+        for (int corruption = 0; corruption < 12; corruption++) {
+            var broken = supported.copy(); var machine = broken.getCompound("gt6modern_machine");
+            machine.putString("future_metadata", "retain unknown envelope fields");
+            switch (corruption) {
+                case 0 -> machine.putInt("schema_version", 99);
+                case 1 -> machine.remove("schema_version");
+                case 2 -> machine.putString("schema_version", "future");
+                case 3 -> machine.putLong("schema_version", 2L);
+                case 4 -> machine.remove("machine_id");
+                case 5 -> machine.putInt("machine_id", 2000179);
+                case 6 -> machine.putString("machine_id", "gt6modern:machine/storage_item/2001");
+                case 7 -> broken.put("gt6modern_machine", net.minecraft.nbt.StringTag.valueOf("opaque root"));
+                case 8 -> broken.put("gt6modern_machine", new net.minecraft.nbt.ListTag());
+                case 9 -> { machine.putInt("schema_version", 99); machine.remove("mechanical_safe"); }
+                case 10 -> { machine.putInt("schema_version", 99); machine.put("future_safe", machine.get("mechanical_safe")); machine.remove("mechanical_safe"); }
+                case 11 -> machine.putInt("schema_version", -1);
+                default -> throw new AssertionError();
+            }
+            var raw = broken.get("gt6modern_machine").copy();
+            for (boolean cached : new boolean[] {false, true}) {
+                var host = safe(net.minecraft.core.Direction.NORTH);
+                if (cached) host.loadAdditional(supported, registries());
+                var beforeMain = host.mechanicalSafe().save(registries());
+                var beforeCovers = host.attachments().savePersistent();
+                host.loadAdditional(broken, registries());
+                assertTrue(host.hasUnreadableMechanicalSafeState());
+                assertFalse(host.mechanicalSafe().hasUnreadableWorldState(), "outer quarantine must not decode the nested payload");
+                assertEquals(beforeMain, host.mechanicalSafe().save(registries()));
+                assertEquals(beforeCovers, host.attachments().savePersistent());
+                host.loadAdditional(new CompoundTag(), registries());
+                assertTrue(host.hasUnreadableMechanicalSafeState(), "absent root must not release quarantine");
+                var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                assertEquals(raw, saved.get("gt6modern_machine"));
+                if (raw instanceof CompoundTag) {
+                    ((CompoundTag) saved.get("gt6modern_machine")).putString("mutated_copy", "must not alias");
+                    saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                    assertEquals(raw, saved.get("gt6modern_machine"));
+                }
+                var reloaded = safe(net.minecraft.core.Direction.NORTH); reloaded.loadAdditional(saved, registries());
+                var twice = new CompoundTag(); reloaded.saveAdditional(twice, registries());
+                assertTrue(reloaded.hasUnreadableMechanicalSafeState());
+                assertEquals(raw, twice.get("gt6modern_machine"));
+                for (int schema : new int[] {1, 2}) {
+                    var recovery = supported.copy(); recovery.getCompound("gt6modern_machine").putInt("schema_version", schema);
+                    reloaded.loadAdditional(recovery, registries());
+                    assertFalse(reloaded.hasUnreadableMechanicalSafeState());
+                    assertEquals(owner, reloaded.mechanicalSafe().owner());
+                    assertEquals(7, reloaded.mechanicalSafe().getItem(14).getCount());
+                }
+            }
+        }
+    }
+
+    @Test
+    void mechanicalSafeMissingRootIsNoOpAndSupportedOuterDoesNotReleaseMalformedInner() {
+        var host = safe(net.minecraft.core.Direction.NORTH);
+        host.loadAdditional(new CompoundTag(), registries());
+        assertFalse(host.hasUnreadableMechanicalSafeState());
+        host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+        var supported = new CompoundTag(); host.saveAdditional(supported, registries());
+        host.loadAdditional(new CompoundTag(), registries());
+        var unchanged = new CompoundTag(); host.saveAdditional(unchanged, registries());
+        assertEquals(supported, unchanged);
+        var future = supported.copy(); future.getCompound("gt6modern_machine").putInt("schema_version", 99);
+        host.loadAdditional(future, registries());
+        var malformed = supported.copy(); malformed.getCompound("gt6modern_machine").putString("mechanical_safe", "opaque inner");
+        host.loadAdditional(malformed, registries());
+        assertTrue(host.hasUnreadableMechanicalSafeState());
+        assertTrue(host.mechanicalSafe().hasUnreadableWorldState());
+        var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+        assertEquals(2, saved.getCompound("gt6modern_machine").getInt("schema_version"));
+        assertEquals(malformed.getCompound("gt6modern_machine").get("mechanical_safe"),
+            saved.getCompound("gt6modern_machine").get("mechanical_safe"));
+        host.loadAdditional(supported, registries());
+        assertFalse(host.hasUnreadableMechanicalSafeState());
+        assertEquals(7, host.mechanicalSafe().getItem(14).getCount());
+    }
+
     private static CompoundTag oneSafeCover() {
         var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
             org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});

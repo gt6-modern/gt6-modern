@@ -83,6 +83,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
     private final CatalogMechanicalSafeRuntime mechanicalSafe;
+    private Tag mechanicalSafeUnreadableEnvelope;
     private final CatalogKeyLockedSafeRuntime keyLockedSafe;
     /** Present unreadable keyed envelopes retain their original tag, never become fresh hosts. */
     private Tag keyLockedSafeUnreadableEnvelope;
@@ -275,7 +276,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
-            ? new CatalogMechanicalSafeRuntime(this::setChanged, this::canUseStorage) : null;
+            ? new CatalogMechanicalSafeRuntime(this::setChanged,
+                player -> mechanicalSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
         this.keyLockedSafe = CatalogKeyLockedSafeRuntime.handles(entry)
             ? new CatalogKeyLockedSafeRuntime(this::setChanged,
                 player -> keyLockedSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
@@ -464,6 +466,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             getBlockState().getBlock().asItem().getName(getBlockState().getBlock().asItem().getDefaultInstance()));
     }
 
+
+    boolean hasUnreadableMechanicalSafeState() {
+        return mechanicalSafeUnreadableEnvelope != null
+            || mechanicalSafe != null && mechanicalSafe.hasUnreadableWorldState();
+    }
 
     public net.minecraft.world.MenuProvider mechanicalSafeMenuProvider() {
         if (mechanicalSafe == null) return null;
@@ -1698,6 +1705,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
+        // Cached refunds must not be consumed while the complete saved envelope is opaque.
+        if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
         // Do not consume cached pending covers while their complete disk envelope is opaque.
         if (blockEntity.keyLockedSafeUnreadableEnvelope != null) return;
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
@@ -2442,6 +2451,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (mechanicalSafeUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, mechanicalSafeUnreadableEnvelope.copy());
+            return;
+        }
         if (keyLockedSafeUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, keyLockedSafeUnreadableEnvelope.copy());
             return;
@@ -2551,6 +2564,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (mechanicalSafe != null && rawMachine != null
+                && (!(rawMachine instanceof CompoundTag candidate)
+                    || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !candidate.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !candidate.contains(SCHEMA, Tag.TAG_INT)
+                    || candidate.getInt(SCHEMA) != 1 && candidate.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)) {
+            mechanicalSafeUnreadableEnvelope = rawMachine.copy();
+            LOGGER.warn("Preserving unreadable Mechanical Safe envelope for {} at {}; access and removal blocked.",
+                entry.id(), getBlockPos());
+            return;
+        }
         if (keyLockedSafe != null && rawMachine != null
                 && (!(rawMachine instanceof CompoundTag candidate)
                     || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
@@ -2629,6 +2653,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             // Pre-runtime template saves have no safe payload and remain empty/unclaimed.
             // A present malformed payload is retained, with interaction denied, rather than unlocked.
             mechanicalSafe.restoreWorldState(machine.get("mechanical_safe"), registries);
+            // A supported envelope releases only the outer guard; malformed inner data stays opaque.
+            mechanicalSafeUnreadableEnvelope = null;
             // Saving/unloading before the refund tick must retain recovery. Successful
             // post-refund snapshots omit this field, so reload cannot issue it again.
             readMechanicalSafePendingCovers(machine);
