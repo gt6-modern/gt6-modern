@@ -6122,6 +6122,7 @@ Owner 于 2026-10-16 明确要求处理 B00 未完成项。沿用原 B00 owner G
 本次精确写入范围：
 - tools/migration/src/main/java/org/gt6modern/tools/migration/LegacyMachineCatalogGenerator.java
 - tools/migration/src/test/java/org/gt6modern/tools/migration/LegacyMachineCatalogGeneratorTest.java
+- tools/migration/src/test/java/org/gt6modern/tools/migration/B00MachineIdentityTest.java
 - core/src/test/java/org/gt6modern/core/machine/MachineCatalogTest.java
 - migration/generated/machine-catalog.json
 - core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv
@@ -6139,3 +6140,8 @@ Owner 于 2026-10-16 明确要求处理 B00 未完成项。沿用原 B00 owner G
 ```text
 | B00 恢复主线和统一基础契约 | DELIVERED_PR | dot（统筹/审核/验证）；Viito CodeBuddy-CN/deepseek-v4.1-flash（实现） | `agent/dot/b00-native-acceptance-repairs` / `a10db9a1a6631e8dd5db6f2b25f128f4961536fd` | 已合并 #370 的 B00 后续修复：DungeonGT 确定性规划、单 chunk 放置及书架槽适配；彩色整块分派/资产、barrel nozzle 接口、fixture 隔离及配方候选类顺序；#374 首轮审查修复彩色掉落绕过爆炸条件、三个专用金属 drum 缺失 nozzle 宿主；保留 G08 和已合并 B10/#371 | [原 PR #370](https://github.com/gt6-modern/gt6-modern/pull/370) 已由外部合并，所合入 head 为 `7ca8613`，不含本轮修复；[后续草稿 PR #374](https://github.com/gt6-modern/gt6-modern/pull/374)。原修复候选的 flat A/B 各 511 例、507 通过，仅 4 项环境前置条件红；seed `602214076000` 的对应 4 项正常地形/跨进程重启门及 dungeon 原生回归通过；原候选 test/build 3,024 Java、53 Python 通过，47,288 生成文件零变化。审查前 `1e55d3b` 组合树 datagen/test/build 通过，合计 3,025 Java 测试，53 Python 复验通过；第二次 datagen 写入/移除均为 0，两轮校验的 47,288 生成文件均字节不变；详见 [当前 parity](../PARITY_MATRIX.md#b00-normal-world-repair-follow-up-open-2026-10-05)，不得将原候选的原生证据视为本组合树重跑。首轮两项 P2 修复后的 focused 16/16 通过；当前 flat A/B 各 515 例、511 通过，仅原四项环境前置条件红，四个新增原生回归双通过，逐 ID 比较通过；当前 test/build 合计 3,036 Java、53 Python 通过，datagen 写入/移除 0、47,288 文件字节不变；新 head 独立复审待完成；1005 留 B04/B03，1025 仅控制 cover，DungeonGT 完整语义留 B09；本轮未合并、未解锁 | 2026-10-05 23:09 |
 ```
+
+
+### B00 #404 旧目录快照回归追加 — 2026-10-16 06:02 UTC+8
+
+正式 build 在 B00MachineIdentityTest 的旧整行 SHA-256 断言处失败。该快照钉住 eaf9af81 的材料/能源占位值；本次已逐字段对照固定旧版验证的 395 个 materialId、159 个 input、114 个 output、38 个 capacity 更正会合法改变该快照。仅追加上述单个测试文件窗口：保留 1,388 行、原 12 个 storage 排除项、每个字段及行序的完整哈希覆盖，更新已核验目录的固定快照并保留旧基线说明；不得删除断言、屏蔽字段或将运行时结果当期望值。产品源码与生成范围不扩大。原失败 XML/回执保留，修正后重新运行完整门禁；当前尚未通过 build。
