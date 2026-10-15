@@ -493,6 +493,63 @@ class MachineBlockEntityTest {
     }
 
     @Test
+    void mechanicalSafeUnreadableLiveCoversRemainAuthoritativeOnFreshAndCachedHosts() {
+        var supportedHost = safe(net.minecraft.core.Direction.NORTH);
+        supportedHost.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+        var supported = new CompoundTag(); supportedHost.saveAdditional(supported, registries());
+        var owner = java.util.UUID.randomUUID();
+        supported.getCompound("gt6modern_machine").getCompound("mechanical_safe").putUUID("owner", owner);
+        var covers = oneSafeCover();
+        covers.getList("sides", 10).getCompound(0).putString("side", "south");
+        supported.getCompound("gt6modern_machine").put("covers", covers);
+        for (var malformed : malformedSafeCoverRecords()) {
+            for (boolean cached : new boolean[] {false, true}) {
+                var host = safe(net.minecraft.core.Direction.NORTH);
+                if (cached) host.loadAdditional(supported, registries());
+                var broken = supported.copy();
+                var machine = broken.getCompound("gt6modern_machine");
+                machine.put("covers", malformed.copy());
+                machine.put("mechanical_safe_displaced_covers", oneSafeCover());
+                host.loadAdditional(broken, registries());
+                assertTrue(host.hasUnrecoverableMechanicalSafeCovers());
+                assertEquals(owner, host.mechanicalSafe().owner());
+                assertEquals(7, host.mechanicalSafe().getItem(14).getCount());
+                for (var side : org.gt6modern.core.attachment.AttachmentSide.values()) {
+                    assertTrue(host.attachments().attachment(side).isEmpty(), "opaque covers must not expose cached items");
+                    assertFalse(host.canInstallAttachment(side), "new paid covers would be hidden by the opaque record");
+                }
+                host.loadAdditional(new CompoundTag(), registries()); // Absent whole root is only a partial update.
+                var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+                assertEquals(malformed, saved.getCompound("gt6modern_machine").get("covers"));
+                assertEquals(oneSafeCover(), saved.getCompound("gt6modern_machine").get("mechanical_safe_displaced_covers"));
+                if (machine.get("covers") instanceof CompoundTag raw) raw.putString("mutated_input", "must not alias");
+                var again = new CompoundTag(); host.saveAdditional(again, registries());
+                assertEquals(saved, again);
+                var restored = safe(net.minecraft.core.Direction.NORTH); restored.loadAdditional(saved, registries());
+                var twice = new CompoundTag(); restored.saveAdditional(twice, registries());
+                assertEquals(saved, twice);
+                if (twice.getCompound("gt6modern_machine").get("covers") instanceof CompoundTag raw)
+                    raw.putString("mutated_output", "must not alias");
+                var unaliased = new CompoundTag(); restored.saveAdditional(unaliased, registries());
+                assertEquals(saved, unaliased);
+                restored.loadAdditional(supported, registries());
+                assertFalse(restored.hasUnrecoverableMechanicalSafeCovers());
+                assertTrue(restored.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.SOUTH).isPresent());
+                assertTrue(restored.canInstallAttachment(org.gt6modern.core.attachment.AttachmentSide.SOUTH));
+                assertFalse(restored.canInstallAttachment(org.gt6modern.core.attachment.AttachmentSide.NORTH));
+                // An authoritative supported snapshot can explicitly contain no live covers.
+                restored.loadAdditional(saved, registries());
+                var empty = supported.copy(); empty.getCompound("gt6modern_machine").remove("covers");
+                restored.loadAdditional(empty, registries());
+                assertFalse(restored.hasUnrecoverableMechanicalSafeCovers());
+                assertTrue(restored.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.SOUTH).isEmpty());
+                var emptySaved = new CompoundTag(); restored.saveAdditional(emptySaved, registries());
+                assertFalse(emptySaved.getCompound("gt6modern_machine").contains("covers"));
+            }
+        }
+    }
+
+    @Test
     void mechanicalSafeUnreadablePendingAndNewFrontHaveIndependentPersistentSlots() {
         var restored = safe(net.minecraft.core.Direction.NORTH);
         var saved = new CompoundTag(); restored.saveAdditional(saved, registries());
@@ -632,7 +689,13 @@ class MachineBlockEntityTest {
         var future = oneSafeCover(); future.putInt("schema_version", Integer.MAX_VALUE);
         var unavailable = oneSafeCover(); unavailable.getList("sides", 10).getCompound(0).putString("id", "gt6modern:unavailable_paid_cover");
         var partial = oneSafeCover(); partial.put("host_state", new CompoundTag());
-        return List.of(new CompoundTag(), truncated, future, unavailable, partial, net.minecraft.nbt.StringTag.valueOf("truncated"));
+        var wrongSides = oneSafeCover(); var strings = new net.minecraft.nbt.ListTag();
+        strings.add(net.minecraft.nbt.StringTag.valueOf("paid but unreadable")); wrongSides.put("sides", strings);
+        var wrongHost = oneSafeCover(); wrongHost.putString("host_state", "unsupported host state");
+        var wrongSchema = oneSafeCover(); wrongSchema.putLong("schema_version", 1L);
+        var wrongLegacyList = new net.minecraft.nbt.ListTag(); wrongLegacyList.add(net.minecraft.nbt.IntTag.valueOf(1));
+        return List.of(new CompoundTag(), truncated, future, unavailable, partial, wrongSides, wrongHost,
+            wrongSchema, wrongLegacyList, net.minecraft.nbt.StringTag.valueOf("truncated"));
     }
 
     private static MachineBlockEntity safe(net.minecraft.core.Direction front) {

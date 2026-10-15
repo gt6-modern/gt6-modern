@@ -177,7 +177,9 @@ public final class B04MechanicalSafeLifecycleGameTests {
                     require(host.hasUnreadableMechanicalSafeState() && !host.mechanicalSafe().hasUnreadableWorldState(),
                         "outer envelope was decoded or did not quarantine the host");
                     require(beforeMain.equals(host.mechanicalSafe().save(level.registryAccess())), "rejected envelope changed decoded contents");
+                    var beforeEnergy = host.energyState();
                     MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                    require(beforeEnergy.equals(host.energyState()) && host.lastEmittedUnits() == 0, "opaque outer envelope executed energy");
                     require(looseShutters(level, pos) == 0, "opaque outer envelope drained cached pending cover");
                     require(!staleMenu.stillValid(actor), "cached menu bypassed outer quarantine");
                     actor.closeContainer();
