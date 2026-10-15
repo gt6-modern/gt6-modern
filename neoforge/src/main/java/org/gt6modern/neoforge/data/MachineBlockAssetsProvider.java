@@ -86,11 +86,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             writes.add(DataProvider.saveStable(
                 cache,
                 isFacingOnlyDedicated(entry)
-                    ? facingBlockstateJson(id)
+                    ? facingBlockstateJsonForBlock(id)
                     : basicProcessingTexture(id) != null || s4 != null || s6Gen != null || s6Solar != null
-                    ? facingMachineStateBlockstateJson(id)
+                    ? blockDefinedBlockstateJson(id)
                     : s7Facing || s6Steam || entry.family() == MachineFamily.FLUID_PUMP || (s9 != null && s9.facing())
-                        ? facingBlockstateJson(id) : blockstateJson(id),
+                        ? facingBlockstateJsonForBlock(id) : blockstateJson(id),
                 output.getOutputFolder(net.minecraft.data.PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID)
                     .resolve("blockstates").resolve(path + ".json")
             ));
@@ -1936,6 +1936,153 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * the legacy front texture, so horizontal facings rotate with Y. idle -> overlay,
      * active -> overlay_active (animated).
      */
+    /**
+     * Whether this block's state definition carries the {@code machine_state} property. Only the
+     * machine, crusher and bronze steam engine shells do.
+     */
+    private static boolean blockHasMachineState(ResourceLocation id) {
+        net.minecraft.world.level.block.Block block = blockOf(id);
+        if (block == null) return false;
+        for (net.minecraft.world.level.block.state.properties.Property<?> property
+            : block.getStateDefinition().getProperties()) {
+            if (property.getName().equals("machine_state")) return true;
+        }
+        return false;
+    }
+
+    /** Whether this block's state definition carries any {@code facing} property. */
+    private static boolean blockHasFacing(ResourceLocation id) {
+        net.minecraft.world.level.block.Block block = blockOf(id);
+        if (block == null) return false;
+        for (net.minecraft.world.level.block.state.properties.Property<?> property
+            : block.getStateDefinition().getProperties()) {
+            if (property.getName().equals("facing")) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether this block's {@code facing} property admits the vertical directions. The six-valued
+     * blocks (the auto tools, the catalog hopper, the pipelines, the energy converter) do; the
+     * four-valued {@code HorizontalDirectionalBlock.FACING} blocks (the machine shell, the
+     * crusher, the steam engine, the crafting table, the anvil, the sap bag, the tree hole, the
+     * bronze fluid pipe) do not, and emitting {@code facing=up}/{@code down} for them is exactly
+     * what the block state loader rejects.
+     */
+    private static boolean blockHasVerticalFacing(ResourceLocation id) {
+        net.minecraft.world.level.block.Block block = blockOf(id);
+        if (block == null) return false;
+        for (net.minecraft.world.level.block.state.properties.Property<?> property
+            : block.getStateDefinition().getProperties()) {
+            if (!property.getName().equals("facing")) continue;
+            for (Object value : property.getPossibleValues()) {
+                String name = String.valueOf(value);
+                if (name.equals("up") || name.equals("down")) return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    private static net.minecraft.world.level.block.Block blockOf(ResourceLocation id) {
+        java.util.function.Supplier<net.minecraft.world.level.block.Block> supplier =
+            Gt6Blocks.machineBlocks().get(id);
+        return supplier == null ? null : supplier.get();
+    }
+
+    /**
+     * The facing shell that matches the hosting block: the six-valued blocks (the auto tools,
+     * the catalog hopper, the pipelines, the energy converter) keep all six facings, while the
+     * four-valued {@code HorizontalDirectionalBlock.FACING} blocks (the machine shell, the
+     * crusher, the steam engine, the crafting table, the anvil, the sap bag, the tree hole, the
+     * bronze fluid pipe) must not be given {@code up}/{@code down}.
+     */
+    static JsonObject facingBlockstateJsonForBlock(ResourceLocation id) {
+        return blockHasVerticalFacing(id)
+            ? verticalFacingBlockstateJson(id)
+            : horizontalFacingBlockstateJson(id);
+    }
+    /** Four horizontal facings and no {@code machine_state}. */
+    static JsonObject horizontalFacingBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+        for (String side : List.of("north", "south", "west", "east")) {
+            JsonObject facing = new JsonObject();
+            facing.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+            switch (side) {
+                case "south" -> facing.addProperty("y", 180);
+                case "west" -> facing.addProperty("y", 270);
+                case "east" -> facing.addProperty("y", 90);
+                default -> { }
+            }
+            variants.add("facing=" + side, facing);
+        }
+        root.add("variants", variants);
+        return root;
+    }
+
+    /** Six facings and no {@code machine_state}. */
+    static JsonObject verticalFacingBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+        for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+            JsonObject facing = new JsonObject();
+            facing.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath());
+            switch (side) {
+                case "south" -> facing.addProperty("y", 180);
+                case "west" -> facing.addProperty("y", 270);
+                case "east" -> facing.addProperty("y", 90);
+                case "up" -> facing.addProperty("x", 270);
+                case "down" -> facing.addProperty("x", 90);
+                default -> { }
+            }
+            variants.add("facing=" + side, facing);
+        }
+        root.add("variants", variants);
+        return root;
+    }
+
+    /** Six facings crossed with idle/active, for a six-valued block that also carries machine_state. */
+    static JsonObject verticalFacingMachineStateBlockstateJson(ResourceLocation id) {
+        JsonObject root = new JsonObject();
+        JsonObject variants = new JsonObject();
+        for (String facing : List.of("north", "south", "west", "east", "up", "down")) {
+            for (String state : List.of("idle", "active")) {
+                JsonObject variant = new JsonObject();
+                variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + id.getPath()
+                    + ("idle".equals(state) ? "" : "_active"));
+                switch (facing) {
+                    case "south" -> variant.addProperty("y", 180);
+                    case "west" -> variant.addProperty("y", 270);
+                    case "east" -> variant.addProperty("y", 90);
+                    case "up" -> variant.addProperty("x", 270);
+                    case "down" -> variant.addProperty("x", 90);
+                    default -> { }
+                }
+                variants.add("facing=" + facing + ",machine_state=" + state, variant);
+            }
+        }
+        root.add("variants", variants);
+        return root;
+    }
+
+    /**
+     * Selects the state definition that matches what the hosting block actually declares, rather
+     * than what its branch happens to assume. A block without {@code machine_state} must not be
+     * given it, and a four-valued {@code facing} must not be given {@code up}/{@code down};
+     * either mistake makes the block state loader throw on every checkout.
+     */
+    static JsonObject blockDefinedBlockstateJson(ResourceLocation id) {
+        if (!blockHasFacing(id)) return blockstateJson(id);
+        if (blockHasMachineState(id)) {
+            return blockHasVerticalFacing(id)
+                ? verticalFacingMachineStateBlockstateJson(id)
+                : facingMachineStateBlockstateJson(id);
+        }
+        return blockHasVerticalFacing(id)
+            ? verticalFacingBlockstateJson(id)
+            : horizontalFacingBlockstateJson(id);
+    }
     static JsonObject facingMachineStateBlockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
         JsonObject variants = new JsonObject();

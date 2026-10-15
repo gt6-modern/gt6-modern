@@ -1,9 +1,5 @@
 {
   "variants": {
-    "facing=down": {
-      "model": "gt6modern:block/machine/nuclear_reactor/9300-734",
-      "x": 90
-    },
     "facing=east": {
       "model": "gt6modern:block/machine/nuclear_reactor/9300-734",
       "y": 90
@@ -14,10 +10,6 @@
     "facing=south": {
       "model": "gt6modern:block/machine/nuclear_reactor/9300-734",
       "y": 180
-    },
-    "facing=up": {
-      "model": "gt6modern:block/machine/nuclear_reactor/9300-734",
-      "x": 270
     },
     "facing=west": {
       "model": "gt6modern:block/machine/nuclear_reactor/9300-734",
