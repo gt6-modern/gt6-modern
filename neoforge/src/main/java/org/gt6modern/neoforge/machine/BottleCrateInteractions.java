@@ -48,7 +48,7 @@ final class BottleCrateInteractions {
         }
         int slot = BottleCrateState.slotAt(hit.getLocation().x - pos.getX(), hit.getLocation().z - pos.getZ());
         if (slot < 0) return InteractionResult.FAIL;
-        boolean occupied = !machine.bottleCrate().getItem(slot).isEmpty();
+        boolean occupied = machine.bottleCrate().isOccupiedForInteraction(slot, level.isClientSide);
         // This must also run on the client: SUCCESS there prevents its normal hand loop
         // from ever sending an offhand request after an empty/non-bottle main hand.
         if (!occupied && !CatalogBottleCrateRuntime.canInsertWholeStack(held)) return InteractionResult.PASS;

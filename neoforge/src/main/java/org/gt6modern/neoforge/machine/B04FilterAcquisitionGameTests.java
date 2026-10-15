@@ -12,6 +12,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -86,6 +88,82 @@ public final class B04FilterAcquisitionGameTests {
             }
         }
         helper.succeed();
+    }
+
+    /** Source inputs are supplied; this closes detach/reset/reuse rather than upstream manufacture. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 240, batch = "b04_filter_acquisition")
+    public static void detachedCoverAliasesResetAndCraftAllFourFiltersThroughSurvivalMenus(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            BlockPos hostPos = f.anchor.west(2);
+            MachineBlockEntity host = f.machine(hostPos, "gt6modern:machine/placeable/30002");
+            List<ItemStack> detachedItems = new ArrayList<>();
+            List<ItemStack> detachedFluids = new ArrayList<>();
+            for (int i = 0; i < 6; i++) detachedItems.add(detachCover(f, host, 1023));
+            for (int i = 0; i < 4; i++) detachedFluids.add(detachCover(f, host, 1024));
+            ItemStack itemCovers = collect(detachedItems);
+            ItemStack fluidCovers = collect(detachedFluids);
+            f.set(f.anchor, Blocks.CRAFTING_TABLE.defaultBlockState());
+            f.actor.setPos(Vec3.atCenterOf(f.anchor).add(0, 0, 2));
+            require(click(f.actor, f.anchor, Direction.SOUTH).consumesAction(), "table click failed");
+            require(f.actor.containerMenu instanceof CraftingMenu, "native crafting menu missing");
+            CraftingMenu menu = (CraftingMenu) f.actor.containerMenu;
+            for (int coverId : new int[] {1023, 1024}) {
+                ItemStack configured = (coverId == 1023 ? itemCovers : fluidCovers).split(1);
+                configured.set(DataComponents.CUSTOM_NAME, Component.literal("Detached configuration"));
+                CompoundTag data = new CompoundTag(); data.putBoolean("inverted", true);
+                configured.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+                menu.getSlot(1).set(configured);
+                menu.clicked(0, 0, ClickType.PICKUP, f.actor);
+                require(ItemStack.matches(menu.getCarried(), item(cover(coverId))),
+                    "detached alias reset must yield one fresh canonical cover");
+                require(menu.getSlot(1).getItem().isEmpty(), "reset must consume exactly one detached cover");
+                menu.setCarried(ItemStack.EMPTY);
+            }
+            Map<Character, ItemStack> tools = new LinkedHashMap<>();
+            tools.put('h', tool("hardhammer")); tools.put('w', tool("wrench"));
+            String[] names = {"items", "fluids", "items_fluids", "prefix"};
+            List<List<String>> patterns = List.of(List.of(" hY", "ZMZ", "Yw "), List.of("Xh ", "ZMZ", " wX"),
+                List.of("XhY", "ZMF", "YwX"), List.of("XZY", "hMw", "YZX"));
+            ItemStack itemPipes = item(ITEM_PIPE).copyWithCount(6);
+            ItemStack fluidPipes = item(FLUID_PIPE).copyWithCount(6);
+            for (int index = 0; index < names.length; index++) {
+                Map<Character, ItemStack> supplies = new LinkedHashMap<>();
+                supplies.put('M', form("steel_galvanized", index < 2 ? "casing_machine" : "casing_machine_double", 1));
+                supplies.put('Z', index == 1 ? fluidCovers : itemCovers);
+                supplies.put('F', fluidCovers); supplies.put('X', fluidPipes); supplies.put('Y', itemPipes);
+                ItemStack result = craft(f, menu, names[index], patterns.get(index), filterId(30256 + index), tools, supplies);
+                require(result.getComponentsPatch().isEmpty(), "detached cover configuration leaked into Filter output");
+            }
+            require(itemCovers.isEmpty() && fluidCovers.isEmpty(), "eight detached aliases were not consumed by four Filters");
+            require(itemPipes.isEmpty() && fluidPipes.isEmpty(), "pipe quantities changed");
+        }
+        helper.succeed();
+    }
+
+    private static ItemStack detachCover(Fixture f, MachineBlockEntity host, int coverId) {
+        BlockPos pos = host.getBlockPos();
+        f.actor.setPos(Vec3.atCenterOf(pos).add(0, 0, 2));
+        f.actor.setItemInHand(InteractionHand.MAIN_HAND, item(cover(coverId)));
+        require(click(f.actor, pos, Direction.SOUTH).consumesAction(), "catalog cover install click failed");
+        var side = org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(Direction.SOUTH);
+        require(host.attachments().attachment(side).isPresent() && f.actor.getMainHandItem().isEmpty(),
+            "catalog cover did not install and consume one");
+        f.actor.setShiftKeyDown(true);
+        try {
+            require(click(f.actor, pos, Direction.SOUTH).consumesAction(), "cover removal click failed");
+        } finally { f.actor.setShiftKeyDown(false); }
+        require(host.attachments().attachment(side).isEmpty(), "cover remains installed after removal");
+        String alias = "gt6modern:" + (coverId == 1023 ? "item" : "fluid") + "_filter_cover";
+        ItemStack returned = ItemStack.EMPTY;
+        for (int slot = 0; slot < f.actor.getInventory().getContainerSize(); slot++) {
+            ItemStack stack = f.actor.getInventory().getItem(slot);
+            if (stack.isEmpty()) continue;
+            require(returned.isEmpty() && stack.getCount() == 1 && stack.is(item(alias).getItem()),
+                "removal must return exactly one functional cover alias");
+            returned = f.actor.getInventory().removeItem(slot, 1);
+        }
+        require(!returned.isEmpty(), "detached cover was not returned to actor inventory");
+        return returned;
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 6000, batch = "b04_filter_acquisition")

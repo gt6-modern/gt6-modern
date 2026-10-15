@@ -57,8 +57,9 @@ modern Gradle build.
 Read `AGENTS.md`, then the [active delivery plan](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md)
 and [current claim board](docs/COORDINATION/CLAIMS.md#current-delivery-board).
 Work is grouped into B00–B11 (base content), B12 (optional compatibility), and
-B13 (release hardening), with at most three ACTIVE implementation packages.
-Claim an existing package row before coding; preserve valid in-flight owners.
+B13 (release hardening). There is no repository-wide numeric cap on ACTIVE packages.
+Claim an existing package row before coding; verify dependencies, preserve valid
+in-flight owners and declare exact write scope with shared-file conflicts resolved.
 Historical plans and claim tables are archived and do not authorize new tasks.
 The retained behavioral scope is documented in `docs/PORTING_PLAN.md`.
 

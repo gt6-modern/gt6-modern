@@ -44,13 +44,12 @@ board at the top of [`docs/COORDINATION/CLAIMS.md`](docs/COORDINATION/CLAIMS.md)
 
 The old forty `P12-*` packages, 32–50 package-count rule, 3/5/10-task batches,
 and micro-slices are historical evidence, not additional claimable tasks.
-At most **three implementation packages may be ACTIVE** repository-wide.
-Check existing owners, worktrees, branches, PRs and shared-file ownership before
-claiming. Existing in-flight work is preserved and mapped to its new package;
-do not cancel it, take over another owner's work, or create a duplicate claim.
-If migration leaves more than three packages actively being implemented,
-coordinate the existing work and open no additional implementation package
-until capacity is available.
+There is no repository-wide numeric cap on ACTIVE implementation packages.
+Before claiming, verify dependencies, the package's accountable owner, exact
+write scope, existing worktrees, branches, PRs and shared-file ownership.
+Existing in-flight work is preserved and mapped to its new package; do not
+cancel it, take over another owner's work, or create a duplicate claim.
+Resolve overlapping writes and agree shared-file ownership before implementation.
 
 A package includes its own recipes, UI, assets/text, persistence and tests.
 Reviewable functional-stage PRs are allowed within the package; a file, ledger

@@ -176,6 +176,54 @@ public final class B04FilterGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, batch = "b04_filter")
+    public void fluidIdentityRulesIgnoreSampleComponentsButPreserveTransferredComponents(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(new BlockPos(3, 3, 3));
+        for (int id : new int[] {30257, 30258}) {
+            try {
+                var host = placeMachine(helper, pos, id, Direction.EAST);
+                helper.getLevel().setBlockAndUpdate(pos.east(), machineBlock(32066).defaultBlockState());
+                var runtime = host.filter();
+                FluidStack configured = water(1000, "rule-alpha");
+                require(runtime.setFluidRule(0, configured), "fluid identity rule not configured");
+                var save = runtime.save(helper.getLevel().registryAccess());
+                require(!runtime.setFluidRule(0, water(1, "rule-beta")), "component-only sample changed source ID rule");
+                runtime.load(save, helper.getLevel().registryAccess());
+                var facade = fluids(helper, pos, Direction.NORTH);
+                var raw = fluids(helper, pos.east(), Direction.WEST);
+                require(facade != null && raw != null, "native fluid endpoint missing");
+                for (FluidStack variant : new FluidStack[] {configured, water(1000, "rule-beta"), new FluidStack(Fluids.WATER, 1000)}) {
+                    require(facade.fill(variant, SIMULATE) == 1000 && raw.getFluidInTank(0).isEmpty(),
+                        "source whitelist must accept same ID independently of components");
+                    require(facade.fill(variant, EXECUTE) == 1000, "same-ID execute rejected");
+                    fluidExact(raw.getFluidInTank(0), variant, "accepted variant components lost");
+                    fluidExact(facade.drain(variant.copyWithAmount(250), SIMULATE), variant.copyWithAmount(250), "typed simulation");
+                    fluidExact(facade.drain(250, SIMULATE), variant.copyWithAmount(250), "amount simulation");
+                    require(raw.getFluidInTank(0).getAmount() == 1000, "simulated drain mutated target");
+                    fluidExact(facade.drain(variant.copyWithAmount(250), EXECUTE), variant.copyWithAmount(250), "typed drain components");
+                    fluidExact(facade.drain(750, EXECUTE), variant.copyWithAmount(750), "amount drain components");
+                    require(raw.getFluidInTank(0).isEmpty(), "whitelist transfer not conserved");
+                    require(variant.getAmount() == 1000, "transfer mutated offered stack");
+                }
+                runtime.toggleInverted();
+                runtime.load(runtime.save(helper.getLevel().registryAccess()), helper.getLevel().registryAccess());
+                for (FluidStack variant : new FluidStack[] {configured, water(1000, "rule-beta"), new FluidStack(Fluids.WATER, 1000)}) {
+                    require(facade.fill(variant, SIMULATE) == 0 && facade.fill(variant, EXECUTE) == 0,
+                        "source blacklist must reject every component variant of same ID");
+                    require(raw.fill(variant, EXECUTE) == 1000, "raw blacklist fixture failed");
+                    require(facade.drain(variant, SIMULATE).isEmpty() && facade.drain(variant, EXECUTE).isEmpty(), "typed drain bypassed blacklist");
+                    require(facade.drain(1000, SIMULATE).isEmpty() && facade.drain(1000, EXECUTE).isEmpty(), "amount drain bypassed blacklist");
+                    fluidExact(raw.getFluidInTank(0), variant, "blacklist lost original variant");
+                    fluidExact(raw.drain(1000, EXECUTE), variant, "raw cleanup components");
+                }
+                FluidStack lava = new FluidStack(Fluids.LAVA, 500);
+                require(facade.fill(lava, EXECUTE) == 500, "blacklist rejected distinct fluid");
+                fluidExact(facade.drain(500, EXECUTE), lava, "distinct fluid conservation");
+            } finally { cleanup(helper, pos.east(), pos); }
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE, batch = "b04_filter", timeoutTicks = 200)
     public void realWrenchesRouteHeldItemFacadesAcrossAllThirtySixDirectionPairs(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(new BlockPos(3, 3, 3));

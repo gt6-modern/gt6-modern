@@ -9,7 +9,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.gt6modern.core.energy.EnergyPacket;
@@ -65,6 +70,75 @@ class MachineBlockEntityTest {
         assertTrue(tag.contains("gt6modern_machine"));
         assertEquals(2, tag.getCompound("gt6modern_machine").getInt("schema_version"));
         assertEquals(roomAfterReceive, probeRoom(restored));
+    }
+
+    @Test
+    void bottleCrateUpdateTagOmitsNineLargeStacksWhileWorldSaveKeepsEveryComponent() throws Exception {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(8700).getFirst();
+        MachineBlockEntity server = entity(entry);
+        ItemStack[] expected = new ItemStack[9];
+        for (int slot = 0; slot < 9; slot++) {
+            expected[slot] = new ItemStack(Items.GLASS_BOTTLE, 64 - slot);
+            expected[slot].set(DataComponents.CUSTOM_NAME, Component.literal("host bottle " + slot));
+            CompoundTag data = new CompoundTag();
+            data.putInt("slot", slot);
+            data.putByteArray("payload", new byte[256 * 1024]);
+            expected[slot].set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+            server.bottleCrate().setItem(slot, expected[slot]);
+        }
+        CompoundTag persisted = new CompoundTag();
+        server.saveAdditional(persisted, registries());
+        assertTrue(encodedSize(persisted) > 2 * 1024 * 1024);
+        assertEquals(9, persisted.getCompound("gt6modern_machine").getCompound("catalog_bottle_crate")
+            .getList("Items", net.minecraft.nbt.Tag.TAG_COMPOUND).size());
+        CompoundTag update = server.getUpdateTag(registries());
+        assertTrue(encodedSize(update) < 1024, "entire host update must stay bounded");
+        assertFalse(update.contains("gt6modern_machine"));
+        CompoundTag visual = update.getCompound("gt6modern_bottle_crate_visual");
+        assertEquals(java.util.Set.of("schema_version", "size", "cells"), visual.getAllKeys());
+        assertEquals(27, visual.getIntArray("cells").length);
+
+        MachineBlockEntity client = entity(entry);
+        client.handleUpdateTag(update, registries());
+        MachineBlockEntity restored = entity(entry);
+        restored.loadAdditional(persisted, registries());
+        for (int slot = 0; slot < 9; slot++) {
+            assertEquals(server.bottleCrate().visual(slot), client.bottleCrate().visual(slot));
+            assertTrue(client.bottleCrate().getItem(slot).isEmpty());
+            assertTrue(client.bottleCrate().isOccupiedForInteraction(slot, true));
+            assertFalse(client.bottleCrate().isOccupiedForInteraction(slot, false));
+            assertTrue(ItemStack.matches(expected[slot], restored.bottleCrate().removeItem(slot, 64)));
+            assertTrue(ItemStack.matches(expected[slot], server.bottleCrate().getItem(slot)));
+        }
+        assertTrue(restored.bottleCrate().isEmpty());
+        CompoundTag after = new CompoundTag();
+        server.saveAdditional(after, registries());
+        assertEquals(persisted, after);
+    }
+
+    @Test
+    void malformedBottleCrateUpdatePreservesDisplayAndAuthoritativeInventory() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(8700).getFirst();
+        MachineBlockEntity sender = entity(entry);
+        sender.bottleCrate().setItem(0, new ItemStack(Items.GLASS_BOTTLE, 9));
+        MachineBlockEntity receiver = entity(entry);
+        receiver.bottleCrate().setItem(8, new ItemStack(Items.GLASS_BOTTLE, 31));
+        CompoundTag before = new CompoundTag();
+        receiver.saveAdditional(before, registries());
+        receiver.handleUpdateTag(sender.getUpdateTag(registries()), registries());
+        CompoundTag malformed = entity(entry).getUpdateTag(registries());
+        malformed.getCompound("gt6modern_bottle_crate_visual").getIntArray("cells")[24] = 3;
+        receiver.handleUpdateTag(malformed, registries());
+        assertTrue(receiver.bottleCrate().visual(0).occupied(), "a malformed final cell must not publish earlier cells");
+        assertFalse(receiver.bottleCrate().visual(8).occupied());
+        assertFalse(receiver.bottleCrate().isOccupiedForInteraction(0, false));
+        assertTrue(receiver.bottleCrate().isOccupiedForInteraction(8, false));
+        receiver.handleUpdateTag(entity(entry).getUpdateTag(registries()), registries());
+        assertFalse(receiver.bottleCrate().visual(0).occupied(), "valid empty replacement must clear display");
+        assertTrue(receiver.bottleCrate().isOccupiedForInteraction(8, false));
+        CompoundTag after = new CompoundTag();
+        receiver.saveAdditional(after, registries());
+        assertEquals(before, after, "visual updates must never replace world inventory");
     }
 
     @Test
@@ -486,6 +560,12 @@ class MachineBlockEntityTest {
         return net.minecraft.core.RegistryAccess.fromRegistryOfRegistries(
             net.minecraft.core.registries.BuiltInRegistries.REGISTRY
         );
+    }
+
+    private static int encodedSize(CompoundTag tag) throws java.io.IOException {
+        var bytes = new java.io.ByteArrayOutputStream();
+        try (var output = new java.io.DataOutputStream(bytes)) { net.minecraft.nbt.NbtIo.write(tag, output); }
+        return bytes.size();
     }
 
     /** Simulated probe of the remaining admission room, in whole units. */

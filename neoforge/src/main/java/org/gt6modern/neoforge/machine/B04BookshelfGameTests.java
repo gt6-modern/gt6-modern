@@ -139,7 +139,9 @@ public final class B04BookshelfGameTests {
             host.itemHandler(Direction.UP).insertItem(27, authored.copy(), false);
             MachineBlockEntity client = new MachineBlockEntity(pos, host.getBlockState());
             client.handleUpdateTag(host.getUpdateTag(level.registryAccess()), level.registryAccess());
-            require(ItemStack.isSameItemSameComponents(authored, client.bookshelf().stackInSlot(27)), "client packet omitted actual components");
+            require(client.bookshelf().stackInSlot(27).isEmpty(), "client packet copied full server inventory");
+            require(client.bookshelf().displayTier(27) == host.bookshelf().displayTier(27), "client projection lost book tier");
+            require(ItemStack.isSameItemSameComponents(authored, host.bookshelf().stackInSlot(27)), "visual sync changed server components");
             second.setGameMode(GameType.SPECTATOR);
             second.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BOOK, 2));
             click(second, pos, Direction.NORTH, 0.1, 0.25);
@@ -167,7 +169,7 @@ public final class B04BookshelfGameTests {
             field.set(null, java.util.Map.copyOf(clientOnlyBase));
             MachineBlockEntity client = new MachineBlockEntity(pos, host.getBlockState());
             client.handleUpdateTag(packet, level.registryAccess());
-            require(client.bookshelf().displayTier(0) == 30 && client.bookshelf().stackInSlot(0).is(Items.MUSIC_DISC_13),
+            require(client.bookshelf().displayTier(0) == 30 && client.bookshelf().stackInSlot(0).isEmpty(),
                 "client baseline registry erased the server's rendered record tier");
         } finally { field.set(null, serverRegistry); clear(level, pos); }
         helper.succeed();
@@ -277,6 +279,76 @@ public final class B04BookshelfGameTests {
                 player.getInventory().clearContent();
             }
         } finally { close(player); clear(level, pos); }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void wrenchPrecedesOccupiedFrontAndBackSlotsAndPaysFacingWork(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel(); BlockPos pos = helper.absolutePos(REL);
+        ServerPlayer player = player(level, pos);
+        try {
+            for (BookshelfVariant variant : BookshelfVariant.values()) for (Direction front : Direction.Plane.HORIZONTAL) {
+                for (Direction face : new Direction[] {front, front.getOpposite()}) {
+                    MachineBlockEntity host = place(level, pos, variant, front);
+                    ItemStack content = B04BookshelfLifecycleGameTests.writtenBook("wrench-preserved");
+                    host.itemHandler(null).insertItem(6, content.copy(), false);
+                    host.itemHandler(null).insertItem(20, content.copy(), false);
+                    ItemStack wrench = B04MassStorageToolGameTests.tool("wrench"), before = wrench.copy();
+                    player.setItemInHand(InteractionHand.MAIN_HAND, wrench);
+                    Direction expected = switch (face) {
+                        case NORTH -> Direction.EAST;
+                        case SOUTH -> Direction.WEST;
+                        case WEST -> Direction.NORTH;
+                        case EAST -> Direction.SOUTH;
+                        default -> throw new AssertionError();
+                    };
+                    require(click(player, pos, face, 0.1, 0.25).consumesAction(), "wrench did not consume valid facing click");
+                    require(level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING) == expected, "slot swallowed inherited wrench rotation");
+                    // FacingSingle returns 10000 work; source wrench ratio 100 charges 100 damage.
+                    B04MassStorageToolGameTests.assertWear(helper, wrench, before, 100);
+                    require(ItemStack.isSameItemSameComponents(content, host.bookshelf().stackInSlot(6))
+                        && ItemStack.isSameItemSameComponents(content, host.bookshelf().stackInSlot(20)), "wrench extracted a stored book");
+                    ItemStack paid = wrench.copy();
+                    click(player, pos, expected, 0.5, 0.1); // Invalid vertical target must not fall through to slot activation.
+                    require(level.getBlockState(pos).getValue(HorizontalDirectionalBlock.FACING) == expected, "invalid vertical wrench target rotated shelf");
+                    require(ItemStack.isSameItemSameComponents(paid, wrench), "rejected wrench target charged wear");
+                    require(ItemStack.isSameItemSameComponents(content, host.bookshelf().stackInSlot(6))
+                        && ItemStack.isSameItemSameComponents(content, host.bookshelf().stackInSlot(20)), "rejected wrench target extracted contents");
+                    clear(level, pos); player.getInventory().clearContent();
+                }
+            }
+        } finally { close(player); clear(level, pos); }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void largeWrittenBooksUseCompactTrackingUpdatesAndKeepServerComponents(GameTestHelper helper) throws Exception {
+        ServerLevel level = helper.getLevel(); BlockPos pos = helper.absolutePos(REL);
+        MachineBlockEntity host = place(level, pos, BookshelfVariant.OAK, Direction.NORTH);
+        try {
+            ItemStack book = B04BookshelfLifecycleGameTests.writtenBook("large-tracking");
+            var page = net.minecraft.server.network.Filterable.<net.minecraft.network.chat.Component>passThrough(net.minecraft.network.chat.Component.literal("book text ".repeat(512)));
+            book.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
+                net.minecraft.server.network.Filterable.passThrough("Large valid book"), "Author", 0,
+                java.util.Collections.nCopies(16, page), true));
+            for (int slot = 0; slot < 28; slot++) require(host.itemHandler(null).insertItem(slot, book.copy(), false).isEmpty(), "large book insertion failed");
+            require(host.bookshelf().displayTier(0) > 0, "large-book fixture has no rendered tier");
+            var update = host.getUpdatePacket().getTag();
+            require(!update.getCompound("catalog_bookshelf").contains("Items"), "tracking packet contains server inventory");
+            var bytes = new java.io.ByteArrayOutputStream();
+            try (var output = new java.io.DataOutputStream(bytes)) { net.minecraft.nbt.NbtIo.write(update, output); }
+            require(bytes.size() < 1024, "tracking update grew with written-book contents");
+            MachineBlockEntity client = new MachineBlockEntity(pos, host.getBlockState());
+            client.handleUpdateTag(update, level.registryAccess());
+            var restored = new CatalogBookshelfRuntime(() -> {}, () -> {}, () -> true, (side, item) -> true, (side, item) -> true);
+            restored.load(host.bookshelf().save(level.registryAccess()), level.registryAccess());
+            for (int slot = 0; slot < 28; slot++) {
+                require(client.bookshelf().displayTier(slot) == host.bookshelf().displayTier(slot), "compact packet lost rendered tier");
+                require(client.bookshelf().stackInSlot(slot).isEmpty(), "compact packet copied a full book");
+                require(ItemStack.isSameItemSameComponents(book, restored.stackInSlot(slot)), "persistent state lost book components");
+                require(ItemStack.isSameItemSameComponents(book, host.bookshelf().stackInSlot(slot)), "tracking update mutated authoritative book");
+            }
+        } finally { clear(level, pos); }
         helper.succeed();
     }
 

@@ -117,8 +117,17 @@ public final class FilterScreen extends AbstractContainerScreen<FilterMenu> {
         if (menu.prefixMenu()) {
             String prefix = marker(menu.getSlot(0).getItem()).getString("prefix");
             lines.add(prefix.isEmpty() ? Component.translatable("gui.gt6modern.filter.prefix_unset")
-                : Component.translatable("gui.gt6modern.filter.prefix", prefix));
+                : prefixStatus(prefix));
         }
+    }
+
+    static Component prefixStatus(String prefix) {
+        if (!org.gt6modern.neoforge.machine.FilterPrefixResolver.validPrefix(prefix)) {
+            return Component.translatable("gui.gt6modern.filter.prefix_unset");
+        }
+        return Component.translatable("gui.gt6modern.filter.prefix",
+            Component.translatable("form.gt6modern." + prefix,
+                Component.translatable("gui.gt6modern.filter.any_material")));
     }
 
     static CompoundTag marker(ItemStack display) {

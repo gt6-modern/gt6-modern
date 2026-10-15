@@ -2,7 +2,7 @@
 
 状态：生效中。implementer/fixer 的硬约束；违例 = verifier 必报发现。来源：T127A–T127F 十四个提交的实测踩坑与审查结论。改进建议经控制者采编后回流本文件。
 
-当前任务划分遵循 [PROJECT-DELIVERY-2026-10-03.md](../PLANS/PROJECT-DELIVERY-2026-10-03.md)，唯一认领入口为 [CLAIMS 当前看板](../COORDINATION/CLAIMS.md#current-delivery-board)。只使用 B00–B13，最多 3 个 ACTIVE 实现包；当前可领 B00 和正式计划限定的 B10 前置范围。历史 T/P12 编号仅作来源映射。根 AGENTS.md 的架构、代码 PR 独立审查和纯文档直推规则保持有效。
+当前任务划分遵循 [PROJECT-DELIVERY-2026-10-03.md](../PLANS/PROJECT-DELIVERY-2026-10-03.md)，唯一认领入口为 [CLAIMS 当前看板](../COORDINATION/CLAIMS.md#current-delivery-board)。只使用 B00–B13，ACTIVE 实现包不设全仓数量硬上限；认领仍须满足依赖、每包唯一 owner、精确写入范围和共享文件冲突约束；当前可领 B00 和正式计划限定的 B10 前置范围。历史 T/P12 编号仅作来源映射。根 AGENTS.md 的架构、代码 PR 独立审查和纯文档直推规则保持有效。
 
 ## 1. 架构边界
 
@@ -53,7 +53,7 @@
 - **合并流程**：可审查的完整功能阶段或整包候选通过 PR 提交到 main，描述包含任务简报、独立 verifier 结论、验证结果与剩余整包范围。所有代码 PR 均须至少一次独立审查，不能以实现者自评替代；必须满足根 AGENTS.md 与当前计划要求的 test/build 和适用验收后，按合并授权流程处理。阶段 PR 合并不代表包完成；仅在全部整包验收满足且已进入当前 main 后，将 CLAIMS 同一行标为 `COMPLETE_ON_MAIN`。
 - **纯文档直推**：遵守根 AGENTS.md；文档、报告等非代码修改可直接提交并推送 main。只提交本次已授权的非代码文件，混入功能代码则改走代码 PR；先同步远端，同文件冲突时融合并保留双方有效内容，不 force push。
 - **push 防呆自检**（所有 push 前）：`git branch --show-current`（代码提交应在任务分支）+ `git diff --cached --name-only`（直推 main 的文档提交只含本次非代码文件）——任一不符立即中止。
-- 多 agent 并行时先读正式计划与 `docs/COORDINATION/CLAIMS.md` 当前看板；最多 3 个 ACTIVE 实现包，同包协作者和 Issue 不另开项目任务。已有有效在途工作先登记迁移，超额收敛前不新增实现包。
+- 多 agent 并行时先读正式计划与 `docs/COORDINATION/CLAIMS.md` 当前看板；ACTIVE 实现包不设全仓数量硬上限，同包协作者和 Issue 不另开项目任务。认领前核实依赖和 owner，登记精确写入范围并解决共享文件冲突；已有有效在途工作保留原 owner。
 - 全局 semantic ledger/summary/triage 的重生成由 B00 恢复 owner 暂管，再显式交给 B11 集成者；各包只交领域来源与 resolution 增量，共享写入按 CLAIMS 所列负责人集成。
 - 构建产物不入库（`.gitignore` 已含 `build/`/`bin/`/`.tmp/`/`gametest_run*.txt` 等）；新增临时输出先补 ignore 再提交。
 - 运行日志类文件（gametest_run*.txt、tasks_check.txt）不入库。

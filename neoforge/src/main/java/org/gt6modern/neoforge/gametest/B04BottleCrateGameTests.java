@@ -14,6 +14,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.PacketFlow;
@@ -27,19 +28,27 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.attachment.AttachmentSide;
+import org.gt6modern.core.fluid.FluidId;
 import org.gt6modern.core.machine.BottleCrateState;
+import org.gt6modern.neoforge.fluid.Gt6Fluids;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
@@ -192,6 +201,80 @@ public final class B04BottleCrateGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 120, batch = "b04_bottle_crate")
+    public static void bottleCrateUpdatePacketBoundsNineLargeStacksWithoutLeakingInventory(GameTestHelper helper) {
+        try (Fixture f = new Fixture(helper)) {
+            var host = f.crate(f.anchor, BottleCrateState.WOODS.getFirst().machineId(), Direction.NORTH);
+            var registries = f.level.registryAccess();
+            var handler = f.level.getCapability(Capabilities.ItemHandler.BLOCK, f.anchor, Direction.UP);
+            require(handler != null, "missing native Bottle Crate item capability");
+            ItemStack[] expected = new ItemStack[9];
+            PotionContents potion = new PotionContents(Potions.LONG_NIGHT_VISION);
+            var glue = Gt6Fluids.source(FluidId.gt6Modern("glue")).get();
+            for (int slot = 0; slot < 9; slot++) {
+                ItemStack stack = switch (slot) {
+                    case 1 -> new ItemStack(Items.POTION);
+                    case 2 -> new ItemStack(Items.EXPERIENCE_BOTTLE, 23);
+                    case 3 -> new ItemStack(Items.HONEY_BOTTLE, 8);
+                    default -> new ItemStack(Items.GLASS_BOTTLE, 64 - slot);
+                };
+                if (slot == 1) stack.set(DataComponents.POTION_CONTENTS, potion);
+                if (slot == 4) {
+                    var bottle = new ItemStack(Items.GLASS_BOTTLE).getCapability(Capabilities.FluidHandler.ITEM);
+                    require(bottle != null, "missing native empty-bottle fluid capability");
+                    require(bottle.fill(new FluidStack(glue, 250), IFluidHandler.FluidAction.EXECUTE) == 250,
+                        "could not prepare registered-fluid bottle");
+                    stack = bottle.getContainer();
+                }
+                stack.set(DataComponents.CUSTOM_NAME, Component.literal("large native bottle " + slot));
+                CompoundTag data = new CompoundTag();
+                data.putInt("slot", slot);
+                data.putByteArray("payload", new byte[256 * 1024]);
+                stack.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
+                expected[slot] = stack.copy();
+                require(handler.insertItem(slot, stack, false).isEmpty(), "large bottle refused in slot " + slot);
+            }
+            CompoundTag persisted = host.saveWithoutMetadata(registries);
+            require(encodedSize(persisted) > 2 * 1024 * 1024, "server fixture must exceed 2 MiB");
+            var packet = host.getUpdatePacket();
+            require(packet != null && packet.getPos().equals(f.anchor) && packet.getType() == host.getType(),
+                "native update packet lost its host identity");
+            require(encodedSize(packet.getTag()) < 1024, "native update packet NBT leaked large inventory components");
+            var visual = packet.getTag().getCompound("gt6modern_bottle_crate_visual");
+            require(visual.getAllKeys().equals(java.util.Set.of("schema_version", "size", "cells"))
+                && visual.getInt("schema_version") == 1 && visual.getInt("size") == 9
+                && visual.getIntArray("cells").length == 27, "native visual schema is not fixed-size");
+            require(!packet.getTag().contains("gt6modern_machine"), "world persistence leaked into native update packet");
+
+            // Exercise the real packet handler in-process; this mirror is not a connected client.
+            var mirror = new MachineBlockEntity(f.anchor, host.getBlockState());
+            mirror.onDataPacket(null, packet, registries);
+            var restored = new MachineBlockEntity(f.anchor, host.getBlockState());
+            restored.loadWithComponents(persisted, registries);
+            require(!mirror.bottleCrate().visual(0).filled(), "glass bottle acquired a fluid fill");
+            require(mirror.bottleCrate().visual(1).tintOverride() == (0xff000000 | potion.getColor()), "potion tint lost");
+            require(mirror.bottleCrate().visual(2).tintOverride()
+                == (0xff000000 | new PotionContents(Potions.LEAPING).getColor()), "experience tint lost");
+            require(mirror.bottleCrate().visual(3).fluidId() == BuiltInRegistries.FLUID.getId(Fluids.WATER)
+                && mirror.bottleCrate().visual(3).tintOverride() == 0, "fallback fluid appearance changed");
+            require(mirror.bottleCrate().visual(4).fluidId() == BuiltInRegistries.FLUID.getId(glue)
+                && mirror.bottleCrate().visual(4).tintOverride() == 0, "registered-fluid appearance lost");
+            for (int slot = 0; slot < 9; slot++) {
+                require(mirror.bottleCrate().visual(slot).equals(host.bottleCrate().visual(slot)), "native appearance mismatch " + slot);
+                require(mirror.bottleCrate().getItem(slot).isEmpty()
+                    && mirror.bottleCrate().isOccupiedForInteraction(slot, true)
+                    && !mirror.bottleCrate().isOccupiedForInteraction(slot, false), "display became authoritative inventory " + slot);
+                require(ItemStack.matches(expected[slot], restored.bottleCrate().getItem(slot)), "world reload lost components/count " + slot);
+                require(ItemStack.matches(expected[slot], handler.extractItem(slot, 64, true)), "simulation lost components/count " + slot);
+                require(ItemStack.matches(expected[slot], handler.extractItem(slot, 64, false)), "native extraction lost components/count " + slot);
+            }
+            require(host.bottleCrate().isEmpty(), "native extraction left duplicate bottles");
+            mirror.onDataPacket(null, host.getUpdatePacket(), registries);
+            for (int slot = 0; slot < 9; slot++) require(!mirror.bottleCrate().visual(slot).occupied(), "empty packet left a stale bottle " + slot);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE, timeoutTicks = 400, batch = "b04_bottle_crate")
     public static void bottleCrateReceivesRealHopperThroughCatalogPipeThenBottomHopperExtracts(GameTestHelper helper) {
         BlockPos crate = new BlockPos(5, 3, 3), pipe = crate.west(), input = pipe.west();
@@ -220,6 +303,15 @@ public final class B04BottleCrateGameTests {
         int count = 0;
         for (int slot = 0; slot < handler.getSlots(); slot++) count += handler.getStackInSlot(slot).getCount();
         return count;
+    }
+    private static int encodedSize(CompoundTag tag) {
+        var bytes = new java.io.ByteArrayOutputStream();
+        try (var output = new java.io.DataOutputStream(bytes)) {
+            net.minecraft.nbt.NbtIo.write(tag, output);
+        } catch (java.io.IOException exception) {
+            throw new AssertionError("Could not serialize Bottle Crate regression payload", exception);
+        }
+        return bytes.size();
     }
     static BlockState block(String id) {
         var entry = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(id));

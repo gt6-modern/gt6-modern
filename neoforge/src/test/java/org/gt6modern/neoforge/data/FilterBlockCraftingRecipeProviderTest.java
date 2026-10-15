@@ -82,8 +82,10 @@ class FilterBlockCraftingRecipeProviderTest {
             if (expected.pattern().isEmpty()) {
                 assertEquals("gt6modern:source_shapeless", recipe.get("type").getAsString());
                 assertEquals(1, recipe.getAsJsonArray("ingredients").size());
-                assertEquals(expected.result(), recipe.getAsJsonArray("ingredients").get(0).getAsJsonObject()
-                    .getAsJsonObject("ingredient").get("item").getAsString());
+                JsonObject binding = recipe.getAsJsonArray("ingredients").get(0).getAsJsonObject();
+                if (name.equals("reset_item_filter_cover")) assertCover(binding, 1023);
+                else if (name.equals("reset_fluid_filter_cover")) assertCover(binding, 1024);
+                else assertItem(binding, expected.result());
                 assertEquals(provenance, shapeless(recipe).source());
             } else {
                 assertEquals("gt6modern:source_crafting", recipe.get("type").getAsString());
@@ -102,8 +104,8 @@ class FilterBlockCraftingRecipeProviderTest {
                 ? "casing_machine" : "casing_machine_double", "steel_galvanized");
             if (!name.equals("fluids")) assertItem(key.getAsJsonObject("Y"), ITEM_PIPE);
             if (!name.equals("items")) assertItem(key.getAsJsonObject("X"), FLUID_PIPE);
-            assertItem(key.getAsJsonObject("Z"), cover(name.equals("fluids") ? 1024 : 1023));
-            if (name.equals("items_fluids")) assertItem(key.getAsJsonObject("F"), cover(1024));
+            assertCover(key.getAsJsonObject("Z"), name.equals("fluids") ? 1024 : 1023);
+            if (name.equals("items_fluids")) assertCover(key.getAsJsonObject("F"), 1024);
             assertTool(key.getAsJsonObject("h"), "craftingToolHardHammer");
             assertTool(key.getAsJsonObject("w"), "craftingToolWrench");
         }
@@ -244,6 +246,69 @@ class FilterBlockCraftingRecipeProviderTest {
     }
 
     @Test
+    void everyCoverPositionAcceptsCanonicalOrDetachedAliasWithoutChangingToolsOrOutputs() {
+        for (String name : List.of("items", "fluids", "items_fluids", "prefix")) {
+            SourceCraftingRecipe recipe = shaped(json(name));
+            List<ItemStack> canonical = grid(name);
+            List<Integer> positions = new ArrayList<>();
+            for (int slot = 0; slot < 9; slot++) {
+                if (id(canonical.get(slot)).equals(cover(1023)) || id(canonical.get(slot)).equals(cover(1024))) positions.add(slot);
+            }
+            for (int mask = 0; mask < (1 << positions.size()); mask++) {
+                List<ItemStack> mixed = copies(canonical);
+                for (int bit = 0; bit < positions.size(); bit++) {
+                    int slot = positions.get(bit);
+                    int coverId = id(canonical.get(slot)).equals(cover(1023)) ? 1023 : 1024;
+                    if ((mask & (1 << bit)) != 0) mixed.set(slot, stack(alias(coverId)));
+                }
+                var before = copies(mixed);
+                var input = input(mixed);
+                assertTrue(recipe.matches(input, null), name + "/" + mask);
+                assertEquals(machine(30256 + List.of("items", "fluids", "items_fluids", "prefix").indexOf(name)),
+                    id(recipe.assemble(input, REGISTRIES)));
+                var canonicalRemainders = recipe.getRemainingItems(input(canonical));
+                var remainders = recipe.getRemainingItems(input);
+                for (int slot = 0; slot < input.size(); slot++) {
+                    assertTrue(ItemStack.matches(canonicalRemainders.get(slot), remainders.get(slot)));
+                    assertTrue(ItemStack.matches(before.get(slot), mixed.get(slot)));
+                }
+            }
+            for (int slot : positions) {
+                int wrongId = id(canonical.get(slot)).equals(cover(1023)) ? 1024 : 1023;
+                for (String wrong : List.of(cover(wrongId), alias(wrongId), cover(1000))) {
+                    List<ItemStack> changed = copies(canonical); changed.set(slot, stack(wrong)); rejected(recipe, changed);
+                }
+            }
+        }
+    }
+
+    @Test
+    void detachedCoverResetsAcceptOnlyTheirOwnMediumAndReturnFreshCanonicalStacksAfterNetworkSync() {
+        for (int coverId : new int[] {1023, 1024}) {
+            String name = coverId == 1023 ? "reset_item_filter_cover" : "reset_fluid_filter_cover";
+            SourceShapelessRecipe recipe = shapeless(json(name));
+            RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), REGISTRIES);
+            try {
+                SHAPELESS.streamCodec().encode(buffer, recipe);
+                recipe = SHAPELESS.streamCodec().decode(buffer);
+            } finally { buffer.release(); }
+            ItemStack configured = stack(alias(coverId));
+            configured.set(DataComponents.CUSTOM_NAME, Component.literal("Detached configured cover"));
+            CompoundTag tag = new CompoundTag(); tag.putBoolean("inverted", true);
+            configured.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+            var input = CraftingInput.of(1, 1, List.of(configured));
+            assertTrue(recipe.matches(input, null));
+            ItemStack output = recipe.assemble(input, REGISTRIES);
+            assertTrue(ItemStack.matches(stack(cover(coverId)), output));
+            assertTrue(recipe.getRemainingItems(input).getFirst().isEmpty());
+            assertTrue(configured.has(DataComponents.CUSTOM_NAME));
+            assertTrue(configured.has(DataComponents.CUSTOM_DATA));
+            assertFalse(recipe.matches(CraftingInput.of(1, 1, List.of(stack(alias(coverId == 1023 ? 1024 : 1023)))), null));
+            assertFalse(recipe.matches(CraftingInput.of(2, 1, List.of(configured, new ItemStack(Items.STICK))), null));
+        }
+    }
+
+    @Test
     void jsonAndNetworkRoundTripsPreserveEveryRecipeAndItsExecutableBindings() {
         EXPECTED.forEach((name, expected) -> {
             RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), REGISTRIES);
@@ -312,6 +377,15 @@ class FilterBlockCraftingRecipeProviderTest {
         assertEquals(Set.of("ingredient"), binding.keySet());
         assertEquals(id, binding.getAsJsonObject("ingredient").get("item").getAsString());
     }
+    private static void assertCover(JsonObject binding, int id) {
+        assertEquals(Set.of("ingredient"), binding.keySet());
+        var alternatives = binding.getAsJsonArray("ingredient");
+        assertEquals(2, alternatives.size());
+        assertEquals(cover(id), alternatives.get(0).getAsJsonObject().get("item").getAsString());
+        assertEquals(alias(id), alternatives.get(1).getAsJsonObject().get("item").getAsString());
+    }
+    private static String alias(int id) { return "gt6modern:" + (id == 1023 ? "item" : "fluid") + "_filter_cover"; }
+
     private static void assertTool(JsonObject binding, String role) {
         assertEquals(Set.of("tool"), binding.keySet()); assertEquals(role, binding.get("tool").getAsString());
     }

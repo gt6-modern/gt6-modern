@@ -2,6 +2,7 @@
 package org.gt6modern.neoforge.recipe;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -88,7 +89,9 @@ class OreDictionaryBookRegistryTest {
             () -> {}, () -> {}, () -> false, (side, item) -> false, (side, item) -> false);
         client.loadVisual(packet, REGISTRIES);
         assertEquals(30, client.displayTier(0));
-        assertTrue(client.stackInSlot(0).is(net.minecraft.world.item.Items.MUSIC_DISC_13));
+        assertTrue(client.stackInSlot(0).isEmpty(), "visual projection must not copy server inventory");
+        assertTrue(server.stackInSlot(0).is(net.minecraft.world.item.Items.MUSIC_DISC_13));
+        assertFalse(packet.contains("Items"));
         assertEquals(0, client.enchantPowerBonus());
     }
 
