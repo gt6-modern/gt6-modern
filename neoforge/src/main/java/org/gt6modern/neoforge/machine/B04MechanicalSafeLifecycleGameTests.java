@@ -140,6 +140,99 @@ public final class B04MechanicalSafeLifecycleGameTests {
         } finally { close(actor); clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 200)
+    public static void opaqueOuterSafeEnvelopeSurvivesSaveReloadAndNativeRemovalUntilRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var actor = player(level, pos); var stranger = player(level, pos);
+        try {
+            for (int corruption = 0; corruption < 12; corruption++) {
+                clear(level, pos); var host = place(level, pos, LEAD, Direction.NORTH);
+                host.loadAdditional(legacyLeadCoverSave(host, level), level.registryAccess());
+                require(click(actor, pos, Direction.NORTH).consumesAction(), "supported fixture could not claim safe");
+                var staleMenu = actor.containerMenu;
+                host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var supported = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(supported, level.registryAccess());
+                var broken = supported.copy(); var machine = broken.getCompound("gt6modern_machine");
+                machine.putString("future_paid_metadata", "preserve the whole envelope");
+                switch (corruption) {
+                    case 0 -> machine.putInt("schema_version", 99);
+                    case 1 -> machine.remove("schema_version");
+                    case 2 -> machine.putString("schema_version", "future");
+                    case 3 -> machine.putLong("schema_version", 2L);
+                    case 4 -> machine.remove("machine_id");
+                    case 5 -> machine.putInt("machine_id", 2000179);
+                    case 6 -> machine.putString("machine_id", "gt6modern:machine/storage_item/2001");
+                    case 7 -> broken.put("gt6modern_machine", net.minecraft.nbt.StringTag.valueOf("opaque root"));
+                    case 8 -> broken.put("gt6modern_machine", new net.minecraft.nbt.ListTag());
+                    case 9 -> { machine.putInt("schema_version", 99); machine.remove("mechanical_safe"); }
+                    case 10 -> { machine.putInt("schema_version", 99); machine.put("future_safe", machine.get("mechanical_safe")); machine.remove("mechanical_safe"); }
+                    case 11 -> machine.putInt("schema_version", -1);
+                    default -> throw new AssertionError();
+                }
+                var raw = broken.get("gt6modern_machine").copy();
+                for (boolean fresh : new boolean[] {false, true}) {
+                    if (fresh) { clear(level, pos); host = place(level, pos, LEAD, Direction.NORTH); }
+                    var beforeMain = host.mechanicalSafe().save(level.registryAccess());
+                    host.loadAdditional(broken, level.registryAccess());
+                    require(host.hasUnreadableMechanicalSafeState() && !host.mechanicalSafe().hasUnreadableWorldState(),
+                        "outer envelope was decoded or did not quarantine the host");
+                    require(beforeMain.equals(host.mechanicalSafe().save(level.registryAccess())), "rejected envelope changed decoded contents");
+                    MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                    require(looseShutters(level, pos) == 0, "opaque outer envelope drained cached pending cover");
+                    require(!staleMenu.stillValid(actor), "cached menu bypassed outer quarantine");
+                    actor.closeContainer();
+                    require(!host.mechanicalSafe().allowInteraction(actor) && !host.mechanicalSafe().allowInteraction(stranger),
+                        "opaque envelope allowed owner access or new claim");
+                    require(!click(actor, pos, Direction.NORTH).consumesAction(), "opaque envelope opened menu");
+                    actor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+                    click(actor, pos, Direction.SOUTH);
+                    require(host.getBlockState().getValue(MechanicalSafeBlock.FACING) == Direction.NORTH, "opaque envelope allowed rotation");
+                    actor.gameMode.destroyBlock(pos);
+                    require(level.getBlockEntity(pos) == host, "opaque envelope allowed player destruction");
+                    actor.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    for (var mode : new Explosion.BlockInteraction[] {
+                            Explosion.BlockInteraction.DESTROY, Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                        var center = Vec3.atCenterOf(pos); var shells = new java.util.ArrayList<ItemStack>();
+                        var explosion = new Explosion(level, null, center.x, center.y, center.z, 1, false, mode);
+                        host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                        require(level.getBlockEntity(pos) == host && shells.isEmpty(), "opaque explosion lost host or emitted shell");
+                    }
+                    require(level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "blocked action emitted items");
+                    var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                    require(raw.equals(saved.get("gt6modern_machine")), "ordinary save rewrote opaque envelope");
+                    host.loadAdditional(saved, level.registryAccess());
+                    host.loadAdditional(new net.minecraft.nbt.CompoundTag(), level.registryAccess());
+                    var twice = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(twice, level.registryAccess());
+                    require(host.hasUnreadableMechanicalSafeState() && raw.equals(twice.get("gt6modern_machine")),
+                        "reload or absent-root update discarded quarantine");
+                    broken = saved;
+                }
+                supported.getCompound("gt6modern_machine").putInt("schema_version", corruption % 2 + 1);
+                host.loadAdditional(supported, level.registryAccess());
+                require(!host.hasUnreadableMechanicalSafeState() && actor.getUUID().equals(host.mechanicalSafe().owner())
+                    && host.mechanicalSafe().getItem(14).getCount() == 7, "supported matching envelope failed exact recovery");
+                requireFiveLegalMigratedCovers(host, Direction.NORTH);
+                require(click(actor, pos, Direction.NORTH).consumesAction(), "recovered owner could not open safe"); actor.closeContainer();
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseShutters(level, pos) == 1, "supported recovery did not refund pending cover once");
+                var recovered = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(recovered, level.registryAccess());
+                host.loadAdditional(recovered, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseShutters(level, pos) == 1, "recovered pending cover replayed after reload");
+                var center = Vec3.atCenterOf(pos); var shells = new java.util.ArrayList<ItemStack>();
+                var explosion = new Explosion(level, null, center.x, center.y, center.z, 1, false, Explosion.BlockInteraction.DESTROY);
+                host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                require(level.isEmptyBlock(pos), "supported recovery made safe explosion-proof");
+                int contents = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).stream()
+                    .filter(e -> e.getItem().is(Items.DIAMOND)).mapToInt(e -> e.getItem().getCount()).sum();
+                require(contents == 7 && host.mechanicalSafe().takeContentsForRemoval().isEmpty(), "recovery lost or duplicated contents");
+                require(looseShutters(level, pos) == 6, "recovery lost or duplicated paid covers");
+                require(shells.stream().mapToInt(ItemStack::getCount).sum() == 1, "recovered shell count differs");
+                for (ItemStack shell : shells) require(ItemStack.isSameItemSameComponents(shell, item(LEAD)), "opaque state leaked onto item");
+            }
+            helper.succeed();
+        } finally { close(actor); close(stranger); clear(level, pos); }
+    }
+
     @GameTest(template = TEMPLATE, batch = "b04_mechanical_safe_lifecycle", timeoutTicks = 700)
     public static void physicalChunkReloadKeepsOwnerAndRejectsStaleMenuEvenAfterClearRemoved(GameTestHelper helper) {
         var level = helper.getLevel(); var pos = new BlockPos(924000, 200, 924000); var chunk = new ChunkPos(pos);

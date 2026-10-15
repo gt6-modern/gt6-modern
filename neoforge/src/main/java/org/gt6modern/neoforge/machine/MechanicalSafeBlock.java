@@ -189,7 +189,7 @@ public final class MechanicalSafeBlock extends BaseEntityBlock {
         MachineBlockEntity machine = host(level, pos);
         // Vanilla emits shell loot before onBlockExploded: guard this earlier entry point
         // so retaining an unreadable record cannot create duplicate shell drops.
-        if (machine != null && (machine.mechanicalSafe().hasUnreadableWorldState()
+        if (machine != null && (machine.hasUnreadableMechanicalSafeState()
                 || machine.hasUnrecoverableMechanicalSafeCovers())) return;
         super.onExplosionHit(state, level, pos, explosion, dropConsumer);
     }
