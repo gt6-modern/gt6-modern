@@ -99,6 +99,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     // Historical Oak generic-shell covers are recoverable data, never public host policy/visuals.
     private SideAttachmentComponent bottleCrateLegacyCovers;
+    private Tag bottleCrateUnreadableEnvelope;
     /** Displaced pre-runtime safe covers: persistent recovery only, never live cover policy. */
     private SideAttachmentComponent mechanicalSafeLegacyCovers;
     private Tag mechanicalSafeUnreadableLegacyCovers;
@@ -285,11 +286,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.drawer = CatalogDrawerRuntime.handles(entry)
             ? new CatalogDrawerRuntime(this::setChanged, this::canUseStorage, this::facing, this::storageAutomationAllowed) : null;
         this.bottleCrate = CatalogBottleCrateRuntime.handles(entry)
-            ? new CatalogBottleCrateRuntime(this::bottleCrateChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
+            ? new CatalogBottleCrateRuntime(this::bottleCrateChanged,
+                player -> !hasUnreadableBottleCrateSnapshot() && canUseStorage(player),
+                () -> !hasUnreadableBottleCrateSnapshot() && storageAutomationAllowed()) : null;
         this.locker = CatalogLockerRuntime.handles(entry)
             ? new CatalogLockerRuntime(this::setChanged, this::canUseStorage, this::storageAutomationAllowed) : null;
         this.bookshelf = CatalogBookshelfRuntime.handles(entry)
-            ? new CatalogBookshelfRuntime(this::bookshelfChanged, this::bookshelfSignalChanged,
+            ? new CatalogBookshelfRuntime(org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry)
+                .map(org.gt6modern.core.machine.MaterialStorageVariant::magical).orElse(false),
+                this::bookshelfChanged, this::bookshelfSignalChanged,
                 this::storageAutomationAllowed, this::bookshelfCanInsert, this::bookshelfCanExtract) : null;
         var hopperProfile = org.gt6modern.core.machine.storage.HopperProfile.forEntry(entry).orElse(null);
         this.hopper = hopperProfile == null ? null
@@ -578,7 +583,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public CatalogBottleCrateRuntime bottleCrate() { return bottleCrate; }
 
+    private boolean isHistoricalCoveredBottleCrate() {
+        return bottleCrate != null && (entry.id().toString().equals("gt6modern:machine/storage_item/8700229")
+            || entry.id().toString().equals("gt6modern:machine/storage_item/8600189"));
+    }
+
+    /** The exact incoming snapshot owns both stored bottles and paid legacy covers. */
+    boolean hasUnreadableBottleCrateSnapshot() { return bottleCrateUnreadableEnvelope != null; }
+
     void dropBottleCrateLegacyCovers(Level level, BlockPos pos) {
+        if (hasUnreadableBottleCrateSnapshot()) return;
         if (bottleCrateLegacyCovers != null) {
             org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, bottleCrateLegacyCovers);
             bottleCrateLegacyCovers = null;
@@ -1802,7 +1816,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             enderGarbageBin.tick(observedServerTicks);
             return;
         }
-        if (bottleCrate != null) return; // Historical Oak covers are retained only for recovery.
+        if (bottleCrate != null) return; // Historical Oak/Lead covers are retained only for recovery.
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
@@ -2260,6 +2274,39 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** Historical Oak/Lead snapshots stage paid covers without applying cover policies. */
+    private SideAttachmentComponent stageBottleCrateLegacyCovers(Tag payload) {
+        var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+        if (payload == null) return staged;
+        if (payload instanceof CompoundTag compound) {
+            // The shared codec's getList fallback would otherwise silently turn a wrong
+            // element type into an empty layout; optional host_state must not lose its type.
+            if (!(compound.get("sides") instanceof net.minecraft.nbt.ListTag sides)
+                    || !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND
+                    || compound.contains("host_state") && !compound.contains("host_state", Tag.TAG_COMPOUND)) {
+                throw new IllegalArgumentException("Malformed bottle-crate cover layout");
+            }
+            staged.loadPersistent(compound);
+        } else if (payload instanceof net.minecraft.nbt.ListTag legacy) {
+            if (!legacy.isEmpty() && legacy.getElementType() != Tag.TAG_COMPOUND) {
+                throw new IllegalArgumentException("Malformed bottle-crate legacy cover list");
+            }
+            for (int index = 0; index < legacy.size(); index++) {
+                CompoundTag cover = legacy.getCompound(index);
+                if (!cover.contains("side", Tag.TAG_STRING) || !cover.contains("id", Tag.TAG_STRING)) {
+                    throw new IllegalArgumentException("Malformed bottle-crate legacy cover identity");
+                }
+                var side = AttachmentSide.parse(cover.getString("side"));
+                var id = org.gt6modern.core.attachment.AttachmentId.parse(cover.getString("id"));
+                staged.install(side, Gt6Attachments.REGISTRY.require(id).defaultAttachment());
+            }
+        } else {
+            throw new IllegalArgumentException("Unsupported bottle-crate cover tag type");
+        }
+        return staged;
+    }
+
+
     /** Keyed full snapshots must validate paid live covers before any host-state commit. */
     private SideAttachmentComponent stageKeyLockedSafeLiveCovers(Tag payload) {
         var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
@@ -2442,6 +2489,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (bottleCrateUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, bottleCrateUnreadableEnvelope.copy());
+            return;
+        }
         if (keyLockedSafeUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, keyLockedSafeUnreadableEnvelope.copy());
             return;
@@ -2547,10 +2598,47 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         refreshMachineControl();
     }
 
+    /** A supported snapshot replaces both fields; a rejected one is retained whole and inert. */
+    private void loadHistoricalBottleCrateSnapshot(Tag incoming, HolderLookup.Provider registries) {
+        SideAttachmentComponent stagedCovers;
+        var stagedMain = new CatalogBottleCrateRuntime(() -> { }, player -> false, () -> false);
+        try {
+            if (!(incoming instanceof CompoundTag machine)
+                    || !machine.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !machine.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !machine.contains(SCHEMA, Tag.TAG_INT)
+                    || machine.getInt(SCHEMA) != 1 && machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION) {
+                throw new IllegalArgumentException("Unsupported historical bottle-crate envelope");
+            }
+            stagedCovers = stageBottleCrateLegacyCovers(machine.get("covers"));
+            Tag main = machine.get("catalog_bottle_crate");
+            if (main != null) {
+                if (!(main instanceof CompoundTag compound)) {
+                    throw new IllegalArgumentException("Malformed bottle-crate main state");
+                }
+                stagedMain.load(compound, registries);
+            }
+        } catch (Exception exception) {
+            bottleCrateUnreadableEnvelope = incoming.copy();
+            LOGGER.warn("Preserving unreadable historical bottle-crate snapshot for {} at {}: {}; access and removal blocked.",
+                entry.id(), getBlockPos(), exception.getMessage());
+            return;
+        }
+        // Missing main is a genuine old empty shell; missing covers is an empty layout.
+        // Both drafts are fully decoded before either replaces the previous host's state.
+        bottleCrate.load(stagedMain.save(registries), registries);
+        commitStagedCovers(stagedCovers);
+        bottleCrateUnreadableEnvelope = null;
+    }
+
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (isHistoricalCoveredBottleCrate() && rawMachine != null) {
+            loadHistoricalBottleCrateSnapshot(rawMachine, registries);
+            return;
+        }
         if (keyLockedSafe != null && rawMachine != null
                 && (!(rawMachine instanceof CompoundTag candidate)
                     || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
@@ -2721,7 +2809,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             }
             // Only the old Oak identity existed as a cover-capable generic shell. Paid covers
             // survive migration/resave and drop once on removal, but never operate this crate.
-            if (entry.legacyId() == 8700) readCovers(machine);
+            if (entry.id().toString().equals("gt6modern:machine/storage_item/8700229")
+                    || entry.id().toString().equals("gt6modern:machine/storage_item/8600189")) readCovers(machine);
             return;
         }
 

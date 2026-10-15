@@ -45,7 +45,7 @@ class StarterMachineVariantTranslationTest {
             assertTrue(english.containsKey(key), "missing en_us variant key: " + key);
             assertTrue(chinese.containsKey(key), "missing zh_cn variant key: " + key);
         }
-        assertEquals(1495, generated, "replayable machine variant count");
+        assertEquals(1615, generated, "replayable machine variant count");
     }
 
     @Test
@@ -94,7 +94,7 @@ class StarterMachineVariantTranslationTest {
             variantKeys++;
             assertFalse(key.contains("/"), "slash-normalized variant key: " + key);
         }
-        assertEquals(1495, variantKeys, "published variant keys");
+        assertEquals(1615, variantKeys, "published variant keys");
         assertEquals(
             "Automatic Hammer (Bronze)",
             en.value("machine.gt6modern.variant.machine.autotool.15001"));
@@ -111,7 +111,7 @@ class StarterMachineVariantTranslationTest {
             assertFalse(en.value(key).isBlank(), "blank en_us: " + key);
             assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
         }
-        assertEquals(1495, variantKeys, "published variant keys");
+        assertEquals(1615, variantKeys, "published variant keys");
         assertTrue(en.value("machine.gt6modern.variant.machine.energy_converter.1512")
             .contains("Steam Turbine"));
         assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")
@@ -191,4 +191,15 @@ class StarterMachineVariantTranslationTest {
         assertEquals("Key controlled", en.get("tooltip.gt6modern.key_locked_safe.key_controlled"));
         assertEquals("钥匙控制", zh.get("tooltip.gt6modern.key_locked_safe.key_controlled"));
     }
+    @Test void allMaterialStorageNamesReplayTheSourceWithoutJavaExpressions() {
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            var entry = variant.entry(); assertTrue(StarterTranslations.hasMachineVariantKey(entry));
+            for (String locale : java.util.List.of("en_us", "zh_cn")) {
+                var value = StarterTranslations.catalog(locale).get(StarterTranslations.machineVariantTranslationKey(entry));
+                assertTrue(value != null && !value.isBlank(), entry.id().toString());
+                for (String raw : java.util.List.of("aMat", "getLocal", "MT.", "ANY.", "+")) assertFalse(value.contains(raw), value);
+            }
+        }
+    }
+
 }

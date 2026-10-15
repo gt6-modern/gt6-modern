@@ -136,7 +136,7 @@ final class BottleCratePortable {
         CompoundTag state = envelope.getCompound(KEY_STATE);
 
         if (!CatalogBottleCrateRuntime.handles(entry)) {
-            throw new IllegalArgumentException("Portable payload requires a six-wood bottle crate");
+            throw new IllegalArgumentException("Portable payload requires an implemented wood or material bottle crate");
         }
         CatalogBottleCrateRuntime runtime = new CatalogBottleCrateRuntime(() -> {}, player -> false, () -> false);
         runtime.load(state.copy(), registries);

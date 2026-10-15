@@ -68,8 +68,8 @@ class Gt6ItemStateAuditTest {
             .map(ItemStateDeclaration::itemId).collect(Collectors.toSet()));
 
         // G08 S4: +2 Bumbliary machine BlockItems; G08 S2: +5 Bumblelyzer tiers.
-        // B04: five shelves, five crates,59 new mechanical and59 keyed safes; all six portable crates own CustomData.
-        assertEquals(1_356 + 36 + 2 + 5 + 5 + 5 - 6 + 59 + 59, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
+        // B04:118 material storage additions; all66 wood/material crates own CustomData.
+        assertEquals(1_356 + 36 + 2 + 5 + 5 + 5 - 6 + 59 + 59 + 118 - 60, counts.get(ItemStateOwnership.STATELESS_MACHINE_BLOCK));
         assertEquals(681, counts.get(ItemStateOwnership.VANILLA_FLUID_CONTAINER));
         assertEquals(1_102, counts.get(ItemStateOwnership.STATELESS_TRANSPORT_BLOCK));
         // G08 S3: +1 bumble hive BlockItem.
@@ -105,7 +105,7 @@ class Gt6ItemStateAuditTest {
         // G08 S4: +1 dungeon-chest BlockItem. G08 S7: +1 dungeon-safe BlockItem.
         assertEquals(146 + 9 - 2 + NetherCrystalCatalog.MATERIAL_IDS.size() + 4 + 6 + 1 + 1 + 1,
             counts.get(ItemStateOwnership.STATELESS_BLOCK));
-        assertEquals(2 + 6, Gt6ItemStateAudit.declarations().stream()
+        assertEquals(2 + 6 + 60, Gt6ItemStateAudit.declarations().stream()
             .filter(declaration -> declaration.ownership().name().equals("VANILLA_CUSTOM_DATA")).count());
         for (var wood : org.gt6modern.core.machine.BottleCrateState.WOODS) {
             var declaration = Gt6ItemStateAudit.declarations().stream()
@@ -159,4 +159,11 @@ class Gt6ItemStateAuditTest {
         assertTrue(controller.getComponentsPatch().isEmpty());
         assertTrue(shutter.getComponentsPatch().isEmpty());
     }
+    @Test void allSixtyMaterialCratesOwnTheirVanillaPortablePayload() {
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            var declared = Gt6ItemStateAudit.declarations().stream().filter(d -> d.itemId().toString().equals(variant.entry().id().toString())).findFirst().orElseThrow();
+            assertEquals(variant.bookshelf() ? ItemStateOwnership.STATELESS_MACHINE_BLOCK : ItemStateOwnership.VANILLA_CUSTOM_DATA, declared.ownership());
+        }
+    }
+
 }

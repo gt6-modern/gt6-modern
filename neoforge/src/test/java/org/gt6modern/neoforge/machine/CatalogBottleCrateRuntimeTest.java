@@ -284,4 +284,14 @@ class CatalogBottleCrateRuntimeTest {
         try (var output = new java.io.DataOutputStream(bytes)) { net.minecraft.nbt.NbtIo.write(tag, output); }
         return bytes.size();
     }
+
+    @Test void materialCratesJoinTheExistingNineCellRuntimeOnly() {
+        int accepted = 0;
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            assertEquals(!variant.bookshelf(), CatalogBottleCrateRuntime.handles(variant.entry()));
+            if (!variant.bookshelf()) accepted++;
+        }
+        assertEquals(60, accepted);
+    }
+
 }

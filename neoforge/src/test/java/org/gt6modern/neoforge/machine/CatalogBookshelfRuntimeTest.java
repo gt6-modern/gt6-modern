@@ -259,4 +259,34 @@ class CatalogBookshelfRuntimeTest {
         assertTrue(cached.getStackInSlot(0).isEmpty());
         assertFalse(cached.isItemValid(0, new ItemStack(Items.BOOK)));
     }
+    @Test void sixtyMaterialIdentitiesUseMagicalBonusAndUnchangedBookWeights() {
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            if (!variant.bookshelf()) continue;
+            assertTrue(CatalogBookshelfRuntime.handles(variant.entry()));
+            var shelf = new CatalogBookshelfRuntime(variant.magical(), () -> {}, () -> {}, () -> true, (side, stack) -> true, (side, stack) -> true);
+            float base = variant.magical() ? 1.0F : 0.0F;
+            assertEquals(base, shelf.enchantPowerBonus());
+            shelf.itemHandler(null).insertItem(0, new ItemStack(Items.BOOK), false);
+            shelf.itemHandler(null).insertItem(1, new ItemStack(Items.ENCHANTED_BOOK), false);
+            assertEquals(base + 3F / 12F, shelf.enchantPowerBonus());
+            var loaded = new CatalogBookshelfRuntime(variant.magical(), () -> {}, () -> {}, () -> true, (side, stack) -> true, (side, stack) -> true);
+            loaded.load(shelf.save(REGISTRIES), REGISTRIES);
+            assertEquals(shelf.enchantPowerBonus(), loaded.enchantPowerBonus());
+        }
+    }
+
+    @Test void materialRestartGatesRemainExplicitAndOutsideDefaultDiscovery() {
+        String property = "gt6modern.materialStorageRestartTests"; String previous = System.getProperty(property);
+        try {
+            assertNull(B04MaterialStorageRestartGameTests.class.getAnnotation(net.neoforged.neoforge.gametest.GameTestHolder.class));
+            for (String enabled : new String[]{"false", "true"}) {
+                System.setProperty(property, enabled); var methods = new java.util.HashSet<java.lang.reflect.Method>();
+                B04MaterialStorageRestartGameTests.register(new net.neoforged.neoforge.event.RegisterGameTestsEvent(methods));
+                var tests = methods.stream().filter(method -> method.isAnnotationPresent(net.minecraft.gametest.framework.GameTest.class)).toList();
+                assertEquals(enabled.equals("true") ? 3 : 0, tests.size());
+                for (var method : tests) assertTrue(method.getAnnotation(net.minecraft.gametest.framework.GameTest.class).manualOnly());
+            }
+        } finally { if (previous == null) System.clearProperty(property); else System.setProperty(property, previous); }
+    }
+
 }

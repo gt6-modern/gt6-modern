@@ -21,9 +21,10 @@ import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.machine.BookshelfState;
 import org.gt6modern.core.machine.BookshelfVariant;
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MaterialStorageVariant;
 import org.gt6modern.neoforge.recipe.OreDictionaryBookRegistry;
 
-/** Six wooden shelves: 28 real single-item slots, source controls, and live-sided automation. */
+/** Six wooden and sixty material shelves: 28 real single-item slots, source controls, and live-sided automation. */
 public final class CatalogBookshelfRuntime {
     public static final int SLOT_COUNT = 28;
     public static final int SCHEMA_VERSION = 1;
@@ -37,11 +38,18 @@ public final class CatalogBookshelfRuntime {
     private final Map<Direction, IItemHandler> handlers = new EnumMap<>(Direction.class);
     private final IItemHandler unsided = new Handler(null);
     private boolean removed;
+    private final boolean magical;
     /** Client-only server-authoritative tier projection, including reload-owned records. */
     private int[] clientDisplayTiers;
 
     public CatalogBookshelfRuntime(Runnable changed, Runnable signalChanged, BooleanSupplier active,
             BiPredicate<Direction, ItemStack> canInsert, BiPredicate<Direction, ItemStack> canExtract) {
+        this(false, changed, signalChanged, active, canInsert, canExtract);
+    }
+
+    public CatalogBookshelfRuntime(boolean magical, Runnable changed, Runnable signalChanged, BooleanSupplier active,
+            BiPredicate<Direction, ItemStack> canInsert, BiPredicate<Direction, ItemStack> canExtract) {
+        this.magical = magical;
         this.changed = Objects.requireNonNull(changed);
         this.signalChanged = Objects.requireNonNull(signalChanged);
         this.active = Objects.requireNonNull(active);
@@ -49,7 +57,8 @@ public final class CatalogBookshelfRuntime {
         this.canExtract = Objects.requireNonNull(canExtract);
     }
 
-    public static boolean handles(MachineCatalogEntry entry) { return entry != null && BookshelfVariant.forEntry(entry).isPresent(); }
+    public static boolean handles(MachineCatalogEntry entry) { return entry != null && (BookshelfVariant.forEntry(entry).isPresent()
+        || MaterialStorageVariant.forEntry(entry).filter(MaterialStorageVariant::bookshelf).isPresent()); }
     public ItemStack stackInSlot(int slot) { checkSlot(slot); return stacks.get(slot).copy(); }
     public int displayTier(int slot) {
         checkSlot(slot);
@@ -60,7 +69,7 @@ public final class CatalogBookshelfRuntime {
     public float enchantPowerBonus() {
         int points = 0;
         for (ItemStack stack : stacks) points += OreDictionaryBookRegistry.enchantPoints(stack);
-        return points / 12.0F;
+        return (magical ? 1.0F : 0.0F) + points / 12.0F;
     }
     public IItemHandler itemHandler(Direction side) {
         return side == null ? unsided : handlers.computeIfAbsent(side, Handler::new);
