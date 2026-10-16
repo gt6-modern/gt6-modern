@@ -373,6 +373,8 @@ progress, tank and energy needs before any reusable contract is extracted.
 B00 reconciles that original audit with the already-merged G08 `BumbliaryScreen` and `BumblelyzerScreen`: four real screens and their existing menu bindings are checked. This inventory repair preserves G08 and does not introduce a shared widget contract.
 B04 Ender Garbage Bin (2026-10-12) adds the fifth reviewed screen and its exact menu binding. The source nine-slot trash inventory has no progress, tank or energy widget; this additional real screen still proves no shared GT6 widget contract. The strict inventory and registration checks retain all four earlier screens.
 
+B04 composed reconciliation (2026-10-16) reviews eight screen classes, including Filter, Mechanical Safe and USB/HDD Switch alongside the prior inventory. Fixed safe slots and USB/HDD media layouts add no shared progress/tank/energy widget contract. The exact inventory gate and both USB/HDD menu registrations remain enforced; see UI_COMPONENT_AUDIT.md for the per-screen comparison. Historical stage counts above are not the current combined count.
+
 Separate:
 - processing rules;
 - stored state;

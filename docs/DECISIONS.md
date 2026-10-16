@@ -1330,3 +1330,8 @@ texture; re-orienting the art requires turning the block itself. Tying the cube 
 facing would need the block state to expose that facing, which it does not.
 
 **Links.** docs/topics/ASSET_PROVENANCE.md (S9 redstone sensors)
+
+
+#### T113/D061 composed inventory reconciliation — 2026-10-16
+
+The B04 composed candidate has eight real screen classes. MechanicalSafeScreen was already included in the strict gate; UsbSwitchScreen was omitted although USB_SWITCH and HDD_SWITCH were registered. Retain the exact inventory comparison and every existing registration check, add this one screen and both specific menu bindings, and reconcile the UI audit. Safe's fixed 15-slot layout and USB/HDD's sixteen/one media slots do not establish a shared progress, tank or energy widget contract; vanilla container lifecycle remains sufficient. No shared UI framework is introduced and no gate is bypassed. See topics/UI_COMPONENT_AUDIT.md for the full current inventory and semantic comparison.
