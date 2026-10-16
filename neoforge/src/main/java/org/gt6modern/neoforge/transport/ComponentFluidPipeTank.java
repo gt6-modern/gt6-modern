@@ -38,6 +38,7 @@ final class ComponentFluidPipeTank implements IFluidHandler {
 
     private FluidStack identity = FluidStack.EMPTY;
     private TransferSession activeSession;
+    private CreditSession activeCredit;
 
     ComponentFluidPipeTank(long capacity, Runnable changed, Predicate<FluidStack> policy) {
         this.tank = new SingleFluidTank(capacity);
@@ -86,7 +87,7 @@ final class ComponentFluidPipeTank implements IFluidHandler {
     @Override
     public int fill(FluidStack resource, FluidAction action) {
         // Ordinary tank execute mutations are rejected while any session is active.
-        if (activeSession != null && !action.simulate()) {
+        if ((activeSession != null || activeCredit != null) && !action.simulate()) {
             return 0;
         }
         return internalFill(resource, action);
@@ -94,7 +95,7 @@ final class ComponentFluidPipeTank implements IFluidHandler {
 
     @Override
     public FluidStack drain(FluidStack resource, FluidAction action) {
-        if (activeSession != null && !action.simulate()) {
+        if ((activeSession != null || activeCredit != null) && !action.simulate()) {
             return FluidStack.EMPTY;
         }
         if (resource.isEmpty()) {
@@ -105,7 +106,7 @@ final class ComponentFluidPipeTank implements IFluidHandler {
 
     @Override
     public FluidStack drain(int maxDrain, FluidAction action) {
-        if (activeSession != null && !action.simulate()) {
+        if ((activeSession != null || activeCredit != null) && !action.simulate()) {
             return FluidStack.EMPTY;
         }
         if (maxDrain <= 0 || identity.isEmpty()) {
@@ -184,7 +185,7 @@ final class ComponentFluidPipeTank implements IFluidHandler {
     void load(CompoundTag tag, HolderLookup.Provider provider) {
         Objects.requireNonNull(tag, "tag");
         Objects.requireNonNull(provider, "provider");
-        if (activeSession != null) {
+        if (activeSession != null || activeCredit != null) {
             throw new IllegalStateException("Cannot load during active transfer session");
         }
         if (!tag.contains(SCHEMA_VERSION, Tag.TAG_INT)) {
@@ -246,7 +247,7 @@ final class ComponentFluidPipeTank implements IFluidHandler {
 
     void loadLegacy(CompoundTag tag) {
         Objects.requireNonNull(tag, "tag");
-        if (activeSession != null) {
+        if (activeSession != null || activeCredit != null) {
             throw new IllegalStateException("Cannot load during active transfer session");
         }
         if (!tag.contains(SCHEMA_VERSION, Tag.TAG_INT)) {
@@ -295,12 +296,64 @@ final class ComponentFluidPipeTank implements IFluidHandler {
     }
 
     TransferSession openTransfer(BooleanSupplier drainAllowed) {
-        if (activeSession != null) {
+        if (activeSession != null || activeCredit != null) {
             throw new IllegalStateException("Transfer session already active");
         }
         TransferSession session = new TransferSession(drainAllowed);
         activeSession = session;
         return session;
+    }
+
+    /** Drain-owned credit, distinct from the existing debit/restore session. */
+    CreditSession openCredit(BooleanSupplier allowed) {
+        if (activeSession != null || activeCredit != null) {
+            throw new IllegalStateException("Transfer session already active");
+        }
+        CreditSession credit = new CreditSession(allowed);
+        activeCredit = credit;
+        return credit;
+    }
+
+    final class CreditSession implements AutoCloseable {
+        private final BooleanSupplier allowed;
+        private final FluidStack beforeIdentity = identity.copy();
+        private final long beforeAmount = tank.amountMb();
+        private FluidStack pending = FluidStack.EMPTY;
+        private boolean open = true;
+        private CreditSession(BooleanSupplier allowed) {
+            this.allowed = Objects.requireNonNull(allowed, "allowed");
+        }
+        private boolean live() { return open && activeCredit == this && allowed.getAsBoolean(); }
+        int fill(FluidStack offered, boolean requireFull) {
+            if (!live() || !pending.isEmpty() || offered.isEmpty()) return 0;
+            int accepted = internalFill(offered, FluidAction.SIMULATE);
+            if (accepted <= 0 || requireFull && accepted != offered.getAmount() || !live()) return 0;
+            // Reserved credit is not inventory. Reads and saves (including the owner's first
+            // opaque snapshot) still see only the committed original contents. No callback.
+            pending = offered.copyWithAmount(accepted);
+            return accepted;
+        }
+        boolean commit() {
+            if (!live() || pending.isEmpty() || tank.amountMb() != beforeAmount
+                    || !(identity.isEmpty() && beforeIdentity.isEmpty()
+                        || sameIdentity(identity, beforeIdentity))) return false;
+            // Revalidate policy/capacity at commit, then recheck current ownership. This is the
+            // only mutation, and it is deliberately silent; the owner marks its loaded chunk.
+            if (internalFill(pending, FluidAction.SIMULATE) != pending.getAmount() || !live()) return false;
+            tank.restore(FluidTankSnapshot.of(new FluidVolume(toFluidId(pending),
+                Math.addExact(beforeAmount, pending.getAmount()))));
+            identity = pending.copyWithAmount(1);
+            pending = FluidStack.EMPTY;
+            open = false;
+            activeCredit = null;
+            return true;
+        }
+        @Override public void close() {
+            if (!open) return;
+            pending = FluidStack.EMPTY;
+            open = false;
+            if (activeCredit == this) activeCredit = null;
+        }
     }
 
     final class TransferSession implements IFluidHandler, org.gt6modern.neoforge.machine.FluidTapTransactionalSource {

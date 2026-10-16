@@ -117,6 +117,34 @@ The subsequent verifyMachineCatalog, verifyReviewedContent, validateLocales and 
 Compilation occurred as a generation prerequisite. Fresh integrated-source Java test/build, native tests and restart acceptance are NOT RUN; the generation and verification results do not substitute for those gates or final Codex re-review. Historical combined-source results above retain their original bindings.
 
 
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+- Unit and native test candidates for acquisition, owner/menu authority, component persistence, old64-stack compatibility, explosion scattering, genuine chunk reload and opt-in three-process restart.
+
+
+### Historical combined-parent excerpt 2
+
+Initial standalone candidate: official `:migration-tools:generateMachineCatalog` and `:neoforge:compileTestJava` (including production compileJava) passed, BUILD SUCCESSFUL1m31,15executed; process exit0 formally read back. Generated catalog contains1454 definitions including60 distinct Mechanical Safe materials. No focused test, native test or full build has run for Safe. The first invocation used an invalid project path and failed before executing tasks; the corrected migration project-prefix invocation succeeded. Resource/data generation and integrated-tree validation remain pending; the parent retains the unique JVM lane.
+
+Integrated with exact Bookshelf/BottleCrate production commit0c0cd6b0 in a separate worktree. Independent integration review confirmed all1400 baseline IDs survive, only the Lead representative changes its intended material/hardness/resistance, and47 prior family-specific source/resource files remain byte-identical.
+
+
+### Historical combined-parent excerpt 3
+
+Pending: native gameplay tests, three-process restart, full test/build, independent PR review and package-level multiplayer/client acceptance. Official generation, integrated compilation, focused unit coverage, locale/UI gates and static BottleCrate integration have passed as described above. A normal process exit alone is never reported as a test pass.
+
+
+### Historical combined-parent excerpt 4
+
+Validation pending as above. B02 material/tool mining-speed and upstream component-manufacturing chains are separate interfaces; acceptance supplies the source-required registered component forms. The60 materials are not deferred merely for being multiple data rows.
+
+## Next task
+Continue this same B04 stage through validation and independent draft-PR review; no new package begins.
+
 ## Live-cover preservation and accidental heat production review repair (2026-10-15)
 
 Baseline source `37e4d695098738e05a1c16ffd7d59a31cd556c83`, tree `af7c2e6f590376fc5c28b139efd79e0949d3e3d1`, has both reviewed defects: failed live `covers` decoding drops the original record at save, and ordinary Safe ticks fall into the generic energy generator with default heat production 16/tick. This candidate preserves opaque live cover Tags with native-removal/installation guards and clears cached live attachments so they cannot be spent twice. Off-host decode and a Safe-only structural preflight protect live and both pending records. Supported owner/inventory access and independently decoded pending refunds remain usable. Outer-envelope quarantine continues to take precedence over every inner save and cached refund. Missing whole roots remain no-ops; supported authoritative absent-cover snapshots clear stale live state.

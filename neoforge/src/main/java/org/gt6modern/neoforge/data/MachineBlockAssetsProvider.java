@@ -38,24 +38,58 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Path chestLockerAssets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
         writes.add(DataProvider.saveStable(cache, materialChestClosedModel(),
             chestLockerAssets.resolve("models/block/machine/storage_item/metal_chest_closed.json")));
+        writes.add(DataProvider.saveStable(cache, materialChestClosedModel(true),
+            chestLockerAssets.resolve("models/block/machine/storage_item/wood_chest_closed.json")));
         writes.add(DataProvider.saveStable(cache, materialLockerModel(true),
             chestLockerAssets.resolve("models/block/machine/storage_item/locker_vertical.json")));
+        writes.add(DataProvider.saveStable(cache, materialDrawerModel(true),
+            chestLockerAssets.resolve("models/block/machine/storage_item/drawer_vertical.json")));
         for (MachineCatalogEntry entry : catalog.entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            if (org.gt6modern.neoforge.machine.AdvancedButtonRuntime.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
+                for (net.minecraft.core.Direction facing : net.minecraft.core.Direction.values()) {
+                    writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.model(facing),
+                        assets.resolve("models/block/" + path + "_" + facing.getName() + ".json")));
+                }
+                writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.model(net.minecraft.core.Direction.NORTH),
+                    assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
+            if (UsbSwitchAssets.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             var chestLocker = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry);
             if (chestLocker.isPresent()) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 boolean chest = chestLocker.orElseThrow().chest();
                 writes.add(DataProvider.saveStable(cache, chest ? bookshelfBlockstateJson(id) : materialLockerBlockstate(id),
                     assets.resolve("blockstates/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, chest ? materialChestWorldModel() : materialLockerModel(false),
+                writes.add(DataProvider.saveStable(cache, chest ? materialChestWorldModel(chestLocker.orElseThrow().woodChest()) : materialLockerModel(false),
                     assets.resolve("models/block/" + path + ".json")));
-                writes.add(DataProvider.saveStable(cache, chest ? materialChestItemModel() : itemJson(id),
+                writes.add(DataProvider.saveStable(cache, chest ? materialChestItemModel(chestLocker.orElseThrow().woodChest()) : itemJson(id),
                     assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
+            var drawerMass = org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry);
+            if (drawerMass.isPresent()) {
+                boolean drawer = drawerMass.orElseThrow().drawer();
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, drawer ? materialDrawerBlockstate(id) : bookshelfBlockstateJson(id),
+                    assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, drawer ? materialDrawerModel(false)
+                    : s9FacingJson("massstorage/standard", true, true), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var materialStorage = org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry);
@@ -63,6 +97,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, materialStorageModel(materialStorage.orElseThrow()), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
+            var nativeWood = org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry);
+            if (nativeWood.isPresent()) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, nativeWoodStorageModel(nativeWood.orElseThrow(),
+                    nativeWood.orElseThrow().bookshelf(entry)), assets.resolve("models/block/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
                 continue;
             }
@@ -278,29 +321,35 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /** Empty world shell: the shared storage renderer owns the complete animated metal chest. */
-    static JsonObject materialChestWorldModel() {
+    static JsonObject materialChestWorldModel() { return materialChestWorldModel(false); }
+
+    static JsonObject materialChestWorldModel(boolean wood) {
         JsonObject model = new JsonObject();
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", "gt6modern:block/machine/chests/metal_colored");
+        textures.addProperty("particle", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_colored");
         model.add("textures", textures);
         model.add("elements", new JsonArray());
         return model;
     }
 
-    static JsonObject materialChestItemModel() {
+    static JsonObject materialChestItemModel() { return materialChestItemModel(false); }
+
+    static JsonObject materialChestItemModel(boolean wood) {
         JsonObject model = new JsonObject();
-        model.addProperty("parent", "gt6modern:block/machine/storage_item/metal_chest_closed");
+        model.addProperty("parent", "gt6modern:block/machine/storage_item/" + (wood ? "wood" : "metal") + "_chest_closed");
         return model;
     }
 
     /** Closed source cuboids, facing NORTH, with the unchanged 64x64 entity-sheet UVs. */
-    static JsonObject materialChestClosedModel() {
+    static JsonObject materialChestClosedModel() { return materialChestClosedModel(false); }
+
+    static JsonObject materialChestClosedModel(boolean wood) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         model.addProperty("render_type", "minecraft:cutout");
         JsonObject textures = new JsonObject();
-        textures.addProperty("base", "gt6modern:block/machine/chests/metal_colored");
-        textures.addProperty("overlay", "gt6modern:block/machine/chests/metal_plain");
+        textures.addProperty("base", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_colored");
+        textures.addProperty("overlay", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_plain");
         textures.addProperty("particle", "#base");
         model.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -339,6 +388,33 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (rotation != 0) face.addProperty("rotation", rotation);
         if (!overlay) face.addProperty("tintindex", 0);
         return face;
+    }
+
+    /** Drawer front/back precede world bottom/top; vertical sides always use side textures. */
+    static JsonObject materialDrawerModel(boolean vertical) {
+        JsonObject model = s9FacingJson("drawers/quad", true, true);
+        if (vertical) {
+            for (var raw : model.getAsJsonArray("elements")) {
+                var faces = raw.getAsJsonObject().getAsJsonObject("faces");
+                boolean overlay = faces.getAsJsonObject("up").get("texture").getAsString().startsWith("#overlay_");
+                for (String side : List.of("north", "south", "east", "west", "up", "down")) {
+                    String texture = side.equals("up") ? "front" : side.equals("down") ? "back" : "side";
+                    faces.getAsJsonObject(side).addProperty("texture", "#" + (overlay ? "overlay_" : "") + texture);
+                }
+            }
+        }
+        return model;
+    }
+
+    static JsonObject materialDrawerBlockstate(ResourceLocation id) {
+        JsonObject state = bookshelfBlockstateJson(id);
+        JsonObject up = new JsonObject();
+        up.addProperty("model", "gt6modern:block/machine/storage_item/drawer_vertical");
+        state.getAsJsonObject("variants").add("facing=up", up);
+        JsonObject down = up.deepCopy();
+        down.addProperty("x", 180);
+        state.getAsJsonObject("variants").add("facing=down", down);
+        return state;
     }
 
     /** Source tests bottom/top before front/back, even when the Locker faces UP or DOWN. */
@@ -389,6 +465,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             }
         }
         model.add("elements", layers);
+        return model;
+    }
+
+    /** Same frame geometry, using the already-colored exact native plank sprite without material tint. */
+    static JsonObject nativeWoodStorageModel(org.gt6modern.core.machine.NativeWoodStorageVariant wood, boolean shelf) {
+        JsonObject model = shelf ? bookshelfModelJson("oak") : bottleCrateModel("oak");
+        model.getAsJsonObject("textures").addProperty("wood", wood.texture());
+        model.getAsJsonObject("textures").addProperty("particle", "#wood");
         return model;
     }
 
@@ -1060,10 +1144,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         String plain = S9_PLACEABLE_PLAIN.get(tail);
         if (plain != null) return new S9Model(s9PlainCubeJson(plain), false);
         if (tail == 32700) return new S9Model(s9CubeBottomTopJson("placeablesets/coin"), false);
-        S9Facing facing = S9_STORAGE_FACING.get(tail);
         S9Facing facingSet = S9_STORAGE_FACING.get(tail);
         if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop(),
-            tail == 6000186 || tail == 6200187 || (tail >= 6983 && tail <= 6999)), true);
+            tail == 6200187 || (tail >= 6983 && tail <= 6999)), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
         if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
         String part = S9_PART_CUBES.get(tail);
@@ -1176,10 +1259,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static final Map<Integer, S9Facing> S9_STORAGE_FACING = Map.ofEntries(
         Map.entry(7300183, new S9Facing("lockers/normal", true)),
         Map.entry(7500184, new S9Facing("lockers/charging", true)),
-        Map.entry(4000185, new S9Facing("drawers/quad", true)),
         Map.entry(2000179, new S9Facing("safes/mechanical", false)),
         Map.entry(3000180, new S9Facing("safes/keylocked", false)),
-        Map.entry(6000186, new S9Facing("massstorage/standard", true)),
         Map.entry(6200187, new S9Facing("massstorage/logistics", true)),
         Map.entry(6983, new S9Facing("massstorage/barrel", true)), Map.entry(6984, new S9Facing("massstorage/barrel", true)),
         Map.entry(6985, new S9Facing("massstorage/barrel", true)), Map.entry(6986, new S9Facing("massstorage/barrel", true)),
@@ -2116,7 +2197,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     /**
      * Whether this block's state definition carries the {@code machine_state} property. Only the
-     * machine, crusher, steam engine, hopper, locker and safe shells do.
+     * machine, crusher and bronze steam engine shells do.
      */
     private static boolean blockHasMachineState(ResourceLocation id) {
         net.minecraft.world.level.block.Block block = blockOf(id);
@@ -2141,11 +2222,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
 
     /**
      * Whether this block's {@code facing} property admits the vertical directions. The six-valued
-     * blocks (the auto tools, the catalog hopper, the lockers and safes, the hand crank, the
-     * rotational pump, the pipelines, the energy converter) do; the four-valued
-     * {@code HorizontalDirectionalBlock.FACING} blocks (the machine shell, the crusher, the steam
-     * engine, the crafting table, the anvil, the sap bag, the tree hole, the bronze fluid pipe) do
-     * not, and emitting {@code facing=up}/{@code down} for them is what the loader rejects.
+     * blocks (the auto tools, the catalog hopper, the pipelines, the energy converter) do; the
+     * four-valued {@code HorizontalDirectionalBlock.FACING} blocks (the machine shell, the
+     * crusher, the steam engine, the crafting table, the anvil, the sap bag, the tree hole, the
+     * bronze fluid pipe) do not, and emitting {@code facing=up}/{@code down} for them is exactly
+     * what the block state loader rejects.
      */
     private static boolean blockHasVerticalFacing(ResourceLocation id) {
         net.minecraft.world.level.block.Block block = blockOf(id);
@@ -2168,6 +2249,18 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return supplier == null ? null : supplier.get();
     }
 
+    /**
+     * The facing shell that matches the hosting block: the six-valued blocks (the auto tools,
+     * the catalog hopper, the pipelines, the energy converter) keep all six facings, while the
+     * four-valued {@code HorizontalDirectionalBlock.FACING} blocks (the machine shell, the
+     * crusher, the steam engine, the crafting table, the anvil, the sap bag, the tree hole, the
+     * bronze fluid pipe) must not be given {@code up}/{@code down}.
+     */
+    static JsonObject facingBlockstateJsonForBlock(ResourceLocation id) {
+        return blockHasVerticalFacing(id)
+            ? verticalFacingBlockstateJson(id)
+            : horizontalFacingBlockstateJson(id);
+    }
     /** Four horizontal facings and no {@code machine_state}. */
     static JsonObject horizontalFacingBlockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
@@ -2208,7 +2301,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
-    /** Six facings crossed with idle/active. */
+    /** Six facings crossed with idle/active, for a six-valued block that also carries machine_state. */
     static JsonObject verticalFacingMachineStateBlockstateJson(ResourceLocation id) {
         JsonObject root = new JsonObject();
         JsonObject variants = new JsonObject();
@@ -2233,10 +2326,10 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     /**
-     * Selects the state shape that matches what the hosting block actually declares, rather than
-     * what the row's branch happens to assume. A block without {@code machine_state} must not be
-     * given it, and a four-valued {@code facing} must not be given {@code up}/{@code down}; either
-     * mistake makes the block state loader throw on every checkout.
+     * Selects the state definition that matches what the hosting block actually declares, rather
+     * than what its branch happens to assume. A block without {@code machine_state} must not be
+     * given it, and a four-valued {@code facing} must not be given {@code up}/{@code down};
+     * either mistake makes the block state loader throw on every checkout.
      */
     static JsonObject blockDefinedBlockstateJson(ResourceLocation id) {
         if (!blockHasFacing(id)) return blockstateJson(id);
@@ -2245,16 +2338,6 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 ? verticalFacingMachineStateBlockstateJson(id)
                 : facingMachineStateBlockstateJson(id);
         }
-        return blockHasVerticalFacing(id)
-            ? verticalFacingBlockstateJson(id)
-            : horizontalFacingBlockstateJson(id);
-    }
-
-    /**
-     * The facing shell that matches the hosting block: six-valued blocks keep all six facings,
-     * four-valued {@code HorizontalDirectionalBlock.FACING} blocks must not get {@code up}/{@code down}.
-     */
-    static JsonObject facingBlockstateJsonForBlock(ResourceLocation id) {
         return blockHasVerticalFacing(id)
             ? verticalFacingBlockstateJson(id)
             : horizontalFacingBlockstateJson(id);
@@ -2406,16 +2489,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     }
 
     static String hopperTextureDirectory(MachineCatalogEntry entry) {
-        var id = entry.id();
-        if ("gt6modern:machine/storage_item/8000190".equals(id.toString())
-                && entry.legacyClass().equals("MultiTileEntityHopper")) {
-            return "automation/hopper";
-        }
-        if ("gt6modern:machine/storage_item/8200191".equals(id.toString())
-                && entry.legacyClass().equals("MultiTileEntityQueueHopper")) {
-            return "automation/queuehopper";
-        }
-        return null;
+        return org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry)
+            .map(variant -> variant.queue() ? "automation/queuehopper" : "automation/hopper")
+            .orElse(null);
     }
 
     static JsonObject hopperBlockstateJson(ResourceLocation id) {
@@ -2504,6 +2580,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     String textureName = face.equals("up") ? "top" : face.equals("down") ? "bottom" : "side";
                     JsonObject faceObj = new JsonObject();
                     faceObj.addProperty("texture", "#" + (o == 1 ? "overlay_" : "") + textureName);
+                    if (o == 0) faceObj.addProperty("tintindex", 0);
                     boolean cull = false;
                     switch (face) {
                         case "down": cull = y0 == 0; break;

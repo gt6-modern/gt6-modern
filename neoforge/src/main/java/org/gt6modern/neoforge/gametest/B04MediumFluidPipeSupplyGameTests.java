@@ -245,7 +245,7 @@ public final class B04MediumFluidPipeSupplyGameTests {
             // Real crafting: table + survival player + CraftingMenu clicked.
             level.setBlockAndUpdate(helper.absolutePos(tablePos), Blocks.CRAFTING_TABLE.defaultBlockState());
             BlockPos tableAbs = helper.absolutePos(tablePos);
-            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
             player.setGameMode(GameType.SURVIVAL);
             player.setPos(Vec3.atCenterOf(tableAbs).add(0, 0.5, 0));
             CraftingMenu menu = new CraftingMenu(0, player.getInventory(),

@@ -272,24 +272,12 @@ public final class MassStorageRenderer<T extends BlockEntity>
         MachineCatalogEntry entry,
         MassStorageDisplayState display
     ) {
-        int legacyId = tailId(entry);
         int capacity = CatalogMassStorageRuntime.capacityFor(entry);
         return MassStorageDisplayFormat.format(
-            legacyId,
+            entry,
             display.whole(),
             capacity
         );
-    }
-
-    private static int tailId(MachineCatalogEntry entry) {
-        String id = entry.id().toString();
-        int slash = id.lastIndexOf('/');
-        String tail = slash >= 0 ? id.substring(slash + 1) : id;
-        try {
-            return Integer.parseInt(tail);
-        } catch (NumberFormatException exception) {
-            return 0;
-        }
     }
 
     private static void transformFace(

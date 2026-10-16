@@ -38,7 +38,7 @@ public final class LegacyMachineColorGameTests {
     @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace")
     public void panelsPreserveAllSixteenColorsThroughPlacementPickDropAndCodec(GameTestHelper helper) {
         var level = helper.getLevel();
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         BlockPos anchor = helper.absolutePos(new BlockPos(3, 2, 3));
         level.setBlockAndUpdate(anchor, Blocks.STONE.defaultBlockState());

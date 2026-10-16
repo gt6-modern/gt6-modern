@@ -74,7 +74,7 @@ public final class ToolMoldConfigurationGameTests {
         return (ToolMoldBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
     }
     private static void use(GameTestHelper helper, ToolMoldBlockEntity mold, String name, double x, double z) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         var held = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_tool_" + name)));
         ToolItemStateAdapter.write(held, new ToolItemState(1, MaterialId.gt6Modern("steel"), MaterialId.gt6Modern("steel"),
             100000, 0, 0, 0, 0, "default"));

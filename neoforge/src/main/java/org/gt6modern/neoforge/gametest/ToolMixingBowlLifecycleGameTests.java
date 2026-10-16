@@ -162,7 +162,7 @@ public final class ToolMixingBowlLifecycleGameTests {
     private static Fixture place(GameTestHelper helper, BlockPos relative) {
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/32706")));
         BlockPos pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         return new Fixture(helper, pos, player, (ToolMixingBowlBlockEntity) helper.getLevel().getBlockEntity(pos));

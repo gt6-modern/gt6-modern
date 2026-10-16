@@ -1,6 +1,115 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "neoforge_data": {
+            "color": "FFFAF0F0"
+          },
+          "texture": "#colored_down"
+        },
+        "east": {
+          "cullface": "east",
+          "neoforge_data": {
+            "color": "FFFAF0F0"
+          },
+          "texture": "#colored_east"
+        },
+        "north": {
+          "cullface": "north",
+          "neoforge_data": {
+            "color": "FFFAF0F0"
+          },
+          "texture": "#colored_north"
+        },
+        "south": {
+          "cullface": "south",
+          "neoforge_data": {
+            "color": "FFFAF0F0"
+          },
+          "texture": "#colored_south"
+        },
+        "up": {
+          "cullface": "up",
+          "neoforge_data": {
+            "color": "FFFAF0F0"
+          },
+          "texture": "#colored_up"
+        },
+        "west": {
+          "cullface": "west",
+          "neoforge_data": {
+            "color": "FFFAF0F0"
+          },
+          "texture": "#colored_west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#overlay_down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#overlay_east"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#overlay_north"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#overlay_south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#overlay_up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#overlay_west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "colored_down": "gt6modern:block/machine/usb_switch/colored/bottom",
+    "colored_east": "gt6modern:block/machine/usb_switch/colored/side",
+    "colored_north": "gt6modern:block/machine/usb_switch/colored/side",
+    "colored_south": "gt6modern:block/machine/usb_switch/colored/side",
+    "colored_up": "gt6modern:block/machine/usb_switch/colored/top",
+    "colored_west": "gt6modern:block/machine/usb_switch/colored/side",
+    "overlay_down": "gt6modern:block/machine/usb_switch/overlay/bottom",
+    "overlay_east": "gt6modern:block/machine/usb_switch/overlay/side",
+    "overlay_north": "gt6modern:block/machine/usb_switch/overlay/side",
+    "overlay_south": "gt6modern:block/machine/usb_switch/overlay/side",
+    "overlay_up": "gt6modern:block/machine/usb_switch/overlay/top",
+    "overlay_west": "gt6modern:block/machine/usb_switch/overlay/side",
+    "particle": "gt6modern:block/machine/usb_switch/colored/side"
   }
 }

@@ -276,7 +276,7 @@ class ProgressScaleAttachmentTest {
     void unrelatedGenericBehaviorUnchanged() {
         CatalogAttachmentBehavior behavior = new CatalogAttachmentBehavior(
                 CATALOG.entries().stream()
-                        .filter(entry -> entry.legacyClass().equals("CoverConveyor"))
+                        .filter(entry -> entry.legacyClass().equals("CoverRedstoneConductorIN"))
                         .findFirst().orElseThrow()
         );
         SideAttachment attachment = behavior.defaultAttachment();

@@ -38,7 +38,7 @@ public final class ToolThermalExceptionsGameTests {
     }
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public void actualCreativeCapabilityProtectsBothAndSurvivalDoesNot(GameTestHelper helper) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.CREATIVE);
         require(ToolThermalProtection.protects(player, 600) && ToolThermalProtection.protects(player, 240), "actual creative ability did not protect both temperature extremes");
         player.setGameMode(GameType.SURVIVAL);

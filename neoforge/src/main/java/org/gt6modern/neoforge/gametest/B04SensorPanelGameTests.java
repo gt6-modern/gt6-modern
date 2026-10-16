@@ -288,7 +288,7 @@ public final class B04SensorPanelGameTests {
     // ------------------------------------------------------------------
 
     private static ServerPlayer mockPlayer(GameTestHelper helper, GameType gameType) {
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(gameType);
         player.setPos(helper.absolutePos(SENSOR).getX() + 2.0,
             helper.absolutePos(SENSOR).getY(),

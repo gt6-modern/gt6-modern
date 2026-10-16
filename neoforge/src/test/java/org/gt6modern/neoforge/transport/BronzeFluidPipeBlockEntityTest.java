@@ -33,6 +33,22 @@ class BronzeFluidPipeBlockEntityTest {
     private static final RegistryAccess REGISTRIES =
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
     @Test
+    void pumpHistoricalOutwardStateNormalizesOnRealPipeReload() {
+        BronzeFluidPipeBlockEntity original = pipe(BlockPos.ZERO);
+        var id = org.gt6modern.core.attachment.AttachmentId.parse("gt6modern:cover_pump_12020");
+        var behavior = (org.gt6modern.core.attachment.CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(id);
+        original.attachments().install(AttachmentSide.NORTH, behavior.defaultAttachment());
+        assertTrue(behavior.outward(original.attachments().attachment(AttachmentSide.NORTH).orElseThrow()));
+        BronzeFluidPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        CompoundTag saved = new CompoundTag();
+        original.saveAdditional(saved, REGISTRIES);
+        restored.loadAdditional(saved, REGISTRIES);
+        assertFalse(behavior.outward(restored.attachments().attachment(AttachmentSide.NORTH).orElseThrow()));
+        assertTrue(restored.attachments().accessPolicy(AttachmentSide.NORTH).allowsFluidFill());
+        assertFalse(restored.attachments().accessPolicy(AttachmentSide.NORTH).allowsFluidDrain());
+    }
+
+    @Test
     void exposesTheStableBronzeFluidPipeType() {
         BronzeFluidPipeBlockEntity pipe = pipe(BlockPos.ZERO);
 
@@ -360,5 +376,24 @@ class BronzeFluidPipeBlockEntityTest {
         }
         return total;
     }
+
+    @Test void craftingOldRecordAndOtherCoverSurviveTwoFreshOwnersWithContents() {
+        var original = pipe(BlockPos.ZERO);
+        var crafting = new org.gt6modern.core.attachment.SideAttachment(org.gt6modern.core.attachment.CraftingCoverState.ID,
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")),
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("signal", "+0013", "mode", "+0015", "slot", "-032768")));
+        assertEquals(777, original.fluidHandler(null).fill(new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.world.level.material.Fluids.WATER, 777), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE));
+        original.attachments().install(AttachmentSide.NORTH, crafting);
+        original.attachments().install(AttachmentSide.UP, Gt6Attachments.ITEM_FILTER.defaultAttachment());
+        var expected = original.attachments().savePersistent();
+        var saved = new CompoundTag(); original.saveAdditional(saved, REGISTRIES);
+        for (int generation = 0; generation < 2; generation++) {
+            var fresh = pipe(BlockPos.ZERO); fresh.loadAdditional(saved, REGISTRIES);
+            assertEquals(expected, fresh.attachments().savePersistent());
+            assertEquals(777, fresh.fluidHandler(null).getFluidInTank(0).getAmount());
+            var next = new CompoundTag(); fresh.saveAdditional(next, REGISTRIES); saved = next;
+        }
+    }
+
 }
 

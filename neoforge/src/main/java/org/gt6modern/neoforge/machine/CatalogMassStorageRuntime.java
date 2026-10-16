@@ -169,6 +169,38 @@ public final class CatalogMassStorageRuntime {
         }
         return normalized;
     }
+    public IItemHandler conveyorSource(IItemHandler sided) {
+        final class ExtractionView implements IItemHandler {
+            MassStorageState.Snapshot<StackKey> before;
+            int extracted;
+            @Override public int getSlots() { return sided.getSlots(); }
+            @Override public ItemStack getStackInSlot(int slot) { return sided.getStackInSlot(slot); }
+            @Override public int getSlotLimit(int slot) { return sided.getSlotLimit(slot); }
+            @Override public boolean isItemValid(int slot, ItemStack stack) { return false; }
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return stack.copy(); }
+            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                if (!simulate) before = state.snapshot();
+                ItemStack result = sided.extractItem(slot, amount, simulate);
+                if (!simulate) extracted = result.getCount();
+                return result;
+            }
+            ItemStack restore(int slot, ItemStack remainder) {
+                if (slot != 1 || before == null || before.filter() == null
+                    || !ItemStack.isSameItemSameComponents(before.filter().template, remainder)
+                    || remainder.getCount() > extracted) return remainder.copy();
+                // snapshot predates ONLY this extraction, with a remainder after actual delivery.
+                state.restore(new MassStorageState.Snapshot<>(before.schemaVersion(), before.capacity(),
+                    before.filter(), before.unitsPerItem(), before.wholeCount() - extracted + remainder.getCount(),
+                    before.partialUnits(), before.mode()));
+                extracted -= remainder.getCount();
+                markChanged();
+                return ItemStack.EMPTY;
+            }
+        }
+        ExtractionView view = new ExtractionView();
+        return org.gt6modern.neoforge.attachment.ConveyorCoverHosts.ownedSource(view, view::restore);
+    }
+
     public IItemHandler itemHandler(Direction side) {
     return new IItemHandler() {
         @Override

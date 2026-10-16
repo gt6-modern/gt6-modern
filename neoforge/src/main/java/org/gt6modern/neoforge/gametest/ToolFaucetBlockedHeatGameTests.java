@@ -40,7 +40,7 @@ public final class ToolFaucetBlockedHeatGameTests {
             .getCompound("thermal").getList("contents", 10).getCompound(0).getLong("amount") == 648648000L,
             "source hot tungsten crucible save prerequisite failed");
         var pos = helper.absolutePos(new BlockPos(3, 2, 3));
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND,

@@ -4,13 +4,14 @@ package org.gt6modern.core.machine.storage;
 import org.gt6modern.core.attachment.AttachmentSide;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class CompartmentDrawerLayoutTest {
     private static final int[][] LEGACY = {
+        {0,1,2,3,4,5},
+        {0,1,2,3,4,5},
         {0,1,3,5,4,2},
         {0,1,5,3,2,4},
         {0,1,2,4,3,5},
@@ -18,11 +19,9 @@ class CompartmentDrawerLayoutTest {
     };
 
     @Test
-    void nullFacingIsDefault() {
+    void nullFacingIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> CompartmentDrawerLayout.compartment(null, 0.25, 0.25, 0.25));
-        assertThrows(IllegalArgumentException.class, () -> CompartmentDrawerLayout.compartment(AttachmentSide.UP, 0.25, 0.25, 0.25));
         assertThrows(IllegalArgumentException.class, () -> CompartmentDrawerLayout.slotCount(null, AttachmentSide.UP, true));
-        assertThrows(IllegalArgumentException.class, () -> CompartmentDrawerLayout.slotCount(AttachmentSide.UP, AttachmentSide.UP, true));
     }
 
     @Test
@@ -39,8 +38,37 @@ class CompartmentDrawerLayoutTest {
     }
 
     @Test
+    void verticalClicksUseSourceXZCoordinatesAndIgnoreY() {
+        for (double y : new double[] {-10, 0.25, 0.75, 10}) {
+            assertEquals(0, CompartmentDrawerLayout.compartment(AttachmentSide.UP, 0.25, y, 0.25));
+            assertEquals(1, CompartmentDrawerLayout.compartment(AttachmentSide.UP, 0.75, y, 0.25));
+            assertEquals(2, CompartmentDrawerLayout.compartment(AttachmentSide.UP, 0.25, y, 0.75));
+            assertEquals(3, CompartmentDrawerLayout.compartment(AttachmentSide.UP, 0.75, y, 0.75));
+            assertEquals(0, CompartmentDrawerLayout.compartment(AttachmentSide.DOWN, 0.25, y, 0.75));
+            assertEquals(1, CompartmentDrawerLayout.compartment(AttachmentSide.DOWN, 0.75, y, 0.75));
+            assertEquals(2, CompartmentDrawerLayout.compartment(AttachmentSide.DOWN, 0.25, y, 0.25));
+            assertEquals(3, CompartmentDrawerLayout.compartment(AttachmentSide.DOWN, 0.75, y, 0.25));
+        }
+        assertEquals(0, CompartmentDrawerLayout.compartment(AttachmentSide.UP, -1, 0, -1));
+        assertEquals(3, CompartmentDrawerLayout.compartment(AttachmentSide.UP, 2, 0, 2));
+        assertEquals(0, CompartmentDrawerLayout.compartment(AttachmentSide.DOWN, -1, 0, 2));
+        assertEquals(3, CompartmentDrawerLayout.compartment(AttachmentSide.DOWN, 2, 0, -1));
+    }
+
+    @Test
+    void verticalHalfBoundariesBelongToTheFirstColumnAndRow() {
+        for (AttachmentSide facing : new AttachmentSide[] {AttachmentSide.DOWN, AttachmentSide.UP}) {
+            assertEquals(0, CompartmentDrawerLayout.compartment(facing, 0.5, 0.8, 0.5));
+            assertEquals(1, CompartmentDrawerLayout.compartment(facing, 0.5001, 0.8, 0.5));
+            double secondRowZ = facing == AttachmentSide.DOWN ? 0.4999 : 0.5001;
+            assertEquals(2, CompartmentDrawerLayout.compartment(facing, 0.5, 0.8, secondRowZ));
+            assertEquals(3, CompartmentDrawerLayout.compartment(facing, 0.5001, 0.8, secondRowZ));
+        }
+    }
+
+    @Test
     void clickCentersAreCompartmentZero() {
-        for (AttachmentSide f : new AttachmentSide[]{AttachmentSide.NORTH, AttachmentSide.SOUTH, AttachmentSide.WEST, AttachmentSide.EAST}) {
+        for (AttachmentSide f : AttachmentSide.values()) {
             assertEquals(0, CompartmentDrawerLayout.compartment(f, 0.5, 0.5, 0.5), f.name());
         }
     }
@@ -53,9 +81,9 @@ class CompartmentDrawerLayoutTest {
 
     @Test
     void slotCountPerFacingAndSide() {
-        AttachmentSide[] faces = {AttachmentSide.NORTH, AttachmentSide.SOUTH, AttachmentSide.WEST, AttachmentSide.EAST};
+        AttachmentSide[] faces = AttachmentSide.values();
         AttachmentSide[] sides = {AttachmentSide.DOWN, AttachmentSide.UP, AttachmentSide.NORTH, AttachmentSide.SOUTH, AttachmentSide.WEST, AttachmentSide.EAST};
-        for (int f = 0; f < 4; f++) {
+        for (int f = 0; f < faces.length; f++) {
             for (int s = 0; s < 6; s++) {
                 int r = LEGACY[f][s];
                 int expected = (r == 3 || r == 5) ? 144 : 72;
@@ -66,15 +94,23 @@ class CompartmentDrawerLayoutTest {
 
     @Test
     void unsidedAlwaysFull() {
-        assertEquals(144, CompartmentDrawerLayout.slotCount(AttachmentSide.NORTH, AttachmentSide.UP, false));
-        assertEquals(144, CompartmentDrawerLayout.slotCount(AttachmentSide.EAST, AttachmentSide.DOWN, false));
+        for (AttachmentSide facing : AttachmentSide.values()) {
+            assertEquals(144, CompartmentDrawerLayout.slotCount(facing, null, true));
+            for (int slot = 0; slot < 144; slot++) {
+                assertEquals(slot, CompartmentDrawerLayout.globalSlot(facing, null, true, slot));
+                for (AttachmentSide side : AttachmentSide.values()) {
+                    assertEquals(144, CompartmentDrawerLayout.slotCount(facing, side, false));
+                    assertEquals(slot, CompartmentDrawerLayout.globalSlot(facing, side, false, slot));
+                }
+            }
+        }
     }
 
     @Test
     void globalSlotMatchesLegacyRows() {
-        AttachmentSide[] faces = {AttachmentSide.NORTH, AttachmentSide.SOUTH, AttachmentSide.WEST, AttachmentSide.EAST};
+        AttachmentSide[] faces = AttachmentSide.values();
         AttachmentSide[] sides = {AttachmentSide.DOWN, AttachmentSide.UP, AttachmentSide.NORTH, AttachmentSide.SOUTH, AttachmentSide.WEST, AttachmentSide.EAST};
-        for (int f = 0; f < 4; f++) {
+        for (int f = 0; f < faces.length; f++) {
             for (int s = 0; s < 6; s++) {
                 int r = LEGACY[f][s];
                 int limit = (r == 3 || r == 5) ? 144 : 72;

@@ -1,0 +1,57 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit3"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_casing_machine"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30503"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "U": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_32013"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CPC",
+    "TMT",
+    "UdU"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/computer/19001"
+  },
+  "source": {
+    "legacyLines": "1133",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1133#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

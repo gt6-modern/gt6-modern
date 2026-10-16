@@ -2837,6 +2837,219 @@ All seven paths below are byte-identical assets from `GregTech6/gregtech6@3703e4
 
 No new asset import. The existing twelve `assets/gt6modern/textures/block/machine/safes/keylocked/{colored,overlay,colored_open,overlay_open}/{front,back,side}.png` files are the pinned legacy non-logo CC0 art referenced by `MultiTileEntitySafeKeyLocked.java:114–139` (GT6 commit3703e40308c8c030763fd6297dea8b210d2a77b1). KeyLockedSafeAssetsTest pins all12 file hashes and dimensions. Closed/open models use the corresponding three faces with base-only material tint and six state rotations. The existing Mechanical Safe15-slot GUI is the same source ContainerClientDefault layout; its already-recorded asset is reused without modifying its bytes. This records actual wiring intent, not unperformed client visual evidence.
 
+## B04 material bookshelf / bottle-crate casing frames (2026-10-12)
+
+This stage imports no PNG. It reuses the existing41 source-verified non-logo CC0 material texture sets at `assets/gt6modern/textures/block/material_family/<set>/casingmachine.png` and `casingmachine_overlay.png` (82 existing files), sourced from pinned GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1 `src/main/resources/assets/gregtech/textures/blocks/materialicons/<SET>/casingMachine.png` / `casingMachine_OVERLAY.png`. Existing per-file provenance remains authoritative. CompleteMaterialAppearance selects each material's actual texture family/RGBA; frame base is tinted, overlay is not. The source fallback references are MultiTileEntityBookShelf:65–74 and MultiTileEntityBottleCrate:60–66. Existing bookshelf book and bottle-crate content sprites/renderers are reused unchanged. Only Bookshelf:329–339 applies GLOWING to the frame; BottleCrate:143 does not. Automated resource/model checks do not represent actual client observation.
+
+Material-stage automatic acceptance passed the real model reload installer, item/world frame wrapping, tint/overlay/fullbright checks and deterministic48,806-resource rerun. Official visual-family derivation records10 families/9422 blockstates with0 skipped; actual-client capture status was not changed. No extra art import or visual observation is implied.
+
+## B04 sixty-material metal Chest and normal Locker (2026-10-12)
+
+Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+The two 64×64 RGBA sheets below were inspected as actual images: metal panels,
+borders and latch, with no GregTech logo or derivative. Both are copied byte-for-byte
+under the pinned `LICENSE.assets` default CC0 1.0 dedication. Their alpha channels
+contain only 0 and 255. No artwork is repainted or generated.
+
+| Modern path | Pinned legacy path | SHA-256 |
+| --- | --- | --- |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/metal_colored.png` | `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/metalchest.colored.png` | `bab03ea9a433e056c2f409ee2420ee158c2f0ef10c202f4122cc8b74f0a38b85` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/metal_plain.png` | `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/metalchest.plain.png` | `a56077a276dabe1d428f9f28748237a458a419c2603c45e804f14988cd28889f` |
+
+`MultiTileEntityChest.MultiTileEntityModelChest` supplies lid14×5×14,
+bottom14×10×14 and lock2×4×1 with UV offsets0/0,0/19,0/0 respectively.
+`MaterialChestRenderer` reuses the modern vanilla single-chest baked cubes,
+restoring source part offsets and source Y/Z inversion so the unchanged sheet
+retains its front/back and top/bottom orientation. The closed inventory model
+uses the same UVs in 0–16 JSON coordinates. Colored receives solid material RGB;
+plain remains white; neither sheet is emissive, including GLOWING materials.
+
+The existing ten `textures/block/machine/lockers/normal/{colored,overlay}/`
+`{bottom,top,front,back,side}.png` files are reused unchanged; their recorded CC0
+source provenance remains authoritative. Source `MultiTileEntityLocker.getTexture2`
+tests bottom/top before front/back: UP/DOWN facing therefore leaves top/bottom
+fixed and uses side on all four horizontal faces. Only the material-tinted
+colored quads of a GLOWING Locker receive fullbright; the overlay retains
+ordinary lighting and neither block gains world light emission. These are
+implementation and automated verification contracts, not actual-client observation.
+
+Chest/Locker automated acceptance passed actual animated vertex/closed-item UV, tint, ambient/plain overlay and colored-only Locker fullbright tests. Official resource repetition left all49,400 byte hashes unchanged; derived census is10 families/9540 blockstates with0 skipped. This does not change waived actual-client observation or capture markers.
+
+## B04 native-wood furniture: reuse17 existing exact CC0 sprites (2026-10-12)
+
+No import or byte change is made. The17 native furniture frame textures below already exist in the modern tree and match GregTech6/gregtech6 commit `3703e40308c8c030763fd6297dea8b210d2a77b1` byte-for-byte. Source `LICENSE.assets` / `COPYING.assets` covers these non-logo16×16 PNGs under CC0-1.0; no animated metadata is involved. `BlockTreePlanks`, `BlockTreePlanks2`, `Textures.BlockIcons.PLANKS/PLANKS_2` and `IconContainerCopied` establish the exact variant→sprite route. Texture colors are intrinsic pixels (including Cinnamon/Blue Spruce), not material palette tints. The existing six-/nine-part furniture models reference these paths directly. Source provenance and automated resource/model tests do not claim actual-client visual observation.
+
+| Pinned source path | Existing modern path | SHA-256 |
+| --- | --- | --- |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_RUBBER.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_rubber.png` | `d76f4824f593e4af6e11ecfb09c3e970e4e67edd434ad0f923689da7c2e218c1` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_MAPLE.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_maple.png` | `9e20fa4143f60cb3265d088e2011d2b69bbd3bae65e0ec776626c8c7e6afd001` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_WILLOW.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_willow.png` | `0d96dcc6a354eb8bd5dfade38fe63e3215f287efc32900f330483c8ddac1641d` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_BLUEMAHOE.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_bluemahoe.png` | `fb3b2c1830a791f488cf6e053590ca29a274194f2f095f7cede58915827fb23b` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_HAZEL.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_hazel.png` | `d12ad280486b25e3657fdb8cd257ad9c4e3f3161fe66483b76fefb672d755ab4` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_CINNAMON.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_cinnamon.png` | `259aac27015ec71eb1d411a774335aeaf65f9e9245dfb2ffb7e600174587425c` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_COCONUT.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_coconut.png` | `18d5fb258d2179269da0128b4e4898e352e2c76fa679003df86596d0db61ba6c` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_RAINBOWOOD.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_rainbowood.png` | `f4f8d4d2ed48abaddc0f0b0d44d0d40e096f7782cbe09fbdc1626818cd4ec5c1` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_COMPRESSED.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_compressed.png` | `05833a385204067898f9c419292c6fcfed9e7a7c5bdf058afd3d8650132f6af6` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_WOOD.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_wood.png` | `f7acb1dfd1f99ef5181b3a420992099f2113adfc3972e0da5ad7fa012129838f` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_TREATED.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_treated.png` | `9c52676da53fdbfba14b0db71a89e6e06de29da580c581cd825ef2aaf1c57b15` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/CRATE.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/crate.png` | `fa9914f6c40fdc9917ecedbe41d9abc20c908ceb739b8098790d06132b1db10a` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_DRY.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_dry.png` | `26ac89e1909e7f5d968c05b9439b9434b7868cc9fbf3026426157890964617da` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_ROTTEN.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_rotten.png` | `10dca5e5d61f3dea289970f95ffb6ad5c79bc6478cee3d47912dddb9db03e36e` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_MOSSY.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_mossy.png` | `d387a632e1251225840eac4f0dbb2b5edf2be11417937923e500ea7cf64f8768` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_FROZEN.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_frozen.png` | `ca2f1fe29e5771d8f87835c96b8494815695ed2dedfa3b4608511ca8193d7091` |
+| `src/main/resources/assets/gregtech/textures/blocks/iconsets/PLANKS_BLUESPRUCE.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/standalone/iconsets/planks_bluespruce.png` | `cdcd1a00aee8a52286297aba277b4f14cb71aaab936b8b3712e5e3808dee6821` |
+
+Native-wood automated model/resource checks passed on this stage: all17 exact source sprite hashes and34 final model/item/blockstate consumers, native geometry/no tint or glow, bilingual names and axe tags. Official repeated generation left49,566 resources byte-identical; the deterministic visual census is10 families/9,573 blockstates/0 skipped. Actual-client observation remains waived and real-client capture fields stay unchanged.
+
+## B04 reinforced wooden Chest source sheets (2026-10-12)
+
+Pinned GregTech6/gregtech6 3703e40308c8c030763fd6297dea8b210d2a77b1 LICENSE.assets/COPYING.assets: CC0-1.0. Both PNGs are64×64, inspected, non-logo and copied byte-for-byte. The colored sheet is tinted reinforcement; plain sheet is the untinted wood. Existing source-correct Y/Z transform, lid hinge,64×64 UV geometry and ambient light are reused. No AI repaint, holiday or double-chest assets. This is source provenance, not actual-client visual observation.
+
+| Legacy path | Modern path | SHA256 |
+| --- | --- | --- |
+| `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/woodchest.colored.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/wood_colored.png` | `2173d8eee124c6c2256c953af27bca7fe25abe5de5e138d4ba2121aef538c1cc` |
+| `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/woodchest.plain.png` | `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/wood_plain.png` | `8bac47ce679cb8b9b8a5184878683986fb27538a8214ccc49d2e6fb4ace4c119` |
+
+The reinforced-wood automated resource/model tests passed at21c5ea15, including exact sheets, four facings, UV/lid geometry, reinforcement tint and untinted wood, ambient/no glow and resource reload. Two independent datagen runs left all49,863 resource hashes equal. Actual-client visual observation remains waived; no capture is invented.
+
+### B04 complete Drawer and Standard Mass Storage material consumers (2026-10-12)
+
+Reuses the20 existing PNGs in `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/{drawers/quad,massstorage/standard}/{colored,overlay}/{bottom,top,front,back,side}.png`. Their exact source is `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/` with the same family/layer/face suffix, pinned at3703e40308c8c030763fd6297dea8b210d2a77b1. All20 byte comparisons passed during this stage; no imported texture bytes or license changed. License remains pinned `LICENSE.assets` CC0 1.0; these machine surfaces contain no GregTech logo.
+
+All120 material consumers apply tint0 only to colored layers; Awakened Draconium, Octine, Infinity and Lumium light only those colored quads in world and item models. Overlay lighting is unchanged, with no emitted world light. Drawer UP/DOWN use a shared vertical model so front/back take source precedence and horizontal faces keep side textures; Standard has four horizontal variants. Automated resource/model and real rendering-packet consumer tests passed; all60 Standard display consumers passed native validation. Two official datagen runs and final hashing agree on50,456 resources. This record does not claim actual-client observation.
+
+All120 material consumers apply tint0 only to colored layers; Awakened Draconium, Octine, Infinity and Lumium light only those colored quads in world and item models. Overlay lighting is unchanged, with no emitted world light. Drawer UP/DOWN use a shared vertical model so front/back take source precedence and horizontal faces keep side textures; Standard has four horizontal variants. Automated resource and rendering-consumer checks remain mandatory; this record does not claim actual-client observation.
+
+
+### B04 material Hopper/Queue consumers (2026-10-12)
+
+The full120 material products reuse the existing12 CC0 assets under `assets/gt6modern/textures/block/machine/automation/{hopper,queuehopper}/{colored,overlay}/{top,bottom,side}.png`. Planning byte checks matched pinned GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`; this candidate imports or changes no PNG. Material color is consumed on colored faces at tint0; only direct source GLOWING materials (Lumium, Octine, Awakened Draconium, Infinity) receive colored-quad fullbright in world/item models. Overlay faces are neither tinted nor made fullbright; blocks emit no light. Six-facing models retain a world-up bowl and omit the spout for UP. Automatic resource/baked-event tests are prepared, not yet run; no real-client screenshot is asserted.
+
+
+## B04 Conveyor animated surfaces (2026-10-13)
+
+Exact non-logo CC0 1.0 assets from GregTech6/gregtech6 commit `3703e40308c8c030763fd6297dea8b210d2a77b1`, under `LICENSE.assets`. These are the source Conveyor in/out arrows, with original animation metadata; no logo derivatives. Both fronts and reversed backs use these same two atlased sprites.
+
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/in.png` ← `src/main/resources/assets/gregtech/textures/blocks/machines/covers/conveyor/in.png`; SHA-256 `1a98c8952bc685f3a7c4b93bb3b26ad8440b340063d77cd658c072dfe3dfdc8a`.
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/in.png.mcmeta` ← `src/main/resources/assets/gregtech/textures/blocks/machines/covers/conveyor/in.png.mcmeta`; SHA-256 `920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891`.
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/out.png` ← `src/main/resources/assets/gregtech/textures/blocks/machines/covers/conveyor/out.png`; SHA-256 `c7da006b0724127581662e5a853654ef69f92bd909582e74d94d4cb6a0fc11d7`.
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/out.png.mcmeta` ← `src/main/resources/assets/gregtech/textures/blocks/machines/covers/conveyor/out.png.mcmeta`; SHA-256 `920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891`.
+
+### B04 Pump Cover arrows (2026-10-13 source candidate)
+
+Exact CC0 legacy copies from commit `3703e40308c8c030763fd6297dea8b210d2a77b1`, legacy `src/main/resources/assets/gregtech/textures/blocks/machines/covers/pump/`, modern `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/`. No generated art or logo asset. Both PNGs are 16×64 RGBA, four animation frames; metadata frametime 2.
+
+| File | SHA-256 |
+|---|---|
+| in.png | 747247fb9612206a896dad20182634c686f0d6ac71020419cb22911fea174e3f |
+| out.png | b5761893e65dbca350f3f768af52af59624448abbe2ed449da26974a92a82066 |
+| in.png.mcmeta | 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891 |
+| out.png.mcmeta | 920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891 |
+
+PumpCoverTexture maps exact ten IDs to front/back inverse arrows through the existing block atlas renderer. The original source-only checkpoint had not run runtime/resource fixtures. Automated texture/renderer/resource fixtures now pass within the4,681-test final Java/build on2965b985; source hashes above remain unchanged. Official generation onca6035f5 is stable at51,677 resources with zero writes/removals on repeat. Actual client visual observation is owner-waived, so no screenshot-based visual acceptance is claimed.
+
+
+### B04 Retriever1031 static surfaces (2026-10-13)
+
+Pinned GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`src/main/resources/assets/gregtech/textures/blocks/machines/covers/retrieveritem/`.
+The source `LICENSE.assets` dedicates these non-logo assets to CC0 1.0.
+Both are unchanged16×16 static PNGs; the source has no animation metadata.
+
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/retrieveritem/normal.png` ← `normal.png`; SHA-256 `c4b860dcc9d973fe0d457204d5e0e106e86e09e4c96d7758004d64a09ceff3bd`.
+- `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/retrieveritem/inverted.png` ← `inverted.png`; SHA-256 `6b6b96a216f6b914c0d21758314902fd5e6a24191f0d5398c694a8404722e1aa`.
+
+### B04 Robot Arm animated arrows — 2026-10-13
+
+Exact non-logo CC0 1.0 copies under pinned GregTech6 `LICENSE.assets`, commit3703e40308c8c030763fd6297dea8b210d2a77b1. Source directory `src/main/resources/assets/gregtech/textures/blocks/machines/covers/robotarm/`; destination `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/`.
+
+- `in.png`: SHA-256 `9e41ccc13c149f3f82ca52d3b41bcfcfcb831fdbb5665601ccab837e4b61566e`.
+- `out.png`: SHA-256 `b4f0125e39d28a71e5f9d2b16c2abf9fe257c9a4cbf91b5737c0a91ddf91a648`.
+- Both `.png.mcmeta`: SHA-256 `920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891`.
+
+The two16×64 RGBA surfaces retain four animation frames with frametime2. Exact ten-family front/back inverse arrows use the existing atlas renderer. Final89b40ffa automated resource/renderer/animation assertions and113-row specialized asset lock pass; all111 preceding locks remain exact. Two official generation rounds agree on51,677 resources. No actual-client screenshot or visual observation is claimed. See the [source asset record](../reports/B04-ROBOT-ARM-COVER-ASSET-SOURCES-2026-10-13.md).
+
+
+### B04 Vent1022 finite-runtime assets — 2026-10-13
+
+The three 16×16 opaque, non-logo sprites were inspected from pinned
+GregTech6 `3703e40308c8c030763fd6297dea8b210d2a77b1`. `LICENSE.assets`
+dedicates these otherwise-unmarked assets to CC0 1.0. No logo or generated
+replacement art is used. Source prefix:
+`src/main/resources/assets/gregtech/textures/blocks/machines/covers/vent/`.
+Modern prefix:
+`neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/vent/`.
+
+- `front.png` → `front.png`; SHA-256 `1a900f4d7210e53c4dd9cfd396937112d2030b3e597bca909dda8260cb9eb921`.
+- `back.png` → `back.png`; SHA-256 `3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9`.
+- `sides.png` → `sides.png`; SHA-256 `0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689`.
+
+The block-atlas renderer consumes the source front/back plus four thin sides,
+with an opaque full panel in front of the connector. This does not disable
+actual transport connections. `SpecializedCoverAssetLockTest` extends the
+current 115-entry inventory to exactly 118; both the list and filesystem count
+are 118. JVM resource-contract tests and physical-client observation are not
+claimed by the source-only validation pass.
+
+
+### B04 Pressure Valve 2000 static sprites — 2026-10-13
+
+Exact non-logo CC0 1.0 copies under pinned GregTech6 `LICENSE.assets`, commit
+`3703e40308c8c030763fd6297dea8b210d2a77b1`. Source directory:
+`src/main/resources/assets/gregtech/textures/blocks/machines/covers/pressurevalve/`.
+Destination: `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pressurevalve/`.
+Both files are unchanged 16×16 RGBA PNGs; neither has animation metadata.
+
+- `front.png` → `front.png`; SHA-256 `c387e4fdee1e12821557f20e469168b38b0d173416bf94054bea6867c61f5f5e`.
+- `side.png` → `side.png`; SHA-256 `edb1753aff88e8694a099f7803a285cf43aaf8bb75c2959f3e6f87c62ec51255`.
+
+
+### B04 Drain1020 finite-runtime assets — 2026-10-13
+
+Three exact unmodified non-logo CC0 1.0 copies from GregTech6
+`3703e40308c8c030763fd6297dea8b210d2a77b1`, under its `LICENSE.assets`.
+Source prefix: `src/main/resources/assets/gregtech/textures/blocks/machines/covers/drain/`.
+Modern prefix: `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/drain/`.
+The actual pixels were inspected: a gray drain grille and plain gray back/sides,
+all opaque 16×16 RGBA PNGs. No logo, animation metadata or replacement art.
+
+- `front.png` → `front.png`; SHA-256 `ea558072582225073d8199f12fa0e4a0b62c9da87f50108207431689b3667393`.
+- `back.png` → `back.png`; SHA-256 `3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9`.
+- `sides.png` → `sides.png`; SHA-256 `0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689`.
+
+Exact Drain1020 uses front outward, back inward and sides on the four thin
+edges, reusing the existing Vent panel transforms. No additional geometry,
+item model or registration is introduced. The existing 120 locked entries
+retain their paths, bytes, hashes and relative order; three Drain entries bring
+the sorted declaration and required exact filesystem inventory to 123.
+Static checks verify the unchanged old declarations and all 120 original Git
+blob hashes, plus the three new source copies; the parent Git inventory plus
+these three paths equals the declared 123-file set. The source-only checkout omits the prior 120 PNGs, so the complete
+filesystem inventory is not validated here; its strict 123-file test remains
+required in the complete tree. Java resource-contract, datagen, native and
+actual-client validation are NOT_RUN in this source pass.
+
+## B04 Crafting Cover1001 six world designs (2026-10-13)
+
+Pinned source commit `3703e40308c8c030763fd6297dea8b210d2a77b1`, tree
+`a164302f62a326208fd2076de6fb7cdb0b4602ee`. Source directory:
+`src/main/resources/assets/gregtech/textures/blocks/machines/covers/crafting/`.
+Destination: `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/crafting/`.
+These six 16×16 non-logo crafting-grid images were visually inspected and copied byte-for-byte.
+Legacy `LICENSE.assets` / `COPYING.assets` dedicate these assets to CC0 1.0;
+they are not GregTech logo derivatives. Identical source/destination SHA-256:
+
+| Basename | SHA-256 |
+|---|---|
+| `0.png` | `d403c86476790756560098c83ab374be268510434f88669f66b31e7cde22a59a` |
+| `1.png` | `de6041061387bca2ce6ed8311b9d85991eb2ac26fa15680741c630896cb93f0e` |
+| `2.png` | `68afeb0d8480a3ddb6d87c736aa3b318467ee0d948b05d1c90cb4018cd75ae71` |
+| `3.png` | `2d922a270ed96eb7abc49eab430d97f17d6759dc70d9feddb80a8a59682b7930` |
+| `4.png` | `60830229d1ef87c741441208aee6ed170c6f83a7b1157ebf0eca02000dc02610` |
+| `5.png` | `aefb4d2a826f3014ed730b29c52c8232e9f275edb2d69aa43234cc14f16ef5dd` |
+
+Renderer source selects mode modulo six over the existing cover background. No item sprite is imported or replaced in this entry. Runtime/generated output validation remains pending.
+
 ### S9 quantumenergizer quantum_laser (2026-10-13)
 
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityQuantumEnergizerLaser (the quantum energizer lasers 10121-10125) declares `machines/quantumenergizer/quantum_laser/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, the same S4 front/back/side shape with an active overlay layer that the electric laser uses. Unlike the converter-hosted lasers, these rows are hosted by the generic MachineBlock, so their idle/active blockstate variants do make the active model reachable.
@@ -2890,6 +3103,25 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/energystorages/zpm_quantum/overlay/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/energystorages/zpm_quantum/overlay/back.png` SHA-256 `6589278B27A2A353BAC0D85A9F01F305538C8D8AB5896F322911EEDB956ADD1E`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/energystorages/zpm_quantum/overlay/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/energystorages/zpm_quantum/overlay/front.png` SHA-256 `D1152F690913D11BC286FEC25B44A44CF4CE38DED8C72C3DA2B404F353EBDBEB`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/energystorages/zpm_quantum/overlay/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/energystorages/zpm_quantum/overlay/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
+
+## B04 advanced button 32711
+
+The 752 PNGs under `textures/block/machine/advanced_button/{family}/{index}/`
+are exact byte copies from GregTech6/gregtech6 commit
+`3703e40308c8c030763fd6297dea8b210d2a77b1`, source path
+`src/main/resources/assets/gregtech/textures/blocks/machines/redstone/buttons/advanced/`.
+Each source and destination path, commit, license and SHA-256 is recorded in
+[advanced-button-assets.json](advanced-button-assets.json).
+The pinned README and LICENSE.assets dedicate non-logo assets to CC0 1.0;
+LICENSE.logos applies only to logo/derivative assets. The complete 94-design
+contact sheet was inspected: blank, digits, letters, punctuation, arrows, faces
+and generic symbols; no GregTech logo or derivative was identified.
+No PNG was recolored, resampled, composited or otherwise modified for import.
+Design families contain 1,10,26,11,8,16,22 entries. Every design carries exactly
+colored/overlay/glowing/glowverlay, each with off/on variants.
+Loader_MultiTileEntities:2234 sets TinAlloy; modern material appearance supplies
+the colored/glowing tint, and overlays are untinted. Only glowing/glowverlay
+receive fullbright. Geometry is the source 8x8x2 six-face mount.
 
 ### S9 redstone sensors (2026-10-13)
 
@@ -3042,41 +3274,3 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/redstone/sensors/tpsmeter/overlay/back.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/redstone/sensors/tpsmeter/overlay/back.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/redstone/sensors/tpsmeter/overlay/front.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/redstone/sensors/tpsmeter/overlay/front.png` SHA-256 `4A909E8E5FB4AD511D81084F3785ED050FE856950C8D96764729B692E8AE31A6`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/redstone/sensors/tpsmeter/overlay/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/redstone/sensors/tpsmeter/overlay/side.png` SHA-256 `9530007BCF67B1BCD7246C12F3CC93D6C4794547B15038BCB45ABB7418AC231F`
-
-## B04 material bookshelf / bottle-crate casing frames (2026-10-12)
-
-This stage imports no PNG. It reuses the existing41 source-verified non-logo CC0 material texture sets at `assets/gt6modern/textures/block/material_family/<set>/casingmachine.png` and `casingmachine_overlay.png` (82 existing files), sourced from pinned GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1 `src/main/resources/assets/gregtech/textures/blocks/materialicons/<SET>/casingMachine.png` / `casingMachine_OVERLAY.png`. Existing per-file provenance remains authoritative. CompleteMaterialAppearance selects each material's actual texture family/RGBA; frame base is tinted, overlay is not. The source fallback references are MultiTileEntityBookShelf:65–74 and MultiTileEntityBottleCrate:60–66. Existing bookshelf book and bottle-crate content sprites/renderers are reused unchanged. Only Bookshelf:329–339 applies GLOWING to the frame; BottleCrate:143 does not. Automated resource/model checks do not represent actual client observation.
-
-Material-stage automatic acceptance passed the real model reload installer, item/world frame wrapping, tint/overlay/fullbright checks and deterministic48,806-resource rerun. Official visual-family derivation records10 families/9422 blockstates with0 skipped; actual-client capture status was not changed. No extra art import or visual observation is implied.
-
-## B04 sixty-material metal Chest and normal Locker (2026-10-12)
-
-Pinned upstream: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
-The two 64×64 RGBA sheets below were inspected as actual images: metal panels,
-borders and latch, with no GregTech logo or derivative. Both are copied byte-for-byte
-under the pinned `LICENSE.assets` default CC0 1.0 dedication. Their alpha channels
-contain only 0 and 255. No artwork is repainted or generated.
-
-| Modern path | Pinned legacy path | SHA-256 |
-| --- | --- | --- |
-| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/metal_colored.png` | `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/metalchest.colored.png` | `bab03ea9a433e056c2f409ee2420ee158c2f0ef10c202f4122cc8b74f0a38b85` |
-| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/metal_plain.png` | `src/main/resources/assets/gregtech/textures/model/gt.multitileentity/metalchest.plain.png` | `a56077a276dabe1d428f9f28748237a458a419c2603c45e804f14988cd28889f` |
-
-`MultiTileEntityChest.MultiTileEntityModelChest` supplies lid14×5×14,
-bottom14×10×14 and lock2×4×1 with UV offsets0/0,0/19,0/0 respectively.
-`MaterialChestRenderer` reuses the modern vanilla single-chest baked cubes,
-restoring source part offsets and source Y/Z inversion so the unchanged sheet
-retains its front/back and top/bottom orientation. The closed inventory model
-uses the same UVs in 0–16 JSON coordinates. Colored receives solid material RGB;
-plain remains white; neither sheet is emissive, including GLOWING materials.
-
-The existing ten `textures/block/machine/lockers/normal/{colored,overlay}/`
-`{bottom,top,front,back,side}.png` files are reused unchanged; their recorded CC0
-source provenance remains authoritative. Source `MultiTileEntityLocker.getTexture2`
-tests bottom/top before front/back: UP/DOWN facing therefore leaves top/bottom
-fixed and uses side on all four horizontal faces. Only the material-tinted
-colored quads of a GLOWING Locker receive fullbright; the overlay retains
-ordinary lighting and neither block gains world light emission. These are
-implementation and automated verification contracts, not actual-client observation.
-
-Chest/Locker automated acceptance passed actual animated vertex/closed-item UV, tint, ambient/plain overlay and colored-only Locker fullbright tests. Official resource repetition left all49,400 byte hashes unchanged; derived census is10 families/9540 blockstates with0 skipped. This does not change waived actual-client observation or capture markers.

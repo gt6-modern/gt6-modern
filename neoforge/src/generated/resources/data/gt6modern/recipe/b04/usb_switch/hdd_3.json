@@ -1,0 +1,97 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit5"
+      }
+    },
+    "L": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_11001"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "R": {
+      "ingredient": [
+        {
+          "item": "minecraft:music_disc_13"
+        },
+        {
+          "item": "minecraft:music_disc_cat"
+        },
+        {
+          "item": "minecraft:music_disc_blocks"
+        },
+        {
+          "item": "minecraft:music_disc_chirp"
+        },
+        {
+          "item": "minecraft:music_disc_far"
+        },
+        {
+          "item": "minecraft:music_disc_mall"
+        },
+        {
+          "item": "minecraft:music_disc_mellohi"
+        },
+        {
+          "item": "minecraft:music_disc_stal"
+        },
+        {
+          "item": "minecraft:music_disc_strad"
+        },
+        {
+          "item": "minecraft:music_disc_ward"
+        },
+        {
+          "item": "minecraft:music_disc_11"
+        },
+        {
+          "item": "minecraft:music_disc_wait"
+        }
+      ]
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:chromium"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "W": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_32013"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PLT",
+    "dRW",
+    "TCP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_32023"
+  },
+  "source": {
+    "legacyLines": "821",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L821#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

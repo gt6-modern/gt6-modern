@@ -74,7 +74,7 @@ public final class ToolCoinLifecycleGameTests {
         helper.setBlock(support, Blocks.STONE);
         helper.setBlock(support.above(), Blocks.AIR);
         helper.setBlock(support.above(2), Blocks.AIR);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var absolute = helper.absolutePos(support);
         player.setPos(absolute.getX() + 2, absolute.getY() + 1, absolute.getZ() + .5);

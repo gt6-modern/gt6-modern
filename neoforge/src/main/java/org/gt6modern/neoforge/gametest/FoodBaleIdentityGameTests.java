@@ -31,7 +31,7 @@ public final class FoodBaleIdentityGameTests {
         // Replacing the actual block with a stateless block, dropping its variant, or reusing
         // an old axis instead of the clicked face breaks this real BlockItem -> world -> drop path.
         var level = helper.getLevel();
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         for (String path : new String[] {"bale_crop", "bale_grass"}) {
             var item = BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("gt6modern", path));

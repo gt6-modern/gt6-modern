@@ -717,13 +717,30 @@ public final class LegacyFormContentCatalogGenerator {
                 String label = requiredString(candidate, "label");
                 String evidence = requiredString(source, "evidence");
                 String family = standaloneFamily(container);
+                // The registration scanner keeps the first literal of the VN[i] expression.
+                // Restore only the ten Conveyor labels from pinned CS.VN and L51.
+                boolean conveyor = container.equals("MultiItemTechnological") && meta >= 12040 && meta <= 12049;
+                String chineseLabel;
+                if (conveyor) {
+                    String tier = List.of("ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "PUV1")
+                        .get(meta - 12040);
+                    label = "Compact Electric Conveyor (" + tier + ")";
+                    chineseLabel = "紧凑型电动输送带（" + tier + "）";
+                } else if (container.equals("MultiItemTechnological") && meta >= 12020 && meta <= 12029) {
+                    String tier = List.of("ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "PUV1")
+                        .get(meta - 12020);
+                    label = "Compact Electric Pump (" + tier + ")";
+                    chineseLabel = "紧凑型电动泵（" + tier + "）";
+                } else {
+                    chineseLabel = chineseStandaloneName(family, label);
+                }
                 // MultiItemRandomTools:64-74 alloy compounds and421-423 generator
                 // modules are not durable tools; getDefaultStackLimit697-703 returns64.
                 boolean statelessFormingItem = container.equals("MultiItemRandomTools")
                     && (meta >= 0 && meta <= 4 || meta >= 6000 && meta <= 6002);
                 result.add(new StandaloneInfo(
                     requiredString(candidate, "entryKey"), registryPath,
-                    container + ":" + meta, label, chineseStandaloneName(family, label),
+                    container + ":" + meta, label, chineseLabel,
                     family, evidence.contains("TD.Creative.HIDDEN") ? "HIDDEN" : "DEFERRED_RECIPE",
                     statelessFormingItem ? "STATELESS_STANDALONE" : standaloneState(family),
                     statelessFormingItem ? 64 : family.equals("RANDOM_TOOL") ? 1 : 64,

@@ -27,7 +27,7 @@ public final class ToolCoinPlacementGameTests {
         BlockPos support = new BlockPos(3, 1, 3);
         helper.setBlock(support, Blocks.STONE);
         helper.setBlock(support.above(), Blocks.AIR);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
         var absolute = helper.absolutePos(support);
         player.setPos(absolute.getX() + 2, absolute.getY() + 1, absolute.getZ() + .5);

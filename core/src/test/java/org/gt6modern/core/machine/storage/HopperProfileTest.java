@@ -38,6 +38,16 @@ class HopperProfileTest {
     }
 
     @Test
+    void allMaterialSlotsFollowTheIndependentSourceOffsetTable() {
+        int[] slots = {1, 4, 6, 6, 18, 4, 5, 9, 4, 3, 5, 9, 12, 14, 27, 36, 2, 27, 6, 7, 8, 4, 3, 5, 8, 7, 36, 9, 36, 36, 18, 27, 36, 36, 36, 27, 36, 3, 4, 6, 9, 36, 18, 7, 9, 18, 6, 2, 27, 8, 36, 12, 12, 9, 6, 27, 5, 4, 5, 36};
+        for (int offset = 0; offset < slots.length; offset++) for (boolean queue : new boolean[]{false, true}) {
+            String tail = offset == 0 ? (queue ? "8200191" : "8000190") : Integer.toString((queue ? 8200 : 8000) + offset);
+            assertEquals(new HopperProfile(queue, Math.max(queue ? 2 : 1, slots[offset])),
+                HopperProfile.forEntry(entry("gt6modern:machine/storage_item/" + tail)).orElseThrow());
+        }
+    }
+
+    @Test
     void nullEntryIsEmpty() {
         assertTrue(HopperProfile.forEntry(null).isEmpty());
     }

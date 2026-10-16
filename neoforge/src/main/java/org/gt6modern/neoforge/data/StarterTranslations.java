@@ -33,6 +33,8 @@ public final class StarterTranslations {
     public static Map<String, String> catalog(String locale) {
         Map<String, String> translations = new TreeMap<>();
         addBootstrapTranslations(translations, locale);
+        org.gt6modern.neoforge.machine.AdvancedButtonTranslations.add(translations, locale);
+        org.gt6modern.neoforge.machine.UsbSwitchTranslations.add(translations, locale);
         addBuilderWandTranslations(translations, locale);
         addProspectorTranslations(translations, locale);
         addBumbleTranslations(translations, locale);
@@ -55,6 +57,14 @@ public final class StarterTranslations {
             ? "自动化访问：分面" : "Automation access: Sided");
         translations.put("message.gt6modern.drawer.access_anywhere", locale.equals(ZH_CN)
             ? "自动化访问：任意面" : "Automation access: Anywhere");
+        translations.put("tooltip.gt6modern.hopper.slots", locale.equals(ZH_CN) ? "物品槽：%s" : "Item slots: %s");
+        translations.put("tooltip.gt6modern.hopper.batch", locale.equals(ZH_CN) ? "传输数量：%s" : "Transfer amount: %s");
+        translations.put("tooltip.gt6modern.hopper.exact", locale.equals(ZH_CN) ? "精确插入模式" : "Exact insertion mode");
+        translations.put("tooltip.gt6modern.hopper.screwdriver", locale.equals(ZH_CN) ? "螺丝刀：调整传输数量" : "Screwdriver: adjust transfer amount");
+        translations.put("tooltip.gt6modern.hopper.monkey_wrench", locale.equals(ZH_CN) ? "活动扳手：切换精确模式" : "Monkey wrench: toggle exact mode");
+        translations.put("tooltip.gt6modern.hopper.magnifier", locale.equals(ZH_CN) ? "放大镜：查看设置" : "Magnifying glass: inspect settings");
+        translations.put("tooltip.gt6modern.hopper.soft_hammer", locale.equals(ZH_CN) ? "软锤：重置设置" : "Soft hammer: reset settings");
+        translations.put("tooltip.gt6modern.hopper.wrench", locale.equals(ZH_CN) ? "扳手：旋转或采收；采收时收集外壳" : "Wrench: rotate or harvest; collect the harvested shell");
         translations.put("message.gt6modern.hopper.queue_limit", locale.equals(ZH_CN)
             ? "最大堆叠数：%1$s" : "Max stack size: %1$s");
         translations.put("message.gt6modern.hopper.one_stack", locale.equals(ZH_CN)
@@ -94,6 +104,105 @@ public final class StarterTranslations {
             ? "条件为真时输出" : "Emits when condition is true");
         translations.put("message.gt6modern.cover.running_detector.when_false", locale.equals(ZH_CN)
             ? "条件为假时输出" : "Emits when condition is false");
+        translations.put("message.gt6modern.cover.retriever.sample", locale.equals(ZH_CN)
+            ? "过滤样本：%1$s" : "Filter sample: %1$s");
+        translations.put("message.gt6modern.cover.retriever.empty", locale.equals(ZH_CN)
+            ? "过滤样本为空：接受所有物品" : "Filter is empty: accepts all items");
+        translations.put("message.gt6modern.cover.retriever.invalid", locale.equals(ZH_CN)
+            ? "保存的样本无法读取；搬运已停止。用软锤清除样本。" : "Saved sample is unreadable; transfer stopped. Clear it with a soft hammer.");
+        translations.put("message.gt6modern.cover.retriever.normal", locale.equals(ZH_CN)
+            ? "正常过滤" : "Normal filter");
+        translations.put("message.gt6modern.cover.retriever.inverted", locale.equals(ZH_CN)
+            ? "反向过滤" : "Inverted filter");
+        translations.put("tooltip.gt6modern.cover.retriever.no_nbt", locale.equals(ZH_CN)
+            ? "不匹配附加 NBT 数据" : "Not NBT sensitive");
+        translations.put("tooltip.gt6modern.cover.retriever.screwdriver", locale.equals(ZH_CN)
+            ? "螺丝刀：切换正常/反向过滤" : "Screwdriver: toggle normal/inverted filtering");
+        translations.put("tooltip.gt6modern.cover.retriever.soft_hammer", locale.equals(ZH_CN)
+            ? "软锤：清除过滤样本" : "Soft hammer: clear the filter sample");
+        translations.put("tooltip.gt6modern.cover.conveyor.interval", locale.equals(ZH_CN)
+            ? "每 %1$s 游戏刻最多搬运一组物品" : "Transfers up to one stack every %1$s ticks");
+        translations.put("tooltip.gt6modern.cover.conveyor.screwdriver", locale.equals(ZH_CN)
+            ? "螺丝刀：切换搬运方向" : "Screwdriver: reverse transfer direction");
+        translations.put("tooltip.gt6modern.cover.conveyor.controller", locale.equals(ZH_CN)
+            ? "覆板控制器：停止或恢复搬运" : "Cover controller: stop or resume transfer");
+        translations.put("tooltip.gt6modern.cover.conveyor.pipe_import", locale.equals(ZH_CN)
+            ? "物品管道上的输送带始终向管道内输入" : "Conveyors on item pipes always import into the pipe");
+        translations.put("message.gt6modern.cover.conveyor.outward", locale.equals(ZH_CN)
+            ? "输送带：向外输出" : "Conveyor: exporting");
+        translations.put("message.gt6modern.cover.conveyor.inward", locale.equals(ZH_CN)
+            ? "输送带：向内输入" : "Conveyor: importing");
+        translations.put("message.gt6modern.cover.conveyor.unsupported_host", locale.equals(ZH_CN)
+            ? "当前宿主暂不支持输送带覆板" : "This host does not currently support Conveyor Covers");
+        translations.put("tooltip.gt6modern.cover.vent.collection", locale.equals(ZH_CN)
+            ? "每个工作周期最多收集 %s mB 环境气体" : "Collects up to %s mB of ambient gas per cycle");
+        translations.put("tooltip.gt6modern.cover.vent.native_dimensions", locale.equals(ZH_CN)
+            ? "当前支持主世界、下界和末地；需要已加载且无碰撞、无液体的相邻空间"
+            : "Supports the Overworld, Nether and End; needs loaded, non-colliding, non-liquid adjacent space");
+        translations.put("tooltip.gt6modern.cover.vent.controller", locale.equals(ZH_CN)
+            ? "覆板控制器可暂停收集；使用撬棍拆除" : "Cover controllers can stop collection; remove with a crowbar");
+        translations.put("message.gt6modern.cover.vent.unsupported_host", locale.equals(ZH_CN)
+            ? "当前仅支持流体管道和普通单方块加工机器" : "Currently supports fluid pipes and ordinary single-block processing machines only");
+        translations.put("tooltip.gt6modern.cover.drain.collection", locale.equals(ZH_CN)
+            ? "收集雨水、原版水和熔岩源，以及受支持的地表水；受方向和环境条件限制"
+            : "Collects rain, vanilla water and lava sources, and supported surface waters; direction and environment rules apply");
+        translations.put("tooltip.gt6modern.cover.drain.source_environment", locale.equals(ZH_CN)
+            ? "本阶段仅在没有额外模组时移除原版水/熔岩源；否则保留源方块"
+            : "This stage removes vanilla water/lava sources only with no extra mods; otherwise the source stays intact");
+        translations.put("tooltip.gt6modern.cover.drain.source_neighborhood", locale.equals(ZH_CN)
+            ? "源移除仅支持已加载白名单邻域；未知方块、额外管道或变块流体交互将拒收；上方单浮萍还要求整个事件范围已加载且没有注册监听器"
+            : "Source removal requires loaded, allowlisted surroundings; unknown blocks, other pipes or block-changing fluid interactions refuse collection. One lily above also requires its whole event area loaded with no registered listeners");
+        translations.put("tooltip.gt6modern.cover.drain.entities", locale.equals(ZH_CN)
+            ? "顶部覆板可收集原版鱿鱼、史莱姆和岩浆怪的流体"
+            : "Top-mounted covers collect fluids from vanilla squid, slimes and magma cubes");
+        translations.put("tooltip.gt6modern.cover.drain.hosts", locale.equals(ZH_CN)
+            ? "当前仅支持青铜流体管道和目录流体管道"
+            : "Currently supports Bronze and catalog fluid pipes only");
+        translations.put("tooltip.gt6modern.cover.drain.controller", locale.equals(ZH_CN)
+            ? "覆板控制器可暂停收集；使用撬棍拆除"
+            : "Cover controllers can stop collection; remove with a crowbar");
+        translations.put("message.gt6modern.cover.drain.unsupported_host", locale.equals(ZH_CN)
+            ? "当前仅支持青铜流体管道和目录流体管道"
+            : "Currently supports Bronze and catalog fluid pipes only");
+        translations.put("tooltip.gt6modern.cover.pressure_valve.full_only", locale.equals(ZH_CN)
+            ? "仅在单储罐流体管道装满时释放流体" : "Releases fluid only when the single-tank fluid pipe is full");
+        translations.put("tooltip.gt6modern.cover.pressure_valve.tank_priority", locale.equals(ZH_CN)
+            ? "优先向前方储罐输出；储罐拒收时不会改为排气，液体必须有储罐接收"
+            : "The tank in front takes priority; refusal never falls back to exhaust. Liquids require a tank");
+        translations.put("tooltip.gt6modern.cover.pressure_valve.gas_exhaust", locale.equals(ZH_CN)
+            ? "仅当前方已加载、无储罐且无碰撞阻挡时排出气体；高温或低温排气可能伤害附近生物"
+            : "Exhausts gas only into loaded space without a tank or collision; hot or cold exhaust may harm nearby living entities");
+        translations.put("tooltip.gt6modern.cover.pressure_valve.controller", locale.equals(ZH_CN)
+            ? "覆板控制器可暂停释放；使用撬棍拆除" : "Cover controllers can stop release; remove with a crowbar");
+        translations.put("message.gt6modern.cover.pressure_valve.unsupported_host", locale.equals(ZH_CN)
+            ? "需要单储罐流体管道，且安装面不能紧邻另一条流体管道"
+            : "Requires a single-tank fluid pipe with no adjacent fluid pipe on the attachment side");
+        translations.put("tooltip.gt6modern.cover.pump.throughput", locale.equals(ZH_CN)
+            ? "每 20 游戏刻最多搬运 %1$s 升流体" : "Transfers up to %1$s L of fluid every 20 ticks");
+        translations.put("tooltip.gt6modern.cover.pump.no_world_fluid", locale.equals(ZH_CN)
+            ? "只搬运容器中的流体；不会抽取世界流体" : "Transfers stored fluid only; does not pump world fluids");
+        translations.put("tooltip.gt6modern.cover.pump.screwdriver", locale.equals(ZH_CN)
+            ? "螺丝刀：切换搬运方向" : "Screwdriver: reverse transfer direction");
+        translations.put("tooltip.gt6modern.cover.pump.controller", locale.equals(ZH_CN)
+            ? "覆板控制器：停止或恢复搬运" : "Cover controller: stop or resume transfer");
+        translations.put("tooltip.gt6modern.cover.pump.pipe_import", locale.equals(ZH_CN)
+            ? "流体管道上的泵始终向管道内输入" : "Pumps on fluid pipes always import into the pipe");
+        translations.put("message.gt6modern.cover.pump.outward", locale.equals(ZH_CN)
+            ? "泵：向外输出" : "Pump: exporting");
+        translations.put("message.gt6modern.cover.pump.inward", locale.equals(ZH_CN)
+            ? "泵：向内输入" : "Pump: importing");
+        translations.put("message.gt6modern.cover.pump.unsupported_host", locale.equals(ZH_CN)
+            ? "当前宿主暂不支持泵覆板" : "This host does not currently support Pump Covers");
+        translations.put("message.gt6modern.cover.robot_arm.unsupported_host", locale.equals(ZH_CN)
+            ? "当前宿主暂不支持机械臂覆板" : "This host does not currently support Robot Arm Covers");
+        translations.put("message.gt6modern.cover.robot_arm.outward", locale.equals(ZH_CN)
+            ? "机械臂：向外输出" : "Robot Arm: exporting");
+        translations.put("message.gt6modern.cover.robot_arm.inward", locale.equals(ZH_CN)
+            ? "机械臂：向内输入" : "Robot Arm: importing");
+        translations.put("message.gt6modern.cover.robot_arm.source_slot", locale.equals(ZH_CN)
+            ? "从槽位 %1$s 取出" : "Takes from slot: %1$s");
+        translations.put("message.gt6modern.cover.robot_arm.target_slot", locale.equals(ZH_CN)
+            ? "放入槽位 %1$s" : "Puts into slot: %1$s");
         FoodCannedNameTranslations.addTo(translations, locale);
         translations.put("block.gt6modern.basalt_bricks", locale.equals(ZH_CN) ? "玄武岩砖" : "Basalt Bricks");
         // P12-G08 S3 (GAP-8): the loot bag use-behavior tooltip (legacy
@@ -218,6 +327,7 @@ public final class StarterTranslations {
     private static void addMassStorageToolTranslations(Map<String, String> translations, String locale) {
         if (locale.equals(EN_US)) {
             translations.put("tooltip.gt6modern.mass_storage.capacity", "Can store items of one type. Capacity: %1$s");
+            translations.put("tooltip.gt6modern.plastic_box.reset", "Crafting this box alone resets it to the next size and destroys all contents, filters, names and paid covers.");
             translations.put("tooltip.gt6modern.duct_tape.description", "Can fix anything!*");
             translations.put("tooltip.gt6modern.duct_tape.remaining", "Remaining Uses: %1$s");
             translations.put("tooltip.gt6modern.duct_tape.unstackable_use", "Not usable when stacked!");
@@ -233,6 +343,7 @@ public final class StarterTranslations {
             translations.put("message.gt6modern.mass_storage.sealed", "Will keep content when harvested");
         } else if (locale.equals(ZH_CN)) {
             translations.put("tooltip.gt6modern.mass_storage.capacity", "可存储一种物品，容量：%1$s");
+            translations.put("tooltip.gt6modern.plastic_box.reset", "将此箱单独放入合成栏会重置为下一容量，并清空所有内容、过滤器、名称和已安装覆板。");
             translations.put("tooltip.gt6modern.duct_tape.description", "能修好一切！*");
             translations.put("tooltip.gt6modern.duct_tape.remaining", "剩余用量：%1$s");
             translations.put("tooltip.gt6modern.duct_tape.unstackable_use", "堆叠时不可使用！");
@@ -1211,17 +1322,12 @@ public final class StarterTranslations {
     /**
      * Machine ids whose pinned definition parametrizes {@code aMat} through an
      * unresolved caller loop ({@code metalset(...)} products outside the migrated
-     * Chest/Locker/Safe/furniture families and the hopper/scaffold loops). The generated catalog row
+     * Chest/Locker/Safe/furniture families and the scaffold loops). The generated catalog row
      * carries no material identity, so a per-variant name is unreplayable and
      * the entry keeps the family + legacy-id placeholder from getName().
      */
     private static final java.util.Set<String> UNTRACKED_MATERIAL_MACHINE_IDS = java.util.Set.of(
-        "machine/storage_item/500178",
-        "machine/storage_item/4000185",
-        "machine/storage_item/6000186",
         "machine/storage_item/7500184",
-        "machine/storage_item/8000190",
-        "machine/storage_item/8200191",
         "machine/placeable/8400192",
         "machine/tool_machine/5000181",
         "machine/tool_machine/5500182"
@@ -1382,6 +1488,30 @@ public final class StarterTranslations {
     }
 
     static String replayParameterizedMachineName(MachineCatalogEntry entry, boolean chinese) {
+        var nativeWood = org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry);
+        if (nativeWood.isPresent()) {
+            var wood = nativeWood.orElseThrow();
+            String name = switch (wood) {
+                case RUBBERWOOD -> chinese ? "橡胶木" : "Rubberwood";
+                case MAPLE -> chinese ? "枫木" : "Maple";
+                case WILLOW -> chinese ? "柳木" : "Willow";
+                case BLUE_MAHOE -> chinese ? "蓝槿木" : "Blue Mahoe";
+                case HAZEL -> chinese ? "榛木" : "Hazel";
+                case CINNAMON -> chinese ? "桂皮木" : "Cinnamon";
+                case COCONUT -> chinese ? "椰木" : "Coconut";
+                case RAINBOWOOD -> chinese ? "虹木" : "Rainbowood";
+                case COMPRESSED_WOOD -> chinese ? "压缩木" : "Compressed Wood";
+                case WOOD -> chinese ? "木制" : "Wood";
+                case TREATED -> chinese ? "处理木" : "Treated";
+                case CRATE -> chinese ? "板条箱木" : "Crate-Wood";
+                case DEAD -> chinese ? "枯木" : "Dead";
+                case ROTTEN -> chinese ? "腐朽木" : "Rotten";
+                case MOSSY -> chinese ? "生苔木" : "Mossy";
+                case FROZEN -> chinese ? "冻结木" : "Frozen";
+                case BLUE_SPRUCE -> chinese ? "蓝云杉木" : "Blue Spruce";
+            };
+            return name + (wood.bookshelf(entry) ? (chinese ? "书架" : " Bookshelf") : (chinese ? "瓶架" : " Bottle Crate"));
+        }
         var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
         if (bookshelf.isPresent()) {
             return switch (bookshelf.get()) {
@@ -1625,6 +1755,9 @@ public final class StarterTranslations {
      */
     private static final Map<String, String> ZH_CN_MACHINE_NAME_PIECES = Map.ofEntries(
         Map.entry(" Chest", "箱子"),
+        Map.entry(" Hopper", "漏斗"),
+        Map.entry(" Queue Hopper", "队列漏斗"),
+        Map.entry(" reinforced wooden Chest", "强化木箱"),
         Map.entry("Locker (", "装备柜（"),
         Map.entry("Bookshelf (", "书架（"),
         Map.entry("Bottlecrate (", "瓶架（"),
@@ -1714,6 +1847,8 @@ public final class StarterTranslations {
         Map.entry("Lightning Processor (", "闪电处理器（"),
         Map.entry("Lithium-Cobalt Battery (", "锂钴电池（"),
         Map.entry("Lithium-Manganese Battery (", "锂锰电池（"),
+        Map.entry("Compartment Drawer (", "分区抽屉（"),
+        Map.entry("Mass Storage (", "海量存储（"),
         Map.entry("Logistics Mass Storage (", "物流海量存储（"),
         Map.entry("Long Distance Transformer Endpoint (", "远距离变压器端点（"),
         Map.entry("Loom (", "织机（"),

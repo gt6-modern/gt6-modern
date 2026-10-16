@@ -1,0 +1,13 @@
+# Pinned legacy 3703e40308c8c030763fd6297dea8b210d2a77b1; literal transcription, not exported from profile.
+# MultiItemTechnological L48-50; CS.VN L154; CoverPump L52-74; TileEntityBase06Covers L139-152.
+# tier	meta	tier_name	cover_id	item_id	throughput	period	phase	ordinary_outward	pipe_outward	screwdriver_work	crowbar_work
+0	12020	ULV	gt6modern:cover_pump_12020	gt6modern:standalone_multi_item_technological_12020	250	20	5	true	false	1000	10000
+1	12021	LV	gt6modern:cover_pump_12021	gt6modern:standalone_multi_item_technological_12021	1000	20	5	true	false	1000	10000
+2	12022	MV	gt6modern:cover_pump_12022	gt6modern:standalone_multi_item_technological_12022	4000	20	5	true	false	1000	10000
+3	12023	HV	gt6modern:cover_pump_12023	gt6modern:standalone_multi_item_technological_12023	16000	20	5	true	false	1000	10000
+4	12024	EV	gt6modern:cover_pump_12024	gt6modern:standalone_multi_item_technological_12024	64000	20	5	true	false	1000	10000
+5	12025	IV	gt6modern:cover_pump_12025	gt6modern:standalone_multi_item_technological_12025	256000	20	5	true	false	1000	10000
+6	12026	LuV	gt6modern:cover_pump_12026	gt6modern:standalone_multi_item_technological_12026	1024000	20	5	true	false	1000	10000
+7	12027	ZPM	gt6modern:cover_pump_12027	gt6modern:standalone_multi_item_technological_12027	4096000	20	5	true	false	1000	10000
+8	12028	UV	gt6modern:cover_pump_12028	gt6modern:standalone_multi_item_technological_12028	16384000	20	5	true	false	1000	10000
+9	12029	PUV1	gt6modern:cover_pump_12029	gt6modern:standalone_multi_item_technological_12029	65536000	20	5	true	false	1000	10000

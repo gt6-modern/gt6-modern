@@ -33,7 +33,7 @@ public final class ToolCoinageInputGameTests {
         BlockPos relative = new BlockPos(3, 1, 3);
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/32701")));
         BlockPos pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY() + .5, pos.getZ() + .5);
         ItemStack plates = MaterialFormStacks.create(MaterialId.gt6Modern("iron"), "plate_tiny", 2);

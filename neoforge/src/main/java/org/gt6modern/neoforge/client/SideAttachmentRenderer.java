@@ -14,6 +14,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.AABB;
+import org.gt6modern.neoforge.transport.TransportAttachmentGeometry;
 import org.gt6modern.core.Gt6ModernCore;
 import org.gt6modern.core.attachment.AttachmentVisual;
 import org.gt6modern.neoforge.client.SelectorCoverTexture;
@@ -57,10 +59,152 @@ public final class SideAttachmentRenderer<T extends BlockEntity>
             if (visual == null) {
                 continue;
             }
+            var valve = PressureValveCoverTexture.plan(visual);
+            if (valve != null) {
+                renderPressureValve(poseStack, buffers, direction, valve, packedLight, packedOverlay);
+                continue; // Non-full, non-opaque valve never receives the generic full-face BASE.
+            }
             poseStack.pushPose();
             transformPanel(poseStack, direction);
             renderLayer(poseStack, buffers, BASE, 0, packedLight, packedOverlay);
-            renderSurface(visual, poseStack, buffers, packedLight, packedOverlay);
+            var conveyor = ConveyorCoverTexture.plan(visual);
+            String crafting = CraftingCoverTexture.surface(visual);
+            if (crafting != null) {
+                renderLayer(poseStack, buffers, texture(crafting), 1, packedLight, packedOverlay);
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, BASE, 0, packedLight, packedOverlay);
+                poseStack.popPose();
+                renderVentEdges(poseStack, buffers, BASE, packedLight, packedOverlay);
+            } else if (conveyor != null) {
+                renderLayer(poseStack, buffers, texture(conveyor.front()), 1, packedLight, packedOverlay);
+                // Thin attachment back, facing the block/pipe, has the reverse source arrow.
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, BASE, 0, packedLight, packedOverlay);
+                renderLayer(poseStack, buffers, texture(conveyor.back()), 1, packedLight, packedOverlay);
+                poseStack.popPose();
+            } else if (RetrieverCoverTexture.plan(visual) != null) {
+                var retriever = RetrieverCoverTexture.plan(visual);
+                renderLayer(poseStack, buffers, texture(retriever.front()), 1, packedLight, packedOverlay);
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, BASE, 0, packedLight, packedOverlay);
+                renderLayer(poseStack, buffers, texture(retriever.back()), 1, packedLight, packedOverlay);
+                poseStack.popPose();
+            } else if (RobotArmCoverTexture.plan(visual) != null) {
+                var robotArm = RobotArmCoverTexture.plan(visual);
+                renderLayer(poseStack, buffers, texture(robotArm.front()), 1, packedLight, packedOverlay);
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, BASE, 0, packedLight, packedOverlay);
+                renderLayer(poseStack, buffers, texture(robotArm.back()), 1, packedLight, packedOverlay);
+                poseStack.popPose();
+            } else if (VentCoverTexture.plan(visual) != null) {
+                var vent = VentCoverTexture.plan(visual);
+                renderLayer(poseStack, buffers, texture(vent.front()), 1, packedLight, packedOverlay);
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, texture(vent.back()), 0, packedLight, packedOverlay);
+                poseStack.popPose();
+                renderVentEdges(poseStack, buffers, texture(vent.sides()), packedLight, packedOverlay);
+            } else if (DrainCoverTexture.plan(visual) != null) {
+                var drain = DrainCoverTexture.plan(visual);
+                renderLayer(poseStack, buffers, texture(drain.front()), 1, packedLight, packedOverlay);
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, texture(drain.back()), 0, packedLight, packedOverlay);
+                poseStack.popPose();
+                renderVentEdges(poseStack, buffers, texture(drain.sides()), packedLight, packedOverlay);
+            } else if (PumpCoverTexture.plan(visual) != null) {
+                var pump = PumpCoverTexture.plan(visual);
+                renderLayer(poseStack, buffers, texture(pump.front()), 1, packedLight, packedOverlay);
+                poseStack.pushPose();
+                poseStack.translate(0, 0, -0.01F);
+                poseStack.mulPose(Axis.YP.rotationDegrees(180));
+                renderLayer(poseStack, buffers, BASE, 0, packedLight, packedOverlay);
+                renderLayer(poseStack, buffers, texture(pump.back()), 1, packedLight, packedOverlay);
+                poseStack.popPose();
+            } else {
+                renderSurface(visual, poseStack, buffers, packedLight, packedOverlay);
+            }
+            poseStack.popPose();
+        }
+    }
+
+    /** Source BOXES_VALVES: outer front plus four holder faces, with both holder axial faces hidden. */
+    private static void renderPressureValve(PoseStack poses, MultiBufferSource buffers,
+            Direction direction, PressureValveCoverTexture.Plan valve, int light, int overlay) {
+        AABB bounds = TransportAttachmentGeometry.valve(direction).bounds();
+        renderValveFace(poses, buffers, bounds, direction, texture(valve.front()), light, overlay);
+        for (Direction face : Direction.values()) {
+            if (face.getAxis() != direction.getAxis()) {
+                renderValveFace(poses, buffers, bounds, face, texture(valve.side()), light, overlay);
+            }
+        }
+    }
+
+    private static void renderValveFace(PoseStack poses, MultiBufferSource buffers, AABB bounds,
+            Direction face, ResourceLocation texture, int light, int overlay) {
+        double x = (bounds.minX + bounds.maxX) / 2;
+        double y = (bounds.minY + bounds.maxY) / 2;
+        double z = (bounds.minZ + bounds.maxZ) / 2;
+        float width = (float) (face.getAxis() == Direction.Axis.X ? bounds.getZsize() : bounds.getXsize());
+        float height = (float) (face.getAxis() == Direction.Axis.Y ? bounds.getZsize() : bounds.getYsize());
+        float uCenter = (float) switch (face) {
+            case NORTH -> 1 - x;
+            case EAST -> 1 - z;
+            case WEST -> z;
+            default -> x;
+        };
+        float vCenter = (float) switch (face) {
+            case UP -> z;
+            case DOWN -> 1 - z;
+            default -> 1 - y;
+        };
+        poses.pushPose();
+        poses.translate(x + face.getStepX() * bounds.getXsize() / 2,
+            y + face.getStepY() * bounds.getYsize() / 2,
+            z + face.getStepZ() * bounds.getZsize() / 2);
+        switch (face) {
+            case DOWN -> poses.mulPose(Axis.XP.rotationDegrees(90));
+            case UP -> poses.mulPose(Axis.XP.rotationDegrees(-90));
+            case NORTH -> poses.mulPose(Axis.YP.rotationDegrees(180));
+            case SOUTH -> { }
+            case WEST -> poses.mulPose(Axis.YP.rotationDegrees(-90));
+            case EAST -> poses.mulPose(Axis.YP.rotationDegrees(90));
+        }
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
+        float du = sprite.getU1() - sprite.getU0(), dv = sprite.getV1() - sprite.getV0();
+        float u0 = sprite.getU0() + (uCenter - width / 2) * du;
+        float u1 = sprite.getU0() + (uCenter + width / 2) * du;
+        float v0 = sprite.getV0() + (vCenter - height / 2) * dv;
+        float v1 = sprite.getV0() + (vCenter + height / 2) * dv;
+        VertexConsumer vertices = buffers.getBuffer(Sheets.cutoutBlockSheet());
+        var pose = poses.last();
+        addVertex(pose, vertices, -width / 2, -height / 2, u0, v1, light, overlay);
+        addVertex(pose, vertices, width / 2, -height / 2, u1, v1, light, overlay);
+        addVertex(pose, vertices, width / 2, height / 2, u1, v0, light, overlay);
+        addVertex(pose, vertices, -width / 2, height / 2, u0, v0, light, overlay);
+        poses.popPose();
+    }
+
+    /** The opaque panel hides the connector front without changing transport connectivity. */
+    private static void renderVentEdges(PoseStack poseStack, MultiBufferSource buffers,
+            ResourceLocation sides, int packedLight, int packedOverlay) {
+        for (int edge = 0; edge < 4; edge++) {
+            poseStack.pushPose();
+            poseStack.mulPose(Axis.ZP.rotationDegrees(90 * edge));
+            poseStack.translate(0, 0.5F, -0.005F);
+            poseStack.mulPose(Axis.XP.rotationDegrees(-90));
+            poseStack.scale(1, 0.01F, 1);
+            renderLayer(poseStack, buffers, sides, 0, packedLight, packedOverlay);
             poseStack.popPose();
         }
     }

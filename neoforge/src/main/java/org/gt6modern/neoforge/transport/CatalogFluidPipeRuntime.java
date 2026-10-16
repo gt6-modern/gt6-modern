@@ -41,6 +41,7 @@ final class CatalogFluidPipeRuntime {
     private final SideAttachmentComponent attachments;
     private final Runnable changed;
     private final BooleanSupplier unavailable;
+    private final PressureValveTankSource.DisconnectState valveDisconnect = new PressureValveTankSource.DisconnectState();
 
     /** Ephemeral per-tick thermal observation; never persisted. */
     private final CatalogFluidPipeThermalState thermalState = new CatalogFluidPipeThermalState();
@@ -110,6 +111,16 @@ final class CatalogFluidPipeRuntime {
         return definition;
     }
 
+    boolean hasUnreadablePressureValveState() { return !valveDisconnect.readable(); }
+    boolean pressureValveDisconnected(Direction side) { return valveDisconnect.disconnected(side); }
+    boolean setPressureValveDisconnected(Direction side, boolean disconnected) { return valveDisconnect.set(side, disconnected); }
+    org.gt6modern.neoforge.attachment.PressureValveOwnedSource pressureValveSource(BooleanSupplier current) {
+        if (tanks.length != 1 || !isAvailable() || !current.getAsBoolean()) return null;
+        ComponentFluidPipeTank original = tanks[0];
+        return new PressureValveTankSource(original, () -> tanks.length == 1 && tanks[0] == original
+            && isAvailable() && current.getAsBoolean());
+    }
+
     long storedAmount(int channel) {
         return tanks[channel].storedAmount();
     }
@@ -123,6 +134,93 @@ final class CatalogFluidPipeRuntime {
             return unsidedHandler;
         }
         return sideHandlers[side.get3DDataValue()];
+    }
+
+    /** A Drain credit is pinned to one original channel; ANY is a separate attempt. */
+    org.gt6modern.neoforge.attachment.DrainCoverHosts.OwnedCredit drainTarget(Direction inputSide,
+            BooleanSupplier currentOwner, Runnable committed) {
+        if (!isAvailable() || !currentOwner.getAsBoolean()) return null;
+        ComponentFluidPipeTank[] original = tanks;
+        return new org.gt6modern.neoforge.attachment.DrainCoverHosts.OwnedCredit() {
+            private ComponentFluidPipeTank.CreditSession credit;
+            private int channel = -1;
+            private int accepted;
+            private boolean open = true;
+            private boolean live() { return open && tanks == original && isAvailable() && currentOwner.getAsBoolean()
+                && (inputSide == null || !valveDisconnect.disconnected(inputSide)); }
+            @Override public int fill(FluidStack stack, boolean requireFull) {
+                if (!live() || credit != null || !sideAllowsFill(inputSide, stack)) return 0;
+                channel = fillableChannel(stack);
+                if (channel < 0) return 0;
+                credit = original[channel].openCredit(this::live);
+                accepted = credit.fill(stack, requireFull);
+                return accepted;
+            }
+            @Override public boolean commit() {
+                if (!live() || credit == null || accepted <= 0 || !credit.commit()) return false;
+                if (inputSide != null) receivedFrom[channel] |= 1 << inputSide.get3DDataValue();
+                open = false;
+                committed.run();
+                return true;
+            }
+            @Override public void close() {
+                if (credit != null) credit.close();
+                // receivedFrom is written only by commit; aborted credits leave its exact prior mask.
+                open = false;
+            }
+        };
+    }
+
+    /** Pump-owned channel rollback, reusing the tank's existing exclusive transfer session. */
+    org.gt6modern.neoforge.machine.FluidTapTransactionalSource pumpSource(Direction side,
+            BooleanSupplier currentOwner) {
+        if (side == null || !isAvailable() || !currentOwner.getAsBoolean()) return null;
+        ComponentFluidPipeTank[] ownedTanks = tanks;
+        IFluidHandler sided = fluidHandler(side);
+        return new org.gt6modern.neoforge.machine.FluidTapTransactionalSource() {
+            private ComponentFluidPipeTank.TransferSession debit;
+            private FluidStack outstanding = FluidStack.EMPTY;
+            private boolean open = true;
+            private boolean live() { return open && tanks == ownedTanks && isAvailable() && currentOwner.getAsBoolean(); }
+            private void check() { if (!live()) throw new IllegalStateException("Inactive Pump pipe session"); }
+            @Override public int getTanks() { check(); return sided.getTanks(); }
+            @Override public FluidStack getFluidInTank(int tank) { check(); return sided.getFluidInTank(tank); }
+            @Override public int getTankCapacity(int tank) { check(); return sided.getTankCapacity(tank); }
+            @Override public boolean isFluidValid(int tank, FluidStack stack) { check(); return false; }
+            @Override public int fill(FluidStack stack, FluidAction action) { check(); return 0; }
+            @Override public FluidStack drain(int amount, FluidAction action) {
+                check();
+                if (action.execute()) throw new IllegalStateException("Pump pipe requires typed execution");
+                return sided.drain(amount, action);
+            }
+            @Override public FluidStack drain(FluidStack stack, FluidAction action) {
+                check();
+                if (action.simulate()) return sided.drain(stack, action);
+                if (debit != null) { debit.close(); debit = null; }
+                outstanding = FluidStack.EMPTY;
+                for (ComponentFluidPipeTank tank : ownedTanks) {
+                    FluidStack present = tank.getFluidInTank(0);
+                    if (present.isEmpty() || !FluidStack.isSameFluidSameComponents(present, stack)
+                            || !sideAllowsDrain(side, present)) continue;
+                    debit = tank.openTransfer(this::live);
+                    FluidStack result = debit.drain(stack, action);
+                    outstanding = result.copy();
+                    return result;
+                }
+                return FluidStack.EMPTY;
+            }
+            @Override public void restoreExactly(FluidStack stack) {
+                check();
+                if (debit == null) throw new IllegalStateException("Pump pipe has no original-channel debit");
+                if (stack.isEmpty() || stack.getAmount() > outstanding.getAmount()
+                        || !FluidStack.isSameFluidSameComponents(stack, outstanding)) {
+                    throw new IllegalArgumentException("Pump rollback exceeds its original-channel debit");
+                }
+                debit.restoreExactly(stack); // direct original channel; never marks receivedFrom as new input
+                outstanding.shrink(stack.getAmount());
+            }
+            @Override public void close() { if (debit != null) debit.close(); debit = null; open = false; }
+        };
     }
 
     /**
@@ -217,7 +315,7 @@ final class CatalogFluidPipeRuntime {
             return true;
         }
         var face = AttachmentDirections.attachmentSide(side);
-        return attachments.accessPolicy(face).allowsConnection()
+        return !valveDisconnect.disconnected(side) && attachments.accessPolicy(face).allowsConnection()
                 && attachments.allowsFluidFill(face, stack);
     }
 
@@ -226,12 +324,12 @@ final class CatalogFluidPipeRuntime {
             return true;
         }
         var face = AttachmentDirections.attachmentSide(side);
-        return attachments.accessPolicy(face).allowsConnection()
+        return !valveDisconnect.disconnected(side) && attachments.accessPolicy(face).allowsConnection()
                 && attachments.allowsFluidDrain(face, stack);
     }
 
     private boolean isAvailable() {
-        return !unavailable.getAsBoolean();
+        return valveDisconnect.readable() && !unavailable.getAsBoolean();
     }
 
     // ------------------------------------------------------------------
@@ -253,6 +351,7 @@ final class CatalogFluidPipeRuntime {
             channels.add(entry);
         }
         tag.put("channels", channels);
+        if (tanks.length == 1) valveDisconnect.save(tag);
         return tag;
     }
 
@@ -324,8 +423,11 @@ final class CatalogFluidPipeRuntime {
             loadedMasks[i] = mask;
         }
 
+        // Existing owned debit/credit sessions must finish before replacing their channels.
+        for (ComponentFluidPipeTank original : tanks) PressureValveTankSource.requireRecoveryIdle(original);
         // Commit atomically.
         this.tanks = loadedTanks;
+        if (tanks.length == 1) valveDisconnect.loadComplete(tag);
         System.arraycopy(loadedMasks, 0, this.receivedFrom, 0, loadedMasks.length);
         this.lastFlowGameTime = loadedLastFlow;
         this.transferredAmount = loadedTransferred;

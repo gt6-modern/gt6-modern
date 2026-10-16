@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "elements": [],
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "particle": "gt6modern:block/machine/chests/wood_colored"
   }
 }

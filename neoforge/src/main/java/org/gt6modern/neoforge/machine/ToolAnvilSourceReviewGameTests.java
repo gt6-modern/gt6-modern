@@ -106,7 +106,7 @@ public final class ToolAnvilSourceReviewGameTests {
     }
 
     private static ServerPlayer survivalPlayer(GameTestHelper helper, BlockPos pos) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         return player;

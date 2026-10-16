@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 
 class MachineCatalogTest {
     @Test
-    void loadsAll1754CatalogEntries() {
+    void loadsAll2082CatalogEntries() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
-        assertEquals(1_754, catalog.size());
+        assertEquals(2_082, catalog.size());
     }
 
     @Test
@@ -22,7 +22,7 @@ class MachineCatalogTest {
         assertFalse(catalog.ofFamily(MachineFamily.NUCLEAR_REACTOR).isEmpty());
         assertFalse(catalog.ofFamily(MachineFamily.SENSOR).isEmpty());
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
-        assertEquals(408, catalog.ofFamily(MachineFamily.STORAGE_ITEM).size());
+        assertEquals(736, catalog.ofFamily(MachineFamily.STORAGE_ITEM).size());
     }
 
     @Test

@@ -71,33 +71,37 @@ class MaterialChestLockerVariantTest {
             "59|MT.Pd|palladium|15.0|15.0|false|false",
     };
 
-    @Test void complete120IdentitiesKeepOriginalStrengthMaterialFlagsAndOldStacks() {
-        var all = MaterialChestLockerVariant.all(); assertEquals(120, all.size());
-        assertEquals(60, all.stream().filter(MaterialChestLockerVariant::chest).count());
+    @Test void complete180IdentitiesKeepOriginalStrengthMaterialFlagsAndOldStacks() {
+        var all = MaterialChestLockerVariant.all(); assertEquals(180, all.size());
+        assertEquals(120, all.stream().filter(MaterialChestLockerVariant::chest).count());
+        assertEquals(60, all.stream().filter(MaterialChestLockerVariant::metalChest).count());
+        assertEquals(60, all.stream().filter(MaterialChestLockerVariant::woodChest).count());
+        assertEquals(60, all.stream().filter(MaterialChestLockerVariant::locker).count());
         Set<String> seen = new HashSet<>();
         for (String row : EXPECTED) {
             String[] f = row.split("\\|"); int offset = Integer.parseInt(f[0]);
-            for (int base : new int[]{0, 7300}) {
+            for (int base : new int[]{0, 500, 7300}) {
                 var entry = MachineCatalog.loadDefault().getByLegacyId(base + offset).stream()
-                    .filter(e -> e.sourceLine() == (base == 0 ? 132 : 138)).findFirst().orElseThrow();
+                    .filter(e -> e.sourceLine() == (base == 0 ? 132 : base == 500 ? 133 : 138)).findFirst().orElseThrow();
                 var variant = MaterialChestLockerVariant.forEntry(entry).orElseThrow();
                 assertTrue(seen.add(entry.id().toString()));
-                assertEquals("gt6modern:machine/storage_item/" + (offset == 0 ? (base == 0 ? "0177" : "7300183") : Integer.toString(base + offset)), entry.id().toString());
+                assertEquals("gt6modern:machine/storage_item/" + (offset == 0 ? (base == 0 ? "0177" : base == 500 ? "500178" : "7300183") : Integer.toString(base + offset)), entry.id().toString());
                 assertEquals(f[1], entry.materialExpression());
                 assertEquals("gt6modern:" + f[2], entry.materialId());
-                assertEquals(f[3], entry.hardness());
-                assertEquals(f[4], entry.resistance());
+                assertEquals(base == 500 ? Float.toString(Float.parseFloat(f[3]) / 2) : f[3], entry.hardness());
+                assertEquals(base == 500 ? Float.toString(Float.parseFloat(f[4]) / 2) : f[4], entry.resistance());
                 assertEquals(base == 7300 && Boolean.parseBoolean(f[6]), variant.glowing(), row);
                 assertEquals(offset == 0 ? 64 : 16, variant.maxItemStack());
-                assertEquals(base == 0, variant.chest());
+                assertEquals(base != 7300, variant.chest());
+                assertEquals(base == 0, variant.metalChest()); assertEquals(base == 500, variant.woodChest());
                 assertEquals(base == 7300, variant.locker());
             }
         }
     }
 
-    @Test void rejectsWoodOtherFamiliesAndMismatchedMaterialIdentity() throws Exception {
+    @Test void rejectsOtherFamiliesAndMismatchedMaterialIdentity() throws Exception {
         for (var entry : MachineCatalog.loadDefault().entries()) {
-            if (entry.sourceLine() != 132 && entry.sourceLine() != 138) assertTrue(MaterialChestLockerVariant.forEntry(entry).isEmpty(), entry.id().toString());
+            if (entry.sourceLine() != 132 && entry.sourceLine() != 133 && entry.sourceLine() != 138) assertTrue(MaterialChestLockerVariant.forEntry(entry).isEmpty(), entry.id().toString());
         }
         var entry = MaterialChestLockerVariant.all().getFirst().entry();
         for (var change : java.util.Map.of("materialId", "gt6modern:diamond", "legacyClass", "MultiTileEntityLockerCharging",

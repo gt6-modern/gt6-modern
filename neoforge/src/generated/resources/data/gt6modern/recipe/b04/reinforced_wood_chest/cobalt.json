@@ -1,0 +1,55 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "minecraft:chest"
+        },
+        {
+          "item": "minecraft:trapped_chest"
+        }
+      ]
+    },
+    "R": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:cobalt"
+        },
+        "items": "gt6modern:form_ring"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:cobalt"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    },
+    "s": {
+      "tool": "craftingToolSaw"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "sSw",
+    "RCR",
+    "SSS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/521"
+  },
+  "source": {
+    "legacyLines": "133",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L133#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

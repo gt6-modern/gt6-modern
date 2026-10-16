@@ -148,3 +148,41 @@ The follow-up above is now independently reviewed and freshly validated at local
 The pre-validation correction checkpoint is `PR407-c453922f-bounded-visual-checkpoint.tar.gz` (250,522 bytes; SHA256 `4330b174501b14513d1e8684fd6650631a2e48524ea3f5ea26a82417d8d4f49d`). Fresh XML, native world/logs/transcripts, source bindings, exact drivers/manifests and lifecycle receipts are in `PR407-c453922f-bounded-visual-fresh-evidence.tar.gz` (15,693,553 bytes; SHA256 `221174c866f81dcfa3bc024e04bd7a4228ad754e8404cf95abde778f8bfa12c5`). Both archives passed official Library upload/materialize byte verification; the fresh evidence roundtrip verified all 1,022 manifest files. Ephemeral RCON credential files are excluded.
 
 This report-only addendum does not change the tested product/test bytes. Native21 remains targeted development evidence (`full_gate=false`, startup watchdog 180000 ms), not a new full-default native acceptance, TCP-client run, rendered-client screenshot, or broader B04 closure. Latest-head Codex re-review and repository merge requirements remain mandatory before merging.
+
+
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+Candidate branch: `agent/dot/b04-vanilla-bottle-crates`; isolated product baseline `eaf9af81e5bf0c9530cdcd6e378c2f3ffd63a964`. Bookshelf work is parallel, independently owned and not included in this candidate's evidence.
+
+
+### Historical combined-parent excerpt 2
+
+The independent Bottle Crate recovery point is977141d152bbfb8f489046eb5662d69b07177efb. Subsequent acceptance uses the dedicated stack with Bookshelf production tree733a99b9d014af68c5c7a1eebc216c04c0027a34 (base0c10d41e, imported tree verified before applying the Bottle Crate diff). The union preserves170actual paths and both six-entry families; final official generation/compilation remains pending. Source count1400 and variant-key count1375 retain strict tests. Independent integration review found no lost branch semantics or duplicate shared overrides.
+
+The integrated candidate also closes Loader102 aWooden sound/axe-efficiency and strengthens the portable lifecycle case to ordinary ServerPlayer.gameMode.destroyBlock, without scatter or duplicate carriers. These final changes are not covered by the earlier isolated80-test result.
+
+
+### Historical combined-parent excerpt 3
+
+- Driver Python syntax: PASS. Targeted list currently10bare-method IDs independently matched against source discovery; runtime acknowledgement and official markers still pending. The three PNG imports are byte-identical to pinned originals.
+- First official catalog/datagen/reviewed localization/visual derivation: PASS. Catalog1395, six exact identities with no inherited Plastic; official double-generation stability still pending. Initial command used a nonexistent module name and failed before work; corrected migration-tools task succeeded.
+- Main and test compilation: PASS after fixing three test-only accesses to package-private hasCovers; public per-face attachment observations now used. Focused Java:80PASS,0failures/errors/skips (core6, migration7, NeoForge67), including asset coverage, variant translations, visual-family freshness and actual item-state ownership. Full test/build remain PENDING.
+- Focused execution binding: Reviewed generator finished17:00:03.077UTC; focused Gradle configuration had started16:59:57.858UTC before that exit, a scheduling mistake. First actual JUnit suite started17:00:18.190UTC after all generator writes; focused ended17:01:10.639UTC. All47,548checked source/build resource files are byte-identical afterward. No start-instant source hash exists; current-tree hash is recorded after execution. This is not represented as a pre-frozen full acceptance capture.
+- Targeted native10cases: PENDING.
+- Two-process normal save/stop/restart: PENDING. Helpers register only with `gt6modern.bottleCrateRestartTests=true`, explicit namespace, no GameTestHolder. Default full discovery must not include them.
+- Client visual execution: PENDING; static geometry/texture/API checks are not screenshots.
+- Full default native suite: reserved for exact combined Bookshelf/Bottle Crate integration tree; no full-suite pass claimed for this isolated candidate.
+- Draft PR, independent published review: PENDING.
+
+
+### Historical combined-parent excerpt 4
+
+Run the listed gates in the coordinated single-JVM window. Preserve Bookshelf's independent shared-file changes when integrating, regenerate the exact combined tree, then review the actual published head. Do not merge or close B04 from this stage's partial evidence.
+
+## Next task
+
+Finish this stage's generation, compile/runtime validation and draft review before reporting delivery.

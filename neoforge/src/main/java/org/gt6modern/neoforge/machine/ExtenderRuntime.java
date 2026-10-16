@@ -14,9 +14,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.ExtenderRedstoneState;
 
 /**
- * B04 independent Extender/Bridge runtime (inventory/fluid only).
+ * B04 Extender/Bridge inventory, fluid, and universal signal runtime.
  *
  * <p>Independent of the sensor panel runtime. The reviewed
  * {@link ExtenderTargetResolver} is reused verbatim.</p>
@@ -43,8 +44,8 @@ import org.gt6modern.core.machine.MachineCatalogEntry;
  * operation. Replacing/unloading the endpoint or invalidating the host therefore
  * rejects stale access. No fake stored inventory, no unbounded chain.</p>
  *
- * <p>Universal control/redstone flags are recorded but not implemented as behaviour
- * here; only the inventory/fluid relay is provided.</p>
+ * <p>Universal redstone/comparator uses the pinned sided contracts. Other universal
+ * control channels remain separate from this signal implementation.</p>
  */
 public final class ExtenderRuntime {
 
@@ -68,6 +69,11 @@ public final class ExtenderRuntime {
 
     private Direction front;
     private Direction second;
+    private ExtenderRedstoneState signals = ExtenderRedstoneState.ZERO;
+    private final int[] previousBridgeWeak = new int[6];
+    private final int[] previousBridgeComparator = new int[6];
+    private boolean queryingWeak;
+    private boolean queryingComparator;
 
     public ExtenderRuntime(MachineBlockEntity host, MachineCatalogEntry entry) {
         this.host = Objects.requireNonNull(host, "host");
@@ -117,6 +123,69 @@ public final class ExtenderRuntime {
 
     public boolean supportsRedstone() {
         return profile.redstone;
+    }
+
+    /** Query direction is consumer-to-source, matching Block.getSignal. */
+    public int weakSignal(Direction queryDirection) {
+        if (!profile.redstone || queryDirection == null || !ExtenderSignalAccess.current(host)) return 0;
+        if (!profile.bridge) return signals.weakOutput(queryDirection.getOpposite() == front);
+        if (queryingWeak) return 0;
+        queryingWeak = true;
+        try {
+            // Pinned Bridge.isProvidingWeakPower2(OPOS[query]); do not reuse the
+            // comparator convention here: that entry point takes a physical face.
+            return ExtenderSignalAccess.redstoneIncoming(host, queryDirection.getOpposite());
+        } finally {
+            queryingWeak = false;
+        }
+    }
+
+    /** Physical face on this block, matching legacy getComparatorInputOverride. */
+    public int comparatorOn(Direction physicalFace) {
+        if (!profile.redstone || physicalFace == null || !ExtenderSignalAccess.current(host)) return 0;
+        if (!profile.bridge) return signals.comparatorInput();
+        if (queryingComparator) return 0;
+        queryingComparator = true;
+        try {
+            return ExtenderSignalAccess.comparatorIncoming(host, physicalFace.getOpposite());
+        } finally {
+            queryingComparator = false;
+        }
+    }
+
+    /** A bridge has no single unsided analog value; actual consumers use comparatorOn. */
+    public int unsidedComparator() {
+        return profile.bridge ? 0 : comparatorOn(front);
+    }
+
+    /** Server-tick cache for extenders; bridge output remains query-time, never cached. */
+    public void tickSignals() {
+        if (!profile.redstone || !ExtenderSignalAccess.current(host)) return;
+        boolean changed = false;
+        if (profile.bridge) {
+            for (Direction face : Direction.values()) {
+                int weak = weakSignal(face.getOpposite());
+                int comparator = comparatorOn(face);
+                int side = face.ordinal();
+                changed |= weak != previousBridgeWeak[side] || comparator != previousBridgeComparator[side];
+                previousBridgeWeak[side] = weak;
+                previousBridgeComparator[side] = comparator;
+            }
+        } else {
+            int incoming = ExtenderSignalAccess.redstoneIncoming(host, front);
+            int comparator = ExtenderSignalAccess.comparatorIncoming(host, front);
+            int other = 0;
+            for (Direction side : Direction.values()) {
+                if (side != front) other = Math.max(other, ExtenderSignalAccess.redstoneIncoming(host, side));
+            }
+            var next = new ExtenderRedstoneState(incoming, other, comparator);
+            changed = !next.equals(signals);
+            signals = next;
+        }
+        if (changed && host.getLevel() instanceof ServerLevel level) {
+            level.updateNeighborsAt(host.getBlockPos(), host.getBlockState().getBlock());
+            level.updateNeighbourForOutputSignal(host.getBlockPos(), host.getBlockState().getBlock());
+        }
     }
 
     public Direction front() {

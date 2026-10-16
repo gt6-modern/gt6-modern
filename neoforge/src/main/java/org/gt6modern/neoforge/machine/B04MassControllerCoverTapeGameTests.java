@@ -476,7 +476,7 @@ public static void controllerTapeIgnoresTargetFaceObstruction(GameTestHelper hel
         runtime.setMode(priorMode);
         h.player().setShiftKeyDown(false);
         h.player().setItemInHand(InteractionHand.MAIN_HAND, tape(12000, 10000));
-        player=helper.makeMockServerPlayerInLevel();
+        player=org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
         player.setPos(h.player().getX(),h.player().getY(),h.player().getZ());
         helper.assertTrue(!(player instanceof net.neoforged.neoforge.common.util.FakePlayer),"must not be FakePlayer");
@@ -538,7 +538,7 @@ public static void controllerTapeRespectsOriginalFaceObstruction(GameTestHelper 
         runtime.setMode(priorMode);
         h.player().setShiftKeyDown(false);
         h.player().setItemInHand(InteractionHand.MAIN_HAND, tape(12000, 10000));
-        player=helper.makeMockServerPlayerInLevel();
+        player=org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
         player.setPos(h.player().getX(),h.player().getY(),h.player().getZ());
         helper.assertTrue(!(player instanceof net.neoforged.neoforge.common.util.FakePlayer),"must not be FakePlayer");
@@ -593,7 +593,7 @@ public static void controllerTapeEventRefusalPrecedesConversion(GameTestHelper h
     try {
         place(h, 1021, Direction.WEST);
         place(h, 1025, Direction.NORTH);
-        player = helper.makeMockServerPlayerInLevel();
+        player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
         player.setPos(h.player().getX(), h.player().getY(), h.player().getZ());
         helper.assertTrue(!(player instanceof net.neoforged.neoforge.common.util.FakePlayer),

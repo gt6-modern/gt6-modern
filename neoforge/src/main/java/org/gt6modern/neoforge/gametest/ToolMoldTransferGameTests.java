@@ -105,7 +105,7 @@ public final class ToolMoldTransferGameTests {
         return thermal.getList("contents", Tag.TAG_COMPOUND).stream().mapToLong(value -> ((CompoundTag) value).getLong("amount")).sum();
     }
     private static void use(GameTestHelper helper, ToolMoldBlockEntity mold, String tool, double x, double z) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         var held = tool == null ? ItemStack.EMPTY : new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_tool_" + tool)));
         if (tool != null) ToolItemStateAdapter.write(held, new ToolItemState(1, MaterialId.gt6Modern("steel"), MaterialId.gt6Modern("steel"),
             100000, 0, 0, 0, 0, "default"));

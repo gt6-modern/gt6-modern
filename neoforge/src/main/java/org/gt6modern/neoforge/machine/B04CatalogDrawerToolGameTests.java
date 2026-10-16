@@ -41,7 +41,8 @@ public class B04CatalogDrawerToolGameTests {
     public static void realMonkeyWrenchAndFrontCoverGate(GameTestHelper helper) {
         BlockPos rel = new BlockPos(1, 2, 1);
         ResourceLocation id = ResourceLocation.parse("gt6modern:machine/storage_item/4000185");
-        helper.setBlock(rel, Gt6Blocks.machineBlocks().get(id).get());
+        helper.setBlock(rel, Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()
+                .setValue(CatalogDrawerBlock.FACING, Direction.NORTH));
 
         BlockPos abs = helper.absolutePos(rel);
         var level = helper.getLevel();

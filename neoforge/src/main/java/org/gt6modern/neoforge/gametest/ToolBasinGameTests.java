@@ -53,7 +53,7 @@ public final class ToolBasinGameTests {
         var restored = new ToolBasinBlockEntity(position, basin.getBlockState());
         restored.loadWithComponents(saved, helper.getLevel().registryAccess());
         helper.getLevel().setBlockEntity(restored);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         helper.startSequence().thenIdle(3).thenExecute(() -> {
             var hit = new BlockHitResult(Vec3.atCenterOf(position).add(0, .5, 0), Direction.UP, position, false);
             player.gameMode.useItemOn(player, helper.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND, hit);

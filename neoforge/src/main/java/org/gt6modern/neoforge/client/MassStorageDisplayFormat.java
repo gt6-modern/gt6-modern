@@ -3,10 +3,30 @@ package org.gt6modern.neoforge.client;
 public final class MassStorageDisplayFormat {
     public record Display(String cells, int rgb, int columns, float xStart, float xEnd, float yStart, float yEnd) {}
 
+    /** Actual render consumers retain the catalog identity through classification. */
+    public static Display format(org.gt6modern.core.machine.MachineCatalogEntry entry, int whole, int capacity) {
+        if (entry == null) throw new IllegalArgumentException("Missing MassStorage identity");
+        boolean standard = org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry)
+            .filter(org.gt6modern.core.machine.MaterialDrawerMassVariant::standardMassStorage).isPresent();
+        int tail = Integer.parseInt(entry.id().path().substring(entry.id().path().lastIndexOf('/') + 1));
+        if (!standard && (tail == 6000186 || tail >= 6001 && tail <= 6059)) {
+            throw new IllegalArgumentException("Noncanonical Standard MassStorage identity");
+        }
+        return format(tail, whole, capacity, standard);
+    }
+
+    /** Compatibility entry point for the existing display tests and old families. */
     public static Display format(int legacyId, int whole, int capacity) {
+        var entry = org.gt6modern.core.machine.MachineCatalog.loadDefault().get(
+            org.gt6modern.core.registry.NamespacedId.parse("gt6modern:machine/storage_item/" + legacyId)).orElse(null);
+        boolean standard = org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry)
+            .filter(org.gt6modern.core.machine.MaterialDrawerMassVariant::standardMassStorage).isPresent();
+        return format(legacyId, whole, capacity, standard);
+    }
+
+    private static Display format(int legacyId, int whole, int capacity, boolean standard) {
         boolean box = legacyId >= 6993 && legacyId <= 6996;
         boolean barrel = (legacyId >= 6983 && legacyId <= 6992) || (legacyId >= 6997 && legacyId <= 6999);
-        boolean standard = legacyId == 6000186;
         boolean logistics = legacyId == 6200187;
         if (!(box || barrel || standard || logistics) || whole < 0 || capacity <= 0) throw new IllegalArgumentException("Invalid MassStorage display input");
 

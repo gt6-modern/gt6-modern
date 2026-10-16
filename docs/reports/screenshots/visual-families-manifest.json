@@ -18,7 +18,7 @@
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
-      "members": 6429,
+      "members": 6432,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 1062,
+      "members": 1274,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -42,7 +42,7 @@
       "family": "multi-variant",
       "representative": "fluid_spring",
       "blockstate": "assets/gt6modern/blockstates/fluid_spring.json",
-      "members": 3,
+      "members": 121,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -58,7 +58,7 @@
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
-      "members": 1677,
+      "members": 1672,
       "screenshot": null,
       "status": "pending-real-client"
     },

@@ -148,6 +148,12 @@ public final class StarterItemModelProvider extends ItemModelProvider {
     }
 
     private ResourceLocation standaloneTexture(String family, String legacyIdentity) {
+        if (legacyIdentity.equals("MultiItemTechnological:1001")) {
+            return modLoc("item/legacy/standalone/gt.multiitem.technological/1001");
+        }
+        if (legacyIdentity.equals("MultiItemTechnological:1020")) {
+            return modLoc("item/legacy/standalone/gt.multiitem.technological/1020");
+        }
         return switch (family) {
             case "BOOK" -> mcLoc("item/book");
             case "BOTTLE" -> mcLoc("item/glass_bottle");

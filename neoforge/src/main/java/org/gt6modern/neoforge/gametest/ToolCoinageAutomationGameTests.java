@@ -53,7 +53,7 @@ public final class ToolCoinageAutomationGameTests {
         require(handler.insertItem(0, copperPlate(), false).isEmpty(),
             "coinage automation prerequisite did not insert its tiny plate");
         BlockPos pos = helper.absolutePos(RELATIVE);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + 2);
         ItemStack hammer = new ItemStack(BuiltInRegistries.ITEM.get(
@@ -78,7 +78,7 @@ public final class ToolCoinageAutomationGameTests {
         require(handler.insertItem(0, expected, false).isEmpty(),
             "coinage drop prerequisite did not insert its source tiny plate");
         BlockPos pos = helper.absolutePos(RELATIVE);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         helper.getLevel().destroyBlock(pos, true, player);
         int drops = helper.getLevel().getEntitiesOfClass(ItemEntity.class,

@@ -261,7 +261,7 @@ public final class B04MassStorageDuctTapeGameTests {
         BlockState saved = null;
         BlockPos neighbor = h.abs().north();
         try {
-            player = helper.makeMockServerPlayerInLevel();
+            player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
             player.setGameMode(net.minecraft.world.level.GameType.CREATIVE);
             player.setPos(h.player().getX(), h.player().getY(), h.player().getZ());
             helper.assertTrue(!(player instanceof net.neoforged.neoforge.common.util.FakePlayer),

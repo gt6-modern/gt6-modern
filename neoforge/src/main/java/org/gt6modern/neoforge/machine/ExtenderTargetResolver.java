@@ -222,7 +222,7 @@ public final class ExtenderTargetResolver {
         return new Target(level, pos, state, be, face);
     }
 
-    private static Target resolve(BlockEntity host, Direction outbound) {
+    static Target resolve(BlockEntity host, Direction outbound) {
         if (host == null || outbound == null || host.isRemoved()) {
             return null;
         }

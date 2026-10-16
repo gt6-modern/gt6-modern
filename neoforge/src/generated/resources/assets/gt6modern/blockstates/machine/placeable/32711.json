@@ -1,7 +1,22 @@
 {
   "variants": {
-    "": {
-      "model": "gt6modern:block/machine/placeable/32711"
+    "button_facing=down": {
+      "model": "gt6modern:block/machine/placeable/32711_down"
+    },
+    "button_facing=east": {
+      "model": "gt6modern:block/machine/placeable/32711_east"
+    },
+    "button_facing=north": {
+      "model": "gt6modern:block/machine/placeable/32711_north"
+    },
+    "button_facing=south": {
+      "model": "gt6modern:block/machine/placeable/32711_south"
+    },
+    "button_facing=up": {
+      "model": "gt6modern:block/machine/placeable/32711_up"
+    },
+    "button_facing=west": {
+      "model": "gt6modern:block/machine/placeable/32711_west"
     }
   }
 }

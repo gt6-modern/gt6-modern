@@ -1,0 +1,190 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package org.gt6modern.neoforge.attachment;
+
+import static org.gt6modern.neoforge.attachment.B04ConveyorCoverAcquisitionGameTests.*;
+import static org.gt6modern.neoforge.attachment.B04ConveyorCoverLifecycleGameTests.takeCover;
+import static org.gt6modern.neoforge.attachment.B04PumpCoverAcquisitionGameTests.amount;
+import static org.gt6modern.neoforge.attachment.B04VentCoverWorldGameTests.*;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.TicketType;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/**
+ * NOT_RUN. Opt in with -Dgt6modern.ventRestartTests=true. Execute A, B and C in
+ * three independent JVMs on one retained disposable world, with save-all flush
+ * and normal stop after each phase. Only A places fixtures. Gas is first acquired
+ * from the actual environment, never seeded. B/C read original blocks/player.dat.
+ * Embedded survival players do not prove TCP multiplayer or natural acquisition.
+ */
+@EventBusSubscriber(modid = "gt6modern", bus = EventBusSubscriber.Bus.MOD)
+@PrefixGameTestTemplate(false)
+public final class B04VentCoverRestartGameTests {
+    private static final BlockPos BASE = new BlockPos(21120, 100, 21120), MARKER = BASE.offset(12, 0, 12);
+    private static final UUID PLAYER = UUID.fromString("b0401022-1022-4000-8000-000000001022");
+    private static final String PROCESS = UUID.randomUUID().toString();
+    private static final long PID = ProcessHandle.current().pid();
+    private static final TicketType<ChunkPos> TICKET = TicketType.create("b04_vent_restart", Comparator.comparingLong(ChunkPos::toLong));
+    private B04VentCoverRestartGameTests() { }
+    @SubscribeEvent public static void register(RegisterGameTestsEvent event) {
+        if (Boolean.getBoolean("gt6modern.ventRestartTests")) event.register(B04VentCoverRestartGameTests.class);
+    }
+    private static BlockPos pos(int i) { return BASE.offset(3 + i * 4, 0, 3); }
+    private static BlockEntity host(ServerLevel l, int i) {
+        var owner = l.getBlockEntity(pos(i)); require(owner != null && VentCoverHosts.supports(owner), "original persisted Vent owner missing " + i); return owner;
+    }
+    private static List<BlockEntity> hosts(ServerLevel l) { return List.of(host(l, 0), host(l, 1), host(l, 2)); }
+    private static void retain(GameTestHelper h) {
+        var l = h.getLevel(); var chunk = new ChunkPos(BASE);
+        require(!l.getForcedChunks().contains(chunk.toLong()), "restart fixture uses no persistent forced chunk");
+        l.getChunkSource().addRegionTicket(TICKET, chunk, 2, chunk); l.getChunk(chunk.x, chunk.z);
+        cleanup(h, () -> l.getChunkSource().removeRegionTicket(TICKET, chunk, 2, chunk));
+    }
+    private static CompoundTag snapshot(ServerLevel l, int i) {
+        var owner = host(l, i); var tag = new CompoundTag();
+        tag.putString("block", net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(owner.getBlockState().getBlock()).toString());
+        tag.put("covers", attachments(owner).savePersistent()); var fluids = tank(owner); tag.putInt("tanks", fluids.getTanks());
+        for (int slot = 0; slot < fluids.getTanks(); slot++) if (!fluids.getFluidInTank(slot).isEmpty()) tag.put("tank_" + slot, fluids.getFluidInTank(slot).save(l.registryAccess()));
+        return tag;
+    }
+    private static void remember(ServerLevel l, CompoundTag tag) { for (int i = 0; i < 3; i++) tag.put("family_" + i, snapshot(l, i)); }
+    private static void verify(ServerLevel l, CompoundTag tag) {
+        for (int i = 0; i < 3; i++) {
+            require(snapshot(l, i).equals(tag.getCompound("family_" + i)), "original saved cover/gas balance family=" + i);
+            require(amount(tank(host(l, i))) > 0, "original environment-derived gas survived process boundary"); assertGas(tank(host(l, i)), "air");
+        }
+    }
+    private static CompoundTag marker(ServerLevel l) {
+        var data = container(l, MARKER).getItem(0).get(DataComponents.CUSTOM_DATA);
+        require(data != null, "previous process world marker missing"); var tag = data.copyTag();
+        require(tag.getString("world").equals(l.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().toString()), "must use the exact original world path"); return tag;
+    }
+    private static void marker(ServerLevel l, CompoundTag tag) {
+        var stack = new ItemStack(Items.PAPER); stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag)); container(l, MARKER).setItem(0, stack);
+    }
+    private static ServerPlayer loadPlayer(ServerLevel l, CompoundTag tag) {
+        var actor = player(l, BASE, PLAYER); require(l.getServer().getPlayerList().load(actor).isPresent(), "actual player.dat missing");
+        require(actor.getInventory().save(new ListTag()).equals(tag.getList("player_inventory", net.minecraft.nbt.Tag.TAG_COMPOUND)), "same UUID player.dat preserves paid tools and returned cover");
+        actor.getInventory().selected = 8; return actor;
+    }
+    private static void save(ServerLevel l, ServerPlayer actor, CompoundTag tag, String phase) {
+        actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); tag.put("player_inventory", actor.getInventory().save(new ListTag()));
+        l.getServer().getPlayerList().remove(actor); close(actor); remember(l, tag); tag.putString("phase", phase); marker(l, tag); l.save(null, true, false);
+        com.mojang.logging.LogUtils.getLogger().info("B04_VENT_RESTART phase={} pid={} process={} world={} run={} originalGas=true playerDat=true naturalTicks=true forcedChunk=false SAVE_ALL_FLUSH_AND_NORMAL_STOP_REQUIRED",
+            phase, PID, PROCESS, tag.getString("world"), tag.getString("run"));
+    }
+    private static Runnable stop(ServerLevel l) {
+        long[] before = new long[3];
+        for (int i = 0; i < 3; i++) { var owner = host(l, i); signal(l, owner, Direction.UP, false); before[i] = ticks(owner); }
+        return () -> { for (int i = 0; i < 3; i++) require(ticks(host(l, i)) > before[i] && attachments(host(l, i)).hostState().stopped(), "fresh stopped natural tick before saving"); };
+    }
+    private static Probe collect(GameTestHelper h, CompoundTag tag, boolean withdraw) {
+        var l = h.getLevel(); long[] expected = new long[3]; boolean[] opened = {false}; int[] phases = {0}, observed = {0};
+        for (int i = 0; i < 3; i++) {
+            var owner = host(l, i); require(attachments(owner).hostState().stopped(), "controlled stopped source before resume");
+            if (withdraw) {
+                // Only finite pipe stores need room. This withdrawal is original collected gas,
+                // not a new seed. Ordinary processing input intentionally exposes no public drain.
+                if (i < 2) {
+                    int removed = tank(owner).drain(123, IFluidHandler.FluidAction.EXECUTE).getAmount(); require(removed == 123, "withdraw original gas through existing handler");
+                    tag.putLong("withdrawn_" + i, tag.getLong("withdrawn_" + i) + removed);
+                }
+            }
+            expected[i] = amount(tank(owner));
+        }
+        return new Probe(h, 361, tick -> {
+            for (int i = 0; i < 3; i++) {
+                var owner = host(l, i); if (!opened[0]) signal(l, owner, Direction.UP, true);
+                if (tick % 360 == 330) {
+                    int accepted = tank(owner).fill(gas("air", OFFER), IFluidHandler.FluidAction.SIMULATE);
+                    expected[i] += accepted; tag.putLong("collected_" + i, tag.getLong("collected_" + i) + accepted);
+                }
+            }
+            if (tick % 360 == 330) phases[0]++;
+            opened[0] = true;
+        }, tick -> {
+            for (int i = 0; i < 3; i++) {
+                require(amount(tank(host(l, i))) == expected[i], "only global signed phase produces resumed gas " + i + " tick=" + tick);
+                require(expected[i] + tag.getLong("withdrawn_" + i) == tag.getLong("collected_" + i), "environmental receipts minus actual withdrawals equal retained balance " + i);
+            }
+            if (phases[0] > 0) for (int i = 0; i < 3; i++) require(expected[i] > 0, "actual due phase was reached");
+            // Close in the final observed Post, before GameTest sequences can leave a gap.
+            if (++observed[0] == 361) for (int i = 0; i < 3; i++) signal(l, host(l, i), Direction.UP, false);
+        });
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = "gt6modern", manualOnly = true, timeoutTicks = 1000)
+    public static void b04vent_restart_a_collect_original_air_and_save(GameTestHelper h) {
+        var l = h.getLevel(); retain(h); require(l.isEmptyBlock(MARKER), "A cannot overwrite an existing world marker");
+        var actor = player(l, BASE, PLAYER); actor.getInventory().selected = 8; var tag = new CompoundTag();
+        tag.putString("run", UUID.randomUUID().toString()); tag.putString("world", l.getServer().getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize().toString());
+        tag.putString("a_process", PROCESS); tag.putLong("a_pid", PID); l.setBlockAndUpdate(MARKER, Blocks.CHEST.defaultBlockState());
+        var types = List.of(BRONZE, CATALOG, MACHINE);
+        for (int i = 0; i < 3; i++) {
+            require(l.isEmptyBlock(pos(i)) && l.isEmptyBlock(pos(i).east()) && l.isEmptyBlock(pos(i).above()), "A reserved fixture must be empty");
+            l.setBlockAndUpdate(pos(i), state(types.get(i))); installVent(actor, host(l, i), Direction.EAST, cover(1022)); installStop(actor, host(l, i), Direction.UP);
+            require(amount(tank(host(l, i))) == 0, "A has no seed gas");
+        }
+        var ready = new Readiness(hosts(l)); Probe[] p = new Probe[1]; Runnable[] stopped = new Runnable[1];
+        h.startSequence().thenWaitUntil(ready::visible).thenExecute(ready::drainEntityIo).thenWaitUntil(ready::ticked)
+            .thenExecute(() -> p[0] = collect(h, tag, false)).thenWaitUntil(() -> p[0].await()).thenExecute(() -> {
+                for (int i = 0; i < 3; i++) require(amount(tank(host(l, i))) > 0, "A actual environment collection");
+                actor.getInventory().setItem(0, tool("crowbar")); stopped[0] = stop(l);
+            }).thenWaitUntil(() -> stopped[0].run()).thenExecute(() -> save(l, actor, tag, "a_saved")).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = "gt6modern", manualOnly = true, timeoutTicks = 1000)
+    public static void b04vent_restart_b_read_original_paid_remove_reinstall_and_resume(GameTestHelper h) {
+        var l = h.getLevel(); retain(h); var tag = marker(l);
+        require(tag.getString("phase").equals("a_saved") && !PROCESS.equals(tag.getString("a_process")) && PID != tag.getLong("a_pid"), "B requires a second independent JVM");
+        verify(l, tag); var actor = loadPlayer(l, tag); var ready = new Readiness(hosts(l)); Probe[] p = new Probe[1]; Runnable[] stopped = new Runnable[1];
+        h.startSequence().thenWaitUntil(ready::visible).thenExecute(ready::drainEntityIo).thenWaitUntil(ready::ticked).thenExecute(() -> {
+            verify(l, tag); var crowbar = actor.getInventory().getItem(0).copy(); require(!crowbar.isEmpty(), "original A paid-tool player.dat");
+            for (int i = 0; i < 3; i++) {
+                var owner = host(l, i); actor.setPos(Vec3.atCenterOf(pos(i)).add(0, 0, 1.5)); actor.setItemInHand(InteractionHand.MAIN_HAND, crowbar);
+                var before = crowbar.copy(); use(actor, pos(i), Direction.EAST); assertWork(before, actor.getMainHandItem(), "crowbar", 10000); crowbar = actor.getMainHandItem().copy();
+                require(B04PumpCoverLifecycleGameTests.owned(actor, cover(1022)) == 1, "original paid cover returns once");
+                before = crowbar.copy(); use(actor, pos(i), Direction.EAST); actor.closeContainer();
+                require(ItemStack.matches(before, actor.getMainHandItem()) && B04PumpCoverLifecycleGameTests.owned(actor, cover(1022)) == 1, "repeat removal cannot refund or charge twice");
+                installVent(actor, owner, Direction.EAST, takeCover(actor, 1022));
+            }
+            actor.getInventory().setItem(0, crowbar); tag.putString("b_process", PROCESS); tag.putLong("b_pid", PID); p[0] = collect(h, tag, true);
+        }).thenWaitUntil(() -> p[0].await()).thenExecute(() -> stopped[0] = stop(l)).thenWaitUntil(() -> stopped[0].run())
+            .thenExecute(() -> save(l, actor, tag, "b_saved")).thenSucceed();
+    }
+
+    @GameTest(template = TEMPLATE, templateNamespace = "gt6modern", manualOnly = true, timeoutTicks = 1000)
+    public static void b04vent_restart_c_verify_original_world_player_and_gas_balance(GameTestHelper h) {
+        var l = h.getLevel(); retain(h); var tag = marker(l);
+        require(tag.getString("phase").equals("b_saved") && !PROCESS.equals(tag.getString("a_process")) && !PROCESS.equals(tag.getString("b_process"))
+            && PID != tag.getLong("a_pid") && PID != tag.getLong("b_pid"), "C requires a third independent JVM");
+        verify(l, tag); var actor = loadPlayer(l, tag); var ready = new Readiness(hosts(l)); Probe[] p = new Probe[1]; Runnable[] stopped = new Runnable[1];
+        h.startSequence().thenWaitUntil(ready::visible).thenExecute(ready::drainEntityIo).thenWaitUntil(ready::ticked).thenExecute(() -> { verify(l, tag); p[0] = collect(h, tag, true); })
+            .thenWaitUntil(() -> p[0].await()).thenExecute(() -> { stopped[0] = stop(l); tag.putString("c_process", PROCESS); tag.putLong("c_pid", PID); })
+            .thenWaitUntil(() -> stopped[0].run()).thenExecute(() -> save(l, actor, tag, "c_complete")).thenSucceed();
+    }
+}

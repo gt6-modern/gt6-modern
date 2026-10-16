@@ -335,7 +335,7 @@ public final class B04ContainerSensorSourceLifecycleGameTests {
                         }
 
                         // Normal open installs a CompoundContainer over both halves of 54 slots.
-                        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
                         SensorReading checkExpected;
                         try {
                             player.setPos(pendingPos.getX() + 0.5D, pendingPos.getY() + 1.0D,

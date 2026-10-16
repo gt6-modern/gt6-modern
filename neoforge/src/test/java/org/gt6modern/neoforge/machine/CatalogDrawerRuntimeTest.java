@@ -27,6 +27,7 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -112,6 +113,113 @@ class CatalogDrawerRuntimeTest {
         }
         assertEquals(3, rt.getItem(0).getCount());
         assertEquals(4, rt.getItem(36).getCount());
+    }
+
+    @Test
+    void cachedSidesFollowAllSixFacingSourceRows() {
+        int[][] rotations = {
+            {0, 1, 2, 3, 4, 5}, {0, 1, 2, 3, 4, 5},
+            {0, 1, 3, 5, 4, 2}, {0, 1, 5, 3, 2, 4},
+            {0, 1, 2, 4, 3, 5}, {0, 1, 4, 2, 5, 3}
+        };
+        Direction[] directions = {Direction.DOWN, Direction.UP, Direction.NORTH,
+            Direction.SOUTH, Direction.WEST, Direction.EAST};
+        AtomicReference<Direction> facing = new AtomicReference<>(Direction.NORTH);
+        CatalogDrawerRuntime rt = new CatalogDrawerRuntime(() -> {}, p -> true, facing::get, () -> true);
+        IItemHandler[] cached = new IItemHandler[directions.length];
+        for (int side = 0; side < directions.length; side++) cached[side] = rt.itemHandler(directions[side]);
+        for (int slot = 0; slot < 144; slot++) {
+            ItemStack stack = new ItemStack(Items.DIAMOND);
+            stack.set(DataComponents.CUSTOM_NAME, Component.literal("slot-" + slot));
+            rt.setItem(slot, stack);
+        }
+        rt.setSidedAccess(true);
+        for (int f = 0; f < directions.length; f++) {
+            facing.set(directions[f]);
+            for (int side = 0; side < directions.length; side++) {
+                String context = directions[f] + "/" + directions[side];
+                IItemHandler view = cached[side];
+                assertSame(view, rt.itemHandler(directions[side]), context);
+                int row = rotations[f][side];
+                int slots = row == 3 || row == 5 ? 144 : 72;
+                assertEquals(slots, view.getSlots(), context);
+                for (int slot = 0; slot < slots; slot++) {
+                    int global = switch (row) {
+                        case 0 -> 72 + slot;
+                        case 1, 3, 5 -> slot;
+                        case 2 -> slot < 36 ? slot : slot + 36;
+                        case 4 -> slot < 36 ? slot + 36 : slot + 72;
+                        default -> throw new AssertionError(row);
+                    };
+                    assertEquals(Component.literal("slot-" + global),
+                        view.getStackInSlot(slot).get(DataComponents.CUSTOM_NAME), context + " slot " + slot);
+                }
+            }
+        }
+    }
+
+    @Test
+    void explosionRollsEverySlotOnceAndDropsOnlyWholeSurvivors() {
+        AtomicInteger dirty = new AtomicInteger();
+        CatalogDrawerRuntime rt = runtime(dirty);
+        for (int slot = 0; slot < 144; slot++) {
+            // Include empty slots: the source still rolls those positions.
+            if (slot % 4 == 0) continue;
+            ItemStack stack = new ItemStack(Items.DIAMOND, 5);
+            stack.set(DataComponents.CUSTOM_NAME, Component.literal("slot-" + slot));
+            rt.setItem(slot, stack);
+        }
+        RandomSource actual = RandomSource.create(4000185L);
+        RandomSource expected = RandomSource.create(4000185L);
+        boolean[] survives = new boolean[144];
+        int survivingStacks = 0;
+        for (int slot = 0; slot < 144; slot++) {
+            survives[slot] = expected.nextInt(3) == 0 && slot % 4 != 0;
+            if (survives[slot]) survivingStacks++;
+        }
+        assertTrue(survivingStacks > 0 && survivingStacks < 108);
+        int dirtyBefore = dirty.get();
+        EnderGarbageItemPool pool = new EnderGarbageItemPool();
+        rt.applyExplosionLoss(actual, pool);
+        assertEquals(dirtyBefore + 1, dirty.get());
+        for (int slot = 0; slot < 144; slot++) {
+            assertEquals(survives[slot] ? 5 : 0, rt.getItem(slot).getCount(), "slot " + slot);
+            if (survives[slot]) assertEquals(Component.literal("slot-" + slot),
+                rt.getItem(slot).get(DataComponents.CUSTOM_NAME));
+        }
+        assertEquals((108 - survivingStacks) * 5, java.util.stream.IntStream.range(0, pool.getSlots())
+            .map(slot -> pool.getStackInSlot(slot).getCount()).sum());
+        for (int slot = 0; slot < pool.getSlots(); slot++) {
+            ItemStack trashed = pool.getStackInSlot(slot);
+            int originalSlot = Integer.parseInt(trashed.get(DataComponents.CUSTOM_NAME).getString().substring(5));
+            assertFalse(survives[originalSlot]);
+            assertEquals(5, trashed.getCount());
+        }
+        var poolBeforeRepeat = pool.save(new net.minecraft.nbt.CompoundTag(), REGISTRIES);
+        assertEquals(expected.nextLong(), actual.nextLong(), "one RNG roll for each source slot");
+        rt.applyExplosionLoss(actual, pool);
+        assertEquals(dirtyBefore + 1, dirty.get(), "second explosion callback must not trash again");
+        assertEquals(poolBeforeRepeat, pool.save(new net.minecraft.nbt.CompoundTag(), REGISTRIES));
+        assertEquals(expected.nextLong(), actual.nextLong(), "second explosion callback must not roll again");
+        List<ItemStack> drops = rt.takeContentsForRemoval();
+        assertEquals(survivingStacks, drops.size());
+        assertEquals(survivingStacks * 5, drops.stream().mapToInt(ItemStack::getCount).sum());
+        assertTrue(rt.takeContentsForRemoval().isEmpty());
+        CatalogDrawerRuntime restored = runtime();
+        restored.load(rt.save(REGISTRIES), REGISTRIES);
+        assertTrue(restored.isEmpty());
+
+        // Source clears a selected slot even when the existing pool cannot credit it.
+        EnderGarbageItemPool saturated = new EnderGarbageItemPool();
+        ItemStack saturationStack = new ItemStack(Items.EMERALD, 7);
+        assertTrue(saturated.deposit(saturationStack, Integer.MAX_VALUE));
+        CatalogDrawerRuntime saturationRuntime = runtime();
+        saturationRuntime.setItem(0, saturationStack);
+        long selectedSeed = 0;
+        while (RandomSource.create(selectedSeed).nextInt(3) == 0) selectedSeed++;
+        saturationRuntime.applyExplosionLoss(RandomSource.create(selectedSeed), saturated);
+        assertTrue(saturationRuntime.isEmpty());
+        assertEquals(Integer.MAX_VALUE, saturated.getQuantityInSlot(0));
     }
 
     @Test

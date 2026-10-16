@@ -1,0 +1,8 @@
+# key	value	legacy symbol/lines at 3703e403
+identity	2000	MultiItemTechnological:176
+single_tank	1	CoverPressureValve:44
+minimum_active_age	3	CoverPressureValve:50
+cold_exclusive	260	UT:2985
+hot_exclusive	320	UT:2984
+thermal_cap	10	CoverPressureValve:59
+crowbar_work	10000	TileEntityBase06Covers:145-151

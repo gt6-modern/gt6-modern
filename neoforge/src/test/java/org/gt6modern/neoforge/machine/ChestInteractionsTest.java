@@ -82,7 +82,7 @@ class ChestInteractionsTest {
         assertEquals(2, target.getItem(9).getCount());
     }
     @Test void sourceExplosionConsumesOneRandomDrawPerSlotAndNeverAppliesTwice() {
-        for (String id : new String[] {"0177", "7300183"}) {
+        for (String id : new String[] {"0177", "7300183", "500178", "526", "550"}) {
             BaseEntityBlock block = (BaseEntityBlock) Gt6Blocks.machineBlocks()
                 .get(ResourceLocation.parse("gt6modern:machine/storage_item/" + id)).get();
             MachineBlockEntity host = (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());

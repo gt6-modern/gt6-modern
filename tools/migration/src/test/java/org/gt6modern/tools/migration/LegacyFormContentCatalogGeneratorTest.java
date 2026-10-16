@@ -62,6 +62,42 @@ class LegacyFormContentCatalogGeneratorTest {
             .contains("WorldgenRocks.java L63"));
         assertTrue(first.files().get("migration/generated/form-item-block-catalog.json")
             .contains("narrowly reviewed call-site additions"));
+        JsonObject catalog = JsonParser.parseString(first.files().get(
+            "migration/generated/form-item-block-catalog.json")).getAsJsonObject();
+        var conveyors = new java.util.HashMap<String, JsonObject>();
+        catalog.getAsJsonArray("standaloneItems").forEach(element -> {
+            JsonObject item = element.getAsJsonObject();
+            String id = item.get("registryId").getAsString();
+            if (id.matches("gt6modern:standalone_multi_item_technological_1204[0-9]")) conveyors.put(id, item);
+        });
+        assertEquals(10, conveyors.size());
+        // Literal source oracle, independent of the production name-expansion code.
+        for (String row : java.util.List.of("12040:ULV", "12041:LV", "12042:MV", "12043:HV", "12044:EV",
+                "12045:IV", "12046:LuV", "12047:ZPM", "12048:UV", "12049:PUV1")) {
+            String[] source = row.split(":");
+            JsonObject item = conveyors.get("gt6modern:standalone_multi_item_technological_" + source[0]);
+            assertEquals("Compact Electric Conveyor (" + source[1] + ")", item.get("enUs").getAsString());
+            assertEquals("紧凑型电动输送带（" + source[1] + "）", item.get("zhCn").getAsString());
+            assertEquals(64, item.get("stackSize").getAsInt());
+            assertEquals("MultiItemTechnological:" + source[0], item.get("legacyIdentity").getAsString());
+        }
+        var pumps = new java.util.HashMap<String, JsonObject>();
+        catalog.getAsJsonArray("standaloneItems").forEach(element -> {
+            JsonObject item = element.getAsJsonObject();
+            String id = item.get("registryId").getAsString();
+            if (id.matches("gt6modern:standalone_multi_item_technological_1202[0-9]")) pumps.put(id, item);
+        });
+        assertEquals(10, pumps.size());
+        // Literal source oracle, independent of the production name-expansion code.
+        for (String row : java.util.List.of("12020:ULV", "12021:LV", "12022:MV", "12023:HV", "12024:EV",
+                "12025:IV", "12026:LuV", "12027:ZPM", "12028:UV", "12029:PUV1")) {
+            String[] source = row.split(":");
+            JsonObject item = pumps.get("gt6modern:standalone_multi_item_technological_" + source[0]);
+            assertEquals("Compact Electric Pump (" + source[1] + ")", item.get("enUs").getAsString());
+            assertEquals("紧凑型电动泵（" + source[1] + "）", item.get("zhCn").getAsString());
+            assertEquals(64, item.get("stackSize").getAsInt());
+            assertEquals("MultiItemTechnological:" + source[0], item.get("legacyIdentity").getAsString());
+        }
     }
 
     @Test

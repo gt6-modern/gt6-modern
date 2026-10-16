@@ -49,8 +49,8 @@ public class B04CatalogLockerSwapGameTests {
         require(cap.insertItem(1, new ItemStack(Items.DIAMOND_LEGGINGS), false).isEmpty(), "s1");
         require(cap.insertItem(2, new ItemStack(Items.DIAMOND_CHESTPLATE), false).isEmpty(), "s2");
         require(cap.insertItem(3, new ItemStack(Items.DIAMOND_HELMET), false).isEmpty(), "s3");
-        ServerPlayer a = helper.makeMockServerPlayerInLevel();
-        ServerPlayer b = helper.makeMockServerPlayerInLevel();
+        ServerPlayer a = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
+        ServerPlayer b = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         try {
             a.setGameMode(GameType.SURVIVAL);
             b.setGameMode(GameType.SURVIVAL);

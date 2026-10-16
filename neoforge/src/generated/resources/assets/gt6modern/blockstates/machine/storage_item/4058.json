@@ -1,0 +1,26 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "gt6modern:block/machine/storage_item/drawer_vertical",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "gt6modern:block/machine/storage_item/4058",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "gt6modern:block/machine/storage_item/4058"
+    },
+    "facing=south": {
+      "model": "gt6modern:block/machine/storage_item/4058",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "gt6modern:block/machine/storage_item/drawer_vertical"
+    },
+    "facing=west": {
+      "model": "gt6modern:block/machine/storage_item/4058",
+      "y": 270
+    }
+  }
+}

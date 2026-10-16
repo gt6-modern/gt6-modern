@@ -20,7 +20,7 @@ public final class ToolCraftingTableGameTests {
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/5000181")
         ).get().defaultBlockState());
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         BlockPos absolute = helper.absolutePos(pos);
         player.setPos(absolute.getX() + 0.5, absolute.getY() + 1, absolute.getZ() + 0.5);
         var previous = player.containerMenu;

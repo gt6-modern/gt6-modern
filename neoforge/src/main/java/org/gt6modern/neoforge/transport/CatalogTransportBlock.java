@@ -45,6 +45,45 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     }
 
     public TransportCatalogEntry definition() { return definition; }
+    private static boolean unreadableRetriever(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState());
+    }
+    @Override
+    protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState())) return java.util.List.of();
+        return super.getDrops(state, builder);
+    }
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, boolean willHarvest,
+            net.minecraft.world.level.material.FluidState fluid) {
+        return !unreadableRetriever(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+    @Override
+    public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player) {
+        return !unreadableRetriever(level, pos) && super.canHarvestBlock(state, level, pos, player);
+    }
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion,
+            java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, BlockPos> drops) {
+        if (unreadableRetriever(level, pos)
+                && explosion.getBlockInteraction() != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
+        super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+    @Override
+    public void onBlockExploded(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion) {
+        if (!unreadableRetriever(level, pos)) super.onBlockExploded(state, level, pos, explosion);
+    }
+    @Override
+    public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        return !unreadableRetriever(level, pos) && super.canEntityDestroy(state, level, pos, entity);
+    }
     @Override protected MapCodec<? extends BaseEntityBlock> codec() { return codec; }
     @Override protected RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
@@ -69,6 +108,15 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
 
     @Override protected VoxelShape getOcclusionShape(BlockState state, BlockGetter level, BlockPos pos) {
         return Shapes.empty();
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return TransportAttachmentGeometry.collisionShape(
+            level,
+            pos,
+            TransportConnectionGeometry.shape(state, definition.diameterPixels())
+        );
     }
 
     @Override
@@ -230,11 +278,30 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.Entity entity) {
+        super.stepOn(level, pos, state, entity);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            var chunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+            if (chunk != null) {
+                var owner = chunk.getBlockEntities().get(pos);
+                if (owner != null) org.gt6modern.neoforge.attachment.DrainCoverRuntime.walkOver(server, owner, entity);
+            }
+        }
+    }
+
+    @Override
     protected void neighborChanged(
         BlockState state, Level level, BlockPos pos, Block neighborBlock,
         BlockPos neighborPos, boolean movedByPiston
     ) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            var chunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+            if (chunk != null) {
+                var owner = chunk.getBlockEntities().get(pos);
+                if (owner != null) org.gt6modern.neoforge.attachment.DrainCoverHosts.blockUpdated(server, owner);
+            }
+        }
         refreshConnections(level, pos, state);
         notifyBlockUpdate(level, pos);
     }
@@ -331,9 +398,10 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
     }
 
     private static boolean allowsConnection(BlockEntity entity, Direction side) {
-        return !(entity instanceof SideAttachmentHost host)
-            || host.attachments().accessPolicy(AttachmentDirections.attachmentSide(side))
-                .allowsConnection();
+        return !(entity instanceof BronzeFluidPipeBlockEntity bronze && !bronze.pressureValveFaceOpen(side))
+            && !(entity instanceof CatalogTransportBlockEntity catalog && !catalog.pressureValveFaceOpen(side))
+            && (!(entity instanceof SideAttachmentHost host)
+                || host.attachments().accessPolicy(AttachmentDirections.attachmentSide(side)).allowsConnection());
     }
 
     @Override

@@ -19,11 +19,11 @@ public final class FoodVanillaTrackerGameTests {
     public void actualAppleFinishAppliesSourceSugarOnceAndInterruptedUseDoesNothing(GameTestHelper helper) {
         // LoaderItemData146 -> Crops488 -> RM776 -> GT_API_Proxy996-1007.
         // Actual vanilla use must finish through its native event, not a direct finishUsingItem call.
-        var eating = helper.makeMockServerPlayerInLevel();
+        var eating = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         eating.setGameMode(GameType.SURVIVAL);
         eating.getFoodData().setFoodLevel(10);
         eating.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.APPLE, 2));
-        var interrupted = helper.makeMockServerPlayerInLevel();
+        var interrupted = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         interrupted.setGameMode(GameType.SURVIVAL);
         interrupted.getFoodData().setFoodLevel(10);
         interrupted.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.APPLE, 2));
@@ -52,7 +52,7 @@ public final class FoodVanillaTrackerGameTests {
     @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 80)
     public void actualBeefFinishAppliesFoodLoaderFatOnce(GameTestHelper helper) {
         // LoaderItemData494 -> Food432-435 -> CS1596 -> GT_API_Proxy996-1007.
-        var eating = helper.makeMockServerPlayerInLevel();
+        var eating = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         eating.setGameMode(GameType.SURVIVAL);
         eating.getFoodData().setFoodLevel(10);
         eating.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BEEF, 2));

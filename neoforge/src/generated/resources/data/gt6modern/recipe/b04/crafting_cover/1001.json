@@ -1,0 +1,30 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "minecraft:crafting_table"
+      }
+    },
+    "Q": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_1000"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "C",
+    "Q"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_1001"
+  },
+  "source": {
+    "legacyLines": "140",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L140#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

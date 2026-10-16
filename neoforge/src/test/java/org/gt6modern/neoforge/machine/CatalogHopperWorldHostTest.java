@@ -150,18 +150,29 @@ class CatalogHopperWorldHostTest {
         runtime.setMode(9);
 
         final CompoundTag baseline = save(host);
+        final CompoundTag baselineRuntime = runtime.save(REGISTRIES);
 
         final CompoundTag malformed = baseline.copy();
         malformed.getCompound("gt6modern_machine")
                 .getCompound("catalog_hopper")
                 .putInt("mode", 999);
         host.loadAdditional(malformed, REGISTRIES);
-        assertEquals(baseline, save(host), "malformed mode must be refused atomically");
+        assertEquals(malformed, save(host), "rejected mode must retain the complete incoming raw owner");
+        assertTrue(host.hasUnreadableB04StorageSnapshot());
+        assertEquals(baselineRuntime, runtime.save(REGISTRIES), "malformed mode must not mutate the cached runtime");
+        host.loadAdditional(baseline, REGISTRIES);
+        assertFalse(host.hasUnreadableB04StorageSnapshot());
+        assertEquals(baseline, save(host), "supported snapshot must recover after malformed mode");
 
         final CompoundTag foreign = baseline.copy();
         foreign.getCompound("gt6modern_machine").putString("machine_id", "other:thing");
         host.loadAdditional(foreign, REGISTRIES);
-        assertEquals(baseline, save(host), "foreign machine_id must be refused atomically");
+        assertEquals(foreign, save(host), "foreign identity must retain the complete incoming raw owner");
+        assertTrue(host.hasUnreadableB04StorageSnapshot());
+        assertEquals(baselineRuntime, runtime.save(REGISTRIES), "foreign identity must not mutate the cached runtime");
+        host.loadAdditional(baseline, REGISTRIES);
+        assertFalse(host.hasUnreadableB04StorageSnapshot());
+        assertEquals(baseline, save(host), "supported snapshot must recover after foreign identity");
 
         assertEquals(9, runtime.getMode());
         assertEquals(Items.STONE, runtime.getItem(0).getItem());

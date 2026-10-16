@@ -32,7 +32,7 @@ public final class ToolColdCrucibleGameTests {
         // but blocks sky-visible rain leaking in from other tests.
         helper.setBlock(pos.above(2), Blocks.STONE);
         BlockPos absolute = helper.absolutePos(pos);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setPos(absolute.getX() + .5, absolute.getY() + 1, absolute.getZ() + .5);
         ItemEntity input = new ItemEntity(helper.getLevel(), absolute.getX() + .5,
             absolute.getY() + .5, absolute.getZ() + .5, new ItemStack(Items.IRON_INGOT));

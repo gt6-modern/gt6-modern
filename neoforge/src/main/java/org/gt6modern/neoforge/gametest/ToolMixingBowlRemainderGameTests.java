@@ -29,7 +29,7 @@ public final class ToolMixingBowlRemainderGameTests {
     public void partialInventoryAcceptanceDropsOnlyTheExactMixingOutputRemainder(GameTestHelper helper) {
         helper.setBlock(RELATIVE, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/32706")));
         BlockPos pos = helper.absolutePos(RELATIVE);
-        var player = helper.makeMockServerPlayerInLevel(); player.setGameMode(GameType.SURVIVAL);
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper); player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         for (ItemStack input : new ItemStack[] {
             MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "dust", 3),

@@ -39,7 +39,6 @@ public final class TreePlantServerLifecycleGameTests {
     private static final BlockPos BUSH = RUBBER.east(8);
     private static boolean preparedInThisProcess;
 
-    @GameTest(template = TEMPLATE, manualOnly = true, timeoutTicks = 2400)
     public void normalTerrainSuppliesRealTreeLeavesAndHandCollectibleSticks(GameTestHelper helper) {
         var level = helper.getLevel();
         if (level.getChunkSource().getGenerator() instanceof FlatLevelSource) throw new GameTestAssertException("natural gate requires normal terrain");
@@ -83,7 +82,6 @@ public final class TreePlantServerLifecycleGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, manualOnly = true, timeoutTicks = 400)
     public void prepareTreeProductsForActualServerRestart(GameTestHelper helper) {
         preparedInThisProcess = true;
         var level = helper.getLevel(); force(helper, true);
@@ -137,7 +135,6 @@ public final class TreePlantServerLifecycleGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = TEMPLATE, manualOnly = true, timeoutTicks = 100)
     public void verifyTreeProductsAfterActualServerRestart(GameTestHelper helper) {
         if (preparedInThisProcess) throw new GameTestAssertException("restart verification refuses same-JVM prepare/verify; stop and restart required");
         var level = helper.getLevel(); force(helper, true);
@@ -197,5 +194,24 @@ public final class TreePlantServerLifecycleGameTests {
         var face = hole.getBlockState().getValue(TreeHoleBlock.FACING);
         for (int i = 0; i < 60_000 && !hole.available(face); i++) TreeHoleBlockEntity.serverTick(helper.getLevel(), hole.getBlockPos(), hole.getBlockState(), hole);
         if (!hole.available(face)) throw new GameTestAssertException("restart fixture source never regenerated");
+    }
+
+    /** Required execution-profile cases; original bodies and identities stay unchanged. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> requiredProfileTests() {
+        if (!org.gt6modern.neoforge.gametest.RequiredGameTestProfiles.enabled("ordinary")) return java.util.List.of();
+        return java.util.List.of(
+            new net.minecraft.gametest.framework.TestFunction("defaultBatch",
+                "normalterrainsuppliesrealtreeleavesandhandcollectiblesticks", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 2400, 0L, true, true, 1, 1, false,
+                new TreePlantServerLifecycleGameTests()::normalTerrainSuppliesRealTreeLeavesAndHandCollectibleSticks),
+            new net.minecraft.gametest.framework.TestFunction("defaultBatch",
+                "preparetreeproductsforactualserverrestart", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 400, 0L, true, true, 1, 1, false,
+                new TreePlantServerLifecycleGameTests()::prepareTreeProductsForActualServerRestart),
+            new net.minecraft.gametest.framework.TestFunction("defaultBatch",
+                "verifytreeproductsafteractualserverrestart", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 100, 0L, true, true, 1, 1, false,
+                new TreePlantServerLifecycleGameTests()::verifyTreeProductsAfterActualServerRestart));
     }
 }

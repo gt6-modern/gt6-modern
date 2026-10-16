@@ -1048,36 +1048,6 @@ PR409 loader matrix correction (2026-10-13): preserve any present unreadable Key
 
 PR409 live-cover preservation correction (2026-10-13): a supported matching Key envelope must completely decode present live covers off-host before main, pending or live state is committed. Wrong tag/shape, unknown registration or any codec/behavior/host-state failure quarantines the entire incoming envelope using the existing raw Tag and interaction/tick/destruction gates. Do not replace unreadable paid input with fresh or cached covers. Historical identity-only list defaults and valid empty/absent layouts remain supported. Key-only prechecks reject the shared codec's lossy wrong-element sides-list and present wrong-type host_state fallback; no common codec or other-family reader changes. Sourcea5621b1c passed independent static review; exact combination77eaccb1 compiled and passed52 focused units, all21 ordinary native cases in one invocation, and fresh three-process restart. See the stage report for the finite matrix and source-bound evidence.
 
-
-#### PR408: opaque live-cover preservation and non-energy Safe ticking (2026-10-15)
-
-The live `covers` field now has the same loss-free failure boundary as the two independent paid-refund slots. An unreadable live record is copied verbatim on load/save, blocks native removal and new cover installation, and deactivates cached live covers rather than allowing those cached items to be refunded beneath the authoritative opaque record. Valid owner inventory access remains available. A Safe-only structural check rejects non-compound side-list elements and a present non-compound host-state field before the shared codec can normalize them to empty/default state. The generic codec is unchanged. Supported live records retain configuration and the existing front-displacement/refund behavior.
-
-Precedence is explicit: an opaque outer machine envelope wins over all inner saves and pauses cached refunds/ticking; inside a supported outer envelope, opaque owner/inventory state and live covers each preserve their own slot, independently of decoded pending refunds. A missing whole root is a partial-update no-op. A supported authoritative envelope with no `covers` field clears the old live set and live quarantine; a successfully decoded live payload replaces them. Pending refunds remain independent and drain exactly once even while live covers are opaque.
-
-Mechanical Safe ticks retain attachment host-state refresh and pending refunds, but return before generic catalog energy production/emission. The source inventory has no generator behavior. No core energy rule, generic attachment codec, other storage-family dispatch or new persistent schema is changed. This restores the intended source behavior and adds no gameplay divergence.
-
-### D174 - Redstone sensor cube art follows the block facing, not the B04 panel facing (2026-10-14)
-
-**Context.** The 21 redstone sensors (31000-31023) render their imported
-machines/redstone/sensors/<name>/{colored,overlay}/{front,back,side} sets through the S4
-mapping, so their front layer follows the block state facing. The modern B04 sensor panel also
-carries its own block-entity state: MachineBlockEntity.sensorFrontFacing() defaults to the
-opposite of the block facing and setSensorFacings() can move it independently, and
-SensorPanelRenderer draws the readout text from it.
-
-**Decision.** The cube art keeps following the block facing, as the pinned legacy does:
-MultiTileEntitySensor.getTexture2 selects getTextureFront() when aSide == mFacing,
-getTextureBack() when aSide == OPOS[mFacing], and getTextureSide()/getOverlaySide() on every
-other face. The panel facing is a separate modern presentation concern: it drives the
-block-entity text readout, not the six face textures, and no legacy icon layout depends on it.
-
-**Consequence.** A wrench that only moves the B04 panel facing does not re-orient the sensor front
-texture; re-orienting the art requires turning the block itself. Tying the cube art to the panel
-facing would need the block state to expose that facing, which it does not.
-
-**Links.** docs/topics/ASSET_PROVENANCE.md (S9 redstone sensors)
-
 ### B04 — Complete material Bookshelf and Bottle Crate families (2026-10-12 candidate)
 
 The complete fixed60 metalset calls now feed each of Loader L143/L144:120 products in one stage. Other Chest/Locker/material templates and GT17 wood remain outside it. The catalog grows1518→1636; Mechanical/Key Locked Safe outputs and both six-wood families must remain unchanged. Furniture consumes raw metalset H/R, unlike the Safe templates' doubled values; Bottle Crates always use hardness0.5. No new material table, inventory schema, GUI or rendering transport is introduced.
@@ -1110,3 +1080,258 @@ B04 isolated historical crate fire follow-up (2026-10-13): PR410 review r4257332
 - Generic spray/depaint tools and their production, upstream B02 material/tool manufacture, and independent TCP multiplayer remain actual dependencies. Registered recipe inputs supplied by tests do not prove a new-world upstream production chain. The user waived actual client visual observation, while automated resources/models and server evidence remain required. No stage result closes B04.
 
 Sources: GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1; Loader_MultiTileEntities L132/L138/L186–245, MultiTileEntityChest L134–230/L252–317/L338–415, MultiTileEntityLocker L49–126, TileEntityBase05Inventories L147–166, TileEntityBase06Covers L139–166/L195–202, TileEntityBase09FacingSingle L65–99 and four CoverDetectorRunning classes/AbstractCoverAttachmentDetector. Validation is tracked in the [stage report](reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md).
+
+## B04 native wood furniture identity and input boundary (2026-10-12)
+
+Source: pinned Loader_MultiTileEntities L181–184 and LoaderWoodDictionary L64–175/L666. Add exactly17 GT-owned Bookshelves and17 Bottle Crates by the finite PlankData mapping, sharing the already-delivered storage runtimes. Preserve old Dead bookshelf `gt6modern:machine/storage_item/7900227` and its64-stack/save/paid-cover contract. The other33 products use source16. Do not introduce a7900 alias. Old `7800228` is source index200 foreign Beech, so keep that row, generic behavior, name,64-stack and saved covers unchanged. Native Blue Spruce index239 independently uses7839/8939.
+
+These source furniture rows do not set NBT_MATERIAL. Remove the stale Plastic carryover only from old Dead's newly implemented row; all native furniture uses white modulation of the existing colored wood PNGs, wood sound, fire150, bookshelf2/2 or crate0.5/2, no MAGICAL/GLOWING/tint/world-light bonus. Rainbowood's empty bookshelf therefore has0 enchantment power. All17 exact CC0 sprites already exist and match the pinned source bytes. Use existing geometry and dynamic content renderers, with no new texture imports or runtime schema.
+
+The sixteen `gt6modern:planks` ingredients require their explicit `minecraft:block_state.variant` component, including0. Blue Spruce follows the established single-item `gt6modern:planks2` recipe contract. Recipes reject mixed/incorrect/missing variants, fireproof inputs and wrong items; unrelated components may remain, as in the existing non-strict upstream component ingredient. Source tools/ANY.Wood bolts/glue containers and their remainders are reused.
+
+Acceptance starts at these real registered input items and actual survival crafting/taking/placing the furniture. The current upstream plank blocks are generic shells; this stage does not establish variant-preserving plank placement/harvest or the complete B02/B06 manufacturing/tree chain. The user waived actual-client visual observation; automated resource/model verification remains required. Native two-player actors do not constitute independent TCP multiplayer evidence. These are explicit evidence boundaries, not replacement semantics.
+
+Candidate-specific execution at e4026bd4 passed19 exact-bound native tests, three distinct restart processes and4492 root Java tests/build (4489 fresh,3 unchanged localization tests cached), with49,566 resource hashes unchanged on independent regeneration. The adjacent parent1099-case formal VALID_FAIL remains separate evidence; this small runtime-reuse stage does not claim a new full-repository native pass. Source review found no actionable P1/P2, and B04 remains open.
+
+## B04 reinforced wooden Chest source declaration versus effective fire (2026-10-12)
+
+L133 writes aMat.contains(UNBURNABLE)?0:100, but MultiTileEntityChest extends Base05Inventories, not Base07Paintable. Chest.readFromNBT2 and Base05→Base01 do not consume that declaration. MultiTileEntityBlock passes aWooden/Material.wood.getCanBurn() to Root's fire hooks, making actual flammability/spread150 for all60. Preserve that behavior; catalog expression and independent12-zero/48-hundred source fixture remain provenance, never effective-fire values. No generic evaluator change or inferred item fireResistance.
+
+The material is wood: axe0 effectiveness does not require an axe for drops. Reuse the Chest runtime with half metal H/R, wood sound and no metal requiresCorrectToolForDrops. Source craftingChest is precisely vanilla chest plus trapped_chest in the clean base; broad modern tags are not source evidence. Keep old500178 stack64 and paid-cover recovery-only compatibility. Automated resources/native/restarts remain required despite actual-client visual waiver. [Stage report](reports/B04-REINFORCED-WOOD-CHEST-STAGE-2026-10-12.md); no full-package closure.
+
+The finite candidate passed12 fresh native cases, three fresh restart processes and4496 root tests/build at21c5ea15, with49,863 unchanged regenerated resources. A later pinned-source finding shows Base05 explosion uses GarbageGT.trash, which copies selected stacks into the global recoverable garbage pool before clearing. The reused shared Chest implementation and current assertions miss that transfer. Preserve current execution evidence as bounded PASS, document explosion parity as incomplete, and repair/revalidate it in the following Drawer/Mass candidate; do not silently redefine source trash as destruction.
+
+### B04 — Complete Drawer and Standard Mass Storage boundaries (2026-10-12 candidate)
+
+Exactly the L140/L141 products of all 60 pinned metalset calls are expanded: 120 products, 118 new identities, parent 1846 → 1964. Existing 4000185/6000186 remain valid stack64 items; new variants use source16. Material identity and source H/R are concrete. Recipes consume the actual same-aID metal Chest, source screw/casing forms, wrench/screwdriver tools and ANY.W members. No upstream B02 manufacture or Logistics family expansion is claimed.
+
+The 144-slot/four-compartment Drawer inventory, menus and versioned full-component save schema are reused. The source six-facing shell, exact UP/DOWN click coordinates and identity side-rotation rows replace the earlier horizontal approximation. Wrench rotation returns an invalid new-front paid cover once; historical paid front covers remain recoverable rather than discarded during load. Source Base05 explosion chooses once per each of 144 slots, trashing selected whole stacks into the existing overworld-backed EnderGarbageItemPool before clearing when nextInt(3) != 0; normal removal scatters survivors once. Published Lead4000185 retains its historical direct fullness comparator as a backwards-compatibility difference; the new59 Drawers do not add that non-source output.
+
+Standard Mass Storage remains horizontal. Existing million-capacity inventory/filter/partial/overflow/down-output, saved portable envelope and removal algorithms are unchanged. Source-wrench harvest uses clamp(material.toolQuality,0,15) and existing hardness-dependent payment/collection. World whole/filter/partial are cleared on explosion; an actual surviving sealed shell already previewed by loot may retain whole, never partial. Failed loot and direct explosion callbacks do not fabricate a carrier. Normal partial remainder preservation and bounded512-stack/surplus handling retain their prior decisions.
+
+Both families use their existing CC0 colored and overlay textures. Only colored tint0 is material-tinted and fullbright for the four source GLOWING materials; no world light is emitted. Drawer vertical front/back precede world top/bottom. Standard display classification retains the full precise catalog identity at the real renderer consumer. All automated resources, native lifecycle, three-process restarts and full tests/build remain required; no actual-client observation or independent TCP multiplayer is asserted. Terminal bounded evidence lives in the stage report.
+
+### B04 Drawer/Mass source-trash correction
+
+The earlier Chest/Locker and Drawer descriptions of Base05 explosion as whole-stack destruction were incomplete. Pinned Base05 L147–150 invokes CS.GarbageGT.trash L1374–1404, which copies valid full-component stacks into the global pool before clearing even rejected/blacklisted or saturated inputs. Chest and reinforced wood Chest share MultiTileEntityChest→Base05; ordinary Locker inherits Base09→08→07→06→05, with no intervening explosion override. This candidate fixes those exact families and Drawer using the existing overworld-backed EnderGarbageItemPool and a transient once guard; normal survivors still scatter once. MassStorage explicit slotKill(1) and Safe explicit overrides remain excluded. The preceding reinforced candidate’s PASS remains historical bounded evidence; this source-only checkpoint v0 did not establish garbage recovery parity. Corrected-source15 targeted native cases and three independent restart processes now verify real pool/Dump transfer, persistence and no replay; final4522 Java tests/build passed. The formal COMPLETE result and inherited failures remain explicitly bounded in the stage report.
+
+Drawer typed crowbar recovery follows Base06Covers L140–162 before cover-specific behavior: remove only after preparing10000 work, apply payment once, return the complete paid cover once, and allow recovery of historical front covers without enabling new front placement. Actual last-use/exhausted-tool native tests passed on73f6c695. Standard cover tests invalidate/requery real native capabilities rather than treating an invalidated raw reference as a new policy wrapper.
+
+The earlier Chest/Locker and Drawer descriptions of Base05 explosion as whole-stack destruction were incomplete. Pinned Base05 L147–150 invokes CS.GarbageGT.trash L1374–1404, which copies valid full-component stacks into the global pool before clearing even rejected/blacklisted or saturated inputs. Chest and reinforced wood Chest share MultiTileEntityChest→Base05; ordinary Locker inherits Base09→08→07→06→05, with no intervening explosion override. This candidate fixes those exact families and Drawer using the existing overworld-backed EnderGarbageItemPool and a transient once guard; normal survivors still scatter once. MassStorage explicit slotKill(1) and Safe explicit overrides remain excluded. The preceding reinforced candidate’s PASS remains historical bounded evidence; this source-only checkpoint v0 did not establish garbage recovery parity. Fresh corrected-source verification is pending.
+
+
+### B04 finite material Hopper/Queue candidate (2026-10-12)
+
+- Expand all60 fixed metalset products for both L145/L146 together. Preserve published8000190/8200191 registry identities and default stack64;118 new identities use source stack16. The two former unresolved representatives now carry their actual Lead material/name/tint.
+- Source harvest level is explicitly0, independent of material tool quality. Reuse existing wrench recognition/work payment but not Safe's material-quality threshold. Source recipes consume vanilla chest or trapped_chest, two plates, three curved plates and actual wrench/hardhammer remainders; each ANY.W ingredient independently accepts Tungsten or Sintered Tungsten.
+- Source explosion trash means depositing selected whole stacks in the existing garbage pool before clearing. Blacklist refusal/saturation still clears selected inventory; survivors scatter once. No inventory schema, global-pool algorithm or other family is changed by this stage. MassStorage's explicit slotKill contract remains separate.
+- Keep existing modern cover-filtered loose pickup and refusal-without-debit for unsupported destructive ejection; no new direct fullness comparator. GLOWING lights colored quads only, emits no world light, and leaves overlays ambient-lit. The dedicated Hopper six-facing geometry takes precedence over generic future horizontal model branches.
+- Source candidate only: official generator, runData, JUnit/full build, native and three-process evidence remain required. Real client visual QA is owner-waived; resource/model/tint automation is not waived. B04 stays ACTIVE.
+
+
+### B04 Item Barrel / Plastic Box existing-identity and reset boundaries (2026-10-13)
+
+This finite stage changes acquisition/physical consumers for17 already-registered products. Historical modern empty stacks64 remain compatible with player/Ender Chest saves, although pinned source registrations use16. Existing positive whole/partial portable payload guards continue to enforce1; no new schema or generic migration mechanism is introduced.
+
+The four Plastic Box source recipes are **destructive reset conversions**, in order **6996→6993→6994→6995→6996**. A single matching input item is accepted regardless of NBT/components; fresh output count1 carries no contents, filters, names or paid-cover data. This includes a1024→128 downgrade. Source CR.DEF_NCC has no KEEPNBT and uses item/damage matching; SourceShapelessRecipe already has those fresh-output semantics. The scope decision explicitly preserves this source behavior rather than implementing a lossless capacity upgrade. Existing protections in other recipe types remain unchanged. All4 items now warn about this destruction in en_us and zh_cn. Normal world removal still returns paid covers through its existing separate recovery path; the complete-carrier reset test additionally supplies saved real paid-cover BE components and asserts that none migrate.
+
+Acquisition binds15 truthful native-component recipes, with exact planks/plates/long rods/screws/tools, and4 resets. Barrel r is soft hammer (CR L355), not file. Skyroot/Weedwood require real named plank providers and stay blocked; plates do not satisfy them. Other special woods, ironwood's LiveRoot route, magic iron inputs and plastics can have valid B04 component recipes without proving their complete B02/B05/B06 natural production chains.
+
+All17 use source aUtilWood sound/axe effectiveness. Base07 consumes declared fire0/100 and maximum light opacity; this differs from Chest's Base05 fire150 path. The utility shell is nonopaque but blocks light15; source redstoneLight permits hand harvesting, so material tool quality is recorded without inventing a wrench-only/tier admission rule. Existing H/R comes from Gt6Blocks. Whole MassStorage contents are explicitly killed before inherited Base05 explosion; source transient staging is not modern persistent inventory, and whole storage is never credited to the garbage pool by this stage. Existing modern immediate acceptance, partial preservation and sealed loot-preview ordering remain unchanged.
+
+This is a source-only, unvalidated candidate; [current gates](reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md) remain required.
+
+
+### Item Barrel / Plastic Box acceptance update — 2026-10-13
+
+Final tested source0114dea3 retains2082 catalog entries and adds0 registrations;15 acquisition recipes plus4 explicitly destructive fresh-output resets are generated. Skyroot/Weedwood remain blocked on real plank providers. Final4558 Java tests have zero failures/errors/skips (NeoForge2134 fresh, other modules UP-TO-DATE), official build/gates pass,51,657 generated resources are stable with zero writes/deletes. Barrel10 focused native and three independent restart processes pass. Default full native on precedingf4dd34de is1166/1159PASS/7 requiredFAIL, including all13 Hopper+10 Barrel PASS; subsequent one-line Weight fixture correction passes its exact native case, without a new full-suite-green claim. LU passes this full run but its historical failure cause remains unknown. See [final acceptance and historical boundaries](reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md#final-acceptance--2026-10-13-0310-utc). B04 remains ACTIVE.
+
+## B04 ten-tier Conveyor consumers and conservation boundary (2026-10-13)
+
+Pinned source: `gregapi/cover/covers/CoverConveyor.java`, `ST.move/put/canTake/canPut`, `CS.GarbageGT`, `TileEntityBase06Covers`, and `MultiTileEntityEnderGarbageDump` at `3703e40308c8c030763fd6297dea8b210d2a77b1`.
+
+Only the existing ten Conveyor identities 12040–12049 gain a platform movement consumer. Other ITEM_MOVER / TRANSFER_ITEM evaluations stay inactive. Scheduling uses the current server's global tick modulo 512,256,128,64,32,16,8,4,2,1; no local age, day time, accumulated cooldown, energy fee, voltage gate or catch-up. Refresh cover-only stopped first, execute Conveyor pre, then the host's ordinary tick. Machine on/off or Hopper redstone lock is not substituted for cover stopped. Each side uses ascending source and destination slots and stops after the first positive pair, limited to 64 and item/slot limits.
+
+The first consumer host set is local Bookshelf/Drawer/Locker/Hopper/Queue/Standard Mass Storage/Item Barrel/Plastic Box, both existing item-pipe lanes, and BatteryBox. Safe allows legal non-front installation and paid recovery, but exposes no automation inventory. Chest/BottleCrate/Bin/Inserter do not become cover hosts. B04 relay ownership and B02 processing/B07 formed-part restoration are still unimplemented host tails. B04 relay is this package's remaining responsibility, not an external whole-B02 blocker. Existing unsupported or illegal-face paid covers remain recovery-only. This set does not mean all source IInventory hosts or B04 are complete.
+
+Extraction always uses real face/cover/slot permissions. The finite move-local source view may return only its just-extracted same-slot, full-component remainder to the owned backing. Queue public slot1 maps to its physical last slot through the existing policy; Bookshelf embeds cover predicates in its sided handler, so only restitution uses its known same-index owned unsided handler. Neither grants public reverse automation. Mass virtual output restores its pre-extraction filter/units/partial/mode with only undelivered whole items, including the last-whole reset-filter case. Item pipes restore their occupied raw slot without recording new input or changing receivedFrom. No shared protocol, persistent buffer or new inventory engine is introduced.
+
+Strong conservation support is limited to these local native inventories and verified vanilla chest (both double-chest halves already loaded), barrel, hopper and furnace side views. Relay/controller aliases and unknown third-party endpoints are not activated. An implementation that commits and then throws, re-enters or lies about accepted counts is outside the helper contract; this stage does not claim atomic rollback for it. Simulated or rejected moves never create an item-restoration credit.
+
+World put preserves rail/collision refusal, stationary air ejection, and fire/lava/bottom-air to the same overworld-backed Ender Garbage pool and real Dump. The old bottom predicate is translated relative to the modern minimum build height: air at or below that boundary goes to the pool. Deliberate modern conservation corrections: spawn failure returns all extracted items; pool saturation deducts only the exact accepted count, never the source's saturated-away excess. Existing Hopper/Dump dangerous-output refusal is unchanged. No new garbage pool is created.
+
+All ten use actual source crafting 6 rubber plates + 2 same-tier motors + 1 native conductor (front six insulated cables, last four Graphene wire; MV permits Cu and AnnealedCu). This does not implement the B02 motor manufacturing chain. Source screwdriver work1000 and crowbar work10000 use the real tool ratio adapter. A planned tool wear beyond maximum is rejected before changing the cover. Ordinary hand USE neither flips nor freely removes a Conveyor. Pipe installation is import-default and screwdriver remains import-locked. Existing outward persistence is retained, synchronized to the front/reversed-back CC0 animated surfaces, and reset to source defaults on a fresh installation.
+
+This remains an incomplete finite-stage candidate. Source-bound Java/build, stable generation, native and three-process results are recorded with their original heads and retained failures in the [stage evidence](reports/B04-CONVEYOR-COVER-ACCEPTANCE-2026-10-13.md). Final source-bound Java/build4,642 PASS, stable51,667-resource generation, Conveyor41 native PASS and fresh three-process restart PASS are recorded on `fdddd90a`; the overall default native gate remains FAIL at1,221/1,215/6 with six retained environment failures. Independent TCP and external draft review remain open; no whole-B04 closure is asserted.
+
+### B04 Pump candidate ownership and source semantics (2026-10-13)
+
+Pump 12020–12029 uses the existing server tick phase (5 modulo 20), not a new persistent clock. Fluid pipes are IN-only, including normalization of historical OUT state; ordinary supported machines default OUT. Screwdriver direction work is 1000, crowbar recovery work 10000, charged through the existing real tool adapter after host/player/current-owner validation. Stopped controls active transfer only; passive face fill/drain policy remains source-defined.
+
+Transfer uses known real owned providers and existing TransactionalFluidTransfer. Pipe rollback reuses ComponentFluidPipeTank.TransferSession and does not mark returned fluid as newly received; processing output rollback remembers individual original tank debits and does not expose public output fill. Registry-aware processing-fluid schema 2 retains full FluidStack components and reads schema 1 without changing recipe/energy algorithms. New persistence decoding rejects partial malformed component results before either tank bank is replaced.
+
+That initial checkpoint was INCOMPLETE/NOT_RUN. The validated finite-stage update below supersedes its test status; Motor/B02 upstream availability is not fabricated.
+
+B04 historical crate preservation follow-up (2026-10-13): old Oak8700229 and Lead8600189 stage crate main plus independent paid-cover snapshot before committing either. Bad present root/envelope/main/covers retain the complete original incoming Tag and block interaction, cached automation, ordinary harvest/explosion and refunds until a supported snapshot replaces both fields. Supported missing main/covers mean the legitimate empty historical shell/layout; absent outer field stays a partial-update no-op. This closes PR410 [review r4256966807](https://github.com/gt6-modern/gt6-modern/pull/410#discussion_r4256966807), including fresh/reused recovery without stale refunds; forced world edits remain outside this contract. Other machine families, Key/Safe repair paths and the shared cover codec are unchanged. New source-bound validation is pending; see the [material report](reports/B04-MATERIAL-BOOKSHELVES-BOTTLE-CRATES-2026-10-12.md).
+
+
+B04 isolated historical crate fire follow-up (2026-10-13): PR410 review r4257332045 showed FireBlock.checkBurnOut can remove old Oak without mining/explosion guards. Only hasUnreadableBottleCrateSnapshot now yields0 in both existing fire hooks; readable Oak150/Lead0 remain unchanged. The same isolated state denies canEntityDestroy for proven Wither/Dragon vanilla callers; other results delegate unchanged. No new piston/fluid/Enderman behavior or generic framework is added. Prepared real fire-engine, independently observed scheduled-fire and limited boss permission-hook checks are pending execution; prior6df results retain their original scope. See the material-stage report for the exact source boundary.
+
+
+### Pump validation and test-preparation boundaries — 2026-10-13
+
+The final full native fixture uses current owner identity, BLOCK_TICKING/entity visibility, the public level save/flush to drain pending entity IO, and a change from the newly loaded pipe's persisted last-flow baseline before beginning phase observation. A positive old timestamp or saved stopped bit does not establish a tick in this process. The original750mB snapshot, stale owned-session rejection after physical eviction (including clearRemoved),41-tick phase probe and timeout remain unchanged. This preparation corrects the retained first formal Pump failure; the corrected formal run passes all40 Pump cases.
+
+The real three-process test proves saved direction/components/paid player inventory, far-tier physical unload and later reload, real screwdriver changes, sealed-source zero debit and resumed natural transfer. It does not claim to have triggered execute-shortfall restoreExactly: short acceptance/exception restitution is separately covered by platform transaction tests using the actual owned source. No fake native handler or independent TCP client is used. Client visual observation is owner-waived; automated resources/renderer tests are not waived.
+
+Full default native remains FAIL at1,265/1,257/8. Six retained cases require natural terrain/seed or a real restart outside the default flat same-JVM harness. The two historical-crate fire tests require doFireTick=true while GameTestServer fixes it false; both pass in the separate ordinary dedicated-server run. Do not enable fire globally across retained formal structures, skip these cases silently, or call the default full suite green. B04 remains ACTIVE and this stage's private checkpoint does not substitute for external review/publication/merge.
+
+
+### Robot Arm raw slots, ownership and execution evidence — 2026-10-13
+
+Use a separate finite Robot Arm endpoint adapter: legacy ST.moveFrom/moveTo selects a real inventory slot, while ST.SIDE_ANY permits any accepting face and the other endpoint retains sided traversal. Simulation alone does not grant raw access. Prove supported class/family, loaded current owner and disjoint physical-owner sets; double chests carry both owners. Source restitution is restricted to the just-extracted slot/components/count, never a public reverse automation capability. Queue public slot1 must not be mistaken for raw slot1; Mass whole-count output restoration uses its existing snapshot path.
+
+New placement always checks canInstallAttachment. Retained exact live Robot covers on supported owners do not reapply the placement face each tick, matching CoverData.tickPre/CoverRobotArm; historical recovery-only records do not become active. Bookshelf button decrement follows Robot pre-tick even without an unrelated Conveyor, preserving the last pulse. A narrowly gated LOWEST secondary-use screwdriver event enables only the original paid block route and respects cancellation/DENY; it does not pay or mutate configuration itself.
+
+Physical unload evidence requires actual old-owner removal before FULL-only owner reload; adjacent generation dependency is not eviction. Packet evidence explicitly pairs fresh server/client mirror epochs, then rejects old packets within the current epoch. ABC captures a new-process tick baseline and drains holder/entity IO before transfer, retaining original payload and paid player inventory across three real processes. No fixed idle count or saved positive timestamp substitutes for preparation. Final89b40ffa passes35 automatic Robot cases, three JVM phases and4,733 Java/build cases. Full default formal remains1,300/1,292/8 environment FAIL; do not enable fire globally or call the aggregate green. Recipe acquisition and unverified host/TCP tails remain open.
+
+
+### Retriever finite ownership, opaque saves and authoritative connection state — 2026-10-13
+
+Use the existing ordinary physical-sided endpoint/owner-set contracts, not Robot designated slots or a new universal endpoint framework. A successful first pair charges all already visited pipes, not just a route. Source-unspecified equal-cost scan ties use deterministic coordinates. Read physical arms from the already-loaded current chunk: native evidence confirms LevelChunk onPlace reentrancy can leave BE.getBlockState stale; no fixture refresh or force-load substitutes for this.
+
+Exact1031 malformed/future snapshots preserve the entire incoming BE envelope, including paid covers and unknown fields, while refusing ticking, cached automation and ordinary destruction. Empty/partial input cannot release quarantine; a fully validated replacement clears old superclass persistent projections through public APIs. Valid old generic fields migrate without rewriting accepted numeric spelling. Raw visual packets validate before generic normalization and expose only inversion. Unparseable sample text stays verbatim and fails closed until deliberate paid clear/removal. Registered AttachmentType deletion lacks a live registered fixture and remains NOT_COVERED.
+
+9c38b10d passes4,761 Java/build and14 native cases plus three-process ABC. ABC post-PASS driver marker-read tickets are temporary, after confirmed stopped ticks, released before save/stop; they do not establish consumer no-force. Full default formal1,314/1,306/8 is FAIL on retained environment preconditions, not all-green. Independent TCP, unknown handlers/commit-after-throw and natural acquisition remain open. No unregistered recipe/provider was activated.
+
+
+### Vent finite ambient intake and natural-tick evidence — 2026-10-13
+
+Keep ambient intake finite and owned. Only the three admitted ticking-fluid host
+families dispatch to their existing face/null handlers; no universal capability,
+raw tank bypass or new gas/energy source. First positive fill ends the due offer,
+including partial acceptance. Unknown dimensions receive no default air. Keep
+Bronze's existing weak fluid contract explicit rather than silently pretending
+it enforces catalog thermal/gas-tightness rules. Do not register cover crafting
+before separately completing natural acquisition.
+
+Chunk FULL visibility is not entity ticking. Each test owns its actual footprint
+with temporary regionTicket2 and symmetric cleanup. Empty native dimensions need
+real registered presence for ordinary block-entity ticks; stable observer mode
+begins only after survival payment and never proves later survival actions.
+Six-face cleanup restores original blocks before finally releasing every owned
+ticket; physical-unload evidence remains a separate path without player tickets.
+No direct runtime tick, fixed idle, resetEmptyTime or persisted forced chunk proves
+natural collection. Keep the failed preparation/driver rounds and their worlds.
+
+e8d8c9d final Java/build4,778 PASS distinguishes2,306 fresh from2,472 UP-TO-DATE;
+8 targeted and8 formal Vent cases PASS. ABC binds2196c36e in three actual processes.
+Default formal1,322/1,314/8 is still FAIL for inherited environment prerequisites,
+not an all-green suite. Natural acquisition, custom worlds and independent TCP
+remain open; B04 remains ACTIVE.
+
+
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+See [candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md) for unrun verification and remaining upstream/client/network gates. This is not package completion.
+
+
+#### PR408: opaque live-cover preservation and non-energy Safe ticking (2026-10-15)
+
+The live `covers` field now has the same loss-free failure boundary as the two independent paid-refund slots. An unreadable live record is copied verbatim on load/save, blocks native removal and new cover installation, and deactivates cached live covers rather than allowing those cached items to be refunded beneath the authoritative opaque record. Valid owner inventory access remains available. A Safe-only structural check rejects non-compound side-list elements and a present non-compound host-state field before the shared codec can normalize them to empty/default state. The generic codec is unchanged. Supported live records retain configuration and the existing front-displacement/refund behavior.
+
+Precedence is explicit: an opaque outer machine envelope wins over all inner saves and pauses cached refunds/ticking; inside a supported outer envelope, opaque owner/inventory state and live covers each preserve their own slot, independently of decoded pending refunds. A missing whole root is a partial-update no-op. A supported authoritative envelope with no `covers` field clears the old live set and live quarantine; a successfully decoded live payload replaces them. Pending refunds remain independent and drain exactly once even while live covers are opaque.
+
+Mechanical Safe ticks retain attachment host-state refresh and pending refunds, but return before generic catalog energy production/emission. The source inventory has no generator behavior. No core energy rule, generic attachment codec, other storage-family dispatch or new persistent schema is changed. This restores the intended source behavior and adds no gameplay divergence.
+
+### B04 supported storage tick/cover preservation follow-up — 2026-10-15
+
+The supported Locker, Drawer, Bookshelf and generic Mossy Chest hosts return after
+all Conveyor/Robot Arm/Pump/Vent pre-ticks and Bookshelf post-cover countdown work,
+before generic shell energy generation. Locker detector post-work remains outside
+that return. Material and reinforced Chests already return earlier and are not new
+leaks; unsupported charging/filter/loot/inserter/foreign-wood shells are not enabled.
+
+Exactly377 newly expanded cover-capable identities retain opaque live cover NBT:
+60 material and17 native Bookshelves,60 Lockers,60 Drawers,60 standard Mass stores,
+and120 Hopper/Queue variants. Strict staging rejects malformed structural shapes
+before the shared codec normalizes them. The incoming record replaces cached live
+cover execution/refunds; no new cover can be installed and native mining/explosion
+entrypoints cannot discard or pay out the retained shell. Supported reload restores
+configuration; a supported coverless snapshot clears the quarantine. Locker keeps
+its entire rejected envelope and blocks cached inventory/menus/detectors, preserving
+its existing atomic inventory-and-covers transaction. Other listed families retain
+the cover slot independently of supported inventory state. No universal codec,
+core energy rule, recipe or new persistent schema changes.
+
+The earlier audit overcount is corrected: reinforced500–559 already use
+MaterialChestLockerVariant.WOOD_CHEST and whole-envelope recovery;7800228 is an
+unsupported foreign wood placeholder. Existing-main generic cover-loss paths are
+separately assessed, not represented as fixed by this377-identity expansion.
+
+### B04 existing-main paid-cover preservation scope — 2026-10-15
+
+A separate follow-up extends the same guard to exactly 26 already implemented
+owners: the six BookshelfVariant wooden shelves, logistics Mass 6200187, the 17
+ItemBarrelBoxVariant identities, Mossy Chest 32745 and historical Bin 32709. These
+are supported inventory/transport hosts with existing modern paid-cover saves, so
+silently discarding unreadable records is not a compatibility contract to retain.
+The first 25 have source-supported live covers; the Bin's pinned allowCovers=false
+remains authoritative. Its historical generic-shell cover record is recovery-only:
+no installation, host-state refresh or cover execution is enabled. Exact identity
+selection prevents expanding this preservation policy to unsupported placeholders.
+
+### B04 combined-invalid storage snapshots — 2026-10-15
+
+Within the same 403 implemented owners, rejecting outer identity/schema or main
+inventory data retains the complete incoming machine envelope before any live
+mutation. Existing family codecs stage main state with inert callbacks; all six
+non-Locker codecs throw on rejection. This does not combine cover-only quarantine
+with otherwise valid inventory: valid main plus opaque covers remains independently
+usable. Cached automation/player/menu access is dynamically blocked only while the
+whole snapshot is opaque. Missing root is a no-op. Healthy missing-main old shells
+retain each family's existing semantics, including Locker's empty default; once
+quarantined, every scoped family requires an explicit supported main snapshot
+(including a valid empty snapshot) to release the retained owner.
+
+### B04 universal relay sided analog adapter (2026-10-12)
+
+The universal extender30255 retains the pinned server-tick front-redstone, other-five maximum, and front-comparator samples. The universal bridge30755 remains query-time. Weak-power query direction and comparator physical side have different pinned caller conventions: weak bridge reads the same physical face it emits on; analog bridge reads the opposite physical face. Neither is reinterpreted using the inventory/fluid target resolver. Base strong output is zero; installed emitter/progress-scale covers replace the default output even when the replacement is zero. Other implemented cover families preserve the native output.
+
+Minecraft1.21.1 has no side parameter on BlockState.getAnalogOutputSignal. A narrow two-call-site ComparatorBlock.getInputSignal redirect supplies the actual vanilla consumer direction only for the two universal profiles. It covers direct and one-solid-block input while preserving vanilla item-frame maximum and unrelated analog producers. Other extender/bridge consumers pass the neighbor's physical face explicitly. The unsided API on30755 returns zero because it has no unique source face: this is an explicit limitation for directionless external consumers, not a six-face maximum and not a change to directional vanilla/GT consumers. The extender30255 has a unique cached analog value and exposes it unsided exactly.
+
+Loaded-only neighbor/current-host checks prevent forcing chunks and stale-object reads. Double-chest analog first checks the partner's loaded/live presence. Real signal chains are admitted; an actual same-runtime reentrant cycle returns zero rather than overflowing the server stack. Redstone samples and query guards remain transient, as in the pinned source; existing schema1/facings and inventory/fluid/sensor contracts remain unchanged. Bridge output changes are polled during its loaded server tick solely to schedule modern neighbor/comparator refresh; its returned value is always computed at query time.
+
+The two original9-slot source recipes bind StainlessSteel pipeMedium to existing FLUID_PIPE26162 and Pt pipeMedium to existing ITEM_PIPE25202, matching the pinned factories. Circuit T3 is the existing registered standalone_multi_item_technological_30303 (MultiItemTechnological30303 / Circuit_Advanced / OD_CIRCUITS[3]). Its upstream manufacture remains DEFERRED_RECIPE; this stage proves crafting from supplied canonical inputs, not an ore-to-T3 survival progression closure. It does not duplicate25202 manufacturing or invent substitute ingredients.
+
+Sources: GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1, MultiTileEntityExtender108–117/160–166, MultiTileEntityBridge103–104/143–144, TileEntityBase01Root577–594, TileEntityBase06Covers387–415, MultiTileEntityBlock203/211, AbstractCoverDefault78–80, Loader_MultiTileEntities1960/1975 and MultiItemTechnological702. Modern call sites are ComparatorBlock.java98/105 from NeoForge21.1.230's Minecraft1.21.1 source artifact. See the dated stage report for validation status; package completion remains open.
+
+### D174 - Redstone sensor cube art follows the block facing, not the B04 panel facing (2026-10-14)
+
+**Context.** The 21 redstone sensors (31000-31023) render their imported
+machines/redstone/sensors/<name>/{colored,overlay}/{front,back,side} sets through the S4
+mapping, so their front layer follows the block state facing. The modern B04 sensor panel also
+carries its own block-entity state: MachineBlockEntity.sensorFrontFacing() defaults to the
+opposite of the block facing and setSensorFacings() can move it independently, and
+SensorPanelRenderer draws the readout text from it.
+
+**Decision.** The cube art keeps following the block facing, as the pinned legacy does:
+MultiTileEntitySensor.getTexture2 selects getTextureFront() when aSide == mFacing,
+getTextureBack() when aSide == OPOS[mFacing], and getTextureSide()/getOverlaySide() on every
+other face. The panel facing is a separate modern presentation concern: it drives the
+block-entity text readout, not the six face textures, and no legacy icon layout depends on it.
+
+**Consequence.** A wrench that only moves the B04 panel facing does not re-orient the sensor front
+texture; re-orienting the art requires turning the block itself. Tying the cube art to the panel
+facing would need the block state to expose that facing, which it does not.
+
+**Links.** docs/topics/ASSET_PROVENANCE.md (S9 redstone sensors)
+
+
+#### T113/D061 composed inventory reconciliation — 2026-10-16
+
+The B04 composed candidate has eight real screen classes. MechanicalSafeScreen was already included in the strict gate; UsbSwitchScreen was omitted although USB_SWITCH and HDD_SWITCH were registered. Retain the exact inventory comparison and every existing registration check, add this one screen and both specific menu bindings, and reconcile the UI audit. Safe's fixed 15-slot layout and USB/HDD's sixteen/one media slots do not establish a shared progress, tank or energy widget contract; vanilla container lifecycle remains sufficient. No shared UI framework is introduced and no gate is bypassed. See topics/UI_COMPONENT_AUDIT.md for the full current inventory and semantic comparison.

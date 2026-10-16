@@ -24,6 +24,14 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import org.gt6modern.core.attachment.AttachmentBehavior;
 import org.gt6modern.core.attachment.AttachmentCatalogEntry;
 import org.gt6modern.core.attachment.CatalogAttachmentBehavior;
+import org.gt6modern.core.attachment.ConveyorCoverProfile;
+import org.gt6modern.core.attachment.RobotArmCoverProfile;
+import org.gt6modern.core.attachment.RetrieverCoverProfile;
+import org.gt6modern.core.attachment.RetrieverCoverState;
+import org.gt6modern.core.attachment.PumpCoverProfile;
+import org.gt6modern.core.attachment.VentCoverProfile;
+import org.gt6modern.core.attachment.DrainCoverProfile;
+import org.gt6modern.core.attachment.PressureValveCoverProfile;
 import org.gt6modern.core.attachment.AttachmentId;
 import org.gt6modern.core.attachment.AttachmentHostRequirement;
 import org.gt6modern.core.attachment.AttachmentInteraction;
@@ -68,6 +76,9 @@ public final class SideAttachmentInteractions {
                     || safeHost.keyLockedSafe() != null && !safeHost.keyLockedSafe().allowInteraction(player))) {
             return ItemInteractionResult.FAIL;
         }
+        if (unreadableRetriever(blockEntity) || PressureValveCoverHosts.unreadable(blockEntity)) return ItemInteractionResult.FAIL;
+        var valveWrench = pressureValveWrench(stack, level, pos, player, hit, blockEntity);
+        if (valveWrench != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return valveWrench;
         Direction direction = hit.getDirection();
         AttachmentSide side = AttachmentDirections.attachmentSide(direction);
         SideAttachmentComponent component = host.attachments();
@@ -79,6 +90,16 @@ public final class SideAttachmentInteractions {
         );
 
         if (installed != null) {
+            if (org.gt6modern.core.attachment.CraftingCoverState.isCrafting(installed.id())) {
+                return CraftingCoverInteractions.use(stack, level, pos, player, hit, blockEntity, host, installed);
+            }
+            if (PressureValveCoverProfile.find(installed.id()).isPresent() && !validPressureValveHit(level, pos, hit))
+                return ItemInteractionResult.FAIL;
+            if ((ConveyorCoverProfile.find(installed.id()).isPresent() || PumpCoverProfile.find(installed.id()).isPresent()
+                    || RobotArmCoverProfile.find(installed.id()).isPresent() || RetrieverCoverState.isRetriever(installed.id())
+                    || VentCoverProfile.find(installed.id()).isPresent() || PressureValveCoverProfile.find(installed.id()).isPresent() || DrainCoverProfile.find(installed.id()).isPresent()) && !hit.getBlockPos().equals(pos)) {
+                return ItemInteractionResult.FAIL;
+            }
             if (blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity machine
                     && machine.massStorage() != null
                     && CoverControllerBehavior.ID.equals(installed.id())) {
@@ -145,9 +166,46 @@ public final class SideAttachmentInteractions {
         if (behavior == null) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
+        boolean crafting = org.gt6modern.core.attachment.CraftingCoverState.isCrafting(behavior.id());
+        if (crafting && (!CraftingCoverInteractions.canUse(stack, level, pos, player, hit, blockEntity, host))) {
+            return ItemInteractionResult.FAIL;
+        }
+        boolean conveyor = ConveyorCoverProfile.find(behavior.id()).isPresent();
+        boolean pump = PumpCoverProfile.find(behavior.id()).isPresent();
+        boolean vent = VentCoverProfile.find(behavior.id()).isPresent();
+        boolean valve = PressureValveCoverProfile.find(behavior.id()).isPresent();
+        boolean drain = DrainCoverProfile.find(behavior.id()).isPresent();
+        boolean robotArm = RobotArmCoverProfile.find(behavior.id()).isPresent();
+        boolean retriever = RetrieverCoverState.isRetriever(behavior.id());
+        if ((conveyor || pump || vent || valve || drain || robotArm || retriever) && (!hit.getBlockPos().equals(pos)
+                || !canUseConveyor(level, pos, player, direction, stack, blockEntity))) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (drain && !DrainCoverHosts.supports(blockEntity)) {
+            message(player, "message.gt6modern.cover.drain.unsupported_host");
+            return ItemInteractionResult.FAIL;
+        }
+        if (valve && !validPressureValveHit(level, pos, hit)) return ItemInteractionResult.FAIL;
+        if (valve && !level.isClientSide && (!(level instanceof net.minecraft.server.level.ServerLevel server)
+                || !PressureValveCoverHosts.canInstall(server, blockEntity, direction))) {
+            message(player, "message.gt6modern.cover.pressure_valve.unsupported_host");
+            return ItemInteractionResult.FAIL;
+        }
+        if (blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity relayHost
+                && org.gt6modern.neoforge.machine.UniversalControlPorts.universal(relayHost)
+                && behavior instanceof CatalogAttachmentBehavior detector
+                && org.gt6modern.neoforge.machine.UniversalDetectorCovers.supported(detector)
+                && (!hit.getBlockPos().equals(pos) || player.isSpectator()
+                    || !player.mayUseItemAt(pos, direction, stack)
+                    || (!level.isClientSide && !relayHost.canUseStorage(player)))) {
+            return ItemInteractionResult.FAIL;
+        }
         if (!compatibleHost(behavior.id(), blockEntity) || !host.canInstallAttachment(side)) {
             if (!level.isClientSide) {
-                message(player, "message.gt6modern.cover.incompatible_host");
+                message(player, conveyor ? "message.gt6modern.cover.conveyor.unsupported_host"
+                    : pump ? "message.gt6modern.cover.pump.unsupported_host"
+                    : vent ? "message.gt6modern.cover.vent.unsupported_host"
+                    : robotArm ? "message.gt6modern.cover.robot_arm.unsupported_host" : "message.gt6modern.cover.incompatible_host");
             }
             return ItemInteractionResult.SUCCESS;
         }
@@ -168,6 +226,18 @@ public final class SideAttachmentInteractions {
         }
         if (!level.isClientSide) {
             SideAttachment initial = behavior.defaultAttachment();
+            if (conveyor && behavior instanceof CatalogAttachmentBehavior catalog) {
+                initial = catalog.withOutward(initial, !ConveyorCoverHosts.isItemPipe(blockEntity));
+            }
+            if (pump && behavior instanceof CatalogAttachmentBehavior catalog) {
+                initial = catalog.withOutward(initial, !PumpCoverHosts.isFluidPipe(blockEntity));
+            }
+            if (robotArm && behavior instanceof CatalogAttachmentBehavior catalog) {
+                var configuration = RobotArmCoverProfile.find(behavior.id()).orElseThrow()
+                    .initialConfiguration(RobotArmCoverHosts.isItemPipe(blockEntity));
+                initial = catalog.withOutward(initial, configuration.outward()).withState(
+                    initial.state().with("slot", Short.toString(configuration.selection())));
+            }
             if (stack.is(Gt6Items.SELECTOR_TAG.get())) {
                 int mode = stack.getOrDefault(
                     Gt6DataComponents.SELECTOR_CONFIGURATION.get(),
@@ -214,7 +284,25 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()) {
+        if (RetrieverCoverState.isRetriever(installed.id())) {
+            return interactWithRetriever(stack, level, pos, player, side, component, installed, host);
+        }
+        if (RobotArmCoverProfile.find(installed.id()).isPresent()) {
+            return interactWithRobotArm(stack, level, pos, player, side, component, installed, host);
+        }
+        if (ConveyorCoverProfile.find(installed.id()).isPresent()) {
+            return interactWithConveyor(stack, level, pos, player, side, component, installed, host);
+        }
+        if (VentCoverProfile.find(installed.id()).isPresent() || PressureValveCoverProfile.find(installed.id()).isPresent() || DrainCoverProfile.find(installed.id()).isPresent()) {
+            return interactWithVent(stack, level, pos, player, side, component, installed, host);
+        }
+        if (PumpCoverProfile.find(installed.id()).isPresent()) {
+            return interactWithPump(stack, level, pos, player, side, component, installed, host);
+        }
+
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost
+                && (lockerHost.isMaterialLocker() || (org.gt6modern.neoforge.machine.UniversalControlPorts.universal(lockerHost)
+                    && universalDetector(installed)))) {
             if (ToolItemStateAdapter.supportsAction(stack, "crowbar")) {
                 if (level.isClientSide) return ItemInteractionResult.SUCCESS;
                 if (!lockerHost.canUseStorage(player) || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) return ItemInteractionResult.FAIL;
@@ -227,7 +315,8 @@ public final class SideAttachmentInteractions {
                 player.getInventory().setChanged();
                 return ItemInteractionResult.SUCCESS;
             }
-            if (runningDetector(installed)) {
+            if (runningDetector(installed) || (org.gt6modern.neoforge.machine.UniversalControlPorts.universal(lockerHost)
+                    && universalDetector(installed))) {
                 return interactWithLockerDetector(stack, level, pos, player, side, component, installed, lockerHost);
             }
             if (incompatibleLockerController(installed.id())) {
@@ -355,6 +444,11 @@ public final class SideAttachmentInteractions {
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
+    private static boolean universalDetector(SideAttachment attachment) {
+        return Gt6Attachments.REGISTRY.require(attachment.id()) instanceof CatalogAttachmentBehavior catalog
+            && org.gt6modern.neoforge.machine.UniversalDetectorCovers.supported(catalog);
+    }
+
     private static boolean runningDetector(SideAttachment attachment) {
         return Gt6Attachments.CATALOG.get(attachment.id()).filter(SideAttachmentComponent::isLockerRunningDetector).isPresent();
     }
@@ -374,15 +468,25 @@ public final class SideAttachmentInteractions {
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         if (!host.canUseStorage(player) || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) return ItemInteractionResult.FAIL;
         var paid = ToolItemStateAdapter.prepareUse(stack, action, action.equals("magnifyingglass") ? 1 : 1000, level.random);
-        if (paid.isEmpty() || !component.configureLockerRunningDetector(side, action)) return ItemInteractionResult.FAIL;
+        if (paid.isEmpty()) return ItemInteractionResult.FAIL;
+        boolean configured = runningDetector(installed)
+            ? component.configureLockerRunningDetector(side, action)
+            : component.interact(side, AttachmentInteraction.tool(
+                org.gt6modern.core.registry.NamespacedId.parse("gt6modern:" + action), 8, 8, false)).handled();
+        if (!configured) return ItemInteractionResult.FAIL;
         ToolItemStateAdapter.write(stack, paid.get());
         player.getInventory().setChanged();
         SideAttachment current = component.attachment(side).orElseThrow();
         var behavior = (CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(current.id());
         if (!action.equals("screwdriver")) message(player, behavior.strong(current)
             ? "message.gt6modern.cover.redstone_emitter.output_strong" : "message.gt6modern.cover.redstone_emitter.output_weak");
-        if (!action.equals("cutter")) message(player, behavior.inverted(current)
-            ? "message.gt6modern.cover.running_detector.when_false" : "message.gt6modern.cover.running_detector.when_true");
+        if (!action.equals("cutter")) {
+            String normal = behavior.isProgressScale() ? "message.gt6modern.cover.progress_scale.scales_up"
+                : "message.gt6modern.cover.running_detector.when_true";
+            String inverted = behavior.isProgressScale() ? "message.gt6modern.cover.progress_scale.scales_down"
+                : "message.gt6modern.cover.running_detector.when_false";
+            message(player, behavior.inverted(current) ? inverted : normal);
+        }
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -507,6 +611,266 @@ public final class SideAttachmentInteractions {
             .isPresent();
     }
 
+    private static boolean canUseConveyor(Level level, BlockPos pos, Player player,
+            Direction face, ItemStack stack, BlockEntity owner) {
+        if (player.level() != level || player.isSpectator() || !player.mayBuild() || !level.mayInteract(player, pos)
+                || !player.mayUseItemAt(pos, face, stack)
+                || player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64) return false;
+        return level.isClientSide || level instanceof net.minecraft.server.level.ServerLevel server
+            && ConveyorCoverHosts.current(server, owner);
+    }
+
+    private static ItemInteractionResult interactWithConveyor(ItemStack stack, Level level,
+            BlockPos pos, Player player, AttachmentSide side, SideAttachmentComponent component,
+            SideAttachment installed, SideAttachmentHost host) {
+        String action = ToolItemStateAdapter.supportsAction(stack, "crowbar") ? "crowbar"
+            : ToolItemStateAdapter.supportsAction(stack, "screwdriver") ? "screwdriver" : null;
+        if (action == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(host instanceof BlockEntity owner)
+                || !canUseConveyor(level, pos, player, AttachmentDirections.direction(side), stack, owner)) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!component.attachment(side).filter(installed::equals).isPresent()) return ItemInteractionResult.FAIL;
+        if (action.equals("screwdriver") && !ConveyorCoverHosts.supports(owner)) {
+            message(player, "message.gt6modern.cover.conveyor.unsupported_host");
+            return ItemInteractionResult.SUCCESS;
+        }
+        long work = action.equals("crowbar") ? ConveyorCoverProfile.CROWBAR_WORK
+            : ConveyorCoverProfile.SCREWDRIVER_WORK;
+        var paid = ToolItemStateAdapter.prepareUse(stack, action, work, level.random);
+        if (paid.isEmpty() || paid.get().damage() > paid.get().maximumDurability()) return ItemInteractionResult.FAIL;
+        if (action.equals("crowbar")) {
+            if (component.remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.get());
+            ItemStack returned = returnedCover(installed);
+            if (!player.addItem(returned)) player.drop(returned, false);
+            message(player, removedMessage(installed.id()));
+        } else {
+            if (!component.configureConveyor(side, ConveyorCoverHosts.isItemPipe(owner))) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.get());
+            var now = component.attachment(side).orElseThrow();
+            boolean outward = ((CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(now.id())).outward(now);
+            message(player, outward ? "message.gt6modern.cover.conveyor.outward"
+                : "message.gt6modern.cover.conveyor.inward");
+        }
+        player.getInventory().setChanged();
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    private static boolean unreadableRetriever(Object owner) {
+        return owner instanceof BrassItemPipeBlockEntity brass && brass.hasUnreadableRetrieverSnapshot()
+            || owner instanceof CatalogTransportBlockEntity catalog && catalog.hasUnreadableRetrieverSnapshot();
+    }
+
+    private static ItemInteractionResult interactWithRetriever(ItemStack stack, Level level,
+            BlockPos pos, Player player, AttachmentSide side, SideAttachmentComponent component,
+            SideAttachment installed, SideAttachmentHost host) {
+        if (!(host instanceof BlockEntity owner) || unreadableRetriever(owner)
+                || !canUseConveyor(level, pos, player, AttachmentDirections.direction(side), stack, owner))
+            return ItemInteractionResult.FAIL;
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!component.attachment(side).filter(installed::equals).isPresent()) return ItemInteractionResult.FAIL;
+        String action = ToolItemStateAdapter.supportsAction(stack, "crowbar") ? "crowbar"
+            : ToolItemStateAdapter.supportsAction(stack, "screwdriver") ? "screwdriver"
+            : ToolItemStateAdapter.supportsAction(stack, "softhammer") ? "softhammer"
+            : ToolItemStateAdapter.supportsAction(stack, "magnifyingglass") ? "magnifyingglass" : null;
+        if (!ConveyorCoverHosts.isItemPipe(owner) && !"crowbar".equals(action)) return ItemInteractionResult.FAIL;
+        if (action == null) {
+            if (stack.isEmpty() || RetrieverCoverState.rawSample(installed) != null) return ItemInteractionResult.SUCCESS;
+            var captured = RetrieverCoverSamples.capture(installed, stack, level.registryAccess());
+            if (captured.isEmpty() || !component.updateRetriever(side, installed, captured.orElseThrow())) return ItemInteractionResult.FAIL;
+            message(player, "message.gt6modern.cover.retriever.sample", stack.getHoverName());
+            level.playSound(null, pos, net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(),
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.3F, 1.0F);
+            return ItemInteractionResult.SUCCESS;
+        }
+        long work = switch (action) {
+            case "crowbar" -> RetrieverCoverProfile.CROWBAR_WORK;
+            case "screwdriver" -> RetrieverCoverProfile.SCREWDRIVER_WORK;
+            case "softhammer" -> RetrieverCoverProfile.SOFT_HAMMER_WORK;
+            default -> RetrieverCoverProfile.MAGNIFYING_GLASS_WORK;
+        };
+        var paid = ToolItemStateAdapter.prepareUse(stack, action, work, level.random);
+        if (paid.isEmpty() || paid.orElseThrow().damage() > paid.orElseThrow().maximumDurability()) return ItemInteractionResult.FAIL;
+        if (action.equals("crowbar")) {
+            if (component.remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.orElseThrow());
+            ItemStack returned = returnedCover(installed);
+            if (!player.addItem(returned)) player.drop(returned, false);
+            message(player, removedMessage(installed.id()));
+        } else {
+            SideAttachment next = action.equals("screwdriver") ? RetrieverCoverState.toggle(installed)
+                : action.equals("softhammer") ? RetrieverCoverState.clear(installed) : installed;
+            if (!component.updateRetriever(side, installed, next)) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.orElseThrow());
+            if (action.equals("screwdriver")) message(player, RetrieverCoverState.inverted(next)
+                ? "message.gt6modern.cover.retriever.inverted" : "message.gt6modern.cover.retriever.normal");
+            else if (RetrieverCoverState.rawSample(next) == null) message(player, "message.gt6modern.cover.retriever.empty");
+            else {
+                var sample = RetrieverCoverSamples.read(next, level.registryAccess());
+                if (sample.isEmpty()) message(player, "message.gt6modern.cover.retriever.invalid");
+                else message(player, "message.gt6modern.cover.retriever.sample", sample.orElseThrow().getHoverName());
+            }
+        }
+        player.getInventory().setChanged();
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    private static ItemInteractionResult interactWithRobotArm(ItemStack stack, Level level,
+            BlockPos pos, Player player, AttachmentSide side, SideAttachmentComponent component,
+            SideAttachment installed, SideAttachmentHost host) {
+        String action = ToolItemStateAdapter.supportsAction(stack, "crowbar") ? "crowbar"
+            : ToolItemStateAdapter.supportsAction(stack, "monkeywrench") ? "monkeywrench"
+            : ToolItemStateAdapter.supportsAction(stack, "screwdriver") ? "screwdriver"
+            : ToolItemStateAdapter.supportsAction(stack, "magnifyingglass") ? "magnifyingglass" : null;
+        if (action == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(host instanceof BlockEntity owner)
+                || !canUseConveyor(level, pos, player, AttachmentDirections.direction(side), stack, owner)) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!component.attachment(side).filter(installed::equals).isPresent()) return ItemInteractionResult.FAIL;
+        if (!action.equals("crowbar") && !RobotArmCoverHosts.supports(owner)) {
+            message(player, "message.gt6modern.cover.robot_arm.unsupported_host");
+            return ItemInteractionResult.SUCCESS;
+        }
+        long work = switch (action) {
+            case "crowbar" -> RobotArmCoverProfile.CROWBAR_WORK;
+            case "monkeywrench" -> RobotArmCoverProfile.MONKEYWRENCH_WORK;
+            case "screwdriver" -> RobotArmCoverProfile.SCREWDRIVER_WORK;
+            default -> RobotArmCoverProfile.MAGNIFYING_GLASS_WORK;
+        };
+        var paid = ToolItemStateAdapter.prepareUse(stack, action, work, level.random);
+        if (paid.isEmpty() || paid.get().damage() > paid.get().maximumDurability()) return ItemInteractionResult.FAIL;
+        if (action.equals("crowbar")) {
+            if (component.remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.get());
+            ItemStack returned = returnedCover(installed);
+            if (!player.addItem(returned)) player.drop(returned, false);
+            message(player, removedMessage(installed.id()));
+        } else {
+            if (!action.equals("magnifyingglass") && !component.configureRobotArm(side,
+                    RobotArmCoverHosts.isItemPipe(owner), action, player.isShiftKeyDown())) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.get());
+            var now = component.attachment(side).orElseThrow();
+            var behavior = (CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(now.id());
+            var config = new RobotArmCoverProfile.Configuration((short) behavior.slot(now), behavior.outward(now));
+            if (action.equals("monkeywrench")) message(player, config.outward()
+                ? "message.gt6modern.cover.robot_arm.outward" : "message.gt6modern.cover.robot_arm.inward");
+            else message(player, config.selectsSource() ? "message.gt6modern.cover.robot_arm.source_slot"
+                : "message.gt6modern.cover.robot_arm.target_slot", config.rawSlot());
+        }
+        player.getInventory().setChanged();
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    private static boolean validPressureValveHit(Level level, BlockPos pos, BlockHitResult hit) {
+        if (!hit.getBlockPos().equals(pos)) return false;
+        double x = hit.getLocation().x - pos.getX(), y = hit.getLocation().y - pos.getY(), z = hit.getLocation().z - pos.getZ();
+        if (!Double.isFinite(x) || !Double.isFinite(y) || !Double.isFinite(z)
+                || x < -1e-6 || x > 1.000001 || y < -1e-6 || y > 1.000001 || z < -1e-6 || z > 1.000001) return false;
+        // Uncovered pipes have inset outlines; installed covers select the full cube.
+        // Verify the actual current outline, never assume every legitimate face is at 0/1.
+        var normal = net.minecraft.world.phys.Vec3.atLowerCornerOf(hit.getDirection().getNormal()).scale(0.001);
+        var shape = level.getBlockState(pos).getShape(level, pos);
+        var actual = shape.clip(hit.getLocation().add(normal), hit.getLocation().subtract(normal), pos);
+        return actual != null && actual.getDirection() == hit.getDirection()
+            && actual.getLocation().distanceToSqr(hit.getLocation()) <= 1e-10;
+    }
+
+    /** Only actual Valve or its retained historical disconnect face owns this host-wrench route. */
+    private static ItemInteractionResult pressureValveWrench(ItemStack stack, Level level, BlockPos pos,
+            Player player, BlockHitResult hit, BlockEntity owner) {
+        if (!ToolItemStateAdapter.supportsAction(stack, "wrench") || !PressureValveCoverHosts.supports(owner))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        Direction face = org.gt6modern.neoforge.machine.SensorPanelInteractions.wrenchTarget(hit.getDirection(),
+            hit.getLocation().x - pos.getX(), hit.getLocation().y - pos.getY(), hit.getLocation().z - pos.getZ());
+        if (face == null || !(PressureValveCoverHosts.hasValve(owner, face) || PressureValveCoverHosts.disconnected(owner, face)))
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!validPressureValveHit(level, pos, hit) || !canUseConveyor(level, pos, player, face, stack, owner)
+                || PressureValveCoverHosts.unreadable(owner)) return ItemInteractionResult.FAIL;
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)
+                || PumpCoverHosts.loadedChunk(server, pos.relative(face)) == null) return ItemInteractionResult.FAIL;
+        boolean before = PressureValveCoverHosts.disconnected(owner, face);
+        if (before && PressureValveCoverHosts.hasValve(owner, face) && PressureValveCoverHosts.adjacentPipe(server, owner, face))
+            return ItemInteractionResult.FAIL;
+        var original = ToolItemStateAdapter.read(stack);
+        var paid = ToolItemStateAdapter.prepareUse(stack, "wrench", 10_000, level.random);
+        if (original.isEmpty() || paid.isEmpty() || paid.get().damage() > paid.get().maximumDurability()
+                || PressureValveCoverHosts.disconnected(owner, face) != before) return ItemInteractionResult.FAIL;
+        ToolItemStateAdapter.write(stack, paid.get());
+        if (!PressureValveCoverHosts.setDisconnected(owner, face, !before)) {
+            ToolItemStateAdapter.write(stack, original.get());
+            return ItemInteractionResult.FAIL;
+        }
+        player.getInventory().setChanged();
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    /** AbstractCoverAttachment forwards every non-crowbar action to the actual host. */
+    private static ItemInteractionResult interactWithVent(ItemStack stack, Level level,
+            BlockPos pos, Player player, AttachmentSide side, SideAttachmentComponent component,
+            SideAttachment installed, SideAttachmentHost host) {
+        if (!ToolItemStateAdapter.supportsAction(stack, "crowbar")) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (!(host instanceof BlockEntity owner)
+                || !canUseConveyor(level, pos, player, AttachmentDirections.direction(side), stack, owner)) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!component.attachment(side).filter(installed::equals).isPresent()) return ItemInteractionResult.FAIL;
+        var paid = ToolItemStateAdapter.prepareUse(stack, "crowbar", VentCoverProfile.CROWBAR_WORK, level.random);
+        if (paid.isEmpty() || paid.get().damage() > paid.get().maximumDurability()) return ItemInteractionResult.FAIL;
+        if (component.remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+        ToolItemStateAdapter.write(stack, paid.get());
+        ItemStack returned = returnedCover(installed);
+        if (!player.addItem(returned)) player.drop(returned, false);
+        player.getInventory().setChanged();
+        message(player, removedMessage(installed.id()));
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    private static ItemInteractionResult interactWithPump(ItemStack stack, Level level,
+            BlockPos pos, Player player, AttachmentSide side, SideAttachmentComponent component,
+            SideAttachment installed, SideAttachmentHost host) {
+        String action = ToolItemStateAdapter.supportsAction(stack, "crowbar") ? "crowbar"
+            : ToolItemStateAdapter.supportsAction(stack, "screwdriver") ? "screwdriver" : null;
+        if (action == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (!(host instanceof BlockEntity owner)
+                || !canUseConveyor(level, pos, player, AttachmentDirections.direction(side), stack, owner)) {
+            return ItemInteractionResult.FAIL;
+        }
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!component.attachment(side).filter(installed::equals).isPresent()) return ItemInteractionResult.FAIL;
+        if (action.equals("screwdriver") && !PumpCoverHosts.supports(owner)) {
+            message(player, "message.gt6modern.cover.pump.unsupported_host");
+            return ItemInteractionResult.SUCCESS;
+        }
+        long work = action.equals("crowbar") ? PumpCoverProfile.CROWBAR_WORK
+            : PumpCoverProfile.SCREWDRIVER_WORK;
+        var paid = ToolItemStateAdapter.prepareUse(stack, action, work, level.random);
+        if (paid.isEmpty() || paid.get().damage() > paid.get().maximumDurability()) return ItemInteractionResult.FAIL;
+        if (action.equals("crowbar")) {
+            if (component.remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.get());
+            ItemStack returned = returnedCover(installed);
+            if (!player.addItem(returned)) player.drop(returned, false);
+            message(player, removedMessage(installed.id()));
+        } else {
+            if (!component.configurePump(side, PumpCoverHosts.isFluidPipe(owner))) return ItemInteractionResult.FAIL;
+            ToolItemStateAdapter.write(stack, paid.get());
+            var now = component.attachment(side).orElseThrow();
+            boolean outward = ((CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(now.id())).outward(now);
+            message(player, outward ? "message.gt6modern.cover.pump.outward"
+                : "message.gt6modern.cover.pump.inward");
+        }
+        player.getInventory().setChanged();
+        return ItemInteractionResult.SUCCESS;
+    }
+
     private static ItemInteractionResult interactWithMachineController(
         ItemStack stack,
         Level level,
@@ -580,6 +944,7 @@ public final class SideAttachmentInteractions {
                     || safeHost.keyLockedSafe() != null && !safeHost.keyLockedSafe().allowInteraction(player))) {
             return InteractionResult.FAIL;
         }
+        if (unreadableRetriever(host) || PressureValveCoverHosts.unreadable(host)) return InteractionResult.FAIL;
         Direction direction = hit.getDirection();
         AttachmentSide side = AttachmentDirections.attachmentSide(direction);
         SideAttachmentComponent component = host.attachments();
@@ -587,17 +952,27 @@ public final class SideAttachmentInteractions {
         if (installed == null) {
             return InteractionResult.PASS;
         }
+        if (org.gt6modern.core.attachment.CraftingCoverState.isCrafting(installed.id())) {
+            var result = CraftingCoverInteractions.use(player.getMainHandItem(), level, pos, player, hit,
+                (BlockEntity) host, host, installed);
+            return result == ItemInteractionResult.SUCCESS ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+        }
+        if (VentCoverProfile.find(installed.id()).isPresent() || PressureValveCoverProfile.find(installed.id()).isPresent() || DrainCoverProfile.find(installed.id()).isPresent()) return InteractionResult.PASS;
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+        if (ConveyorCoverProfile.find(installed.id()).isPresent() || PumpCoverProfile.find(installed.id()).isPresent()
+                || RetrieverCoverState.isRetriever(installed.id())) return InteractionResult.SUCCESS;
         boolean selector = component.isSelector(side);
         if (selector && (player.isSpectator()
                 || !level.mayInteract(player, pos)
                 || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), ItemStack.EMPTY))) {
             return InteractionResult.PASS;
         }
-        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
-                && runningDetector(installed)) return InteractionResult.SUCCESS;
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost
+                && ((lockerHost.isMaterialLocker() && runningDetector(installed))
+                    || (org.gt6modern.neoforge.machine.UniversalControlPorts.universal(lockerHost)
+                        && universalDetector(installed)))) return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown()) {
             component.remove(side);
             if (selector) {
@@ -731,6 +1106,13 @@ public final class SideAttachmentInteractions {
             return Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment);
         }
         AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity relayHost
+                && org.gt6modern.neoforge.machine.UniversalControlPorts.universal(relayHost)
+                && behavior instanceof CatalogAttachmentBehavior detector
+                && org.gt6modern.neoforge.machine.UniversalDetectorCovers.supported(detector)) {
+            return org.gt6modern.neoforge.machine.UniversalDetectorCovers.signal(
+                relayHost, coverSide, detector, attachment, false);
+        }
         if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
                 && runningDetector(attachment) && behavior instanceof CatalogAttachmentBehavior detector) {
             return detector.progressScaleWeakSignal(attachment);
@@ -760,6 +1142,13 @@ public final class SideAttachmentInteractions {
             return Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment);
         }
         AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity relayHost
+                && org.gt6modern.neoforge.machine.UniversalControlPorts.universal(relayHost)
+                && behavior instanceof CatalogAttachmentBehavior detector
+                && org.gt6modern.neoforge.machine.UniversalDetectorCovers.supported(detector)) {
+            return org.gt6modern.neoforge.machine.UniversalDetectorCovers.signal(
+                relayHost, coverSide, detector, attachment, true);
+        }
         if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
                 && runningDetector(attachment) && behavior instanceof CatalogAttachmentBehavior detector) {
             return detector.progressScaleStrongSignal(attachment);
@@ -768,6 +1157,35 @@ public final class SideAttachmentInteractions {
                 && catalog.isProgressScale()
             ? catalog.progressScaleStrongSignal(attachment)
             : 0;
+    }
+
+    /** Source cover wrapper for universal relays: an output override may legitimately be zero. */
+    public static int relayWeakSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            Direction queryDirection, int nativeSignal) {
+        return overridesRelaySignal(level, pos, queryDirection)
+            ? weakSignal(level, pos, queryDirection) : nativeSignal;
+    }
+
+    public static int relayStrongSignal(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            Direction queryDirection, int nativeSignal) {
+        return overridesRelaySignal(level, pos, queryDirection)
+            ? strongSignal(level, pos, queryDirection) : nativeSignal;
+    }
+
+    private static boolean overridesRelaySignal(net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            Direction queryDirection) {
+        SideAttachmentHost host = host(level, pos);
+        if (host == null) return false;
+        SideAttachment attachment = host.attachments().attachment(
+            AttachmentDirections.attachmentSide(queryDirection.getOpposite())).orElse(null);
+        if (attachment == null) return false;
+        if (RedstoneEmitterCoverBehavior.ID.equals(attachment.id())) return true;
+        AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        return behavior instanceof CatalogAttachmentBehavior catalog
+            && (catalog.isProgressScale()
+                || (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity relay
+                    && org.gt6modern.neoforge.machine.UniversalControlPorts.universal(relay)
+                    && org.gt6modern.neoforge.machine.UniversalDetectorCovers.supported(catalog)));
     }
 
     static AttachmentBehavior behaviorForItem(ItemStack stack) {
@@ -807,6 +1225,13 @@ public final class SideAttachmentInteractions {
         if (!(blockEntity instanceof SideAttachmentHost host)) {
             return false;
         }
+        if (RetrieverCoverState.isRetriever(id) && !ConveyorCoverHosts.isItemPipe(blockEntity)) return false;
+        if (ConveyorCoverProfile.find(id).isPresent() && !ConveyorCoverHosts.supports(blockEntity)) return false;
+        if (PumpCoverProfile.find(id).isPresent() && !PumpCoverHosts.supports(blockEntity)) return false;
+        if (DrainCoverProfile.find(id).isPresent() && !DrainCoverHosts.supports(blockEntity)) return false;
+        if (VentCoverProfile.find(id).isPresent() && !VentCoverHosts.supports(blockEntity)) return false;
+        if (PressureValveCoverProfile.find(id).isPresent() && !PressureValveCoverHosts.supports(blockEntity)) return false;
+        if (RobotArmCoverProfile.find(id).isPresent() && !RobotArmCoverHosts.supports(blockEntity)) return false;
         if (blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost
                 && lockerHost.isMaterialLocker() && incompatibleLockerController(id)) return false;
         return Gt6Attachments.CATALOG.get(id)

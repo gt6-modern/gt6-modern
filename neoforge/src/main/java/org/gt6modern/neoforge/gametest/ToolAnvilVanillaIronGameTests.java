@@ -28,7 +28,7 @@ public final class ToolAnvilVanillaIronGameTests {
             ResourceLocation.parse("gt6modern:machine/tool_machine/32028")
         ).get().defaultBlockState());
         BlockPos absolute = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(absolute.getX() + 2, absolute.getY(), absolute.getZ());
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.IRON_INGOT, 2));

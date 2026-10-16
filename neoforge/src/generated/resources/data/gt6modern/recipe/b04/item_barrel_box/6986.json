@@ -1,0 +1,92 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "minecraft:chest"
+        },
+        {
+          "item": "minecraft:trapped_chest"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:shimmerwood"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "S": {
+      "ingredient": [
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:manasteel"
+          },
+          "items": "gt6modern:form_stick_long"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:thaumium"
+          },
+          "items": "gt6modern:form_stick_long"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:dark_thaumium"
+          },
+          "items": "gt6modern:form_stick_long"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:spectre_iron"
+          },
+          "items": "gt6modern:form_stick_long"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:fiery_steel"
+          },
+          "items": "gt6modern:form_stick_long"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:meteoflame_steel"
+          },
+          "items": "gt6modern:form_stick_long"
+        }
+      ]
+    },
+    "r": {
+      "tool": "craftingToolSoftHammer"
+    },
+    "s": {
+      "tool": "craftingToolSaw"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "rCs",
+    "PSP",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/6986"
+  },
+  "source": {
+    "legacyLines": "164",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L164#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

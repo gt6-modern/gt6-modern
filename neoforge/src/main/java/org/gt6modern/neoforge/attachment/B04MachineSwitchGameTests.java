@@ -129,7 +129,7 @@ public final class B04MachineSwitchGameTests {
                 helper.setBlock(host.relative(d), Blocks.AIR);
             }
             helper.setBlock(host, hosts[i]);
-            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
             player.setGameMode(GameType.SURVIVAL);
             player.setPos(absHost.getX() + 2, absHost.getY(), absHost.getZ());
             ItemStack stack = new ItemStack(
@@ -159,7 +159,7 @@ public final class B04MachineSwitchGameTests {
         }
         helper.setBlock(host, block);
 
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(absHost.getX() + 2, absHost.getY(), absHost.getZ());
 

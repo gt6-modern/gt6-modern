@@ -28,7 +28,7 @@ public final class ToolGrindstoneGameTests {
             ResourceLocation.parse("gt6modern:machine/tool_machine/32703")));
         helper.setBlock(relative.above(), Blocks.AIR);
         var pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY() + 1, pos.getZ() + .5);
         ItemStack sandstone = new ItemStack(Items.SANDSTONE, 2);

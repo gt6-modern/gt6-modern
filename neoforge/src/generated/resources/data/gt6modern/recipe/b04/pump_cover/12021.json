@@ -1,0 +1,68 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "M": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12001"
+      }
+    },
+    "O": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:rubber"
+        },
+        "items": "gt6modern:form_ring"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:steel_galvanized"
+        },
+        "items": "gt6modern:form_rotor"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "TXO",
+    "dPw",
+    "OMT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12021"
+  },
+  "source": {
+    "legacyLines": "419",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L419#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

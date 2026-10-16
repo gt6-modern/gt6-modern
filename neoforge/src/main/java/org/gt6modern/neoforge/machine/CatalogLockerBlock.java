@@ -80,7 +80,7 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
             Player player, BlockHitResult hit) {
         MachineBlockEntity machine = host(level, pos);
         if (machine == null) return InteractionResult.PASS;
-        if (machine.hasUnreadableLockerSnapshot()) return InteractionResult.FAIL;
+        if (machine.hasUnreadableB04StorageCovers()) return InteractionResult.FAIL;
         if (!level.isClientSide && !machine.canUseStorage(player)) return InteractionResult.FAIL;
         InteractionResult cover = SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
         if (cover != InteractionResult.PASS) return cover;
@@ -91,7 +91,7 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
             Player player, InteractionHand hand, BlockHitResult hit) {
         MachineBlockEntity machine = host(level, pos);
         if (machine == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        if (machine.hasUnreadableLockerSnapshot()) return ItemInteractionResult.FAIL;
+        if (machine.hasUnreadableB04StorageCovers()) return ItemInteractionResult.FAIL;
         if (player.getItemInHand(hand) != stack) return ItemInteractionResult.FAIL;
         if (!level.isClientSide && (!machine.canUseStorage(player)
                 || !player.mayUseItemAt(pos, hit.getDirection(), stack))) return ItemInteractionResult.FAIL;
@@ -117,13 +117,16 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
     }
 
     @Override public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
-        if (opaque(level, pos)) return false;
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return false;
         return entry != null && player != null && MechanicalSafeHarvest.canHarvest(
             entry, player.getMainHandItem(), state.getDestroySpeed(level, pos));
     }
     @Override public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
             boolean willHarvest, FluidState fluid) {
-        if (opaque(level, pos)) return false;
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return false;
+        MachineBlockEntity machine = host(level, pos);
         ItemStack toolStack = player == null ? ItemStack.EMPTY : player.getMainHandItem();
         var tool = MechanicalSafeHarvest.tool(toolStack, state.getDestroySpeed(level, pos));
         boolean removed = super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
@@ -134,7 +137,7 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
     }
     @Override public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
             BlockEntity blockEntity, ItemStack tool) {
-        if (blockEntity instanceof MachineBlockEntity machine && machine.hasUnreadableLockerSnapshot()) return;
+        if (blockEntity instanceof MachineBlockEntity machine && machine.hasUnreadableB04StorageCovers()) return;
         player.awardStat(net.minecraft.stats.Stats.BLOCK_MINED.get(this));
         player.causeFoodExhaustion(0.005F);
         if (!(level instanceof ServerLevel server)) return;
@@ -166,7 +169,7 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
     @Override protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock()) && !level.isClientSide) {
             MachineBlockEntity machine = host(level, pos);
-            if (machine != null && !machine.hasUnreadableLockerSnapshot()) {
+            if (machine != null && !machine.hasUnreadableB04StorageCovers()) {
                 for (ItemStack stack : machine.locker().takeContentsForRemoval()) Block.popResource(level, pos, stack);
                 SideAttachmentInteractions.dropCovers(level, pos, machine.attachments());
             }
@@ -174,19 +177,22 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, replacement, moving);
     }
     @Override public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        if (opaque(level, pos)) return 0;
+        MachineBlockEntity machine = host(level, pos);
+        if (machine != null && machine.hasUnreadableB04StorageCovers()) return 0;
         return SideAttachmentInteractions.weakSignal(level, pos, direction);
     }
     @Override protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
-        if (opaque(level, pos)) return 0;
+        MachineBlockEntity machine = host(level, pos);
+        if (machine != null && machine.hasUnreadableB04StorageCovers()) return 0;
         return SideAttachmentInteractions.strongSignal(level, pos, direction);
     }
     @Override protected boolean isSignalSource(BlockState state) { return entry != null; }
 
     @Override public void onBlockExploded(BlockState state, Level level, BlockPos pos,
             net.minecraft.world.level.Explosion explosion) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return;
         MachineBlockEntity machine = host(level, pos);
-        if (machine != null && machine.hasUnreadableLockerSnapshot()) return;
         if (!level.isClientSide && machine != null) machine.applyChestLockerExplosion(level.random);
         super.onBlockExploded(state, level, pos, explosion);
     }
@@ -196,35 +202,38 @@ public final class CatalogLockerBlock extends BaseEntityBlock {
     }
     @Override protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         MachineBlockEntity machine = host(level, pos);
-        return hasAnalogOutputSignal(state) && machine != null && !machine.hasUnreadableLockerSnapshot()
+        return hasAnalogOutputSignal(state) && machine != null && !machine.hasUnreadableB04StorageCovers()
             ? net.minecraft.world.inventory.AbstractContainerMenu.getRedstoneSignalFromContainer(machine.locker()) : 0;
     }
     @Override public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) { return 0; }
     @Override public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) { return 0; }
 
-    @Override protected java.util.List<ItemStack> getDrops(BlockState state,
-            net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
-        if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
-                instanceof MachineBlockEntity machine && machine.hasUnreadableLockerSnapshot()) return java.util.List.of();
-        return super.getDrops(state, builder);
-    }
-    @Override protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
-            net.minecraft.world.level.Explosion explosion,
-            java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
-        if (opaque(level, pos) && explosion.getBlockInteraction()
-                != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
-        super.onExplosionHit(state, level, pos, explosion, dropConsumer);
-    }
-    @Override public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos,
-            net.minecraft.world.entity.Entity entity) {
-        return !opaque(level, pos) && super.canEntityDestroy(state, level, pos, entity);
-    }
-    private static boolean opaque(BlockGetter level, BlockPos pos) {
-        MachineBlockEntity machine = host(level, pos);
-        return machine != null && machine.hasUnreadableLockerSnapshot();
-    }
-
     private static MachineBlockEntity host(BlockGetter level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof MachineBlockEntity machine && machine.isMaterialLocker() ? machine : null;
+    }
+
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<ItemStack, BlockPos> drops) {
+        // Loot precedes onBlockExploded; neither shell payout nor removal may consume opaque covers.
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return;
+        super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+
+    @Override
+    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return false;
+        return super.canEntityDestroy(state, level, pos, entity);
+    }
+
+    @Override
+    protected java.util.List<ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof MachineBlockEntity opaque && opaque.hasUnreadableB04StorageCovers()) return java.util.List.of();
+        return super.getDrops(state, builder);
     }
 }

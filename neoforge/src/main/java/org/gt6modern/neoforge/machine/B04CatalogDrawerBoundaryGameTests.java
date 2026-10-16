@@ -33,7 +33,8 @@ public class B04CatalogDrawerBoundaryGameTests {
         var rel = new net.minecraft.core.BlockPos(1, 2, 1);
         var abs = helper.absolutePos(rel);
         helper.setBlock(rel, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/storage_item/4000185")));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/storage_item/4000185")).defaultBlockState()
+                .setValue(CatalogDrawerBlock.FACING, Direction.NORTH));
 
         var level = helper.getLevel();
         var host = (MachineBlockEntity) level.getBlockEntity(abs);
@@ -88,8 +89,7 @@ public class B04CatalogDrawerBoundaryGameTests {
         require(global0.getCount() == 3, "global0 count");
         require(ItemStack.isSameItemSameComponents(global0, namedIron), "global0 components");
 
-        int analog = ((MachineBlock) level.getBlockState(abs).getBlock())
-                .getAnalogOutputSignal(level.getBlockState(abs), level, abs);
+        int analog = level.getBlockState(abs).getAnalogOutputSignal(level, abs);
         require(analog > 0, "analog output");
 
         level.removeBlock(abs, false);

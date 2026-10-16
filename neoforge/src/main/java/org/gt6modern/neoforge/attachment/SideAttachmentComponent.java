@@ -123,7 +123,14 @@ public final class SideAttachmentComponent {
         if (next.equals(hostState)) {
             return false;
         }
+        boolean resumed = hostState.stopped() && !next.stopped();
         hostState = next;
+        if (resumed) for (AttachmentSide side : AttachmentSide.values()) {
+            SideAttachment installed = attachments.attachment(side).orElse(null);
+            if (installed != null && org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(installed.id())) {
+                attachments.update(side, org.gt6modern.core.attachment.RetrieverCoverState.pending(installed, (short) 1), registry);
+            }
+        }
         hostStateRevision = Math.incrementExact(hostStateRevision);
         changed.run();
         return true;
@@ -149,6 +156,21 @@ public final class SideAttachmentComponent {
         if (changedAny) {
             changed.run();
         }
+    }
+
+    /** Universal relay post samples each physical cover side independently. */
+    public void refreshUniversalDetectors(java.util.function.Function<AttachmentSide,
+            org.gt6modern.core.machine.control.MachineControlPort> ports) {
+        boolean changedAny = false;
+        for (AttachmentSide side : AttachmentSide.values()) {
+            SideAttachment installed = attachments.attachment(side).orElse(null);
+            if (installed == null || !(registry.require(installed.id()) instanceof CatalogAttachmentBehavior catalog)
+                    || !org.gt6modern.neoforge.machine.UniversalDetectorCovers.supported(catalog)) continue;
+            SideAttachment updated = org.gt6modern.neoforge.machine.UniversalDetectorCovers.sample(
+                catalog, installed, ports.apply(side));
+            changedAny |= attachments.update(side, updated, registry);
+        }
+        if (changedAny) changed.run();
     }
 
     /** Only the four pinned running detectors; no general catalog runtime activation. */
@@ -190,6 +212,69 @@ public final class SideAttachmentComponent {
         } else return action.equals("magnifyingglass");
         if (attachments.update(side, next, registry)) changed.run();
         return true;
+    }
+
+    /** Exact Conveyor family tool update; pipe state stays locked to the source import default. */
+    public boolean configureConveyor(AttachmentSide side, boolean itemPipe) {
+        SideAttachment installed = attachments.attachment(side).orElse(null);
+        if (installed == null) return false;
+        var profile = org.gt6modern.core.attachment.ConveyorCoverProfile.find(installed.id()).orElse(null);
+        if (profile == null || !(registry.require(installed.id()) instanceof CatalogAttachmentBehavior behavior)) return false;
+        SideAttachment next = behavior.withOutward(installed,
+            profile.configuredOutward(behavior.outward(installed), itemPipe));
+        if (attachments.update(side, next, registry)) changed.run();
+        return true;
+    }
+
+    /** Compare-and-update the exact installed1031; no unpaid generic tool fallback. */
+    public boolean updateRetriever(AttachmentSide side, SideAttachment expected, SideAttachment next) {
+        if (!org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(expected.id())
+                || !attachments.attachment(side).filter(expected::equals).isPresent()) return false;
+        next = org.gt6modern.core.attachment.RetrieverCoverState.validate(next);
+        if (attachments.update(side, next, registry)) changed.run();
+        return true;
+    }
+
+    /** Exact Robot Arm configuration; stored signed raw slot and direction commit together. */
+    public boolean configureRobotArm(AttachmentSide side, boolean itemPipe, String action, boolean sneaking) {
+        SideAttachment installed = attachments.attachment(side).orElse(null);
+        if (installed == null || org.gt6modern.core.attachment.RobotArmCoverProfile.find(installed.id()).isEmpty()
+                || !(registry.require(installed.id()) instanceof CatalogAttachmentBehavior behavior)) return false;
+        var current = new org.gt6modern.core.attachment.RobotArmCoverProfile.Configuration(
+            (short) behavior.slot(installed), behavior.outward(installed));
+        var configured = switch (action) {
+            case "monkeywrench" -> current.monkeywrench(itemPipe);
+            case "screwdriver" -> current.screwdriver(sneaking, itemPipe);
+            default -> null;
+        };
+        if (configured == null) return false;
+        var next = behavior.withOutward(installed, configured.outward()).withState(
+            installed.state().with("slot", Short.toString(configured.selection())));
+        behavior.validate(next);
+        if (attachments.update(side, next, registry)) changed.run();
+        return true;
+    }
+
+    /** Exact Pump family tool update; pipe state stays locked to the source import default. */
+    public boolean configurePump(AttachmentSide side, boolean fluidPipe) {
+        SideAttachment installed = attachments.attachment(side).orElse(null);
+        if (installed == null) return false;
+        var profile = org.gt6modern.core.attachment.PumpCoverProfile.find(installed.id()).orElse(null);
+        if (profile == null || !(registry.require(installed.id()) instanceof CatalogAttachmentBehavior behavior)) return false;
+        SideAttachment next = behavior.withOutward(installed,
+            profile.configuredOutward(behavior.outward(installed), fluidPipe));
+        if (attachments.update(side, next, registry)) changed.run();
+        return true;
+    }
+
+    /** Imported historical OUT is normalized only on true fluid-pipe hosts. */
+    public void normalizePumpPipe() {
+        for (AttachmentSide side : AttachmentSide.values()) {
+            SideAttachment installed = attachments.attachment(side).orElse(null);
+            if (installed != null && org.gt6modern.core.attachment.PumpCoverProfile.find(installed.id()).isPresent()
+                    && registry.require(installed.id()) instanceof CatalogAttachmentBehavior behavior
+                    && behavior.outward(installed)) configurePump(side, true);
+        }
     }
 
     public void install(AttachmentSide side, SideAttachment attachment) {
@@ -416,7 +501,14 @@ public final class SideAttachmentComponent {
     }
 
     public boolean applyVisualUpdateTag(CompoundTag tag) {
+        if (RetrieverCoverSamples.containsRetriever(tag) || receivedVisuals.attachments().values().stream()
+                .anyMatch(visual -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(visual.id())))
+            RetrieverCoverSamples.validateVisualEnvelope(tag);
         SideAttachmentVisualSnapshot incoming = SideAttachmentNbtCodec.readVisual(tag);
+        incoming.attachments().values().forEach(visual -> {
+            if (org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(visual.id()))
+                org.gt6modern.core.attachment.RetrieverCoverState.validateVisual(visual.fields());
+        });
         boolean acceptVisuals = incoming.sourceRevision() >= receivedVisuals.sourceRevision();
         if (acceptVisuals
             && incoming.sourceRevision() == receivedVisuals.sourceRevision()

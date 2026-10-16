@@ -1,0 +1,4 @@
+# Independently transcribed from GregTech6 3703e40308c8c030763fd6297dea8b210d2a77b1.
+# key line symbol pattern result count R_item R_material R_count P_item P_count C_tag C_count Q_item Q_count
+1031	170	CR.shaped	RPR/CQC	gt6modern:standalone_multi_item_technological_1031	1	gt6modern:form_plate_curved	gt6modern:electrum	2	gt6modern:standalone_multi_item_technological_12061	1	gt6modern:circuit3	2	gt6modern:standalone_multi_item_technological_1023	1
+reset_1031	135	CR.shapeless	-	gt6modern:standalone_multi_item_technological_1031	1	-	-	0	-	0	-	0	-	0

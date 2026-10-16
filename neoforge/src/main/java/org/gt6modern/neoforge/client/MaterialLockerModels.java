@@ -23,13 +23,33 @@ import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import org.gt6modern.core.machine.MaterialChestLockerVariant;
 import org.gt6modern.neoforge.registration.Gt6Blocks;
 
-/** Reload-owned wrappers that light only source GLOWING Locker colored quads, never their overlays. */
+/** Reload-owned wrappers that light only source GLOWING furniture colored quads, never their overlays. */
 public final class MaterialLockerModels {
     private MaterialLockerModels() { }
     public static void install(Map<ModelResourceLocation, BakedModel> models,
             Function<Material, TextureAtlasSprite> sprites) {
         for (var variant : MaterialChestLockerVariant.all()) {
             if (!variant.locker() || !variant.glowing()) continue;
+            var id = ResourceLocation.parse(variant.entry().id().toString());
+            var holder = Gt6Blocks.machineBlocks().get(id);
+            if (holder == null) continue;
+            for (var state : holder.get().getStateDefinition().getPossibleStates()) {
+                models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (key, original) -> new LockerModel(original));
+            }
+            models.computeIfPresent(ModelResourceLocation.inventory(id), (key, original) -> new LockerModel(original));
+        }
+        for (var variant : org.gt6modern.core.machine.MaterialHopperVariant.all()) {
+            if (!variant.glowing()) continue;
+            var id = ResourceLocation.parse(variant.entry().id().toString());
+            var holder = Gt6Blocks.machineBlocks().get(id);
+            if (holder == null) continue;
+            for (var state : holder.get().getStateDefinition().getPossibleStates()) {
+                models.computeIfPresent(BlockModelShaper.stateToModelLocation(state), (key, original) -> new LockerModel(original));
+            }
+            models.computeIfPresent(ModelResourceLocation.inventory(id), (key, original) -> new LockerModel(original));
+        }
+        for (var variant : org.gt6modern.core.machine.MaterialDrawerMassVariant.all()) {
+            if (!variant.glowing()) continue;
             var id = ResourceLocation.parse(variant.entry().id().toString());
             var holder = Gt6Blocks.machineBlocks().get(id);
             if (holder == null) continue;

@@ -155,7 +155,7 @@ public final class ToolJuicerRecipeGameTests {
     }
 
     private static net.minecraft.server.level.ServerPlayer realPlayer(GameTestHelper helper) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         require(!(player instanceof net.neoforged.neoforge.common.util.FakePlayer),
             "positive Juicer fixture must be ServerPlayer and must not be FakePlayer");
         return player;

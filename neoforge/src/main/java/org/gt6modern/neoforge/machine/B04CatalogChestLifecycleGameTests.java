@@ -106,7 +106,7 @@ public final class B04CatalogChestLifecycleGameTests {
 
             host.chest().setItem(0, named(Items.DIAMOND, seededA, countA));
             host.chest().setItem(30, named(Items.EMERALD, seededB, countB));
-            host.attachments().install(AttachmentSide.NORTH, filter("minecraft:diamond"));
+            require(!host.canInstallAttachment(AttachmentSide.NORTH), "reinforced wood Chest rejects new covers");
 
             staleRaw = level.getCapability(Capabilities.ItemHandler.BLOCK, abs, null);
             staleCovered = level.getCapability(Capabilities.ItemHandler.BLOCK, abs, Direction.NORTH);

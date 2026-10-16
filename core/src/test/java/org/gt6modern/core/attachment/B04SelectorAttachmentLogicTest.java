@@ -90,6 +90,10 @@ class B04SelectorAttachmentLogicTest {
     }
 
     private static AttachmentAccessPolicy expectedPolicy(AttachmentCatalogEntry definition) {
+        if (PressureValveCoverProfile.find(definition.id()).isPresent() || DrainCoverProfile.find(definition.id()).isPresent()) return AttachmentAccessPolicy.ALLOW_ALL;
+        if (definition.id().equals(AttachmentId.gt6Modern("cover_vent"))) {
+            return AttachmentAccessPolicy.ALLOW_ALL;
+        }
         if ("CoverRetrieverItem".equals(definition.legacyClass())) {
             return new AttachmentAccessPolicy(true, false, false, true, true);
         }
@@ -620,13 +624,28 @@ class B04SelectorAttachmentLogicTest {
     // ---- Non-selector covers ----
 
     @Test
+    void exactVentPreservesTransparentPolicyOnEveryFace() {
+        AttachmentCatalogEntry definition = CATALOG.get(AttachmentId.gt6Modern("cover_vent")).orElseThrow();
+        assertEquals("CoverVent", definition.legacyClass());
+        CatalogAttachmentBehavior behavior = behavior(definition);
+        assertEquals(AttachmentAccessPolicy.ALLOW_ALL, expectedPolicy(definition));
+        for (boolean outward : new boolean[]{false, true}) {
+            SideAttachment attachment = behavior.withOutward(behavior.defaultAttachment(), outward);
+            for (AttachmentSide side : AttachmentSide.values()) {
+                assertEquals(AttachmentAccessPolicy.ALLOW_ALL, behavior.accessPolicy(side, attachment));
+            }
+        }
+    }
+
+    @Test
     void otherCatalogCoversPreserveThreeFieldsAndDefaultPolicy() {
         int checked = 0;
         for (AttachmentCatalogEntry definition : CATALOG.entries()) {
             if (SelectorAttachmentLogic.supports(definition)) continue;
             CatalogAttachmentBehavior behavior = behavior(definition);
             SideAttachment attachment = behavior.defaultAttachment();
-            assertEquals(3, attachment.state().values().size(), definition.id().toString());
+            assertEquals(RetrieverCoverState.isRetriever(definition.id()) ? 5 : 3,
+                attachment.state().values().size(), definition.id().toString());
             validate(definition, attachment);
             AttachmentAccessPolicy expected = expectedPolicy(definition);
             assertEquals(

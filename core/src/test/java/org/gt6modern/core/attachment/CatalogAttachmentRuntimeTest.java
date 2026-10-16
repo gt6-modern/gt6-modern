@@ -90,4 +90,16 @@ class CatalogAttachmentRuntimeTest {
             assertTrue(result.selectedMode() >= 0 && result.selectedMode() <= 15);
         });
     }
+
+    @Test void craftingNeverRequestsATickMenuTransferOrHostControl() {
+        var entry = CompleteAttachmentCatalog.loadDefault().get(CraftingCoverState.ID).orElseThrow();
+        for (boolean running : new boolean[]{false, true}) for (int mode = 0; mode <= 15; mode++) {
+            var result = CatalogAttachmentRuntime.evaluate(entry,
+                new AttachmentMetrics(9, 10, 2, 3, running, 15, 360).withSelectedMode(mode), true, false);
+            assertFalse(result.activeThisTick()); assertEquals(AttachmentRuntimeAction.NONE, result.action());
+            assertEquals(AttachmentTransferDirection.NONE, result.direction());
+            assertEquals(0, result.transferLimit()); assertTrue(result.requestedHostOn().isEmpty());
+        }
+    }
+
 }

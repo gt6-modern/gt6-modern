@@ -62,7 +62,7 @@ public final class ToolFaucetFlowGameTests {
         saved.put("gt6modern_smeltery", data);
         source.loadWithComponents(saved, helper.getLevel().registryAccess());
         require(sourceUnits(source, helper) == 6_486_480_000L, "faucet prerequisite failed to restore actual hot source");
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(faucet.getX() + 2, faucet.getY(), faucet.getZ() + .5);
         var hit = new BlockHitResult(Vec3.atCenterOf(faucet), Direction.EAST, faucet, false);

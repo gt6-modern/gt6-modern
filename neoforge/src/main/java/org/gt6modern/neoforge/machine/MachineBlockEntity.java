@@ -67,6 +67,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private static final long PROBE_PACKET_COUNT = Long.MAX_VALUE / 2;
 
     private final MachineCatalogEntry entry;
+    private final AdvancedButtonRuntime advancedButton;
+    public AdvancedButtonRuntime advancedButton() { return advancedButton; }
+    boolean advancedButtonUnloaded() { return chunkUnloaded; }
+    private final UsbSwitchRuntime usbSwitch;
+    public UsbSwitchRuntime usbSwitch() { return usbSwitch; }
+    boolean usbSwitchUnloaded() { return chunkUnloaded; }
+    SideAttachmentComponent stageUsbCovers(Tag tag) { return stageChestLockerCovers(tag); }
+    void clearUsbCovers() {
+        attachments.loadPersistent(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }).savePersistent());
+    }
     private final EnergyMachineState energy;
     private final PacketEnergyBuffer buffer;
     private final Gt6EnergyHandler nativeHandler;
@@ -85,16 +95,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** Whole rejected Chest snapshot, preserved without exposing stale inventory or paid covers. */
     private Tag chestUnreadableEnvelope;
     private Tag lockerUnreadableEnvelope;
+    /** Scoped storage outer/main failures retain the original complete owner snapshot. */
+    private Tag storageUnreadableEnvelope;
+    /** Opaque live covers belong to the bounded, implemented B04 storage families only. */
+    private Tag storageUnreadableLiveCovers;
     private boolean chestLockerExplosionApplied;
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
     private final CatalogMechanicalSafeRuntime mechanicalSafe;
     private Tag mechanicalSafeUnreadableEnvelope;
-    private Tag mechanicalSafeUnreadableLiveCovers;
     private final CatalogKeyLockedSafeRuntime keyLockedSafe;
     /** Present unreadable keyed envelopes retain their original tag, never become fresh hosts. */
     private Tag keyLockedSafeUnreadableEnvelope;
+    private Tag mechanicalSafeUnreadableLiveCovers;
     private final CatalogBookshelfRuntime bookshelf;
     private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
@@ -161,11 +175,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     @Override
     public boolean supportsAttachment(AttachmentHostRequirement requirement) {
+        if (advancedButton != null) return false;
+        if (usbSwitch != null) return !usbSwitch.unreadable() && switch (requirement) {
+            case ITEM, ANY_TICKING, SWITCHABLE_MODE -> true;
+            default -> false;
+        };
         if (enderGarbageBin != null || bottleCrate != null || isMaterialChest()) return false;
         return switch (requirement) {
             case ITEM -> itemCapable();
             case FLUID -> fluidCapable();
-            case PROGRESS -> massStorage != null;
+            case PROGRESS -> massStorage != null || UniversalControlPorts.universal(this);
+            case SWITCHABLE_MODE -> UniversalControlPorts.universal(this);
             default -> SideAttachmentHost.super.supportsAttachment(requirement);
         };
     }
@@ -212,13 +232,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private int currentLockerRunningDetectorFaces() {
-        if (!isMaterialLocker()) return 0;
+        if (!isMaterialLocker() && !UniversalControlPorts.universal(this)) return 0;
         int currentFaces = 0;
         for (AttachmentSide side : AttachmentSide.values()) {
             var installed = attachments.attachment(side).orElse(null);
             if (installed != null && Gt6Attachments.REGISTRY.require(installed.id())
                     instanceof org.gt6modern.core.attachment.CatalogAttachmentBehavior catalog
-                    && SideAttachmentComponent.isLockerRunningDetector(catalog.definition())) {
+                    && (SideAttachmentComponent.isLockerRunningDetector(catalog.definition())
+                        || (UniversalControlPorts.universal(this) && catalog.isProgressScale()))) {
                 currentFaces |= 1 << side.ordinal();
             }
         }
@@ -226,7 +247,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private void notifyLockerRunningDetectorNeighbours(BlockState state) {
-        if (!isMaterialLocker()) return;
+        if (!isMaterialLocker() && !UniversalControlPorts.universal(this)) return;
         int currentFaces = currentLockerRunningDetectorFaces();
         int changedFaces = currentFaces | lockerRunningDetectorFaces;
         lockerRunningDetectorFaces = currentFaces;
@@ -269,6 +290,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SensorRuntime sensor;
     /** B04: extender/bridge inventory/fluid relay runtime, or null for other machines. */
     private ExtenderRuntime extender;
+    private boolean universalControlBlocked;
+    private Tag universalControlUnreadableEnvelope;
     private final FilterRuntime filter;
     /** B04: sensor panel front/input facings; null until explicitly set or legacy-migrated. */
     private Direction sensorFront;
@@ -303,6 +326,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (block instanceof MechanicalSafeBlock safe) return safe.entry();
         if (block instanceof KeyLockedSafeBlock safe) return safe.entry();
         if (block instanceof CatalogLockerBlock lockerBlock) return lockerBlock.entry();
+        if (block instanceof CatalogDrawerBlock drawerBlock) return drawerBlock.entry();
         return entryOf(((MachineBlock) block).machineId());
     }
 
@@ -322,6 +346,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.advancedButton = AdvancedButtonRuntime.handles(entry) ? new AdvancedButtonRuntime(this) : null;
+        this.usbSwitch = UsbSwitchRuntime.handles(entry) ? new UsbSwitchRuntime(this) : null;
         this.chestLockerVariant = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).orElse(null);
         this.chestOpeners = isMaterialChest() ? new MaterialChestOpeners(this) : null;
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
@@ -555,6 +581,30 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** Current server owner plus existing storage-recovery guard; cached control ports recheck this. */
+    boolean controlAccessAllowed() {
+        return !universalControlBlocked && !suppressMachineControl && storageAutomationAllowed();
+    }
+
+    @Override public int attachmentMode() {
+        if (usbSwitch != null) return usbSwitch.mode();
+        if (UniversalControlPorts.universal(this)) {
+            var port = UniversalControlPorts.port(this, null);
+            return port == null ? 0 : port.mode();
+        }
+        return SideAttachmentHost.super.attachmentMode();
+    }
+
+    @Override public void setAttachmentMode(int mode) {
+        if (usbSwitch != null) { usbSwitch.setMode(mode); return; }
+        if (UniversalControlPorts.universal(this)) {
+            var port = UniversalControlPorts.port(this, null);
+            if (port != null) port.setMode(mode);
+            return;
+        }
+        SideAttachmentHost.super.setAttachmentMode(mode);
+    }
+
     public ExtenderRuntime extender() {
         return extender;
     }
@@ -590,12 +640,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public boolean supportsMachineControl() {
         return entry.family() == MachineFamily.BASIC_PROCESSING
-            && basicProcessing != null && multiblockController == null;
+            && basicProcessing != null && multiblockController == null
+            || UniversalControlPorts.universal(this);
     }
 
     /** B04: applies an on/off command only for a supported host. */
     @Override
     public void setMachineOn(boolean on) {
+        if (UniversalControlPorts.universal(this)) {
+            var control = UniversalControlPorts.port(this, null);
+            if (control != null) control.setOn(on);
+            return;
+        }
         if (!supportsMachineControl()) {
             throw new UnsupportedOperationException(
                 "Machine " + entry.id() + " does not support machine control"
@@ -608,9 +664,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public void refreshMachineControl() {
         if (level == null || level.isClientSide) return;
         if (suppressMachineControl) return;
+        if (UniversalControlPorts.universal(this) && !controlAccessAllowed()) return;
         if (!supportsMachineControl()) return;
+        var signalView = (UniversalControlPorts.universal(this)
+                || org.gt6modern.neoforge.attachment.PumpCoverHosts.hasPump(this)
+                || org.gt6modern.neoforge.attachment.VentCoverHosts.hasVent(this))
+            ? org.gt6modern.neoforge.transport.CatalogTransportBlockEntity.loadedSignalView(level)
+            : org.gt6modern.neoforge.attachment.ConveyorCoverHosts.signalView(level, this);
         attachments.refreshMachineControl(
-            side -> level.getSignal(
+            side -> signalView.getSignal(
                 getBlockPos().relative(AttachmentDirections.direction(side)),
                 AttachmentDirections.direction(side)
             ),
@@ -640,7 +702,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public boolean isMaterialChest() { return chestLockerVariant != null && chestLockerVariant.chest(); }
     public boolean isMaterialLocker() { return chestLockerVariant != null && chestLockerVariant.locker(); }
-    public boolean lockerRunning() { return isMaterialLocker() && !hasUnreadableLockerSnapshot() && locker != null && !locker.isEmpty(); }
+    public boolean lockerRunning() { return isMaterialLocker() && lockerUnreadableEnvelope == null && locker != null && !locker.isEmpty(); }
     public boolean lockerRunningPossible() { return lockerRunning(); }
     public boolean lockerRunningActively() { return lockerRunning(); }
     public boolean lockerRunningPassively() { return lockerRunning(); }
@@ -651,11 +713,39 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public static void clientTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity host) {
         if (host.chestOpeners != null) host.chestOpeners.clientTick();
     }
-    boolean hasUnreadableLockerSnapshot() { return lockerUnreadableEnvelope != null; }
-
     boolean hasUnreadableChestSnapshot() { return chestUnreadableEnvelope != null; }
+    boolean hasUnreadableB04StorageCovers() {
+        return storageUnreadableLiveCovers != null || hasUnreadableB04StorageSnapshot();
+    }
+
+    boolean hasUnreadableB04StorageSnapshot() {
+        if (usbSwitch != null && usbSwitch.unreadable()) return true;
+        return lockerUnreadableEnvelope != null || storageUnreadableEnvelope != null;
+    }
+
+    /** Finite supported B04 owners; material Chest/Bottle recovery stays on its dedicated path. */
+    boolean preservesB04LiveCovers() {
+        return isMaterialLocker()
+            || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry)
+                .filter(org.gt6modern.core.machine.MaterialStorageVariant::bookshelf).isPresent()
+            || org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry)
+                .filter(wood -> wood.bookshelf(entry)).isPresent()
+            || org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).isPresent()
+            || org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isPresent()
+            || org.gt6modern.core.machine.BookshelfVariant.forEntry(entry).isPresent()
+            || org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry).isPresent()
+            || massStorage != null && entry.id().toString().equals("gt6modern:machine/storage_item/6200187")
+            || chest != null && entry.id().toString().equals("gt6modern:machine/storage_item/32745")
+            // Historical generic Bin covers remain recovery-only, never active or installable.
+            || enderGarbageBin != null && entry.id().toString().equals("gt6modern:machine/storage_item/32709");
+    }
+
     boolean hasChestLegacyCover(AttachmentSide side) {
         return !hasUnreadableChestSnapshot() && chestLegacyCovers != null && chestLegacyCovers.attachment(side).isPresent();
+    }
+    java.util.Optional<org.gt6modern.core.attachment.AttachmentId> chestLegacyCoverId(AttachmentSide side) {
+        return chestLegacyCovers == null ? java.util.Optional.empty()
+            : chestLegacyCovers.attachment(side).map(org.gt6modern.core.attachment.SideAttachment::id);
     }
     java.util.Optional<org.gt6modern.core.attachment.SideAttachment> removeChestLegacyCover(AttachmentSide side) {
         return hasUnreadableChestSnapshot() || chestLegacyCovers == null
@@ -677,7 +767,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     // Minimal no-world seam for deterministic source-contract unit tests.
     void applyChestLockerExplosion(net.minecraft.util.RandomSource random, EnderGarbageItemPool pool) {
-        if (chestLockerVariant == null || chestLockerExplosionApplied || hasUnreadableChestSnapshot() || hasUnreadableLockerSnapshot()) return;
+        if (chestLockerVariant == null || chestLockerExplosionApplied || hasUnreadableChestSnapshot() || lockerUnreadableEnvelope != null) return;
         chestLockerExplosionApplied = true;
         net.minecraft.world.Container inventory = isMaterialChest() ? chest : locker;
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
@@ -897,8 +987,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
-        if (hasUnreadableLockerSnapshot()) return false;
-        if (bottleCrate != null || isMaterialChest() || StorageInserterInteractions.handles(entry)) return false;
+        if (advancedButton != null) return false;
+        if (hasUnreadableB04StorageCovers()) return false;
+        if (enderGarbageBin != null || bottleCrate != null || isMaterialChest() || StorageInserterInteractions.handles(entry)) return false;
         if (mechanicalSafe != null) return mechanicalSafeUnreadableLiveCovers == null && side != toAttachmentSide(facing());
         if (keyLockedSafe != null) return side != toAttachmentSide(facing());
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
@@ -907,7 +998,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public boolean canUseStorage(Player player) {
-        if (hasUnreadableLockerSnapshot()) return false;
+        if (hasUnreadableB04StorageSnapshot()) return false;
         if (level == null || player == null) return false;
         if (isRemoved() || chunkUnloaded) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
@@ -933,7 +1024,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean storageAutomationAllowed() {
-        if (hasUnreadableLockerSnapshot()) return false;
+        if (hasUnreadableB04StorageSnapshot()) return false;
         if (isRemoved() || chunkUnloaded) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
         var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
@@ -997,13 +1088,14 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean chestAutomationAllowed() {
-        if (chest == null || hasUnreadableChestSnapshot() || isRemoved() || chunkUnloaded) return false;
+        if (chest == null || hasUnreadableChestSnapshot() || hasUnreadableB04StorageSnapshot() || isRemoved() || chunkUnloaded) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
         var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
         return chunk != null && chunk.getBlockEntities().get(getBlockPos()) == this;
     }
 
     public IItemHandler itemHandler(Direction side) {
+        if (advancedButton != null) return null;
         // Unsupported historical generic-shell covers remain recoverable, but never gate a Bin.
         if (enderGarbageBin != null) return enderGarbageBin.itemHandler(side);
         if (bottleCrate != null) return bottleCrate.itemHandler();
@@ -1021,7 +1113,27 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         return raw;
     }
 
+    /** One operation, retaining the actual side/cover gates for extraction. */
+    public IItemHandler conveyorSource(Direction side) {
+        if (side == null || !(bookshelf != null || drawer != null || locker != null
+                || hopper != null || massStorage != null)) return null;
+        IItemHandler sided = itemHandler(side);
+        if (sided == null) return null;
+        if (massStorage != null) return massStorage.conveyorSource(sided);
+        if (hopper != null) {
+            // Queue view slot 1 is the physical last slot; public insertion admits only slot 0.
+            return org.gt6modern.neoforge.attachment.ConveyorCoverHosts.ownedSource(sided,
+                (slot, stack) -> hopper.internalItemHandler().insertItem(hopper.policy().globalSlot(slot), stack, false));
+        }
+        // Bookshelf's sided raw handler already embeds cover predicates; its known owned
+        // unsided slots have the same indices and are used for restitution only, never extraction.
+        IItemHandler raw = bookshelf != null ? bookshelf.itemHandler(null) : rawItemHandler(side);
+        return org.gt6modern.neoforge.attachment.ConveyorCoverHosts.ownedSource(
+            sided, (slot, stack) -> raw.insertItem(slot, stack, false));
+    }
+
     private IItemHandler rawItemHandler(Direction side) {
+        if (usbSwitch != null) return usbSwitch.live() ? usbSwitch.inventory() : null;
         if (filter != null) return filter.items(side);
         if (extender != null) return extender.items(side);
         if (bookshelf != null) return bookshelf.itemHandler(side);
@@ -1059,6 +1171,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public IFluidHandler fluidHandler(Direction side) {
+        if (advancedButton != null) return null;
+        if (usbSwitch != null) return null;
         if (enderGarbageBin != null) return enderGarbageBin.fluidHandler();
         IFluidHandler raw = rawFluidHandler(side);
         if (raw == null || side == null) return raw;
@@ -1071,6 +1185,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return new PolicyGatedFluidHandler(raw, attachments, attachmentSide);
         }
         return raw;
+    }
+
+    /** Actual bottom output policy plus a private per-original-tank Pump rollback session. */
+    public FluidTapTransactionalSource pumpSource(Direction side) {
+        if (basicProcessing == null || side != Direction.DOWN || !(level instanceof ServerLevel server)
+                || !org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this)) return null;
+        IFluidHandler sided = fluidHandler(side);
+        if (sided == null) return null;
+        return basicProcessing.fluids().openPumpOutputSource(sided,
+            () -> org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this));
     }
 
     private IFluidHandler rawFluidHandler(Direction side) {
@@ -1101,6 +1225,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * family-wide receive handler; solar panels are active emitters and expose none.
      */
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (advancedButton != null) return null;
+        if (usbSwitch != null) return null;
         // P12-E02 S2: the cover connection policy gates every energy route this shell exposes, so
         // it is evaluated before any family-specific early return (portal relay, survival steam,
         // drill, multiblock controller, basic processing).
@@ -1149,7 +1275,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
-        if (hasUnreadableLockerSnapshot()) throw new IllegalArgumentException("Unreadable Locker snapshot");
+        if (advancedButton != null) throw new IllegalArgumentException("Advanced buttons cannot host covers");
+        if (hasUnreadableB04StorageCovers()) throw new IllegalArgumentException("Unreadable storage covers");
         if (enderGarbageBin != null || bottleCrate != null || isMaterialChest()) throw new IllegalArgumentException("This storage cannot host covers");
         attachments.install(toAttachmentSide(side), attachment);
     }
@@ -1198,6 +1325,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private MachineVisualState computeVisualState() {
+        if (hasUnreadableB04StorageSnapshot()) return MachineVisualState.IDLE;
         if (keyLockedSafe != null) return keyLockedSafe.opened() ? MachineVisualState.ACTIVE : MachineVisualState.IDLE;
         if (visualStateSource != null) return visualStateSource.get();
         if (basicProcessing != null) {
@@ -1829,11 +1957,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
-        if (blockEntity.hasUnreadableLockerSnapshot()) return;
-        // Cached refunds must not be consumed while the complete saved envelope is opaque.
-        if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
         // Do not consume cached pending covers while their complete disk envelope is opaque.
         if (blockEntity.keyLockedSafeUnreadableEnvelope != null) return;
+        if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
+        if (blockEntity.hasUnreadableB04StorageSnapshot()) return;
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
         blockEntity.dropKeyLockedSafeLegacyCovers(level, pos);
         blockEntity.tickServer(level);
@@ -1841,6 +1968,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (blockEntity.isMaterialLocker()) {
             blockEntity.attachments.refreshLockerRunningDetectors(blockEntity.lockerRunning());
         }
+        UniversalDetectorCovers.post(blockEntity);
         blockEntity.syncVisualState(level);
     }
 
@@ -1930,8 +2058,16 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private void tickServer(Level level) {
+        // 32711 is a passive, no-cover host; never enter generic energy conversion.
+        if (advancedButton != null) { advancedButton.tick(); return; }
+        // Check the physical owner before any cover callbacks, including cached handles.
+        if (usbSwitch != null && !usbSwitch.live()) return;
         observedServerTicks++;
-        if (bookshelf != null) {
+        boolean bookshelfConveyor = bookshelf != null
+            && (org.gt6modern.neoforge.attachment.ConveyorCoverHosts.hasConveyor(this)
+                || java.util.Arrays.stream(AttachmentSide.values()).anyMatch(side -> attachments.attachment(side)
+                    .filter(cover -> org.gt6modern.core.attachment.RobotArmCoverProfile.find(cover.id()).isPresent()).isPresent()));
+        if (bookshelf != null && !bookshelfConveyor) {
             if (bookshelf.redstoneDelay() > 0) setChanged();
             bookshelf.tick();
         }
@@ -1944,17 +2080,38 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // P12-E02 S2: covers react to the neighbour signal, so the host state is refreshed for
         // every family before any family-specific early return below.
         if (level instanceof ServerLevel serverLevel) {
+            var signalView = (usbSwitch != null || UniversalControlPorts.universal(this)
+                || org.gt6modern.neoforge.attachment.PumpCoverHosts.hasPump(this)
+                || org.gt6modern.neoforge.attachment.VentCoverHosts.hasVent(this))
+                ? org.gt6modern.neoforge.transport.CatalogTransportBlockEntity.loadedSignalView(serverLevel)
+                : org.gt6modern.neoforge.attachment.ConveyorCoverHosts.signalView(serverLevel, this);
             attachments.refreshHostState(side -> {
                 Direction direction = AttachmentDirections.direction(side);
-                return serverLevel.getSignal(getBlockPos().relative(direction), direction);
+                return extender != null && extender.supportsRedstone()
+                    ? ExtenderSignalAccess.redstoneIncoming(this, direction)
+                    : signalView.getSignal(getBlockPos().relative(direction), direction);
             });
             refreshMachineControl();
+            org.gt6modern.neoforge.attachment.ConveyorCoverRuntime.tick(serverLevel, this);
+            org.gt6modern.neoforge.attachment.RobotArmCoverRuntime.tick(serverLevel, this);
+            org.gt6modern.neoforge.attachment.PumpCoverRuntime.tick(serverLevel, this);
+            org.gt6modern.neoforge.attachment.VentCoverRuntime.tick(serverLevel, this);
         }
-        // A Safe is a cover-ticking inventory, never a generic energy producer.
-        if (mechanicalSafe != null) return;
-        // Key safes retain legal cover/host-state work above, but never run the
-        // generic catalog shell's fallback heat production or receiver scan.
-        if (keyLockedSafe != null) return;
+        // USB keeps applicable cover pre-ticks but never reaches generic power production.
+        if (usbSwitch != null) { usbSwitch.tick(); return; }
+        if (bookshelfConveyor) {
+            if (bookshelf.redstoneDelay() > 0) setChanged();
+            bookshelf.tick();
+        }
+        // These implemented inventories still execute cover pre-ticks and Bookshelf post-work,
+        // but never enter the generic shell's default energy production/emission path.
+        if (mechanicalSafe != null || keyLockedSafe != null || locker != null || drawer != null || chest != null || bookshelf != null) return;
+        if (extender != null) {
+            extender.tickSignals();
+            UniversalControlCoverHooks.event(this, org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.PRE_TICK);
+            UniversalControlCoverHooks.event(this, org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.POST_TICK);
+            return; // Passive relay: never enter generic energy generation.
+        }
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).
@@ -2134,6 +2291,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public Direction facing() {
+        if (drawer != null && getBlockState().hasProperty(CatalogDrawerBlock.FACING)) {
+            return getBlockState().getValue(CatalogDrawerBlock.FACING);
+        }
         if (isMaterialLocker() && getBlockState().hasProperty(CatalogLockerBlock.FACING)) {
             return getBlockState().getValue(CatalogLockerBlock.FACING);
         }
@@ -2278,6 +2438,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
+        if (advancedButton != null) { tag.put("advanced_button", advancedButton.visual()); return tag; }
+        if (usbSwitch != null) tag.putBoolean("usb_switch_unreadable", usbSwitch.unreadable());
         if (chestOpeners != null) tag.putInt("gt6modern_chest_openers", chestOpeners.count());
         // Server shells compute fresh so a never-ticked BE still reports its current state.
         tag.putString(VISUAL_STATE_NBT, visualState().getSerializedName());
@@ -2302,6 +2464,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        if (advancedButton != null) { advancedButton.loadVisual(tag.getCompound("advanced_button")); return; }
+        if (usbSwitch != null) usbSwitch.loadVisual(tag.getBoolean("usb_switch_unreadable"));
         clientVisualState = MachineVisualState.parse(tag.getString(VISUAL_STATE_NBT));
         if (chestOpeners != null && tag.contains("gt6modern_chest_openers", Tag.TAG_INT)) {
             chestOpeners.receive(tag.getInt("gt6modern_chest_openers"));
@@ -2409,7 +2573,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             machine.put("covers", bottleCrateLegacyCovers.savePersistent());
             return;
         }
-        if (mechanicalSafeUnreadableLiveCovers != null) {
+        if (storageUnreadableLiveCovers != null) {
+            machine.put("covers", storageUnreadableLiveCovers.copy());
+        } else if (mechanicalSafeUnreadableLiveCovers != null) {
             machine.put("covers", mechanicalSafeUnreadableLiveCovers.copy());
         } else if (hasCovers()) {
             machine.put("covers", attachments.savePersistent());
@@ -2524,6 +2690,23 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * never mutates the live cover state.
      */
     private boolean readCovers(CompoundTag machine) {
+        if (preservesB04LiveCovers()) {
+            // This is reached only after the main runtime has accepted its staged snapshot.
+            storageUnreadableEnvelope = null;
+            try {
+                var staged = stageChestLockerCovers(machine.get("covers"));
+                storageUnreadableLiveCovers = null;
+                commitStagedCovers(staged);
+                return true;
+            } catch (Exception exception) {
+                storageUnreadableLiveCovers = machine.get("covers").copy();
+                // The incoming record owns the paid covers, not a previous cached layout.
+                commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
+                LOGGER.warn("Preserving unreadable B04 storage covers for {} at {}: {}; cover installation and removal blocked.",
+                    entry.id(), getBlockPos(), exception.getMessage());
+                return false;
+            }
+        }
         if (machine.contains("covers", Tag.TAG_COMPOUND)) {
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
@@ -2703,6 +2886,22 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (advancedButton != null) { tag.put(MACHINE_DATA, advancedButton.save()); return; }
+        if (usbSwitch != null) { tag.put(MACHINE_DATA, usbSwitch.save(registries)); return; }
+        // Preserve rejected control routing separately: do not discard existing paid cover/wrench updates.
+        if (UniversalControlPorts.universal(this) && universalControlBlocked) {
+            tag.put("gt6modern_universal_control_recovery", universalControlUnreadableEnvelope.copy());
+        } else {
+            tag.remove("gt6modern_universal_control_recovery");
+        }
+        if (mechanicalSafeUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, mechanicalSafeUnreadableEnvelope.copy());
+            return;
+        }
+        if (storageUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, storageUnreadableEnvelope.copy());
+            return;
+        }
         if (lockerUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, lockerUnreadableEnvelope.copy());
             return;
@@ -2713,10 +2912,6 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (bottleCrateUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, bottleCrateUnreadableEnvelope.copy());
-            return;
-        }
-        if (mechanicalSafeUnreadableEnvelope != null) {
-            tag.put(MACHINE_DATA, mechanicalSafeUnreadableEnvelope.copy());
             return;
         }
         if (keyLockedSafeUnreadableEnvelope != null) {
@@ -2807,6 +3002,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public void onLoad() {
         super.onLoad();
+        UniversalControlCoverHooks.event(this, org.gt6modern.core.attachment.SelectorAttachmentLogic.Event.LOADED);
         if (level != null && !level.isClientSide) {
             refreshMachineControl();
         }
@@ -2815,6 +3011,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (advancedButton != null) { advancedButton.load(tag.get(MACHINE_DATA)); return; }
+        if (usbSwitch != null) { usbSwitch.load(tag.get(MACHINE_DATA), registries); return; }
+        if (UniversalControlPorts.universal(this)) {
+            universalControlBlocked = true;
+            if (tag.contains("gt6modern_universal_control_recovery")) {
+                universalControlUnreadableEnvelope = tag.get("gt6modern_universal_control_recovery").copy();
+            } else {
+                CompoundTag recovery = new CompoundTag();
+                recovery.putInt("schema_version", 1);
+                Tag incoming = tag.get(MACHINE_DATA);
+                if (incoming != null) recovery.put("original", incoming.copy());
+                universalControlUnreadableEnvelope = recovery;
+            }
+        }
         suppressMachineControl = true;
         try {
             loadMachineData(tag, registries);
@@ -2925,10 +3135,82 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         commitStagedCovers(stagedCovers);
     }
 
+    /** Existing per-family codecs stage supported B04 main state before any live mutation.
+     * Healthy old-shell updates without main retain their established partial-update semantics.
+     * Cover-only failures remain independent; outer/main failures preserve the whole owner.
+     */
+    private CompoundTag stageB04StorageMain(CompoundTag machine, HolderLookup.Provider registries) {
+        String key = bookshelf != null ? "catalog_bookshelf" : drawer != null ? "catalog_drawer"
+            : hopper != null ? "catalog_hopper" : massStorage != null ? "catalog_mass_storage"
+            : chest != null ? "catalog_chest" : "ender_garbage_bin";
+        Tag raw = machine.get(key);
+        if (raw == null) return machine.copy();
+        if (!(raw instanceof CompoundTag)) throw new IllegalArgumentException("Malformed " + key);
+        CompoundTag main = (CompoundTag) raw;
+        CompoundTag staged;
+        if (bookshelf != null) {
+            var draft = new CatalogBookshelfRuntime(() -> { }, () -> { }, () -> false, (side, stack) -> false, (side, stack) -> false);
+            draft.load(main, registries);
+            staged = draft.save(registries);
+        } else if (drawer != null) {
+            var draft = new CatalogDrawerRuntime(() -> { }, player -> false, this::facing, () -> false);
+            draft.load(main, registries);
+            staged = draft.save(registries);
+        } else if (hopper != null) {
+            var draft = new CatalogHopperRuntime(hopper.policy().queue(), hopper.getContainerSize(), () -> { }, player -> false, this::facing, () -> false);
+            draft.load(main, registries);
+            staged = draft.save(registries);
+        } else if (massStorage != null) {
+            var draft = new CatalogMassStorageRuntime(CatalogMassStorageRuntime.capacityFor(entry), () -> { }, () -> false);
+            draft.load(main, registries);
+            staged = draft.save(registries);
+        } else if (chest != null) {
+            var draft = new CatalogChestRuntime(() -> { }, player -> false);
+            draft.load(main, registries);
+            staged = draft.save(registries);
+        } else {
+            var draft = new CatalogEnderGarbageBinRuntime(() -> { }, player -> false,
+                () -> false, () -> false, () -> { throw new IllegalStateException("No pool during storage decode"); });
+            draft.load(main, registries);
+            staged = draft.save(registries);
+        }
+        var result = machine.copy();
+        result.put(key, staged);
+        return result;
+    }
+
+    private void retainB04StorageSnapshot(Tag incoming, Exception exception) {
+        storageUnreadableEnvelope = incoming.copy();
+        // Never refund or execute the previous live covers under a different opaque owner.
+        commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
+        LOGGER.warn("Preserving unreadable B04 storage snapshot for {} at {}: {}; access and removal blocked.",
+            entry.id(), getBlockPos(), exception.getMessage());
+    }
+
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        CompoundTag stagedStorageMachine = null;
+        if (rawMachine != null && preservesB04LiveCovers() && !isMaterialLocker()) {
+            try {
+                if (!(rawMachine instanceof CompoundTag candidate)
+                        || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
+                        || !candidate.getString(MACHINE_ID).equals(entry.id().toString())
+                        || !candidate.contains(SCHEMA, Tag.TAG_INT)
+                        || candidate.getInt(SCHEMA) != 1 && candidate.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION) {
+                    throw new IllegalArgumentException("Unsupported B04 storage envelope");
+                }
+                String mainKey = bookshelf != null ? "catalog_bookshelf" : drawer != null ? "catalog_drawer"
+                    : hopper != null ? "catalog_hopper" : massStorage != null ? "catalog_mass_storage"
+                    : chest != null ? "catalog_chest" : "ender_garbage_bin";
+                if (storageUnreadableEnvelope != null && !candidate.contains(mainKey)) return;
+                stagedStorageMachine = stageB04StorageMain(candidate, registries);
+            } catch (Exception exception) {
+                retainB04StorageSnapshot(rawMachine, exception);
+                return;
+            }
+        }
         if (isMaterialLocker() && rawMachine != null) {
             loadMaterialLockerSnapshot(rawMachine, registries);
             return;
@@ -2964,7 +3246,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
-        CompoundTag machine = tag.getCompound(MACHINE_DATA);
+        CompoundTag machine = stagedStorageMachine == null ? tag.getCompound(MACHINE_DATA) : stagedStorageMachine;
         if (survivalSteam != null) {
             try {
                 require(machine, SCHEMA, Tag.TAG_INT);
@@ -3130,6 +3412,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
 
         if (locker != null) {
+            if (isMaterialLocker()) {
+                loadMaterialLockerSnapshot(machine, registries);
+                return;
+            }
             if (!machine.contains("catalog_locker")) {
                 readCovers(machine);
                 return;
@@ -3197,7 +3483,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         // The outer schema and identity are valid.  For a supported basic-processing host whose
         // schema-2 nested processing payload still has to be validated, stage the cover payload so
         // a missing/corrupt nested state cannot install a fresh 1005 command via readCovers.
-        boolean stageCoversForBasic = supportsMachineControl() && schemaVersion >= 2;
+        boolean stageCoversForBasic = entry.family() == MachineFamily.BASIC_PROCESSING
+            && basicProcessing != null && multiblockController == null && schemaVersion >= 2;
         if (!stageCoversForBasic) {
             readCovers(machine);
         }
@@ -3268,6 +3555,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (machine.contains("extender", Tag.TAG_COMPOUND)) {
                 try {
                     extender.load(machine.getCompound("extender"));
+                    if (machine.contains(SCHEMA, Tag.TAG_INT)
+                            && !tag.contains("gt6modern_universal_control_recovery")
+                            && machine.getCompound("extender").getAllKeys().equals(java.util.Set.of("schema_version", "front", "second"))) {
+                        universalControlBlocked = false;
+                        universalControlUnreadableEnvelope = null;
+                    }
                 } catch (IllegalArgumentException exception) {
                     LOGGER.warn("Skipping corrupt extender state for {}: {}",
                         entry.id(), exception.getMessage());

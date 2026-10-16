@@ -203,17 +203,17 @@ public class B04TransportSensorLifecycleGameTests {
             throw new GameTestAssertException("Normal tick must not commit a reading");
         }
 
-        net.neoforged.neoforge.event.tick.ServerTickEvent.Post post =
-                new net.neoforged.neoforge.event.tick.ServerTickEvent.Post(() -> true, level.getServer());
-        org.gt6modern.neoforge.machine.SensorPostTickEvents.onServerTickPost(post);
-
-        if (!euSensor.sensorMeasurementSupported() || !luSensor.sensorMeasurementSupported()) {
-            throw new GameTestAssertException("EU/LU sensors should remain supported");
-        }
-        assertZero(helper, euSensorPos);
-        assertZero(helper, luSensorPos);
-
-        helper.succeed();
+        // Wait for the real server Post. Manually invoking the global dispatcher
+        // here also resamples other tests' sensors between their previous Post
+        // and GameTest assertions, which can erase a one-tick transfer reading.
+        helper.runAfterDelay(1, () -> {
+            if (!euSensor.sensorMeasurementSupported() || !luSensor.sensorMeasurementSupported()) {
+                throw new GameTestAssertException("EU/LU sensors should remain supported");
+            }
+            assertZero(helper, euSensorPos);
+            assertZero(helper, luSensorPos);
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", batch = "b04_transport_sensor_lifecycle", timeoutTicks = 80)
@@ -337,7 +337,14 @@ public class B04TransportSensorLifecycleGameTests {
                     }
                     long value = be.sensorReading().orElse(SensorReading.ZERO).value();
                     if (value != expectedBattery) {
-                        throw new GameTestAssertException("waiting for sensor value " + expectedBattery + " got " + value);
+                        throw new GameTestAssertException("waiting for sensor value " + expectedBattery + " got " + value
+                                + " lu=" + lu + " pos=" + helper.absolutePos(sensorPos)
+                                + " gameTime=" + helper.getLevel().getGameTime()
+                                + " battery=" + battery.energyStored()
+                                + " sensorTicks=" + be.observedServerTicks()
+                                + " wireTicks=" + wire.observedServerTicks()
+                                + (lu ? " lastLU=" + wire.laserRuntime().state().lastTransferred()
+                                        + " currentLU=" + wire.laserRuntime().state().transferredThisTick() : ""));
                     }
                 })
                 .thenExecute(() -> {

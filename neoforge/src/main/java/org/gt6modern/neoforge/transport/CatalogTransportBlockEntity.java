@@ -48,6 +48,29 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private static final String DISABLED_INPUTS = "disabled_inputs";
     private static final String DISABLED_OUTPUTS = "disabled_outputs";
 
+    private CompoundTag unreadablePressureValveSnapshot;
+    private boolean omitEmptyPressureValveForgeData;
+    private long observedServerTicks;
+    private boolean drainBlockUpdate;
+    public void requestDrainBlockUpdate() { drainBlockUpdate = true; }
+    public boolean takeDrainBlockUpdate() { boolean pending = drainBlockUpdate; drainBlockUpdate = false; return pending; }
+    private void markDrainCommitted() {
+        if (!(getLevel() instanceof net.minecraft.server.level.ServerLevel server)) return;
+        var chunk = org.gt6modern.neoforge.attachment.PumpCoverHosts.loadedChunk(server, getBlockPos());
+        if (chunk != null && !isRemoved() && chunk.getBlockEntities().get(getBlockPos()) == this)
+            chunk.setUnsaved(true); // Neither comparator recursion nor arbitrary neighbor callbacks.
+    }
+    public org.gt6modern.neoforge.attachment.DrainCoverHosts.OwnedCredit openDrainTarget(Direction coverFace, Direction inputSide) {
+        if (inputSide != null && inputSide != coverFace) return null;
+        return fluidPipe == null ? null : fluidPipe.drainTarget(inputSide,
+            () -> org.gt6modern.neoforge.attachment.DrainCoverHosts.active(this, coverFace), this::markDrainCommitted);
+    }
+
+    public long observedServerTicks() { return observedServerTicks; }
+    private boolean omitEmptyRetrieverForgeData;
+    private CompoundTag unreadableRetrieverSnapshot;
+    public boolean hasUnreadableRetrieverSnapshot() { return unreadableRetrieverSnapshot != null; }
+
     private final TransportCatalogEntry definition;
     private final NativeTransportRuntime runtime;
     private final TransportType transportType;
@@ -72,12 +95,17 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         );
         itemPipe = definition.kind() == TransportKind.ITEM_PIPE
             ? new CatalogItemPipeRuntime(
-                definition, attachments, this::setChanged, this::isRemoved
+                definition, attachments, this::setChanged, () -> isRemoved() || hasUnreadableRetrieverSnapshot()
+                    || getLevel() instanceof net.minecraft.server.level.ServerLevel server
+                        && !org.gt6modern.neoforge.attachment.ConveyorCoverHosts.current(server, this)
             )
             : null;
         fluidPipe = definition.kind() == TransportKind.FLUID_PIPE
             ? new CatalogFluidPipeRuntime(
-                definition, attachments, this::setChanged, this::isRemoved
+                definition, attachments, this::setChanged, () -> isRemoved() || hasUnreadableRetrieverSnapshot() || hasUnreadablePressureValveState()
+                    || (hasPressureValveConnectionState() || org.gt6modern.neoforge.attachment.DrainCoverHosts.hasDrain(this))
+                        && getLevel() instanceof net.minecraft.server.level.ServerLevel server
+                        && !org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this)
             )
             : null;
         energyWire = CatalogEnergyWireRuntime.supports(definition.kind())
@@ -110,11 +138,37 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         redstoneWire.setMode(mode);
     }
 
+    public net.neoforged.neoforge.items.IItemHandler conveyorSource(Direction side) {
+        return itemPipe == null ? null : itemPipe.conveyorSource(side);
+    }
+
     public net.neoforged.neoforge.items.IItemHandler itemHandler(Direction side) {
         return itemPipe == null ? null : itemPipe.itemHandler(side);
     }
 
     CatalogItemPipeRuntime itemPipeRuntime() { return itemPipe; }
+
+    public boolean hasUnreadablePressureValveState() { return unreadablePressureValveSnapshot != null
+        || fluidPipe != null && fluidPipe.hasUnreadablePressureValveState(); }
+    public boolean pressureValveDisconnected(Direction side) { return fluidPipe != null && fluidPipe.pressureValveDisconnected(side); }
+    public boolean pressureValveFaceOpen(Direction side) { return !hasUnreadablePressureValveState() && !pressureValveDisconnected(side); }
+    public boolean setPressureValveDisconnected(Direction side, boolean disconnected) {
+        if (fluidPipe == null || !(getLevel() instanceof net.minecraft.server.level.ServerLevel server)
+                || !org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this)) return false;
+        if (!fluidPipe.setPressureValveDisconnected(side, disconnected)) return false;
+        pressureValveConnectionChanged(); return true;
+    }
+    public org.gt6modern.neoforge.attachment.PressureValveOwnedSource openPressureValveSource(Direction side) {
+        return fluidPipe == null ? null : fluidPipe.pressureValveSource(() ->
+            getLevel() instanceof net.minecraft.server.level.ServerLevel server
+            && org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this)
+            && org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(this, side));
+    }
+
+    public org.gt6modern.neoforge.machine.FluidTapTransactionalSource pumpSource(Direction side) {
+        return fluidPipe == null ? null : fluidPipe.pumpSource(side, () -> getLevel() instanceof net.minecraft.server.level.ServerLevel server
+            && org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this));
+    }
 
     public net.neoforged.neoforge.fluids.capability.IFluidHandler fluidHandler(Direction side) {
         return fluidPipe == null ? null : fluidPipe.fluidHandler(side);
@@ -190,15 +244,16 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     @Override
     public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
-        if (side == null) {
+        if (hasUnreadableRetrieverSnapshot() || side == null || !pressureValveFaceOpen(side)) {
             return false;
         }
         if (definition.kind() == TransportKind.ITEM_PIPE
             && !(neighbor instanceof CatalogTransportBlockEntity)) {
             return false;
         }
-        return attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
-                .allowsConnection()
+        return !(org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(this, side)
+                && neighbor instanceof BlockEntity be && org.gt6modern.neoforge.attachment.PumpCoverHosts.isFluidPipe(be))
+            && attachments.accessPolicy(AttachmentDirections.attachmentSide(side)).allowsConnection()
             && TypedTransportNodeHost.super.canConnectTransport(side, neighbor);
     }
 
@@ -234,10 +289,21 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public static void serverTick(
         Level level, BlockPos pos, BlockState state, CatalogTransportBlockEntity entity
     ) {
+        if (entity.hasUnreadableRetrieverSnapshot() || entity.hasUnreadablePressureValveState()) return;
+        entity.observedServerTicks++;
         // beginTick() resets the compatibility reserve/energy layer only; it is not real
         // item accounting for the item pipe runtime.
         entity.runtime.beginTick();
+        if (entity.fluidPipe != null) entity.attachments.normalizePumpPipe();
         entity.refreshAttachmentControl(level);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            org.gt6modern.neoforge.attachment.ConveyorCoverRuntime.tick(server, entity);
+            org.gt6modern.neoforge.attachment.RobotArmCoverRuntime.tick(server, entity);
+            org.gt6modern.neoforge.attachment.RetrieverCoverRuntime.tick(server, entity);
+            org.gt6modern.neoforge.attachment.PumpCoverRuntime.tick(server, entity);
+            org.gt6modern.neoforge.attachment.VentCoverRuntime.tick(server, entity);
+            org.gt6modern.neoforge.attachment.DrainCoverRuntime.tick(server, entity);
+        }
         if (entity.redstoneWire != null
                 && level instanceof net.minecraft.server.level.ServerLevel) {
             entity.dispatchSelectorEvent(
@@ -258,6 +324,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         }
         if (entity.fluidPipe != null && level instanceof net.minecraft.server.level.ServerLevel server) {
             entity.fluidPipe.tickServer(server, entity);
+            org.gt6modern.neoforge.attachment.PressureValveCoverRuntime.tick(server, entity);
         }
         if (entity.redstoneWire != null
                 && level instanceof net.minecraft.server.level.ServerLevel) {
@@ -400,6 +467,24 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (unreadableRetrieverSnapshot != null) {
+            // saveWithoutMetadata writes components after this hook. Empty its optional
+            // projection so that final engine write cannot overwrite the retained raw field.
+            setComponents(net.minecraft.core.component.DataComponentMap.EMPTY);
+            for (String key : java.util.List.copyOf(tag.getAllKeys())) tag.remove(key);
+            tag.merge(unreadableRetrieverSnapshot.copy());
+            return;
+        }
+        if (unreadablePressureValveSnapshot != null) {
+            setComponents(net.minecraft.core.component.DataComponentMap.EMPTY);
+            for (String key : java.util.List.copyOf(tag.getAllKeys())) tag.remove(key);
+            tag.merge(unreadablePressureValveSnapshot.copy());
+            return;
+        }
+        if (omitEmptyPressureValveForgeData && tag.contains("NeoForgeData", Tag.TAG_COMPOUND)
+                && tag.getCompound("NeoForgeData").isEmpty()) tag.remove("NeoForgeData");
+        if (omitEmptyRetrieverForgeData && tag.contains("NeoForgeData", Tag.TAG_COMPOUND)
+                && tag.getCompound("NeoForgeData").isEmpty()) tag.remove("NeoForgeData");
         CompoundTag data = new CompoundTag();
         data.putInt(SCHEMA_VERSION, PERSISTENCE_SCHEMA_VERSION);
         data.putInt(LEGACY_ID, definition.legacyId());
@@ -419,7 +504,46 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        boolean guarded = hasUnreadableRetrieverSnapshot()
+            || java.util.Arrays.stream(org.gt6modern.core.attachment.AttachmentSide.values()).anyMatch(side ->
+                attachments.attachment(side).map(cover -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(cover.id())).orElse(false))
+            || org.gt6modern.neoforge.attachment.RetrieverCoverSamples.containsRetriever(tag.get(ATTACHMENTS));
+        if (guarded) {
+            if (!org.gt6modern.neoforge.attachment.RetrieverCoverSamples.completeOwnerEnvelope(tag, true)) {
+                if (unreadableRetrieverSnapshot == null) {
+                    boolean paid = java.util.Arrays.stream(org.gt6modern.core.attachment.AttachmentSide.values()).anyMatch(side ->
+                        attachments.attachment(side).map(cover -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(cover.id())).orElse(false));
+                    unreadableRetrieverSnapshot = paid ? saveWithoutMetadata(registries).copy() : tag.copy();
+                }
+                return; // An empty/partial update is never permission to discard an opaque paid record.
+            }
+            try {
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateOwnerEnvelope(tag, true, registries);
+                // Validate the entire record on a fresh, detached owner before touching this one.
+                var staged = new CatalogTransportBlockEntity(getBlockPos(), getBlockState());
+                staged.loadReadable(tag.copy(), registries);
+                CompoundTag normalized = new CompoundTag();
+                staged.saveAdditional(normalized, registries);
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateEngineRoundTrip(tag, normalized);
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.clearEngineProjection(this, registries);
+                omitEmptyRetrieverForgeData = !tag.contains("NeoForgeData");
+                loadReadable(normalized, registries);
+                unreadableRetrieverSnapshot = null;
+                return;
+            } catch (RuntimeException invalid) {
+                unreadableRetrieverSnapshot = tag.copy();
+                return;
+            }
+        }
+        if (handlePressureValveLoad(tag, registries)) return;
+        loadReadable(tag, registries);
+        unreadableRetrieverSnapshot = null;
+    }
+
+    private void loadReadable(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains(TRANSPORT_DATA) && !tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND))
+            throw new IllegalArgumentException("Transport envelope must be a compound");
         if (tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND)) {
             CompoundTag data = tag.getCompound(TRANSPORT_DATA);
             if (!data.contains(SCHEMA_VERSION, Tag.TAG_INT)
@@ -437,8 +561,11 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                 throw new IllegalArgumentException("Non-redstone transport saved a signal");
             }
         }
+        if (tag.contains(ATTACHMENTS) && !tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND))
+            throw new IllegalArgumentException("Attachment envelope must be a compound");
         if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
             attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
+            if (fluidPipe != null) attachments.normalizePumpPipe();
         }
         if (itemPipe != null && tag.contains(ITEM_PIPE_DATA)) {
             if (!tag.contains(ITEM_PIPE_DATA, Tag.TAG_COMPOUND)) {
@@ -465,6 +592,49 @@ public final class CatalogTransportBlockEntity extends BlockEntity
             }
         }
         applyAttachmentVisuals(tag);
+    }
+
+    /** A rejected opaque recovery never applies even one live owner field. */
+    private boolean handlePressureValveLoad(CompoundTag tag, HolderLookup.Provider registries) {
+        if (fluidPipe == null || definition.channelCount() != 1) return false;
+        boolean opaque = hasUnreadablePressureValveState();
+        boolean malformed = PressureValveTankSource.malformedMask(tag, FLUID_PIPE_DATA);
+        if (!opaque && !malformed) return false;
+        boolean complete = tag.contains(FLUID_PIPE_DATA) && tag.contains(ATTACHMENTS) && tag.contains(TRANSPORT_DATA);
+        if (unreadablePressureValveSnapshot == null) {
+            if (!opaque && malformed) {
+                // Partial incoming updates retain previously owned fields that were not supplied.
+                if (complete) unreadablePressureValveSnapshot = tag.copy();
+                else {
+                    unreadablePressureValveSnapshot = PressureValveTankSource.retainPartial(
+                        saveWithoutMetadata(registries), tag, FLUID_PIPE_DATA);
+                }
+                return true;
+            }
+            unreadablePressureValveSnapshot = saveWithoutMetadata(registries).copy();
+        }
+        if (!complete || malformed) return true;
+        try {
+            var components = PressureValveTankSource.recoveryComponents(tag, registries, FLUID_PIPE_DATA, true);
+            var staged = new CatalogTransportBlockEntity(getBlockPos(), getBlockState());
+            staged.loadReadable(tag.copy(), registries); // Detached: never registered in any world.
+            staged.setComponents(components);
+            if (staged.hasUnreadablePressureValveState()) return true;
+            CompoundTag normalized = staged.saveWithoutMetadata(registries);
+            PressureValveTankSource.validateRecoveryRoundTrip(tag, normalized, FLUID_PIPE_DATA, true);
+            // An original held session must survive refused recovery, including its typed rollback.
+            for (ComponentFluidPipeTank tank : fluidPipe.tanks) PressureValveTankSource.requireRecoveryIdle(tank);
+            // Validation is finished before clearing or applying any real owner projection.
+            org.gt6modern.neoforge.attachment.RetrieverCoverSamples.clearEngineProjection(this, registries);
+            loadReadable(normalized, registries);
+            setComponents(components);
+            omitEmptyPressureValveForgeData = !tag.contains("NeoForgeData");
+            unreadablePressureValveSnapshot = null;
+            pressureValveConnectionChanged();
+        } catch (RuntimeException invalid) {
+            // Keep the prior full opaque snapshot, including original paid covers and engine data.
+        }
+        return true;
     }
 
     @Override
@@ -577,7 +747,36 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         chunk.setUnsaved(true);
     }
 
+    private void pressureValveConnectionChanged() {
+        setChanged();
+        if (level == null || level.isClientSide) return;
+        CatalogTransportBlock.refreshConnections(level, getBlockPos(), getBlockState());
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(getBlockPos(), state, state, net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            for (Direction direction : Direction.values()) {
+                BlockPos neighborPos = getBlockPos().relative(direction);
+                var chunk = org.gt6modern.neoforge.attachment.PumpCoverHosts.loadedChunk(server, neighborPos);
+                if (chunk == null) continue;
+                var neighbor = chunk.getBlockEntities().get(neighborPos);
+                if (neighbor instanceof BronzeFluidPipeBlockEntity bronze && !bronze.isRemoved())
+                    BronzeFluidPipeBlock.refreshValveConnections(level, neighborPos, bronze.getBlockState());
+                else if (neighbor instanceof CatalogTransportBlockEntity catalog && !catalog.isRemoved()
+                        && catalog.definition().kind() == org.gt6modern.core.transport.TransportKind.FLUID_PIPE)
+                    CatalogTransportBlock.refreshConnections(level, neighborPos, catalog.getBlockState());
+            }
+        }
+    }
+    private boolean hasPressureValveConnectionState() {
+        for (Direction face : Direction.values()) if (pressureValveDisconnected(face)
+                || org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(this, face)) return true;
+        return hasUnreadablePressureValveState();
+    }
+    private boolean hadDrain;
     private void attachmentChanged() {
+        boolean drainChanged = hadDrain || org.gt6modern.neoforge.attachment.DrainCoverHosts.hasDrain(this);
+        hadDrain = org.gt6modern.neoforge.attachment.DrainCoverHosts.hasDrain(this);
+        if (drainChanged || hasPressureValveConnectionState()) { pressureValveConnectionChanged(); return; }
         CatalogRedstoneRuntime redstone = this.redstoneWire;
         if (redstone != null) {
             redstone.markDirty();

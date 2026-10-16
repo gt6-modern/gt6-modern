@@ -122,9 +122,10 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
     public final void refreshMachineControl() {
         if (suppressMachineControlLoad) return;
         if (level == null || level.isClientSide) return;
+        var signalView = org.gt6modern.neoforge.attachment.ConveyorCoverHosts.signalView(level, this);
         attachments.refreshMachineControl(side -> {
             Direction direction = AttachmentDirections.direction(side);
-            return level.getSignal(worldPosition.relative(direction), direction);
+            return signalView.getSignal(worldPosition.relative(direction), direction);
         }, this::setMachineOn);
     }
 
@@ -152,9 +153,10 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
 
     /** Re-derives the cover host state every tick from the current neighbour signals. */
     protected final void refreshAttachmentHostState(Level level, BlockPos pos) {
+        var signalView = org.gt6modern.neoforge.attachment.ConveyorCoverHosts.signalView(level, this);
         ToIntFunction<AttachmentSide> signals = side -> {
             Direction direction = AttachmentDirections.direction(side);
-            return level.getSignal(pos.relative(direction), direction);
+            return signalView.getSignal(pos.relative(direction), direction);
         };
         attachments.refreshHostState(signals);
     }
@@ -318,6 +320,12 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
                 COVER_LOGGER.warn("Ignoring malformed energy cover visuals: {}", exception.getMessage());
             }
         }
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection connection,
+            ClientboundBlockEntityDataPacket packet, HolderLookup.Provider registries) {
+        if (!packet.getTag().isEmpty()) handleUpdateTag(packet.getTag(), registries);
     }
 
     @Override

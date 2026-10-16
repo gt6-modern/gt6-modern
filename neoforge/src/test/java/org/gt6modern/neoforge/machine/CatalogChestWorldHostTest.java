@@ -58,7 +58,8 @@ class CatalogChestWorldHostTest {
             "gt6modern:machine/storage_item/500178",
             "gt6modern:machine/storage_item/32745");
     private static final Set<String> EXPECTED_IDS = java.util.stream.Stream.concat(HISTORICAL_IDS.stream(),
-        java.util.stream.IntStream.range(1, 60).mapToObj(id -> "gt6modern:machine/storage_item/" + id))
+        java.util.stream.IntStream.range(1, 60).boxed().flatMap(id -> java.util.stream.Stream.of(
+            "gt6modern:machine/storage_item/" + id, "gt6modern:machine/storage_item/" + (500 + id))))
         .collect(java.util.stream.Collectors.toUnmodifiableSet());
 
     private MachineBlock blockFor(String id) {
@@ -82,13 +83,13 @@ class CatalogChestWorldHostTest {
     }
 
     @Test
-    void exactClassSelectsSixtyMetalsAndTwoUnchangedWoodLootIds() {
+    void exactClassSelectsSixtyMetalsSixtyReinforcedWoodAndUnchangedLootId() {
         List<MachineCatalogEntry> chests = MachineCatalog.loadDefault()
                 .ofFamily(MachineFamily.STORAGE_ITEM)
                 .stream()
                 .filter(CatalogChestRuntime::handles)
                 .toList();
-        assertEquals(62, chests.size());
+        assertEquals(121, chests.size());
         Set<String> ids = new HashSet<>();
         for (MachineCatalogEntry e : chests) {
             ids.add(e.id().toString());
@@ -187,8 +188,15 @@ class CatalogChestWorldHostTest {
                     : CatalogKeyLockedSafeRuntime.handles(e) ? CatalogKeyLockedSafeRuntime.maxItemStack(e)
                     : org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(e).isPresent()
                         ? org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(e).orElseThrow().maxItemStack()
+                    : org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(e).isPresent()
+                        ? org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(e).orElseThrow().maxItemStack()
+                    : org.gt6modern.core.machine.MaterialHopperVariant.forEntry(e).isPresent()
+                        ? org.gt6modern.core.machine.MaterialHopperVariant.forEntry(e).orElseThrow().maxItemStack()
                     : org.gt6modern.core.machine.MaterialStorageVariant.forEntry(e).isPresent()
                         ? org.gt6modern.core.machine.MaterialStorageVariant.forEntry(e).orElseThrow().maxItemStack()
+                    : org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(e).isPresent()
+                        ? org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(e).orElseThrow()
+                            .maxItemStack(e.legacyClass().equals("MultiTileEntityBookShelf"))
                     : (ITEM_PIPELINE_ID.equals(e.id().toString()) || e.legacyId() == 32709
                     || CatalogBottleCrateRuntime.handles(e) && e.legacyId() != 8700) ? 16 : 64);
             assertEquals(expectedStackSize, block.asItem().getDefaultInstance().getMaxStackSize(), e.id().toString());
@@ -488,8 +496,9 @@ class CatalogChestWorldHostTest {
         assertTrue(blockFor("gt6modern:machine/storage_item/0177").hasAnalogOutputSignal(state));
     }
 
-    @Test void paidMetalChestCoversArePrivateResavedAndRecoveredExactlyOnce() {
-        var host = newHost("gt6modern:machine/storage_item/0177");
+    @Test void paidChestCoversArePrivateResavedAndRecoveredExactlyOnce() {
+        for (String id : List.of("0177", "500178")) {
+        var host = newHost("gt6modern:machine/storage_item/" + id);
         CompoundTag saved = host.saveWithoutMetadata(REGISTRIES);
         var old = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
         var expected = filter("minecraft:diamond");
@@ -501,13 +510,14 @@ class CatalogChestWorldHostTest {
         assertFalse(host.canInstallAttachment(AttachmentSide.NORTH));
         assertFalse(host.supportsAttachment(org.gt6modern.core.attachment.AttachmentHostRequirement.ANY_TICKING));
         assertSame(host.itemHandler(null), host.itemHandler(Direction.NORTH));
-        var restored = newHost("gt6modern:machine/storage_item/0177");
+        var restored = newHost("gt6modern:machine/storage_item/" + id);
         restored.loadAdditional(host.saveWithoutMetadata(REGISTRIES), REGISTRIES);
         assertEquals(expected, restored.removeChestLegacyCover(AttachmentSide.NORTH).orElseThrow());
         assertTrue(restored.removeChestLegacyCover(AttachmentSide.NORTH).isEmpty());
-        var third = newHost("gt6modern:machine/storage_item/0177");
+        var third = newHost("gt6modern:machine/storage_item/" + id);
         third.loadAdditional(restored.saveWithoutMetadata(REGISTRIES), REGISTRIES);
         assertFalse(third.hasChestLegacyCover(AttachmentSide.NORTH));
+        }
     }
 
     @Test void wrongMaterialPayloadCannotReplaceInventoryOrRecoverableCover() {

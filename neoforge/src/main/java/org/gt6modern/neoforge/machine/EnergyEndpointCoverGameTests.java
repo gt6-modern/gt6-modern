@@ -424,5 +424,27 @@ public final class EnergyEndpointCoverGameTests {
         return ((BatteryBoxBlock) block).useWithoutItem(level.getBlockState(absolute),
             level, absolute, player, hit);
     }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 20)
+    public void craftingOldRecordAndChargedBatterySurviveTwoFreshEnergyOwners(GameTestHelper helper) {
+        var registries = helper.getLevel().registryAccess();
+        var original = (BatteryBoxBlockEntity) newInstance(BATTERY);
+        var battery = chargedBattery(1234);
+        helper.assertTrue(original.itemHandler(null).insertItem(1, battery.copy(), false).isEmpty(), "nonempty battery fixture");
+        var crafting = new SideAttachment(org.gt6modern.core.attachment.CraftingCoverState.ID,
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")),
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("signal", "+0013", "mode", "+0015", "slot", "-032768")));
+        original.attachments().install(AttachmentSide.NORTH, crafting);
+        original.attachments().install(AttachmentSide.SOUTH, Gt6Attachments.ITEM_FILTER.defaultAttachment());
+        var expected = original.attachments().savePersistent();
+        var saved = original.saveWithoutMetadata(registries);
+        for (int generation = 0; generation < 2; generation++) {
+            var fresh = (BatteryBoxBlockEntity) newInstance(BATTERY); fresh.loadWithComponents(saved, registries);
+            helper.assertTrue(expected.equals(fresh.attachments().savePersistent()), "exact old crafting/other cover payload on fresh energy owner");
+            helper.assertTrue(ItemStack.matches(battery, fresh.itemHandler(null).getStackInSlot(1)), "charged component-bearing battery preserved");
+            saved = fresh.saveWithoutMetadata(registries);
+        }
+        helper.succeed();
+    }
 }
 

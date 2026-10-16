@@ -633,17 +633,6 @@ PR409 second loader review of35d50e4c found unknown-outer/absent-inner loss and 
 
 PR409 live-cover P1 on c9461aa7 is corrected by a5621b1c: stage all present live covers before any Key snapshot commit; preserve the entire original envelope on type, registration, configuration/state or host-state decode failure. Valid absent layouts still clear cached covers, and front/pending recovery remains exact-once. Independent static review found no confirmed blocker. Combination77eaccb1/tree2f69d7ac compiled and passed Runtime14+MBE38, all21 ordinary keyed native cases in one unchanged-source invocation, and fresh three-process ABC. The prior formal/full Java results keep their old source bindings; this does not claim a new passing full repository gate. Details: [keyed stage report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md).
 
-
-Key Safe follow-up (2026-10-15, static candidate only): all60 actual tickers stop
-after legal cover/control work instead of producing fallback heat. Both pending
-paid-cover slots now reject lossy `sides` element types and wrong-type
-`host_state`, retaining raw data independently of valid live covers. One Java
-matrix and three ordinary native regression cases added; all JVM/native/build
-validation **NOT RUN** for this exact repair. See the Key stage report above.
-
-
-PR408 live-cover/tick correction candidate (2026-10-15): Safe-only live-cover quarantine preserves unsupported/malformed/unavailable paid records and deactivates cached attachments; supported reload restores the existing front recovery. Safe ticking exits before generic energy emission while retaining cover refresh and paid refunds. Added unit and native regressions cover malformed fresh/cached loads, raw-copy round trips, independent refunds, native removal/recovery, all 60 idle Safe tickers and a real neighboring heat receiver. These new regressions are prepared but not yet executed; previous validation remains bound to its original source. See the Mechanical Safe stage report.
-
 ## B04 material Bookshelves and Bottle Crates candidate (2026-10-12)
 
 Source-complete120-product candidate for fixed Loader L143/L144:60 exact material identities each, source forms/tool crafting, old Lead registry/default64 compatibility, source unmultiplied strength/metal sound/fire0, MAGICAL enchantment, casingMachine tint/overlay and shelf-frame-only GLOWING. Existing28-slot bookshelf and9-cell bottle runtimes retain their shared interactions, controls, automation and versioned lifecycle. Lead bottle-cover recovery is private and exact-ID portable payloads reject material swapping.
@@ -661,3 +650,232 @@ B04 isolated historical crate fire follow-up (2026-10-13): PR410 review r4257332
 Candidate scope: exactly60 metal Chests and60 ordinary Lockers from Loader L132/L138. Adds118 identities while retaining historical0177/7300183,54-slot/4-slot runtimes, default64 compatibility, source crafting/material appearance, Chest pincers/wrench/lid/openers/no-cover recovery, six-direction Locker/front swap/four running-detector consumers, and source per-slot explosion loss. Only old7300183 keeps its published direct fullness comparator. No Extender comparator change or generic-cover activation.
 
 Official generation, production/native compilation, 191 focused Java tests and two standalone datagen runs with 49,400 unchanged resource hashes passed. Root4479 Java/build passed at080cb; the bounded conductor fix passed33 related Java tests and a strengthened real-consumer native case at2a00407b. Three distinct restart processes passed there. The acquisition ID collision was corrected and its unique class/120-product/124-craft proof passed atf548b9c3; its original ambiguous PASS is excluded. One formal default run atf548b9c3 completed VALID_FAIL:1093/1099 pass, all14 new cases pass, no duplicate/missing IDs and no new/changed failures versusMaterial1085. All21 selected family/regression cases passed on that final execution source; the same six natural-world/tree-restart prerequisites remain failed. No sibling candidate's execution is inherited as this candidate's pass. The actual-client visual observation is waived; automated assets/models remain required. Generic paint tools, B02 manufacture and independent TCP multiplayer remain separate unproven dependencies. See [stage report](reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md).
+
+## B04 GT native17-wood furniture candidate (2026-10-12)
+
+Verified34-product bounded stage: exact seventeen Bookshelf/Crate identities;33 new registrations and retained Dead7900227/default64; foreign7800228 unchanged; Blue Spruce7839/8939. Existing storage, tool/wrench/offhand, controls, automation, save/portable and content rendering contracts are reused. Native wood has no material tint/magical/glowing behavior; source17 colored CC0 sprites already exist. Source-component plank recipes,34 bilingual product names and axe tags accompany the identity expansion.
+
+Status: official catalog1787/datagen49,566/reviewed/visual accounting,120 focused tests,19 declaring-class/metadata-bound native cases, physical chunk reload, three independent restart processes, and root4492 Java tests/build passed. Core2057/migration338/NeoForge2094 were fresh; localization3 came FROM-CACHE. A final independent datagen run left all49,566 SHA hashes unchanged. Native/restart/root/determinism execution is bound to e4026bd4; final changes are documentation-only. No sibling's test result is inherited as a current native-wood PASS. Final parent57c672ab includes the Chest/Locker source corrections and separately attributed1099-case VALID_FAIL result; coding originally began at080cb0fd. Actual-client visual observation is waived, while automatic assets/models remain required. Upstream plank manufacture/place/harvest fidelity and independent TCP multiplayer remain separate package obligations. See [stage report](reports/B04-NATIVE-WOOD-STORAGE-2026-10-12.md).
+
+### B04 reinforced wooden Chest finite stage (2026-10-12; validated bounded expansion, explosion gap open)
+
+60 L133 reinforced wooden Chests reuse the existing54-slot host/menu/lid/tools/explosion/recovery-only cover path; +59 IDs retain old500178 stack64. Source fire hooks150 for all60 are distinct from12 declared0/48 declared100. Wood sound/axe0/no required-tool drops, half metal H/R, exact two vanilla chest inputs and independently mixed ANY.W forms are covered by newly written source/native tests. Official1846 catalog,49,863 deterministic resources,99 focused tests,12 fresh exact-bound native cases, three fresh independent restart processes and4496 root Java tests/build passed at21c5ea15 (4493 fresh,3 localization cached). Later source audit found the shared Chest explosion path omits GarbageGT global recoverable-pool transfer; these passing tests cover only current clearing/drop behavior, so explosion parity remains incomplete and is assigned to the next candidate. No actual-client observation or TCP multiplayer claim. See [stage report](reports/B04-REINFORCED-WOOD-CHEST-STAGE-2026-10-12.md); B04 remains ACTIVE.
+
+60 L133 reinforced wooden Chests reuse the existing54-slot host/menu/lid/tools/explosion/recovery-only cover path; +59 IDs retain old500178 stack64. Source fire hooks150 for all60 are distinct from12 declared0/48 declared100. Wood sound/axe0/no required-tool drops, half metal H/R, exact two vanilla chest inputs and independently mixed ANY.W forms are covered by newly written source/native tests. Official generation, automatic models/resources, native acquisition/lifecycle, three-process/two-restart and full test/build evidence are pending the parent JVM lane. No actual-client observation or TCP multiplayer claim. See [stage report](reports/B04-REINFORCED-WOOD-CHEST-STAGE-2026-10-12.md); B04 remains ACTIVE.
+
+### B04 Drawer＋Standard Mass Storage finite stage (2026-10-13; bounded evidence; WeightSensor fixture open)
+
+All60 L140 Drawers and60 L141 Standard Mass Storage products are implemented as a single120-product family stage,118 new identities, final target1964. Drawer reuses144-slot storage with a source six-facing shell, exact click/sided mapping and once-only144-slot explosion loss. Standard reuses the existing million-capacity/partial/portable/removal logic, remains horizontal and gets precise material-quality source-wrench harvest. Source crafting consumes real same-material Chests; colored-only tint/GLOWING and all60 numeric display consumers are wired.
+
+Official1964 catalog and50,456 deterministic resources preserve all1844 other parent rows. On73f6c695,15 targeted native cases, three independent world/player.dat processes and4522 Java tests/full build passed. The corrected source-trash route includes Drawer and existing Chest/Locker/reinforced families, actual Dump recovery and durable no-replay. One formal default-watchdog run completed1143 cases: 1135 passed/8 failed, with official Chest1099 comparison and historical failures retained; this is not an all-green suite. B04 remains ACTIVE. See [stage report](reports/B04-DRAWER-STANDARD-MASS-STAGE-2026-10-12.md).
+
+One introduced native fixture failure remains open: WeightSensor uses the old horizontal property on the six-facing Drawer. Its one-line correction is pending scope registration and validation; this is not a fully completed stage gate.
+
+Static checks and independent fixed-parent1844-row oracle are recorded; Java/Gradle/datagen/native are deliberately not yet run while the earlier stage owns the JVM lane. Three independent world/player.dat processes, full acquisition/lifecycle, automated model gates, test/build and the parent-scheduled full native run remain pending. No test is marked passed without its terminal evidence. B04 remains ACTIVE. See [stage report](reports/B04-DRAWER-STANDARD-MASS-STAGE-2026-10-12.md).
+
+
+### B04 material Hopper/Queue candidate (2026-10-12)
+
+| Contract | Candidate scope | Current evidence |
+| --- | --- | --- |
+| Identity/acquisition | 60 Hopper＋60 Queue;118 new IDs;2082 catalog target;actual source crafting and tools | Source/static only; official generation pending |
+| Runtime/physical | Exact1–36 source slots, Queue minimum2, level0 wrench, existing six-facing/cover/menu/transfer semantics | Source/native declarations prepared; not run |
+| Appearance/text | 120 material names/tints,8 glowing products colored-only,12 existing CC0 PNGs | Source resource/baked-event tests prepared; not run |
+| Removal/persistence | Source pool trash＋survivor scatter, settings-only shell, real unload and3 independent JVM phases | Source/native declarations prepared; not run |
+
+No stage completion or full-package closure is claimed here. Earlier-family tests do not establish this candidate's acceptance.
+
+
+### B04 Item Barrel / Plastic Box finite stage — 2026-10-13 source checkpoint
+
+17 existing products (13 Barrel/4 Box),15 native-component acquisition bindings plus4 destructive source reset conversions,2 missing plank-provider acquisitions explicitly blocked. No registration increase; the composed Hopper target remains2082. The inherited source-only parent still contains1964 generated catalog rows until the Hopper official generation is inherited.
+
+Finite sound/axe/fire/opacity consumers and a bilingual destructive-reset warning are implemented. Shared MassStorage algorithms, models, tint registration and removal remain unchanged. Planned gates cover actual craft/result take/place, all17 physical consumers, six capacities, exact components/overflow/filter/seal, real pipe and downward transfer, paid covers, display packets/resources, actual explosion/removal/portable paths, physical chunk unload and three independent saved-world/player.dat processes. Their presence is not execution evidence.
+
+**NOT_RUN:** Java compilation/tests/build; official generation/datagen and stable second pass;13 new native IDs (10 normal plus3 opt-in process phases); combined formal native; independent review. Parent owns the single JVM lane and the one final combined full-native run. Only fixed-source, scope, no-new-registration and inherited-resource static inspections have run. No client-visual or independent TCP observation is asserted. [Stage report](reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md). B04 remains ACTIVE and incomplete.
+
+
+### Source-only integration update — 2026-10-13 01:12 UTC
+
+Inherited the exact committed Hopper parent `a989e95a81ff0df2c9240012d03afc98f4b35e00` (tree `9dd654a63223b930747019b9b36b51c3c73007aa`) by merge, including final Drawer documentation `59b50b6c`. The actual generated catalog is now2082 and retains all17 old Barrel/Box IDs; this stage still adds0. Hopper's official generated-resource r3/r4 evidence is51,638 files with zero difference and its independent non-family oracle1962. Those are predecessor evidence, not a Barrel datagen run. No generated sparse-checkout expansion or legacy checkout was performed. All Barrel product/test source remains byte-identical to independently reviewed `3fa412a0744b57f3dbdebeeb93e21c6b1fac0a16`; that fixed-head source review found no P1/P2 and13 new globally unique native IDs, with zero JVM execution.
+
+Inherited Drawer formal native is1143 total,1135 PASS/8 required FAIL; all44 newly added cases passed. The old Weight case's wrong property is a confirmed fixture issue, but its unclaimed path is unchanged. The LU case passed unchanged-source isolation; the formal failure's cause remains unresolved. Independent read-only analysis expects16 under normal continuous ticks and does not establish load or a missed transient sample as the cause. Hopper focused/runtime acceptance is still in progress at this integration checkpoint. None of these parent results is hidden, converted to a clean formal pass, or attributed to this stage.
+
+Barrel compilation/test/build, official generation with the new19 recipes and1 translation key, focused native, three-process restart and the root-scheduled final combined repository native all remain NOT_RUN. Wait for the parent to hand off the unique JVM lane. Publication remains blocked. The original1964 statements above describe only the earlier source checkpoint and are superseded for the current composed catalog by2082.
+
+
+### Item Barrel / Plastic Box acceptance update — 2026-10-13
+
+Final tested source0114dea3 retains2082 catalog entries and adds0 registrations;15 acquisition recipes plus4 explicitly destructive fresh-output resets are generated. Skyroot/Weedwood remain blocked on real plank providers. Final4558 Java tests have zero failures/errors/skips (NeoForge2134 fresh, other modules UP-TO-DATE), official build/gates pass,51,657 generated resources are stable with zero writes/deletes. Barrel10 focused native and three independent restart processes pass. Default full native on precedingf4dd34de is1166/1159PASS/7 requiredFAIL, including all13 Hopper+10 Barrel PASS; subsequent one-line Weight fixture correction passes its exact native case, without a new full-suite-green claim. LU passes this full run but its historical failure cause remains unknown. See [final acceptance and historical boundaries](reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md#final-acceptance--2026-10-13-0310-utc). B04 remains ACTIVE.
+
+### B04 Conveyor covers — 2026-10-13 finite-stage candidate
+
+10/10 existing identities now have source profiles, real crafting provider bindings, owned local inventory/server pre-tick consumers, authoritative paid tool operations and outward save/visual consumers. No registry increase. Declared host scope includes local storage, Catalog/Brass item pipes and BatteryBox; Safe legally installs but moves zero. B04 relay and processing/formed-part ownership tails remain incomplete. Source air and shared recoverable garbage pool branches are implemented with conservative spawn/saturation handling, without changing Hopper/Dump behavior.
+
+Final production head `fdddd90a`: Java/build4,642 PASS, stable official51,667-resource generation, Conveyor41/Key21/Mechanical Safe14 ordinary native identities all PASS, and fresh three-process Conveyor restart PASS. The complete default native gate is1,221/1,215/6 and remains **FAIL** on the six explicitly retained environment cases; initial failures and exact correction heads remain recorded. Independent TCP is **NOT_RUN**. Input manufacturing beyond the registered material/motor/conductor inputs remains outside this stage; B02 motor manufacturing is not completed. Actual client visual observation is waived by the user, automated model/resource checks are not. B04 remains ACTIVE and incomplete. [Current stage report](reports/B04-CONVEYOR-COVER-ACCEPTANCE-2026-10-13.md).
+
+### B04 Pump initial source checkpoint (2026-10-13; historical NOT_RUN status)
+
+| Boundary | Candidate implementation | Acceptance evidence |
+|---|---|---|
+| Ten Pump identities and source recipes | 12020–12029, literal fixtures, exact TXO/dPw/OMT tools/materials | Source only; NOT_RUN |
+| Real transfer consumers | Pipe IN lock, ordinary direction, loaded sided known owners, original-source rollback | Unit/native fixtures written; NOT_RUN |
+| Lifecycle/payment/UI | Existing paid tools and permissions, controller stop, persistent config, two-sided animated arrows and bilingual names/tooltips | Source only; NOT_RUN |
+| Acquisition and restart | Real crafting menu/result slot, natural server ticks, manual three-process restart fixtures | NOT_RUN; external world save/stop needed |
+| Upstream natural inputs | Same-tier Motor and B02 acquisition gaps explicitly retained | Not claimed complete |
+
+B04 historical crate preservation follow-up (2026-10-13): old Oak8700229 and Lead8600189 stage crate main plus independent paid-cover snapshot before committing either. Bad present root/envelope/main/covers retain the complete original incoming Tag and block interaction, cached automation, ordinary harvest/explosion and refunds until a supported snapshot replaces both fields. Supported missing main/covers mean the legitimate empty historical shell/layout; absent outer field stays a partial-update no-op. This closes PR410 [review r4256966807](https://github.com/gt6-modern/gt6-modern/pull/410#discussion_r4256966807), including fresh/reused recovery without stale refunds; forced world edits remain outside this contract. Other machine families, Key/Safe repair paths and the shared cover codec are unchanged. New source-bound validation is pending; see the [material report](reports/B04-MATERIAL-BOOKSHELVES-BOTTLE-CRATES-2026-10-12.md).
+
+
+B04 isolated historical crate fire follow-up (2026-10-13): PR410 review r4257332045 showed FireBlock.checkBurnOut can remove old Oak without mining/explosion guards. Only hasUnreadableBottleCrateSnapshot now yields0 in both existing fire hooks; readable Oak150/Lead0 remain unchanged. The same isolated state denies canEntityDestroy for proven Wither/Dragon vanilla callers; other results delegate unchanged. No new piston/fluid/Enderman behavior or generic framework is added. Prepared real fire-engine, independently observed scheduled-fire and limited boss permission-hook checks are pending execution; prior6df results retain their original scope. See the material-stage report for the exact source boundary.
+
+
+### B04 Pump current finite-stage evidence — 2026-10-13 11:34 UTC
+
+| Boundary | Actual result and source binding |
+|---|---|
+| Complete Java/build | `2965b985`4,681 PASS: NeoForge2,239 fresh; core2,090 + migration349 + localization3 UP-TO-DATE; zero failure/error/skip. Official build, localization31,967 translations and UI gates pass. |
+| Official generated output | `ca6035f5`: independent final form/runData/reviewed run and repeat PASS;51,677 resources; written0/removed0; full-resource manifest SHA256 `e7d8f678714e79749c5a7152672f75428e52d90c4b5fa4fe75a5cadb89bd7a66`. Exactly18 generated changes relative to Conveyor:10 recipes,3 locales,1 form TSV and4 reviewed/form JSON outputs. No further generator/recipe/asset changes followed. |
+| Complete ordinary native | `2965b985`:1,265 actual cases,1,257 PASS,8 required FAIL; complete reporter, no timeout, unchanged source. All40 Pump cases PASS, including all10 real crafting tiers and the corrected physical-reload phase case. |
+| Pump restart | `ca6035f5`: three fresh normal dedicated JVMs, actual Java PIDs193/491/787 with distinct UUIDs, same world, saved P1/P2 chain, real player.dat, official metadata/lime, three save-all flush and normal exit0. Later changes affect only a separate lifecycle test's readiness; this result is not relabeled as a rerun on2965. |
+| Components/owned rollback | Registry-backed schema2 full FluidStacks with schema1 compatibility; atomic input/output preflight; true per-tank and pipe-channel restitution tested. Native sealed-source refusal demonstrates zero debit; executed shortfall/exception restitution is a separate platform-test result. |
+| Integrated historical crates | `6df3adef`:40 shared-host units,2 native and enhanced3-process Material restart PASS. `ca6035f5`:40 fresh units and4 dedicated native (2 fire +2 opaque) PASS. Default formal fire2 remain explicit doFireTick=false precondition failures, not production fire failures. |
+
+Retained failures: initial focused missing-doc sparse materialization corrected without changing product; first40 Pump targeted cases were38PASS/2FAIL (wrong Hopper restoration factory and illegal steam receiver); real Hopper follow-up and corrected Bronze steam sink subsequently pass. First formal attempt had0 tests because the tracked wrapper was not materialized, retained as INVALID. Complete formal r2 onca603 was1,265/1,256/9, including the reload preparation failure; corrected r3 above retains only8 environment preconditions. All original logs, complete formal reports and original worlds are retained in the private checkpoint.
+
+The eight final formal failure IDs are `naturallayeroresurvivesrealunloadandcanbesurvivalminedexactlyonce`, `naturalmaterialmarkerssurviverealchunkunloadandyieldexactlyonce`, `naturalnetherdepositlifecycle`, `naturaloverworlddepositlifecycle`, `normalterrainsuppliesrealtreeleavesandhandcollectiblesticks`, `verifytreeproductsafteractualserverrestart`, `opaquehistoricalcratesrejectvanillafireengineandbosspermissionhooksuntilrecovery`, and `opaqueoakretainspaidsnapshotacrossactualscheduledfireticks`.
+
+Motor manufacturing and natural ingredient routes remain upstream gaps. The implemented host set excludes unknown/relay ownership and world-fluid harvesting. Independent TCP is NOT_RUN; real-client visual observation is waived. No whole-B04 completion or merged-main result is asserted.
+
+
+### B04 Robot Arm finite runtime checkpoint — 2026-10-13
+
+Ten exact Robot Arm covers now consume the finite verified local storage/Battery/two-item-pipe host set, with exact vanilla inventory neighbors and both physical double-chest owners. Raw selected slots, any-face predicates, independent signed selection/direction, stopped/global phase, real paid tools, persistence/packets and retained Bookshelf rotation have source-bound coverage. Unknown owners, relays, Safe and unverified host families are not activated. Adapter rollback/pipe fallback unit evidence is distinct from native server cases; paired client-mirror packet tests do not establish independent client networking.
+
+On89b40ffa: Java/build4,733 PASS (2,274 fresh;2,459 UP-TO-DATE), automatic Robot35/35 PASS and three independent JVM ABC phases PASS. Default full native1,300/1,292/8 remains FAIL on the same eight Pump environment requirements. Official generation is stable51,677 with five new bilingual keys; acquisition remains OPEN, the prepared crafting provider is unregistered, and B01 circuits/tags remain unchanged. B04 stays ACTIVE. [Detailed boundaries and retained failures](reports/B04-ROBOT-ARM-COVER-RUNTIME-2026-10-13.md).
+
+
+### B04 Retriever1031 finite runtime checkpoint — 2026-10-13
+
+Two real item-pipe networks now drive exact1031 inbound retrieval using current loaded physical connections, capacity/pending/global phase and visited-prefix fees. Ordinary physical-sided owned endpoints, double-chest aliases, finite Conveyor world fallback, paid tools, real secondary-use routing, component-preserving movement, strict visual packets and lossless malformed owner recovery have source-bound coverage. This is not reverse Conveyor or a natural manufacturing claim.
+
+Final9c38b10d: Java/build4,761 PASS (2,295 fresh;2,466 UP-TO-DATE), automatic14/14 PASS and independent same-world ABC r2 PASS. Default formal completes1,314/1,306/8 environment FAIL with all14 Retriever cases passed. Official two-run generation is hash-stable51,677 resources with eight new messages (15,995 keys), no recipe/tag/model/catalog deltas. Registered AttachmentType deletion NOT_COVERED; independent TCP NOT_RUN; actual-client visual observation waived. Provider unregistered, circuit3/piston acquisition and whole B04 OPEN. [Detailed failure history and boundaries](reports/B04-RETRIEVER-COVER-RUNTIME-2026-10-13.md).
+
+
+### Vent1022 finite runtime execution stage — 2026-10-13
+
+| Surface | Evidence | Status/boundary |
+|---|---|---|
+| Finite loaded ambient collection | e8d8c9d targeted8/8 and formal Vent8/8 | PASS for Bronze/catalog fluid pipe/ordinary processing only |
+| Phase, native gas, nonair environment, stopped, partial/full, ANY | Real natural Pre/BE/Post observations in three native dimensions | PASS; custom dimension/biome/GC OPEN |
+| Paid tools and persistence | Native paid10000 crowbar/host pass-through; ABC3/3 at2196c36e with original world/player.dat/gas | PASS within fixture; TCP/natural acquisition NOT_RUN |
+| Unit/build/resources | Final4,778 PASS:2,306 fresh+2,472 UP-TO-DATE; Python53 separate;118 exact sprites | PASS; client visual observation NOT_RUN |
+| Official generation | Two full51,677-resource SHA manifests equal;15,995→15,999 keys; six outputs | PASS; recipes/tags/models/catalog/count zero diff, provider unregistered |
+| Full default native | e8d8c9d complete1,322 total/1,314 PASS/8 environment FAIL | FAIL retained; no whole-B04/all-host completion |
+
+Historical targeted r1(1 FAIL/1 INVALID/6 NOT_RUN), r2(6 PASS/2 FAIL), and formal
+r1(1,313 PASS/9 FAIL including six-face preparation) remain in the evidence.
+Final documentation commits are separate from the exact execution heads above.
+
+## B04 Filter late-review follow-up (2026-10-12, draft review pending)
+
+- Scope: independently address the late review of merged PR #386; do not fold changes into Bin #398 or Universal relay signals.
+- Confirmed gaps: detached item/fluid cover aliases could not enter the four Filter recipes or two reset recipes; prefix status rendered persisted paths instead of localized form labels.
+- Source adjudication: `MultiTileEntityFilter.java:106–112,265` requires fluid-ID-only matching. Component-exact fluid matching suggested in review would change gameplay and is not adopted. Exact item-rule matching and complete transferred-fluid component conservation remain separate contracts; see D172.
+- Current candidate is based on merged main `24d7f0aa0492564df32eb11ab60c79bbd010fc7c`. Focused core11 + NeoForge95 tests pass with zero failures/errors/skips (22 fresh XML, exit0), separately from the earlier same106 tests on65cac. Two official datagen/reviewed-accounting runs pass; the second writes0 and all47,588 inspected files (47,509resources,40HashCache,39migration reports) remain byte-identical. Exactly12 tracked generated paths change, and both locale catalogs preserve all15,246main entries while adding one key (15,247total). The targeted27-case run completed26PASS/1FAIL: all25old cases and new fluid identity case passed; the sole alias failure occurred before behavior at an invalid fixture host ID. The one-line correction selects actual dual-medium placeable/30002 and preserves all assertions. The corrected alias case passed separately with official lime marker, cleanup and normal exit 0, yielding split 26 + 1 passing evidence. Root test/build passed in 11m 12s: 4,332 executed tests plus 3 localization tests FROM-CACHE, 4,335 total in 903 XML, no failures/errors/skips, source hashes unchanged. A prior zero-test driver naming failure is retained INVALID. Both servers stopped normally, cleaned forceloads, and preserved source hashes. This entry makes no full-suite native or whole-B04 completion claim.
+
+
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+Only8700–8705 (Oak keeps8700229), fixed source3703e403. B04 remains ACTIVE. Current status is **independent static review, compilation, first official generation and80focused Java tests PASS; native/restart/full build pending**. No sibling-branch results are attributed to this candidate.
+
+| Contract | Candidate evidence | Execution status |
+| --- | --- | --- |
+| Six identities, species and source acquisition | Pinned generator, six recipes, actual CraftingMenu/tool-wear/container-remainder native case; registered B02 inputs supplied | First official generation and focused Java PASS; native pending |
+| Nine world cells and full-stack ownership | Core geometry tests, copied ItemStack runtime, four-facing native clicks, full-inventory/two-player cases | Focused Java PASS; native pending |
+| Item automation and lifecycle | All sides, real hopper→pipe→crate→hopper, stale capability, physical chunk eviction/reload | Pending native |
+| Portable contents | Schema/components tests, one ordinary carrier drop, malformed/stacked refusal, native BlockItem restore | Focused Java PASS; native pending |
+| Old Oak cover compatibility | Recovery-only saved state, publicly empty policy/visuals, native resave/tick/break-once case | Pending native |
+| Shapes/fire/tools | Distinct collision/selection, no sturdy face, fire150, source wrench work/horizontal target assertions | Pending native |
+| Separate process restart | Explicit property-only prepare/verify helpers and two-process normal save/stop driver; not in default discovery | Pending two-process execution |
+| Presentation/localization | Nine frame parts, three CC0 sprites, existing renderer dispatch, six bilingual names and tooltip, asset/ownership/visual manifest gates | First official generation, asset/translation/state/manifest focused gates PASS; client execution pending |
+
+Independent read-only review found and verified fixes for duplicate methods, missing fire behavior, support-face leakage and old-cover loss/active-policy leakage. It ran no JVM and does not replace runtime gates. Full default GameTests are coordinated for the combined Bookshelf/Bottle Crate tree, separately from this stage's targeted native/restart/Java build evidence. See [report](reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md).
+
+
+
+### Historical combined-parent excerpt 2
+
+Evidence status: independent static source/API review and standalone official catalog generation + production/test compilation passed (1454definitions/60safe materials); integrated official catalog/resource generation, deterministic47,858payload rerun, focused unit coverage, strict locale and UI gates passed. Native survival acquisition, actual explosion removal, physical chunk reload, three-process restart and full test/build are pending. Native actors use in-process packet listeners; independent TCP multiplayer is a separate unproven acceptance boundary. Continuous material-specific mining speed depends on the absent B02 mToolSpeed interface. Full status: `reports/B04-MECHANICAL-SAFE-STAGE-2026-10-12.md`.
+
+
+### Historical combined-parent excerpt 3
+
+Status: official1518-entry catalog generation and production/test/GameTest compilation passed (exit0). Actual resource/data generation, repeat zero-delta, focused/native/physical reload/three-process restart and test/build have not yet run. Do not inherit Mechanical runtime results or close B04 from this row. Existing B09 production-key consumer is tested through its actual barracks→bindSafes branch and actual chest/crafting/menu paths once run; natural blank acquisition remains DEFERRED. Full upstream survival manufacture, real client observations and independent TCP multiplayer remain explicit package gates. [Detailed candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md).
+
+
+### Historical combined-parent pre-conflict checkpoint
+
+Current candidate evidence: official catalog/datagen generation (47,536 payloads, repeat byte-identical), focused84 PASS plus37 full-gate-fix focused PASS,14 exact-bound native cases PASS, three distinct-process restart phases PASS and a final magnifier native regression PASS. Aggregate test/build exited0 with4366 effective tests:1995 fresh NeoForge in the final run,2371 reused successful core/migration/localization results (localization3 originally FROM-CACHE). The initial six full-suite failures and the0-case invalid driver attempt are retained in the stage report. Independent static review is complete. Default formal full GameTest and true two-client TCP acceptance remain outstanding and are not implied by targeted evidence. See [stage report](reports/B04-VANILLA-BOOKSHELVES-2026-10-12.md).
+
+
+PR408 live-cover/tick correction candidate (2026-10-15): Safe-only live-cover quarantine preserves unsupported/malformed/unavailable paid records and deactivates cached attachments; supported reload restores the existing front recovery. Safe ticking exits before generic energy emission while retaining cover refresh and paid refunds. Added unit and native regressions cover malformed fresh/cached loads, raw-copy round trips, independent refunds, native removal/recovery, all 60 idle Safe tickers and a real neighboring heat receiver. These new regressions are prepared but not yet executed; previous validation remains bound to its original source. See the Mechanical Safe stage report.
+
+### B04 storage sibling static follow-up candidate — 2026-10-15
+
+Safe integration54ed557e6 preserves combined cover hooks. New sibling patch covers
+377 finite live-cover owners with raw retention, staged recovery, no cached payout,
+and actual block pre-loot/mining guards. Locker retains whole-envelope atomicity.
+Tick regression candidates cover all204 affected sibling registrations
+(60Locker+60Drawer+83supportedBookshelf+1genericMossyChest), each with300 receiver-free
+and300 real-crucible ticks, full energy/idle/chunk checks and representative healthy
+cover controls. Safe and Key have separate60-host suites; Key pending repair is not
+yet integrated here. Reinforced120 total metal/wood Chests already have early returns.
+
+New unit/native tests are authored and statically inspected only. No compilation,
+JVM, GameTest, datagen, test/build, restart, publication or acceptance is claimed.
+See [follow-up scope](reports/B04-STORAGE-COVER-TICK-FOLLOWUP-2026-10-15.md).
+
+### B04 existing-main 26-owner preservation follow-up — 2026-10-15
+
+After frozen sibling b4f8ed7c2, a separate candidate adds the six supported wooden
+shelves, one logistics Mass, all 17 barrel/box variants, generic Mossy Chest and
+historical Bin. The finite classification test now expects 403 owners in this
+shared preservation path (377 + 26); independent Chest/Bottle/Safe/Key paths are
+not counted. All 26 are added to the fresh/cached unit and actual native pre-loot
+removal/recovery matrix. A Bin-specific native regression checks that restored
+historical controller state never ticks and no face accepts a new cover.
+
+Static-only candidate: no JVM, compilation, native run or acceptance evidence.
+The 204 sibling ticker matrix is unchanged; these additional Mass/Bin hosts already
+had their dedicated no-energy returns. Package completion remains open.
+
+### B04 combined-invalid snapshot correction — 2026-10-15
+
+Separate source correction closes the reviewed load-order gap: rejected outer or
+main state is retained whole before a family early return, with cached access and
+ticks gated until explicit supported-main recovery. Added fresh/cached cross-field
+unit matrices and real-host retained-handler/menu, mining/explosion, missing-root,
+missing-main and valid-empty/full recovery candidates. Healthy cached missing-main
+controls remain unchanged. Static inspection and diff checks only; JVM/native
+acceptance remains pending, with no package completion claim.
+
+
+Key Safe follow-up (2026-10-15, static candidate only): all60 actual tickers stop
+after legal cover/control work instead of producing fallback heat. Both pending
+paid-cover slots now reject lossy `sides` element types and wrong-type
+`host_state`, retaining raw data independently of valid live covers. One Java
+matrix and three ordinary native regression cases added; all JVM/native/build
+validation **NOT RUN** for this exact repair. See the Key stage report above.
+
+### B04 universal relay signals candidate (2026-10-12)
+
+Historical PR401 stage evidence follows. Integration onto frozen4b025a956bdac0d8264a80bb8fa158b5f4f43762 (2026-10-15) has static checks only; no integrated Java/datagen/native result is claimed. The1031 total /1023 PASS /8 required FAIL capture remains historical.
+
+30255/30755 signal runtime, exact source-shaped acquisition from supplied canonical inputs, and actual sided vanilla comparator integration are implemented in the candidate. The comparator contract distinguishes physical and query sides; no six-side maximum is substituted. Ordinary strong0, cover override0, loaded/current-host checks, valid chains and actual-cycle cutoff are explicit. Existing inventory/fluid/sensor semantics are retained.
+
+The65cacbc baseline passed178focused tests; candidate compilation and185focused tests passed, and two official datagens preserved47508 old resources plus the two exact new recipes (second run zero byte drift). The initial65cac candidate then passed4301 fresh Java tests/full build and41 targeted native cases. After integrating four-PR main24d7f0, the combined candidate passed249 focused tests,64 targeted native cases (normal exit0/source unchanged), and full test/build with4334 fresh tests plus3 unchanged localization tests reused, zero failures/errors/skips. The single default full-native capture is valid COMPLETE:1031 total,1023 PASS /8 required FAIL,1345.611s,exit1,no timeout,official validators errors empty. All9 new and64 affected cases pass in that full run. Six failures state terrain/seed/restart prerequisites; catalogclockphysicallifecycle and drumclockphysicallifecycle fail oldSensor-not-removed with unproved causes. Those two are outside the64 list; unchanged-source once-only isolation passed2/2 with original case timeouts and normal exit0, which does not explain or erase their full-suite failures. No second full run or valid full-main comparison is claimed; comparison is BLOCKED. Published code58601678e5 received Codex clean; final evidence-only documentation requires new-head review. Added tests cover six-side source mapping, extender tick latency/other-five max, bridge realtime analog and fallback, four-direction vanilla direct/solid consumers and unrelated producer preservation, natural neighbor notification, true chunk/double-chest-partner unload/reconstruction, held stale runtime, recipe identities/pattern/material/tier negatives, and survival CraftingMenu→placement→signal. T3's upstream manufacture remains DEFERRED_RECIPE. This stage and its future PR do not close B04.

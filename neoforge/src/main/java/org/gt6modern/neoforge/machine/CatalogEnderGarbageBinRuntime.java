@@ -50,7 +50,7 @@ public final class CatalogEnderGarbageBinRuntime extends SimpleContainer {
         this.itemPool = () -> EnderGarbageItemPool.get((ServerLevel) host.getLevel());
     }
 
-    /** Narrow item-side test seam; production always supplies the actual host above. */
+    /** Isolated item-side test/persistence staging seam; live world runtimes use the host constructor. */
     CatalogEnderGarbageBinRuntime(Runnable changed, Predicate<Player> validPlayer,
             BooleanSupplier active, BooleanSupplier redstoneLocked, Supplier<EnderGarbageItemPool> itemPool) {
         super(SLOT_COUNT);

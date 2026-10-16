@@ -1,0 +1,55 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_cable/28366"
+        },
+        {
+          "item": "gt6modern:transport/electric_cable/28416"
+        }
+      ]
+    },
+    "E": {
+      "ingredient": {
+        "tag": "gt6modern:circuit2"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12002"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12062"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:aluminium"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CCC",
+    "MSM",
+    "PES"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12082"
+  },
+  "source": {
+    "legacyLines": "422",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L422#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

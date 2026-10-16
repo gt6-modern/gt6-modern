@@ -59,7 +59,7 @@ public final class B04ChestLockerGameTests {
     private B04ChestLockerGameTests() { }
     static void require(boolean condition, String message) { if (!condition) throw new GameTestAssertException(message); }
     static List<MachineCatalogEntry> entries(boolean chest) {
-        return MaterialChestLockerVariant.all().stream().filter(v -> v.chest() == chest).map(MaterialChestLockerVariant::entry)
+        return MaterialChestLockerVariant.all().stream().filter(v -> chest ? v.metalChest() : v.locker()).map(MaterialChestLockerVariant::entry)
             .sorted(Comparator.comparingInt(MachineCatalogEntry::legacyId)).toList();
     }
     static MachineCatalogEntry entry(boolean chest, String material) {
@@ -449,7 +449,7 @@ public final class B04ChestLockerGameTests {
                     var rejected = saved.copy(); rejected.getCompound("gt6modern_machine").putString("catalog_locker", "invalid");
                     rejected.getCompound("gt6modern_machine").remove("covers");
                     host.loadAdditional(rejected, level.registryAccess());
-                    require(host.hasUnreadableLockerSnapshot()
+                    require(host.hasUnreadableB04StorageSnapshot()
                         && rejected.get("gt6modern_machine").equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
                         "rejected Locker owner was not retained whole");
                     require(host.attachments().attachment(AttachmentSide.EAST).isEmpty()
@@ -457,7 +457,7 @@ public final class B04ChestLockerGameTests {
                         "rejected Locker owner retained an active detector");
                     require(host.locker().isEmpty() == inverted, "rejected Locker owner altered retained inventory");
                     host.loadAdditional(saved, level.registryAccess());
-                    require(!host.hasUnreadableLockerSnapshot() && stable.equals(host.attachments().savePersistent())
+                    require(!host.hasUnreadableB04StorageSnapshot() && stable.equals(host.attachments().savePersistent())
                         && host.getBlockState().getDirectSignal(level, pos, Direction.WEST) == 15,
                         "supported Locker owner failed complete detector recovery");
                     if (replace) {

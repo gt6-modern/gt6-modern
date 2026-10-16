@@ -1,0 +1,13 @@
+# Pinned 3703e403 MultiItemTechnological:700-705; LoaderOreDictReRegistrations:375-383
+# baseline fdddd90a; B01WorldResourceRecipeProvider:66-70. Native identity is not manufacturing proof.
+# required_tier	source_native_accepted_metas	baseline_tag_state	baseline_direct_metas	baseline_child_tag
+0	30301,30302,30303,30304,30305,30306	MISSING	-	-
+1	30301,30302,30303,30304,30305,30306	MISSING	-	-
+2	30302,30303,30304,30305,30306	MISSING	-	-
+3	30303,30304,30305,30306	MISSING	-	-
+4	30304,30305,30306	MISSING	-	-
+5	30305,30306	MISSING	-	-
+6	30306	PRESENT	30306	gt6modern:circuit7
+7	-	PRESENT	-	gt6modern:circuit8
+8	-	PRESENT	-	-
+9	-	MISSING	-	-

@@ -210,7 +210,7 @@ public final class B04WeightSensorGameTests {
         for (int i = 0; i < 2; i++) {
             BlockPos drawerPos = (i == 0) ? SENSOR.below() : SENSOR.above();
             helper.setBlock(drawerPos, drawerBlock.defaultBlockState()
-                    .setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
+                    .setValue(CatalogDrawerBlock.FACING, Direction.NORTH));
 
             MachineBlockEntity source = helper.getBlockEntity(drawerPos);
             CatalogDrawerRuntime drawer = source.drawer();
@@ -683,7 +683,7 @@ public final class B04WeightSensorGameTests {
 
         Container container = (Container) randomizable;
         BlockPos absolute = helper.absolutePos(TARGET);
-        net.minecraft.server.level.ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        net.minecraft.server.level.ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         try {
             player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
             player.setPos(absolute.getX() + 0.5D, absolute.getY() + 1.0D, absolute.getZ() + 0.5D);

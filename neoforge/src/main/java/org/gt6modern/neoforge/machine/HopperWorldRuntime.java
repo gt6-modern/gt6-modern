@@ -23,7 +23,7 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 import java.util.List;
 
-final class HopperWorldRuntime {
+public final class HopperWorldRuntime {
     private HopperWorldRuntime() {
     }
 
@@ -166,11 +166,11 @@ static int acceptLooseStack(CatalogHopperRuntime runtime, net.minecraft.world.it
     return count;
 }
 
-static final class EjectionTarget implements IItemHandler {
+public static final class EjectionTarget implements IItemHandler {
     private final ServerLevel level;
     private final BlockPos pos;
 
-    EjectionTarget(ServerLevel level, BlockPos pos) {
+    public EjectionTarget(ServerLevel level, BlockPos pos) {
         this.level = level;
         this.pos = pos.immutable();
     }

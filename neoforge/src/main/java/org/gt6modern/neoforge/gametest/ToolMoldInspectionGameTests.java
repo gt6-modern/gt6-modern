@@ -71,7 +71,7 @@ public final class ToolMoldInspectionGameTests {
         return new BlockHitResult(Vec3.atLowerCornerOf(mold.getBlockPos()).add(x, .1875, z), Direction.UP, mold.getBlockPos(), false);
     }
     private static void use(GameTestHelper helper, ToolMoldBlockEntity mold, ItemStack tool, double x, double z) {
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         player.gameMode.useItemOn(player, helper.getLevel(), tool, InteractionHand.MAIN_HAND, hit(mold, x, z));
     }

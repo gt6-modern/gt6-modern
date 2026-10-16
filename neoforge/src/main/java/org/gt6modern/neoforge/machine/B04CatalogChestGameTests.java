@@ -148,8 +148,8 @@ public final class B04CatalogChestGameTests {
                     "simulate extract mutated storage for " + id);
 
             if (host.isMaterialChest()) {
-                require(!host.canInstallAttachment(AttachmentSide.NORTH), "metal Chest must reject new cover");
-                require(handlerAt(level, abs, Direction.NORTH) != null, "metal Chest lost ungated side");
+                require(!host.canInstallAttachment(AttachmentSide.NORTH), "source Base05 Chest must reject new cover");
+                require(handlerAt(level, abs, Direction.NORTH) != null, "source Base05 Chest lost ungated side");
             } else {
             host.attachments().install(AttachmentSide.NORTH, filter("minecraft:diamond"));
             IItemHandler coveredNorth = handlerAt(level, abs, Direction.NORTH);
@@ -183,8 +183,8 @@ public final class B04CatalogChestGameTests {
         BlockPos abs = helper.absolutePos(rel);
         require(host.chestMenuProvider() != null, "null menu provider");
 
-        ServerPlayer a = helper.makeMockServerPlayerInLevel();
-        ServerPlayer b = helper.makeMockServerPlayerInLevel();
+        ServerPlayer a = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
+        ServerPlayer b = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         a.setGameMode(GameType.SURVIVAL);
         b.setGameMode(GameType.SURVIVAL);
         a.setPos(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 0.5);

@@ -43,6 +43,14 @@ public final class HopperItemTransfer {
         return moveAtLeast(source, sourceSlot, destination, minimum, maximum, Integer.MAX_VALUE);
     }
 
+    /** Source ST.move defaults: one pair, at most 64 and a destination total of at most 64. */
+    public static int moveConveyor(IItemHandler source, int sourceSlot, IItemHandler destination) {
+        ItemStack available = source.extractItem(sourceSlot, 64, true);
+        if (available.isEmpty()) return 0;
+        return moveAtLeast(source, sourceSlot, destination, 1,
+            Math.min(64, available.getMaxStackSize()), Math.min(64, available.getMaxStackSize()));
+    }
+
     private static int moveAtLeast(IItemHandler source, int sourceSlot,
                                    IItemHandler destination, int minimum, int maximum,
                                    int destinationTotalLimit) {
@@ -92,7 +100,8 @@ public final class HopperItemTransfer {
         @Override
         public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
             check(slot);
-            int room = destinationTotalLimit - delegate.getStackInSlot(target).getCount();
+            int room = Math.min(destinationTotalLimit, delegate.getSlotLimit(target))
+                - delegate.getStackInSlot(target).getCount();
             if (room <= 0) {
                 return stack.copy();
             }

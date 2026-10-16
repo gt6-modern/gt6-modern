@@ -51,7 +51,7 @@ public final class LegacyGrassVariantGameTests {
         ChunkPos chunk = new ChunkPos(distant);
         BlockPos origin = new BlockPos(chunk.getMinBlockX() + 4, distant.getY(), chunk.getMinBlockZ() + 4);
         level.setChunkForced(chunk.x, chunk.z, true);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
 
         for (int variant = 0; variant < 6; variant++) {

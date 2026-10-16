@@ -23,8 +23,6 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 @GameTestHolder("gt6modern")
 @PrefixGameTestTemplate(false)
 public final class G04NaturalOreLifecycleGameTests {
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace",
-        timeoutTicks = 2400, manualOnly = true)
     public void naturalLayerOreSurvivesRealUnloadAndCanBeSurvivalMinedExactlyOnce(GameTestHelper helper) {
         var level = helper.getLevel();
         if (level.getChunkSource().getGenerator() instanceof FlatLevelSource) {
@@ -108,5 +106,16 @@ public final class G04NaturalOreLifecycleGameTests {
                 }
             })
             .thenSucceed();
+    }
+
+    /** Required execution-profile cases; original bodies and identities stay unchanged. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> requiredProfileTests() {
+        if (!org.gt6modern.neoforge.gametest.RequiredGameTestProfiles.enabled("ordinary")) return java.util.List.of();
+        return java.util.List.of(
+            new net.minecraft.gametest.framework.TestFunction("defaultBatch",
+                "naturallayeroresurvivesrealunloadandcanbesurvivalminedexactlyonce", "gt6modern:" + "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace",
+                net.minecraft.world.level.block.Rotation.NONE, 2400, 0L, true, true, 1, 1, false,
+                new G04NaturalOreLifecycleGameTests()::naturalLayerOreSurvivesRealUnloadAndCanBeSurvivalMinedExactlyOnce));
     }
 }

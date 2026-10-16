@@ -28,7 +28,7 @@ public final class ToolMoldGameTests {
     @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace", timeoutTicks = 30)
     public void actualChiselSelectsOneNuggetCellAndDoesNotChargeTwice(GameTestHelper helper) {
         var mold = place(helper);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         var tool = chisel();
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);
         var hit = new BlockHitResult(Vec3.atLowerCornerOf(mold.getBlockPos()).add(.2, .1875, .2), Direction.UP, mold.getBlockPos(), false);

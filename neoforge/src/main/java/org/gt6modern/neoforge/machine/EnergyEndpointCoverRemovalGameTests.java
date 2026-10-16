@@ -1,6 +1,20 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.util.UUID;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import net.minecraft.util.RandomSource;
+import net.minecraft.core.registries.BuiltInRegistries;
+import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.machine.tool.ToolItemState;
+import org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter;
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -12,7 +26,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -82,41 +95,49 @@ public final class EnergyEndpointCoverRemovalGameTests {
                 "box slot " + slot + " accept");
         }
 
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        List<ItemStack> expectedCovers = new ArrayList<>();
-        installSixCovers(helper, player, expectedCovers);
+        ServerPlayer player = survivalPlayer(helper);
+        try {
+            List<ItemStack> expectedCovers = new ArrayList<>();
+            installSixCovers(helper, player, expectedCovers);
 
-        // same-block FACING change must retain BE, all slots and all covers, no drops
-        AABB area = new AABB(helper.absolutePos(POS)).inflate(2.0D);
-        helper.setBlock(POS, state.setValue(BlockStateProperties.FACING, Direction.SOUTH));
-        require(helper.getBlockEntity(POS) == box, "FACING change kept BE");
-        require(installedCount(box.attachments()) == 6, "FACING change dropped covers");
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            require(ItemStack.isSameItemSameComponents(
-                handler.getStackInSlot(slot), expectedInventory.get(slot)),
-                "FACING change altered slot " + slot);
+            // same-block FACING change must retain BE, all slots and all covers, no drops
+            AABB area = new AABB(helper.absolutePos(POS)).inflate(2.0D);
+            helper.setBlock(POS, state.setValue(BlockStateProperties.FACING, Direction.SOUTH));
+            require(helper.getBlockEntity(POS) == box, "FACING change kept BE");
+            require(installedCount(box.attachments()) == 6, "FACING change dropped covers");
+            for (int slot = 0; slot < handler.getSlots(); slot++) {
+                require(ItemStack.isSameItemSameComponents(
+                    handler.getStackInSlot(slot), expectedInventory.get(slot)),
+                    "FACING change altered slot " + slot);
+            }
+            require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
+                "no drops before removal");
+
+            List<ItemStack> expected = new ArrayList<>(expectedCovers);
+            expected.addAll(expectedInventory);
+
+            helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
+            assertWorldMultiset(helper, area, expected);
+            for (int slot = 0; slot < handler.getSlots(); slot++) {
+                require(handler.getStackInSlot(slot).isEmpty(), "battery slot " + slot + " cleared");
+            }
+            require(installedCount(box.attachments()) == 0, "battery covers cleared");
+
+            SideAttachmentComponent stale = box.attachments();
+            helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
+            SideAttachmentInteractions.dropCovers(helper.getLevel(), helper.absolutePos(POS), stale);
+            assertWorldMultiset(helper, area, expected);
+            require(installedCount(stale) == 0, "stale covers empty");
+
+            discardItems(helper, area);
+            helper.succeed();
+        } finally {
+            player.containerMenu.setCarried(ItemStack.EMPTY);
+            player.closeContainer();
+            player.getInventory().clearContent();
+            player.connection.getConnection().disconnect(Component.literal("Cover removal fixture finished"));
+            player.discard();
         }
-        require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
-            "no drops before removal");
-
-        List<ItemStack> expected = new ArrayList<>(expectedCovers);
-        expected.addAll(expectedInventory);
-
-        helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
-        assertWorldMultiset(helper, area, expected);
-        for (int slot = 0; slot < handler.getSlots(); slot++) {
-            require(handler.getStackInSlot(slot).isEmpty(), "battery slot " + slot + " cleared");
-        }
-        require(installedCount(box.attachments()) == 0, "battery covers cleared");
-
-        SideAttachmentComponent stale = box.attachments();
-        helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
-        SideAttachmentInteractions.dropCovers(helper.getLevel(), helper.absolutePos(POS), stale);
-        assertWorldMultiset(helper, area, expected);
-        require(installedCount(stale) == 0, "stale covers empty");
-
-        discardItems(helper, area);
-        helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
@@ -131,29 +152,37 @@ public final class EnergyEndpointCoverRemovalGameTests {
             "converter BE expected");
         EnergyConverterBlockEntity converter = (EnergyConverterBlockEntity) helper.getBlockEntity(POS);
 
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        List<ItemStack> expected = new ArrayList<>();
-        installSixCovers(helper, player, expected);
+        ServerPlayer player = survivalPlayer(helper);
+        try {
+            List<ItemStack> expected = new ArrayList<>();
+            installSixCovers(helper, player, expected);
 
-        AABB area = new AABB(helper.absolutePos(POS)).inflate(2.0D);
-        helper.setBlock(POS, state.setValue(BlockStateProperties.FACING, Direction.SOUTH));
-        require(helper.getBlockEntity(POS) == converter, "FACING change kept BE");
-        require(installedCount(converter.attachments()) == 6, "FACING change dropped covers");
-        require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
-            "no drops before removal");
+            AABB area = new AABB(helper.absolutePos(POS)).inflate(2.0D);
+            helper.setBlock(POS, state.setValue(BlockStateProperties.FACING, Direction.SOUTH));
+            require(helper.getBlockEntity(POS) == converter, "FACING change kept BE");
+            require(installedCount(converter.attachments()) == 6, "FACING change dropped covers");
+            require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
+                "no drops before removal");
 
-        helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
-        assertWorldMultiset(helper, area, expected);
-        require(installedCount(converter.attachments()) == 0, "converter covers cleared");
+            helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
+            assertWorldMultiset(helper, area, expected);
+            require(installedCount(converter.attachments()) == 0, "converter covers cleared");
 
-        SideAttachmentComponent stale = converter.attachments();
-        helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
-        SideAttachmentInteractions.dropCovers(helper.getLevel(), helper.absolutePos(POS), stale);
-        assertWorldMultiset(helper, area, expected);
-        require(installedCount(stale) == 0, "stale covers empty");
+            SideAttachmentComponent stale = converter.attachments();
+            helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
+            SideAttachmentInteractions.dropCovers(helper.getLevel(), helper.absolutePos(POS), stale);
+            assertWorldMultiset(helper, area, expected);
+            require(installedCount(stale) == 0, "stale covers empty");
 
-        discardItems(helper, area);
-        helper.succeed();
+            discardItems(helper, area);
+            helper.succeed();
+        } finally {
+            player.containerMenu.setCarried(ItemStack.EMPTY);
+            player.closeContainer();
+            player.getInventory().clearContent();
+            player.connection.getConnection().disconnect(Component.literal("Cover removal fixture finished"));
+            player.discard();
+        }
     }
 
     @GameTest(template = TEMPLATE)
@@ -168,45 +197,76 @@ public final class EnergyEndpointCoverRemovalGameTests {
             "generic machine BE expected");
         MachineBlockEntity machine = (MachineBlockEntity) helper.getBlockEntity(POS);
 
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        List<ItemStack> expected = new ArrayList<>();
-        installSixCovers(helper, player, expected);
+        ServerPlayer player = survivalPlayer(helper);
+        try {
+            List<ItemStack> expected = new ArrayList<>();
+            installSixCovers(helper, player, expected);
 
-        AABB area = new AABB(helper.absolutePos(POS)).inflate(2.0D);
-        helper.setBlock(POS, state.setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH));
-        require(helper.getBlockEntity(POS) == machine, "FACING change kept BE");
-        require(installedCount(machine.attachments()) == 6, "FACING change dropped covers");
-        require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
-            "no drops before removal");
+            AABB area = new AABB(helper.absolutePos(POS)).inflate(2.0D);
+            helper.setBlock(POS, state.setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH));
+            require(helper.getBlockEntity(POS) == machine, "FACING change kept BE");
+            require(installedCount(machine.attachments()) == 6, "FACING change dropped covers");
+            require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
+                "no drops before removal");
 
-        // manual removal of the unique catalog cover on DOWN through the public API
-        ItemStack catalogCover = expected.remove(expected.size() - 1);
-        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-        player.setShiftKeyDown(true);
-        InteractionResult removal = SideAttachmentInteractions.useWithoutItem(
-            helper.getLevel(), helper.absolutePos(POS), player, hitFor(helper, Direction.DOWN));
-        player.setShiftKeyDown(false);
-        require(removal == InteractionResult.SUCCESS, "manual removal handled");
-        require(countInInventory(player, catalogCover) == catalogCover.getCount(),
-            "manual removal returned catalog cover");
-        require(installedCount(machine.attachments()) == 5, "one cover removed manually");
-        require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
-            "no drops from manual removal");
+            // Crafting1001 follows the source paid crowbar path, never empty-hand removal.
+            ItemStack catalogCover = expected.remove(expected.size() - 1);
+            ItemStack crowbar = new ItemStack(BuiltInRegistries.ITEM.get(
+                ResourceLocation.parse("gt6modern:standalone_tool_crowbar")));
+            ToolItemStateAdapter.write(crowbar, new ToolItemState(1,
+                MaterialId.gt6Modern("steel"), MaterialId.gt6Modern("spruce"),
+                100_000, 5_000, 0, 0, 0, "default"));
+            ItemStack expectedPaid = crowbar.copy();
+            ToolItemStateAdapter.write(expectedPaid, ToolItemStateAdapter.prepareUse(
+                expectedPaid, "crowbar", 10000L, RandomSource.create(42)).orElseThrow());
+            player.setItemInHand(InteractionHand.MAIN_HAND, crowbar);
+            ItemInteractionResult removal = SideAttachmentInteractions.useItemOn(
+                player.getMainHandItem(), helper.getLevel(), helper.absolutePos(POS),
+                player, hitFor(helper, Direction.DOWN));
+            require(removal == ItemInteractionResult.SUCCESS, "paid manual removal handled");
+            require(ItemStack.matches(expectedPaid, player.getMainHandItem()),
+                "manual removal charges exact crowbar work10000 once");
+            require(countInInventory(player, catalogCover) == catalogCover.getCount(),
+                "manual removal returned catalog cover");
+            require(installedCount(machine.attachments()) == 5, "one cover removed manually");
+            require(helper.getLevel().getEntitiesOfClass(ItemEntity.class, area).isEmpty(),
+                "no drops from manual removal");
 
-        helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
-        assertWorldMultiset(helper, area, expected);
-        require(countInInventory(player, catalogCover) == catalogCover.getCount(),
-            "manual cover not re-dropped on break");
-        require(installedCount(machine.attachments()) == 0, "generic covers cleared");
+            helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
+            assertWorldMultiset(helper, area, expected);
+            require(countInInventory(player, catalogCover) == catalogCover.getCount(),
+                "manual cover not re-dropped on break");
+            require(installedCount(machine.attachments()) == 0, "generic covers cleared");
 
-        SideAttachmentComponent stale = machine.attachments();
-        helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
-        SideAttachmentInteractions.dropCovers(helper.getLevel(), helper.absolutePos(POS), stale);
-        assertWorldMultiset(helper, area, expected);
-        require(installedCount(stale) == 0, "stale covers empty");
+            SideAttachmentComponent stale = machine.attachments();
+            helper.getLevel().setBlock(helper.absolutePos(POS), Blocks.AIR.defaultBlockState(), 3);
+            SideAttachmentInteractions.dropCovers(helper.getLevel(), helper.absolutePos(POS), stale);
+            assertWorldMultiset(helper, area, expected);
+            require(installedCount(stale) == 0, "stale covers empty");
 
-        discardItems(helper, area);
-        helper.succeed();
+            discardItems(helper, area);
+            helper.succeed();
+        } finally {
+            player.containerMenu.setCarried(ItemStack.EMPTY);
+            player.closeContainer();
+            player.getInventory().clearContent();
+            player.connection.getConnection().disconnect(Component.literal("Cover removal fixture finished"));
+            player.discard();
+        }
+    }
+
+    private static ServerPlayer survivalPlayer(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var cookie = CommonListenerCookie.createInitial(
+            new GameProfile(UUID.randomUUID(), "cover-removal"), false);
+        ServerPlayer player = new ServerPlayer(level.getServer(), level,
+            cookie.gameProfile(), cookie.clientInformation());
+        Connection connection = new Connection(PacketFlow.SERVERBOUND);
+        new EmbeddedChannel(connection);
+        new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
+        player.setGameMode(GameType.SURVIVAL);
+        player.setPos(Vec3.atCenterOf(helper.absolutePos(POS)).add(0, 0, 1.5));
+        return player;
     }
 
     private static void installSixCovers(GameTestHelper helper, Player player, List<ItemStack> installed) {

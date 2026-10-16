@@ -1,0 +1,38 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "gt6modern:machine/storage_item/12"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_screw"
+      }
+    },
+    "d": {
+      "tool": "craftingToolScrewdriver"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CTC",
+    "TdT",
+    "CTC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/4012"
+  },
+  "source": {
+    "legacyLines": "140",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L140#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

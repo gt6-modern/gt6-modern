@@ -53,6 +53,10 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     private static final String SIDE_CONFIGURATION = "gt6modern_item_pipe_sides";
     private static final int VALID_SIDE_MASK = 0b11_1111;
 
+    private boolean omitEmptyRetrieverForgeData;
+    private CompoundTag unreadableRetrieverSnapshot;
+    public boolean hasUnreadableRetrieverSnapshot() { return unreadableRetrieverSnapshot != null; }
+
     private final ItemStackHandler inventory = new ItemStackHandler(1) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -99,7 +103,7 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
 
     @Override
     public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
-        if (side == null || !(neighbor instanceof BrassItemPipeBlockEntity)) {
+        if (hasUnreadableRetrieverSnapshot() || side == null || !(neighbor instanceof BrassItemPipeBlockEntity)) {
             return false;
         }
         return attachments.accessPolicy(AttachmentDirections.attachmentSide(side))
@@ -107,8 +111,35 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
             && TypedTransportNodeHost.super.canConnectTransport(side, neighbor);
     }
 
+    public IItemHandler conveyorSource(Direction side) {
+        if (side == null) return null;
+        return org.gt6modern.neoforge.attachment.ConveyorCoverHosts.ownedSource(
+            itemHandler(side), (slot, stack) -> unavailableItemOwner() ? stack.copy() : inventory.insertItem(slot, stack, false));
+    }
+
     public IItemHandler itemHandler(Direction side) {
-        return side == null ? inventory : sidedHandlers.get(side);
+        return guardedRetrieverHandler(side == null ? inventory : sidedHandlers.get(side));
+    }
+
+    private boolean unavailableItemOwner() {
+        return hasUnreadableRetrieverSnapshot() || isRemoved()
+            || getLevel() instanceof ServerLevel server
+                && !org.gt6modern.neoforge.attachment.ConveyorCoverHosts.current(server, this);
+    }
+
+    private IItemHandler guardedRetrieverHandler(IItemHandler delegate) {
+        return new IItemHandler() {
+            @Override public int getSlots() { return delegate.getSlots(); }
+            @Override public ItemStack getStackInSlot(int slot) { return unavailableItemOwner() ? ItemStack.EMPTY : delegate.getStackInSlot(slot).copy(); }
+            @Override public int getSlotLimit(int slot) { return delegate.getSlotLimit(slot); }
+            @Override public boolean isItemValid(int slot, ItemStack stack) { return !unavailableItemOwner() && delegate.isItemValid(slot, stack); }
+            @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+                return unavailableItemOwner() ? stack.copy() : delegate.insertItem(slot, stack, simulate);
+            }
+            @Override public ItemStack extractItem(int slot, int amount, boolean simulate) {
+                return unavailableItemOwner() ? ItemStack.EMPTY : delegate.extractItem(slot, amount, simulate);
+            }
+        };
     }
 
     public int lastTransferredItems() {
@@ -162,7 +193,11 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     }
 
     void tickServer(ServerLevel level) {
+        if (hasUnreadableRetrieverSnapshot()) return;
         refreshAttachmentControl(level);
+        org.gt6modern.neoforge.attachment.ConveyorCoverRuntime.tick(level, this);
+        org.gt6modern.neoforge.attachment.RobotArmCoverRuntime.tick(level, this);
+        org.gt6modern.neoforge.attachment.RetrieverCoverRuntime.tick(level, this);
         observedServerTicks++;
         long gameTime = level.getGameTime();
         prepareCounterWindow(gameTime);
@@ -220,9 +255,10 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     }
 
     private void refreshAttachmentControl(ServerLevel level) {
+        var signalView = org.gt6modern.neoforge.attachment.ConveyorCoverHosts.signalView(level, this);
         attachments.refreshHostState(side -> {
             Direction direction = AttachmentDirections.direction(side);
-            return level.getSignal(getBlockPos().relative(direction), direction);
+            return signalView.getSignal(getBlockPos().relative(direction), direction);
         });
     }
 
@@ -391,16 +427,66 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (unreadableRetrieverSnapshot != null) {
+            // saveWithoutMetadata writes components after this hook. Empty its optional
+            // projection so that final engine write cannot overwrite the retained raw field.
+            setComponents(net.minecraft.core.component.DataComponentMap.EMPTY);
+            for (String key : java.util.List.copyOf(tag.getAllKeys())) tag.remove(key);
+            tag.merge(unreadableRetrieverSnapshot.copy());
+            return;
+        }
+        if (omitEmptyRetrieverForgeData && tag.contains("NeoForgeData", Tag.TAG_COMPOUND)
+                && tag.getCompound("NeoForgeData").isEmpty()) tag.remove("NeoForgeData");
         tag.put(PIPE_DATA, savePipeData(registries));
         tag.put(ATTACHMENTS, attachments.savePersistent());
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        boolean guarded = hasUnreadableRetrieverSnapshot()
+            || java.util.Arrays.stream(org.gt6modern.core.attachment.AttachmentSide.values()).anyMatch(side ->
+                attachments.attachment(side).map(cover -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(cover.id())).orElse(false))
+            || org.gt6modern.neoforge.attachment.RetrieverCoverSamples.containsRetriever(tag.get(ATTACHMENTS));
+        if (guarded) {
+            if (!org.gt6modern.neoforge.attachment.RetrieverCoverSamples.completeOwnerEnvelope(tag, false)) {
+                if (unreadableRetrieverSnapshot == null) {
+                    boolean paid = java.util.Arrays.stream(org.gt6modern.core.attachment.AttachmentSide.values()).anyMatch(side ->
+                        attachments.attachment(side).map(cover -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(cover.id())).orElse(false));
+                    unreadableRetrieverSnapshot = paid ? saveWithoutMetadata(registries).copy() : tag.copy();
+                }
+                return; // An empty/partial update is never permission to discard an opaque paid record.
+            }
+            try {
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateOwnerEnvelope(tag, false, registries);
+                // Validate the entire record on a fresh, detached owner before touching this one.
+                var staged = new BrassItemPipeBlockEntity(getBlockPos(), getBlockState());
+                staged.loadReadable(tag.copy(), registries);
+                CompoundTag normalized = new CompoundTag();
+                staged.saveAdditional(normalized, registries);
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateEngineRoundTrip(tag, normalized);
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.clearEngineProjection(this, registries);
+                omitEmptyRetrieverForgeData = !tag.contains("NeoForgeData");
+                loadReadable(normalized, registries);
+                unreadableRetrieverSnapshot = null;
+                return;
+            } catch (RuntimeException invalid) {
+                unreadableRetrieverSnapshot = tag.copy();
+                return;
+            }
+        }
+        loadReadable(tag, registries);
+        unreadableRetrieverSnapshot = null;
+    }
+
+    private void loadReadable(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains(PIPE_DATA) && !tag.contains(PIPE_DATA, Tag.TAG_COMPOUND))
+            throw new IllegalArgumentException("Item pipe envelope must be a compound");
         if (tag.contains(PIPE_DATA, Tag.TAG_COMPOUND)) {
             loadPipeData(tag.getCompound(PIPE_DATA), registries);
         }
+        if (tag.contains(ATTACHMENTS) && !tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND))
+            throw new IllegalArgumentException("Attachment envelope must be a compound");
         if (tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) {
             attachments.loadPersistent(tag.getCompound(ATTACHMENTS));
         }

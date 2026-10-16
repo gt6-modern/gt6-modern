@@ -45,7 +45,7 @@ class StarterMachineVariantTranslationTest {
             assertTrue(english.containsKey(key), "missing en_us variant key: " + key);
             assertTrue(chinese.containsKey(key), "missing zh_cn variant key: " + key);
         }
-        assertEquals(1735, generated, "replayable machine variant count");
+        assertEquals(2068, generated, "replayable machine variant count");
     }
 
     @Test
@@ -94,7 +94,7 @@ class StarterMachineVariantTranslationTest {
             variantKeys++;
             assertFalse(key.contains("/"), "slash-normalized variant key: " + key);
         }
-        assertEquals(1735, variantKeys, "published variant keys");
+        assertEquals(2068, variantKeys, "published variant keys");
         assertEquals(
             "Automatic Hammer (Bronze)",
             en.value("machine.gt6modern.variant.machine.autotool.15001"));
@@ -111,7 +111,7 @@ class StarterMachineVariantTranslationTest {
             assertFalse(en.value(key).isBlank(), "blank en_us: " + key);
             assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
         }
-        assertEquals(1735, variantKeys, "published variant keys");
+        assertEquals(2068, variantKeys, "published variant keys");
         assertTrue(en.value("machine.gt6modern.variant.machine.energy_converter.1512")
             .contains("Steam Turbine"));
         assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")
@@ -202,21 +202,23 @@ class StarterMachineVariantTranslationTest {
         }
     }
 
-    @Test void all120ChestLockerNamesAndInteractionHintsUseBothLocales() {
+    @Test void all180ChestLockerNamesAndInteractionHintsUseBothLocales() {
         var english = StarterTranslations.catalog(StarterTranslations.EN_US);
         var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
         var variants = org.gt6modern.core.machine.MaterialChestLockerVariant.all();
-        assertEquals(120, variants.size());
+        assertEquals(180, variants.size());
         for (var variant : variants) {
             var entry = variant.entry(); assertTrue(StarterTranslations.hasMachineVariantKey(entry));
             String key = StarterTranslations.machineVariantTranslationKey(entry);
             String en = english.get(key); String zh = chinese.get(key);
             assertTrue(variant.chest() ? en.endsWith(" Chest") : en.startsWith("Locker (") && en.endsWith(")"), en);
-            assertTrue(variant.chest() ? zh.endsWith("箱子") : zh.startsWith("装备柜（") && zh.endsWith("）"), zh);
+            assertTrue(variant.woodChest() ? zh.endsWith("强化木箱") : variant.metalChest() ? zh.endsWith("箱子") : zh.startsWith("装备柜（") && zh.endsWith("）"), zh);
             for (String raw : java.util.List.of("aMat", "getLocal", "MT.", "ANY.", "+")) {
                 assertFalse(en.contains(raw), en); assertFalse(zh.contains(raw), zh);
             }
         }
+        assertEquals("Lead reinforced wooden Chest", english.get("machine.gt6modern.variant.machine.storage_item.500178"));
+        assertEquals("铅强化木箱", chinese.get("machine.gt6modern.variant.machine.storage_item.500178"));
         assertEquals("Lead Chest", english.get("machine.gt6modern.variant.machine.storage_item.0177"));
         assertEquals("铅箱子", chinese.get("machine.gt6modern.variant.machine.storage_item.0177"));
         assertEquals("Locker (Lead)", english.get("machine.gt6modern.variant.machine.storage_item.7300183"));
@@ -230,4 +232,94 @@ class StarterMachineVariantTranslationTest {
         }
     }
 
+    @Test
+    void all120DrawerAndStandardNamesResolveConcreteMaterialsInBothGeneratedLocales() throws IOException {
+        var english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        var generatedEnglish = new JsonObjectHolder("en_us");
+        var generatedChinese = new JsonObjectHolder("zh_cn");
+        var variants = org.gt6modern.core.machine.MaterialDrawerMassVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var entry = variant.entry();
+            String key = StarterTranslations.machineVariantTranslationKey(entry);
+            assertTrue(StarterTranslations.hasMachineVariantKey(entry), entry.id().toString());
+            String en = english.get(key);
+            String zh = chinese.get(key);
+            assertTrue(en.startsWith(variant.drawer() ? "Compartment Drawer (" : "Mass Storage (") && en.endsWith(")"), en);
+            assertTrue(zh.startsWith(variant.drawer() ? "分区抽屉（" : "海量存储（") && zh.endsWith("）"), zh);
+            assertEquals(en, generatedEnglish.value(key), key);
+            assertEquals(zh, generatedChinese.value(key), key);
+            for (String raw : java.util.List.of("aMat", "getLocal", "MT.", "ANY.", "+")) {
+                assertFalse(en.contains(raw), en);
+                assertFalse(zh.contains(raw), zh);
+            }
+        }
+        assertEquals("Compartment Drawer (Lead)", english.get("machine.gt6modern.variant.machine.storage_item.4000185"));
+        assertEquals("分区抽屉（铅）", chinese.get("machine.gt6modern.variant.machine.storage_item.4000185"));
+        assertEquals("Mass Storage (Lead)", english.get("machine.gt6modern.variant.machine.storage_item.6000186"));
+        assertEquals("海量存储（铅）", chinese.get("machine.gt6modern.variant.machine.storage_item.6000186"));
+        assertEquals("Compartment Drawer (Tungsten)", english.get("machine.gt6modern.variant.machine.storage_item.4026"));
+        assertEquals("Mass Storage (Tungsten)", english.get("machine.gt6modern.variant.machine.storage_item.6026"));
+    }
+
+    @Test
+    void existingDrawerAndStandardItemNamesRefreshAcrossLanguageReloadAndEnglishFallback() {
+        var english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        Map<String, net.minecraft.network.chat.Component> names = new java.util.LinkedHashMap<>();
+        for (var variant : org.gt6modern.core.machine.MaterialDrawerMassVariant.all()) {
+            var id = net.minecraft.resources.ResourceLocation.parse(variant.entry().id().toString());
+            var stack = org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().get(id).get().asItem().getDefaultInstance();
+            names.put(StarterTranslations.machineVariantTranslationKey(variant.entry()), stack.getHoverName());
+        }
+        assertEquals(120, names.size());
+        var previous = net.minecraft.locale.Language.getInstance();
+        try {
+            net.minecraft.locale.Language.inject(new DrawerMassLanguage(english));
+            names.forEach((key, component) -> assertEquals(english.get(key), component.getString(), key));
+            net.minecraft.locale.Language.inject(new DrawerMassLanguage(chinese));
+            names.forEach((key, component) -> assertEquals(chinese.get(key), component.getString(), key));
+            // Minecraft merges a partial selected locale over the canonical English catalog.
+            var partialLocale = new java.util.HashMap<>(english);
+            String overridden = "machine.gt6modern.variant.machine.storage_item.4000185";
+            partialLocale.put(overridden, "Resource-pack drawer");
+            net.minecraft.locale.Language.inject(new DrawerMassLanguage(partialLocale));
+            names.forEach((key, component) -> assertEquals(
+                key.equals(overridden) ? "Resource-pack drawer" : english.get(key), component.getString(), key));
+        } finally {
+            net.minecraft.locale.Language.inject(previous);
+        }
+    }
+
+    private static final class DrawerMassLanguage extends net.minecraft.locale.Language {
+        private final Map<String, String> values;
+        DrawerMassLanguage(Map<String, String> values) { this.values = Map.copyOf(values); }
+        @Override public String getOrDefault(String key, String fallback) { return values.getOrDefault(key, fallback); }
+        @Override public boolean has(String key) { return values.containsKey(key); }
+        @Override public boolean isDefaultRightToLeft() { return false; }
+        @Override public net.minecraft.util.FormattedCharSequence getVisualOrder(net.minecraft.network.chat.FormattedText text) {
+            return net.minecraft.util.FormattedCharSequence.forward(text.getString(), net.minecraft.network.chat.Style.EMPTY);
+        }
+    }
+
+    @Test void all120HopperNamesAndTheirPublishedItemNamesResolveInBothLocales() {
+        var en = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var zh = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        for (var variant : org.gt6modern.core.machine.MaterialHopperVariant.all()) {
+            var key = StarterTranslations.machineVariantTranslationKey(variant.entry());
+            assertTrue(en.get(key).endsWith(variant.queue() ? " Queue Hopper" : " Hopper"));
+            assertTrue(zh.get(key).endsWith(variant.queue() ? "队列漏斗" : "漏斗"));
+            var item = org.gt6modern.neoforge.registration.Gt6Items.catalogMachineBlockItems()
+                .get(net.minecraft.resources.ResourceLocation.parse(variant.entry().id().toString())).get();
+            var name = item.getName(item.getDefaultInstance());
+            assertEquals(key, ((net.minecraft.network.chat.contents.TranslatableContents) name.getContents()).getKey());
+        }
+        assertEquals("Lead Hopper", en.get("machine.gt6modern.variant.machine.storage_item.8000190"));
+        assertEquals("铅队列漏斗", zh.get("machine.gt6modern.variant.machine.storage_item.8200191"));
+        for (String suffix : java.util.List.of("slots", "batch", "exact", "screwdriver", "monkey_wrench", "magnifier", "soft_hammer", "wrench")) {
+            String key = "tooltip.gt6modern.hopper." + suffix;
+            assertTrue(en.containsKey(key)); assertTrue(zh.containsKey(key));
+        }
+    }
 }

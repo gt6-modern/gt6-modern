@@ -1,0 +1,12 @@
+# Pinned 3703e403 MultiItemTechnological.java:48-53; literal registration fixture
+# tier	name	meta	timing	id	item
+0	ULV	12080	512	gt6modern:cover_robot_arm_12080	gt6modern:standalone_multi_item_technological_12080
+1	LV	12081	256	gt6modern:cover_robot_arm_12081	gt6modern:standalone_multi_item_technological_12081
+2	MV	12082	128	gt6modern:cover_robot_arm_12082	gt6modern:standalone_multi_item_technological_12082
+3	HV	12083	64	gt6modern:cover_robot_arm_12083	gt6modern:standalone_multi_item_technological_12083
+4	EV	12084	32	gt6modern:cover_robot_arm_12084	gt6modern:standalone_multi_item_technological_12084
+5	IV	12085	16	gt6modern:cover_robot_arm_12085	gt6modern:standalone_multi_item_technological_12085
+6	LuV	12086	8	gt6modern:cover_robot_arm_12086	gt6modern:standalone_multi_item_technological_12086
+7	ZPM	12087	4	gt6modern:cover_robot_arm_12087	gt6modern:standalone_multi_item_technological_12087
+8	UV	12088	2	gt6modern:cover_robot_arm_12088	gt6modern:standalone_multi_item_technological_12088
+9	PUV1	12089	1	gt6modern:cover_robot_arm_12089	gt6modern:standalone_multi_item_technological_12089

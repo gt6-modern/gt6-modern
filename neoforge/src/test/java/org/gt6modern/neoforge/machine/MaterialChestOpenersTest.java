@@ -16,13 +16,15 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 import org.junit.jupiter.api.Test;
 
 class MaterialChestOpenersTest {
-    private static MachineBlockEntity host() {
+    private static MachineBlockEntity host() { return host("0177"); }
+    private static MachineBlockEntity host(String tail) {
         MachineBlock block = (MachineBlock) Gt6Blocks.machineBlocks()
-            .get(ResourceLocation.parse("gt6modern:machine/storage_item/0177")).get();
+            .get(ResourceLocation.parse("gt6modern:machine/storage_item/" + tail)).get();
         return (MachineBlockEntity) block.newBlockEntity(BlockPos.ZERO, block.defaultBlockState());
     }
     @Test void lidMovesByTenthsInterpolatesAndSoundsOnlyAtSourceThresholds() {
-        var lid = new MaterialChestOpeners(host());
+        for (String tail : java.util.List.of("0177", "500178", "526", "550")) {
+        var lid = new MaterialChestOpeners(host(tail));
         lid.receive(2);
         assertNull(lid.advanceLid());
         assertEquals(0.1F, lid.openness(1), 0.00001F);
@@ -37,6 +39,7 @@ class MaterialChestOpenersTest {
         for (int i = 0; i < 15; i++) { var sound = lid.advanceLid(); if (sound != null) sounds.add(sound); }
         assertEquals(java.util.List.of(SoundEvents.CHEST_CLOSE), sounds);
         assertEquals(0, lid.openness(1));
+        }
     }
     @Test void reopenDuringCloseKeepsContinuousPositionAndNoDuplicateThresholdSound() {
         var lid = new MaterialChestOpeners(host()); lid.receive(1);

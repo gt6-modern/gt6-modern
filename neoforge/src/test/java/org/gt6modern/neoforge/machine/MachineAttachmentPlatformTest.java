@@ -520,4 +520,24 @@ class MachineAttachmentPlatformTest {
         assertEquals(before.state(), after.state(),
             "an unsupported schema must leave the live cover state untouched");
     }
+
+    @Test void craftingOldRecordAndOtherCoverSurviveTwoFreshOwnersWithContents() {
+        var original = machine(20021);
+        var crafting = new org.gt6modern.core.attachment.SideAttachment(org.gt6modern.core.attachment.CraftingCoverState.ID,
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")),
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("signal", "+0013", "mode", "+0015", "slot", "-032768")));
+        assertTrue(original.itemHandler(null).insertItem(0, new ItemStack(Items.IRON_INGOT, 17), false).isEmpty());
+        original.attachments().install(AttachmentSide.NORTH, crafting);
+        original.attachments().install(AttachmentSide.UP, Gt6Attachments.ITEM_FILTER.defaultAttachment());
+        var expected = original.attachments().savePersistent();
+        var saved = new CompoundTag(); original.saveAdditional(saved, REGISTRIES);
+        for (int generation = 0; generation < 2; generation++) {
+            var fresh = machine(20021); fresh.loadAdditional(saved, REGISTRIES);
+            assertEquals(expected, fresh.attachments().savePersistent());
+            assertTrue(fresh.itemHandler(null).getStackInSlot(0).is(Items.IRON_INGOT));
+            assertEquals(17, fresh.itemHandler(null).getStackInSlot(0).getCount());
+            var next = new CompoundTag(); fresh.saveAdditional(next, REGISTRIES); saved = next;
+        }
+    }
+
 }

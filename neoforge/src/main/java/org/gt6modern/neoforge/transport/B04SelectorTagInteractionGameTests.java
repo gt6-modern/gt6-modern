@@ -38,7 +38,7 @@ public class B04SelectorTagInteractionGameTests {
             final int cfg = config;
             seq.thenExecute(() -> {
                 wire.setAttachmentMode((cfg + 1) & 15);
-                var player = helper.makeMockServerPlayerInLevel();
+                var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
                 try {
                     player.setGameMode(GameType.SURVIVAL);
                     player.setPos(abs.getX() + 2, abs.getY(), abs.getZ());
@@ -59,7 +59,7 @@ public class B04SelectorTagInteractionGameTests {
             seq.thenIdle(2);
             seq.thenExecute(() -> helper.assertTrue(wire.attachmentMode() == cfg, "mode not stable config " + cfg));
             seq.thenExecute(() -> {
-                var player = helper.makeMockServerPlayerInLevel();
+                var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
                 try {
                     player.setGameMode(GameType.SURVIVAL);
                     player.setPos(abs.getX() + 2, abs.getY(), abs.getZ());
@@ -83,7 +83,7 @@ public class B04SelectorTagInteractionGameTests {
             final int cfg = bad;
             seq.thenExecute(() -> {
                 wire.setAttachmentMode(7);
-                var player = helper.makeMockServerPlayerInLevel();
+                var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
                 try {
                     player.setGameMode(GameType.SURVIVAL);
                     player.setPos(abs.getX() + 2, abs.getY(), abs.getZ());

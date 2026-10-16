@@ -297,7 +297,7 @@ public final class BasicProcessingMachineRuntime {
         CompoundTag root = new CompoundTag();
         root.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         root.put(INVENTORY, inventory.serializeNBT(registries));
-        root.put(FLUIDS, fluids.save());
+        root.put(FLUIDS, fluids.save(registries));
         root.put(PROCESSING, BasicProcessingSnapshotNbt.write(processing.state()));
         root.putInt(RECIPE_SELECTOR, recipeSelector);
         root.put(UNIVERSAL_PENDING,writeUniversalPending(registries));
@@ -326,7 +326,7 @@ public final class BasicProcessingMachineRuntime {
         BasicProcessingFluidStorage validatedFluids = new BasicProcessingFluidStorage(
             Integer.MAX_VALUE, fluidInputAdapter, fluidOutputAdapter, () -> { }
         );
-        validatedFluids.load(root.getCompound(FLUIDS));
+        validatedFluids.load(root.getCompound(FLUIDS), registries);
         BasicProcessingSnapshot validatedProcessing = BasicProcessingSnapshotNbt.read(
             root.getCompound(PROCESSING)
         );
@@ -336,7 +336,7 @@ public final class BasicProcessingMachineRuntime {
                 || !validatedProcessing.pendingItemOutputs().isEmpty()))
             throw new IllegalArgumentException("Invalid mixed or idle universal pending state");
         inventory.deserializeNBT(registries, root.getCompound(INVENTORY));
-        fluids.load(root.getCompound(FLUIDS));
+        fluids.load(root.getCompound(FLUIDS), registries);
         processing.restoreState(validatedProcessing);
         recipeSelector = loadedSelector;
         universalPending=validatedPending;
