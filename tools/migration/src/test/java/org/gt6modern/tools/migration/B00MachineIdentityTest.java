@@ -141,15 +141,15 @@ class B00MachineIdentityTest {
             rowCount++;
         }
         assertEquals(1_384, rowCount);
-        // Both expected digests come from frozen pre-material a886d600 TSV, not current
-        // generated output. The first excludes12 woods,120 safes and2 old material shells.
-        assertEquals("11cf1192522d9991644567c6541fb51a34671856bedcad6b331594e646724b03",
+        // Re-pinned only for source-verified #404 materialId/energy corrections.
+        // Original 1384-row digest: 11cf1192522d9991644567c6541fb51a34671856bedcad6b331594e646724b03.
+        assertEquals("235038cc2eddd1c357b059c38063632e40faa08af34368405d07afe7d582c5d0",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
-        // The stronger stage gate excludes ONLY the2 old material shells from a886d600:
+        // After the same #404 correction, the stronger gate still excludes ONLY material shells:
         // every prior Safe, wood and unrelated row stays byte-identical and in the same order.
         assertEquals(1_516, materialUnchangedCount);
-        assertEquals("866f5e81d3662d1276a2211e2be0a9b0aa8c911b70aa134a4cc62665dc1465ae",
+        assertEquals("9efbdfd503d912a85cefd3a411b2d9005f3c39a9781eaad17a1208c2f76b39cd",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
     }

@@ -376,4 +376,130 @@ public final class B04MechanicalSafeGameTests {
         } finally { close(owner); clear(level, pos); }
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void safeTicksNeverProduceHeatOrDirtyIdleChunksButStillRefreshCovers(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var receiverPos = pos.above(); var signalPos = pos.east();
+        try {
+            for (var entry : entries()) {
+                var host = place(level, pos, entry.id().toString(), Direction.NORTH);
+                var state = host.getBlockState(); var block = (MechanicalSafeBlock) state.getBlock();
+                var ticker = block.getTicker(level, state,
+                    org.gt6modern.neoforge.registration.Gt6BlockEntities.familyType(entry.family()));
+                require(ticker != null, "Safe must retain its cover/refund ticker");
+                var before = host.energyState();
+                var chunk = level.getChunkAt(pos); boolean wasUnsaved = chunk.isUnsaved();
+                chunk.setUnsaved(false);
+                try {
+                    for (int tick = 0; tick < 300; tick++) ticker.tick(level, pos, state, host);
+                    require(before.equals(host.energyState()) && host.lastEmittedUnits() == 0,
+                        "idle Safe generated/stored/overflowed energy: " + entry.id());
+                    require(!chunk.isUnsaved(), "idle Safe dirtied its chunk: " + entry.id());
+                } finally { chunk.setUnsaved(wasUnsaved); }
+                clear(level, pos);
+            }
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            var state = host.getBlockState(); var block = (MechanicalSafeBlock) state.getBlock();
+            var ticker = block.getTicker(level, state,
+                org.gt6modern.neoforge.registration.Gt6BlockEntities.familyType(host.entry().family()));
+            level.setBlockAndUpdate(receiverPos, BuiltInRegistries.BLOCK.get(
+                ResourceLocation.parse("gt6modern:machine/tool_machine/1000")).defaultBlockState());
+            var receiver = level.getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                receiverPos, Direction.DOWN);
+            require(receiver != null && receiver.receive(new org.gt6modern.core.energy.EnergyPacket(
+                org.gt6modern.core.energy.StarterEnergyTypes.HEAT, 16, 1), true).acceptedPackets() == 1,
+                "real neighboring crucible must be able to accept the erroneous heat emission");
+            var receiverEntity = level.getBlockEntity(receiverPos);
+            var thermal = receiverEntity.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_smeltery").getCompound("thermal").copy();
+            var before = host.energyState();
+            for (int tick = 0; tick < 300; tick++) ticker.tick(level, pos, state, host);
+            require(before.equals(host.energyState()) && host.lastEmittedUnits() == 0, "Safe emitted free heat");
+            require(thermal.equals(receiverEntity.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_smeltery").getCompound("thermal")),
+                "Safe heated the real neighboring receiver");
+            host.attachments().install(org.gt6modern.core.attachment.AttachmentSide.EAST,
+                org.gt6modern.neoforge.attachment.Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+            ticker.tick(level, pos, state, host);
+            require(host.attachments().hostState().stopped(), "unpowered cover controller did not refresh");
+            level.setBlockAndUpdate(signalPos, Blocks.REDSTONE_BLOCK.defaultBlockState());
+            ticker.tick(level, pos, state, host);
+            require(!host.attachments().hostState().stopped(), "powered cover controller did not refresh");
+            require(before.equals(host.energyState()) && host.lastEmittedUnits() == 0, "cover refresh entered energy path");
+            require(thermal.equals(receiverEntity.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_smeltery").getCompound("thermal")),
+                "cover-controlled Safe heated receiver");
+            helper.succeed();
+        } finally { clear(level, pos); level.setBlockAndUpdate(receiverPos, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(signalPos, Blocks.AIR.defaultBlockState()); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void unreadableLiveCoversPreservePaidRecordsAndRecoverWithoutCachedRefunds(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var owner = player(level, pos);
+        try {
+            for (int malformed = 0; malformed < 6; malformed++) {
+                var host = place(level, pos, LEAD, Direction.NORTH);
+                host.loadAdditional(legacyLeadCoverSave(host, level), level.registryAccess());
+                click(owner, pos, Direction.NORTH); owner.closeContainer();
+                host.mechanicalSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var supported = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(supported, level.registryAccess());
+                var live = supported.getCompound("gt6modern_machine").getCompound("covers").copy();
+                net.minecraft.nbt.Tag raw;
+                switch (malformed) {
+                    case 0 -> { var bad = live.copy(); bad.putInt("schema_version", Integer.MAX_VALUE); raw = bad; }
+                    case 1 -> { var bad = live.copy(); bad.getList("sides", 10).getCompound(0).putString("id", "gt6modern:unavailable_paid_cover"); raw = bad; }
+                    case 2 -> { var bad = live.copy(); bad.put("host_state", new net.minecraft.nbt.CompoundTag()); raw = bad; }
+                    case 3 -> { var bad = live.copy(); var sides = new net.minecraft.nbt.ListTag(); sides.add(net.minecraft.nbt.StringTag.valueOf("paid side")); bad.put("sides", sides); raw = bad; }
+                    case 4 -> { var bad = live.copy(); bad.putString("host_state", "future"); raw = bad; }
+                    default -> raw = net.minecraft.nbt.StringTag.valueOf("opaque live covers");
+                }
+                var broken = supported.copy(); broken.getCompound("gt6modern_machine").put("covers", raw.copy());
+                host.loadAdditional(broken, level.registryAccess());
+                require(host.hasUnrecoverableMechanicalSafeCovers(), "live cover failure did not guard removal");
+                for (var side : org.gt6modern.core.attachment.AttachmentSide.values())
+                    require(host.attachments().attachment(side).isEmpty() && !host.canInstallAttachment(side), "cached live covers remained spendable");
+                require(click(owner, pos, Direction.NORTH).consumesAction() && owner.containerMenu instanceof MechanicalSafeMenu,
+                    "live cover quarantine blocked valid owner inventory"); owner.closeContainer();
+                owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(org.gt6modern.neoforge.registration.Gt6Items.SHUTTER_COVER.get()));
+                click(owner, pos, Direction.SOUTH);
+                require(owner.getMainHandItem().getCount() == 1, "opaque live record accepted a new paid cover");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, wrench("crowbar", "steel")); click(owner, pos, Direction.SOUTH);
+                require(looseShutters(level, pos) == 0, "cached live cover was paid out");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, wrench("wrench", "steel"));
+                owner.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && ToolItemStateAdapter.read(owner.getMainHandItem()).orElseThrow().damage() == 0,
+                    "opaque live record allowed harvest or charged tool");
+                for (var mode : new net.minecraft.world.level.Explosion.BlockInteraction[] {
+                        net.minecraft.world.level.Explosion.BlockInteraction.DESTROY, net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    var center = Vec3.atCenterOf(pos);
+                    var explosion = new net.minecraft.world.level.Explosion(level, null, center.x, center.y, center.z, 1.0F, false, mode);
+                    var drops = new java.util.ArrayList<ItemStack>();
+                    host.getBlockState().onExplosionHit(level, pos, explosion, (stack, where) -> drops.add(stack.copy()));
+                    require(level.getBlockEntity(pos) == host && drops.isEmpty(), "explosion erased live record or duplicated shell");
+                }
+                var beforeEnergy = host.energyState();
+                MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(beforeEnergy.equals(host.energyState()) && host.lastEmittedUnits() == 0, "opaque live covers entered energy path");
+                require(looseShutters(level, pos) == 1, "independent supported pending cover did not refund once");
+                var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                require(raw.equals(saved.getCompound("gt6modern_machine").get("covers")), "opaque live record changed on save");
+                require(!saved.getCompound("gt6modern_machine").contains("mechanical_safe_displaced_covers"), "pending refund was not consumed");
+                host.loadAdditional(saved, level.registryAccess()); MachineBlockEntity.serverTick(level, pos, host.getBlockState(), host);
+                require(looseShutters(level, pos) == 1 && host.hasUnrecoverableMechanicalSafeCovers(), "reload replayed refund or lost live guard");
+                require(beforeEnergy.equals(host.energyState()) && host.lastEmittedUnits() == 0, "opaque live reload entered energy path");
+                saved.getCompound("gt6modern_machine").put("covers", live.copy());
+                host.loadAdditional(saved, level.registryAccess());
+                require(!host.hasUnrecoverableMechanicalSafeCovers(), "supported live reload did not release guard");
+                requireFiveLegalMigratedCovers(host, Direction.NORTH);
+                require(owner.getUUID().equals(host.mechanicalSafe().owner()) && host.mechanicalSafe().getItem(14).getCount() == 7,
+                    "live cover recovery changed owner/inventory");
+                owner.gameMode.destroyBlock(pos);
+                require(level.isEmptyBlock(pos) && looseShutters(level, pos) == 6, "recovery lost or duplicated paid covers");
+                require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(pos).inflate(3)).stream()
+                    .filter(e -> e.getItem().is(Items.DIAMOND)).mapToInt(e -> e.getItem().getCount()).sum() == 7,
+                    "recovery lost or duplicated inventory");
+                owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY); clear(level, pos);
+            }
+            helper.succeed();
+        } finally { close(owner); clear(level, pos); }
+    }
+
 }

@@ -55,6 +55,8 @@ public final class CatalogMechanicalSafeRuntime implements Container {
 
     public UUID owner() { return ownership.owner(); }
 
+    boolean hasUnreadableWorldState() { return unreadableWorldState != null; }
+
     /** Called only for actual server actions, including the first side/cover/mining interaction. */
     public boolean allowInteraction(Player player) {
         if (removed || unreadableWorldState != null || player == null || !validPlayer.test(player)) return false;

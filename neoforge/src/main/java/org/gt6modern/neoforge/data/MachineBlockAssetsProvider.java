@@ -606,6 +606,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * transformer_rotation 24778-24898 (MultiTileEntityTransformerRotation, 13 rows)
      * in batch 4 - both swap their whole colored base to an animated colored_active
      * layer while running, carried by the S4Family.baseActive field.
+     * The redstone sensors (21 rows, 31000-31023) each name their own
+     * machines/redstone/sensors/<name> colored/overlay set in batch 6.
+     * layer while running, carried by the S4Family.baseActive field;
+     * quantum_energizer_laser 10121-10125 (MultiTileEntityQuantumEnergizerLaser) in batch 5.
+     * crystal_laser / crystal_laser_large 10130-10149 (MultiTileEntityCrystalCharger, 20 rows)
+     * and zpm_electricity / zpm_quantum 11170-11171 (the ZPM dechargers) in batch 5.
      * The electric motor and steam turbine legacy running overlays pick one of
      * overlay_active_{lf,ls,rf,rs} by runtime rotation direction/speed; D145 has no
      * rotation channel, so the default slow-clockwise rs set is used.
@@ -637,6 +643,46 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry("flux_rotation", new S4Family("dynamos/flux_rotation", "colored", "overlay_active", true)),
         Map.entry("magnet_flux", new S4Family("magnets/magnet_flux", "colored", "overlay_active", true)),
         Map.entry("laser_flux", new S4Family("lasers/laser_flux", "colored", "overlay_active", true)),
+        // Redstone sensors: each class names its own machines/redstone/sensors/<name> set with
+        // colored/overlay front/back/side and no active layer, so the family carries "overlay"
+        // as its runtime layer. Directory names come from each class's own CustomIcon calls.
+        Map.entry("thermometer", new S4Family("redstone/sensors/thermometer", "colored", "overlay", true)),
+        Map.entry("luminometer", new S4Family("redstone/sensors/luminometer", "colored", "overlay", true)),
+        Map.entry("chronometer", new S4Family("redstone/sensors/chronometer", "colored", "overlay", true)),
+        Map.entry("gibblometer", new S4Family("redstone/sensors/gibblometer", "colored", "overlay", true)),
+        Map.entry("kilogibblometer", new S4Family("redstone/sensors/kilogibblometer", "colored", "overlay", true)),
+        Map.entry("itemometer", new S4Family("redstone/sensors/itemometer", "colored", "overlay", true)),
+        Map.entry("stackometer", new S4Family("redstone/sensors/stackometer", "colored", "overlay", true)),
+        Map.entry("fluidometer", new S4Family("redstone/sensors/fluidometer", "colored", "overlay", true)),
+        Map.entry("bucketometer", new S4Family("redstone/sensors/bucketometer", "colored", "overlay", true)),
+        Map.entry("kilobucketometer", new S4Family("redstone/sensors/kilobucketometer", "colored", "overlay", true)),
+        Map.entry("lightweightometer", new S4Family("redstone/sensors/lightweightometer", "colored", "overlay", true)),
+        Map.entry("mediumweightometer", new S4Family("redstone/sensors/mediumweightometer", "colored", "overlay", true)),
+        Map.entry("heavyweightometer", new S4Family("redstone/sensors/heavyweightometer", "colored", "overlay", true)),
+        Map.entry("superheavyweightometer", new S4Family("redstone/sensors/superheavyweightometer", "colored", "overlay", true)),
+        Map.entry("tpsmeter", new S4Family("redstone/sensors/tpsmeter", "colored", "overlay", true)),
+        Map.entry("playercounter", new S4Family("redstone/sensors/playercounter", "colored", "overlay", true)),
+        Map.entry("progressmeter", new S4Family("redstone/sensors/progressmeter", "colored", "overlay", true)),
+        Map.entry("geigercounter", new S4Family("redstone/sensors/geigercounter", "colored", "overlay", true)),
+        Map.entry("electrometer", new S4Family("redstone/sensors/electrometer", "colored", "overlay", true)),
+        Map.entry("tachometer", new S4Family("redstone/sensors/tachometer", "colored", "overlay", true)),
+        Map.entry("laserometer", new S4Family("redstone/sensors/laserometer", "colored", "overlay", true)),
+        // Crystal chargers (MultiTileEntityCrystalCharger / ...Large) and the ZPM dechargers.
+        // The chargers name only front/side (hasBack=false, so back reuses side); the ZPM
+        // dechargers name all three. Legacy overlay_blinking is not ported - D145 exposes
+        // exactly two presentation states.
+        Map.entry("crystal_laser",
+            new S4Family("energystorages/crystal_laser", "colored", "overlay_active", false)),
+        Map.entry("crystal_laser_large",
+            new S4Family("energystorages/crystal_laser_large", "colored", "overlay_active", false)),
+        Map.entry("zpm_electricity",
+            new S4Family("energystorages/zpm_electricity", "colored", "overlay_active", true)),
+        Map.entry("zpm_quantum",
+            new S4Family("energystorages/zpm_quantum", "colored", "overlay_active", true)),
+        // MultiTileEntityQuantumEnergizerLaser (10121-10125) declares the same colored/
+        // overlay/overlay_active front/back/side set, under machines/quantumenergizer/quantum_laser.
+        Map.entry("quantum_energizer_laser",
+            new S4Family("quantumenergizer/quantum_laser", "colored", "overlay_active", true)),
         Map.entry("kinetic_flux", new S4Family("engines/kinetic_flux", "colored", "overlay", true)),
         Map.entry("rotation_flux", new S4Family("motors/rotation_flux", "colored", "overlay_active_rs", true)),
         // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
@@ -1861,6 +1907,33 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(11034, "magnet_flux"), Map.entry(11035, "magnet_flux"),
         Map.entry(11101, "laser_flux"), Map.entry(11102, "laser_flux"), Map.entry(11103, "laser_flux"),
         Map.entry(11104, "laser_flux"), Map.entry(11105, "laser_flux"),
+        // Redstone sensors (MultiTileEntity*Sensor classes), each with its own directory.
+        Map.entry(31000, "thermometer"), Map.entry(31001, "gibblometer"), Map.entry(31002, "luminometer"),
+        Map.entry(31003, "chronometer"), Map.entry(31004, "itemometer"), Map.entry(31005, "stackometer"),
+        Map.entry(31006, "fluidometer"), Map.entry(31007, "bucketometer"), Map.entry(31010, "lightweightometer"),
+        Map.entry(31011, "mediumweightometer"), Map.entry(31012, "heavyweightometer"),
+        Map.entry(31013, "superheavyweightometer"), Map.entry(31015, "electrometer"),
+        Map.entry(31016, "tpsmeter"), Map.entry(31017, "playercounter"), Map.entry(31018, "progressmeter"),
+        Map.entry(31019, "tachometer"), Map.entry(31020, "geigercounter"), Map.entry(31021, "laserometer"),
+        Map.entry(31022, "kilobucketometer"), Map.entry(31023, "kilogibblometer"),
+        // Crystal chargers: tier 0 uses the composite ids and tiers 1-9 the plain ones.
+        Map.entry(101301015, "crystal_laser"), Map.entry(101401016, "crystal_laser_large"),
+        Map.entry(11170, "zpm_quantum"), Map.entry(11171, "zpm_electricity"),
+        // Tiers 1-9 of both charger sizes; tier 0 above uses the composite ids.
+        Map.entry(10131, "crystal_laser"), Map.entry(10132, "crystal_laser"),
+        Map.entry(10133, "crystal_laser"), Map.entry(10134, "crystal_laser"),
+        Map.entry(10135, "crystal_laser"), Map.entry(10136, "crystal_laser"),
+        Map.entry(10137, "crystal_laser"), Map.entry(10138, "crystal_laser"),
+        Map.entry(10139, "crystal_laser"),
+        Map.entry(10141, "crystal_laser_large"), Map.entry(10142, "crystal_laser_large"),
+        Map.entry(10143, "crystal_laser_large"), Map.entry(10144, "crystal_laser_large"),
+        Map.entry(10145, "crystal_laser_large"), Map.entry(10146, "crystal_laser_large"),
+        Map.entry(10147, "crystal_laser_large"), Map.entry(10148, "crystal_laser_large"),
+        Map.entry(10149, "crystal_laser_large"),
+        // Quantum energizer lasers (MultiTileEntityQuantumEnergizerLaser).
+        Map.entry(10121, "quantum_energizer_laser"), Map.entry(10122, "quantum_energizer_laser"),
+        Map.entry(10123, "quantum_energizer_laser"), Map.entry(10124, "quantum_energizer_laser"),
+        Map.entry(10125, "quantum_energizer_laser"),
         Map.entry(11111, "flux_rotation"), Map.entry(11112, "flux_rotation"), Map.entry(11113, "flux_rotation"),
         Map.entry(11114, "flux_rotation"), Map.entry(11115, "flux_rotation"),
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),

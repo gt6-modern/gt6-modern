@@ -73,13 +73,13 @@ public final class LegacyMachineCatalogGenerator {
         "NBT_ENERGY_ACCEPTED_SIDES\\s*,\\s*([^,)]+)"
     );
     private static final Pattern NBT_INPUT = Pattern.compile(
-        "NBT_INPUT\\s*,\\s*([0-9_]+)"
+        "\\bNBT_INPUT\\s*,\\s*([^,)]+)"
     );
     private static final Pattern NBT_OUTPUT = Pattern.compile(
-        "NBT_OUTPUT\\s*,\\s*([0-9_/A-Za-z]+)"
+        "\\bNBT_OUTPUT\\s*,\\s*([^,)]+)"
     );
     private static final Pattern NBT_CAPACITY = Pattern.compile(
-        "NBT_CAPACITY\\s*,\\s*([0-9_]+)"
+        "\\bNBT_CAPACITY\\s*,\\s*([^,)]+)"
     );
     private static final Pattern NBT_EFFICIENCY = Pattern.compile(
         "NBT_EFFICIENCY\\s*,\\s*([0-9_]+)"
@@ -145,7 +145,7 @@ public final class LegacyMachineCatalogGenerator {
      *
      * <p>Key = 1-based loop header line in the pinned Loader_MultiTileEntities; value
      * = legacy class that must appear in the loop body (drift guard). Each pinned
-     * loop keeps its representative (iteration 0) row byte-identical - the modern
+     * loop keeps its representative (iteration 0) identity stable - the modern
      * side already registers blocks, assets and translations under the historical
      * id-path tails and existing worlds reference them - and adds one evaluated row
      * per remaining iteration.</p>
@@ -197,19 +197,25 @@ public final class LegacyMachineCatalogGenerator {
         Path legacyRoot = root.resolve("legacy-reference");
         String loaderSource;
         String woodSource;
+        CatalogParameters parameters;
         try (LegacyGitBlobDigests blobDigests = LegacyGitBlobDigests.open(legacyRoot)) {
             loaderSource = new String(
                 blobDigests.content(legacyCommit, LEGACY_LOADER), StandardCharsets.UTF_8);
             woodSource = new String(
                 blobDigests.content(legacyCommit, LEGACY_WOOD_LOADER), StandardCharsets.UTF_8);
             verifyBottleCrateWoodDictionary(woodSource);
+            parameters = CatalogParameters.fromSources(
+                new String(blobDigests.content(legacyCommit, "src/main/java/gregapi/data/MT.java"),
+                    StandardCharsets.UTF_8),
+                new String(blobDigests.content(legacyCommit, "src/main/java/gregapi/data/CS.java"),
+                    StandardCharsets.UTF_8));
         }
         verifyPinnedMachineVocabulary(root, loaderSource);
         verifyPinnedVanillaBookshelves(loaderSource, woodSource);
 
         Map<String, String> materialIds = materialIds(materialCatalog);
         List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
-        List<MachineInfo> machines = machines(loaderLines, materialIds);
+        List<MachineInfo> machines = machines(loaderLines, materialIds, parameters);
         if (machines.size() != 1636) {
             throw new IllegalArgumentException("Expected 1636 machine variants, found " + machines.size());
         }
@@ -308,7 +314,8 @@ public final class LegacyMachineCatalogGenerator {
 
     private static List<MachineInfo> machines(
         List<String> lines,
-        Map<String, String> materialIds
+        Map<String, String> materialIds,
+        CatalogParameters parameters
     ) {
         List<MachineInfo> result = new ArrayList<>();
         Map<Integer, LoopExpansion> loopBodies = pinnedLoopBodies(lines);
@@ -377,6 +384,9 @@ public final class LegacyMachineCatalogGenerator {
                 if (isPinnedAxleId(legacyId)) {
                     legacyClass = "MultiTileEntityAxle";
                 }
+                // Keep representative identities/provenance, but resolve their actual first iteration.
+                String parameterLine = expansion == null ? effectiveLine
+                    : expansion.unroll(line, expansion.first() + unrollIndex);
                 String materialExpression = "";
                 String materialId = "";
                 if (effectiveLine.contains("NBT_MATERIAL")) {
@@ -384,12 +394,13 @@ public final class LegacyMachineCatalogGenerator {
                     if (mm.find()) {
                         String token = mm.group(1);
                         String symbol = token.startsWith("aMat") ? materialSymbol : token;
-                        materialId = resolveMaterial(materialIds, symbol);
+                        materialId = resolveMaterial(materialIds, parameters.materialSymbol(
+                            expansion == null ? symbol : expansion.unroll(symbol, expansion.first() + unrollIndex)));
                         materialExpression = symbol;
                     }
                 } else if (!materialSymbol.isEmpty()) {
                     materialExpression = materialSymbol;
-                    materialId = resolveMaterial(materialIds, materialSymbol);
+                    materialId = resolveMaterial(materialIds, parameters.materialSymbol(materialSymbol));
                 }
                 if (materialProduct) {
                     materialExpression = safeMaterials.get(unrollIndex).materialExpression();
@@ -413,9 +424,10 @@ public final class LegacyMachineCatalogGenerator {
                 String energyAccepted = matchGroup(effectiveLine, NBT_ENERGY_ACCEPTED, 1, "");
                 String energyEmitted = matchGroup(effectiveLine, NBT_ENERGY_EMITTED, 1, "");
                 String energyAcceptedSides = matchRaw(effectiveLine, NBT_ENERGY_ACCEPTED_SIDES, "").replaceAll("\\\s", "");
-                long input = matchLong(effectiveLine, NBT_INPUT, 0L);
-                String output = matchString(effectiveLine, NBT_OUTPUT, "");
-                long capacity = matchLong(effectiveLine, NBT_CAPACITY, 0L);
+                long input = parameters.energy(matchRaw(parameterLine, NBT_INPUT, ""));
+                String outputToken = matchRaw(parameterLine, NBT_OUTPUT, "");
+                String output = outputToken.isEmpty() ? "" : Long.toString(parameters.energy(outputToken));
+                long capacity = parameters.energy(matchRaw(parameterLine, NBT_CAPACITY, ""));
                 long efficiency = matchLong(effectiveLine, NBT_EFFICIENCY, 0L);
                 String invSideIn = matchRaw(effectiveLine, invSidePattern(0), "");
                 String invSideOut = matchRaw(effectiveLine, invSidePattern(1), "");
@@ -788,6 +800,82 @@ public final class LegacyMachineCatalogGenerator {
         return "MIGRATED";
     }
 
+    /** Only the tier arrays and arithmetic forms present in the pinned machine registrations. */
+    record CatalogParameters(Map<String, List<String>> materials, Map<String, List<Long>> voltages,
+                             long steamPerEu, long rfPerEu) {
+        static CatalogParameters fromSources(String materialsSource, String constantsSource) {
+            Map<String, List<String>> materials = new LinkedHashMap<>();
+            for (String name : List.of("Heat_T", "Kinetic_T", "Electric_T", "Flux_T")) {
+                materials.put(name, arrayValues(materialsSource, name));
+            }
+            Map<String, List<Long>> voltages = new LinkedHashMap<>();
+            for (String name : List.of("V", "VMAX", "VREC")) {
+                voltages.put(name, arrayValues(constantsSource, name).stream()
+                    .map(CatalogParameters::literal).toList());
+            }
+            return new CatalogParameters(Map.copyOf(materials), Map.copyOf(voltages),
+                constant(constantsSource, "STEAM_PER_EU"), constant(constantsSource, "RF_PER_EU"));
+        }
+
+        private static List<String> arrayValues(String source, String name) {
+            Matcher array = Pattern.compile("\\b" + name + "\\s*=\\s*\\{([^}]+)}").matcher(source);
+            if (!array.find()) throw new IllegalArgumentException("Missing pinned array " + name);
+            return java.util.Arrays.stream(array.group(1).split(",")).map(String::trim).toList();
+        }
+
+        private static long constant(String source, String name) {
+            Matcher value = Pattern.compile("\\b" + name + "\\s*=\\s*([0-9_]+)\\s*;").matcher(source);
+            if (!value.find()) throw new IllegalArgumentException("Missing pinned constant " + name);
+            return literal(value.group(1));
+        }
+
+        String materialSymbol(String expression) {
+            if (!expression.startsWith("MT.DATA.")) return expression;
+            Matcher tier = Pattern.compile("MT\\.DATA\\.(Heat_T|Kinetic_T|Electric_T|Flux_T)\\[(\\d+)]")
+                .matcher(expression);
+            if (!tier.matches()) throw new IllegalArgumentException("Unresolved material tier " + expression);
+            List<String> values = materials.get(tier.group(1));
+            int index = Integer.parseInt(tier.group(2));
+            if (index >= values.size()) throw new IllegalArgumentException("Material tier out of range " + expression);
+            String symbol = values.get(index);
+            return symbol.startsWith("ANY.") ? symbol : "MT." + symbol;
+        }
+
+        long energy(String expression) {
+            String token = expression.replaceAll("\\s+", "");
+            if (token.isEmpty()) return 0L; // The registration omits this field; do not invent a runtime default.
+            if (token.matches("[0-9_]+[Ll]?")) return literal(token);
+            Matcher voltage = Pattern.compile("(V|VMAX|VREC)\\[(\\d+)](?:([*/])([0-9_]+|RF_PER_EU))?")
+                .matcher(token);
+            if (voltage.matches()) {
+                List<Long> values = voltages.get(voltage.group(1));
+                int index = Integer.parseInt(voltage.group(2));
+                if (index >= values.size()) throw new IllegalArgumentException("Voltage tier out of range " + token);
+                long value = values.get(index);
+                if (voltage.group(3) == null) return value;
+                long factor = voltage.group(4).equals("RF_PER_EU") ? rfPerEu : literal(voltage.group(4));
+                return voltage.group(3).equals("*") ? Math.multiplyExact(value, factor) : value / factor;
+            }
+            Matcher steam = Pattern.compile("([0-9_]+)([*/])STEAM_PER_EU").matcher(token);
+            if (steam.matches()) {
+                long value = literal(steam.group(1));
+                return steam.group(2).equals("*") ? Math.multiplyExact(value, steamPerEu) : value / steamPerEu;
+            }
+            Matcher capacity = Pattern.compile("([0-9_]+)\\*VREC\\[(\\d+)]").matcher(token);
+            if (capacity.matches()) {
+                int index = Integer.parseInt(capacity.group(2));
+                List<Long> values = voltages.get("VREC");
+                if (index >= values.size()) throw new IllegalArgumentException("Voltage tier out of range " + token);
+                return Math.multiplyExact(literal(capacity.group(1)), values.get(index));
+            }
+            throw new IllegalArgumentException("Unsupported pinned machine energy value " + expression);
+        }
+
+        private static long literal(String token) {
+            return Long.parseLong(token.replace("_", "").replaceAll("[Ll]$", ""));
+        }
+    }
+
     private static Map<String, String> materialIds(JsonObject materialCatalog) {
         Map<String, String> result = new LinkedHashMap<>();
         for (JsonElement element : materialCatalog.getAsJsonArray("identities")) {
@@ -801,7 +889,7 @@ public final class LegacyMachineCatalogGenerator {
 
     private static String resolveMaterial(Map<String, String> materialIds, String expression) {
         if (expression == null || expression.isEmpty()) return "";
-        // Handle MT.DATA.X[i] and MT.X and ANY.X; resolve only the concrete base symbol.
+        // Tier arrays have already been resolved from pinned MT.DATA; keep the existing alias policy.
         String token = expression;
         if (token.startsWith("MT.")) token = token.substring(3);
         else if (token.startsWith("ANY.")) token = token.substring(4);
