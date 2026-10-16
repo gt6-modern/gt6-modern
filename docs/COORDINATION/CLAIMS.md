@@ -6483,3 +6483,8 @@ Registration is not execution permission for an occupied JVM lane. Preserve B00 
 ## B04 PR429 UI inventory gate repair — 2026-10-17 00:59 UTC+8
 
 同一 owner GPTdot，仅为 B00 固定主线验收依赖修复 PR #429 的实际 CI 阻断，B00 优先，不扩产品实现。精确窗口：`neoforge/build.gradle` 的 `verifyMachineUiExtractionGate` 将已存在的 `UsbSwitchScreen` 纳入严格八屏幕清单，并分别验证 `USB_SWITCH` / `HDD_SWITCH` 的既有绑定，保留全部旧检查；`docs/topics/UI_COMPONENT_AUDIT.md`、`docs/topics/ARCHITECTURE.md`、`docs/DECISIONS.md` 仅补 T113/D061 的实际 Mechanical Safe、USB/HDD screen 契约和 7→8 清单计数。不得修改生产 screen/menu、跳过或放宽门禁，不改其他审计结论。已验 885 源与旧证据保留，新 PR head 须独立复审和实际 CI，不冒称旧结果在新 head 重跑。
+
+
+## B00 issue396 existing JUnit evidence retention — 2026-10-17 01:16 UTC+8
+
+同一 owner GPTdot，在已登记 `.github/workflows/ci.yml` 窄窗口内，仅于既有 build 后以 always 条件保存 core、tools/migration、tools/localization、neoforge 四模块的原始 `build/test-results/test/TEST-*.xml` 到本仓库 GitHub Actions artifact，保留 7 天，用于核对实际 test case/skip，不改变测试逻辑、成功判定或既有手工 candidate gate，不新增 nightly/JSON 验收硬门。保持 contents:read，不上传源码、环境、凭据、完整运行日志或宽泛 build 目录。不以历史“62类”替代当前实际测试集合。
