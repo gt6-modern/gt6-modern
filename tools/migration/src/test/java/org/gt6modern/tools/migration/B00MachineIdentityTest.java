@@ -127,9 +127,10 @@ class B00MachineIdentityTest {
             rowCount++;
         }
         assertEquals(1_386, rowCount);
-        // Pinned 9ebc5ec9 TSV minus exactly12 wood identities,60 Mechanical Safes and the old keyed representative.
-        // This protects every field and the ordering of all unrelated shipped identities.
-        assertEquals("5fed0068bc15c3917e697e667d29aac247f44233088096417ed387fee854bcf2",
+        // Original Key Safe baseline: 5fed0068bc15c3917e697e667d29aac247f44233088096417ed387fee854bcf2.
+        // Re-pinned after source-verified #404 materialId and energy corrections.
+        // Retains all 1,386 complete rows, ordering and the same 132 exact storage exclusions.
+        assertEquals("470492dccbc0b61686c995dd5ddba6709978a95f3ff795338ea3fa4e3f3fd179",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }
