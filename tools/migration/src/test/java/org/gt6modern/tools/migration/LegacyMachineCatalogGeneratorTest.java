@@ -163,7 +163,7 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_400, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(1_459, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
@@ -380,4 +380,32 @@ class LegacyMachineCatalogGeneratorTest {
             assertEquals("0.5", row.get("hardness").getAsString());
         }
     }
+
+    @Test
+    void allSixtyMechanicalMaterialCallsBecomeIdentitiesWithoutExpandingKeyLockedSafes() throws IOException {
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        var catalog = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json")).getAsJsonObject();
+        Set<Integer> ids = new HashSet<>(); Set<String> materials = new HashSet<>();
+        int keyLocked = 0;
+        for (var element : catalog.getAsJsonArray("machineDefinitions")) {
+            var machine = element.getAsJsonObject();
+            if (machine.get("legacyClass").getAsString().equals("MultiTileEntitySafeKeyLocked")) keyLocked++;
+            if (!machine.get("legacyClass").getAsString().equals("MultiTileEntitySafeMechanical")) continue;
+            int id = machine.get("legacyId").getAsInt();
+            assertTrue(id >= 2000 && id <= 2059); assertTrue(ids.add(id));
+            assertTrue(materials.add(machine.get("materialId").getAsString()));
+            assertEquals("gt6modern:machine/storage_item/" + (id == 2000 ? "2000179" : id), machine.get("modernBlockId").getAsString());
+            assertEquals(134, machine.get("sourceLine").getAsInt());
+            assertTrue(Float.parseFloat(machine.get("hardness").getAsString()) > 0);
+            assertTrue(Float.parseFloat(machine.get("resistance").getAsString()) > 0);
+            if (id == 2000) {
+                assertEquals("gt6modern:lead", machine.get("materialId").getAsString());
+                assertEquals(8.0F, Float.parseFloat(machine.get("hardness").getAsString()));
+                assertEquals(8.0F, Float.parseFloat(machine.get("resistance").getAsString()));
+            }
+            if (id == 2026) assertEquals("gt6modern:tungsten", machine.get("materialId").getAsString());
+        }
+        assertEquals(60, ids.size()); assertEquals(60, materials.size()); assertEquals(1, keyLocked);
+    }
+
 }

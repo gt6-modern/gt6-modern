@@ -2818,6 +2818,21 @@ as `assets/gt6modern/textures/block/machine/bottle_crate/bottle_cap.png`,
 Six vanilla plank textures supply the corresponding wooden frame; actual fluid appearance
 uses the existing fluid atlas and tint. Source geometry is MultiTileEntityBottleCrate:158–209.
 
+
+## B04 Mechanical Safe family and fifteen-slot menu (2026-10-12)
+
+All seven paths below are byte-identical assets from `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`. The six block textures were already imported; their provenance and individual hashes were rechecked for this60-material use. The GUI15 image is a new import. Each image was visually inspected and contains no GregTech logo or derivative. The pinned repository's ordinary asset declaration is CC0-1.0; no CC-BY-NC logo asset is admitted. Material color is applied only to the colored base; the overlay remains untinted.
+
+| Modern path | Pinned legacy path | SHA-256 |
+| --- | --- | --- |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/colored/front.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/colored/front.png` | `d11c0ac9ace3cb73c353e6a5b1a81fde432b3741e6bb5e96f719814d81afb8a3` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/overlay/front.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/overlay/front.png` | `411353d97c020ee3e96f7c393b0c4290b3e9ff888594821c09daff886e6e2088` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/colored/back.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/colored/back.png` | `99fa529d58845f2d92c980c558058ed646a3753603e30f23914f7a9bed8f580b` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/overlay/back.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/overlay/back.png` | `9530007bcf67b1bcd7246c12f3cc93d6c4794547b15038bcb45abb7418ac231f` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/colored/side.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/colored/side.png` | `99fa529d58845f2d92c980c558058ed646a3753603e30f23914f7a9bed8f580b` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/overlay/side.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/overlay/side.png` | `9530007bcf67b1bcd7246c12f3cc93d6c4794547b15038bcb45abb7418ac231f` |
+| `neoforge/src/main/resources/assets/gt6modern/textures/gui/mechanical_safe.png` | `src/main/resources/assets/gregtech/textures/gui/chests/15.png` | `e98f0b39414a50ecab0a96bfd7f37ff0e5620e0129f0646427c07a1ca7e812f6` |
+
 ### S9 quantumenergizer quantum_laser (2026-10-13)
 
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityQuantumEnergizerLaser (the quantum energizer lasers 10121-10125) declares `machines/quantumenergizer/quantum_laser/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, the same S4 front/back/side shape with an active overlay layer that the electric laser uses. Unlike the converter-hosted lasers, these rows are hosted by the generic MachineBlock, so their idle/active blockstate variants do make the active model reachable.

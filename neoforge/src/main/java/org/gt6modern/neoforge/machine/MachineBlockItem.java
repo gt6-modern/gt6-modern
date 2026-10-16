@@ -31,7 +31,9 @@ public class MachineBlockItem extends BlockItem {
     private final MachineCatalogEntry entry;
 
     public MachineBlockItem(Block block, MachineCatalogEntry entry, Properties properties) {
-        super(block, org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
+        super(block, CatalogMechanicalSafeRuntime.handles(entry)
+            ? properties.stacksTo(CatalogMechanicalSafeRuntime.maxItemStack(entry))
+            : org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
             .filter(variant -> variant.maxItemStack() == 16).isPresent()
             || CatalogBottleCrateRuntime.handles(entry) && entry.legacyId() != 8700 ? properties.stacksTo(16) : properties);
         this.entry = Objects.requireNonNull(entry, "entry");

@@ -1,0 +1,57 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_gear_gt_small"
+      }
+    },
+    "O": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_plate_quintuple"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:iridium"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PGP",
+    "GOS",
+    "PGP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/2015"
+  },
+  "source": {
+    "legacyLines": "134",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L134#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

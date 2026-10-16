@@ -16,6 +16,7 @@ import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Set;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -47,7 +48,7 @@ class B00MachineIdentityTest {
         });
 
         int totalDefinitions = catalog.getAsJsonArray("machineDefinitions").size();
-        assertEquals(1400, totalDefinitions, "total machineDefinitions count");
+        assertEquals(1459, totalDefinitions, "total machineDefinitions count");
 
         int axleCount = 0;
         int metalAxleCount = 0;
@@ -97,19 +98,22 @@ class B00MachineIdentityTest {
     }
 
     @Test
-    void twoVanillaStorageExpansionsKeepEveryOtherShippedCatalogRowByteIdentical()
+    void twoWoodAndMechanicalSafeExpansionsKeepEveryOtherShippedCatalogRowByteIdentical()
             throws IOException, NoSuchAlgorithmException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         var generated = LegacyMachineCatalogGenerator.generate(root);
         String tsv = generated.files().get(
             "core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
-        Set<String> expandedStorageIds = Set.of("gt6modern:machine/storage_item/7000226",
+        Set<String> expandedStorageIds = new HashSet<>(Set.of("gt6modern:machine/storage_item/7000226",
             "gt6modern:machine/storage_item/7001", "gt6modern:machine/storage_item/7002",
             "gt6modern:machine/storage_item/7003", "gt6modern:machine/storage_item/7004",
             "gt6modern:machine/storage_item/7005",
             "gt6modern:machine/storage_item/8700229", "gt6modern:machine/storage_item/8701",
             "gt6modern:machine/storage_item/8702", "gt6modern:machine/storage_item/8703",
-            "gt6modern:machine/storage_item/8704", "gt6modern:machine/storage_item/8705");
+            "gt6modern:machine/storage_item/8704", "gt6modern:machine/storage_item/8705"));
+        expandedStorageIds.add("gt6modern:machine/storage_item/2000179");
+        for (int id = 2001; id <= 2059; id++) expandedStorageIds.add("gt6modern:machine/storage_item/" + id);
+        assertEquals(72, expandedStorageIds.size());
         StringBuilder unchanged = new StringBuilder("schemaVersion\t1\n");
         int rowCount = 0;
         for (String line : tsv.lines().skip(1).toList()) {
@@ -119,12 +123,12 @@ class B00MachineIdentityTest {
             unchanged.append(line).append('\n');
             rowCount++;
         }
-        assertEquals(1_388, rowCount);
-        // Original pre-expansion eaf9af81 pin: a082b1f1fb47eaa3154a54c07b918793caf3e6fa4bf94ff7b2eac14e41ba7639.
-        // Re-pinned to #404 catalog dbc8ed88 after source verification of exactly 395 materialId,
-        // 159 input, 114 output and 38 capacity corrections; no other fields/order changed.
-        // Still hashes every field and the ordering of all 1,388 rows outside the same 12 storage IDs.
-        assertEquals("acb4afc0bc87cb5116db7881215e512b17973e984aae14ca6e9aa77cb047066b",
+        assertEquals(1_387, rowCount);
+        // Original Mechanical Safe baseline: a3e9670e3b6ae98c6e9e91c9db92ac721b39fa79ce13c730f21334a9886ab5e3.
+        // Re-pinned after the source-verified #404 corrections: 395 materialId,
+        // 159 input, 114 output and 38 capacity values; every other field/order is unchanged.
+        // Retains all 1,387 complete rows and the same 72 precise storage exclusions.
+        assertEquals("02252316f4f4eed63ee01972b964f0913e0523fa9dfbd16f42792c5784bfd1c7",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }

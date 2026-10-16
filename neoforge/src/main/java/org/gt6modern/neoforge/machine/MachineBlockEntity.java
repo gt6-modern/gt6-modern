@@ -82,6 +82,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
+    private final CatalogMechanicalSafeRuntime mechanicalSafe;
+    private Tag mechanicalSafeUnreadableEnvelope;
+    private Tag mechanicalSafeUnreadableLiveCovers;
     private final CatalogBookshelfRuntime bookshelf;
     private final CatalogBottleCrateRuntime bottleCrate;
     /** Catalog Hopper world-host runtime, or null for every non-hopper machine. */
@@ -95,6 +98,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     // Historical Oak generic-shell covers are recoverable data, never public host policy/visuals.
     private SideAttachmentComponent bottleCrateLegacyCovers;
+    /** Displaced pre-runtime safe covers: persistent recovery only, never live cover policy. */
+    private SideAttachmentComponent mechanicalSafeLegacyCovers;
+    private Tag mechanicalSafeUnreadableLegacyCovers;
+    private SideAttachmentComponent mechanicalSafeQuarantinedCovers;
+    private Tag mechanicalSafeUnreadableQuarantinedCovers;
+    private boolean mechanicalSafeLegacyCoverOverflow;
     private final SideAttachmentComponent attachments =
         new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::attachmentChanged);
     /**
@@ -143,7 +152,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean itemCapable() {
-        return chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
+        return mechanicalSafe != null || chest != null || drawer != null || locker != null || bookshelf != null || bottleCrate != null || hopper != null || massStorage != null || basicProcessing != null || bedrockDrill != null
             || (survivalSteam != null && survivalSteam.box != null)
             || multiblockInventory != null || portal != null
             || (filter != null && filter.profile().inventory())
@@ -220,10 +229,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         this(
-            Gt6BlockEntities.familyType(entryOf((MachineBlock) state.getBlock()).family()),
+            Gt6BlockEntities.familyType(entryOf(state.getBlock()).family()),
             pos,
             state,
-            entryOf((MachineBlock) state.getBlock())
+            entryOf(state.getBlock())
         );
     }
 
@@ -236,8 +245,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         );
     }
 
-    private static MachineCatalogEntry entryOf(MachineBlock block) {
-        return entryOf(block.machineId());
+    private static MachineCatalogEntry entryOf(net.minecraft.world.level.block.Block block) {
+        if (block instanceof MechanicalSafeBlock safe) return safe.entry();
+        return entryOf(((MachineBlock) block).machineId());
     }
 
     private static MachineCatalogEntry entryOf(NamespacedId machineId) {
@@ -256,6 +266,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     ) {
         super((BlockEntityType<MachineBlockEntity>) type, pos, state);
         this.entry = entry;
+        this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
+            ? new CatalogMechanicalSafeRuntime(this::setChanged,
+                player -> mechanicalSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
         this.chest = CatalogChestRuntime.handles(entry)
             ? new CatalogChestRuntime(this::setChanged, this::chestStillValid) : null;
         this.chestItems = chest == null ? null : createChestItemHandler();
@@ -424,6 +437,21 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     /** B04: exposed extender/bridge runtime, or null for non-extender machines. */
     public FilterRuntime filter() { return filter; }
     public CatalogBookshelfRuntime bookshelf() { return bookshelf; }
+    public CatalogMechanicalSafeRuntime mechanicalSafe() { return mechanicalSafe; }
+
+    boolean hasUnreadableMechanicalSafeState() {
+        return mechanicalSafeUnreadableEnvelope != null
+            || mechanicalSafe != null && mechanicalSafe.hasUnreadableWorldState();
+    }
+
+    public net.minecraft.world.MenuProvider mechanicalSafeMenuProvider() {
+        if (mechanicalSafe == null) return null;
+        return new net.minecraft.world.SimpleMenuProvider(
+            (id, inventory, player) -> mechanicalSafe.stillValid(player)
+                ? new MechanicalSafeMenu(org.gt6modern.neoforge.registration.Gt6Menus.MECHANICAL_SAFE.get(),
+                    id, inventory, mechanicalSafe) : null,
+            getBlockState().getBlock().asItem().getName(getBlockState().getBlock().asItem().getDefaultInstance()));
+    }
 
     private boolean bookshelfCanInsert(Direction side, ItemStack stack) {
         return side == null || attachments.allowsItemInsert(toAttachmentSide(side), stack);
@@ -536,6 +564,55 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
     }
 
+    /** Unreadable paid-cover records must stay with the host until their codec is available. */
+    boolean hasUnrecoverableMechanicalSafeCovers() {
+        return mechanicalSafeUnreadableLiveCovers != null || mechanicalSafeUnreadableLegacyCovers != null
+            || mechanicalSafeUnreadableQuarantinedCovers != null || mechanicalSafeLegacyCoverOverflow;
+    }
+
+    /** Only fully decoded records can return items; clear each before exposing its drops. */
+    void dropMechanicalSafeLegacyCovers(Level level, BlockPos pos) {
+        if (level.isClientSide) return;
+        var pending = mechanicalSafeLegacyCovers;
+        var quarantined = mechanicalSafeQuarantinedCovers;
+        if (pending == null && quarantined == null) return;
+        mechanicalSafeLegacyCovers = null;
+        mechanicalSafeQuarantinedCovers = null;
+        setChanged();
+        if (pending != null) org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, pending);
+        if (quarantined != null) org.gt6modern.neoforge.attachment.SideAttachmentInteractions.dropCovers(level, pos, quarantined);
+    }
+
+    /** Decode off-host: even a late host_state failure must never commit a partial paid record. */
+    private SideAttachmentComponent stageMechanicalSafePendingCover(Tag payload) {
+        if (payload == null) return null;
+        var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+        try {
+            if (!(payload instanceof CompoundTag compound)) {
+                throw new IllegalArgumentException("Pending covers are not a compound");
+            }
+            validateMechanicalSafeCoverShape(compound);
+            staged.loadPersistent(compound);
+            return staged;
+        } catch (Exception exception) {
+            LOGGER.warn("Preserving unreadable paid Safe covers for {} at {}: {}. Harvest/explosion removal is "
+                + "blocked; restore the missing attachment registration or supported schema and reload to recover.",
+                entry.id(), getBlockPos(), exception.getMessage());
+            return null;
+        }
+    }
+
+    private void readMechanicalSafePendingCovers(CompoundTag machine) {
+        Tag pending = machine.get("mechanical_safe_displaced_covers");
+        mechanicalSafeLegacyCovers = stageMechanicalSafePendingCover(pending);
+        mechanicalSafeUnreadableLegacyCovers = pending != null && mechanicalSafeLegacyCovers == null ? pending.copy() : null;
+        Tag quarantined = machine.get("mechanical_safe_quarantined_covers");
+        mechanicalSafeQuarantinedCovers = stageMechanicalSafePendingCover(quarantined);
+        mechanicalSafeUnreadableQuarantinedCovers = quarantined != null && mechanicalSafeQuarantinedCovers == null
+            ? quarantined.copy() : null;
+        mechanicalSafeLegacyCoverOverflow = false;
+    }
+
     private void bottleCrateChanged() {
         setChanged();
         if (level != null && !level.isClientSide && !isRemoved() && !chunkUnloaded) {
@@ -628,6 +705,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
         if (bottleCrate != null || StorageInserterInteractions.handles(entry)) return false;
+        if (mechanicalSafe != null) return mechanicalSafeUnreadableLiveCovers == null && side != toAttachmentSide(facing());
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
@@ -1551,6 +1629,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
+        // Cached refunds must not be consumed while the complete saved envelope is opaque.
+        if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
+        blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
         blockEntity.tickServer(level);
         blockEntity.syncVisualState(level);
     }
@@ -1661,6 +1742,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             });
             refreshMachineControl();
         }
+        // A Safe is a cover-ticking inventory, never a generic energy producer.
+        if (mechanicalSafe != null) return;
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).
@@ -1840,6 +1923,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private Direction facing() {
+        if (mechanicalSafe != null && getBlockState().hasProperty(MechanicalSafeBlock.FACING)) {
+            return getBlockState().getValue(MechanicalSafeBlock.FACING);
+        }
         if (hopper != null && getBlockState().hasProperty(CatalogHopperBlock.FACING)) {
             return getBlockState().getValue(CatalogHopperBlock.FACING);
         }
@@ -2077,11 +2163,23 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** P12-E02 S2: writes the complete cover payload for every machine family. */
     private void writeCovers(CompoundTag machine) {
+        if (mechanicalSafeUnreadableLegacyCovers != null) {
+            machine.put("mechanical_safe_displaced_covers", mechanicalSafeUnreadableLegacyCovers.copy());
+        } else if (mechanicalSafeLegacyCovers != null) {
+            machine.put("mechanical_safe_displaced_covers", mechanicalSafeLegacyCovers.savePersistent());
+        }
+        if (mechanicalSafeUnreadableQuarantinedCovers != null) {
+            machine.put("mechanical_safe_quarantined_covers", mechanicalSafeUnreadableQuarantinedCovers.copy());
+        } else if (mechanicalSafeQuarantinedCovers != null) {
+            machine.put("mechanical_safe_quarantined_covers", mechanicalSafeQuarantinedCovers.savePersistent());
+        }
         if (bottleCrateLegacyCovers != null) {
             machine.put("covers", bottleCrateLegacyCovers.savePersistent());
             return;
         }
-        if (hasCovers()) {
+        if (mechanicalSafeUnreadableLiveCovers != null) {
+            machine.put("covers", mechanicalSafeUnreadableLiveCovers.copy());
+        } else if (hasCovers()) {
             machine.put("covers", attachments.savePersistent());
         }
     }
@@ -2092,18 +2190,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * this only after the machine's own identity/schema validation, so a malformed or foreign save
      * never mutates the live cover state.
      */
-    private void readCovers(CompoundTag machine) {
+    private boolean readCovers(CompoundTag machine) {
         if (machine.contains("covers", Tag.TAG_COMPOUND)) {
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
             try {
+                if (mechanicalSafe != null) validateMechanicalSafeCoverShape(machine.getCompound("covers"));
                 staged.loadPersistent(machine.getCompound("covers"));
             } catch (Exception exception) {
                 LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
                     entry.id(), exception.getMessage());
-                return;
+                return false;
             }
             commitStagedCovers(staged);
+            return true;
         } else if (machine.contains("covers", Tag.TAG_LIST)) {
             // Legacy payload carries identity only: restore the default attachment per face so
             // the machine still loads, and say that its configuration could not be recovered.
@@ -2111,7 +2211,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (!coverList.isEmpty() && coverList.getElementType() != Tag.TAG_COMPOUND) {
                 LOGGER.warn("Skipping legacy cover list with non-compound entries for {}",
                     entry.id());
-                return;
+                return false;
             }
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
@@ -2135,13 +2235,41 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             } catch (Exception exception) {
                 LOGGER.warn("Skipping legacy cover attachments for {}: {}",
                     entry.id(), exception.getMessage());
-                return;
+                return false;
             }
             commitStagedCovers(staged);
             if (!coverList.isEmpty()) {
                 LOGGER.warn("Upgraded legacy side+id cover payload for {}; the old format did "
                     + "not persist cover configuration", entry.id());
             }
+            return true;
+        }
+        return !machine.contains("covers");
+    }
+
+    /** Reject shapes that the shared legacy codec otherwise normalizes to empty/default state. */
+    private static void validateMechanicalSafeCoverShape(CompoundTag covers) {
+        if (covers.get("sides") instanceof net.minecraft.nbt.ListTag sides
+                && !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND) {
+            throw new IllegalArgumentException("Safe cover sides are not compounds");
+        }
+        if (covers.contains("host_state") && !covers.contains("host_state", Tag.TAG_COMPOUND)) {
+            throw new IllegalArgumentException("Safe cover host state is not a compound");
+        }
+    }
+
+    /** The saved live record is authoritative, even when this version cannot interpret it. */
+    private void readMechanicalSafeCovers(CompoundTag machine) {
+        boolean readable = readCovers(machine);
+        mechanicalSafeUnreadableLiveCovers = readable ? null : machine.get("covers").copy();
+        if (!readable) LOGGER.warn("Preserving unreadable live Safe covers for {} at {}; new covers and removal "
+            + "are blocked until the attachment registration or supported payload is restored and reloaded.", entry.id(), getBlockPos());
+        if (!readable || !machine.contains("covers")) {
+            // Never expose cached covers for refund or accept new paid covers underneath an
+            // opaque record. A supported snapshot with no covers also replaces the old set.
+            var empty = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+            attachments.loadPersistent(empty.savePersistent());
+            attachmentChanged();
         }
     }
 
@@ -2159,6 +2287,41 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             setChanged();
             return;
         }
+        if (mechanicalSafe != null) {
+            // Generic Lead shells accepted a paid cover on every face. Keep the current
+            // front out of live policy/visuals immediately, even before the first tick.
+            AttachmentSide front = toAttachmentSide(facing());
+            staged.attachment(front).ifPresent(displaced -> {
+                // A previously unreadable pending record and a newly displaced paid cover
+                // have independent slots. Never overwrite either with the other.
+                if (mechanicalSafeUnreadableLegacyCovers != null
+                        && mechanicalSafeUnreadableQuarantinedCovers == null && mechanicalSafeQuarantinedCovers == null) {
+                    mechanicalSafeUnreadableQuarantinedCovers = mechanicalSafeUnreadableLegacyCovers;
+                    mechanicalSafeUnreadableLegacyCovers = null;
+                }
+                if (mechanicalSafeUnreadableLegacyCovers == null
+                        && (mechanicalSafeLegacyCovers == null || mechanicalSafeLegacyCovers.attachment(front).isEmpty())) {
+                    if (mechanicalSafeLegacyCovers == null) {
+                        mechanicalSafeLegacyCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                    }
+                    mechanicalSafeLegacyCovers.install(front, displaced);
+                    staged.remove(front);
+                } else if (mechanicalSafeUnreadableQuarantinedCovers == null
+                        && (mechanicalSafeQuarantinedCovers == null || mechanicalSafeQuarantinedCovers.attachment(front).isEmpty())) {
+                    if (mechanicalSafeQuarantinedCovers == null) {
+                        mechanicalSafeQuarantinedCovers = new SideAttachmentComponent(Gt6Attachments.REGISTRY, this::setChanged);
+                    }
+                    mechanicalSafeQuarantinedCovers.install(front, displaced);
+                    staged.remove(front);
+                } else {
+                    // Not produced by supported saves: two occupied slots plus another live
+                    // front. Keep that live cover too; do not claim this external damage healed.
+                    mechanicalSafeLegacyCoverOverflow = true;
+                    LOGGER.warn("Safe {} at {} has two occupied paid-cover records and an extra live front; "
+                        + "preserving all three and blocking removal. Restore the records and reload.", entry.id(), getBlockPos());
+                }
+            });
+        }
         attachments.loadPersistent(staged.savePersistent());
         attachmentChanged();
     }
@@ -2166,12 +2329,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (mechanicalSafeUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, mechanicalSafeUnreadableEnvelope.copy());
+            return;
+        }
         CompoundTag machine = new CompoundTag();
         machine.putInt(SCHEMA, PERSISTENCE_SCHEMA_VERSION);
         machine.putString(MACHINE_ID, entry.id().toString());
         // P12-E02 S2: covers are written before every family-specific early return, so the
         // survival-steam shells (whose payload returns just below) keep their cover state.
         writeCovers(machine);
+        if (mechanicalSafe != null) machine.put("mechanical_safe", mechanicalSafe.saveWorldState(registries));
         if (bookshelf != null) machine.put("catalog_bookshelf", bookshelf.save(registries));
         if (enderGarbageBin != null) {
             machine.put("ender_garbage_bin", enderGarbageBin.save(registries));
@@ -2266,6 +2434,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
+        // Missing roots retain the partial-update no-op contract. A present unreadable
+        // Safe envelope must survive ordinary saves without interpreting future inner data.
+        Tag rawMachine = tag.get(MACHINE_DATA);
+        if (mechanicalSafe != null && rawMachine != null
+                && (!(rawMachine instanceof CompoundTag candidate)
+                    || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !candidate.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !candidate.contains(SCHEMA, Tag.TAG_INT)
+                    || candidate.getInt(SCHEMA) != 1 && candidate.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)) {
+            mechanicalSafeUnreadableEnvelope = rawMachine.copy();
+            LOGGER.warn("Preserving unreadable Mechanical Safe envelope for {} at {}; access and removal blocked.",
+                entry.id(), getBlockPos());
+            return;
+        }
         if (!tag.contains(MACHINE_DATA, Tag.TAG_COMPOUND)) return;
         CompoundTag machine = tag.getCompound(MACHINE_DATA);
         if (survivalSteam != null) {
@@ -2304,6 +2486,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 "Skipping machine {} save data: missing or foreign machine_id",
                 entry.id()
             );
+            return;
+        }
+        if (mechanicalSafe != null) {
+            // Pre-runtime template saves have no safe payload and remain empty/unclaimed.
+            // A present malformed payload is retained, with interaction denied, rather than unlocked.
+            mechanicalSafe.restoreWorldState(machine.get("mechanical_safe"), registries);
+            // A supported envelope releases only the outer guard; malformed inner data stays opaque.
+            mechanicalSafeUnreadableEnvelope = null;
+            // Saving/unloading before the refund tick must retain recovery. Successful
+            // post-refund snapshots omit this field, so reload cannot issue it again.
+            readMechanicalSafePendingCovers(machine);
+            readMechanicalSafeCovers(machine);
             return;
         }
         if (bookshelf != null) {

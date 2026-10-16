@@ -995,3 +995,25 @@ Pinned source: GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1.
 - **DROP_PENDING:** Metal8600189, other source plank indices, third-party BoP/HBM display exceptions and upstream complete B02 bolt/glue/tool manufacturing. No unavailable cross-mod container is fabricated.
 
 The three directly imported CC0 sprites are recorded in [ASSET_PROVENANCE](topics/ASSET_PROVENANCE.md); the [stage report](reports/B04-VANILLA-BOTTLE-CRATES-2026-10-12.md) distinguishes code, static review and executed gates.
+
+
+## B04 Mechanical Safe family (2026-10-12 candidate)
+
+| Pinned source | Classification | Modern owner |
+| --- | --- | --- |
+| Loader_MultiTileEntities L134,L186–245 | TRANSLATE_MODEL | LegacyMachineCatalogGenerator expands60 material identities; MechanicalSafeCraftingRecipeProvider preserves PGP/GOS/PGP and ANY.W components |
+| MultiTileEntitySafeMechanical owner UUID, first interaction, onPlaced | KEEP_LOGIC / REWRITE_PLATFORM | MechanicalSafeState and CatalogMechanicalSafeRuntime; world state only |
+| MultiTileEntitySafe GUI/front/slots/no automation | REWRITE_PLATFORM | MechanicalSafeBlock, MechanicalSafeMenu, MechanicalSafeScreen; internal15-slot container |
+| TileEntityBase09FacingSingle placement and UT wrench targeting | TRANSLATE_MODEL | Dedicated six-facing safe block, existing SensorPanelInteractions.wrenchTarget |
+| Safe.onExploded→MultiTileEntityBlock.breakBlock→TileEntityBase05Inventories.breakBlock | REWRITE_PLATFORM | Safe block onRemove scatters every remaining slot once; no random trash |
+| GT_Tool_Wrench/MonkeyWrench and electric variants; MultiItemTool; GT_API_Proxy harvest collection | TRANSLATE_MODEL | Existing tool state plus safe-specific MechanicalSafeHarvest and inventory-first shell drops; B02 material mining-speed profile remains open |
+| ContainerCommon15-slot geometry and textures/gui/chests/15.png | REWRITE_PLATFORM | Registered menu/screen and verified non-logo CC0 asset |
+| TileEntityBase06Covers.onTickFirst/checkCoverValidity + MultiTileEntitySafe.allowCovers; shipped modern2000179 generic cover envelope | REWRITE_PLATFORM | PR408 repair: stage only the invalid front as inactive versioned recovery; first-tick/removal return, pre-refund persistence and post-refund exact-once reload; preserve legal covers |
+
+Pinned commit3703e40308c8c030763fd6297dea8b210d2a77b1. KeyLocked Safe and B09 DungeonSafe are unchanged. See stage report for validation status.
+
+
+PR408 unreadable recovery follow-up: the versioned modern cover payload is staged and caught before committing. Opaque paid records retain their exact NBT Tag and block native harvest/explosion deletion until their schema/registration can be restored; owner inventory access stays available. One independent quarantine slot preserves an opaque original alongside a newly displaced valid front. This is a modern persistence boundary, not a new legacy behavior or raw 1.7 NBT compatibility promise. The two-opaque-plus-live-front external saturation boundary preserves all three records and may still obstruct the front menu; see the decision and stage report.
+
+
+PR408 live-cover/tick correction (2026-10-15): pinned `gregapi/tileentity/base/TileEntityBase06Covers.onTickFirst`, `onTick`, `checkCoverValidity` and `gregapi/tileentity/inventories/MultiTileEntitySafe.allowCovers` remain REWRITE_PLATFORM. Mechanical Safe preserves its cover refresh/refund lifecycle without invoking generic energy generation. Unreadable modern live `covers` tags are preserved independently of recovery slots; Safe-only shape checks avoid lossy default decoding. No raw legacy NBT compatibility or broader storage-family completion is claimed.
