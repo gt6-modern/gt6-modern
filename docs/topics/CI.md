@@ -10,12 +10,14 @@ SHA256 instead of Gradle's automatic wrapper validation.
 - GitHub-hosted Ubuntu 24.04 runner.
 - Eclipse Temurin Java 21.
 - Checked-in Gradle wrapper.
-- The read-only `legacy-reference` submodule is intentionally not checked out
-  (`submodules: false`). CI checks tracked artifacts and modern code without
-  re-deriving them from legacy sources (D129). Source-dependent tasks and tests
-  explicitly skip when the source tree is absent; tracked-data-only tests still
-  execute. A present but invalid legacy source tree must not be hidden by these
-  availability guards.
+- Git is required. CI reports its version and verifies checkout attributes
+  before Java/Gradle setup.
+- The initial checkout uses `submodules: false`; a separate step verifies the
+  `legacy-reference` gitlink and checks out the read-only source at
+  `3703e40308c8c030763fd6297dea8b210d2a77b1` with LF line endings. It never runs
+  legacy builds or scripts. Local source-dependent tasks and tests may skip
+  when the source tree is absent (D129); a present but invalid source tree must
+  not be hidden by availability guards. CI requires the pinned source.
 - Read-only repository token permissions.
 - Gradle's basic GitHub Actions cache provider; the checked-in wrapper JAR is
   verified by a SHA256 pin step instead of automatic wrapper validation.
@@ -44,8 +46,22 @@ under `tools/migration` and `tools/localization`.
 Local acceptance also runs with the complete pinned legacy checkout
 (`3703e40308c8c030763fd6297dea8b210d2a77b1`), so source-dependent checks execute
 instead of skipping. Report both the module denominator and the legacy-source
-availability with any test count; a no-submodule CI run cannot support a claim
-that all legacy-derived checks executed.
+availability with any test count; only a run with the complete verified pinned
+source can support a claim that all legacy-derived checks executed.
+
+## Asset checkout and digest contract
+
+`.gitattributes` pins `.mcmeta` text to LF and marks PNG, OGG, WAV, DDS and JAR
+files as binary. `bash qa/test-repository-attributes.sh` checks the attributes
+and exercises add/checkout in isolated temporary repositories under
+`core.autocrlf=false`, `true` and `input`, without rewriting repository assets.
+Do not use repository-wide renormalization to apply this change.
+
+Working-tree digests describe the actual checkout or generated output being
+checked. They do not establish legacy provenance: committed legacy ledger
+fingerprints must use pinned Git blob bytes, as documented by
+`LegacyGitBlobDigests` (D165), independent of checkout line endings. The shared
+digest-helper consolidation in #279 is separate from this checkout contract.
 
 Record a GitHub-hosted green result only for an actual successful workflow
 run on its exact commit. Local builder results and a manually dispatchable
