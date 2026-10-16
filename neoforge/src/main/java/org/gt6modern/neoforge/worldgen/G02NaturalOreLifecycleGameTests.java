@@ -29,8 +29,6 @@ import org.gt6modern.neoforge.registration.Gt6Blocks;
 public final class G02NaturalOreLifecycleGameTests {
     private record Marker(BlockPos pos, MaterialId material, StoneLayerIndicatorRockBlockEntity original) {}
 
-    @GameTest(template = "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace",
-        timeoutTicks = 2400, manualOnly = true)
     public void naturalMaterialMarkersSurviveRealChunkUnloadAndYieldExactlyOnce(GameTestHelper helper) {
         var level = helper.getLevel();
         if (level.getChunkSource().getGenerator() instanceof FlatLevelSource) {
@@ -175,5 +173,16 @@ public final class G02NaturalOreLifecycleGameTests {
                 result.putIfAbsent(new BlockPos(plan.x(), plan.y(), plan.z()), material));
         }
         return result;
+    }
+
+    /** Required execution-profile cases; original bodies and identities stay unchanged. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> requiredProfileTests() {
+        if (!org.gt6modern.neoforge.gametest.RequiredGameTestProfiles.enabled("ordinary")) return java.util.List.of();
+        return java.util.List.of(
+            new net.minecraft.gametest.framework.TestFunction("defaultBatch",
+                "naturalmaterialmarkerssurviverealchunkunloadandyieldexactlyonce", "gt6modern:" + "transportconnectiongametests.itempipeconnectstoexistingneighbouronplace",
+                net.minecraft.world.level.block.Rotation.NONE, 2400, 0L, true, true, 1, 1, false,
+                new G02NaturalOreLifecycleGameTests()::naturalMaterialMarkersSurviveRealChunkUnloadAndYieldExactlyOnce));
     }
 }

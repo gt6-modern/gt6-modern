@@ -51,7 +51,13 @@ final class ChestInteractions {
             ToolItemStateAdapter.write(held, paid.get());
         } else if (action.equals("crowbar")) {
             var paid = ToolItemStateAdapter.prepareUse(held, action, 10000, level.random);
-            if (paid.isEmpty()) return ItemInteractionResult.FAIL;
+            boolean conveyor = host.chestLegacyCoverId(AttachmentDirections.attachmentSide(hit.getDirection()))
+                .flatMap(org.gt6modern.core.attachment.ConveyorCoverProfile::find).isPresent();
+            boolean pump = host.chestLegacyCoverId(AttachmentDirections.attachmentSide(hit.getDirection()))
+                .flatMap(org.gt6modern.core.attachment.PumpCoverProfile::find).isPresent();
+            boolean robotArm = host.chestLegacyCoverId(AttachmentDirections.attachmentSide(hit.getDirection()))
+                .flatMap(org.gt6modern.core.attachment.RobotArmCoverProfile::find).isPresent();
+            if (paid.isEmpty() || (conveyor || pump || robotArm) && paid.get().damage() > paid.get().maximumDurability()) return ItemInteractionResult.FAIL;
             var cover = host.removeChestLegacyCover(AttachmentDirections.attachmentSide(hit.getDirection()));
             if (cover.isEmpty()) return ItemInteractionResult.FAIL;
             ToolItemStateAdapter.write(held, paid.get());

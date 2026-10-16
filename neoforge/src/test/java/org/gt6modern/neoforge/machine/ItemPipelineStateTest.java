@@ -114,4 +114,22 @@ class ItemPipelineStateTest {
     private static CompoundTag legacyRoot(CompoundTag data) { CompoundTag root = new CompoundTag(); root.put("gt6modern_machine", data); return root; }
     private static CompoundTag legacy(int schema) { CompoundTag data = new CompoundTag(); data.putInt("schema_version", schema); data.putString("machine_id", ItemPipelineState.MACHINE_ID); return data; }
     private static CompoundTag side(String side, String id) { CompoundTag data = new CompoundTag(); data.putString("side", side); data.putString("id", id); return data; }
+
+    @Test void craftingOldRecordRetainsOtherCoverStopAndTargetAcrossTwoFreshStates() {
+        var original = covers(); var crafting = new org.gt6modern.core.attachment.SideAttachment(org.gt6modern.core.attachment.CraftingCoverState.ID,
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")),
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("signal", "+0013", "mode", "+0015", "slot", "-032768")));
+        original.install(AttachmentSide.NORTH, crafting);
+        original.install(AttachmentSide.UP, Gt6Attachments.ITEM_FILTER.defaultAttachment());
+        var target = new BlockPos(29, 3, -7);
+        var saved = ItemPipelineState.saveWorld(true, target, BlockPos.ZERO, original);
+        for (int generation = 0; generation < 2; generation++) {
+            var state = ItemPipelineState.readWorld(root(saved), BlockPos.ZERO).orElseThrow();
+            var fresh = covers(); fresh.loadPersistent(state.covers());
+            assertEquals(original.savePersistent(), fresh.savePersistent());
+            assertEquals(target, state.targetHint()); assertTrue(state.stopped());
+            saved = ItemPipelineState.saveWorld(state.stopped(), state.targetHint(), BlockPos.ZERO, fresh);
+        }
+    }
+
 }

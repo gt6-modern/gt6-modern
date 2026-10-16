@@ -114,4 +114,32 @@ class CatalogTransportBlockEntityTest {
             restored.loadAdditional(saved, REGISTRIES)
         );
     }
+
+    @Test void craftingOldRecordSurvivesFreshCatalogItemAndFluidOwnersWithContents() {
+        for (TransportKind kind : new TransportKind[]{TransportKind.ITEM_PIPE, TransportKind.FLUID_PIPE}) {
+            var block = Gt6Blocks.catalogTransportBlocks().values().stream()
+                .map(s -> (CatalogTransportBlock) s.get()).filter(b -> b.definition().id().toString().equals(
+                    kind == TransportKind.ITEM_PIPE ? "gt6modern:transport/item_pipe/25003" : "gt6modern:transport/fluid_pipe/26604"))
+                .findFirst().orElseThrow();
+            var original = new CatalogTransportBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+            if (kind == TransportKind.ITEM_PIPE) assertTrue(original.itemHandler(null).insertItem(0,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_INGOT, 7), false).isEmpty());
+            else assertEquals(100, original.fluidHandler(null).fill(new net.neoforged.neoforge.fluids.FluidStack(
+                net.minecraft.world.level.material.Fluids.WATER, 100), net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE));
+            original.attachments().install(AttachmentSide.NORTH, new org.gt6modern.core.attachment.SideAttachment(org.gt6modern.core.attachment.CraftingCoverState.ID,
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")),
+            new org.gt6modern.core.attachment.AttachmentFields(java.util.Map.of("signal", "+0013", "mode", "+0015", "slot", "-032768"))));
+            original.attachments().install(AttachmentSide.UP, Gt6Attachments.ITEM_FILTER.defaultAttachment());
+            var expected = original.attachments().savePersistent();
+            var saved = new CompoundTag(); original.saveAdditional(saved, REGISTRIES);
+            for (int generation = 0; generation < 2; generation++) {
+                var fresh = new CatalogTransportBlockEntity(BlockPos.ZERO, block.defaultBlockState());
+                fresh.loadAdditional(saved, REGISTRIES); assertEquals(expected, fresh.attachments().savePersistent());
+                if (kind == TransportKind.ITEM_PIPE) assertEquals(7, fresh.itemHandler(null).getStackInSlot(0).getCount());
+                else assertEquals(100, fresh.fluidHandler(null).getFluidInTank(0).getAmount());
+                var next = new CompoundTag(); fresh.saveAdditional(next, REGISTRIES); saved = next;
+            }
+        }
+    }
+
 }

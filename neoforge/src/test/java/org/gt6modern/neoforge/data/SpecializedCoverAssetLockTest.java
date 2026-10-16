@@ -24,7 +24,7 @@ import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 
-/** Locks the 106 exact CC0 copies used by the five specialized covers and selector covers. */
+/** Locks the 129 exact CC0 PNG copies used by specialized, selector and Conveyor covers. */
 class SpecializedCoverAssetLockTest {
 
     @BeforeAll
@@ -58,8 +58,19 @@ class SpecializedCoverAssetLockTest {
         asset("textures/block/legacy/cover/buttonselector/underlay_bits.png", "textures/blocks/machines/covers/buttonselector/underlay_bits.png", "18a8a7838589a7b8acc59198dfe2177912d9992a62d7aac2cd4946d85be17302"),
         asset("textures/block/legacy/cover/buttonselector/underlay_keypad_1_to_9.png", "textures/blocks/machines/covers/buttonselector/underlay_keypad_1_to_9.png", "4ab57491deca29becde0691ccf77dddee8db992daabb057d4dfcb239d4b17959"),
         asset("textures/block/legacy/cover/buttonselector/underlay_keypad_9_to_1.png", "textures/blocks/machines/covers/buttonselector/underlay_keypad_9_to_1.png", "df06a3032ab2465534baaa75c758bec7d2da0241299c4b180ec75c92dd39e77f"),
+        asset("textures/block/legacy/cover/conveyor/in.png", "textures/blocks/machines/covers/conveyor/in.png", "1a98c8952bc685f3a7c4b93bb3b26ad8440b340063d77cd658c072dfe3dfdc8a"),
+        asset("textures/block/legacy/cover/conveyor/out.png", "textures/blocks/machines/covers/conveyor/out.png", "c7da006b0724127581662e5a853654ef69f92bd909582e74d94d4cb6a0fc11d7"),
         asset("textures/block/legacy/cover/coverswitch/base.png", "textures/blocks/machines/covers/coverswitch/base.png", "29775ad9a45b231e3725fe4336a2f00b35b6ecf1568cf9f66b15b6d646a58db7"),
         asset("textures/block/legacy/cover/coverswitch/circuit.png", "textures/blocks/machines/covers/coverswitch/circuit.png", "c7a5e3ba9a69ee6c43146d098dec8d582be88aff2bc9d6222775bfc050e46bf6"),
+        asset("textures/block/legacy/cover/crafting/0.png", "textures/blocks/machines/covers/crafting/0.png", "d403c86476790756560098c83ab374be268510434f88669f66b31e7cde22a59a"),
+        asset("textures/block/legacy/cover/crafting/1.png", "textures/blocks/machines/covers/crafting/1.png", "de6041061387bca2ce6ed8311b9d85991eb2ac26fa15680741c630896cb93f0e"),
+        asset("textures/block/legacy/cover/crafting/2.png", "textures/blocks/machines/covers/crafting/2.png", "68afeb0d8480a3ddb6d87c736aa3b318467ee0d948b05d1c90cb4018cd75ae71"),
+        asset("textures/block/legacy/cover/crafting/3.png", "textures/blocks/machines/covers/crafting/3.png", "2d922a270ed96eb7abc49eab430d97f17d6759dc70d9feddb80a8a59682b7930"),
+        asset("textures/block/legacy/cover/crafting/4.png", "textures/blocks/machines/covers/crafting/4.png", "60830229d1ef87c741441208aee6ed170c6f83a7b1157ebf0eca02000dc02610"),
+        asset("textures/block/legacy/cover/crafting/5.png", "textures/blocks/machines/covers/crafting/5.png", "aefb4d2a826f3014ed730b29c52c8232e9f275edb2d69aa43234cc14f16ef5dd"),
+        asset("textures/block/legacy/cover/drain/back.png", "textures/blocks/machines/covers/drain/back.png", "3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9"),
+        asset("textures/block/legacy/cover/drain/front.png", "textures/blocks/machines/covers/drain/front.png", "ea558072582225073d8199f12fa0e4a0b62c9da87f50108207431689b3667393"),
+        asset("textures/block/legacy/cover/drain/sides.png", "textures/blocks/machines/covers/drain/sides.png", "0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689"),
         asset("textures/block/legacy/cover/filterfluid/inverted.png", "textures/blocks/machines/covers/filterfluid/inverted.png", "46232aae011f38ef95c897f32ee5f4e2d58577ad773022174d15acb014606600"),
         asset("textures/block/legacy/cover/filterfluid/normal.png", "textures/blocks/machines/covers/filterfluid/normal.png", "7b702c34170fe65b3f1998916fb054af02578835813ecd0f40d44999b07d04f8"),
         asset("textures/block/legacy/cover/filteritem/inverted.png", "textures/blocks/machines/covers/filteritem/inverted.png", "a61b9b8e49fbd86c10abe840264398de8c71f0f02f1a8ecb092d9231fe00bd39"),
@@ -81,7 +92,11 @@ class SpecializedCoverAssetLockTest {
         asset("textures/block/legacy/cover/manualselector/8.png", "textures/blocks/machines/covers/manualselector/8.png", "6094214baa407f1f5292236e6197778941d29c19109450073fbcb8349078708b"),
         asset("textures/block/legacy/cover/manualselector/9.png", "textures/blocks/machines/covers/manualselector/9.png", "bdab33459a5969ede296ab69df6b769cd565823de1e246552998595ce02d0296"),
         asset("textures/block/legacy/cover/manualselector/underlay.png", "textures/blocks/machines/covers/manualselector/underlay.png", "7b1a296d75df5038f74bf46bb19c100de4feaf12c9ac129d15812b4e1b9e248b"),
+        asset("textures/block/legacy/cover/pressurevalve/front.png", "textures/blocks/machines/covers/pressurevalve/front.png", "c387e4fdee1e12821557f20e469168b38b0d173416bf94054bea6867c61f5f5e"),
+        asset("textures/block/legacy/cover/pressurevalve/side.png", "textures/blocks/machines/covers/pressurevalve/side.png", "edb1753aff88e8694a099f7803a285cf43aaf8bb75c2959f3e6f87c62ec51255"),
         asset("textures/block/legacy/cover/progressredstone/circuit.png", "textures/blocks/machines/covers/progressredstone/circuit.png", "c920850ee52e694dbe82cdfc64e6404af00f15f1e82b9dd66d51fcd3eb460259"),
+        asset("textures/block/legacy/cover/pump/in.png", "textures/blocks/machines/covers/pump/in.png", "747247fb9612206a896dad20182634c686f0d6ac71020419cb22911fea174e3f"),
+        asset("textures/block/legacy/cover/pump/out.png", "textures/blocks/machines/covers/pump/out.png", "b5761893e65dbca350f3f768af52af59624448abbe2ed449da26974a92a82066"),
         asset("textures/block/legacy/cover/redstoneemitter/0.png", "textures/blocks/machines/covers/redstoneemitter/0.png", "da225602274cd7769c7ce7c74e23d29f84cd6e08d77f3a6cedf5cc8f7efa1cc7"),
         asset("textures/block/legacy/cover/redstoneemitter/1.png", "textures/blocks/machines/covers/redstoneemitter/1.png", "a407c167ef8365400016a797e34577a8d9c9b6da6e7049d0b7a280307b7c0731"),
         asset("textures/block/legacy/cover/redstoneemitter/10.png", "textures/blocks/machines/covers/redstoneemitter/10.png", "b4025444ec680bc3cbc8f22bd66fb8c4c64294fbbea8ed932c83cbc917bbf23a"),
@@ -116,6 +131,10 @@ class SpecializedCoverAssetLockTest {
         asset("textures/block/legacy/cover/redstoneselector/8.png", "textures/blocks/machines/covers/redstoneselector/8.png", "50577244ea9ba4406d6541eda6e042ec2f284bb1fce673293ae726faf0ab45cc"),
         asset("textures/block/legacy/cover/redstoneselector/9.png", "textures/blocks/machines/covers/redstoneselector/9.png", "e09830ea78842c0b11d1e9f0e9be0fb697859177be7e6ab684363c0fc7ab2b20"),
         asset("textures/block/legacy/cover/redstoneselector/underlay.png", "textures/blocks/machines/covers/redstoneselector/underlay.png", "9cb2c7ab73f20dc64c4994c927007d7f874301962826034aae5476fa1e4f0b73"),
+        asset("textures/block/legacy/cover/retrieveritem/inverted.png", "textures/blocks/machines/covers/retrieveritem/inverted.png", "6b6b96a216f6b914c0d21758314902fd5e6a24191f0d5398c694a8404722e1aa"),
+        asset("textures/block/legacy/cover/retrieveritem/normal.png", "textures/blocks/machines/covers/retrieveritem/normal.png", "c4b860dcc9d973fe0d457204d5e0e106e86e09e4c96d7758004d64a09ceff3bd"),
+        asset("textures/block/legacy/cover/robotarm/in.png", "textures/blocks/machines/covers/robotarm/in.png", "9e41ccc13c149f3f82ca52d3b41bcfcfcb831fdbb5665601ccab837e4b61566e"),
+        asset("textures/block/legacy/cover/robotarm/out.png", "textures/blocks/machines/covers/robotarm/out.png", "b4f0125e39d28a71e5f9d2b16c2abf9fe257c9a4cbf91b5737c0a91ddf91a648"),
         asset("textures/block/legacy/cover/selectortag/0.png", "textures/blocks/machines/covers/selectortag/0.png", "b4ddc56cde206afce2f2d94b92774aba521810569b1f81177a644c912a2cc36a"),
         asset("textures/block/legacy/cover/selectortag/1.png", "textures/blocks/machines/covers/selectortag/1.png", "ef31830a88eb7882b8dc884d9ac6d9d5daa9209f58e8438a1a6f5fa0f17e37e4"),
         asset("textures/block/legacy/cover/selectortag/10.png", "textures/blocks/machines/covers/selectortag/10.png", "9d980d6148882144b110aac060e7774c59cab56570ae0cae1fa03eef344c5b48"),
@@ -135,6 +154,9 @@ class SpecializedCoverAssetLockTest {
         asset("textures/block/legacy/cover/selectortag/underlay.png", "textures/blocks/machines/covers/selectortag/underlay.png", "f9399f4bb5709d01d55cb9a004468c84d74706286dad880781769d4d4472fadf"),
         asset("textures/block/legacy/cover/shutter/inverted.png", "textures/blocks/machines/covers/shutter/inverted.png", "f028857975fd9b231b9d4a79b5c2c18d6d95d41be6bbbecec85fa35ccb9a5db6"),
         asset("textures/block/legacy/cover/shutter/normal.png", "textures/blocks/machines/covers/shutter/normal.png", "ba4629fca0823fc13e82ae33ecf3fded2fa23ec27f6b9ff8b47fecd8df9caadd"),
+        asset("textures/block/legacy/cover/vent/back.png", "textures/blocks/machines/covers/vent/back.png", "3a9ee5f389dda29955f504ccea94ba002b2d6c59ae9981d340e17727e59f89c9"),
+        asset("textures/block/legacy/cover/vent/front.png", "textures/blocks/machines/covers/vent/front.png", "1a900f4d7210e53c4dd9cfd396937112d2030b3e597bca909dda8260cb9eb921"),
+        asset("textures/block/legacy/cover/vent/sides.png", "textures/blocks/machines/covers/vent/sides.png", "0256a6939c3593ee24eff57651ab94ea8120e4bfebbb71d69a3132c3cc330689"),
         asset("textures/item/legacy/cover/cover_controller.png", "textures/items/gt.multiitem.technological/1025.png", "df3a646b093a73d21b71f6286b6255f4a01258a1534b6d2589a4c5e6ea1e9ba1"),
         asset("textures/item/legacy/cover/fluid_filter.png", "textures/items/gt.multiitem.technological/1024.png", "46eaf8bbd7af97f44fec13c490425cf2b741dac7d11630d32ce7137147afdcde"),
         asset("textures/item/legacy/cover/item_filter.png", "textures/items/gt.multiitem.technological/1023.png", "9cdba56ac64441e1da9bad03b98b1e12977ccf5952a1fca5648b718fc274dcb3"),
@@ -145,7 +167,7 @@ class SpecializedCoverAssetLockTest {
     @Test
     void everySpecializedCoverPngIsAnExactDecodedPinnedLegacyCopy() throws Exception {
         Path root = repositoryRoot();
-        assertEquals(107, ASSETS.size());
+        assertEquals(129, ASSETS.size());
         assertEquals(ASSETS.stream().map(Asset::modern).sorted().toList(), ASSETS.stream().map(Asset::modern).toList());
         for (Asset asset : ASSETS) {
             Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern").resolve(asset.modern());
@@ -162,7 +184,7 @@ class SpecializedCoverAssetLockTest {
     }
 
     @Test
-    void specializedCoverPngInventoryHasExactlyTheDeclaredOneHundredSixFiles() throws IOException {
+    void specializedCoverPngInventoryHasExactlyTheDeclaredOneHundredTwentyNineFiles() throws IOException {
         Path root = repositoryRoot();
         Path textures = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures");
         Set<String> actual;
@@ -179,7 +201,7 @@ class SpecializedCoverAssetLockTest {
             .map(path -> path.substring("textures/".length()))
             .collect(Collectors.toSet());
         assertEquals(expected, actual, "Specialized-cover PNG inventory changed");
-        assertEquals(107, actual.size());
+        assertEquals(129, actual.size());
     }
 
     @Test
@@ -190,6 +212,8 @@ class SpecializedCoverAssetLockTest {
         assertModelTexture(root, "fluid_filter_cover", "item/legacy/cover/fluid_filter");
         assertModelTexture(root, "cover_controller", "item/legacy/cover/cover_controller");
         assertModelTexture(root, "shutter_cover", "item/legacy/cover/shutter");
+        assertModelTexture(root, "standalone_multi_item_technological_1001", "item/legacy/standalone/gt.multiitem.technological/1001");
+        assertModelTexture(root, "standalone_multi_item_technological_1020", "item/legacy/standalone/gt.multiitem.technological/1020");
 
         String renderer = Files.readString(root.resolve(
             "neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"
@@ -198,6 +222,16 @@ class SpecializedCoverAssetLockTest {
         // filter branches, or widening a state helper's output domain fails this test.
         assertEquals(List.of(
             "\"base\"",
+            "crafting",
+            "conveyor.front()",
+            "conveyor.back()",
+            "retriever.front()", "retriever.back()", "robotArm.front()",
+            "robotArm.back()",
+            "vent.front()", "vent.back()", "vent.sides()",
+            "drain.front()", "drain.back()", "drain.sides()",
+            "pump.front()",
+            "pump.back()",
+            "valve.front()", "valve.side()",
             "\"filteritem/\"+filterMode(visual)",
             "\"filterfluid/\"+filterMode(visual)",
             "\"coverswitch/base\"",
@@ -242,6 +276,68 @@ class SpecializedCoverAssetLockTest {
             "returnResourceLocation.fromNamespaceAndPath(Gt6ModernCore.MOD_ID,\"block/legacy/cover/\"+path);",
             withoutWhitespace(methodBody(renderer, "private static ResourceLocation texture("))
         );
+    }
+
+    @Test
+    void conveyorAnimationMetadataAndSurfaceConsumerArePinned() throws Exception {
+        Path root = repositoryRoot();
+        for (String name : List.of("in", "out")) {
+            Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/conveyor/" + name + ".png.mcmeta");
+            Path legacy = root.resolve("legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/conveyor/" + name + ".png.mcmeta");
+            assertArrayEquals(Files.readAllBytes(legacy), Files.readAllBytes(modern));
+            assertEquals("920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891", sha256(Files.readAllBytes(modern)));
+            assertEquals(2, JsonParser.parseString(Files.readString(modern)).getAsJsonObject()
+                .getAsJsonObject("animation").get("frametime").getAsInt());
+        }
+        String renderer = Files.readString(root.resolve("neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"));
+        assertEquals(List.of("conveyor.front()", "conveyor.back()"),
+            textureCalls(methodBody(renderer, "if (conveyor != null)")));
+    }
+
+    @Test
+    void robotArmAnimationMetadataAndSurfaceConsumerArePinned() throws Exception {
+        Path root = repositoryRoot();
+        for (String name : List.of("in", "out")) {
+            Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/robotarm/" + name + ".png.mcmeta");
+            Path legacy = root.resolve("legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/robotarm/" + name + ".png.mcmeta");
+            assertArrayEquals(Files.readAllBytes(legacy), Files.readAllBytes(modern));
+            assertEquals("920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891", sha256(Files.readAllBytes(modern)));
+            assertEquals(2, JsonParser.parseString(Files.readString(modern)).getAsJsonObject()
+                .getAsJsonObject("animation").get("frametime").getAsInt());
+        }
+        String renderer = Files.readString(root.resolve("neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"));
+        assertEquals(List.of("robotArm.front()", "robotArm.back()"),
+            textureCalls(methodBody(renderer, "if (RobotArmCoverTexture.plan(visual) != null)")));
+    }
+
+    @Test
+    void retrieverStaticSurfacesHaveExactAxialConsumerAndNoInventedAnimation() throws Exception {
+        Path root = repositoryRoot();
+        for (String name : List.of("normal", "inverted")) {
+            Path png = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/retrieveritem/" + name + ".png");
+            BufferedImage image = ImageIO.read(png.toFile());
+            assertEquals(16, image.getWidth()); assertEquals(16, image.getHeight());
+            assertTrue(!Files.exists(Path.of(png.toString() + ".mcmeta")));
+        }
+        String renderer = Files.readString(root.resolve("neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"));
+        assertEquals(List.of("retriever.front()", "retriever.back()"),
+            textureCalls(methodBody(renderer, "if (RetrieverCoverTexture.plan(visual) != null)")));
+    }
+
+    @Test
+    void pumpAnimationMetadataAndSurfaceConsumerArePinned() throws Exception {
+        Path root = repositoryRoot();
+        for (String name : List.of("in", "out")) {
+            Path modern = root.resolve("neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/cover/pump/" + name + ".png.mcmeta");
+            Path legacy = root.resolve("legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/covers/pump/" + name + ".png.mcmeta");
+            assertArrayEquals(Files.readAllBytes(legacy), Files.readAllBytes(modern));
+            assertEquals("920176fe0c003f6f293aab5fc344418356377d273c414a8f5378755e25674891", sha256(Files.readAllBytes(modern)));
+            assertEquals(2, JsonParser.parseString(Files.readString(modern)).getAsJsonObject()
+                .getAsJsonObject("animation").get("frametime").getAsInt());
+        }
+        String renderer = Files.readString(root.resolve("neoforge/src/main/java/org/gt6modern/neoforge/client/SideAttachmentRenderer.java"));
+        assertEquals(List.of("pump.front()", "pump.back()"),
+            textureCalls(methodBody(renderer, "if (PumpCoverTexture.plan(visual) != null)")));
     }
 
     @Test

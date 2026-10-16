@@ -48,6 +48,23 @@ import org.junit.jupiter.api.Test;
 class FilterItemIdentitiesTest {
     private static final RegistryAccess REGISTRIES = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 
+    @Test void retrieverMetadataOnlyReusesCarrierVariantWithoutOptionalSerialization() {
+        ItemStack first = new ItemStack(Items.DIAMOND);
+        first.set(DataComponents.CUSTOM_NAME, Component.literal("first"));
+        ItemStack second = new ItemStack(Items.DIAMOND);
+        second.set(DataComponents.CUSTOM_NAME, Component.literal("second"));
+        var full = FilterItemIdentities.of(first, REGISTRIES).orElseThrow();
+        var metadata = FilterItemIdentities.metadataOnly(first, REGISTRIES).orElseThrow();
+        assertEquals(full.carrier(), metadata.carrier()); assertEquals(full.variant(), metadata.variant());
+        assertTrue(metadata.optionalData().isEmpty());
+        assertEquals(metadata, FilterItemIdentities.metadataOnly(second, REGISTRIES).orElseThrow());
+        assertNotEquals(full, FilterItemIdentities.of(second, REGISTRIES).orElseThrow());
+        ItemStack damaged = new ItemStack(Items.IRON_SWORD);
+        var undamaged = FilterItemIdentities.metadataOnly(damaged, REGISTRIES).orElseThrow();
+        damaged.setDamageValue(1);
+        assertNotEquals(undamaged.variant(), FilterItemIdentities.metadataOnly(damaged, REGISTRIES).orElseThrow().variant());
+    }
+
     @Test void plainStackStartsRelaxedAndCountNeverParticipates() {
         ItemStack stone = new ItemStack(Items.STONE, 64);
         ItemIdentity identity = identity(stone);

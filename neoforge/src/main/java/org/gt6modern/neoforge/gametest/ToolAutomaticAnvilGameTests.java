@@ -37,7 +37,7 @@ public final class ToolAutomaticAnvilGameTests {
             ResourceLocation.parse("gt6modern:machine/autotool/15001")).defaultBlockState()
             .setValue(BlockStateProperties.FACING, Direction.DOWN));
         BlockPos anvil = helper.absolutePos(anvilRelative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(anvil.getX() + 2, anvil.getY(), anvil.getZ());
         var ingot = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "ingot", 1);

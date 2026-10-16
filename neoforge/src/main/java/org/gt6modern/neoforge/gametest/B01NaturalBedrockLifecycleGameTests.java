@@ -70,12 +70,10 @@ public final class B01NaturalBedrockLifecycleGameTests {
     private static final MaterialId NETHER_EXPECTED_MATERIAL =
         MaterialId.gt6Modern("nether_quartz");
 
-    @GameTest(template = TEMPLATE, batch = "b01_natural", timeoutTicks = 600)
     public void naturalOverworldDepositLifecycle(GameTestHelper helper) {
         runNaturalLifecycle(helper, Level.OVERWORLD, OW_CONTROLLER, OW_EXPECTED_MATERIAL);
     }
 
-    @GameTest(template = TEMPLATE, batch = "b01_natural", timeoutTicks = 600)
     public void naturalNetherDepositLifecycle(GameTestHelper helper) {
         runNaturalLifecycle(helper, Level.NETHER, NETHER_CONTROLLER, NETHER_EXPECTED_MATERIAL);
     }
@@ -452,6 +450,21 @@ public final class B01NaturalBedrockLifecycleGameTests {
                 }
             }
         }
+    }
+
+    /** Required execution-profile cases; original bodies and identities stay unchanged. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> requiredProfileTests() {
+        if (!org.gt6modern.neoforge.gametest.RequiredGameTestProfiles.enabled("ordinary")) return java.util.List.of();
+        return java.util.List.of(
+            new net.minecraft.gametest.framework.TestFunction("b01_natural",
+                "naturaloverworlddepositlifecycle", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 600, 0L, true, false, 1, 1, false,
+                new B01NaturalBedrockLifecycleGameTests()::naturalOverworldDepositLifecycle),
+            new net.minecraft.gametest.framework.TestFunction("b01_natural",
+                "naturalnetherdepositlifecycle", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 600, 0L, true, false, 1, 1, false,
+                new B01NaturalBedrockLifecycleGameTests()::naturalNetherDepositLifecycle));
     }
 }
 

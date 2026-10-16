@@ -200,7 +200,7 @@ class MassStorageDisplaySyncTest {
                 "unexpected contents line for " + entry.id());
             count++;
         }
-        org.junit.jupiter.api.Assertions.assertEquals(19, count);
+        org.junit.jupiter.api.Assertions.assertEquals(78, count);
     }
 
 

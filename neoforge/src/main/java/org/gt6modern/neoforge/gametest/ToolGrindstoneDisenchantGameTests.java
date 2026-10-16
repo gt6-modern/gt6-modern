@@ -34,7 +34,7 @@ public final class ToolGrindstoneDisenchantGameTests {
         BlockPos relative = new BlockPos(3, 1, 3);
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/32703")));
         BlockPos pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY() + 1, pos.getZ() + .5);
         var hit = new BlockHitResult(new Vec3(pos.getX() + .9, pos.getY() + 1, pos.getZ() + .9), Direction.UP, pos, false);

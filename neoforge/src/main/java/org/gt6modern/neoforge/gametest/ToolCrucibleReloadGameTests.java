@@ -27,7 +27,7 @@ public final class ToolCrucibleReloadGameTests {
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/1000")).get().defaultBlockState());
         BlockPos absolute = helper.absolutePos(pos);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setPos(absolute.getX() + .5, absolute.getY() + 1, absolute.getZ() + .5);
         ItemEntity input = new ItemEntity(helper.getLevel(), absolute.getX() + .5,
             absolute.getY() + .5, absolute.getZ() + .5, new ItemStack(Items.IRON_INGOT));

@@ -32,33 +32,47 @@ public final class BottleCrateCraftingRecipeProvider implements DataProvider {
     static Map<String, JsonObject> recipes() {
         Map<String, JsonObject> result = new LinkedHashMap<>();
         for (BottleCrateState.Wood wood : BottleCrateState.WOODS) {
-            JsonObject recipe = new JsonObject();
-            recipe.addProperty("type", "gt6modern:source_crafting");
-            recipe.addProperty("mirrored", false);
-            JsonArray pattern = new JsonArray();
-            List.of("sfr", "PGP", "BPB").forEach(pattern::add);
-            recipe.add("pattern", pattern);
-            JsonObject key = new JsonObject();
-            key.add("s", tool("craftingToolSaw"));
-            key.add("f", tool("craftingToolFile"));
-            key.add("r", tool("craftingToolSoftHammer"));
-            key.add("P", item(wood.plankId()));
-            key.add("B", woodBolts());
-            key.add("G", glueContainers());
-            recipe.add("key", key);
-            JsonObject stack = new JsonObject();
-            stack.addProperty("id", wood.machineId());
-            stack.addProperty("count", 1);
-            recipe.add("result", stack);
-            JsonObject source = new JsonObject();
-            source.addProperty("sourceEntryKey", "source/" + SOURCE + "#L184#aRegistry.add@" + HASH);
-            source.addProperty("legacyPath", SOURCE);
-            source.addProperty("legacyLines", "184");
-            source.addProperty("legacySymbol", "aRegistry.add");
-            recipe.add("source", source);
-            result.put(wood.name(), recipe);
+            result.put(wood.name(), recipe(item(wood.plankId()), wood.machineId()));
         }
         return Collections.unmodifiableMap(result);
+    }
+
+    static Map<String, JsonObject> nativeRecipes() {
+        Map<String, JsonObject> result = new LinkedHashMap<>();
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) {
+            JsonObject plank = new JsonObject();
+            plank.add("ingredient", BookshelfCraftingRecipeProvider.nativePlankIngredient(wood));
+            result.put(wood.woodName(), recipe(plank, wood.bottleCrateId().toString()));
+        }
+        return Collections.unmodifiableMap(result);
+    }
+
+    private static JsonObject recipe(JsonObject plank, String id) {
+        JsonObject recipe = new JsonObject();
+        recipe.addProperty("type", "gt6modern:source_crafting");
+        recipe.addProperty("mirrored", false);
+        JsonArray pattern = new JsonArray();
+        List.of("sfr", "PGP", "BPB").forEach(pattern::add);
+        recipe.add("pattern", pattern);
+        JsonObject key = new JsonObject();
+        key.add("s", tool("craftingToolSaw"));
+        key.add("f", tool("craftingToolFile"));
+        key.add("r", tool("craftingToolSoftHammer"));
+        key.add("P", plank);
+        key.add("B", woodBolts());
+        key.add("G", glueContainers());
+        recipe.add("key", key);
+        JsonObject stack = new JsonObject();
+        stack.addProperty("id", id);
+        stack.addProperty("count", 1);
+        recipe.add("result", stack);
+        JsonObject source = new JsonObject();
+        source.addProperty("sourceEntryKey", "source/" + SOURCE + "#L184#aRegistry.add@" + HASH);
+        source.addProperty("legacyPath", SOURCE);
+        source.addProperty("legacyLines", "184");
+        source.addProperty("legacySymbol", "aRegistry.add");
+        recipe.add("source", source);
+        return recipe;
     }
 
     private static JsonObject woodBolts() {
@@ -112,10 +126,11 @@ public final class BottleCrateCraftingRecipeProvider implements DataProvider {
     }
     @Override public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> writes = new ArrayList<>();
-        recipes().forEach((name, recipe) -> writes.add(DataProvider.saveStable(cache, recipe,
+        java.util.stream.Stream.concat(recipes().entrySet().stream(), nativeRecipes().entrySet().stream())
+            .forEach(entry -> writes.add(DataProvider.saveStable(cache, entry.getValue(),
             output.getOutputFolder(PackOutput.Target.DATA_PACK)
-                .resolve("gt6modern/recipe/b04/bottle_crate/" + name + ".json"))));
+                .resolve("gt6modern/recipe/b04/bottle_crate/" + entry.getKey() + ".json"))));
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
     }
-    @Override public String getName() { return "Pinned source six-wood Bottle Crate recipes"; }
+    @Override public String getName() { return "Pinned vanilla and native wood Bottle Crate recipes"; }
 }

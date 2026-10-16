@@ -29,7 +29,7 @@ public final class ToolCoinageHammerGameTests {
         BlockPos relative = new BlockPos(3, 1, 3);
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/32701")));
         BlockPos pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + 2);
         player.setItemInHand(InteractionHand.MAIN_HAND, MaterialFormStacks.create(MaterialId.gt6Modern("iron"), "plate_tiny", 1));

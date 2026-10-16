@@ -107,7 +107,7 @@ public final class ToolCraftingSelectorTagGameTests {
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse(
             "gt6modern:machine/tool_machine/5000181")));
         BlockPos pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + .5);
         return new Fixture(pos, (ToolCraftingTableBlockEntity) helper.getLevel().getBlockEntity(pos), player, helper);
     }

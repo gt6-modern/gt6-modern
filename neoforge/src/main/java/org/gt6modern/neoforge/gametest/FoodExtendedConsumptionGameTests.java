@@ -33,7 +33,7 @@ public final class FoodExtendedConsumptionGameTests {
             "Consumed can did not return exactly one real empty can");
         require(player.getFoodData().getFoodLevel() == 14, "Fruit can source nutrition4 not restored");
         require(PlayerFoodTracker.snapshot(player).sugar() == 20, "Fruit can source sugar20 not applied once");
-        var creative = helper.makeMockServerPlayerInLevel();
+        var creative = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         creative.setGameMode(GameType.CREATIVE);
         require(creative.getAbilities().instabuild, "Creative fixture did not enable creative abilities");
         creative.getFoodData().setFoodLevel(10);

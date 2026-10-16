@@ -88,7 +88,9 @@ public final class CatalogBottleCrateRuntime implements Container {
     }
 
     public static boolean handles(MachineCatalogEntry entry) { return BottleCrateState.variant(entry).isPresent()
-        || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).filter(variant -> !variant.bookshelf()).isPresent(); }
+        || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).filter(variant -> !variant.bookshelf()).isPresent()
+        || org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry)
+            .filter(wood -> !wood.bookshelf(entry)).isPresent(); }
     public IItemHandler itemHandler() { return handler; }
     private boolean available() { return !removed && active.getAsBoolean(); }
 

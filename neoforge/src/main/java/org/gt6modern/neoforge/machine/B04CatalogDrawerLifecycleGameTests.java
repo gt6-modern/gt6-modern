@@ -44,12 +44,12 @@ public final class B04CatalogDrawerLifecycleGameTests {
         if (!condition) throw new GameTestAssertException(message);
     }
 
-    private static MachineBlock blockFor(String id) {
+    private static CatalogDrawerBlock blockFor(String id) {
         var supplier = Gt6Blocks.machineBlocks().get(ResourceLocation.parse(id));
         require(supplier != null, "no registered block for " + id);
         Block block = supplier.get();
-        require(block instanceof MachineBlock, "not a machine block: " + id);
-        return (MachineBlock) block;
+        require(block instanceof CatalogDrawerBlock, "not a drawer block: " + id);
+        return (CatalogDrawerBlock) block;
     }
 
     private static SideAttachment filter(String itemId) {
@@ -94,8 +94,8 @@ public final class B04CatalogDrawerLifecycleGameTests {
             cache.getChunk(chunkPos.x, chunkPos.z, ChunkStatus.FULL, true);
             require(level.getBlockState(far).isAir(), "far fixture position not air");
 
-            MachineBlock block = blockFor(CHEST_ID);
-            level.setBlock(far, block.defaultBlockState(), Block.UPDATE_ALL);
+            CatalogDrawerBlock block = blockFor(CHEST_ID);
+            level.setBlock(far, block.defaultBlockState().setValue(CatalogDrawerBlock.FACING, Direction.DOWN), Block.UPDATE_ALL);
             placed.add(far);
 
             var be = level.getBlockEntity(far);
@@ -192,6 +192,7 @@ public final class B04CatalogDrawerLifecycleGameTests {
                     var reloaded = level.getBlockEntity(fixturePos);
                     require(reloaded instanceof MachineBlockEntity, "no host block entity after reload");
                     MachineBlockEntity fresh = (MachineBlockEntity) reloaded;
+                    require(fresh.facing() == Direction.DOWN, "vertical facing not restored after physical reload");
                     require(fresh != originalHost, "reload reused the old host identity");
                     require(fresh.drawer() != null, "reloaded host has no drawer runtime");
                     require(fresh.drawer().getItem(0).getCount() == expectedA, "reloaded count A wrong");

@@ -36,8 +36,15 @@ public class MachineBlockItem extends BlockItem {
             : CatalogKeyLockedSafeRuntime.handles(entry) ? properties.stacksTo(CatalogKeyLockedSafeRuntime.maxItemStack(entry))
             : org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
                 ? properties.stacksTo(org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).orElseThrow().maxItemStack())
+            : org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).isPresent()
+                ? properties.stacksTo(org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).orElseThrow().maxItemStack())
+            : org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isPresent()
+                ? properties.stacksTo(org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).orElseThrow().maxItemStack())
             : org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                 ? properties.stacksTo(org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).orElseThrow().maxItemStack())
+            : org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry).isPresent()
+                ? properties.stacksTo(org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry)
+                    .orElseThrow().maxItemStack(entry.legacyClass().equals("MultiTileEntityBookShelf")))
             : org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
             .filter(variant -> variant.maxItemStack() == 16).isPresent()
             || CatalogBottleCrateRuntime.handles(entry) && entry.legacyId() != 8700 ? properties.stacksTo(16) : properties);
@@ -104,12 +111,39 @@ public class MachineBlockItem extends BlockItem {
                 lines.add(Component.translatable("tooltip.gt6modern.material_chest.wrench"));
             } else lines.add(Component.translatable("tooltip.gt6modern.material_locker.interact"));
         });
+        org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).ifPresent(variant -> {
+            lines.add(Component.translatable("tooltip.gt6modern.hopper.slots", variant.slots()));
+            int mode = variant.queue() ? 64 : 0;
+            boolean exact = false;
+            var data = stack.get(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA);
+            if (data != null) {
+                var machine = data.copyTag().getCompound("gt6modern_machine");
+                if (entry.id().toString().equals(machine.getString("machine_id"))) {
+                    var config = machine.getCompound("catalog_hopper");
+                    if (config.contains("mode", net.minecraft.nbt.Tag.TAG_INT)) {
+                        mode = Math.max(variant.queue() ? 1 : 0, Math.min(64, config.getInt("mode")));
+                    }
+                    exact = config.getBoolean("exact");
+                }
+            }
+            if (mode > 0) lines.add(Component.translatable("tooltip.gt6modern.hopper.batch", mode));
+            if (variant.ordinary() && exact) lines.add(Component.translatable("tooltip.gt6modern.hopper.exact"));
+            lines.add(Component.translatable("tooltip.gt6modern.hopper.screwdriver"));
+            if (variant.ordinary()) lines.add(Component.translatable("tooltip.gt6modern.hopper.monkey_wrench"));
+            lines.add(Component.translatable("tooltip.gt6modern.hopper.magnifier"));
+            lines.add(Component.translatable("tooltip.gt6modern.hopper.soft_hammer"));
+            lines.add(Component.translatable("tooltip.gt6modern.hopper.wrench"));
+        });
         if (FilterRuntime.supports(entry)) FilterInteractions.appendTooltips(lines);
         if (CatalogBookshelfRuntime.handles(entry)) BookshelfInteractions.appendTooltips(lines);
         if (CatalogBottleCrateRuntime.handles(entry)) {
             lines.add(Component.translatable("tooltip.gt6modern.bottle_crate.interact"));
         }
 
+        org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry)
+            .filter(org.gt6modern.core.machine.ItemBarrelBoxVariant::box).ifPresent(variant ->
+                lines.add(Component.translatable("tooltip.gt6modern.plastic_box.reset")
+                    .withStyle(net.minecraft.ChatFormatting.RED)));
         if (CatalogMassStorageRuntime.handles(entry)) {
             int capacity = CatalogMassStorageRuntime.capacityFor(entry);
 

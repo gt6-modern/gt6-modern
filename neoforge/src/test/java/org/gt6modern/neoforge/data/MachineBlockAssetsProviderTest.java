@@ -60,7 +60,6 @@ class MachineBlockAssetsProviderTest {
         int[] ids = {6000186, 6200187, 6983, 6984, 6985, 6986, 6987, 6988, 6989, 6990,
                      6991, 6992, 6993, 6994, 6995, 6996, 6997, 6998, 6999, 4000185, 7300183};
         for (int id : ids) {
-            boolean mass = id != 4000185; // Ordinary Locker colored faces now carry their source material tint.
             try (java.io.InputStream in = getClass().getResourceAsStream(
                     "/assets/gt6modern/models/block/machine/storage_item/" + id + ".json")) {
                 org.junit.jupiter.api.Assertions.assertNotNull(in);
@@ -76,10 +75,7 @@ class MachineBlockAssetsProviderTest {
                     for (String face : new String[]{"north", "south", "east", "west", "up", "down"}) {
                         com.google.gson.JsonObject f = faces.getAsJsonObject(face);
                         if (e == 0) {
-                            assertEquals(mass, f.has("tintindex"));
-                            if (mass) {
-                                assertEquals(0, f.get("tintindex").getAsInt());
-                            }
+                            assertEquals(0, f.get("tintindex").getAsInt(), "colored tint for " + id);
                         } else {
                             org.junit.jupiter.api.Assertions.assertFalse(f.has("tintindex"));
                         }

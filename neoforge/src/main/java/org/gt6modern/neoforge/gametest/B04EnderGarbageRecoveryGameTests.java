@@ -338,11 +338,6 @@ public final class B04EnderGarbageRecoveryGameTests {
         net.minecraft.core.BlockPos chestAbs = helper.absolutePos(chestRel);
         helper.setBlock(chestRel, chestBlock.defaultBlockState());
 
-        // Fixture: unique stone stack.
-        ItemStack fixture = new ItemStack(Items.STONE);
-        fixture.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-            net.minecraft.network.chat.Component.literal("dump-cap-stone"));
-
         // Install DOWN filter = minecraft:dirt to block fixture.
         placeFilteredDump(helper, rel, "minecraft:dirt");
 
@@ -351,111 +346,193 @@ public final class B04EnderGarbageRecoveryGameTests {
             throw new GameTestAssertException("null enderGarbageDump pool");
         }
 
-        // Baseline quantity recorded BEFORE depositing.
-        int beforeQuantity = totalQuantityFor(pool, fixture);
+        ItemStack ownedFixture = null;
+        Throwable primaryFailure = null;
+        try {
+            // The real DOWN filter matches item id, not components. A unique name
+            // alone cannot isolate this test from earlier entries in the shared pool.
+            ItemStack fixture = unusedDumpFixture(pool);
+            fixture.set(DataComponents.CUSTOM_NAME, Component.literal("dump-cap-fixture"));
+            CompoundTag owned = new CompoundTag();
+            owned.putString("test", "enderGarbageDumpLifecycle");
+            owned.putLong("position", abs.asLong());
+            fixture.set(DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(owned));
+            ownedFixture = fixture;
+            String fixtureId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(fixture.getItem()).toString();
+            // This entire test is synchronous on the server thread: selection,
+            // deposit and manual ticks cannot interleave with another GameTest.
+            int beforeQuantity = totalQuantityFor(pool, fixture);
 
-        // Deposit 130 fixture into world pool.
-        pool.deposit(fixture, 130);
+            // Deposit 130 fixture into world pool.
+            if (!pool.deposit(fixture, 130)) throw new GameTestAssertException("fixture deposit refused: " + fixtureId);
+            // World UP capability: non-null, must reject fixture insert.
+            net.neoforged.neoforge.items.IItemHandler upCap =
+                level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, abs, net.minecraft.core.Direction.UP);
+            if (upCap == null) {
+                throw new GameTestAssertException("null UP ItemHandler capability");
+            }
+            ItemStack insertProbe = fixture.copyWithCount(1);
+            ItemStack insertRemainder = upCap.insertItem(0, insertProbe, false);
+            if (insertRemainder.getCount() != 1 || !ItemStack.isSameItemSameComponents(insertRemainder, fixture)) {
+                throw new GameTestAssertException("UP cap accepted filtered fixture insert");
+            }
 
-        // World UP capability: non-null, must reject fixture insert.
-        net.neoforged.neoforge.items.IItemHandler upCap =
-            level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK, abs, net.minecraft.core.Direction.UP);
-        if (upCap == null) {
-            throw new GameTestAssertException("null UP ItemHandler capability");
-        }
-        ItemStack insertProbe = fixture.copyWithCount(1);
-        ItemStack insertRemainder = upCap.insertItem(0, insertProbe, false);
-        if (insertRemainder.getCount() != 1 || !ItemStack.isSameItemSameComponents(insertRemainder, fixture)) {
-            throw new GameTestAssertException("UP cap accepted filtered fixture insert");
-        }
+            // Manual host ticks blocked by dirt filter => pool delta130, chest 0.
+            host.serverTick(level, abs, host.getBlockState(), host);
+            host.serverTick(level, abs, host.getBlockState(), host);
+            if (totalQuantityFor(pool, fixture) != beforeQuantity + 130) {
+                throw new GameTestAssertException("blocked tick changed pool quantity");
+            }
+            if (chestCount(level, chestAbs, fixture) != 0) {
+                throw new GameTestAssertException("blocked tick inserted into chest");
+            }
 
-        // Manual host ticks blocked by dirt filter => pool delta130, chest 0.
-        host.serverTick(level, abs, host.getBlockState(), host);
-        host.serverTick(level, abs, host.getBlockState(), host);
-        if (totalQuantityFor(pool, fixture) != beforeQuantity + 130) {
-            throw new GameTestAssertException("blocked tick changed pool quantity");
-        }
-        if (chestCount(level, chestAbs, fixture) != 0) {
-            throw new GameTestAssertException("blocked tick inserted into chest");
-        }
+            // A dirt whitelist may legally move pre-existing shared dirt. Return
+            // those exact stacks before reusing the chest; never erase other entries.
+            returnChestContentsToPool(level, chestAbs, pool);
+            // Switch DOWN filter to the isolated real item: one tick ->64, pool+66.
+            host.attachments().remove(org.gt6modern.core.attachment.AttachmentSide.DOWN);
+            placeFilteredDump(helper, rel, fixtureId);
+            host.serverTick(level, abs, host.getBlockState(), host);
+            if (chestCount(level, chestAbs, fixture) != 64) {
+                throw new GameTestAssertException("expected 64 fixture in chest item=" + fixtureId
+                        + " actual=" + chestCount(level, chestAbs, fixture)
+                        + " poolBefore=" + beforeQuantity + " poolNow=" + totalQuantityFor(pool, fixture)
+                        + " contents=" + chestContents(level, chestAbs));
+            }
+            if (totalQuantityFor(pool, fixture) != beforeQuantity + 66) {
+                throw new GameTestAssertException("expected pool baseline+66 after one tick");
+            }
 
-        // Switch DOWN filter to minecraft:stone, one tick -> chest64, pool baseline+66.
-        host.attachments().remove(org.gt6modern.core.attachment.AttachmentSide.DOWN);
-        placeFilteredDump(helper, rel, "minecraft:stone");
-        host.serverTick(level, abs, host.getBlockState(), host);
-        if (chestCount(level, chestAbs, fixture) != 64) {
-            throw new GameTestAssertException("expected 64 fixture in chest");
-        }
-        if (totalQuantityFor(pool, fixture) != beforeQuantity + 66) {
-            throw new GameTestAssertException("expected pool baseline+66 after one tick");
-        }
+            // Fill chest with 27 full incompatible dirt slots, tick => pool unchanged, no air item entity.
+            net.minecraft.world.Container chest = (net.minecraft.world.Container) level.getBlockEntity(chestAbs);
+            ItemStack dirtFull = new ItemStack(Items.DIRT, 64);
+            for (int i = 0; i < chest.getContainerSize(); i++) {
+                chest.setItem(i, dirtFull.copy());
+            }
+            int poolBeforeFull = totalQuantityFor(pool, fixture);
+            host.serverTick(level, abs, host.getBlockState(), host);
+            if (totalQuantityFor(pool, fixture) != poolBeforeFull) {
+                throw new GameTestAssertException("full chest changed pool quantity");
+            }
+            if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(chestAbs).inflate(1),
+                    e -> ItemStack.isSameItemSameComponents(e.getItem(), fixture)).isEmpty()) {
+                throw new GameTestAssertException("fixture item entity spawned");
+            }
 
-        // Fill chest with 27 full incompatible dirt slots, tick => pool unchanged, no air item entity.
-        net.minecraft.world.Container chest = (net.minecraft.world.Container) level.getBlockEntity(chestAbs);
-        ItemStack dirtFull = new ItemStack(Items.DIRT, 64);
+            // Use source pool slot firstSlotFor.
+            int slot = firstSlotFor(pool, fixture);
+            if (slot < 0) {
+                throw new GameTestAssertException("fixture slot not found in pool");
+            }
+
+            // Cached UP cap: host onChunkUnloaded must extract empty.
+            net.neoforged.neoforge.items.IItemHandler cached = upCap;
+            host.onChunkUnloaded();
+            ItemStack staleExtract = cached.extractItem(slot, 1, false);
+            if (!staleExtract.isEmpty()) {
+                throw new GameTestAssertException("cached cap extracted after unload");
+            }
+
+            // Reload host cache.
+            host.clearRemoved();
+            host.onLoad();
+
+            // Same cache may now extract 1 -> same fixture, pool baseline+65.
+            ItemStack extracted = cached.extractItem(slot, 1, false);
+            if (extracted.isEmpty() || !ItemStack.isSameItemSameComponents(extracted, fixture)) {
+                throw new GameTestAssertException("reload extract mismatch");
+            }
+            if (totalQuantityFor(pool, fixture) != beforeQuantity + 65) {
+                throw new GameTestAssertException("expected pool baseline+65 after reload extract");
+            }
+
+            // Remove host DOWN cover before destroying so the fixture does not drop a cover item.
+            host.attachments().remove(org.gt6modern.core.attachment.AttachmentSide.DOWN);
+            // Dispose host.
+            level.destroyBlock(abs, true);
+            if (totalQuantityFor(pool, fixture) != beforeQuantity + 65) {
+                throw new GameTestAssertException("pool quantity changed on dispose");
+            }
+            if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(abs).inflate(2),
+                    e -> e.getItem().is(dumpBlock.asItem())).isEmpty()) {
+                throw new GameTestAssertException("dump carrier item spawned on dispose");
+            }
+            ItemStack afterDispose = cached.extractItem(slot, 1, false);
+            if (!afterDispose.isEmpty()) {
+                throw new GameTestAssertException("old cached cap extracted after dispose");
+            }
+
+            // Clear created chest and its location to air.
+            chest.clearContent();
+            level.setBlockAndUpdate(chestAbs, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
+
+            helper.succeed();
+        } catch (RuntimeException | Error failure) {
+            primaryFailure = failure;
+            throw failure;
+        } finally {
+            try {
+                // Stop only this fixture's owner before reclaiming its tagged pool data.
+                if (level.getBlockEntity(abs) == host) host.onChunkUnloaded();
+                for (int i = 0; ownedFixture != null && i < pool.getSlots(); i++) {
+                    if (ItemStack.isSameItemSameComponents(pool.getStackInSlot(i), ownedFixture)) {
+                        while (pool.getQuantityInSlot(i) > 0) {
+                            if (pool.extractItem(i, Integer.MAX_VALUE, false).isEmpty())
+                                throw new GameTestAssertException("owned fixture cleanup made no progress at slot " + i);
+                        }
+                    }
+                }
+            } catch (RuntimeException | Error cleanupFailure) {
+                if (primaryFailure != null) primaryFailure.addSuppressed(cleanupFailure);
+                else throw cleanupFailure;
+            }
+        }
+    }
+
+    private static ItemStack unusedDumpFixture(EnderGarbageItemPool pool) {
+        for (var item : List.of(Items.STONE, Items.COBBLESTONE, Items.GRANITE, Items.DIORITE,
+                Items.ANDESITE, Items.POLISHED_GRANITE, Items.POLISHED_DIORITE, Items.POLISHED_ANDESITE,
+                Items.BRICKS, Items.STONE_BRICKS, Items.END_STONE, Items.END_STONE_BRICKS)) {
+            boolean present = false;
+            for (int i = 0; i < pool.getSlots(); i++) {
+                if (pool.getQuantityInSlot(i) > 0 && pool.getStackInSlot(i).is(item)) { present = true; break; }
+            }
+            if (!present) return new ItemStack(item);
+        }
+        throw new GameTestAssertException("all twelve ordinary max64 fixture item ids already occur in shared pool");
+    }
+
+    private static void returnChestContentsToPool(ServerLevel level, BlockPos pos, EnderGarbageItemPool pool) {
+        Container chest = (Container) level.getBlockEntity(pos);
         for (int i = 0; i < chest.getContainerSize(); i++) {
-            chest.setItem(i, dirtFull.copy());
+            ItemStack stack = chest.getItem(i);
+            if (!stack.isEmpty()) {
+                int count = stack.getCount();
+                if (pool.depositAccepted(stack, count, true) != count)
+                    throw new GameTestAssertException("cannot fully restore shared item; chest retained at slot " + i);
+                int accepted = pool.depositAccepted(stack, count, false);
+                if (accepted != count) {
+                    // Retain the uncredited remainder if the checked contract changes.
+                    if (accepted > 0) chest.setItem(i, stack.copyWithCount(count - accepted));
+                    throw new GameTestAssertException("partial shared-item restore slot=" + i
+                            + " offered=" + count + " accepted=" + accepted);
+                }
+                chest.setItem(i, ItemStack.EMPTY);
+            }
         }
-        int poolBeforeFull = totalQuantityFor(pool, fixture);
-        host.serverTick(level, abs, host.getBlockState(), host);
-        if (totalQuantityFor(pool, fixture) != poolBeforeFull) {
-            throw new GameTestAssertException("full chest changed pool quantity");
-        }
-        if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-                new net.minecraft.world.phys.AABB(chestAbs).inflate(1),
-                e -> ItemStack.isSameItemSameComponents(e.getItem(), fixture)).isEmpty()) {
-            throw new GameTestAssertException("fixture item entity spawned");
-        }
+    }
 
-        // Use source pool slot firstSlotFor.
-        int slot = firstSlotFor(pool, fixture);
-        if (slot < 0) {
-            throw new GameTestAssertException("fixture slot not found in pool");
+    private static String chestContents(ServerLevel level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof Container chest)) return "missing chest at " + pos;
+        var contents = new java.util.ArrayList<String>();
+        for (int i = 0; i < chest.getContainerSize(); i++) {
+            ItemStack stack = chest.getItem(i);
+            if (!stack.isEmpty()) contents.add(i + "=" + stack + " components=" + stack.getComponents());
         }
-
-        // Cached UP cap: host onChunkUnloaded must extract empty.
-        net.neoforged.neoforge.items.IItemHandler cached = upCap;
-        host.onChunkUnloaded();
-        ItemStack staleExtract = cached.extractItem(slot, 1, false);
-        if (!staleExtract.isEmpty()) {
-            throw new GameTestAssertException("cached cap extracted after unload");
-        }
-
-        // Reload host cache.
-        host.clearRemoved();
-        host.onLoad();
-
-        // Same cache may now extract 1 -> same fixture, pool baseline+65.
-        ItemStack extracted = cached.extractItem(slot, 1, false);
-        if (extracted.isEmpty() || !ItemStack.isSameItemSameComponents(extracted, fixture)) {
-            throw new GameTestAssertException("reload extract mismatch");
-        }
-        if (totalQuantityFor(pool, fixture) != beforeQuantity + 65) {
-            throw new GameTestAssertException("expected pool baseline+65 after reload extract");
-        }
-
-        // Remove host DOWN cover before destroying so the fixture does not drop a cover item.
-        host.attachments().remove(org.gt6modern.core.attachment.AttachmentSide.DOWN);
-        // Dispose host.
-        level.destroyBlock(abs, true);
-        if (totalQuantityFor(pool, fixture) != beforeQuantity + 65) {
-            throw new GameTestAssertException("pool quantity changed on dispose");
-        }
-        if (!level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-                new net.minecraft.world.phys.AABB(abs).inflate(2),
-                e -> e.getItem().is(dumpBlock.asItem())).isEmpty()) {
-            throw new GameTestAssertException("dump carrier item spawned on dispose");
-        }
-        ItemStack afterDispose = cached.extractItem(slot, 1, false);
-        if (!afterDispose.isEmpty()) {
-            throw new GameTestAssertException("old cached cap extracted after dispose");
-        }
-
-        // Clear created chest and its location to air.
-        chest.clearContent();
-        level.setBlockAndUpdate(chestAbs, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState());
-
-        helper.succeed();
+        return contents.toString();
     }
 
     private int chestCount(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos abs, ItemStack fixture) {

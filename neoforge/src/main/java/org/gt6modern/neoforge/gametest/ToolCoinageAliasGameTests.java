@@ -71,7 +71,7 @@ public final class ToolCoinageAliasGameTests {
             throw new GameTestAssertException("coinage exposed a valid tiny plate for extraction before hammering");
         }
 
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + .5, pos.getY() + 1, pos.getZ() + 2);
         ItemStack hammer = new ItemStack(BuiltInRegistries.ITEM.get(

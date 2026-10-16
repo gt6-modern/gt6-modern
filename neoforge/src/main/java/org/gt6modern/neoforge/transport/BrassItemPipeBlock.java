@@ -43,6 +43,45 @@ public final class BrassItemPipeBlock extends BaseEntityBlock {
         ));
     }
 
+    private static boolean unreadableRetriever(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof BrassItemPipeBlockEntity owner && owner.hasUnreadableRetrieverSnapshot();
+    }
+    @Override
+    protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof BrassItemPipeBlockEntity owner && owner.hasUnreadableRetrieverSnapshot()) return java.util.List.of();
+        return super.getDrops(state, builder);
+    }
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, boolean willHarvest,
+            net.minecraft.world.level.material.FluidState fluid) {
+        return !unreadableRetriever(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+    @Override
+    public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player) {
+        return !unreadableRetriever(level, pos) && super.canHarvestBlock(state, level, pos, player);
+    }
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion,
+            java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, BlockPos> drops) {
+        if (unreadableRetriever(level, pos)
+                && explosion.getBlockInteraction() != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
+        super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+    @Override
+    public void onBlockExploded(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion) {
+        if (!unreadableRetriever(level, pos)) super.onBlockExploded(state, level, pos, explosion);
+    }
+    @Override
+    public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        return !unreadableRetriever(level, pos) && super.canEntityDestroy(state, level, pos, entity);
+    }
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;

@@ -84,7 +84,7 @@ public class B04FluidPipelineAcquisitionGameTests {
                         "gt6modern:long_distance_fluid_pipeline/draconium", 26382),
         };
 
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         level.setBlockAndUpdate(tableAbs, net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState());
         player.setPos(Vec3.atCenterOf(tableAbs).add(0, 0.5, 0));
@@ -233,7 +233,7 @@ public class B04FluidPipelineAcquisitionGameTests {
             throw new IllegalStateException("missing recipe " + recipeKey);
         }
 
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         level.setBlockAndUpdate(tableAbs, net.minecraft.world.level.block.Blocks.CRAFTING_TABLE.defaultBlockState());
         player.setPos(Vec3.atCenterOf(tableAbs).add(0, 0.5, 0));

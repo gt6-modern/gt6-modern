@@ -50,7 +50,7 @@ public final class CatalogHopperBlock extends BaseEntityBlock {
     private final MachineCatalogEntry entry;
 
     public CatalogHopperBlock(Properties properties) {
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         this.entry = null;
         this.registerDefaultState(this.stateDefinition.any()
                 .setValue(FACING, Direction.DOWN)
@@ -58,11 +58,10 @@ public final class CatalogHopperBlock extends BaseEntityBlock {
     }
 
     public CatalogHopperBlock(Properties properties, MachineCatalogEntry entry) {
-        super(properties);
+        super(properties.requiresCorrectToolForDrops());
         this.entry = Objects.requireNonNull(entry, "entry");
-        String legacyClass = entry.legacyClass();
-        if (!"MultiTileEntityHopper".equals(legacyClass) && !"MultiTileEntityQueueHopper".equals(legacyClass)) {
-            throw new IllegalArgumentException("Unsupported catalog selector: " + legacyClass);
+        if (org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isEmpty()) {
+            throw new IllegalArgumentException("Not a material Hopper: " + entry.id());
         }
         this.registerDefaultState(this.stateDefinition.any()
             .setValue(FACING, Direction.DOWN)
@@ -137,6 +136,26 @@ protected InteractionResult useWithoutItem(BlockState state, Level level, BlockP
 protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
     BlockEntity blockEntity = level.getBlockEntity(pos);
     if (blockEntity instanceof MachineBlockEntity machineBlockEntity && machineBlockEntity.hopper() != null) {
+        // Base06Covers handles a paid crowbar before cover configuration or Hopper tools.
+        if (org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.supportsAction(stack, "crowbar")) {
+            var side = org.gt6modern.neoforge.attachment.AttachmentDirections.attachmentSide(hit.getDirection());
+            var installed = machineBlockEntity.attachments().attachment(side);
+            if (installed.isPresent() && org.gt6modern.core.attachment.ConveyorCoverProfile.find(installed.get().id()).isEmpty()
+                    && org.gt6modern.core.attachment.PumpCoverProfile.find(installed.get().id()).isEmpty()
+                    && org.gt6modern.core.attachment.RobotArmCoverProfile.find(installed.get().id()).isEmpty()
+                    && !org.gt6modern.core.attachment.CraftingCoverState.isCrafting(installed.get().id())) {
+                if (player.getItemInHand(hand) != stack) return ItemInteractionResult.FAIL;
+                if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+                if (!machineBlockEntity.canUseStorage(player) || !player.mayUseItemAt(pos, hit.getDirection(), stack)) return ItemInteractionResult.FAIL;
+                var paid = org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.prepareUse(stack, "crowbar", 10000, level.random);
+                if (paid.isEmpty() || machineBlockEntity.attachments().remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+                org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.write(stack, paid.get());
+                ItemStack returned = org.gt6modern.neoforge.attachment.SideAttachmentInteractions.returnedCover(installed.get());
+                if (!player.addItem(returned)) Block.popResource(level, pos.relative(hit.getDirection()), returned);
+                player.getInventory().setChanged();
+                return ItemInteractionResult.SUCCESS;
+            }
+        }
         ItemInteractionResult result = org.gt6modern.neoforge.attachment.SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
         if (result != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) {
             return result;
@@ -203,6 +222,8 @@ protected boolean isSignalSource(BlockState state) {
 
     @Override
 protected List<ItemStack> getDrops(BlockState state, LootParams.Builder builder) {
+    if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity opaque
+            && opaque.hasUnreadableB04StorageCovers()) return List.of();
     return postProcessHopperDrops(
             super.getDrops(state, builder),
             builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY),
@@ -233,11 +254,92 @@ List<ItemStack> postProcessHopperDrops(
         return stack;
     }
 
+    @Override public boolean canHarvestBlock(BlockState state, BlockGetter level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return false;
+        if (entry == null || player == null) return false;
+        var tool = MechanicalSafeHarvest.tool(player.getMainHandItem(), state.getDestroySpeed(level, pos));
+        // Loader L145/L146 explicitly register quality zero, independent of casing material.
+        return tool != null && tool.quality() >= 0;
+    }
+    @Override public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
+            boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return false;
+        ItemStack toolStack = player == null ? ItemStack.EMPTY : player.getMainHandItem();
+        var tool = MechanicalSafeHarvest.tool(toolStack, state.getDestroySpeed(level, pos));
+        boolean removed = super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        if (removed && !level.isClientSide && player != null && !player.isCreative()) {
+            MechanicalSafeHarvest.pay(toolStack, tool, level.random);
+        }
+        return removed;
+    }
+    @Override public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+            BlockEntity blockEntity, ItemStack tool) {
+        player.awardStat(net.minecraft.stats.Stats.BLOCK_MINED.get(this));
+        player.causeFoodExhaustion(0.005F);
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
+        var drops = new java.util.ArrayList<net.minecraft.world.entity.item.ItemEntity>();
+        if (level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOBLOCKDROPS)
+                && !level.restoringBlockSnapshots) {
+            for (ItemStack drop : Block.getDrops(state, server, pos, blockEntity, player, tool)) {
+                if (drop.isEmpty()) continue;
+                var entity = new net.minecraft.world.entity.item.ItemEntity(level,
+                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+                entity.setDefaultPickUpDelay();
+                drops.add(entity);
+            }
+        }
+        var event = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+            new net.neoforged.neoforge.event.level.BlockDropsEvent(server, pos, state, blockEntity, drops, player, tool));
+        if (event.isCanceled()) return;
+        // GT_Tool_Wrench.canCollect applies to the shell loot, not breakBlock's loose contents.
+        // A depleted electric tool loses collection after its already-earned final harvest.
+        boolean collect = org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.read(player.getMainHandItem())
+            .map(current -> !current.electric() || current.storedEnergy() > 0).orElse(false);
+        for (var entity : event.getDrops()) {
+            if (collect) player.getInventory().add(entity.getItem());
+            if (!entity.getItem().isEmpty()) server.addFreshEntity(entity);
+        }
+        state.spawnAfterBreak(server, pos, tool, false);
+        if (event.getDroppedExperience() > 0) popExperience(server, pos, event.getDroppedExperience());
+    }
+    @Override public void onBlockExploded(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return;
+        if (level instanceof net.minecraft.server.level.ServerLevel server
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity machine && machine.hopper() != null) {
+            machine.hopper().applyExplosionLoss(level.random, EnderGarbageItemPool.get(server));
+        }
+        super.onBlockExploded(state, level, pos, explosion);
+    }
+
+    @Override public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction) { return 0; }
+    @Override public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) { return 0; }
+
     private static final net.minecraft.world.phys.shapes.VoxelShape SUPPORT_SHAPE =
             Block.box(0, 10, 0, 16, 16, 16);
 
     @Override
     protected net.minecraft.world.phys.shapes.VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
         return SUPPORT_SHAPE;
+    }
+
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<ItemStack, BlockPos> drops) {
+        // Loot precedes onBlockExploded; neither shell payout nor removal may consume opaque covers.
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return;
+        super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+
+    @Override
+    public boolean canEntityDestroy(BlockState state, BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity opaque
+                && opaque.hasUnreadableB04StorageCovers()) return false;
+        return super.canEntityDestroy(state, level, pos, entity);
     }
 }

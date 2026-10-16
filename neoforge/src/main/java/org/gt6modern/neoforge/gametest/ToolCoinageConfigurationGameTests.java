@@ -44,7 +44,7 @@ public final class ToolCoinageConfigurationGameTests {
         assertConfiguration(coinage.saveWithoutMetadata(helper.getLevel().registryAccess()),
             "coinage reload discarded its fixed source engraving");
 
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(coinage.getBlockPos().getX() + 2, coinage.getBlockPos().getY() + 1,
             coinage.getBlockPos().getZ() + .5);
@@ -77,7 +77,7 @@ public final class ToolCoinageConfigurationGameTests {
 
         ToolCoinageBlockEntity restored = place(helper, SECOND);
         ((ToolCoinageBlock) restored.getBlockState().getBlock()).setPlacedBy(helper.getLevel(), restored.getBlockPos(),
-            restored.getBlockState(), helper.makeMockServerPlayerInLevel(), portable);
+            restored.getBlockState(), org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper), portable);
         assertConfiguration(restored.saveWithoutMetadata(helper.getLevel().registryAccess()),
             "placing the cloned mold did not restore its fixed engraving");
         require(restored.itemHandler(Direction.DOWN).getStackInSlot(0).isEmpty(),

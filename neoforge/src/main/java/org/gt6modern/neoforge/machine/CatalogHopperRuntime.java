@@ -46,6 +46,7 @@ public class CatalogHopperRuntime extends SimpleContainer {
     private IItemHandler unsidedHandler;
     private IItemHandler internalHandler;
 
+    private boolean explosionApplied;
     private boolean inventoryChanged = false;
     private boolean blockUpdated = false;
 
@@ -173,6 +174,27 @@ public class CatalogHopperRuntime extends SimpleContainer {
             this.inventoryChanged = false;
             this.blockUpdated = false;
         }
+    }
+
+    /** Source Base05Inventories: draw once per slot, including empty slots; trash selected
+     * whole stacks into the existing global pool before ordinary removal scatters survivors.
+     * This guard belongs to a single removal and is deliberately not persisted. */
+    public final void applyExplosionLoss(net.minecraft.util.RandomSource random, EnderGarbageItemPool pool) {
+        Objects.requireNonNull(random, "random");
+        Objects.requireNonNull(pool, "pool");
+        if (explosionApplied) return;
+        explosionApplied = true;
+        boolean any = false;
+        for (int slot = 0; slot < getContainerSize(); slot++) {
+            if (random.nextInt(3) != 0 && !getItems().get(slot).isEmpty()) {
+                ItemStack stack = getItems().get(slot);
+                pool.deposit(stack, stack.getCount());
+                // Blacklisted items and saturated pool entries are still cleared by the source.
+                getItems().set(slot, ItemStack.EMPTY);
+                any = true;
+            }
+        }
+        if (any) setChanged();
     }
 
     public final List<ItemStack> takeContentsForRemoval() {

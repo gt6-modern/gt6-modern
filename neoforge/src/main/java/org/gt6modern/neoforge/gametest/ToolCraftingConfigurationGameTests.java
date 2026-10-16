@@ -28,7 +28,7 @@ public final class ToolCraftingConfigurationGameTests {
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/5000181")));
         BlockPos pos = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         useTool(helper, player, pos, "standalone_tool_monkey_wrench", Direction.UP);

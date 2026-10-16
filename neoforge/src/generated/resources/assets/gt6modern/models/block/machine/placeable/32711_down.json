@@ -1,0 +1,177 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#colored",
+          "tintindex": 0,
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#colored",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#colored",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#colored",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#colored",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#colored",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        4,
+        14,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#overlay",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#overlay"
+        },
+        "north": {
+          "texture": "#overlay"
+        },
+        "south": {
+          "texture": "#overlay"
+        },
+        "up": {
+          "texture": "#overlay"
+        },
+        "west": {
+          "texture": "#overlay"
+        }
+      },
+      "from": [
+        4,
+        14,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glowing",
+          "tintindex": 0,
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#glowing",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#glowing",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#glowing",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#glowing",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#glowing",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        4,
+        14,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#glowverlay",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
+        },
+        "east": {
+          "texture": "#glowverlay"
+        },
+        "north": {
+          "texture": "#glowverlay"
+        },
+        "south": {
+          "texture": "#glowverlay"
+        },
+        "up": {
+          "texture": "#glowverlay"
+        },
+        "west": {
+          "texture": "#glowverlay"
+        }
+      },
+      "from": [
+        4,
+        14,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "colored": "gt6modern:block/machine/advanced_button/0/0/colored_off",
+    "glowing": "gt6modern:block/machine/advanced_button/0/0/glowing_off",
+    "glowverlay": "gt6modern:block/machine/advanced_button/0/0/glowverlay_off",
+    "overlay": "gt6modern:block/machine/advanced_button/0/0/overlay_off",
+    "particle": "gt6modern:block/machine/advanced_button/0/0/colored_off"
+  }
+}

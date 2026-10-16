@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "gt6modern:block/machine/storage_item/6054",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "gt6modern:block/machine/storage_item/6054"
+    },
+    "facing=south": {
+      "model": "gt6modern:block/machine/storage_item/6054",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "gt6modern:block/machine/storage_item/6054",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,1262 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "minecraft:chest"
+        },
+        {
+          "item": "minecraft:trapped_chest"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": [
+        {
+          "item": "minecraft:oak_planks"
+        },
+        {
+          "item": "minecraft:spruce_planks"
+        },
+        {
+          "item": "minecraft:birch_planks"
+        },
+        {
+          "item": "minecraft:jungle_planks"
+        },
+        {
+          "item": "minecraft:acacia_planks"
+        },
+        {
+          "item": "minecraft:dark_oak_planks"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "0"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "0"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "1"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "1"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "2"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "2"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "3"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "3"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "4"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "4"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "5"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "5"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "6"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "6"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "7"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "7"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "8"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "8"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "9"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "9"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "10"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "10"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "11"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "11"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "12"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "12"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "13"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "13"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "14"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "14"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "15"
+            }
+          },
+          "items": "gt6modern:planks",
+          "strict": false
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "minecraft:block_state": {
+              "variant": "15"
+            }
+          },
+          "items": "gt6modern:planks_fireproof",
+          "strict": false
+        },
+        {
+          "item": "gt6modern:planks2"
+        },
+        {
+          "item": "gt6modern:planks2_fireproof"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_treated"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_polished"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_rubber"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:bamboo"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:skyroot"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:weedwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:livingwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:dreamwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:shimmerwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:greatwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:silverwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:peanut_wood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:marshmallow"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:oak"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:birch"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:spruce"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:junglewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:acacia"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:dark_oak"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:crimsonwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:warpedwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:foxfirewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_compressed"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_dead"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_rotten"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_mossy"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_frozen"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_scorched"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_varnished"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_bleached"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wood_tainted"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:maple"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:willow"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blue_mahoe"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hazel"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:cinnamonwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:coconutwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:rainbowood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:blue_spruce"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:towerwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:witchwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:ogrewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wyvernwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:aspen"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:douglas_fir"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sycamore"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:white_cedar"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:white_elm"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:thorntree"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:silver_pine"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:alder"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hawthorn"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:rowan"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mahogany"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:palm"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:autumnwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:cypress"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:fir"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:japanese_maple"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:rainbow_eucalyptus"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:redwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sakura"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:balsa"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:baobab"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:cherrywood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:chestnutwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:citruswood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:cocobolowood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:ebony"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:giganteumwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:greenheart"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:ipe"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:kapok"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:larch"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:limewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mahoe"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:padauk"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:papayawood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:plumwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:poplar"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sequoia"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:teak"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:walnutwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:wenge"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:zebrawood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pine"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:darkwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:etherealwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:goldwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hellbark"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:jacaranda"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:mangrove"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sacred_oak"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:magicwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:applewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:ashwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:beech"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:boxwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:brazilwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:butternutwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:cedar"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:elderwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:elm"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:eucalyptus"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:figwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:gingko"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hemlock"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hickory"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:holly"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:hornbeam"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:iroko"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:locust"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:logwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:maclura"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:olivewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pearwood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:pink_ivory"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:purpleheart"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:rosewood"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:sweetgum"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:syzgium"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:whitebeam"
+          },
+          "items": "gt6modern:form_plate"
+        },
+        {
+          "type": "neoforge:components",
+          "components": {
+            "gt6modern:material_id": "gt6modern:yew"
+          },
+          "items": "gt6modern:form_plate"
+        }
+      ]
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:lead"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "r": {
+      "tool": "craftingToolSoftHammer"
+    },
+    "s": {
+      "tool": "craftingToolSaw"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "rCs",
+    "PSP",
+    "PSP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/6998"
+  },
+  "source": {
+    "legacyLines": "155",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L155#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

@@ -35,6 +35,43 @@ class CatalogFluidPipeRuntimeTest {
     }
 
     @Test
+    void pumpRollbackReturnsOnlyTheMatchingOriginalChannel() {
+        CatalogFluidPipeRuntime runtime = runtime(26125);
+        runtime.fluidHandler(Direction.NORTH).fill(water("a", 900), IFluidHandler.FluidAction.EXECUTE);
+        runtime.fluidHandler(Direction.NORTH).fill(water("b", 900), IFluidHandler.FluidAction.EXECUTE);
+        try (var source = runtime.pumpSource(Direction.SOUTH, () -> true)) {
+            assertEquals(900, source.drain(water("b", 900), IFluidHandler.FluidAction.EXECUTE).getAmount());
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> source.restoreExactly(water("a", 1)));
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> source.restoreExactly(water("b", 901)));
+            assertTrue(runtime.channel(1).getFluidInTank(0).isEmpty());
+            source.restoreExactly(water("b", 900));
+            org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+                () -> source.restoreExactly(water("b", 1)));
+        }
+        assertEquals(900, runtime.channel(0).storedAmount());
+        assertEquals(900, runtime.channel(1).storedAmount());
+        assertTrue(FluidStack.isSameFluidSameComponents(water("b", 1), runtime.channel(1).getFluidInTank(0)));
+    }
+
+    @Test
+    void pumpSessionRejectsClosedOrReplacedOwnership() {
+        CatalogFluidPipeRuntime runtime = runtime(26125);
+        runtime.fluidHandler(Direction.NORTH).fill(water("a", 250), IFluidHandler.FluidAction.EXECUTE);
+        java.util.concurrent.atomic.AtomicBoolean current = new java.util.concurrent.atomic.AtomicBoolean(true);
+        var source = runtime.pumpSource(Direction.SOUTH, current::get);
+        source.drain(water("a", 250), IFluidHandler.FluidAction.EXECUTE);
+        current.set(false);
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class,
+            () -> source.restoreExactly(water("a", 250)));
+        source.close();
+        current.set(true);
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalStateException.class,
+            () -> source.drain(water("a", 1), IFluidHandler.FluidAction.EXECUTE));
+    }
+
+    @Test
     void quadrupleFillAndDrainNamedChannel() {
         CatalogFluidPipeRuntime runtime = runtime(26125);
 

@@ -17,7 +17,7 @@ import org.gt6modern.core.machine.MaterialChestLockerVariant;
 import org.gt6modern.core.material.MaterialId;
 import org.gt6modern.core.recipe.rule.RuleMaterialProfiles;
 
-/** The complete pinned L132/L138 products, using the existing source crafting/tool contract. */
+/** The complete pinned L132/L133/L138 products, using the existing source crafting/tool contract. */
 public final class ChestLockerCraftingRecipeProvider implements DataProvider {
     private final PackOutput output;
     public ChestLockerCraftingRecipeProvider(PackOutput output) { this.output = output; }
@@ -30,12 +30,18 @@ public final class ChestLockerCraftingRecipeProvider implements DataProvider {
             recipe.addProperty("type", "gt6modern:source_crafting");
             recipe.addProperty("mirrored", false);
             JsonArray pattern = new JsonArray();
-            (variant.chest() ? List.of("sPw", "RSR", "PPP") : List.of("SdS", "LCL", "TMT")).forEach(pattern::add);
+            (variant.woodChest() ? List.of("sSw", "RCR", "SSS") : variant.metalChest() ? List.of("sPw", "RSR", "PPP") : List.of("SdS", "LCL", "TMT")).forEach(pattern::add);
             recipe.add("pattern", pattern);
             JsonObject keys = new JsonObject();
             keys.add("S", component(variant, "stick"));
             if (variant.chest()) {
-                keys.add("P", component(variant, "plate"));
+                if (variant.woodChest()) {
+                    JsonArray chests = new JsonArray();
+                    chests.add(item("minecraft:chest").get("ingredient"));
+                    chests.add(item("minecraft:trapped_chest").get("ingredient"));
+                    JsonObject binding = new JsonObject(); binding.add("ingredient", chests);
+                    keys.add("C", binding);
+                } else keys.add("P", component(variant, "plate"));
                 keys.add("s", tool("craftingToolSaw"));
                 keys.add("w", tool("craftingToolWrench"));
                 keys.add("R", component(variant, "ring"));
@@ -60,11 +66,11 @@ public final class ChestLockerCraftingRecipeProvider implements DataProvider {
             source.addProperty("legacyLines", Integer.toString(entry.sourceLine()));
             source.addProperty("legacySymbol", "aRegistry.add");
             recipe.add("source", source);
-            String name = (variant.chest() ? "material_chest/" : "material_locker/")
+            String name = (variant.woodChest() ? "reinforced_wood_chest/" : variant.metalChest() ? "material_chest/" : "material_locker/")
                 + variant.materialId().value().path();
             if (recipes.putIfAbsent(name, recipe) != null) throw new IllegalStateException("Repeated Chest/Locker recipe " + name);
         }
-        if (recipes.size() != 120) throw new IllegalStateException("Expected all 120 Chest/Locker products");
+        if (recipes.size() != 180) throw new IllegalStateException("Expected all 180 Chest/Locker products");
         return Map.copyOf(recipes);
     }
 
@@ -98,5 +104,5 @@ public final class ChestLockerCraftingRecipeProvider implements DataProvider {
             cache, entry.getValue(), output.getOutputFolder(PackOutput.Target.DATA_PACK)
                 .resolve("gt6modern/recipe/b04/" + entry.getKey() + ".json"))).toArray(CompletableFuture[]::new));
     }
-    @Override public String getName() { return "Pinned 60 metal chests and 60 ordinary lockers"; }
+    @Override public String getName() { return "Pinned 60 metal chests, 60 reinforced wood chests and 60 ordinary lockers"; }
 }

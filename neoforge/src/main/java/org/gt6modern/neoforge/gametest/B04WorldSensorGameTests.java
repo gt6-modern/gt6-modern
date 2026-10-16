@@ -121,7 +121,7 @@ public final class B04WorldSensorGameTests {
         requireReading(be, before, max, "baseline player count");
 
         net.minecraft.server.level.ServerPlayer player =
-            helper.makeMockServerPlayerInLevel();
+            org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         try {
             tickSensor(helper, be);
             requireReading(be, before + 1, max, "count after adding a real connected player");

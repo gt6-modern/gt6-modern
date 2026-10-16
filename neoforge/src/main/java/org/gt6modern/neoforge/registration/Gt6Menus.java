@@ -52,6 +52,12 @@ public final class Gt6Menus {
         Gt6Registries.MENUS.register("filter_prefix", () -> new MenuType<>(
             org.gt6modern.neoforge.machine.FilterMenu::prefix1, FeatureFlags.VANILLA_SET));
 
+    public static final Supplier<MenuType<org.gt6modern.neoforge.machine.UsbSwitchMenu>> USB_SWITCH =
+        Gt6Registries.MENUS.register("usb_switch", () -> new MenuType<>(
+            org.gt6modern.neoforge.machine.UsbSwitchMenu::usb, FeatureFlags.VANILLA_SET));
+    public static final Supplier<MenuType<org.gt6modern.neoforge.machine.UsbSwitchMenu>> HDD_SWITCH =
+        Gt6Registries.MENUS.register("hdd_switch", () -> new MenuType<>(
+            org.gt6modern.neoforge.machine.UsbSwitchMenu::hdd, FeatureFlags.VANILLA_SET));
     private Gt6Menus() {
     }
 

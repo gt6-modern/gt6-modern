@@ -15,6 +15,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -67,12 +68,13 @@ public final class CatalogDrawerRuntime implements Container {
     private final IItemHandler unsidedHandler = new SideItemHandler(null);
 
     private boolean sidedAccess;
+    private boolean explosionApplied;
 
 
     /**
      * @param changed       callback invoked when the shared contents may have changed
      * @param validPlayer   owner validity predicate, delegated by {@link #stillValid(Player)}
-     * @param facing        supplier of the current horizontal front face, re-read on each operation
+     * @param facing        supplier of the current front face (all six directions), re-read on each operation
      * @param active        supplier of whether per-side automation is enabled, re-read on each operation
      */
     public CatalogDrawerRuntime(Runnable changed, Predicate<Player> validPlayer,
@@ -348,6 +350,30 @@ public final class CatalogDrawerRuntime implements Container {
     // ------------------------------------------------------------------
 
     /**
+     * Applies Base05Inventories.onExploded once to this world runtime: each of the 144
+     * slots consumes one nextInt(3), including empty slots, and nonzero trashes the entire
+     * stack into the existing global pool before clearing it. The host then uses its ordinary removal path to scatter surviving stacks.
+     * This transient removal guard is deliberately not part of the inventory save schema.
+     */
+    public void applyExplosionLoss(RandomSource random, EnderGarbageItemPool pool) {
+        Objects.requireNonNull(random, "random");
+        Objects.requireNonNull(pool, "pool");
+        if (explosionApplied) return;
+        explosionApplied = true;
+        boolean any = false;
+        for (int slot = 0; slot < SLOT_COUNT; slot++) {
+            if (random.nextInt(3) != 0 && !stacks.get(slot).isEmpty()) {
+                ItemStack stack = stacks.get(slot);
+                pool.deposit(stack, stack.getCount());
+                // Source clears even a blacklisted stack or a saturated pool entry.
+                stacks.set(slot, ItemStack.EMPTY);
+                any = true;
+            }
+        }
+        if (any) setChanged();
+    }
+
+    /**
      * Clears the inventory and returns a compact list containing each remaining stack
      * exactly once, in ascending slot order. Owning views observe the cleared state through
      * the shared backing. Repeated calls return an empty list and subsequent saves are empty.
@@ -397,11 +423,7 @@ public final class CatalogDrawerRuntime implements Container {
         if (direction == null) {
             throw new IllegalStateException("Drawer facing is not available");
         }
-        AttachmentSide side = toAttachmentSide(direction);
-        if (side == AttachmentSide.UP || side == AttachmentSide.DOWN) {
-            throw new IllegalStateException("Drawer facing must be horizontal, was " + direction);
-        }
-        return side;
+        return toAttachmentSide(direction);
     }
 
     private boolean automationActive() {

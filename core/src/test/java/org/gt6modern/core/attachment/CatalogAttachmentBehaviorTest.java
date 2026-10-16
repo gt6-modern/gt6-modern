@@ -4,6 +4,7 @@ package org.gt6modern.core.attachment;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import org.gt6modern.core.attachment.covers.RedstoneEmitterCoverBehavior;
@@ -90,6 +91,81 @@ class CatalogAttachmentBehaviorTest {
         );
     }
 
+    @Test
+    void conveyorDirectionRequiresScrewdriverAndIsIncludedInVisualState() throws java.io.IOException {
+        for (var source : ConveyorCoverProfileTest.sourceRows().toList()) {
+            var behavior = new CatalogAttachmentBehavior(CATALOG.get(AttachmentId.parse(source.id())).orElseThrow());
+            var installed = behavior.defaultAttachment();
+            assertEquals("1", behavior.visualState(installed).require("outward"));
+            for (boolean sneaking : List.of(false, true)) {
+                var plain = behavior.interact(SIDE, installed, AttachmentInteraction.use(8, 8, sneaking));
+                assertFalse(plain.handled());
+                assertEquals(installed, plain.attachment());
+                var wrong = behavior.interact(SIDE, installed, AttachmentInteraction.tool(
+                    NamespacedId.parse("gt6modern:cutter"), 8, 8, sneaking));
+                assertFalse(wrong.handled());
+                assertEquals(installed, wrong.attachment());
+                var changed = behavior.interact(SIDE, installed, AttachmentInteraction.tool(
+                    CatalogAttachmentBehavior.SCREWDRIVER_TOOL, 8, 8, sneaking));
+                assertTrue(changed.handled());
+                assertFalse(behavior.outward(changed.attachment()));
+                assertFalse(behavior.inverted(changed.attachment()));
+                assertEquals(installed.state(), changed.attachment().state());
+                assertEquals("0", behavior.visualState(changed.attachment()).require("outward"));
+                assertEquals(installed, behavior.interact(SIDE, changed.attachment(), AttachmentInteraction.tool(
+                    CatalogAttachmentBehavior.SCREWDRIVER_TOOL, 8, 8, sneaking)).attachment());
+            }
+        }
+    }
+
+    @Test
+    void pumpDirectionRequiresScrewdriverAndIsIncludedInVisualState() throws java.io.IOException {
+        for (String source : List.of("12020", "12021", "12022", "12023", "12024", "12025", "12026", "12027", "12028", "12029")) {
+            var behavior = new CatalogAttachmentBehavior(CATALOG.get(AttachmentId.parse("gt6modern:cover_pump_" + source)).orElseThrow());
+            var installed = behavior.defaultAttachment();
+            assertEquals("1", behavior.visualState(installed).require("outward"));
+            for (boolean sneaking : List.of(false, true)) {
+                var plain = behavior.interact(SIDE, installed, AttachmentInteraction.use(8, 8, sneaking));
+                assertFalse(plain.handled());
+                assertEquals(installed, plain.attachment());
+                var wrong = behavior.interact(SIDE, installed, AttachmentInteraction.tool(
+                    NamespacedId.parse("gt6modern:cutter"), 8, 8, sneaking));
+                assertFalse(wrong.handled());
+                assertEquals(installed, wrong.attachment());
+                var changed = behavior.interact(SIDE, installed, AttachmentInteraction.tool(
+                    CatalogAttachmentBehavior.SCREWDRIVER_TOOL, 8, 8, sneaking));
+                assertTrue(changed.handled());
+                assertFalse(behavior.outward(changed.attachment()));
+                assertFalse(behavior.inverted(changed.attachment()));
+                assertEquals(installed.state(), changed.attachment().state());
+                assertEquals("0", behavior.visualState(changed.attachment()).require("outward"));
+                assertEquals(installed, behavior.interact(SIDE, changed.attachment(), AttachmentInteraction.tool(
+                    CatalogAttachmentBehavior.SCREWDRIVER_TOOL, 8, 8, sneaking)).attachment());
+            }
+        }
+    }
+
+    @Test
+    void conveyorToolDispatchDoesNotChangeOtherMoverFamilies() {
+        for (var entry : CATALOG.entries()) {
+            if (entry.kind() != AttachmentKind.ITEM_MOVER || ConveyorCoverProfile.find(entry.id()).isPresent()) continue;
+            var behavior = new CatalogAttachmentBehavior(entry);
+            var attachment = behavior.defaultAttachment();
+            var used = behavior.interact(SIDE, attachment, AttachmentInteraction.use(8, 8, false));
+            if (RobotArmCoverProfile.find(entry.id()).isPresent() || RetrieverCoverState.isRetriever(entry.id())) {
+                // Exact Robot Arms and Retriever1031 require paid, host-aware tools.
+                assertFalse(used.handled());
+                assertEquals(attachment, used.attachment());
+            } else {
+                assertTrue(used.handled());
+            }
+            var tool = behavior.interact(SIDE, attachment, AttachmentInteraction.tool(
+                CatalogAttachmentBehavior.SCREWDRIVER_TOOL, 8, 8, false));
+            assertFalse(tool.handled());
+            assertEquals(attachment, tool.attachment());
+        }
+    }
+
     private static void assertHostlessAccess(
         AttachmentBehavior behavior, SideAttachment attachment, AttachmentAccessPolicy expected
     ) {
@@ -122,4 +198,26 @@ class CatalogAttachmentBehaviorTest {
                 behavior.allowsFluidDrain(SIDE, attachment, FLUID, hostState), "fluid drain")
         );
     }
+
+    @Test void craftingIsPassiveAndPreservesAllOldStateUntilChisel() {
+        var behavior = new CatalogAttachmentBehavior(CATALOG.get(CraftingCoverState.ID).orElseThrow());
+        for (int mode = 0; mode <= 15; mode++) {
+            var value = behavior.defaultAttachment()
+                .withConfiguration(new AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")))
+                .withState(new AttachmentFields(java.util.Map.of("signal", "+0013", "mode", "+00" + mode, "slot", "-032768")));
+            var evaluation = behavior.evaluate(value, new AttachmentMetrics(0, 0, 0, 0, true, 15, 25));
+            org.junit.jupiter.api.Assertions.assertSame(value, behavior.applyEvaluation(value, evaluation));
+            assertFalse(behavior.interact(SIDE, value, AttachmentInteraction.use(8, 8, true)).handled());
+            assertFalse(behavior.interact(SIDE, value, AttachmentInteraction.tool(new NamespacedId("gt6modern", "screwdriver"), 8, 8, false)).handled());
+            assertHostlessAccess(behavior, value, AttachmentAccessPolicy.ALLOW_ALL);
+            assertHostedAccess(behavior, value, AttachmentHostState.STOPPED, AttachmentAccessPolicy.ALLOW_ALL);
+            assertEquals("+00" + mode, behavior.visualState(value).require("mode"));
+            var changed = behavior.interact(SIDE, value, AttachmentInteraction.tool(new NamespacedId("gt6modern", "chisel"), 8, 8, false));
+            assertTrue(changed.handled()); assertEquals((mode + 1) % 6, CraftingCoverState.design(changed.attachment()));
+            assertEquals(value.configuration(), changed.attachment().configuration());
+            assertEquals("+0013", changed.attachment().state().require("signal"));
+            assertEquals("-032768", changed.attachment().state().require("slot"));
+        }
+    }
+
 }

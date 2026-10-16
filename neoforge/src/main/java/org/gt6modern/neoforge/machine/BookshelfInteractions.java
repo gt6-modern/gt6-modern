@@ -55,7 +55,24 @@ final class BookshelfInteractions {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (player.getItemInHand(hand) != held) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-        // MultiTileEntityBookShelf delegates to FacingSingle before selecting a book slot.
+        // Retained covers own their tools even after rotation puts them on a book face.
+        var installedCover = host.attachments().attachment(AttachmentDirections.attachmentSide(hit.getDirection()));
+        if (installedCover.filter(cover -> org.gt6modern.core.attachment.CraftingCoverState.isCrafting(cover.id())).isPresent()
+                && ToolItemStateAdapter.supportsAction(held, "crowbar")) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        boolean robotArmCover = installedCover
+            .filter(cover -> org.gt6modern.core.attachment.RobotArmCoverProfile.find(cover.id()).isPresent()).isPresent();
+        boolean paidTransportCover = robotArmCover || installedCover
+            .filter(cover -> org.gt6modern.core.attachment.ConveyorCoverProfile.find(cover.id()).isPresent()
+                || org.gt6modern.core.attachment.PumpCoverProfile.find(cover.id()).isPresent()).isPresent();
+        if (paidTransportCover && (ToolItemStateAdapter.supportsAction(held, "crowbar")
+                || ToolItemStateAdapter.supportsAction(held, "screwdriver"))
+                || robotArmCover && (ToolItemStateAdapter.supportsAction(held, "monkeywrench")
+                    || ToolItemStateAdapter.supportsAction(held, "magnifyingglass"))) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        // MultiTileEntityBookShelf delegates tools to FacingSingle before selecting a book slot.
         if (ToolItemStateAdapter.supportsAction(held, "wrench")) {
             Direction target = SensorPanelInteractions.wrenchTarget(hit.getDirection(),
                 hit.getLocation().x - pos.getX(), hit.getLocation().y - pos.getY(), hit.getLocation().z - pos.getZ());
@@ -64,7 +81,8 @@ final class BookshelfInteractions {
             if (!host.canUseStorage(player) || !player.mayUseItemAt(pos, hit.getDirection(), held)) return ItemInteractionResult.FAIL;
             var prepared = ToolItemStateAdapter.prepareUse(held, "wrench", 10000L, level.random);
             if (prepared.isEmpty()) return ItemInteractionResult.FAIL;
-            // Source rotation retains world-side covers and pays even for the current facing.
+            // Source tool rotation retains installed covers on their world sides. It also pays
+            // the full facing work when the selected valid direction equals the current one.
             level.setBlock(pos, host.getBlockState().setValue(HorizontalDirectionalBlock.FACING, target), 3);
             ToolItemStateAdapter.write(held, prepared.get());
             broadcast(player);

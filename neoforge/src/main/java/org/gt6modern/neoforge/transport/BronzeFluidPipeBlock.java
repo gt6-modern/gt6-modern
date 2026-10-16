@@ -45,6 +45,45 @@ public final class BronzeFluidPipeBlock extends BaseEntityBlock {
         ));
     }
 
+    private static boolean unreadablePressureValve(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof BronzeFluidPipeBlockEntity owner && owner.hasUnreadablePressureValveState();
+    }
+    @Override
+    protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
+        if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+                instanceof BronzeFluidPipeBlockEntity owner && owner.hasUnreadablePressureValveState()) return java.util.List.of();
+        return super.getDrops(state, builder);
+    }
+    @Override
+    public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player, boolean willHarvest,
+            net.minecraft.world.level.material.FluidState fluid) {
+        return !unreadablePressureValve(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+    }
+    @Override
+    public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.player.Player player) {
+        return !unreadablePressureValve(level, pos) && super.canHarvestBlock(state, level, pos, player);
+    }
+    @Override
+    protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion,
+            java.util.function.BiConsumer<net.minecraft.world.item.ItemStack, BlockPos> drops) {
+        if (unreadablePressureValve(level, pos)
+                && explosion.getBlockInteraction() != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
+        super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+    @Override
+    public void onBlockExploded(BlockState state, Level level, BlockPos pos,
+            net.minecraft.world.level.Explosion explosion) {
+        if (!unreadablePressureValve(level, pos)) super.onBlockExploded(state, level, pos, explosion);
+    }
+    @Override
+    public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        return !unreadablePressureValve(level, pos) && super.canEntityDestroy(state, level, pos, entity);
+    }
     @Override
     protected MapCodec<? extends BaseEntityBlock> codec() {
         return CODEC;
@@ -73,6 +112,15 @@ public final class BronzeFluidPipeBlock extends BaseEntityBlock {
         CollisionContext context
     ) {
         return TransportAttachmentGeometry.shape(
+            level,
+            pos,
+            TransportConnectionGeometry.shape(state)
+        );
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return TransportAttachmentGeometry.collisionShape(
             level,
             pos,
             TransportConnectionGeometry.shape(state)
@@ -157,6 +205,18 @@ public final class BronzeFluidPipeBlock extends BaseEntityBlock {
     }
 
     @Override
+    public void stepOn(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.Entity entity) {
+        super.stepOn(level, pos, state, entity);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            var chunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+            if (chunk != null) {
+                var owner = chunk.getBlockEntities().get(pos);
+                if (owner != null) org.gt6modern.neoforge.attachment.DrainCoverRuntime.walkOver(server, owner, entity);
+            }
+        }
+    }
+
+    @Override
     protected void neighborChanged(
         BlockState state,
         Level level,
@@ -166,19 +226,45 @@ public final class BronzeFluidPipeBlock extends BaseEntityBlock {
         boolean movedByPiston
     ) {
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-        refreshConnections(level, pos, state);
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            var chunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
+            if (chunk != null) {
+                var owner = chunk.getBlockEntities().get(pos);
+                if (owner != null) org.gt6modern.neoforge.attachment.DrainCoverHosts.blockUpdated(server, owner);
+            }
+        }
+        refreshConnections(level, pos, state, true);
     }
 
     static void refreshConnections(Level level, BlockPos pos, BlockState state) {
+        refreshConnections(level, pos, state, false);
+    }
+    static void refreshValveConnections(Level level, BlockPos pos, BlockState state) {
+        refreshConnections(level, pos, state, true);
+    }
+    private static void refreshConnections(Level level, BlockPos pos, BlockState state, boolean loadedOnly) {
         if (level.isClientSide) {
             return;
         }
         BlockState updated = state;
         BlockEntity self = level.getBlockEntity(pos);
+        boolean valveLocal = loadedOnly || self instanceof BronzeFluidPipeBlockEntity bronze && (org.gt6modern.neoforge.attachment.DrainCoverHosts.hasDrain(bronze) || bronze.hasUnreadablePressureValveState()
+            || java.util.Arrays.stream(Direction.values()).anyMatch(d -> bronze.pressureValveDisconnected(d)
+                || org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(bronze, d)));
         for (Direction side : Direction.values()) {
             BlockPos neighborPos = pos.relative(side);
-            BlockEntity neighbor = level.getBlockEntity(neighborPos);
-            boolean faceOpen = allowsConnection(self, side)
+            net.minecraft.world.level.chunk.LevelChunk loaded = valveLocal && level instanceof net.minecraft.server.level.ServerLevel server
+                ? server.getChunkSource().getChunkNow(neighborPos.getX() >> 4, neighborPos.getZ() >> 4) : null;
+            if (valveLocal && loaded == null) {
+                updated = TransportConnectionGeometry.withConnection(updated, side, false);
+                continue;
+            }
+            BlockEntity neighbor = valveLocal ? loaded.getBlockEntities().get(neighborPos) : level.getBlockEntity(neighborPos);
+            boolean faceOpen = !(org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(self, side)
+                    && org.gt6modern.neoforge.attachment.PumpCoverHosts.isFluidPipe(neighbor))
+                && !(org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(neighbor, side.getOpposite())
+                    && org.gt6modern.neoforge.attachment.PumpCoverHosts.isFluidPipe(self))
+                && allowsConnection(self, side)
                 && allowsConnection(neighbor, side.getOpposite());
             boolean connected = faceOpen
                 && neighbor instanceof TypedTransportNodeHost typed
@@ -209,10 +295,12 @@ public final class BronzeFluidPipeBlock extends BaseEntityBlock {
     }
 
     private static boolean allowsConnection(BlockEntity blockEntity, Direction side) {
-        return !(blockEntity instanceof SideAttachmentHost host)
+        return !(blockEntity instanceof BronzeFluidPipeBlockEntity bronze && !bronze.pressureValveFaceOpen(side))
+            && !(blockEntity instanceof CatalogTransportBlockEntity catalog && !catalog.pressureValveFaceOpen(side))
+            && (!(blockEntity instanceof SideAttachmentHost host)
             || host.attachments().accessPolicy(
                 AttachmentDirections.attachmentSide(side)
-            ).allowsConnection();
+            ).allowsConnection());
     }
 
     @Override

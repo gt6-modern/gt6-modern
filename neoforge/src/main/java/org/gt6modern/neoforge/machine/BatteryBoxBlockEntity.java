@@ -201,6 +201,10 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
         if (level.isClientSide) return;
         box.refreshAttachmentHostState(level, pos);
         box.refreshMachineControl();
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            org.gt6modern.neoforge.attachment.ConveyorCoverRuntime.tick(server, box);
+            org.gt6modern.neoforge.attachment.RobotArmCoverRuntime.tick(server, box);
+        }
         // Do only once per second because the Item Callback can be slightly laggy (legacy comment).
         if (level.getGameTime() % 20 == 1) {
             scanBatteries(box);
@@ -359,6 +363,13 @@ public final class BatteryBoxBlockEntity extends CoveredEnergyBlockEntity {
      */
     public IItemHandler itemHandler(Direction side) {
         return gatedItemHandler(side, rawItemHandler());
+    }
+
+    public IItemHandler conveyorSource(Direction side) {
+        if (side == null) return null;
+        IItemHandler raw = rawItemHandler();
+        return org.gt6modern.neoforge.attachment.ConveyorCoverHosts.ownedSource(
+            itemHandler(side), (slot, stack) -> raw.insertItem(slot, stack, false));
     }
 
     private IItemHandler rawItemHandler() {

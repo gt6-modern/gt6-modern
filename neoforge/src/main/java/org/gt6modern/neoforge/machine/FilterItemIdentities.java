@@ -60,6 +60,15 @@ public final class FilterItemIdentities {
     private FilterItemIdentities() { }
 
     public static Optional<ItemIdentity> of(ItemStack stack, HolderLookup.Provider registries) {
+        return identify(stack, registries, true);
+    }
+
+    /** Same reviewed carrier/variant extraction without optional component serialization. */
+    public static Optional<ItemIdentity> metadataOnly(ItemStack stack, HolderLookup.Provider registries) {
+        return identify(stack, registries, false);
+    }
+
+    private static Optional<ItemIdentity> identify(ItemStack stack, HolderLookup.Provider registries, boolean optional) {
         Objects.requireNonNull(stack, "stack");
         Objects.requireNonNull(registries, "registries");
         if (stack.isEmpty()) return Optional.empty();
@@ -125,6 +134,8 @@ public final class FilterItemIdentities {
         // Vanilla item damage was ItemStack metadata. GT tool damage lives in TOOL_STATE instead.
         metadata.addProperty("damage", stack.getOrDefault(DataComponents.DAMAGE, 0));
         metadataTypes.add(DataComponents.DAMAGE);
+
+        if (!optional) return Optional.of(new ItemIdentity(carrier, canonical(metadata).toString(), Map.of()));
 
         var ops = registries.createSerializationContext(NbtOps.INSTANCE);
         var patch = DataComponentPatch.CODEC.encodeStart(ops,

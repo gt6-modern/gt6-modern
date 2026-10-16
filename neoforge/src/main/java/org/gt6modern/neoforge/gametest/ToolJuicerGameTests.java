@@ -67,7 +67,7 @@ public final class ToolJuicerGameTests {
         var before = juicer.snapshot();
         require(juicer.fluidHandler().drain(1000, FluidAction.SIMULATE).getAmount() == 1000
             && juicer.snapshot().equals(before), "simulated output drain mutated Juicer");
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET, 2));
         use(helper, juicer, player, .8, .8, Direction.UP);
@@ -84,7 +84,7 @@ public final class ToolJuicerGameTests {
     public void realPlungerUsesActualSourceWorkAndEmptyTankDoesNotDamageTool(GameTestHelper helper) {
         var juicer = place(helper);
         seedWater(helper, juicer, 1500);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         var tool = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_tool_plunger")));
         ToolItemStateAdapter.write(tool, new ToolItemState(1, MaterialId.gt6Modern("steel"),
@@ -108,7 +108,7 @@ public final class ToolJuicerGameTests {
     public void recipeCornerAndSpectatorCannotDrainButOrdinarySideInteractionCan(GameTestHelper helper) {
         var juicer = place(helper);
         seedWater(helper, juicer, 1000);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SPECTATOR);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
         use(helper, juicer, player, .8, .8, Direction.UP);

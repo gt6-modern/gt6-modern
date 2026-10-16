@@ -254,54 +254,58 @@ public final class LegacyColoredMaterialGameTests {
         level.setBlockAndUpdate(placedPos, waterlogged ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState());
 
         ItemStack stack = coloredStack(block, variant);
-        var player = helper.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        var hit = new BlockHitResult(
-            Vec3.atCenterOf(anchor).add(face.getStepX() * .5, face.getStepY() * .5, face.getStepZ() * .5),
-            face, anchor, false
-        );
-        var result = stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
-        check(result.consumesAction(), "BlockItem did not place " + path + " variant " + variant);
-
-        BlockState placed = level.getBlockState(placedPos);
-        check(placed.is(block), "Placement lost registry identity for " + path);
-        var color = placed.getBlock().getStateDefinition().getProperty("color");
-        check(color != null && placed.getValue(color).toString().equals(Integer.toString(variant)),
-            "Placement lost color " + variant + " for " + path);
-        if (path.endsWith("_slab")) {
-            check(placed.getValue(BlockStateProperties.FACING) == face.getOpposite(),
-                "Primary slab lost source occupied half for " + face);
-            check(placed.getValue(BlockStateProperties.WATERLOGGED) == waterlogged,
-                "Primary slab lost water state");
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
+        try {
+            player.setGameMode(GameType.SURVIVAL);
+            player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+            var hit = new BlockHitResult(
+                Vec3.atCenterOf(anchor).add(face.getStepX() * .5, face.getStepY() * .5, face.getStepZ() * .5),
+                face, anchor, false
+            );
+            var result = stack.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, hit));
+            check(result.consumesAction(), "BlockItem did not place " + path + " variant " + variant);
+    
+            BlockState placed = level.getBlockState(placedPos);
+            check(placed.is(block), "Placement lost registry identity for " + path);
+            var color = placed.getBlock().getStateDefinition().getProperty("color");
+            check(color != null && placed.getValue(color).toString().equals(Integer.toString(variant)),
+                "Placement lost color " + variant + " for " + path);
+            if (path.endsWith("_slab")) {
+                check(placed.getValue(BlockStateProperties.FACING) == face.getOpposite(),
+                    "Primary slab lost source occupied half for " + face);
+                check(placed.getValue(BlockStateProperties.WATERLOGGED) == waterlogged,
+                    "Primary slab lost water state");
+            }
+    
+            ItemStack expected = coloredStack(block, variant);
+            check(ItemStack.isSameItemSameComponents(expected, block.getCloneItemStack(level, placedPos, placed)),
+                "Pick block lost colored item state for " + path);
+            var drops = Block.getDrops(placed, level, placedPos, null, player, ItemStack.EMPTY);
+            if (path.startsWith("glass")) {
+                int count = path.endsWith("_slab") ? 40 : 80;
+                check(drops.size() == 1 && drops.getFirst().is(item("form_scrap_gt"))
+                        && drops.getFirst().getCount() == count
+                        && "gt6modern:glass".equals(drops.getFirst().get(Gt6DataComponents.MATERIAL_ID.get())),
+                    "Ordinary glass break must return the source " + count + " Glass scraps");
+                ItemStack silkTool = new ItemStack(Items.DIAMOND_PICKAXE);
+                var silk = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+                    .getOrThrow(Enchantments.SILK_TOUCH);
+                EnchantmentHelper.updateEnchantments(silkTool, mutable -> mutable.set(silk, 1));
+                var silkDrops = Block.getDrops(placed, level, placedPos, null, player, silkTool);
+                check(silkDrops.size() == 1 && ItemStack.isSameItemSameComponents(expected, silkDrops.getFirst()),
+                    "Silk Touch must retain the source colored glass block");
+            } else {
+                check(drops.size() == 1 && ItemStack.isSameItemSameComponents(expected, drops.getFirst()),
+                    "Solid colored carrier drop lost colored item state");
+            }
+    
+            Object encoded = BlockState.CODEC.encodeStart(JavaOps.INSTANCE, placed).getOrThrow();
+            BlockState decoded = BlockState.CODEC.parse(JavaOps.INSTANCE, encoded).getOrThrow();
+            check(decoded.equals(placed), "Serialized state reload lost color/half/water for " + path);
+            level.setBlockAndUpdate(placedPos, Blocks.AIR.defaultBlockState());
+        } finally {
+            GameTestPlayers.release(player);
         }
-
-        ItemStack expected = coloredStack(block, variant);
-        check(ItemStack.isSameItemSameComponents(expected, block.getCloneItemStack(level, placedPos, placed)),
-            "Pick block lost colored item state for " + path);
-        var drops = Block.getDrops(placed, level, placedPos, null, player, ItemStack.EMPTY);
-        if (path.startsWith("glass")) {
-            int count = path.endsWith("_slab") ? 40 : 80;
-            check(drops.size() == 1 && drops.getFirst().is(item("form_scrap_gt"))
-                    && drops.getFirst().getCount() == count
-                    && "gt6modern:glass".equals(drops.getFirst().get(Gt6DataComponents.MATERIAL_ID.get())),
-                "Ordinary glass break must return the source " + count + " Glass scraps");
-            ItemStack silkTool = new ItemStack(Items.DIAMOND_PICKAXE);
-            var silk = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
-                .getOrThrow(Enchantments.SILK_TOUCH);
-            EnchantmentHelper.updateEnchantments(silkTool, mutable -> mutable.set(silk, 1));
-            var silkDrops = Block.getDrops(placed, level, placedPos, null, player, silkTool);
-            check(silkDrops.size() == 1 && ItemStack.isSameItemSameComponents(expected, silkDrops.getFirst()),
-                "Silk Touch must retain the source colored glass block");
-        } else {
-            check(drops.size() == 1 && ItemStack.isSameItemSameComponents(expected, drops.getFirst()),
-                "Solid colored carrier drop lost colored item state");
-        }
-
-        Object encoded = BlockState.CODEC.encodeStart(JavaOps.INSTANCE, placed).getOrThrow();
-        BlockState decoded = BlockState.CODEC.parse(JavaOps.INSTANCE, encoded).getOrThrow();
-        check(decoded.equals(placed), "Serialized state reload lost color/half/water for " + path);
-        level.setBlockAndUpdate(placedPos, Blocks.AIR.defaultBlockState());
     }
 
     private static void exerciseMerge(
@@ -318,36 +322,40 @@ public final class LegacyColoredMaterialGameTests {
         var color = (IntegerProperty) slab.getStateDefinition().getProperty("color");
         slabState = slabState.setValue(color, variant);
         level.setBlockAndUpdate(pos, slabState);
-        var player = helper.makeMockServerPlayerInLevel();
-        player.setGameMode(GameType.SURVIVAL);
-        Direction emptyFace = occupiedHalf.getOpposite();
-        var hit = new BlockHitResult(Vec3.atCenterOf(pos), emptyFace, pos, false);
-
-        ItemStack wrongColor = coloredStack(slab, (variant + 1) & 15);
-        player.setItemInHand(InteractionHand.MAIN_HAND, wrongColor);
-        player.gameMode.useItemOn(player, level, wrongColor, InteractionHand.MAIN_HAND, hit);
-        check(level.getBlockState(pos).equals(slabState), "Different color must not merge the occupied slab");
-        assertAdjacentPlacement(level.getBlockState(pos.relative(emptyFace)), slab, (variant + 1) & 15,
-            wrongColor, "different color");
-        level.setBlockAndUpdate(pos.relative(emptyFace), Blocks.AIR.defaultBlockState());
-
-        ItemStack wrongFamily = coloredStack(otherSlab, variant);
-        player.setItemInHand(InteractionHand.MAIN_HAND, wrongFamily);
-        player.gameMode.useItemOn(player, level, wrongFamily, InteractionHand.MAIN_HAND, hit);
-        check(level.getBlockState(pos).equals(slabState), "Different family must not merge the occupied slab");
-        assertAdjacentPlacement(level.getBlockState(pos.relative(emptyFace)), otherSlab, variant,
-            wrongFamily, "different family");
-        level.setBlockAndUpdate(pos.relative(emptyFace), Blocks.AIR.defaultBlockState());
-
-        ItemStack matching = coloredStack(slab, variant);
-        player.setItemInHand(InteractionHand.MAIN_HAND, matching);
-        player.gameMode.useItemOn(player, level, matching, InteractionHand.MAIN_HAND, hit);
-        BlockState merged = level.getBlockState(pos);
-        var fullColor = (IntegerProperty) full.getStateDefinition().getProperty("color");
-        check(merged.is(full) && merged.getValue(fullColor) == variant,
-            "Matching slab must form its full block and preserve color");
-        check(matching.isEmpty(), "Successful slab merge must consume exactly one item");
-        level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
+        try {
+            player.setGameMode(GameType.SURVIVAL);
+            Direction emptyFace = occupiedHalf.getOpposite();
+            var hit = new BlockHitResult(Vec3.atCenterOf(pos), emptyFace, pos, false);
+    
+            ItemStack wrongColor = coloredStack(slab, (variant + 1) & 15);
+            player.setItemInHand(InteractionHand.MAIN_HAND, wrongColor);
+            player.gameMode.useItemOn(player, level, wrongColor, InteractionHand.MAIN_HAND, hit);
+            check(level.getBlockState(pos).equals(slabState), "Different color must not merge the occupied slab");
+            assertAdjacentPlacement(level.getBlockState(pos.relative(emptyFace)), slab, (variant + 1) & 15,
+                wrongColor, "different color");
+            level.setBlockAndUpdate(pos.relative(emptyFace), Blocks.AIR.defaultBlockState());
+    
+            ItemStack wrongFamily = coloredStack(otherSlab, variant);
+            player.setItemInHand(InteractionHand.MAIN_HAND, wrongFamily);
+            player.gameMode.useItemOn(player, level, wrongFamily, InteractionHand.MAIN_HAND, hit);
+            check(level.getBlockState(pos).equals(slabState), "Different family must not merge the occupied slab");
+            assertAdjacentPlacement(level.getBlockState(pos.relative(emptyFace)), otherSlab, variant,
+                wrongFamily, "different family");
+            level.setBlockAndUpdate(pos.relative(emptyFace), Blocks.AIR.defaultBlockState());
+    
+            ItemStack matching = coloredStack(slab, variant);
+            player.setItemInHand(InteractionHand.MAIN_HAND, matching);
+            player.gameMode.useItemOn(player, level, matching, InteractionHand.MAIN_HAND, hit);
+            BlockState merged = level.getBlockState(pos);
+            var fullColor = (IntegerProperty) full.getStateDefinition().getProperty("color");
+            check(merged.is(full) && merged.getValue(fullColor) == variant,
+                "Matching slab must form its full block and preserve color");
+            check(matching.isEmpty(), "Successful slab merge must consume exactly one item");
+            level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+        } finally {
+            GameTestPlayers.release(player);
+        }
     }
 
     private static void assertAdjacentPlacement(

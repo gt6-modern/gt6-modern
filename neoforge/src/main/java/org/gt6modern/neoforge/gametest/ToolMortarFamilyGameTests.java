@@ -227,7 +227,7 @@ public final class ToolMortarFamilyGameTests {
     }
 
     private static ServerPlayer realPlayer(GameTestHelper helper) {
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         require(!(player instanceof FakePlayer),
             "positive Mortar fixture must be a ServerPlayer and not a FakePlayer");
         player.getInventory().clearContent();

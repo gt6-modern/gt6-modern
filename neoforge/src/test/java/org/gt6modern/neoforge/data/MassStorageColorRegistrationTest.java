@@ -18,18 +18,21 @@ class MassStorageColorRegistrationTest {
     @Test void actualClientColorRegistrationsBootstrapMassStorageMaterials() throws Exception {
         var blocks = construct(BlockColors.class);
         var items = construct(ItemColors.class);
-        invokeCallbacks(new RegisterColorHandlersEvent.Block(blocks));
-        invokeCallbacks(new RegisterColorHandlersEvent.Item(items, blocks));
+        var bus = net.neoforged.bus.api.BusBuilder.builder().build();
+        Gt6Client.bootstrap(bus);
+        bus.post(new RegisterColorHandlersEvent.Block(blocks));
+        bus.post(new RegisterColorHandlersEvent.Item(items, blocks));
 
         var standard = Gt6Blocks.machineBlocks().get(net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/storage_item/6000186"));
         assertNotNull(standard, "Standard mass storage 6000186 must be registered");
         var standardBlock = standard.get();
         assertTrue(standardBlock instanceof MachineBlock, "6000186 must be a MachineBlock");
         String standardMaterial = ((MachineBlock) standardBlock).entry().materialId();
-        assertTrue(standardMaterial.isEmpty(), "6000186 materialId must be empty");
+        assertEquals("gt6modern:lead", standardMaterial, "the published representative now carries its source material");
+        int leadColor = CompleteMaterialAppearance.display(MaterialId.parse(standardMaterial)).argb();
         var standardStack = new ItemStack(standardBlock);
-        assertEquals(-1, blocks.getColor(standardBlock.defaultBlockState(), null, BlockPos.ZERO, 0), "6000186 block tint0 must be neutral -1");
-        assertEquals(-1, items.getColor(standardStack, 0), "6000186 item tint0 must be neutral -1");
+        assertEquals(leadColor, blocks.getColor(standardBlock.defaultBlockState(), null, BlockPos.ZERO, 0), "6000186 block tint0 must be Lead");
+        assertEquals(leadColor, items.getColor(standardStack, 0), "6000186 item tint0 must be Lead");
         assertEquals(-1, blocks.getColor(standardBlock.defaultBlockState(), null, BlockPos.ZERO, 1), "6000186 block overlay1 must be -1");
         assertEquals(-1, items.getColor(standardStack, 1), "6000186 item overlay1 must be -1");
 
@@ -62,7 +65,7 @@ class MassStorageColorRegistrationTest {
                 () -> assertEquals(-1, items.getColor(stack, 2),
                     "item overlay2 for " + entry.getKey()));
         }
-        assertEquals(19, count, "Expected 19 registered mass storage color entries");
+        assertEquals(78, count, "60 Standard plus the retained 18 other mass-storage products");
     }
 
     private static <T> T construct(Class<T> type) throws Exception {
@@ -71,12 +74,54 @@ class MassStorageColorRegistrationTest {
         return constructor.newInstance();
     }
 
-    private static void invokeCallbacks(Object event) throws Exception {
-        for (var method : Gt6Client.class.getDeclaredMethods()) {
-            if (method.getParameterCount() == 1 && method.getParameterTypes()[0] == event.getClass()) {
-                method.setAccessible(true);
-                method.invoke(null, event);
+    @Test
+    void actualClientColorEventsCoverAll120DrawerAndStandardItemsAndEveryWorldState() throws Exception {
+        var blocks = construct(BlockColors.class);
+        var items = construct(ItemColors.class);
+        var bus = net.neoforged.bus.api.BusBuilder.builder().build();
+        Gt6Client.bootstrap(bus);
+        bus.post(new RegisterColorHandlersEvent.Block(blocks));
+        bus.post(new RegisterColorHandlersEvent.Item(items, blocks));
+        var variants = org.gt6modern.core.machine.MaterialDrawerMassVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var id = net.minecraft.resources.ResourceLocation.parse(variant.entry().id().toString());
+            var block = Gt6Blocks.machineBlocks().get(id).get();
+            int expected = CompleteMaterialAppearance.display(variant.materialId()).argb();
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                assertEquals(expected, blocks.getColor(state, null, BlockPos.ZERO, 0), id.toString());
+                for (int tint : new int[]{-1, 1, 2}) {
+                    assertEquals(-1, blocks.getColor(state, null, BlockPos.ZERO, tint), id + " untinted layer " + tint);
+                }
             }
+            var stack = new ItemStack(block);
+            assertEquals(expected, items.getColor(stack, 0), id.toString());
+            for (int tint : new int[]{-1, 1, 2}) assertEquals(-1, items.getColor(stack, tint), id.toString());
+        }
+    }
+    @Test
+    void actualClientColorEventsCoverAll120HoppersAndEveryWorldState() throws Exception {
+        var blocks = construct(BlockColors.class);
+        var items = construct(ItemColors.class);
+        var bus = net.neoforged.bus.api.BusBuilder.builder().build();
+        Gt6Client.bootstrap(bus);
+        bus.post(new RegisterColorHandlersEvent.Block(blocks));
+        bus.post(new RegisterColorHandlersEvent.Item(items, blocks));
+        var variants = org.gt6modern.core.machine.MaterialHopperVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var id = net.minecraft.resources.ResourceLocation.parse(variant.entry().id().toString());
+            var block = Gt6Blocks.machineBlocks().get(id).get();
+            int expected = CompleteMaterialAppearance.display(variant.materialId()).argb();
+            for (var state : block.getStateDefinition().getPossibleStates()) {
+                assertEquals(expected, blocks.getColor(state, null, BlockPos.ZERO, 0), id.toString());
+                for (int tint : new int[]{-1, 1, 2}) {
+                    assertEquals(-1, blocks.getColor(state, null, BlockPos.ZERO, tint), id + " untinted layer " + tint);
+                }
+            }
+            var stack = new ItemStack(block);
+            assertEquals(expected, items.getColor(stack, 0), id.toString());
+            for (int tint : new int[]{-1, 1, 2}) assertEquals(-1, items.getColor(stack, tint), id.toString());
         }
     }
 }

@@ -127,6 +127,8 @@ public final class CatalogAttachmentRuntime {
     }
 
     private static AttachmentRuntimeAction action(AttachmentCatalogEntry entry) {
+        if (PressureValveCoverProfile.find(entry.id()).isPresent() || DrainCoverProfile.find(entry.id()).isPresent()
+                || CraftingCoverState.isCrafting(entry.id())) return AttachmentRuntimeAction.NONE;
         return switch (entry.legacyClass()) {
             case "CoverPump" -> AttachmentRuntimeAction.TRANSFER_FLUID;
             case "CoverConveyor", "CoverRobotArm" -> AttachmentRuntimeAction.TRANSFER_ITEM;
@@ -134,7 +136,6 @@ public final class CatalogAttachmentRuntime {
             case "CoverPressureValve" -> AttachmentRuntimeAction.RELEASE_PRESSURE;
             case "CoverVent" -> AttachmentRuntimeAction.COLLECT_AIR;
             case "CoverDrain" -> AttachmentRuntimeAction.DRAIN_WORLD_FLUID;
-            case "CoverCrafting" -> AttachmentRuntimeAction.OPEN_CRAFTING;
             case "CoverRedstoneConductorOUT" -> AttachmentRuntimeAction.FORWARD_REDSTONE;
             default -> entry.kind() == AttachmentKind.LOGISTICS_BUS
                 || entry.kind() == AttachmentKind.LOGISTICS_DISPLAY

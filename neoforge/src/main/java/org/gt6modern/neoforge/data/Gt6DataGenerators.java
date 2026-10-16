@@ -177,6 +177,24 @@ public final class Gt6DataGenerators {
             new B01WorldResourceRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(event.includeServer(),
+            new ConveyorCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new PumpCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new DrainCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new CraftingCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new VentCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new PressureValveCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new B04CoverCircuitTagProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new RobotArmCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new RetrieverCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new EnderGarbageBinCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new MechanicalSafeCraftingRecipeProvider(event.getGenerator().getPackOutput()));
@@ -186,6 +204,12 @@ public final class Gt6DataGenerators {
             new MaterialStorageCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new ChestLockerCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new DrawerMassCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new HopperCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new ItemBarrelBoxCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new FluidPipelineCraftingRecipeProvider(event.getGenerator().getPackOutput())
@@ -201,11 +225,15 @@ public final class Gt6DataGenerators {
         event.getGenerator().addProvider(event.includeServer(),
             new FilterBlockCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
+            new UsbSwitchCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new BottleCrateCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new StorageInserterCraftingRecipeProvider(event.getGenerator().getPackOutput())
         );
+        event.getGenerator().addProvider(event.includeServer(),
+            new UniversalExtenderCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new BookshelfCraftingRecipeProvider(event.getGenerator().getPackOutput())

@@ -1028,9 +1028,6 @@ PR408 unreadable recovery follow-up: the versioned modern cover payload is stage
 
 See [candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md). Official1518-entry catalog/resource generation, repeat zero-delta,108 focused cases,11 native cases,3 distinct-process restart phases and final4432-case Java test/build passed. These are this candidate's own results; upstream/client/TCP/formal full-GameTest boundaries remain in the report.
 
-
-PR408 live-cover/tick correction (2026-10-15): pinned `gregapi/tileentity/base/TileEntityBase06Covers.onTickFirst`, `onTick`, `checkCoverValidity` and `gregapi/tileentity/inventories/MultiTileEntitySafe.allowCovers` remain REWRITE_PLATFORM. Mechanical Safe preserves its cover refresh/refund lifecycle without invoking generic energy generation. Unreadable modern live `covers` tags are preserved independently of recovery slots; Safe-only shape checks avoid lossy default decoding. No raw legacy NBT compatibility or broader storage-family completion is claimed.
-
 ## B04 material Bookshelves and Bottle Crates (2026-10-12 candidate)
 
 - `KEEP_LOGIC` / `TRANSLATE_MODEL`: pinned `Loader_MultiTileEntities.java:143–144,186–245` expands the same fixed 60 material calls into Bookshelf7100–7159 and Bottlecrate8600–8659, with exact source material expressions, unmultiplied H/R and nonmirrored tool recipes. Existing representative registry identities7100188/8600189 remain Lead; the118 new IDs equal their source IDs. `MaterialStorageVariant` limits dispatch to these two families; other material templates and GT17 wood stay unchanged.
@@ -1060,3 +1057,184 @@ Pinned source GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1:
 - Historical modern0177/7300183 default64 and7300183 direct fullness comparator → `INTENTIONAL_CHANGE`; retain existing modern saves/circuits while new identities use source limits and comparator behavior. See the corresponding decision entry.
 
 Generic paint/recolor/decolor consumers, upstream B02 manufacturing, reinforced wood Chest, Charging Locker and GT wood are not marked MIGRATED by this stage. Execution evidence is separate in `reports/B04-MATERIAL-CHEST-LOCKER-STAGE-2026-10-12.md`.
+
+## B04 GT native wood Bookshelves / Bottle Crates (2026-10-12 candidate)
+
+Pinned source `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`:
+
+- **TRANSLATE_MODEL:** `gregapi/load/LoaderWoodDictionary.java:64–175`, `gregtech/loaders/a/Loader_Woods.java:62–86`, `gregapi/wooddict/PlankEntry.java:55–123` → finite17 `NativeWoodStorageVariant` identities. Source PlankData indices6,7,37,38,39,97,98,99,54,55,62,63,100,101,102,103,239 map to registered planks variants0–15 / single planks2. No other source index or fireproof alias is activated.
+- **KEEP_LOGIC / TRANSLATE_MODEL:** `Loader_MultiTileEntities.java:181–184` → exact17 Bookshelf and17 Bottle Crate catalog rows, source provenance/strength/fire, source tool shapes and no mirror. Dead7900227 is reused rather than replaced by7900. `LoaderWoodDictionary:666` index200/foreign Beech7800228 stays unchanged; native Blue Spruce has7839/8939.
+- **REWRITE_PLATFORM:** `MultiTileEntityBookShelf:65–74,144–187,329–369`, `MultiTileEntityBottleCrate:60–66,143–239`, `TileEntityBase07Paintable:48–63` → existing28×1/9-cell runtimes, original tools/offhand/controls/automation/portable lifecycle, exact model consumers. No new gameplay runtime/schema/render path; native woods have no material-based magical/glowing/tint behavior.
+- **TRANSLATE_MODEL:** `BlockTreePlanks:36–58`, `BlockTreePlanks2:42–45`, `gregapi/old/Textures:330–365`, `IconContainerCopied:38–61` → exact already-imported17 CC0 sprites, unchanged source-frame geometry, bilingual stable product keys. No PNG is added or modified.
+- **KEEP_LOGIC:** `MultiTileEntityRegistry:208`, `CR:161–169,344–356`, `LoaderOreDictReRegistrations:653,963–974` → six/three exact planks plus s/f/r; crate additionally consumes two independent ANY.Wood bolts and one registered glue container. Existing source tool wear100/400/800 and glass/bucket remainders are reused.
+- **INTENTIONAL_CHANGE:** retain previously published Dead7900227/default64 item stacks, whereas33 new identities use source16. Foreign7800228/default64 and its saved state remain unchanged. See corresponding decision.
+- **DROP_PENDING:** upstream B02 tools/bolts/glue manufacture and B06 trees→planks→placed/harvested plank variant fidelity remain provider boundaries. Component-bearing real registered ingredients and furniture acquisition do not prove those upstream chains. Foreign wood compatibility remains outside this B04 family.
+
+Validation status is separate in [the native-wood stage report](reports/B04-NATIVE-WOOD-STORAGE-2026-10-12.md); this mapping does not close B04.
+
+The34-product native-wood boundary now has candidate-specific19 native cases, physical chunk reload, three independent restart processes and4492 root Java tests/build, plus unchanged49,566 generated hashes. Exact execution/cache and broader pending dependencies remain in the stage report; no extra upstream mapping is promoted by those results.
+
+## B04 reinforced wooden Chest60-product stage (2026-10-12)
+
+- Loader_MultiTileEntities L133/L186–245 → finite WOOD_CHEST identity/catalog/recipe expansion: TRANSLATE_MODEL. All60 IDs500–559, old modern500178 preserved,59 new identities. Half metal H/R; sSw/RCR/SSS with exact vanilla chest/trapped inputs and independently mixed ANY.W forms.
+- MultiTileEntityChest → existing54-slot runtime/menu/tool/lid/lifecycle: KEEP_LOGIC / REWRITE_PLATFORM. Actual fire150 follows Base05→Root; unused NBT declaration12×0/48×100 is separately preserved. Wood sound/axe0 and hand-harvest semantics are distinct from the metal chest branch.
+- Exact CC0 woodchest two-sheet textures → existing dynamic renderer/static closed item geometry: REWRITE_PLATFORM. Reinforcement colored only, wood overlay untinted; all materials ambient-lit.
+- Existing500178 paid covers → existing recovery-only private component; no new cover behavior or schema. See [stage report](reports/B04-REINFORCED-WOOD-CHEST-STAGE-2026-10-12.md). Validation at21c5ea15 passed12 native cases, three independent restart processes,4496 Java tests/build and unchanged49,863-resource regeneration. Later source audit found missing shared explosion-to-global-garbage-pool transfer; that source mapping remains incomplete pending the next candidate. B04 remains open.
+
+- Existing500178 paid covers → existing recovery-only private component; no new cover behavior or schema. See [stage report](reports/B04-REINFORCED-WOOD-CHEST-STAGE-2026-10-12.md). Implementation validation is pending; B04 remains open.
+
+### B04 Drawer＋Standard Mass Storage full material families — 2026-10-12 candidate
+
+- `gregtech/loaders/b/Loader_MultiTileEntities.java` L140/L141 and metalset L186–245 — TRANSLATE_MODEL: exact120 source products and118 new stable IDs; real same-material Chest and source tool/form crafting.
+- `gregtech/tileentity/inventories/MultiTileEntityDrawerQuad` click/SLOTS/sided/allowCovers and `gregapi/data/CS.FACING_ROTATIONS`, `gregapi/util/UT.Code.getFacingCoordsClicked` — KEEP_LOGIC:144 physical slots, four36-slot menus, exact six-facing clicks and world-side mapping.
+- `gregapi/tileentity/base/TileEntityBase09FacingSingle` placement/wrench/cover validity — REWRITE_PLATFORM: new `CatalogDrawerBlock`, existing shared host/runtime, six-state direction and one-time paid-cover return.
+- `gregapi/tileentity/base/TileEntityBase06Covers` L140–162 — KEEP_LOGIC: actual typed crowbar returns a paid cover once for10000 work, including historical front-cover recovery and the final usable durability point.
+- `gregapi/tileentity/base/TileEntityBase05Inventories.onExploded` — KEEP_LOGIC: each of144 slots consumes nextInt(3); nonzero calls GarbageGT.trash: deposit the whole stack into the existing world garbage pool before clearing; survivors use normal once-only removal.
+- `gregapi/tileentity/inventories/MultiTileEntityMassStorage` L538–565 and L593–624 — KEEP_LOGIC: horizontal Standard, two source access lanes, one million capacity, whole/filter clearing and original explosion/portable ordering. Existing modern partial remainder preservation remains intentional.
+- `gregapi/block/multitileentity/MultiTileEntityBlock.getHarvestLevel`, `TileEntityBase07Paintable` — TRANSLATE_MODEL: clamp material tool quality0..15, exact source H/R, metal sound and both fire hooks0 through existing wrench payment.
+- DrawerQuad and `MultiTileEntityMassStorageStandard.getTexture2`/numeric rendering — REWRITE_PLATFORM: colored/overlay model layers, four source GLOWING material consumers, six-direction Drawer precedence and exact120 identity color/display wiring.
+- Published stack64 representatives and Lead Drawer comparator — INTENTIONAL_CHANGE: preserve previously shipped modern saves; new118 items use16 and new59 Drawers do not gain non-source comparator.
+
+Pinned source remains `3703e40308c8c030763fd6297dea8b210d2a77b1`. Current verification status: [stage report](reports/B04-DRAWER-STANDARD-MASS-STAGE-2026-10-12.md).
+
+The complete Drawer/Standard candidate73f6c695 now has official1964 generation,15 exact-bound native passes, three real-process persistence passes and4522 Java tests/build. Corrected shared explosion pool transfer is covered by actual Drawer/Chest/Locker/reinforced world consumers and persisted Dump recovery. Formal full-suite COMPLETE/inherited failures remain bounded in the Drawer/Standard stage report.
+
+
+### B04 Material Hopper and Queue Hopper source candidate (2026-10-12)
+
+Pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`, `Loader_MultiTileEntities.java:102,145–146,186–245` maps to the finite 60×2 MaterialHopperVariant family and source-crafting provider (TRANSLATE_MODEL). Hopper and QueueHopper retain CatalogHopperRuntime/HopperTransferPolicy/world endpoints/menu/cover/settings ownership (KEEP_LOGIC / REWRITE_PLATFORM), including output-facing with UP disabled, world-DOWN access to the above source, Queue slot0/last projection, source 1–36 slots and level0 wrench harvesting. Base05Inventories.onExploded → CS.GarbageGT.trash enters the existing world-owned EnderGarbageItemPool before clearing selected stacks; Dump is the existing recovery consumer, not a new inventory mechanism. Empty slots consume RNG. Only colored source layers tint and receive GLOWING fullbright; the 12 already imported CC0 textures are unchanged. The candidate is not a completed validation or merged-family claim; see the stage report.
+
+
+### B04 Item Barrel / Plastic Box finite acquisition and physical stage — 2026-10-13
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`:
+- `Loader_MultiTileEntities.java:109,155–178` → `ItemBarrelBoxVariant` / `ItemBarrelBoxCraftingRecipeProvider`: TRANSLATE_MODEL. Exactly13 existing Barrel and4 existing Box identities, zero new catalog/registrations;15 real material-component recipes plus4 fresh reset conversions. Skyroot/Weedwood true plank providers remain DROP_PENDING, without fake plate substitutions.
+- `gregapi/util/CR.java:344–356`, `MultiTileEntityRegistry.add:206–208` → existing source_crafting: KEEP_LOGIC. Barrel `rCs/PSP/PSP` uses r=softhammer (L355), s=saw; file is f (L344). Box4 screwdriver positions remain distinct and not mirrored.
+- `LoaderOreDictReRegistrations.java:636–637`, `LoaderItemData.java:2578–2579` → actual supported ANY.Wood plates, six source vanilla planks,17 native GT plank variants and fireproof carriers, exact chest/trapped pair. Supported stick_long ANY.Iron/MagicIron memberships use existing profiles (TRANSLATE_MODEL).
+- `MultiTileEntityMassStorageBarrel` / `MultiTileEntityMassStorageBox` → unchanged shared MassStorage inventory, tools, display, portable state and removal (KEEP_LOGIC / REWRITE_PLATFORM). No new storage schema or algorithms.
+- `TileEntityBase07Paintable:59–61,106–110` / `MultiTileEntityBlock:275–278` / aUtilWood L109 → wood sound, nonopaque shell with maximum light obstruction15, declared fire0/100, axe effectiveness. Source redstoneLight hand-harvest remains; material tool-quality metadata does not make these containers wrench-only (REWRITE_PLATFORM).
+- `MultiTileEntityMassStorage:544–565` → whole/filter slot killed before Base05 explosion, no whole-stack garbage-pool credit; existing loot-before-removal sealed shell and partial preservation retained. No Chest/Hopper garbage behavior is copied (KEEP_LOGIC / existing INTENTIONAL_CHANGE).
+- Historical modern17 empty-stack64 vs source16 is retained (INTENTIONAL_CHANGE); positive-content portable stacks1 unchanged. Source CR.DEF_NCC reset cycle6996→6993→6994→6995→6996 deliberately discards arbitrary input state and produces fresh fixed outputs, including sealed content loss (KEEP_LOGIC).
+
+Source-only checkpoint. Full test/build, official generation, native and independent process evidence remain NOT_RUN. See [stage report](reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md). No upstream natural production or B04 completion is asserted.
+
+
+### Item Barrel / Plastic Box acceptance update — 2026-10-13
+
+Final tested source0114dea3 retains2082 catalog entries and adds0 registrations;15 acquisition recipes plus4 explicitly destructive fresh-output resets are generated. Skyroot/Weedwood remain blocked on real plank providers. Final4558 Java tests have zero failures/errors/skips (NeoForge2134 fresh, other modules UP-TO-DATE), official build/gates pass,51,657 generated resources are stable with zero writes/deletes. Barrel10 focused native and three independent restart processes pass. Default full native on precedingf4dd34de is1166/1159PASS/7 requiredFAIL, including all13 Hopper+10 Barrel PASS; subsequent one-line Weight fixture correction passes its exact native case, without a new full-suite-green claim. LU passes this full run but its historical failure cause remains unknown. See [final acceptance and historical boundaries](reports/B04-ITEM-BARREL-PLASTIC-BOX-STAGE-2026-10-13.md#final-acceptance--2026-10-13-0310-utc). B04 remains ACTIVE.
+
+### B04 Conveyor ten-tier source consumer — 2026-10-13
+
+Fixed `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`:
+- `gregapi/cover/covers/CoverConveyor.java:40–91`: KEEP_LOGIC / REWRITE_PLATFORM. Exact10 Conveyor profile, server-global512→1 phase, no energy, cover-stopped pre-tick, persisted outward, pipe import-default/locked tool direction; source surface/back arrows via existing renderer.
+- `gregtech/items/MultiItemTechnological.java:48–56,418–423`, `MT.CABLES_01`, `ANY.Cu/Rubber`, `CS.VN`: TRANSLATE_MODEL. Existing item/attachment identities,10 real source_crafting recipes and complete ULV→PUV1 names. Motor manufacturing remains the B02 input boundary; no new IDs or generalized resolver change.
+- `gregapi/util/ST.java:455–480,617–628,663–775`: KEEP_LOGIC / REWRITE_PLATFORM. First ascending source/destination slot pair,64/item/slot total cap, real physical opposite sides, components, loaded double chest, collision/rail refusal, air and recoverable pool world put. Exact owned source restitution adapts the old synchronous inventory API.
+- `gregapi/data/CS.java:1368+` (`GarbageGT.trash`) and `gregtech/tileentity/inventories/MultiTileEntityEnderGarbageDump.java:68–76,106–134`: REWRITE_PLATFORM. Same existing EnderGarbageItemPool/Dump, exact accepted amount; saturation and failed spawn correction is an INTENTIONAL_CHANGE documented in DECISIONS.
+- `gregapi/tileentity/base/TileEntityBase06Covers.java:139–166`: REWRITE_PLATFORM. Real screwdriver/crowbar and one paid recovery; no free Conveyor USE remove. Existing host authority checks retained and finite Conveyor checks added.
+- `gregapi/tileentity/inventories/MultiTileEntitySafe.java:107–114`: KEEP_LOGIC. Legal non-front cover installation with zero accessible automation slots; no unlocked-inventory bypass.
+- B04 Portal/Extender/Filter relay, B02 processing output and B07 formed/part ownership tails: DROP_PENDING for this consumer stage, paid recovery preserved. These are explicit unfinished host consumers, not a claim that all source hosts have migrated.
+
+Finite Conveyor implementation on `fdddd90a` has Java/build4,642 PASS, stable51,667-resource generation, all41 ordinary native identities PASS and fresh three-process restart PASS. Default full native result1,221/1,215/6 remains FAIL on six retained environment cases; independent TCP and external draft review remain open. See exact heads and retained failures in [acceptance status](reports/B04-CONVEYOR-COVER-ACCEPTANCE-2026-10-13.md).
+
+### B04 Pump Covers (source candidate, 2026-10-13)
+
+Pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`: MultiItemTechnological IDs 12020–12029, CS.VN tier labels ULV through PUV1, CoverPump server phase 5 modulo 20, 250 × 4^tier L budget. PumpCoverProfile and literal source fixtures preserve each identity. TXO/dPw/OMT source-crafting uses two screws, rotor, curved plate, two ANY.Rubber rings, same-tier Motor, screwdriver and wrench; Osmium is `osmium_elemental`. Motor manufacture and B02 natural ingredient acquisition remain explicit delivery dependencies.
+
+Actual consumer is limited to owned Catalog/Bronze fluid pipes, basic-processing machines and steam boiler 1202; adjacent owned Barrel/Drum storage is usable, with real sided policies and original-slot rollback. No world-fluid harvesting or relayed/unknown ownership is introduced. The initial source-only checkpoint was untested; the source-bound validation below supersedes that checkpoint status without declaring B04 complete.
+
+B04 historical crate preservation follow-up (2026-10-13): old Oak8700229 and Lead8600189 stage crate main plus independent paid-cover snapshot before committing either. Bad present root/envelope/main/covers retain the complete original incoming Tag and block interaction, cached automation, ordinary harvest/explosion and refunds until a supported snapshot replaces both fields. Supported missing main/covers mean the legitimate empty historical shell/layout; absent outer field stays a partial-update no-op. This closes PR410 [review r4256966807](https://github.com/gt6-modern/gt6-modern/pull/410#discussion_r4256966807), including fresh/reused recovery without stale refunds; forced world edits remain outside this contract. Other machine families, Key/Safe repair paths and the shared cover codec are unchanged. New source-bound validation is pending; see the [material report](reports/B04-MATERIAL-BOOKSHELVES-BOTTLE-CRATES-2026-10-12.md).
+
+
+B04 isolated historical crate fire follow-up (2026-10-13): PR410 review r4257332045 showed FireBlock.checkBurnOut can remove old Oak without mining/explosion guards. Only hasUnreadableBottleCrateSnapshot now yields0 in both existing fire hooks; readable Oak150/Lead0 remain unchanged. The same isolated state denies canEntityDestroy for proven Wither/Dragon vanilla callers; other results delegate unchanged. No new piston/fluid/Enderman behavior or generic framework is added. Prepared real fire-engine, independently observed scheduled-fire and limited boss permission-hook checks are pending execution; prior6df results retain their original scope. See the material-stage report for the exact source boundary.
+
+
+### B04 Pump finite consumer validation — 2026-10-13
+
+Final executable/test head `2965b985dc09c998b2a141ddd42a66dc4521b11c` (tree `fd513c1d6950ebded213ca7ebb1f391bfc49e592`) retains all final Conveyor `e13ba070` ancestry and the separately reviewed historical-crate corrections. All40 Pump ordinary native identities pass in the complete1,265-case formal run; Java/build4,681 pass. The three real Pump restart processes passed on `ca6035f5` before the final change to a separate lifecycle test's entity-IO readiness. Real source-fluid components, exact pipe channel identity/received-from, per-processing-tank payloads, legal old paid recovery, natural phase and ordinary host routing are covered. Unknown owners, relays and world-fluid extraction remain inactive; this finite host set is not all legacy fluid inventories.
+
+Legacy `FL.java:85` marks steam POWER_CONDUCTING, and `TileEntityBase08Barrel.java:234` rejects that class independently of proof flags. The first boiler fixture incorrectly used a Drum steam sink; its zero acceptance and eventual overpressure were retained as test failures, not a production defect. The corrected fixture uses the existing Bronze fluid pipe, checks real SIMULATE steam admission, then observes real coal ignition, heat, Pump water feed and original boiler steam output without heat injection or manual ticks. No Drum policy or boiler budget was relaxed. Motor manufacture and natural B02 inputs are still incomplete upstream acquisition dependencies.
+
+
+### B04 Robot Arm finite raw-slot consumer — 2026-10-13
+
+Pinned3703e403 `CoverRobotArm.java:42–116`, `MultiItemTechnological.java:48–53,422` and `ST.java:513–555,667–698`: KEEP_LOGIC / REWRITE_PLATFORM. Ten existing12080–12089 identities preserve global512→1 phases, independent direction/signed raw selection, first successful pair, stopped state, exact paid tools and source arrow surfaces. Selected slots use actual raw numbering and any-face permission; the opposite endpoint uses physical-sided traversal. Queue raw-last, Drawer144, Bookshelf book-only and Mass virtual whole-count semantics have explicit adapters. Known item pipes preserve actual received-from effects; Battery has no Arm energy fee. Finite ownership/current-instance and shared physical-owner rejection bound platform support; unknown relay/part/delegate inventories remain DROP_PENDING.
+
+Tested89b40ffa/tree8e4a510b:4,733 Java/build PASS, Robot35 automatic native PASS in both targeted and complete default formal, plus three real retained-world JVM phases PASS. Default formal is1,300/1,292/8 environment FAIL, with unchanged failure IDs versus final Pump. Recipe provider is still unregistered and acquisition OPEN; no new circuit providers/tags or recipes are generated. See [source-bound report](reports/B04-ROBOT-ARM-COVER-RUNTIME-2026-10-13.md).
+
+
+### B04 Retriever1031 finite inbound consumer — 2026-10-13
+
+Pinned3703e403 CoverRetrieverItem.java:49–149, ITileEntityItemPipe.java:75–104 and MultiTileEntityPipeItem.java:272–273: KEEP_LOGIC / REWRITE_PLATFORM. Exact1031 preserves signed global%20==15 or gated pending, stopped state, inbound connected/capacity scan, direct external inventory to cover neighbor, first1–64 slot pair and all visited-prefix fees. Inventory masks/origin are not source predicates. Two pipe families remain independent; loaded world arms are authoritative over a stale onPlace BE cache. Paid tools and carrier+variant sampling retain optional-data independence and empty-sample all-pass in both inversions. Unknown owners/transactions remain DROP_PENDING.
+
+Final9c38b10d:4,761 Java/build PASS (2,295 fresh;2,466 reused),14 Retriever automatic native PASS in both targeted and complete formal, and three real same-world JVM ABC phases PASS. Full default formal1,314/1,306/8 remains environment FAIL. Recipe provider stays unregistered and circuit3/piston natural acquisition OPEN. See [exact source/evidence and failure history](reports/B04-RETRIEVER-COVER-RUNTIME-2026-10-13.md).
+
+
+### B04 Vent1022 finite native consumer — 2026-10-13
+
+Legacy CoverVent.java40–84, WD.java399–400, CS.java677/FL.java828 map to
+VentCoverProfile plus the private current-loaded VentCoverHosts adapter and
+pre-work VentCoverRuntime. Exact global signed `%360 == 30+60*side`,256000mB,
+covered face then existing ANY, first positive partial acceptance final; native
+Overworld/Nether/End gases only; collision-free nonliquid eligibility is not
+isAir-only. Finite hosts are Bronze Fluid Pipe, catalog FLUID_PIPE and ordinary
+BASIC_PROCESSING. Catalog material/filter/state restrictions remain; Bronze's
+pre-existing weaker no-temperature/no-gastight contract is explicit. Inherited
+host tools forward; paid crowbar10000; no fabricated invert/screwdriver mode.
+
+Tested e8d8c9d:4,778 Java/build PASS (2,306 fresh,2,472 UP-TO-DATE), targeted8/8
+and formal Vent8/8 PASS. ABC3/3 independently binds2196c36e and original world/
+player/gas chain. Formal complete1,322/1,314/8 remains environment FAIL. Two
+official generation rounds agree on51,677 resource SHA manifests; keys15,999,
+asset lock118. Source recipe provider stays unregistered; natural parts/cover
+acquisition, custom dimension/biome/GC and other host families remain OPEN.
+See `reports/B04-VENT-COVER-RUNTIME-STAGE-2026-10-13.md` for failed-run history.
+
+
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+See [candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md). Official1518-entry catalog generation and production/test compilation passed; keyed runtime acceptance is still pending and inherited Mechanical tests are not claimed as proof.
+
+
+PR408 live-cover/tick correction (2026-10-15): pinned `gregapi/tileentity/base/TileEntityBase06Covers.onTickFirst`, `onTick`, `checkCoverValidity` and `gregapi/tileentity/inventories/MultiTileEntitySafe.allowCovers` remain REWRITE_PLATFORM. Mechanical Safe preserves its cover refresh/refund lifecycle without invoking generic energy generation. Unreadable modern live `covers` tags are preserved independently of recovery slots; Safe-only shape checks avoid lossy default decoding. No raw legacy NBT compatibility or broader storage-family completion is claimed.
+
+### B04 sibling storage tick/paid-cover correction — 2026-10-15
+
+Pinned3703e403: `gregtech/tileentity/inventories/MultiTileEntityLocker.onTick2`,
+`MultiTileEntityDrawerQuad.onTick2`, `MultiTileEntityHopper.onTick2`,
+`gregapi/tileentity/inventories/MultiTileEntityBookShelf.onTick2/allowCovers`,
+`MultiTileEntityMassStorage.onTick2/attachCoversFirst`, and
+`gregapi/block/multitileentity/example/MultiTileEntityChest.onTick` remain
+REWRITE_PLATFORM/KEEP_LOGIC: inventory notification/countdown/transport and cover
+callbacks are retained without inventing generic heat production. Loader L138,
+L140–141,L145–146,L181–183 finite identities own the new opaque-live-cover guard.
+The existing modern versioned paid-cover compatibility record is preserved rather
+than interpreting unreadable data as free empty state. No1.7.10 raw-NBT guarantee.
+
+### B04 existing-main cover preservation follow-up — 2026-10-15
+
+Pinned Loader_MultiTileEntities L142 (logistics Mass), L151 (Mossy Chest), L155–172
+(17 barrel/box identities) and L181 (six vanilla shelves), plus
+`gregtech/tileentity/inventories/MultiTileEntityEnderGarbageBin.allowCovers=false`,
+justify the separate 26-identity current-save preservation extension. Shelf/Mass/
+Chest cover callbacks remain live; Bin legacy generic paid covers remain modern
+recovery-only data. KEEP_LOGIC/REWRITE_PLATFORM; no universal shell enablement and
+no intentional divergence from the already documented historical Bin migration.
+
+### B04 combined-invalid persistence adapter — 2026-10-15
+
+The same pinned storage implementations above remain the behavioral specification.
+Whole-envelope retention on rejected current-version outer/main data is a bounded
+NeoForge persistence safeguard, not a new legacy schema or inventory mechanic.
+Existing family codecs supply validation and defaults; healthy old-shell partial
+updates retain their established contracts. No additional identity is enabled.
+
+### B04 universal extender/bridge signal and acquisition stage (2026-10-12)
+
+- KEEP_LOGIC: Extender30255 caches front weak, other-five max and front comparator each loaded server tick; Bridge30755 performs per-query signals with the distinct weak-query/comparator-physical-side contracts. Comparator falls back to redstone only if the target has no analog override. Ordinary strong output remains0.
+- REWRITE_PLATFORM: loaded/current-host reads, existing zero-inclusive cover wrappers, vanilla two-call-site sided comparator adapter, actual-cycle termination and changed-output notifications. Existing schema1 facings, eight item/fluid profiles and sensor forwarding remain unchanged.
+- TRANSLATE_MODEL: source9-slot recipes1960/1975 use real SS26162 fluid and Pt25202 item medium pipes, SS quadruple casing/spring/gear/rotor, and registered30303 T3. Upstream circuit manufacture remains DEFERRED_RECIPE.
+- INTENTIONAL_CHANGE: directionless external30755 analog returns0; vanilla and GT directional consumers retain exact side semantics. Actual reentrant cycles fail closed. See the dated universal relay decision and stage report. No claim that all universal USB/control channels or the whole B04 package are complete.

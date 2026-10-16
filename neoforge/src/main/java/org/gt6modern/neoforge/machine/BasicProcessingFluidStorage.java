@@ -8,8 +8,12 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -21,7 +25,7 @@ import org.gt6modern.neoforge.fluid.FluidStackAdapter;
 public final class BasicProcessingFluidStorage {
     public static final int INPUT_TANKS = 6;
     public static final int OUTPUT_TANKS = 9;
-    private static final int SCHEMA_VERSION = 1;
+    private static final int SCHEMA_VERSION = 2;
     private static final String SCHEMA = "schema_version";
     private static final String INPUTS = "inputs";
     private static final String OUTPUTS = "outputs";
@@ -70,6 +74,83 @@ public final class BasicProcessingFluidStorage {
 
     public IFluidHandler outputView() {
         return outputView;
+    }
+
+    /**
+     * One synchronous Pump source. Actual extraction still traverses the caller's real sided
+     * output policy. The only reverse operation restores this attempt's original tank debits;
+     * the public output handler remains non-fillable.
+     */
+    public FluidTapTransactionalSource openPumpOutputSource(IFluidHandler sided,
+            java.util.function.BooleanSupplier available) {
+        Objects.requireNonNull(sided, "sided");
+        Objects.requireNonNull(available, "available");
+        return new FluidTapTransactionalSource() {
+            private boolean open = true;
+            private final int[] debits = new int[OUTPUT_TANKS];
+            private FluidStack identity = FluidStack.EMPTY;
+            private void check() {
+                if (!open || !available.getAsBoolean()) throw new IllegalStateException("Inactive Pump output session");
+            }
+            @Override public int getTanks() { check(); return sided.getTanks(); }
+            @Override public FluidStack getFluidInTank(int tank) { check(); return sided.getFluidInTank(tank); }
+            @Override public int getTankCapacity(int tank) { check(); return sided.getTankCapacity(tank); }
+            @Override public boolean isFluidValid(int tank, FluidStack stack) { check(); return false; }
+            @Override public int fill(FluidStack stack, FluidAction action) { check(); return 0; }
+            @Override public FluidStack drain(int amount, FluidAction action) {
+                check();
+                if (action.execute()) throw new IllegalStateException("Pump output requires typed execution");
+                return sided.drain(amount, action);
+            }
+            @Override public FluidStack drain(FluidStack request, FluidAction action) {
+                check();
+                if (action.simulate()) return sided.drain(request, action);
+                FluidStack[] before = copyTanks(outputs);
+                FluidStack result = sided.drain(request, action);
+                java.util.Arrays.fill(debits, 0);
+                identity = result.copyWithAmount(1);
+                int removed = 0;
+                for (int tank = 0; tank < OUTPUT_TANKS; tank++) {
+                    int delta = before[tank].getAmount() - outputs[tank].getAmount();
+                    if (delta < 0 || delta > 0 && (result.isEmpty()
+                            || !FluidStack.isSameFluidSameComponents(before[tank], result))) {
+                        throw new IllegalStateException("Pump output debit changed an unrelated tank");
+                    }
+                    debits[tank] = delta;
+                    removed = Math.addExact(removed, delta);
+                }
+                if (removed != result.getAmount()) throw new IllegalStateException("Pump output debit amount mismatch");
+                return result;
+            }
+            @Override public void restoreExactly(FluidStack stack) {
+                check();
+                long outstanding = 0;
+                for (int debit : debits) outstanding += debit;
+                if (stack.isEmpty() || stack.getAmount() > outstanding
+                        || !FluidStack.isSameFluidSameComponents(stack, identity)) {
+                    throw new IllegalArgumentException("Pump output rollback exceeds its matching debit");
+                }
+                int left = stack.getAmount();
+                // Drain order is ascending; the undelivered tail is returned in reverse order.
+                FluidStack[] planned = copyTanks(outputs);
+                int[] returned = new int[OUTPUT_TANKS];
+                for (int tank = OUTPUT_TANKS - 1; tank >= 0 && left > 0; tank--) {
+                    int amount = Math.min(left, debits[tank]);
+                    if (amount == 0) continue;
+                    if (!planned[tank].isEmpty() && !FluidStack.isSameFluidSameComponents(planned[tank], stack)
+                            || amount > tankCapacity - planned[tank].getAmount()) {
+                        throw new IllegalStateException("Pump original output tank cannot accept its rollback");
+                    }
+                    planned[tank] = stack.copyWithAmount(planned[tank].getAmount() + amount);
+                    returned[tank] = amount; left -= amount;
+                }
+                if (left != 0) throw new IllegalStateException("Pump output rollback plan incomplete");
+                replace(outputs, planned);
+                for (int tank = 0; tank < OUTPUT_TANKS; tank++) debits[tank] -= returned[tank];
+                changeListener.run();
+            }
+            @Override public void close() { open = false; java.util.Arrays.fill(debits, 0); identity = FluidStack.EMPTY; }
+        };
     }
 
     public List<FluidVolume> semanticInputs() {
@@ -139,22 +220,40 @@ public final class BasicProcessingFluidStorage {
         }
     }
 
+    /** Compatibility for callers whose components use only built-in registries. */
     public CompoundTag save() {
+        return save(RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
+    }
+
+    public CompoundTag save(HolderLookup.Provider registries) {
+        Objects.requireNonNull(registries, "registries");
         CompoundTag root = new CompoundTag();
         root.putInt(SCHEMA, SCHEMA_VERSION);
-        root.put(INPUTS, writeTanks(inputs));
-        root.put(OUTPUTS, writeTanks(outputs));
+        root.put(INPUTS, writeTanks(inputs, registries));
+        root.put(OUTPUTS, writeTanks(outputs, registries));
         return root;
     }
 
+    /** Compatibility for callers whose components use only built-in registries. */
     public void load(CompoundTag root) {
+        load(root, RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
+    }
+
+    public void load(CompoundTag root, HolderLookup.Provider registries) {
         Objects.requireNonNull(root, "root");
-        if (!root.contains(SCHEMA, Tag.TAG_INT) || root.getInt(SCHEMA) != SCHEMA_VERSION
+        Objects.requireNonNull(registries, "registries");
+        if (!root.contains(SCHEMA, Tag.TAG_INT)
+            || (root.getInt(SCHEMA) != 1 && root.getInt(SCHEMA) != SCHEMA_VERSION)
             || !root.contains(INPUTS, Tag.TAG_LIST) || !root.contains(OUTPUTS, Tag.TAG_LIST)) {
             throw new IllegalArgumentException("Invalid basic-processing fluid storage save");
         }
-        FluidStack[] restoredInputs = readTanks(root.getList(INPUTS, Tag.TAG_COMPOUND), INPUT_TANKS);
-        FluidStack[] restoredOutputs = readTanks(root.getList(OUTPUTS, Tag.TAG_COMPOUND), OUTPUT_TANKS);
+        int schema = root.getInt(SCHEMA);
+        FluidStack[] restoredInputs = readTanks(
+            root.getList(INPUTS, Tag.TAG_COMPOUND), INPUT_TANKS, schema, registries
+        );
+        FluidStack[] restoredOutputs = readTanks(
+            root.getList(OUTPUTS, Tag.TAG_COMPOUND), OUTPUT_TANKS, schema, registries
+        );
         replace(inputs, restoredInputs);
         replace(outputs, restoredOutputs);
     }
@@ -195,20 +294,17 @@ public final class BasicProcessingFluidStorage {
         return Optional.of(planned);
     }
 
-    private ListTag writeTanks(FluidStack[] tanks) {
+    private ListTag writeTanks(FluidStack[] tanks, HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         for (FluidStack stack : tanks) {
-            CompoundTag entry = new CompoundTag();
-            inputAdapter.apply(stack).ifPresent(volume -> {
-                entry.putString(FLUID, volume.fluidId().toString());
-                entry.putLong(AMOUNT, volume.amountMb());
-            });
-            list.add(entry);
+            list.add(stack.saveOptional(registries));
         }
         return list;
     }
 
-    private FluidStack[] readTanks(ListTag list, int expectedSize) {
+    private FluidStack[] readTanks(
+        ListTag list, int expectedSize, int schema, HolderLookup.Provider registries
+    ) {
         if (list.size() != expectedSize) {
             throw new IllegalArgumentException("Unexpected basic-processing tank count");
         }
@@ -218,19 +314,33 @@ public final class BasicProcessingFluidStorage {
             if (entry.isEmpty()) {
                 continue;
             }
-            if (!entry.contains(FLUID, Tag.TAG_STRING) || !entry.contains(AMOUNT, Tag.TAG_LONG)) {
-                throw new IllegalArgumentException("Incomplete basic-processing tank entry");
-            }
-            FluidVolume volume = new FluidVolume(
-                FluidId.parse(entry.getString(FLUID)), entry.getLong(AMOUNT)
-            );
-            if (volume.amountMb() > tankCapacity) {
-                throw new IllegalArgumentException("Basic-processing tank exceeds capacity");
-            }
-            FluidStack stack = outputAdapter.apply(volume);
-            Optional<FluidVolume> roundTrip = inputAdapter.apply(stack);
-            if (roundTrip.isEmpty() || !roundTrip.orElseThrow().equals(volume)) {
-                throw new IllegalArgumentException("Unmappable basic-processing fluid save");
+            FluidStack stack;
+            if (schema == 1) {
+                if (!entry.contains(FLUID, Tag.TAG_STRING) || !entry.contains(AMOUNT, Tag.TAG_LONG)) {
+                    throw new IllegalArgumentException("Incomplete basic-processing tank entry");
+                }
+                FluidVolume volume = new FluidVolume(
+                    FluidId.parse(entry.getString(FLUID)), entry.getLong(AMOUNT)
+                );
+                if (volume.amountMb() > tankCapacity) {
+                    throw new IllegalArgumentException("Basic-processing tank exceeds capacity");
+                }
+                stack = outputAdapter.apply(volume);
+                Optional<FluidVolume> roundTrip = inputAdapter.apply(stack);
+                if (roundTrip.isEmpty() || !roundTrip.orElseThrow().equals(volume)) {
+                    throw new IllegalArgumentException("Unmappable basic-processing fluid save");
+                }
+            } else {
+                if (!entry.contains("id", Tag.TAG_STRING) || !entry.contains("amount", Tag.TAG_INT)
+                    || entry.contains("components") && !entry.contains("components", Tag.TAG_COMPOUND)) {
+                    throw new IllegalArgumentException("Invalid basic-processing fluid stack entry");
+                }
+                // FluidStack.parse accepts partial codec results, which could drop invalid components.
+                stack = FluidStack.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE), entry)
+                    .getOrThrow(IllegalArgumentException::new);
+                if (stack.getAmount() > tankCapacity) {
+                    throw new IllegalArgumentException("Basic-processing tank exceeds capacity");
+                }
             }
             restored[index] = stack;
         }

@@ -64,7 +64,8 @@ class B04HopperDropPickupReviewTest {
 
 @Test
 void lootPostProcessing() {
-    for (ResourceLocation id : List.of(NORMAL_ID, QUEUE_ID)) {
+    for (ResourceLocation id : org.gt6modern.core.machine.MaterialHopperVariant.all().stream()
+        .map(v -> ResourceLocation.parse(v.entry().id().toString())).toList()) {
         CatalogHopperBlock block = block(id);
         MachineBlockEntity host = newHost(block);
         host.hopper().setMode(3);

@@ -1,0 +1,13 @@
+# Independent literal oracle: GregTech6/gregtech6 3703e40308c8c030763fd6297dea8b210d2a77b1
+# MultiItemTechnological.java L48-51; CoverConveyor.java L40-91; CS.java VN L154
+# tier\tname\tmeta\ttiming\tattachment\titem
+0	ULV	12040	512	gt6modern:cover_conveyor_12040	gt6modern:standalone_multi_item_technological_12040
+1	LV	12041	256	gt6modern:cover_conveyor_12041	gt6modern:standalone_multi_item_technological_12041
+2	MV	12042	128	gt6modern:cover_conveyor_12042	gt6modern:standalone_multi_item_technological_12042
+3	HV	12043	64	gt6modern:cover_conveyor_12043	gt6modern:standalone_multi_item_technological_12043
+4	EV	12044	32	gt6modern:cover_conveyor_12044	gt6modern:standalone_multi_item_technological_12044
+5	IV	12045	16	gt6modern:cover_conveyor_12045	gt6modern:standalone_multi_item_technological_12045
+6	LuV	12046	8	gt6modern:cover_conveyor_12046	gt6modern:standalone_multi_item_technological_12046
+7	ZPM	12047	4	gt6modern:cover_conveyor_12047	gt6modern:standalone_multi_item_technological_12047
+8	UV	12048	2	gt6modern:cover_conveyor_12048	gt6modern:standalone_multi_item_technological_12048
+9	PUV1	12049	1	gt6modern:cover_conveyor_12049	gt6modern:standalone_multi_item_technological_12049

@@ -25,6 +25,100 @@ import org.junit.jupiter.api.Test;
 class SideAttachmentComponentTest {
     private static final AttachmentId ID = AttachmentId.gt6Modern("component_test");
 
+    @Test void retrieverResumeAndPrivateSamplePersistWhileOnlyInversionIsSynced() {
+        var component = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        var id = AttachmentId.gt6Modern("cover_retriever_item");
+        var installed = org.gt6modern.core.attachment.RetrieverCoverState.capture(
+            org.gt6modern.core.attachment.RetrieverCoverState.fresh(id),
+            new org.gt6modern.core.machine.filter.FilterState.ItemIdentity("minecraft:stone", "variant", java.util.Map.of()),
+            "unreadable raw preserved");
+        component.install(AttachmentSide.NORTH, installed);
+        component.install(AttachmentSide.UP, Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+        component.refreshHostState(side -> 0);
+        assertTrue(component.hostState().stopped());
+        component.refreshHostState(side -> 15);
+        var resumed = component.attachment(AttachmentSide.NORTH).orElseThrow();
+        assertEquals(1, org.gt6modern.core.attachment.RetrieverCoverState.pending(resumed));
+        component.refreshHostState(side -> 0);
+        assertEquals(1, org.gt6modern.core.attachment.RetrieverCoverState.pending(component.attachment(AttachmentSide.NORTH).orElseThrow()));
+        var restored = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        restored.loadPersistent(component.savePersistent());
+        assertEquals(component.attachment(AttachmentSide.NORTH), restored.attachment(AttachmentSide.NORTH));
+        var visuals = SideAttachmentNbtCodec.readVisual(component.createVisualUpdateTag());
+        assertEquals(java.util.Map.of("inverted", "0"), visuals.attachments().get(AttachmentSide.NORTH).fields().values());
+        assertFalse(component.createVisualUpdateTag().toString().contains("unreadable raw"));
+    }
+
+    @Test void malformedRetrieverVisualIsRejectedBeforeEitherClientHalfChanges() {
+        var server = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        var id = AttachmentId.gt6Modern("cover_retriever_item");
+        server.install(AttachmentSide.NORTH, org.gt6modern.core.attachment.RetrieverCoverState.fresh(id));
+        var client = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        assertTrue(client.applyVisualUpdateTag(server.createVisualUpdateTag()));
+        var before = client.receivedVisuals();
+        CompoundTag invalid = server.createVisualUpdateTag();
+        invalid.putLong("source_revision", before.sourceRevision() + 1);
+        invalid.getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0)
+            .getCompound("visual").putString("sample_raw", "private");
+        assertThrows(IllegalArgumentException.class, () -> client.applyVisualUpdateTag(invalid));
+        assertEquals(before, client.receivedVisuals());
+    }
+
+    @Test void retrieverRawPacketRejectsUnknownShapesBeforeDecodeAndAllowsExplicitEmptyRemoval() {
+        var server = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        var client = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+        var id = AttachmentId.gt6Modern("cover_retriever_item");
+        server.install(AttachmentSide.NORTH, org.gt6modern.core.attachment.RetrieverCoverState.fresh(id));
+        CompoundTag original = server.createVisualUpdateTag(); client.applyVisualUpdateTag(original);
+        java.util.List<java.util.function.Consumer<CompoundTag>> corruptions = java.util.List.of(
+            tag -> tag.putString("sample_raw", "private root field"),
+            tag -> tag.getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putString("sample_raw", "private entry field"),
+            tag -> tag.getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).put("configuration", new CompoundTag()),
+            tag -> { var sides = new net.minecraft.nbt.ListTag(); sides.add(net.minecraft.nbt.StringTag.valueOf("wrong element")); tag.put("sides", sides); },
+            tag -> tag.put("sides", new CompoundTag()),
+            tag -> tag.getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND).getCompound(0).putInt("id", 1031),
+            tag -> tag.getCompound("host_state").putString("unknown", "not ignored")
+        );
+        for (var corrupt : corruptions) {
+            CompoundTag incoming = original.copy(); incoming.putLong("source_revision", 50); corrupt.accept(incoming);
+            var before = client.receivedVisuals(); var host = client.visibleHostState(true);
+            assertThrows(IllegalArgumentException.class, () -> client.applyVisualUpdateTag(incoming));
+            assertEquals(before, client.receivedVisuals()); assertEquals(host, client.visibleHostState(true));
+        }
+        server.remove(AttachmentSide.NORTH);
+        assertTrue(client.applyVisualUpdateTag(server.createVisualUpdateTag()));
+        assertTrue(client.receivedVisuals().attachments().isEmpty());
+        server.install(AttachmentSide.NORTH, org.gt6modern.core.attachment.RetrieverCoverState.fresh(id));
+        assertTrue(client.applyVisualUpdateTag(server.createVisualUpdateTag()));
+        var current = client.receivedVisuals();
+        assertFalse(client.applyVisualUpdateTag(original)); assertEquals(current, client.receivedVisuals());
+    }
+
+    @Test
+    void pumpPipeNormalizationIsExactPersistentAndIdempotent() {
+        var changes = new AtomicInteger();
+        var component = new SideAttachmentComponent(Gt6Attachments.REGISTRY, changes::incrementAndGet);
+        for (int meta : new int[] {12020, 12021, 12022, 12023, 12024, 12025, 12026, 12027, 12028, 12029}) {
+            var id = AttachmentId.parse("gt6modern:cover_pump_" + meta);
+            var behavior = (org.gt6modern.core.attachment.CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(id);
+            component.install(AttachmentSide.NORTH, behavior.defaultAttachment());
+            int before = changes.get();
+            component.normalizePumpPipe();
+            assertEquals(before + 1, changes.get());
+            assertFalse(behavior.outward(component.attachment(AttachmentSide.NORTH).orElseThrow()));
+            component.normalizePumpPipe();
+            assertEquals(before + 1, changes.get());
+            assertTrue(component.configurePump(AttachmentSide.NORTH, true));
+            assertEquals(before + 1, changes.get());
+            assertTrue(component.configurePump(AttachmentSide.NORTH, false));
+            assertTrue(behavior.outward(component.attachment(AttachmentSide.NORTH).orElseThrow()));
+            var restored = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+            restored.loadPersistent(component.savePersistent());
+            assertTrue(behavior.outward(restored.attachment(AttachmentSide.NORTH).orElseThrow()));
+            component.remove(AttachmentSide.NORTH);
+        }
+    }
+
     @Test
     void completeStateRoundTripsButVisualTagContainsOnlyProjection() {
         AttachmentRegistry registry = registry();
@@ -238,4 +332,27 @@ class SideAttachmentComponentTest {
             );
         }
     }
+
+    @Test void craftingEveryOldModeAndNumericSpellingRoundTripsWithoutNormalization() {
+        for (int mode = 0; mode <= 15; mode++) for (String text : new String[]{Integer.toString(mode), "+00" + mode}) {
+            var value = new SideAttachment(org.gt6modern.core.attachment.CraftingCoverState.ID,
+                new AttachmentFields(java.util.Map.of("inverted", "1", "outward", "0")),
+                new AttachmentFields(java.util.Map.of("signal", "+0013", "mode", text, "slot", "-032768")));
+            var source = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+            source.install(AttachmentSide.NORTH, value);
+            source.install(AttachmentSide.UP, Gt6Attachments.ITEM_FILTER.defaultAttachment());
+            var saved = source.savePersistent();
+            for (int generation = 0; generation < 2; generation++) {
+                var fresh = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+                fresh.loadPersistent(saved);
+                assertEquals(value, fresh.attachment(AttachmentSide.NORTH).orElseThrow());
+                assertEquals(source.attachment(AttachmentSide.UP), fresh.attachment(AttachmentSide.UP));
+                assertEquals(saved, fresh.savePersistent()); saved = fresh.savePersistent();
+                var client = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> {});
+                assertTrue(client.applyVisualUpdateTag(fresh.createVisualUpdateTag()));
+                assertEquals(text, client.receivedVisuals().attachments().get(AttachmentSide.NORTH).fields().require("mode"));
+            }
+        }
+    }
+
 }

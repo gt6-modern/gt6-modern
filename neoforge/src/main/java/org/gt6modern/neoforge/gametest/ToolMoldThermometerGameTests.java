@@ -39,7 +39,7 @@ public final class ToolMoldThermometerGameTests {
             || !text.getKey().equals("message.gt6modern.thermal.temperature")
             || text.getArgs().length != 1 || !Long.valueOf(1360).equals(text.getArgs()[0]))
             throw new GameTestAssertException("actual stateless thermometer did not return live1360K as one translated semantic argument");
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         var before = tool.copy();
         var state = mold.thermalSnapshot();
         player.setItemInHand(InteractionHand.MAIN_HAND, tool);

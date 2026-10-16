@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test;
 class MaterialChestRendererTest {
     private static final List<Direction> FACINGS = List.of(Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST);
 
-    @Test void storageDispatchBakesOnlySingleChestAndRendersAll60WithTwoAmbientLitMaterialLayers() {
+    @Test void storageDispatchBakesOnlySingleChestAndRendersAll120WithTwoAmbientLitMaterialLayers() {
         var layers = new SingleChestModels();
         var renderer = new MassStorageRenderer<MachineBlockEntity>(context(layers));
         int products = 0;
@@ -52,7 +52,9 @@ class MaterialChestRendererTest {
                 for (int layer = 0; layer < 2; layer++) {
                     var vertices = capture.seen.subList(layer * 72, (layer + 1) * 72);
                     for (var vertex : vertices) {
-                        assertSame(RenderType.entityCutout(layer == 0 ? MaterialChestRenderer.COLORED : MaterialChestRenderer.PLAIN), vertex.type());
+                        assertSame(RenderType.entityCutout(variant.woodChest()
+                            ? (layer == 0 ? MaterialChestRenderer.WOOD_COLORED : MaterialChestRenderer.WOOD_PLAIN)
+                            : (layer == 0 ? MaterialChestRenderer.COLORED : MaterialChestRenderer.PLAIN)), vertex.type());
                         assertEquals(layer == 0 ? color : 0xffffffff, vertex.argb());
                         assertEquals(0x00300040, vertex.light(), "GLOWING does not make source Chests emissive");
                         assertEquals(0x000a000b, vertex.overlay());
@@ -68,12 +70,12 @@ class MaterialChestRendererTest {
                 }
             }
         }
-        assertEquals(60, products); assertEquals(1, layers.baked);
+        assertEquals(120, products); assertEquals(1, layers.baked);
         // A new resource-reload-owned renderer takes a fresh model, with no cross-instance pose state.
         var reloaded = new MaterialChestRenderer(context(layers)); var capture = new Capture();
         reloaded.render(new PoseStack(), capture, Direction.SOUTH, 0, -1, 37, 0);
         assertEquals(2, layers.baked); assertEquals(144, capture.seen.size());
-        for (String tail : List.of("500178", "32745", "7300183", "7500184", "4000185")) {
+        for (String tail : List.of("32745", "7300183", "7500184", "4000185")) {
             var block = Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/storage_item/" + tail)).get();
             var empty = new Capture();
             new MassStorageRenderer<MachineBlockEntity>(context(null)).render(
@@ -106,14 +108,15 @@ class MaterialChestRendererTest {
     }
 
     @Test void actualAnimatedSourceVerticesMatchEveryClosedItemFaceUvIncludingTopBottomAndLatch() throws Exception {
+        for (boolean wood : new boolean[]{false, true}) {
         JsonObject model;
-        try (var stream = getClass().getResourceAsStream("/assets/gt6modern/models/block/machine/storage_item/metal_chest_closed.json")) {
+        try (var stream = getClass().getResourceAsStream("/assets/gt6modern/models/block/machine/storage_item/" + (wood ? "wood" : "metal") + "_chest_closed.json")) {
             assertNotNull(stream);
             model = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
         }
         var capture = new Capture();
         new MaterialChestRenderer(ChestRenderer.createSingleBodyLayer().bakeRoot())
-            .render(new PoseStack(), capture, Direction.NORTH, 0, -1, 0, 0);
+            .render(new PoseStack(), capture, Direction.NORTH, 0, -1, 0, 0, wood);
         var elements = model.getAsJsonArray("elements"); assertEquals(6, elements.size());
         for (int index = 0; index < elements.size(); index++) {
             var element = elements.get(index).getAsJsonObject();
@@ -134,6 +137,8 @@ class MaterialChestRendererTest {
                 }
             }
         }
+    }
+
     }
 
     private static float coordinate(JsonObject element, int face, int axis) {

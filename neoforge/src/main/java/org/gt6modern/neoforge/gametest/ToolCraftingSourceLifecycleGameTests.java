@@ -159,7 +159,7 @@ public final class ToolCraftingSourceLifecycleGameTests {
         helper.setBlock(TABLE, Gt6Blocks.machineBlocks().get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/5000181")).get().defaultBlockState());
         BlockPos pos = helper.absolutePos(TABLE);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         return new Fixture(pos, player, (ToolCraftingTableBlockEntity) helper.getLevel().getBlockEntity(pos));

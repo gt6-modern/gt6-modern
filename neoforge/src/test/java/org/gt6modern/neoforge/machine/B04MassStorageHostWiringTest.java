@@ -97,12 +97,12 @@ class B04MassStorageHostWiringTest {
         return note;
     }
 
-    // (1) all 19 registered mass templates instantiate a runtime and removal owner, exactly 4 source
+    // (1) all 78 registered mass templates instantiate a runtime and removal owner, exactly 4 source
     //     classes, capacity matches the catalog contract, and no extra GUI assumptions are made.
     @Test
-    void allNineteenMassTemplatesInstantiateRuntimeAndRemovalOwner() {
+    void allSeventyEightMassTemplatesInstantiateRuntimeAndRemovalOwner() {
         List<MachineCatalogEntry> entries = massEntries();
-        assertEquals(19, entries.size(), "expected 19 registered mass-storage templates");
+        assertEquals(78, entries.size(), "expected 78 registered mass-storage templates");
 
         List<String> classesSeen = new ArrayList<>();
         for (MachineCatalogEntry entry : entries) {

@@ -138,7 +138,9 @@ public final class Gt6ItemStateAudit {
                 || org.gt6modern.core.machine.MachineCatalog.loadDefault().get(
                     org.gt6modern.core.registry.NamespacedId.parse(id.toString()))
                     .flatMap(org.gt6modern.core.machine.MaterialStorageVariant::forEntry)
-                    .filter(variant -> !variant.bookshelf()).isPresent();
+                    .filter(variant -> !variant.bookshelf()).isPresent()
+                || java.util.Arrays.stream(org.gt6modern.core.machine.NativeWoodStorageVariant.values())
+                    .anyMatch(wood -> wood.bottleCrateId().toString().equals(id.toString()));
             declarations.add(new ItemStateDeclaration(id,
                 bottleCrate ? ItemStateOwnership.VANILLA_CUSTOM_DATA : ItemStateOwnership.STATELESS_MACHINE_BLOCK,
                 bottleCrate ? "Bottle Crate inventory belongs to its versioned namespaced vanilla CustomData carrier; nonempty crates are single items."

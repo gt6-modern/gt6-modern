@@ -217,7 +217,7 @@ class MachineBlockEntityTest {
     void machineCatalogHasAllTwentySixFamilies() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
-        assertEquals(1_754, catalog.size());
+        assertEquals(2_082, catalog.size());
     }
 
     @Test
@@ -276,7 +276,7 @@ class MachineBlockEntityTest {
         long solarEntries = catalog.entries().stream()
             .filter(MachineBlockEntity::isElectricSolarPanel).count();
         assertEquals(2, solarEntries);
-        assertEquals(1_754, catalog.size());
+        assertEquals(2_082, catalog.size());
         for (MachineCatalogEntry entry : catalog.entries()) {
             assertEquals(entry.legacyId() == 10050 || entry.legacyId() == 10051,
                 MachineBlockEntity.isElectricSolarPanel(entry), entry.id().toString());
@@ -1139,6 +1139,71 @@ class MachineBlockEntityTest {
         }
     }
 
+    @Test void nativeWoodHostsReuseStorageWithoutMaterialMagicAndDeadOldCoversSurviveEmptyMigration() {
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) for (boolean shelf : new boolean[]{true, false}) {
+            var entry = MachineCatalog.loadDefault().get(wood.id(shelf)).orElseThrow(); var host = entity(entry);
+            assertEquals(shelf, CatalogBookshelfRuntime.handles(entry)); assertEquals(!shelf, CatalogBottleCrateRuntime.handles(entry));
+            if (shelf) { assertNotNull(host.bookshelf()); assertNull(host.bottleCrate()); assertEquals(0F, host.bookshelf().enchantPowerBonus()); }
+            else { assertNotNull(host.bottleCrate()); assertNull(host.bookshelf()); assertTrue(host.bottleCrate().isEmpty()); }
+        }
+        var entry = MachineCatalog.loadDefault().get(org.gt6modern.core.machine.NativeWoodStorageVariant.DEAD.bookshelfId()).orElseThrow();
+        var host = entity(entry); var saved = new CompoundTag(); host.saveAdditional(saved, registries());
+        saved.getCompound("gt6modern_machine").remove("catalog_bookshelf"); // Published generic Dead shell had no bookshelf payload.
+        var covers = new org.gt6modern.neoforge.attachment.SideAttachmentComponent(
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY, () -> {});
+        covers.install(org.gt6modern.core.attachment.AttachmentSide.UP,
+            org.gt6modern.neoforge.attachment.Gt6Attachments.REDSTONE_EMITTER.defaultAttachment());
+        saved.getCompound("gt6modern_machine").put("covers", covers.savePersistent());
+        host.loadAdditional(saved, registries()); assertTrue(host.hasCovers());
+        for (int slot = 0; slot < 28; slot++) assertTrue(host.bookshelf().stackInSlot(slot).isEmpty());
+        var again = new CompoundTag(); host.saveAdditional(again, registries());
+        assertEquals(covers.savePersistent(), again.getCompound("gt6modern_machine").get("covers"));
+        var foreign = entity(MachineCatalog.loadDefault().get(org.gt6modern.core.registry.NamespacedId.parse("gt6modern:machine/storage_item/7800228")).orElseThrow());
+        assertNull(foreign.bookshelf()); assertNull(foreign.bottleCrate());
+    }
+
+    @Test void nativeWoodRestartTestsRequireExplicitOptInAndExactlyThreeManualProcesses() {
+        String property = "gt6modern.nativeWoodStorageRestartTests"; String previous = System.getProperty(property);
+        try {
+            assertNull(B04NativeWoodStorageRestartGameTests.class.getAnnotation(net.neoforged.neoforge.gametest.GameTestHolder.class));
+            for (String enabled : new String[]{"false", "true"}) {
+                System.setProperty(property, enabled); var methods = new java.util.HashSet<java.lang.reflect.Method>();
+                B04NativeWoodStorageRestartGameTests.register(new net.neoforged.neoforge.event.RegisterGameTestsEvent(methods));
+                var tests = methods.stream().filter(method -> method.isAnnotationPresent(net.minecraft.gametest.framework.GameTest.class)).toList();
+                assertEquals(enabled.equals("true") ? 3 : 0, tests.size());
+                for (var method : tests) assertTrue(method.getAnnotation(net.minecraft.gametest.framework.GameTest.class).manualOnly());
+            }
+        } finally {
+            if (previous == null) System.clearProperty(property); else System.setProperty(property, previous);
+        }
+    }
+
+    @Test void all120HopperHostsConsumeExactMaterialSlotProfiles() {
+        var variants = org.gt6modern.core.machine.MaterialHopperVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var host = entity(variant.entry());
+            assertNotNull(host.hopper(), variant.entry().id().toString());
+            assertEquals(variant.slots(), host.hopper().getContainerSize());
+            assertNull(host.drawer());
+        }
+    }
+    @Test void hopperRestartTestsRequireExplicitOptInAndThreeManualProcesses() {
+        String property = "gt6modern.materialHopperQueueRestartTests"; String previous = System.getProperty(property);
+        try {
+            assertNull(B04MaterialHopperQueueRestartGameTests.class.getAnnotation(net.neoforged.neoforge.gametest.GameTestHolder.class));
+            for (String enabled : new String[]{"false", "true"}) {
+                System.setProperty(property, enabled);
+                var methods = new java.util.HashSet<java.lang.reflect.Method>();
+                B04MaterialHopperQueueRestartGameTests.register(new net.neoforged.neoforge.event.RegisterGameTestsEvent(methods));
+                var tests = methods.stream().filter(method -> method.isAnnotationPresent(net.minecraft.gametest.framework.GameTest.class)).toList();
+                assertEquals(enabled.equals("true") ? 3 : 0, tests.size());
+                for (var method : tests) assertTrue(method.getAnnotation(net.minecraft.gametest.framework.GameTest.class).manualOnly());
+            }
+        } finally {
+            if (previous == null) System.clearProperty(property); else System.setProperty(property, previous);
+        }
+    }
     @Test void historicalCrateMainAndPaidCoversAreOneAtomicSnapshotAcrossFreshAndReusedHosts() {
         for (String identity : List.of("gt6modern:machine/storage_item/8700229", "gt6modern:machine/storage_item/8600189")) {
             var entry = MachineCatalog.loadDefault().entries().stream()

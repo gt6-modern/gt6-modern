@@ -21,6 +21,16 @@ public final class TransportAttachmentGeometry {
     }
 
     public static VoxelShape shape(BlockGetter level, BlockPos pos, VoxelShape base) {
+        var owner = level.getBlockEntity(pos);
+        if (org.gt6modern.neoforge.attachment.PressureValveCoverHosts.supports(owner)
+                && owner instanceof SideAttachmentHost host) {
+            boolean clientSide = level instanceof Level actual && actual.isClientSide;
+            for (var visual : host.attachments().visibleVisuals(clientSide).values())
+                if (org.gt6modern.core.attachment.PressureValveCoverProfile.find(visual.id()).isPresent()) return Shapes.block();
+        }
+        return collisionShape(level, pos, base);
+    }
+    public static VoxelShape collisionShape(BlockGetter level, BlockPos pos, VoxelShape base) {
         VoxelShape result = base;
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (!(blockEntity instanceof SideAttachmentHost host)) {
@@ -31,10 +41,24 @@ public final class TransportAttachmentGeometry {
             if (host.attachments().visibleVisuals(clientSide).containsKey(
                     AttachmentDirections.attachmentSide(direction)
                 )) {
-                result = Shapes.or(result, PANELS.get(direction));
+                result = Shapes.or(result,
+                    org.gt6modern.core.attachment.PressureValveCoverProfile.find(host.attachments().visibleVisuals(clientSide)
+                        .get(AttachmentDirections.attachmentSide(direction)).id()).isPresent()
+                        ? valve(direction) : PANELS.get(direction));
             }
         }
         return result.optimize();
+    }
+
+    public static VoxelShape valve(Direction direction) {
+        return switch (direction) {
+            case DOWN -> Block.box(6, 0, 6, 10, 8, 10);
+            case UP -> Block.box(6, 8, 6, 10, 16, 10);
+            case NORTH -> Block.box(6, 6, 0, 10, 10, 8);
+            case SOUTH -> Block.box(6, 6, 8, 10, 10, 16);
+            case WEST -> Block.box(0, 6, 6, 8, 10, 10);
+            case EAST -> Block.box(8, 6, 6, 16, 10, 10);
+        };
     }
 
     static VoxelShape panel(Direction direction) {

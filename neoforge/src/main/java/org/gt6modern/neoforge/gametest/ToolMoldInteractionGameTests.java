@@ -34,7 +34,7 @@ public final class ToolMoldInteractionGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 30)
     public void wrenchRotatesOccupiedShapeWithoutChangingMaterialOrChargingChisel(GameTestHelper helper) {
         var mold = place(helper, 1055);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         use(helper, mold, player, tool("chisel"), Direction.UP, .2, .2);
         require(mold.fillMold(bronze(1, 9), 1360, Direction.UP, false) == 72072000L, "one-nugget prerequisite failed");
         var content = mold.thermalSnapshot();
@@ -52,7 +52,7 @@ public final class ToolMoldInteractionGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 30)
     public void heldNuggetStackTakesOnlyFreeSpaceAndLeavesTheRemainderInMold(GameTestHelper helper) {
         var mold = place(helper, 1055);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         use(helper, mold, player, tool("chisel"), Direction.UP, .2, .2);
         // Opposite corners are an unrecognized two-cell mask; adjacent cells are a real bolt recipe.
         use(helper, mold, player, tool("chisel"), Direction.UP, .8, .8);
@@ -71,7 +71,7 @@ public final class ToolMoldInteractionGameTests {
         var mold = place(helper, 1755);
         require(mold.fillMold(bronze(9, 1), 1360, Direction.UP, false) == 5837832000L, "basin fill prerequisite failed");
         tick(helper, mold);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         var pincers = tool("pincers");
         float health = player.getHealth();

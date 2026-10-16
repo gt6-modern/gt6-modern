@@ -33,7 +33,7 @@ public final class ToolMoldSideInteractionGameTests {
         helper.setBlock(relative, Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/tool_machine/" + id)).get().defaultBlockState());
         helper.setBlock(relative.relative(side), Blocks.AIR);
         var absolute = helper.absolutePos(relative);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setPos(absolute.getX() + 2, absolute.getY(), absolute.getZ() + .5);
         var block = new ItemStack(Items.COBBLESTONE);
         player.setItemInHand(InteractionHand.MAIN_HAND, block);

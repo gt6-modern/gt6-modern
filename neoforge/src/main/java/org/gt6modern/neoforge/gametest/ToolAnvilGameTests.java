@@ -30,7 +30,7 @@ public final class ToolAnvilGameTests {
             ResourceLocation.parse("gt6modern:machine/tool_machine/32028")
         ).get().defaultBlockState());
         var absolute = helper.absolutePos(pos);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(absolute.getX() + 2, absolute.getY(), absolute.getZ());
         var copper = MaterialFormStacks.create(MaterialId.gt6Modern("copper"), "ingot", 2);

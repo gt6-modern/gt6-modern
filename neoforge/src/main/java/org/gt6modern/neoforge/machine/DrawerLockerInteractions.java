@@ -11,7 +11,6 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
@@ -43,7 +42,7 @@ final class DrawerLockerInteractions {
             return InteractionResult.PASS;
         }
 
-        Direction front = machine.locker() != null ? machine.facing() : state.getValue(HorizontalDirectionalBlock.FACING);
+        Direction front = machine.facing();
         if (hit.getDirection() != front) {
             return InteractionResult.PASS;
         }

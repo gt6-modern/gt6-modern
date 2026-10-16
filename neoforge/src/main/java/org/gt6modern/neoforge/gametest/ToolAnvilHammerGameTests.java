@@ -39,7 +39,7 @@ public final class ToolAnvilHammerGameTests {
         helper.setBlock(new BlockPos(3, 1, 3), BuiltInRegistries.BLOCK.get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/32028")));
         var pos = helper.absolutePos(new BlockPos(3, 1, 3));
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         for (double x : new double[] {.25, .75}) {

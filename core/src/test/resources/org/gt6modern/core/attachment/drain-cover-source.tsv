@@ -1,0 +1,10 @@
+# key	value	legacy symbol/lines at 3703e403
+identity	1020	MultiItemTechnological:79
+rain_period	100	CoverDrain:70
+rain_phase	10	CoverDrain:70
+xp_period	100	CoverDrain:84
+xp_phase	50	CoverDrain:84
+world_period	20	CoverDrain:109
+world_phase	5	CoverDrain:109
+special_water_amount	16000	CoverDrain:127-143
+crowbar_work	10000	TileEntityBase06Covers:145-151

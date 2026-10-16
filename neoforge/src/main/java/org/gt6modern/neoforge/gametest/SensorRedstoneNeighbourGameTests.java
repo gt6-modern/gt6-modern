@@ -99,7 +99,7 @@ public final class SensorRedstoneNeighbourGameTests {
                         + emitted + " and lit=" + lampLit(helper));
             })
             .thenExecute(() -> {
-                ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
                 try {
                     player.setGameMode(GameType.SURVIVAL);
                     player.setPos(helper.absolutePos(SENSOR).getX() + 2.0,

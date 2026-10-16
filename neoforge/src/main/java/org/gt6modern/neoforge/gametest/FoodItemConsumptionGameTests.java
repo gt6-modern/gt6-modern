@@ -54,7 +54,7 @@ public final class FoodItemConsumptionGameTests {
             "Full survival player could eat non-always-edible food");
         require(PlayerFoodTracker.snapshot(player).sugar() == 8, "Rejected meal changed tracker");
 
-        var creative = helper.makeMockServerPlayerInLevel();
+        var creative = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         creative.setGameMode(GameType.CREATIVE);
         require(creative.getAbilities().instabuild, "Creative fixture did not enable creative abilities");
         creative.getFoodData().setFoodLevel(10);

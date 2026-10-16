@@ -539,6 +539,13 @@ public final class CatalogItemPipeRuntime {
         return definition;
     }
 
+    /** Preserves physical extraction permission and returns only to this raw owned slot. */
+    public IItemHandler conveyorSource(Direction side) {
+        if (side == null) return null;
+        return org.gt6modern.neoforge.attachment.ConveyorCoverHosts.ownedSource(
+            itemHandler(side), (slot, stack) -> isUnavailable() ? stack.copy() : inventory.insertItem(slot, stack, false));
+    }
+
     IItemHandler itemHandler(Direction side) {
         return side == null ? contextFreeHandler : new SidedHandler(side);
     }
@@ -831,7 +838,7 @@ public final class CatalogItemPipeRuntime {
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return inventory.getStackInSlot(slot).copy();
+            return isUnavailable() ? ItemStack.EMPTY : inventory.getStackInSlot(slot).copy();
         }
 
         @Override
@@ -918,7 +925,7 @@ public final class CatalogItemPipeRuntime {
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return inventory.getStackInSlot(slot).copy();
+            return isUnavailable() ? ItemStack.EMPTY : inventory.getStackInSlot(slot).copy();
         }
 
         @Override

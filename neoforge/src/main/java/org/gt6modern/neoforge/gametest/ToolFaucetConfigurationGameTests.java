@@ -29,7 +29,7 @@ public final class ToolFaucetConfigurationGameTests {
         helper.setBlock(relative, BuiltInRegistries.BLOCK.get(ResourceLocation.parse("gt6modern:machine/tool_machine/1700")));
         var pos = helper.absolutePos(relative);
         var faucet = (ToolFaucetBlockEntity) helper.getLevel().getBlockEntity(pos);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setPos(pos.getX() + 2, pos.getY(), pos.getZ());
         var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.EAST, pos, false);

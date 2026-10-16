@@ -1,0 +1,42 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "minecraft:block_state": {
+            "variant": "4"
+          }
+        },
+        "items": "gt6modern:planks",
+        "strict": false
+      }
+    },
+    "f": {
+      "tool": "craftingToolFile"
+    },
+    "r": {
+      "tool": "craftingToolSoftHammer"
+    },
+    "s": {
+      "tool": "craftingToolSaw"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PPP",
+    "sfr",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/7039"
+  },
+  "source": {
+    "legacyLines": "181",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L181#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

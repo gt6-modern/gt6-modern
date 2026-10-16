@@ -58,7 +58,7 @@ class Gt6ItemsTest {
         // asphalt, CFoam, reinforced-concrete, concrete and two glass slabs.
         assertEquals(101 + 4 + 6, Gt6Items.catalogBlockItems().size());
         assertEquals(1_096, Gt6Items.catalogTransportItems().size());
-        assertEquals(1_754, Gt6Items.catalogMachineBlockItems().size());
+        assertEquals(2_082, Gt6Items.catalogMachineBlockItems().size());
         assertEquals(681, Gt6Items.fluidBuckets().size());
         assertEquals(
             Gt6Blocks.oreBlocks().keySet(),
@@ -150,7 +150,7 @@ class Gt6ItemsTest {
     @Test
     void allChestLockerItemsKeepExactIdentityStackLimitsAndTranslatedHints() {
         var variants = org.gt6modern.core.machine.MaterialChestLockerVariant.all();
-        assertEquals(120, variants.size());
+        assertEquals(180, variants.size());
         for (var variant : variants) {
             var id = ResourceLocation.parse(variant.entry().id().toString());
             var stack = new net.minecraft.world.item.ItemStack(Gt6Items.catalogMachineBlockItems().get(id).get());
@@ -173,5 +173,27 @@ class Gt6ItemsTest {
 
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("gt6modern", path);
+    }
+    @Test void nativeWoodIdentityAndAllDefaultStackLimitsPreserveDeadAndForeignBeech() {
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) for (boolean shelf : new boolean[]{true, false}) {
+            var id = ResourceLocation.parse(wood.id(shelf).toString());
+            var stack = new net.minecraft.world.item.ItemStack(Gt6Items.catalogMachineBlockItems().get(id).get());
+            assertEquals(wood.maxItemStack(shelf), stack.getMaxStackSize(), id.toString());
+            assertEquals(wood.id(shelf), ((org.gt6modern.neoforge.machine.MachineBlockItem) stack.getItem()).entry().id());
+        }
+        for (String tail : new String[]{"7900227", "7800228"}) {
+            assertEquals(64, Gt6Items.catalogMachineBlockItems().get(id("machine/storage_item/" + tail)).get().getDefaultInstance().getMaxStackSize());
+        }
+        assertFalse(Gt6Items.catalogMachineBlockItems().containsKey(id("machine/storage_item/7900")));
+    }
+
+    @Test void all120HopperItemsKeepOld64AndNew16StackLimits() {
+        var variants = org.gt6modern.core.machine.MaterialHopperVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var item = Gt6Items.catalogMachineBlockItems().get(ResourceLocation.parse(variant.entry().id().toString())).get();
+            int expected = variant.entry().legacyId() == 8000 || variant.entry().legacyId() == 8200 ? 64 : 16;
+            assertEquals(expected, item.getDefaultInstance().getMaxStackSize(), variant.entry().id().toString());
+        }
     }
 }

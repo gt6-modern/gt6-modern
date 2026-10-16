@@ -27,7 +27,7 @@ public final class ToolCraftingSupplyGameTests {
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(
             ResourceLocation.parse("gt6modern:machine/tool_machine/5000181")).get().defaultBlockState());
         BlockPos absolute = helper.absolutePos(pos);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setPos(absolute.getX() + .5, absolute.getY() + 1, absolute.getZ() + .5);
         var table = (ToolCraftingTableBlockEntity) helper.getLevel().getBlockEntity(absolute);
         table.inventory().setStackInSlot(21, new ItemStack(Items.OAK_LOG));

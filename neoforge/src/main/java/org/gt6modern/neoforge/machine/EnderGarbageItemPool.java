@@ -196,6 +196,16 @@ public final class EnderGarbageItemPool extends SavedData implements IItemHandle
         return true;
     }
 
+    /** Conveyor admission: exact accepted count, without the legacy saturating deposit loss. */
+    public int depositAccepted(ItemStack stack, int count, boolean simulate) {
+        if (stack == null || stack.isEmpty() || count <= 0 || isSourceDebugItem(stack)) return 0;
+        int slot = findSlot(stack);
+        int present = slot < 0 ? 0 : entries.get(slot).quantity;
+        int accepted = Math.min(count, Integer.MAX_VALUE - present);
+        if (accepted > 0 && !simulate) deposit(stack, accepted);
+        return accepted;
+    }
+
     /** Test/debug inspection: quantity currently recorded in a stable slot. */
     public int getQuantityInSlot(int slot) {
         if (slot < 0 || slot >= entries.size()) {

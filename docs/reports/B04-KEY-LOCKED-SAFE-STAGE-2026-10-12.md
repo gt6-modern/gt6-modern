@@ -184,6 +184,23 @@ review or merged-main acceptance is claimed. Natural blank-key acquisition and
 whole-package B04 completion remain open as described above.
 
 
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+R3 passed all23 affected tests after refreshing resources. Combined focused result is108 distinct tests passed (core14, migration11, platform83), not a fresh full-suite result. Locale validation passed3 catalogs/30,763 translations; the unchanged UI gate passed7 reviewed screens. Repeat runData wrote0 files, and all48,214 generated resource payload hashes remained identical. Native/three-process gates and full test/build remain queued in the parent-owned unique JVM lane. Code is not published, reviewed or merged at this stage.
+
+
+### Historical combined-parent excerpt 2
+
+Only the keyed validation queue, independent review/publication, natural blank-key interface and package-level upstream/client/network gates described above remain. Do not mark B04 COMPLETE or B11 unlocked from this stage.
+
+## Next task
+
+Complete this B04 candidate's queued verification and review. Do not claim or implement B09 or another product from this report.
+
 ## Key-only ticker and pending-cover shape repair (2026-10-15; execution pending)
 
 Static follow-up to frozen integration `19d2cf42f93f1d6fc027a7926614a84c01d89432`

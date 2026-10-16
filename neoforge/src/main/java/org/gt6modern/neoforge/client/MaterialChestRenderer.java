@@ -19,6 +19,8 @@ import org.gt6modern.neoforge.machine.MachineBlockEntity;
 public final class MaterialChestRenderer {
     static final ResourceLocation COLORED = ResourceLocation.parse("gt6modern:textures/block/machine/chests/metal_colored.png");
     static final ResourceLocation PLAIN = ResourceLocation.parse("gt6modern:textures/block/machine/chests/metal_plain.png");
+    static final ResourceLocation WOOD_COLORED = ResourceLocation.parse("gt6modern:textures/block/machine/chests/wood_colored.png");
+    static final ResourceLocation WOOD_PLAIN = ResourceLocation.parse("gt6modern:textures/block/machine/chests/wood_plain.png");
     private final ModelPart bottom;
     private final ModelPart lid;
     private final ModelPart lock;
@@ -42,11 +44,16 @@ public final class MaterialChestRenderer {
             MultiBufferSource buffers, int light, int overlay) {
         var variant = MaterialChestLockerVariant.forEntry(machine.entry()).orElseThrow();
         render(poses, buffers, machine.facing(), machine.materialChestLid(partialTick),
-            CompleteMaterialAppearance.require(variant.materialId()).argb(), light, overlay);
+            CompleteMaterialAppearance.require(variant.materialId()).argb(), light, overlay, variant.woodChest());
     }
 
     void render(PoseStack poses, MultiBufferSource buffers, Direction facing, float openness,
             int materialColor, int light, int overlay) {
+        render(poses, buffers, facing, openness, materialColor, light, overlay, false);
+    }
+
+    void render(PoseStack poses, MultiBufferSource buffers, Direction facing, float openness,
+            int materialColor, int light, int overlay, boolean wood) {
         poses.pushPose();
         try {
             poses.translate(0.5F, 0.5F, 0.5F);
@@ -56,8 +63,8 @@ public final class MaterialChestRenderer {
             poses.scale(1, -1, -1);
             float angle = lidAngle(openness);
             // Neither sheet is emissive, including the source GLOWING materials.
-            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(COLORED)), angle, materialColor | 0xff000000, light, overlay);
-            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(PLAIN)), angle, 0xffffffff, light, overlay);
+            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(wood ? WOOD_COLORED : COLORED)), angle, materialColor | 0xff000000, light, overlay);
+            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(wood ? WOOD_PLAIN : PLAIN)), angle, 0xffffffff, light, overlay);
         } finally {
             poses.popPose();
         }

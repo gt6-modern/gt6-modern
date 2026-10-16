@@ -35,7 +35,7 @@ public final class ToolMoldPortableGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 30)
     public void clonedCarvedMoldActuallyPlacesWithShapeButWithoutHotMaterial(GameTestHelper helper) {
         var mold = place(helper, 1055);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         var chisel = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:standalone_tool_chisel")));
         ToolItemStateAdapter.write(chisel, new ToolItemState(1, MaterialId.gt6Modern("steel"), MaterialId.gt6Modern("steel"),
             100000, 0, 0, 0, 0, "default"));

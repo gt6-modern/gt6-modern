@@ -9,6 +9,9 @@ import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 
 /** Registers side-aware platform capabilities for machine BlockEntities. */
 public final class Gt6MachineCapabilities {
+    public static final net.neoforged.neoforge.capabilities.BlockCapability<UsbDataPort, net.minecraft.core.Direction> USB_DATA =
+        net.neoforged.neoforge.capabilities.BlockCapability.createSided(
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("gt6modern", "usb_data"), UsbDataPort.class);
     private Gt6MachineCapabilities() {
     }
 
@@ -32,6 +35,16 @@ public final class Gt6MachineCapabilities {
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.COMPUTER),
+            (entity, side) -> entity instanceof MachineBlockEntity machine && machine.usbSwitch() != null
+                ? machine.itemHandler(side) : null);
+
+        event.registerBlockEntity(USB_DATA,
+            Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.COMPUTER),
+            (entity, side) -> entity instanceof MachineBlockEntity machine && machine.usbSwitch() != null
+                && machine.usbSwitch().live() ? machine.usbSwitch() : null);
+        Gt6ControlCapabilities.register(event);
         event.registerBlockEntity(
             Capabilities.ItemHandler.BLOCK,
             Gt6BlockEntities.familyType(org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM),

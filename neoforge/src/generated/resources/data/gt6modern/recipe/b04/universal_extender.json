@@ -1,0 +1,72 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_30303"
+      }
+    },
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_casing_machine_quadruple"
+      }
+    },
+    "R": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_rotor"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stainless_steel"
+        },
+        "items": "gt6modern:form_spring"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "item": "gt6modern:transport/fluid_pipe/26162"
+      }
+    },
+    "Y": {
+      "ingredient": {
+        "item": "gt6modern:transport/item_pipe/25202"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "XRY",
+    "CMG",
+    "YSX"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/placeable/30255"
+  },
+  "source": {
+    "legacyLines": "1960",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L1960#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

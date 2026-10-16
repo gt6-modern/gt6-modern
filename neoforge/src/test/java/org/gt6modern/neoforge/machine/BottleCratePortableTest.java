@@ -102,4 +102,30 @@ class BottleCratePortableTest {
         }
     }
 
+    @Test void eachNativeWoodCarrierPreservesItsComponentsRejectsWoodOrMaterialSwapAndEmptyDropsMerge() {
+        var content = runtime(); var supplied = new ItemStack(Items.GLASS_BOTTLE, 37);
+        supplied.set(DataComponents.CUSTOM_NAME, Component.literal("Native wood bottle payload")); content.setItem(8, supplied);
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) {
+            var entry = MachineCatalog.loadDefault().get(wood.bottleCrateId()).orElseThrow();
+            var item = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(entry.id().toString()));
+            var fresh = new ItemStack(item);
+            var full = BottleCratePortable.decorateDrops(List.of(fresh), item, entry, content.save(REGISTRIES)).getFirst();
+            assertEquals(1, full.getCount()); assertEquals(1, full.getMaxStackSize()); assertTrue(fresh.getComponentsPatch().isEmpty());
+            assertEquals(content.save(REGISTRIES), BottleCratePortable.read(full, item, entry, REGISTRIES).orElseThrow());
+            var other = org.gt6modern.core.machine.NativeWoodStorageVariant.values()[(wood.ordinal() + 1) % 17];
+            for (var wrongEntry : List.of(MachineCatalog.loadDefault().get(other.bottleCrateId()).orElseThrow(),
+                    MachineCatalog.loadDefault().getByLegacyId(8600).getFirst())) {
+                var wrongItem = BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse(wrongEntry.id().toString()));
+                var forged = new ItemStack(wrongItem); forged.set(DataComponents.CUSTOM_DATA, full.get(DataComponents.CUSTOM_DATA));
+                forged.set(DataComponents.MAX_STACK_SIZE, 1);
+                assertThrows(IllegalArgumentException.class, () -> BottleCratePortable.read(forged, wrongItem, wrongEntry, REGISTRIES));
+            }
+            var empty = BottleCratePortable.decorateDrops(List.of(new ItemStack(item)), item, entry, runtime().save(REGISTRIES)).getFirst();
+            assertEquals(16, empty.getMaxStackSize()); assertTrue(ItemStack.isSameItemSameComponents(fresh, empty));
+            assertNull(empty.get(DataComponents.CUSTOM_DATA));
+            assertTrue(BottleCratePortable.decorateDrops(List.of(), item, entry, content.save(REGISTRIES)).isEmpty());
+            assertEquals(37, content.getItem(8).getCount());
+        }
+    }
+
 }

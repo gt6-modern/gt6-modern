@@ -35,7 +35,7 @@ public final class BasaltBrickIdentityGameTests {
         var block = BuiltInRegistries.BLOCK.get(id);
         check(block != Blocks.AIR && BuiltInRegistries.ITEM.getKey(block.asItem()).equals(id),
             "Source basalt fallback must have its own actual BlockItem identity: " + id);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         var level = helper.getLevel();
         var anchor = helper.absolutePos(new BlockPos(3, 3, 3));

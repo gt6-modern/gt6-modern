@@ -39,4 +39,17 @@ class TransportAttachmentGeometryTest {
             }
         }
     }
+    @Test void sourceValveCuboidsAreFourByFourAndReachThePipeCenter() {
+        for (Direction direction : Direction.values()) {
+            var box = TransportAttachmentGeometry.valve(direction).bounds();
+            assertEquals(direction.getAxis() == Direction.Axis.X ? 0.5 : 0.25, box.getXsize());
+            assertEquals(direction.getAxis() == Direction.Axis.Y ? 0.5 : 0.25, box.getYsize());
+            assertEquals(direction.getAxis() == Direction.Axis.Z ? 0.5 : 0.25, box.getZsize());
+            var axis = direction.getAxis();
+            assertEquals(direction.getAxisDirection() == Direction.AxisDirection.NEGATIVE ? 0 : 0.5,
+                box.min(axis));
+            assertEquals(direction.getAxisDirection() == Direction.AxisDirection.NEGATIVE ? 0.5 : 1,
+                box.max(axis));
+        }
+    }
 }

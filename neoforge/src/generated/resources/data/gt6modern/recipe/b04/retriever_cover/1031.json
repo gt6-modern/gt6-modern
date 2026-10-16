@@ -1,0 +1,44 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": {
+        "tag": "gt6modern:circuit3"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12061"
+      }
+    },
+    "Q": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_1023"
+      }
+    },
+    "R": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:electrum"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "RPR",
+    "CQC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_1031"
+  },
+  "source": {
+    "legacyLines": "170",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L170#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

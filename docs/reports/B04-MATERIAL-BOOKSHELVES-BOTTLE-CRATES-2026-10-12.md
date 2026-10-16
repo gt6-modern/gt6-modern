@@ -138,3 +138,17 @@ three-process Material restart and full native acceptance on this integration
 are NOT_RUN at this checkpoint. Earlier PR409 or historical material results are
 not relabeled as executions of this new integration. No new external review,
 publication, merge-to-main acceptance or whole-B04 completion is claimed.
+
+
+## Retained combined-parent conflict evidence (2026-10-14)
+
+The following excerpts are retained verbatim from parent `1c2e8096165a6ec75ff4949ba3fe760ead24a1a6` during integration with `1c50876cfe268c3a164d4b6fa7d0a149868f2c9b`. They describe their original candidate checkpoints, including pending gates later superseded by the source-bound evidence above; they are not current integration acceptance claims. No final combined Java/native/restart result is claimed here.
+
+### Historical combined-parent excerpt 1
+
+Prepared tests:440 supported-envelope combinations (two identities x two schema versions x fresh/reused x five main variants x eleven cover variants),24 malformed-outer/reset combinations,80 native bad-data paths through actual clicking/mining/both explosion modes/reload/recovery, four native supported-empty reset paths, and two opaque historical crate fixtures added to all three real-process restart phases. The restart fixtures preserve complete records across process A/B, then recover two exact carriers and four paid covers and verify no replay in process C. These new tests are prepared but NOT YET EXECUTED; original candidate tests are not a passing verdict for this correction.
+
+
+### Historical combined-parent excerpt 2
+
+Prepared native tests distinguish proof levels: eight fresh/reused Oak/Lead × malformed-main/malformed-cover cases invoke the real FireBlock engine directly with deterministic random inputs, verify exact saved records and later supported recovery, and require actual readable Oak burning while Lead remains intact. Boss tests use real unspawned Wither/Dragon instances only to test the consumed permission hook, not a full boss destruction scene. A separate scheduled-fire case makes no direct tick calls: it observes the initial scheduled fire deadline and requires the engine to consume it and enqueue a later deadline after120 game ticks, while preserving the exact opaque Oak snapshot. Piston, fluid-blocking and Enderman-tag preconditions are checked on actual registered host states. These new tests have not yet been executed; previous6df validation does not certify this fire correction.

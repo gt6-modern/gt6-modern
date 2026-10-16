@@ -38,6 +38,8 @@ public final class CatalogFluidStorageBlockEntity extends BlockEntity implements
         exposedTank = definition.cell() ? tank : BarrelOperatingData.gate(tank, operating, attachments::busy);
     }
     public IFluidHandler fluidHandler(Direction side) { return exposedTank; }
+    /** Raw control progress belongs to barrel timers, never Cell storage. */
+    boolean supportsControlProgress() { return !tank.definition().cell(); }
     SensorReading progressSensorReading() {
         return tank.definition().cell() ? SensorReading.ZERO
             : new SensorReading(operating.sealedTicks(), operating.maximumTicks());

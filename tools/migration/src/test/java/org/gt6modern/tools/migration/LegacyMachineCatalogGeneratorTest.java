@@ -163,8 +163,10 @@ class LegacyMachineCatalogGeneratorTest {
         JsonObject summary = JsonParser.parseString(first.files().get(
             "migration/generated/machine-catalog-summary.json"
         )).getAsJsonObject();
-        assertEquals(1_754, summary.get("machineDefinitionCount").getAsInt());
+        assertEquals(2_082, summary.get("machineDefinitionCount").getAsInt());
         JsonObject families = summary.getAsJsonObject("families");
+        assertEquals(736, families.get("storage_item").getAsInt());
+        assertEquals(2_042, summary.getAsJsonObject("resolutions").get("MIGRATED").getAsInt());
         assertTrue(families.get("basic_processing").getAsInt() >= 246,
             "basic_processing should cover at least the 246 Basic Machines");
         assertTrue(families.get("multiblock_part").getAsInt() >= 40,
@@ -315,7 +317,7 @@ class LegacyMachineCatalogGeneratorTest {
         });
     }
     @Test
-    void onlyTheSixPinnedVanillaBookshelvesAreExpandedWithExplicitPlankTextures() throws IOException {
+    void sixPinnedVanillaBookshelvesKeepTheirExplicitPlankTextures() throws IOException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         var generated = LegacyMachineCatalogGenerator.generate(root);
         assertEquals(Set.of(
@@ -353,8 +355,9 @@ class LegacyMachineCatalogGeneratorTest {
             assertFalse(machine.get("hidden").getAsBoolean());
         });
         assertEquals(Set.of(7000, 7001, 7002, 7003, 7004, 7005), seen);
-        assertEquals(Set.of("gt6modern:machine/storage_item/7900227", "gt6modern:machine/storage_item/7800228"),
-            otherBookshelves);
+        var expectedOther = new HashSet<String>(); expectedOther.add("gt6modern:machine/storage_item/7800228");
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) expectedOther.add(wood.bookshelfId().toString());
+        assertEquals(expectedOther, otherBookshelves);
     }
 
     @Test
@@ -369,7 +372,9 @@ class LegacyMachineCatalogGeneratorTest {
             if (row.get("legacyClass").getAsString().equals("MultiTileEntityBottleCrate")
                     && row.get("sourceLine").getAsInt() == 184) wood.put(row.get("legacyId").getAsInt(), row);
         });
-        assertEquals(Set.of(8700, 8701, 8702, 8703, 8704, 8705), wood.keySet());
+        var expectedWoodIds = new HashSet<Integer>(Set.of(8700, 8701, 8702, 8703, 8704, 8705));
+        for (var nativeWood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) expectedWoodIds.add(nativeWood.legacyBottleCrateId());
+        assertEquals(expectedWoodIds, wood.keySet());
         for (int i = 0; i < 6; i++) {
             var row = wood.get(8700 + i);
             assertEquals("gt6modern:machine/storage_item/" + (i == 0 ? "8700229" : Integer.toString(8700 + i)),
@@ -594,29 +599,149 @@ class LegacyMachineCatalogGeneratorTest {
         var actual = new java.util.HashMap<Integer, JsonObject>();
         for (var raw : rows) {
             var row = raw.getAsJsonObject();
-            if (Set.of(132, 138).contains(row.get("sourceLine").getAsInt())) {
+            if (Set.of(132, 133, 138).contains(row.get("sourceLine").getAsInt())) {
                 assertTrue(actual.put(row.get("legacyId").getAsInt(), row) == null, "duplicate Chest/Locker source id");
             }
         }
-        assertEquals(120, actual.size());
+        assertEquals(180, actual.size());
         for (String line : expected) {
             String[] fields = line.split("\\|"); int offset = Integer.parseInt(fields[0]);
-            for (int base : new int[]{0, 7300}) {
+            for (int base : new int[]{0, 500, 7300}) {
                 var row = actual.get(base + offset); assertTrue(row != null, line);
-                assertEquals("gt6modern:machine/storage_item/" + (offset == 0 ? (base == 0 ? "0177" : "7300183") : Integer.toString(base + offset)), row.get("modernBlockId").getAsString());
+                assertEquals("gt6modern:machine/storage_item/" + (offset == 0 ? (base == 0 ? "0177" : base == 500 ? "500178" : "7300183") : Integer.toString(base + offset)), row.get("modernBlockId").getAsString());
                 assertEquals(fields[1], row.get("materialExpression").getAsString());
                 assertEquals("gt6modern:" + fields[2], row.get("materialId").getAsString());
-                assertEquals(fields[3], row.get("hardness").getAsString());
-                assertEquals(fields[4], row.get("resistance").getAsString());
+                assertEquals(base == 500 ? Float.toString(Float.parseFloat(fields[3]) / 2) : fields[3], row.get("hardness").getAsString());
+                assertEquals(base == 500 ? Float.toString(Float.parseFloat(fields[4]) / 2) : fields[4], row.get("resistance").getAsString());
                 assertEquals("storage_item", row.get("family").getAsString());
-                assertEquals(base == 0 ? 132 : 138, row.get("sourceLine").getAsInt());
-                assertEquals(base == 0 ? "MultiTileEntityChest" : "MultiTileEntityLocker", row.get("legacyClass").getAsString());
-                assertEquals(base == 0 ? "metalchest" : "", row.get("texture").getAsString());
-                assertEquals(base == 0 ? 32745 : 32751, row.get("creativeTabId").getAsInt());
-                assertEquals("", row.get("flammability").getAsString());
+                assertEquals(base == 0 ? 132 : base == 500 ? 133 : 138, row.get("sourceLine").getAsInt());
+                assertEquals(base != 7300 ? "MultiTileEntityChest" : "MultiTileEntityLocker", row.get("legacyClass").getAsString());
+                assertEquals(base == 0 ? "metalchest" : base == 500 ? "woodchest" : "", row.get("texture").getAsString());
+                assertEquals(base != 7300 ? 32745 : 32751, row.get("creativeTabId").getAsInt());
+                assertEquals(base == 500 ? "aMat.contains(TD.Properties.UNBURNABLE)?0:100" : "", row.get("flammability").getAsString());
                 assertFalse(row.get("hidden").getAsBoolean());
             }
         }
+    }
+
+    @Test void drawerAndStandardMassExpandExactlyTheSameSixtyMaterialCallsWithoutLogistics() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        var rows = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json")).getAsJsonObject()
+            .getAsJsonArray("machineDefinitions");
+        var targets = new java.util.HashMap<Integer, JsonObject>();
+        var metalChests = new java.util.HashMap<Integer, JsonObject>();
+        int logistics = 0;
+        for (var value : rows) {
+            var row = value.getAsJsonObject(); int line = row.get("sourceLine").getAsInt();
+            if (line == 140 || line == 141) assertTrue(targets.put(row.get("legacyId").getAsInt(), row) == null);
+            if (line == 132) metalChests.put(row.get("legacyId").getAsInt(), row);
+            if (line == 142) {
+                logistics++;
+                assertEquals("gt6modern:machine/storage_item/6200187", row.get("modernBlockId").getAsString());
+            }
+        }
+        assertEquals(120, targets.size()); assertEquals(60, metalChests.size()); assertEquals(1, logistics);
+        java.util.List<String> calls;
+        try (var blobs = LegacyGitBlobDigests.open(root.resolve("legacy-reference"))) {
+            calls = new String(blobs.content(BlobDigestTestSupport.legacyCommit(root),
+                "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java"), java.nio.charset.StandardCharsets.UTF_8)
+                    .lines().toList().subList(185, 245);
+        }
+        Set<Integer> offsets = new HashSet<>();
+        for (String call : calls) {
+            String[] args = call.substring(call.indexOf('(') + 1, call.lastIndexOf(')')).split(",");
+            int offset = Integer.parseInt(args[6].trim()); assertTrue(offsets.add(offset));
+            var chest = metalChests.get(offset); assertTrue(chest != null);
+            for (int base : new int[]{4000, 6000}) {
+                var row = targets.get(base + offset); assertTrue(row != null, call);
+                String id = "gt6modern:machine/storage_item/" + (offset == 0 ? (base == 4000 ? "4000185" : "6000186") : Integer.toString(base + offset));
+                assertEquals(id, row.get("modernBlockId").getAsString());
+                assertEquals(args[5].trim(), row.get("materialExpression").getAsString(), id);
+                assertEquals(chest.get("materialId"), row.get("materialId"), id);
+                assertEquals(Float.toString(Float.parseFloat(args[7].trim().replace("F", ""))), row.get("hardness").getAsString(), id);
+                assertEquals(Float.toString(Float.parseFloat(args[8].trim().replace("F", ""))), row.get("resistance").getAsString(), id);
+                assertEquals("storage_item", row.get("family").getAsString(), id);
+                assertEquals(base == 4000 ? 140 : 141, row.get("sourceLine").getAsInt(), id);
+                assertEquals(base == 4000 ? "MultiTileEntityDrawerQuad" : "MultiTileEntityMassStorageStandard", row.get("legacyClass").getAsString(), id);
+                assertEquals(32751, row.get("creativeTabId").getAsInt(), id);
+                assertEquals("", row.get("flammability").getAsString(), id);
+                assertEquals(0, row.get("capacity").getAsLong(), "The million default belongs to the runtime, not invented source NBT: " + id);
+                assertFalse(row.get("hidden").getAsBoolean(), id);
+            }
+        }
+        assertEquals(java.util.stream.IntStream.range(0, 60).boxed().collect(java.util.stream.Collectors.toSet()), offsets);
+    }
+
+    @Test void hoppersExpandExactlySixtyMaterialsWithoutChangingSourceStrength() throws IOException {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        var generated = LegacyMachineCatalogGenerator.generate(root);
+        var rows = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json")).getAsJsonObject()
+            .getAsJsonArray("machineDefinitions");
+        var targets = new java.util.HashMap<Integer, JsonObject>();
+        var metalChests = new java.util.HashMap<Integer, JsonObject>();
+        int logistics = 0;
+        for (var value : rows) {
+            var row = value.getAsJsonObject(); int line = row.get("sourceLine").getAsInt();
+            if (line == 145 || line == 146) assertTrue(targets.put(row.get("legacyId").getAsInt(), row) == null);
+            if (line == 132) metalChests.put(row.get("legacyId").getAsInt(), row);
+            if (line == 142) {
+                logistics++;
+                assertEquals("gt6modern:machine/storage_item/6200187", row.get("modernBlockId").getAsString());
+            }
+        }
+        assertEquals(120, targets.size()); assertEquals(60, metalChests.size()); assertEquals(1, logistics);
+        java.util.List<String> calls;
+        try (var blobs = LegacyGitBlobDigests.open(root.resolve("legacy-reference"))) {
+            calls = new String(blobs.content(BlobDigestTestSupport.legacyCommit(root),
+                "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java"), java.nio.charset.StandardCharsets.UTF_8)
+                    .lines().toList().subList(185, 245);
+        }
+        Set<Integer> offsets = new HashSet<>();
+        for (String call : calls) {
+            String[] args = call.substring(call.indexOf('(') + 1, call.lastIndexOf(')')).split(",");
+            int offset = Integer.parseInt(args[6].trim()); assertTrue(offsets.add(offset));
+            var chest = metalChests.get(offset); assertTrue(chest != null);
+            for (int base : new int[]{8000, 8200}) {
+                var row = targets.get(base + offset); assertTrue(row != null, call);
+                String id = "gt6modern:machine/storage_item/" + (offset == 0 ? (base == 8000 ? "8000190" : "8200191") : Integer.toString(base + offset));
+                assertEquals(id, row.get("modernBlockId").getAsString());
+                assertEquals(args[5].trim(), row.get("materialExpression").getAsString(), id);
+                assertEquals(chest.get("materialId"), row.get("materialId"), id);
+                assertEquals(Float.toString(Float.parseFloat(args[7].trim().replace("F", ""))), row.get("hardness").getAsString(), id);
+                assertEquals(Float.toString(Float.parseFloat(args[8].trim().replace("F", ""))), row.get("resistance").getAsString(), id);
+                assertEquals("storage_item", row.get("family").getAsString(), id);
+                assertEquals(base == 8000 ? 145 : 146, row.get("sourceLine").getAsInt(), id);
+                assertEquals(base == 8000 ? "MultiTileEntityHopper" : "MultiTileEntityQueueHopper", row.get("legacyClass").getAsString(), id);
+                assertEquals(8010, row.get("creativeTabId").getAsInt(), id);
+                assertEquals("", row.get("flammability").getAsString(), id);
+                assertEquals(0, row.get("capacity").getAsLong(), "Slot count is a source profile, not a tank capacity: " + id);
+                assertFalse(row.get("hidden").getAsBoolean(), id);
+            }
+        }
+        assertEquals(java.util.stream.IntStream.range(0, 60).boxed().collect(java.util.stream.Collectors.toSet()), offsets);
+    }
+
+    @Test
+    void nativeWoodRowsHaveExactSourceIndicesAndNeverAliasForeignBeech() throws IOException {
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        var rows = JsonParser.parseString(generated.files().get("migration/generated/machine-catalog.json")).getAsJsonObject()
+            .getAsJsonArray("machineDefinitions");
+        var byId = new java.util.HashMap<String, JsonObject>();
+        for (var value : rows) { var row = value.getAsJsonObject(); byId.put(row.get("modernBlockId").getAsString(), row); }
+        int[] indices = {6,7,37,38,39,97,98,99,54,55,62,63,100,101,102,103,239};
+        for (int index : indices) for (boolean shelf : new boolean[]{true,false}) {
+            int legacy = shelf ? (index < 100 ? 7000+index : index < 200 ? 7900+index-100 : 7800+index-200) : 8700+index;
+            String id = "gt6modern:machine/storage_item/" + (shelf && index == 100 ? "7900227" : Integer.toString(legacy));
+            var row = byId.get(id); assertTrue(row != null, id);
+            assertEquals(legacy, row.get("legacyId").getAsInt());
+            assertEquals(shelf ? (index < 100 ? 181 : index < 200 ? 182 : 183) : 184, row.get("sourceLine").getAsInt());
+            assertEquals("", row.get("materialId").getAsString()); assertEquals("", row.get("materialExpression").getAsString());
+            assertEquals(shelf ? "2.0" : "0.5", row.get("hardness").getAsString()); assertEquals("2.0", row.get("resistance").getAsString());
+            assertEquals("150", row.get("flammability").getAsString()); assertFalse(row.get("hidden").getAsBoolean());
+        }
+        assertFalse(byId.containsKey("gt6modern:machine/storage_item/7900"));
+        assertEquals(7800, byId.get("gt6modern:machine/storage_item/7800228").get("legacyId").getAsInt());
     }
 
 }

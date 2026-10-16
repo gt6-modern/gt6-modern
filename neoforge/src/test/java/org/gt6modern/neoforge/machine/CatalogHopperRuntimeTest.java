@@ -484,4 +484,36 @@ void compactionUsesSourcePerMoveCapUntilQueueFixedPoint() {
     assertEquals(0, rtC.compact());
 }
 
+
+    @Test void maximum36SlotsExplosionConsumesEmptyDrawsAndPoolsOnce() {
+        for (boolean queue : new boolean[] {false, true}) {
+            var runtime = new CatalogHopperRuntime(queue, 36, () -> {}, p -> true, () -> Direction.UP, () -> true);
+            var pool = new EnderGarbageItemPool(); var actual = net.minecraft.util.RandomSource.create(145146);
+            var expected = net.minecraft.util.RandomSource.create(145146); int pooled = 0, survived = 0;
+            var survivors = new java.util.ArrayList<ItemStack>();
+            for (int slot = 0; slot < 36; slot++) {
+                int draw = expected.nextInt(3);
+                if (slot % 3 == 1) continue;
+                var stack = namedDiamond(slot + 1); stack.set(DataComponents.CUSTOM_NAME, Component.literal("slot-" + slot)); runtime.setItem(slot, stack);
+                if (draw != 0) pooled += stack.getCount(); else { survived += stack.getCount(); survivors.add(stack); }
+            }
+            runtime.applyExplosionLoss(actual, pool); assertEquals(expected.nextLong(), actual.nextLong(), "empty slots must still consume RNG");
+            int amount = 0; for (int slot = 0; slot < pool.getSlots(); slot++) amount += pool.getQuantityInSlot(slot); assertEquals(pooled, amount);
+            var drops = runtime.takeContentsForRemoval(); assertEquals(survived, drops.stream().mapToInt(ItemStack::getCount).sum()); assertEquals(survivors.size(), drops.size());
+            for (int i = 0; i < survivors.size(); i++) assertTrue(ItemStack.matches(survivors.get(i), drops.get(i)));
+            var before = pool.save(new CompoundTag(), provider()); var replay = net.minecraft.util.RandomSource.create(77); var control = net.minecraft.util.RandomSource.create(77);
+            runtime.applyExplosionLoss(replay, pool); assertEquals(control.nextLong(), replay.nextLong()); assertEquals(before, pool.save(new CompoundTag(), provider())); assertTrue(runtime.takeContentsForRemoval().isEmpty());
+        }
+    }
+
+    @Test void maximum36SlotRoundTripRetainsComponentsAndLoweredModeOverflow() {
+        for (boolean queue : new boolean[] {false, true}) {
+            var runtime = new CatalogHopperRuntime(queue, 36, () -> {}, p -> true, () -> Direction.UP, () -> true);
+            for (int slot = 0; slot < 36; slot++) { var stack = namedDiamond(64); stack.set(DataComponents.CUSTOM_NAME, Component.literal("saved-" + slot)); runtime.setItem(slot, stack); }
+            runtime.setMode(7); if (!queue) runtime.toggleExactMode(); var saved = runtime.save(provider());
+            var loaded = new CatalogHopperRuntime(queue, 36, () -> {}, p -> true, () -> Direction.UP, () -> true); loaded.load(saved, provider());
+            assertEquals(saved, loaded.save(provider())); assertEquals(queue ? 2 : 36, loaded.itemHandler(Direction.NORTH).getSlots());
+            for (int slot = 0; slot < 36; slot++) assertTrue(ItemStack.matches(runtime.getItem(slot), loaded.getItem(slot)));
+        }
+    }
 }

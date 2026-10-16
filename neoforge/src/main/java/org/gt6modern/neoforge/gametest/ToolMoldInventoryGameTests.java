@@ -63,7 +63,7 @@ public final class ToolMoldInventoryGameTests {
         var pos = new BlockPos(3, 1, 3);
         helper.setBlock(pos, Gt6Blocks.machineBlocks().get(ResourceLocation.parse("gt6modern:machine/tool_machine/1055")).get().defaultBlockState());
         var mold = (ToolMoldBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pos));
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         use(helper, mold, player, tool("chisel"), .2, .2);
         use(helper, mold, player, tool("chisel"), .8, .8);
         require(mold.fillMold(new MoltenMaterialState(MaterialId.gt6Modern("bronze"), MaterialAmount.ofWholeFraction(2, 9)),

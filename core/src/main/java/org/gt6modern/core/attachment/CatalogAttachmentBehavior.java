@@ -65,6 +65,7 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
 
     @Override
     public SideAttachment defaultAttachment() {
+        if (RetrieverCoverState.isRetriever(id())) return RetrieverCoverState.fresh(id());
         if (definition.legacyClass().equals("CoverSelectorButtonPanel")) {
             return new SideAttachment(
                 id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
@@ -76,12 +77,13 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         }
         return new SideAttachment(
             id(), new AttachmentFields(Map.of(INVERTED, "0", OUTWARD, "1")),
-            new AttachmentFields(Map.of(SIGNAL, "0", MODE, "0", SLOT, "-1"))
+            new AttachmentFields(Map.of(SIGNAL, "0", MODE, "0", SLOT, RobotArmCoverProfile.find(id()).isPresent() ? "0" : "-1"))
         );
     }
 
     @Override
     public SideAttachment validate(SideAttachment attachment) {
+        if (RetrieverCoverState.isRetriever(id())) return RetrieverCoverState.validate(attachment);
         if (!id().equals(attachment.id()) || attachment.configuration().values().size() != 2) {
             throw new IllegalArgumentException("Invalid catalog attachment state: " + id());
         }
@@ -173,6 +175,27 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         AttachmentInteraction interaction
     ) {
         validate(attachment);
+        if (CraftingCoverState.isCrafting(id())) {
+            if (interaction.action() == AttachmentInteractionAction.TOOL
+                    && interaction.toolId().orElseThrow().equals(new NamespacedId("gt6modern", "chisel"))) {
+                return AttachmentInteractionResult.handled(CraftingCoverState.cycle(attachment), MODE_CHANGED);
+            }
+            // Menus and paid removal are authoritative platform interactions, never a tick action.
+            return AttachmentInteractionResult.ignored(attachment);
+        }
+        if (VentCoverProfile.find(id()).isPresent() || PressureValveCoverProfile.find(id()).isPresent() || DrainCoverProfile.find(id()).isPresent()) return AttachmentInteractionResult.ignored(attachment);
+        // Robot Arm tools require host-specific pipe/slot validation and paid platform handling.
+        if (RobotArmCoverProfile.find(id()).isPresent() || RetrieverCoverState.isRetriever(id())) return AttachmentInteractionResult.ignored(attachment);
+        if (ConveyorCoverProfile.find(id()).isPresent() || PumpCoverProfile.find(id()).isPresent()) {
+            if (interaction.action() == AttachmentInteractionAction.TOOL
+                    && interaction.toolId().orElseThrow().equals(SCREWDRIVER_TOOL)) {
+                // Host-specific item-pipe locking and payment are platform responsibilities.
+                return AttachmentInteractionResult.handled(
+                    withOutward(attachment, !outward(attachment)), MODE_CHANGED
+                );
+            }
+            return AttachmentInteractionResult.ignored(attachment);
+        }
         if (definition.legacyClass().equals(REDSTONE_MACHINE_SWITCH_CLASS)) {
             if (interaction.action() == AttachmentInteractionAction.TOOL
                     && interaction.toolId().orElseThrow().equals(SCREWDRIVER_TOOL)) {
@@ -202,11 +225,6 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         }
         if (interaction.action() != AttachmentInteractionAction.USE) {
             return AttachmentInteractionResult.ignored(attachment);
-        }
-        if (definition.legacyClass().equals("CoverCrafting")) {
-            return AttachmentInteractionResult.handled(attachment, new NamespacedId(
-                "gt6modern", "cover/open_crafting"
-            ));
         }
         String field = interaction.sneaking() ? INVERTED : OUTWARD;
         boolean next = !binary(attachment.configuration().require(field));
@@ -253,6 +271,7 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
 
     public SideAttachment applyEvaluation(SideAttachment attachment, AttachmentEvaluation evaluation) {
         validate(attachment);
+        if (CraftingCoverState.isCrafting(id())) return attachment;
         AttachmentFields state = attachment.state()
             .with(SIGNAL, Integer.toString(evaluation.redstoneSignal()))
             .with(MODE, Integer.toString(evaluation.selectedMode()));
@@ -265,6 +284,7 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
         SideAttachment attachment
     ) {
         validate(attachment);
+        if (VentCoverProfile.find(id()).isPresent() || PressureValveCoverProfile.find(id()).isPresent() || DrainCoverProfile.find(id()).isPresent()) return AttachmentAccessPolicy.ALLOW_ALL;
         boolean outward = outward(attachment);
         if (definition.legacyClass().equals("CoverRetrieverItem")) {
             return new AttachmentAccessPolicy(true, false, false, true, true);
@@ -309,6 +329,11 @@ public final class CatalogAttachmentBehavior implements AttachmentBehavior {
     @Override
     public AttachmentFields visualState(SideAttachment attachment) {
         SideAttachment checked = validate(attachment);
+        if (RetrieverCoverState.isRetriever(id())) return AttachmentFields.of("inverted", checked.configuration().require(INVERTED));
+        if (ConveyorCoverProfile.find(id()).isPresent() || PumpCoverProfile.find(id()).isPresent()
+                || RobotArmCoverProfile.find(id()).isPresent()) {
+            return new AttachmentFields(Map.of(OUTWARD, checked.configuration().require(OUTWARD)));
+        }
         if (definition.legacyClass().equals("CoverSelectorButtonPanel")) {
             String design = checked.state().values().containsKey(BUTTON_DESIGN)
                 ? checked.state().require(BUTTON_DESIGN) : "0";

@@ -1,0 +1,55 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "minecraft:chest"
+        },
+        {
+          "item": "minecraft:trapped_chest"
+        }
+      ]
+    },
+    "P": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:germanium"
+        },
+        "items": "gt6modern:form_plate"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:germanium"
+        },
+        "items": "gt6modern:form_plate_curved"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "PwP",
+    "XCX",
+    " Xh"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/storage_item/8023"
+  },
+  "source": {
+    "legacyLines": "145",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L145#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

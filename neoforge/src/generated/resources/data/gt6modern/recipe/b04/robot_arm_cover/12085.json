@@ -1,0 +1,52 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "C": {
+      "ingredient": [
+        {
+          "item": "gt6modern:transport/electric_cable/29266"
+        }
+      ]
+    },
+    "E": {
+      "ingredient": {
+        "tag": "gt6modern:circuit5"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12005"
+      }
+    },
+    "P": {
+      "ingredient": {
+        "item": "gt6modern:standalone_multi_item_technological_12065"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:titanium"
+        },
+        "items": "gt6modern:form_stick"
+      }
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "CCC",
+    "MSM",
+    "PES"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:standalone_multi_item_technological_12085"
+  },
+  "source": {
+    "legacyLines": "422",
+    "legacyPath": "src/main/java/gregtech/items/MultiItemTechnological.java",
+    "legacySymbol": "CR.shaped",
+    "sourceEntryKey": "source/src/main/java/gregtech/items/MultiItemTechnological.java#L422#CR.shaped@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

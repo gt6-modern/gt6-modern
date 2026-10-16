@@ -26,7 +26,7 @@ public final class CellPlacementCollisionGameTests {
         var anchor = new BlockPos(2, 1, 2);
         var target = anchor.above();
         helper.setBlock(anchor, Blocks.STONE);
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setShiftKeyDown(true);
         var absolute = helper.absolutePos(target);

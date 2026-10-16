@@ -290,7 +290,7 @@ public final class B04MassStorageLifecycleGameTests {
         }
 
         // Real destroy with a mock survival player holding a valid pickaxe.
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
         boolean destroyed = player.gameMode.destroyBlock(abs);
@@ -423,7 +423,7 @@ public final class B04MassStorageLifecycleGameTests {
         helper.setBlock(supportRel, Blocks.STONE.defaultBlockState());
         BlockPos supportAbs = helper.absolutePos(supportRel);
 
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, carrierStack);
         BlockPlaceContext ctx = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, carrierStack,
@@ -770,7 +770,7 @@ public final class B04MassStorageLifecycleGameTests {
     public void machineBlockItemPlaceRejectsMalformedPayloadAndConsumesOne(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         MachineBlock block = blockFor(BOX);
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
 
         BlockPos supportRel = new BlockPos(2, 1, 2);

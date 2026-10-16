@@ -1,0 +1,13 @@
+# Independent literal oracle: GregTech6/gregtech6 3703e40308c8c030763fd6297dea8b210d2a77b1
+# MultiItemTechnological.java L420; MT.java CABLES_01 L3631-3642; ANY.java Cu L125/Rubber L144
+# meta\ttier\toutput\tmotor\tconductor alternatives\trubber\tpattern\trubber count\tmotor count\tconductor count\toutput count
+12040	ULV	gt6modern:standalone_multi_item_technological_12040	gt6modern:standalone_multi_item_technological_12000	gt6modern:transport/electric_cable/28116	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12041	LV	gt6modern:standalone_multi_item_technological_12041	gt6modern:standalone_multi_item_technological_12001	gt6modern:transport/electric_cable/28066	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12042	MV	gt6modern:standalone_multi_item_technological_12042	gt6modern:standalone_multi_item_technological_12002	gt6modern:transport/electric_cable/28366,gt6modern:transport/electric_cable/28416	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12043	HV	gt6modern:standalone_multi_item_technological_12043	gt6modern:standalone_multi_item_technological_12003	gt6modern:transport/electric_cable/28716	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12044	EV	gt6modern:standalone_multi_item_technological_12044	gt6modern:standalone_multi_item_technological_12004	gt6modern:transport/electric_cable/29016	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12045	IV	gt6modern:standalone_multi_item_technological_12045	gt6modern:standalone_multi_item_technological_12005	gt6modern:transport/electric_cable/29266	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12046	LuV	gt6modern:standalone_multi_item_technological_12046	gt6modern:standalone_multi_item_technological_12006	gt6modern:transport/electric_wire/29800	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12047	ZPM	gt6modern:standalone_multi_item_technological_12047	gt6modern:standalone_multi_item_technological_12007	gt6modern:transport/electric_wire/29800	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12048	UV	gt6modern:standalone_multi_item_technological_12048	gt6modern:standalone_multi_item_technological_12008	gt6modern:transport/electric_wire/29800	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1
+12049	PUV1	gt6modern:standalone_multi_item_technological_12049	gt6modern:standalone_multi_item_technological_12009	gt6modern:transport/electric_wire/29800	gt6modern:rubber	RRR/MCM/RRR	6	2	1	1

@@ -698,7 +698,7 @@ public final class B04ForwardedSensorInventoryGameTests {
 
         Container container = (Container) randomizable;
         BlockPos absolute = helper.absolutePos(SOURCE);
-        net.minecraft.server.level.ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        net.minecraft.server.level.ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         try {
             player.setPos(absolute.getX() + 0.5D, absolute.getY() + 1.0D, absolute.getZ() + 0.5D);
             BlockState state = helper.getBlockState(SOURCE);

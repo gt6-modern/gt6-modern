@@ -58,7 +58,9 @@ public final class CatalogBookshelfRuntime {
     }
 
     public static boolean handles(MachineCatalogEntry entry) { return entry != null && (BookshelfVariant.forEntry(entry).isPresent()
-        || MaterialStorageVariant.forEntry(entry).filter(MaterialStorageVariant::bookshelf).isPresent()); }
+        || MaterialStorageVariant.forEntry(entry).filter(MaterialStorageVariant::bookshelf).isPresent()
+        || org.gt6modern.core.machine.NativeWoodStorageVariant.forEntry(entry)
+            .filter(wood -> wood.bookshelf(entry)).isPresent()); }
     public ItemStack stackInSlot(int slot) { checkSlot(slot); return stacks.get(slot).copy(); }
     public int displayTier(int slot) {
         checkSlot(slot);

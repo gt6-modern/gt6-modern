@@ -33,7 +33,7 @@ public final class ToolFaucetPlacementGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public void faucetPlacedAgainstEveryHorizontalHostFacePointsBackAtIt(GameTestHelper helper) {
         var level = helper.getLevel();
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         var block = faucetBlock();
         var item = block.asItem();
@@ -64,7 +64,7 @@ public final class ToolFaucetPlacementGameTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 20)
     public void verticalClickedFacesDoNotPlaceAFaucet(GameTestHelper helper) {
         var level = helper.getLevel();
-        var player = helper.makeMockServerPlayerInLevel();
+        var player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         var block = faucetBlock();
         var item = block.asItem();

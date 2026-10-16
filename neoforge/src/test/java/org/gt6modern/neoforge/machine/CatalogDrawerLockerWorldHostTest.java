@@ -24,7 +24,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import org.gt6modern.core.attachment.AttachmentInteraction;
@@ -39,7 +38,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Host persistence and routing tests for the real registered Drawer 4000185 and
  * Locker 7300183 catalog machines. Instantiation follows the existing chest
- * host tests: a real registered MachineBlock creates an MBE at zero with a null
+ * host tests: a real registered storage block creates an MBE at zero with a null
  * level (hosted-active predicates deny null level).
  */
 class CatalogDrawerLockerWorldHostTest {
@@ -200,13 +199,14 @@ class CatalogDrawerLockerWorldHostTest {
         assertEquals(7, be.drawer().getItem(5).getCount());
         assertEquals(Items.EMERALD, be.drawer().getItem(5).getItem());
         Optional<SideAttachment> after = attachment(be, AttachmentSide.NORTH);
-        assertTrue(after.isPresent());
-        assertEquals(before.get(), after.get());
-        assertSame(before.get(), after.get());
+        assertTrue(after.isEmpty(), "previous cached cover cannot execute/refund under an opaque owner");
+        assertTrue(be.hasUnreadableB04StorageSnapshot());
+        assertEquals(root.get("gt6modern_machine"), be.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"),
+            "incoming inventory and paid-cover record must remain authoritative together");
     }
 
     @Test
-    void wrongTypedNestedPayloadPreservesInventoryAndCover() {
+    void wrongTypedNestedPayloadKeepsInventoryAndQuarantinesWholeCoverOwner() {
         MachineBlockEntity be = newHost(DRAWER);
         be.drawer().setItem(9, new ItemStack(Items.EMERALD, 6));
         be.attachments().install(AttachmentSide.NORTH, filter("minecraft:gold_ingot"));
@@ -227,9 +227,10 @@ class CatalogDrawerLockerWorldHostTest {
         assertEquals(6, be.drawer().getItem(9).getCount());
         assertEquals(Items.EMERALD, be.drawer().getItem(9).getItem());
         Optional<SideAttachment> after = attachment(be, AttachmentSide.NORTH);
-        assertTrue(after.isPresent());
-        assertEquals(before.get(), after.get());
-        assertSame(before.get(), after.get());
+        assertTrue(after.isEmpty(), "previous cached cover cannot execute/refund under an opaque owner");
+        assertTrue(be.hasUnreadableB04StorageSnapshot());
+        assertEquals(root.get("gt6modern_machine"), be.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"),
+            "incoming inventory and paid-cover record must remain authoritative together");
     }
 
     @Test
@@ -259,22 +260,22 @@ class CatalogDrawerLockerWorldHostTest {
         assertEquals(Items.COAL, be.locker().getItem(2).getItem());
         Optional<SideAttachment> after = attachment(be, AttachmentSide.NORTH);
         assertTrue(after.isEmpty(), "previous cached cover cannot execute/refund under an opaque owner");
-        assertTrue(be.hasUnreadableLockerSnapshot());
+        assertTrue(be.hasUnreadableB04StorageSnapshot());
         assertEquals(root.get("gt6modern_machine"), be.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"),
             "incoming inventory and paid-cover record must remain authoritative together");
         var fresh = newHost(LOCKER);
         fresh.loadAdditional(be.saveWithoutMetadata(REGISTRIES), REGISTRIES);
-        assertTrue(fresh.hasUnreadableLockerSnapshot());
+        assertTrue(fresh.hasUnreadableB04StorageSnapshot());
         assertTrue(fresh.locker().isEmpty(), "rejected inventory must not enter a fresh live host");
         assertEquals(root.get("gt6modern_machine"), fresh.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
         for (var target : java.util.List.of(be, fresh)) {
             target.loadAdditional(new CompoundTag(), REGISTRIES);
             var partial = supported.copy(); partial.getCompound("gt6modern_machine").remove("catalog_locker");
             target.loadAdditional(partial, REGISTRIES);
-            assertTrue(target.hasUnreadableLockerSnapshot());
+            assertTrue(target.hasUnreadableB04StorageSnapshot());
             assertEquals(root.get("gt6modern_machine"), target.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
             target.loadAdditional(supported, REGISTRIES);
-            assertFalse(target.hasUnreadableLockerSnapshot());
+            assertFalse(target.hasUnreadableB04StorageSnapshot());
             assertEquals(supported.get("gt6modern_machine"), target.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"),
                 "complete supported recovery must restore incoming inventory and cover together");
             assertEquals(donor.locker().save(REGISTRIES), target.locker().save(REGISTRIES));
@@ -307,26 +308,17 @@ class CatalogDrawerLockerWorldHostTest {
     @Test
     void canInstallAttachmentRejectsDrawerCurrentFrontOnlyAndFollowsRotation() {
         MachineBlockEntity be = newHost(DRAWER);
+        assertTrue(be.getBlockState().getBlock() instanceof CatalogDrawerBlock);
+        assertEquals(Direction.UP, be.facing(), "source default front");
         BlockState state = be.getBlockState();
-        Direction facing = state.getValue(HorizontalDirectionalBlock.FACING);
-        AttachmentSide front = AttachmentDirections.attachmentSide(facing);
-
-        assertFalse(be.canInstallAttachment(front));
-        for (AttachmentSide side : AttachmentSide.values()) {
-            if (side != front) {
-                assertTrue(be.canInstallAttachment(side), "drawer should accept " + side);
+        for (Direction facing : Direction.values()) {
+            be.setBlockState(state.setValue(CatalogDrawerBlock.FACING, facing));
+            assertEquals(facing, be.facing());
+            AttachmentSide front = AttachmentDirections.attachmentSide(facing);
+            for (AttachmentSide side : AttachmentSide.values()) {
+                assertEquals(side != front, be.canInstallAttachment(side), facing + "/" + side);
             }
         }
-
-        // Rotate the block state and re-evaluate: veto follows the new front.
-        Direction rotated = facing.getClockWise();
-        BlockState rotatedState = state.setValue(HorizontalDirectionalBlock.FACING, rotated);
-        be.setBlockState(rotatedState);
-        AttachmentSide rotatedFront = AttachmentDirections.attachmentSide(rotated);
-        AttachmentSide previousFront = AttachmentDirections.attachmentSide(facing);
-
-        assertFalse(be.canInstallAttachment(rotatedFront));
-        assertTrue(be.canInstallAttachment(previousFront));
     }
 
     @Test
@@ -340,7 +332,7 @@ class CatalogDrawerLockerWorldHostTest {
     @Test
     void retainedOldFrontCoverRoundtripsDespiteCurrentInstallVeto() {
         MachineBlockEntity be = newHost(DRAWER);
-        Direction facing = be.getBlockState().getValue(HorizontalDirectionalBlock.FACING);
+        Direction facing = be.facing();
         AttachmentSide front = AttachmentDirections.attachmentSide(facing);
 
         // Seed data directly through the runtime to bypass the install veto.
@@ -468,21 +460,21 @@ class CatalogDrawerLockerWorldHostTest {
                     loaded.loadAdditional(bad, REGISTRIES);
                     assertEquals(bad.get("gt6modern_machine"), loaded.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"),
                         "rejected owner must retain the complete incoming raw snapshot");
-                    assertTrue(loaded.hasUnreadableLockerSnapshot());
+                    assertTrue(loaded.hasUnreadableB04StorageSnapshot());
                     assertEquals(0, mask.getInt(loaded), "cached detector faces must be inactive under an opaque owner");
                     for (AttachmentSide face : AttachmentSide.values()) assertTrue(loaded.attachments().attachment(face).isEmpty());
                     assertEquals(cachedInventory, loaded.locker().save(REGISTRIES), "rejected inventory must not half-commit");
                     var fresh = newHost(LOCKER);
                     fresh.loadAdditional(loaded.saveWithoutMetadata(REGISTRIES), REGISTRIES);
-                    assertTrue(fresh.hasUnreadableLockerSnapshot());
+                    assertTrue(fresh.hasUnreadableB04StorageSnapshot());
                     assertEquals(bad.get("gt6modern_machine"), fresh.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
                     assertEquals(0, mask.getInt(fresh));
                     fresh.loadAdditional(saved, REGISTRIES);
-                    assertFalse(fresh.hasUnreadableLockerSnapshot());
+                    assertFalse(fresh.hasUnreadableB04StorageSnapshot());
                     assertEquals(baseline, fresh.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
                     assertEquals(1 << side.ordinal(), mask.getInt(fresh));
                     loaded.loadAdditional(saved, REGISTRIES);
-                    assertFalse(loaded.hasUnreadableLockerSnapshot());
+                    assertFalse(loaded.hasUnreadableB04StorageSnapshot());
                     assertEquals(baseline, loaded.saveWithoutMetadata(REGISTRIES).get("gt6modern_machine"));
                     assertEquals(1 << side.ordinal(), mask.getInt(loaded), "supported recovery must restore the original detector face");
                 }

@@ -21,6 +21,15 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 class B00MachineIdentityTest {
+    // Snapshot hashes below retain each B04 projection's full rows, fields, order and exclusions.
+    // Re-pinned from frozen 4b025a9 using only independently reviewed B00 dbc8ed88 deltas:
+    // 395 materialId, 159 input, 114 output and 38 capacity repairs. Historical comments
+    // identify the original projection sources; no expected hash comes from this generator.
+
+    // Historical projections below were independently reproduced from committed
+    // 62faccb8 TSV, then narrowed by published Hopper representatives 8000190/8200191.
+    // The final 1962-row Hopper-only oracle below pins officially generated parent 860ce54c.
+
 
     @BeforeAll
     static void requireLegacyReferenceSources() {
@@ -47,7 +56,7 @@ class B00MachineIdentityTest {
         });
 
         int totalDefinitions = catalog.getAsJsonArray("machineDefinitions").size();
-        assertEquals(1754, totalDefinitions, "total machineDefinitions count");
+        assertEquals(2082, totalDefinitions, "total machineDefinitions count");
 
         int axleCount = 0;
         int metalAxleCount = 0;
@@ -133,6 +142,15 @@ class B00MachineIdentityTest {
             chestLockerIds.add("gt6modern:machine/storage_item/" + (7300 + offset));
         }
         allExpanded.addAll(chestLockerIds);
+        var nativeWoodIds = new java.util.HashSet<String>();
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) {
+            nativeWoodIds.add(wood.bookshelfId().toString()); nativeWoodIds.add(wood.bottleCrateId().toString());
+        }
+        allExpanded.addAll(nativeWoodIds);
+        Set<String> reinforcedWoodIds = reinforcedWoodIds();
+        allExpanded.addAll(reinforcedWoodIds);
+        allExpanded.addAll(drawerMassIds());
+        allExpanded.addAll(hopperIds());
         StringBuilder unchanged = new StringBuilder("schemaVersion\t1\n");
         StringBuilder unchangedByMaterialStorage = new StringBuilder("schemaVersion\t1\n");
         StringBuilder unchangedByChestLocker = new StringBuilder("schemaVersion\t1\n");
@@ -142,11 +160,11 @@ class B00MachineIdentityTest {
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))),
                 StandardCharsets.UTF_8);
-            if (!chestLockerIds.contains(id)) {
+            if (!chestLockerIds.contains(id) && !nativeWoodIds.contains(id) && !reinforcedWoodIds.contains(id) && !drawerMassIds().contains(id) && !hopperIds().contains(id)) {
                 unchangedByChestLocker.append(line).append('\n');
                 chestLockerUnchangedCount++;
             }
-            if (!materialStorageIds.contains(id) && !chestLockerIds.contains(id)) {
+            if (!materialStorageIds.contains(id) && !chestLockerIds.contains(id) && !nativeWoodIds.contains(id) && !reinforcedWoodIds.contains(id) && !drawerMassIds().contains(id) && !hopperIds().contains(id)) {
                 unchangedByMaterialStorage.append(line).append('\n');
                 materialUnchangedCount++;
             }
@@ -154,25 +172,119 @@ class B00MachineIdentityTest {
             unchanged.append(line).append('\n');
             rowCount++;
         }
-        assertEquals(1_382, rowCount);
-        // Frozen 58cfda486 baseline, re-pinned only for source-verified #404 parameters.
-        // Exact family exclusions, full rows and ordering remain unchanged.
-        // Historical wood/Safe/material-storage gates now also exclude the two old
-        // Chest/Locker shells whose material and strength are resolved in this stage.
-        assertEquals("b78aab7dcfc0a875746618e67c8c4b00f476c927b77a6a1b731802893a2cb52f",
+        assertEquals(1_376, rowCount);
+        // Independently reproduced the preceding 1378-row oracle from committed
+        // 62faccb8, then excluded only old Hopper representatives 8000190/8200191.
+        // No expected hash is calculated from this stage's generator.
+        assertEquals("b854b1989ce4a6044d181bfc790bcd4c1402178c8609b2591efbccc6681afa56",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
-        // Existing material-storage boundary still pins every other Safe/wood row,
-        // aside from this stage's two resolved Chest/Locker representatives.
-        assertEquals(1_514, materialUnchangedCount);
-        assertEquals("01dbe4265d9aa9dac515c9bfbd9592b25c1cd34e4cbee906db5789f18fbe23d3",
+        // Retain the preceding 1510-row material-storage boundary minus the same two Hoppers.
+        assertEquals(1_508, materialUnchangedCount);
+        assertEquals("bf34daa38590bdd342a2aae32e42b182ea9da4403b6a2582aa0fe79bed9c58f7",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
-        // This stage's stronger independent gate excludes ONLY the two old shells
-        // from 58cfda486: all other 1,634 rows remain byte-identical and ordered.
-        assertEquals(1_634, chestLockerUnchangedCount);
-        assertEquals("d828844b80c667ddd12e5cde72174d0e9a0a9b109e1d1e5964269a8cecd26bcb",
+        // Retain the preceding Chest/Locker projection minus the same two representatives.
+        assertEquals(1_628, chestLockerUnchangedCount);
+        assertEquals("0105c1d8166b722ed2a67b39780f2b4236bddbe54a7f4b16e2d6f581750b938b",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByChestLocker.toString().getBytes(StandardCharsets.UTF_8))));
+    }
+    @Test
+    void nativeWoodExpansionKeepsAll1748OtherUnexpandedParentRowsByteIdentical() throws Exception {
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        String tsv = generated.files().get("core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
+        Set<String> selected = new java.util.HashSet<>();
+        for (var wood : org.gt6modern.core.machine.NativeWoodStorageVariant.values()) {
+            selected.add(wood.bookshelfId().toString()); selected.add(wood.bottleCrateId().toString());
+        }
+        StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
+        for (String line : tsv.lines().skip(1).toList()) {
+            String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
+            if (selected.contains(id) || reinforcedWoodIds().contains(id) || drawerMassIds().contains(id) || hopperIds().contains(id)) continue;
+            other.append(line).append('\n'); count++;
+        }
+        // Preceding 1750-row native-wood projection minus the two Hopper representatives.
+        // Includes foreign7800228.
+        assertEquals(1_748, count);
+        assertEquals("71ea7c282630beae5cb604ef503d0d9d206eb634a6e19295bdb32a7cff57508e", HexFormat.of().formatHex(
+            MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
+    }
+
+    private static Set<String> reinforcedWoodIds() {
+        Set<String> ids = new java.util.HashSet<>();
+        ids.add("gt6modern:machine/storage_item/500178");
+        for (int id = 501; id <= 559; id++) ids.add("gt6modern:machine/storage_item/" + id);
+        return ids;
+    }
+
+    @Test void reinforcedWoodExpansionKeepsAll1782OtherUnexpandedParentRowsByteIdentical() throws Exception {
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        String tsv = generated.files().get("core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
+        StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
+        for (String line : tsv.lines().skip(1).toList()) {
+            String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
+            if (reinforcedWoodIds().contains(id) || drawerMassIds().contains(id) || hopperIds().contains(id)) continue;
+            other.append(line).append('\n'); count++;
+        }
+        // Preceding 1784-row reinforced-wood projection reproduced from committed
+        // 62faccb8, narrowed only by the two Hopper representatives.
+        assertEquals(1_782, count);
+        assertEquals("5fd7a1cc280d6d0e4ed2021d3e64fafc4f9febb85aa727dbff23aebf6cf0aa3d", HexFormat.of().formatHex(
+            MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
+    }
+
+    private static Set<String> hopperIds() {
+        Set<String> ids = new java.util.HashSet<>();
+        ids.add("gt6modern:machine/storage_item/8000190");
+        ids.add("gt6modern:machine/storage_item/8200191");
+        for (int offset = 1; offset < 60; offset++) {
+            ids.add("gt6modern:machine/storage_item/" + (8000 + offset));
+            ids.add("gt6modern:machine/storage_item/" + (8200 + offset));
+        }
+        return ids;
+    }
+
+    private static Set<String> drawerMassIds() {
+        Set<String> ids = new java.util.HashSet<>();
+        ids.add("gt6modern:machine/storage_item/4000185");
+        ids.add("gt6modern:machine/storage_item/6000186");
+        for (int offset = 1; offset < 60; offset++) {
+            ids.add("gt6modern:machine/storage_item/" + (4000 + offset));
+            ids.add("gt6modern:machine/storage_item/" + (6000 + offset));
+        }
+        return ids;
+    }
+
+    @Test void drawerMassExpansionKeepsAll1842OtherParentRowsByteIdentical() throws Exception {
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        String tsv = generated.files().get("core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
+        StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
+        for (String line : tsv.lines().skip(1).toList()) {
+            String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
+            if (drawerMassIds().contains(id) || hopperIds().contains(id)) continue;
+            other.append(line).append('\n'); count++;
+        }
+        // Preceding 1844-row Drawer/Mass projection independently reproduced from
+        // 62faccb8, narrowed only by the two Hoppers. All 60 reinforced Chests remain pinned.
+        assertEquals(1_842, count);
+        assertEquals("56f825d4d52425d08653d008d1f94d218e7d2bbb5b9db848709ef83a2d3ba1d5", HexFormat.of().formatHex(
+            MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
+    }
+
+    @Test void hopperExpansionKeepsAll1962NonHopperParentRowsByteIdentical() throws Exception {
+        var generated = LegacyMachineCatalogGenerator.generate(Path.of(System.getProperty("gt6modern.repoRoot")));
+        String tsv = generated.files().get("core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
+        StringBuilder other = new StringBuilder("schemaVersion\t1\n"); int count = 0;
+        for (String line : tsv.lines().skip(1).toList()) {
+            String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))), StandardCharsets.UTF_8);
+            if (hopperIds().contains(id)) continue;
+            other.append(line).append('\n'); count++;
+        }
+        // Independent official 1964-row parent 860ce54cd82495bae903a9dd6c651d272a21f24b,
+        // excluding only its two old Hopper representatives, before this generator ran.
+        assertEquals(1_962, count);
+        assertEquals("1756036e23f4769eeb40fe65ef42211311f29f41be94919ab25f06dd628ad6cc", HexFormat.of().formatHex(
+            MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
     }
 }

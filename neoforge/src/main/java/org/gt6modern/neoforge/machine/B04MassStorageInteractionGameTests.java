@@ -57,7 +57,7 @@ public final class B04MassStorageInteractionGameTests {
     }
 
     private static ServerPlayer playerNear(GameTestHelper helper, BlockPos abs) {
-        ServerPlayer player = helper.makeMockServerPlayerInLevel();
+        ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
         player.setGameMode(GameType.SURVIVAL);
         player.getInventory().selected = 0;
         player.setPos(abs.getX() + 0.5, abs.getY() + 0.5, abs.getZ() + 2.5);

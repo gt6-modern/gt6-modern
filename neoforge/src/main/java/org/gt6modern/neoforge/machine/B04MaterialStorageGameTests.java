@@ -569,7 +569,6 @@ public final class B04MaterialStorageGameTests {
         } finally { clear(level, pos); }
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 220, batch = "b04_material_storage")
     public static void opaqueHistoricalCratesRejectVanillaFireEngineAndBossPermissionHooksUntilRecovery(GameTestHelper helper) {
         var level = helper.getLevel(); var pos = helper.absolutePos(REL); var fire = pos.east();
         var floor = fire.below(); var originalFloor = level.getBlockState(floor);
@@ -635,7 +634,6 @@ public final class B04MaterialStorageGameTests {
         }
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 220, batch = "b04_material_storage")
     public static void opaqueOakRetainsPaidSnapshotAcrossActualScheduledFireTicks(GameTestHelper helper) {
         var level = helper.getLevel(); var pos = helper.absolutePos(REL); var fire = pos.east();
         var floor = fire.below(); var originalFloor = level.getBlockState(floor);
@@ -668,4 +666,19 @@ public final class B04MaterialStorageGameTests {
             .mapToLong(net.minecraft.world.ticks.ScheduledTick::triggerTick).min().orElse(-1);
     }
 
+
+    /** Required execution-profile cases; original bodies and identities stay unchanged. */
+    @net.minecraft.gametest.framework.GameTestGenerator
+    public static java.util.Collection<net.minecraft.gametest.framework.TestFunction> requiredProfileTests() {
+        if (!org.gt6modern.neoforge.gametest.RequiredGameTestProfiles.enabled("ordinary")) return java.util.List.of();
+        return java.util.List.of(
+            new net.minecraft.gametest.framework.TestFunction("b04_material_storage",
+                "opaquehistoricalcratesrejectvanillafireengineandbosspermissionhooksuntilrecovery", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 220, 0L, true, false, 1, 1, false,
+                B04MaterialStorageGameTests::opaqueHistoricalCratesRejectVanillaFireEngineAndBossPermissionHooksUntilRecovery),
+            new net.minecraft.gametest.framework.TestFunction("b04_material_storage",
+                "opaqueoakretainspaidsnapshotacrossactualscheduledfireticks", "gt6modern:" + TEMPLATE,
+                net.minecraft.world.level.block.Rotation.NONE, 220, 0L, true, false, 1, 1, false,
+                B04MaterialStorageGameTests::opaqueOakRetainsPaidSnapshotAcrossActualScheduledFireTicks));
+    }
 }

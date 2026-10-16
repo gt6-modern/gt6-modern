@@ -657,7 +657,7 @@ public final class B04ContainerSensorSourcesGameTests {
                     net.minecraft.nbt.CompoundTag preOpenNBT = snapshot(helper, actualSource);
                     require(preOpenNBT.equals(baseline), "pre-open NBT changed");
 
-                    net.minecraft.server.level.ServerPlayer player = helper.makeMockServerPlayerInLevel();
+                    net.minecraft.server.level.ServerPlayer player = org.gt6modern.neoforge.gametest.GameTestPlayers.create(helper);
                     try {
                         // Simulated creative player with the helper's EmbeddedChannel connection.
                         BlockPos abs = helper.absolutePos(actualSource);

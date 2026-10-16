@@ -145,13 +145,14 @@ public final class B04ChestLockerLifecycleGameTests {
                     for (var side : AttachmentSide.values()) require(!host.hasChestLegacyCover(side)
                         && host.attachments().attachment(side).isEmpty(), "coverless recovery installed or retained a cover");
                 } else {
-                    require(host.hasUnreadableLockerSnapshot()
+                    require(host.hasUnreadableB04StorageSnapshot()
                         && foreign.get("gt6modern_machine").equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
                         "foreign Locker owner was not retained whole");
-                    require(stale.getStackInSlot(0).isEmpty() && stale.extractItem(0, 1, false).isEmpty(),
-                        "foreign Locker owner exposes previous equipment");
+                    require(stale.getStackInSlot(0).isEmpty() && stale.extractItem(0, 64, false).isEmpty()
+                        && ItemStack.matches(first, stale.insertItem(0, first.copy(), false)),
+                        "foreign Locker owner exposes or accepts cached contents");
                     host.loadWithComponents(own, level.registryAccess());
-                    require(!host.hasUnreadableLockerSnapshot() && own.equals(host.saveWithFullMetadata(level.registryAccess())),
+                    require(!host.hasUnreadableB04StorageSnapshot() && own.equals(host.saveWithFullMetadata(level.registryAccess())),
                         "supported Locker owner failed complete recovery before removal");
                 }
                 var state = host.getBlockState(); level.destroyBlock(pos, true);
@@ -487,7 +488,6 @@ public final class B04ChestLockerLifecycleGameTests {
         }
         sequence.thenSucceed();
     }
-
     @GameTest(template = TEMPLATE, timeoutTicks = 200, batch = "b04_chest_locker_lifecycle")
     public static void rejectedLockerCoversSurviveInitialLoadSaveAndCompleteRecovery(GameTestHelper helper) {
         var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
@@ -519,7 +519,7 @@ public final class B04ChestLockerLifecycleGameTests {
                 var decoded = BlockEntity.loadStatic(pos, host.getBlockState(), incoming, level.registryAccess());
                 require(decoded instanceof MachineBlockEntity, "rejected Locker native decode failed");
                 level.removeBlockEntity(pos); level.setBlockEntity(decoded); host = (MachineBlockEntity) decoded;
-                require(host.hasUnreadableLockerSnapshot() && host.locker().isEmpty(), "initial rejected owner entered live inventory");
+                require(host.hasUnreadableB04StorageSnapshot() && host.locker().isEmpty(), "initial rejected owner entered live inventory");
                 var saved = host.saveWithFullMetadata(level.registryAccess());
                 require(expected.equals(saved.get("gt6modern_machine")), "initial Locker save discarded equipment or paid cover");
                 host.loadAdditional(new CompoundTag(), level.registryAccess());
@@ -556,7 +556,7 @@ public final class B04ChestLockerLifecycleGameTests {
                 require(expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine"))
                     && level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "blocked operations changed owner or emitted drops");
                 host.loadAdditional(supported, level.registryAccess());
-                require(!host.hasUnreadableLockerSnapshot() && ItemStack.matches(first, host.locker().getItem(0))
+                require(!host.hasUnreadableB04StorageSnapshot() && ItemStack.matches(first, host.locker().getItem(0))
                     && ItemStack.matches(last, host.locker().getItem(3)), "complete recovery lost equipment components");
                 require(host.attachments().savePersistent().equals(paidLockerController()) && !cached.extractItem(0, 1, true).isEmpty(),
                     "complete recovery did not restore paid cover or automation");
@@ -595,7 +595,7 @@ public final class B04ChestLockerLifecycleGameTests {
             require(before.equals(runtime.save(level.registryAccess())) && bad.get("gt6modern_machine").equals(
                 host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")), "rejection changed live inventory or saved owner");
             host.loadAdditional(supported, level.registryAccess());
-            require(!host.hasUnreadableLockerSnapshot() && runtime.stillValid(actor) && !cached.getStackInSlot(3).isEmpty()
+            require(!host.hasUnreadableB04StorageSnapshot() && runtime.stillValid(actor) && !cached.getStackInSlot(3).isEmpty()
                 && host.attachments().savePersistent().equals(paidLockerController()), "complete recovery did not reopen cached routes");
         } finally { close(actor); clear(level, pos); }
         helper.succeed();
@@ -633,12 +633,12 @@ public final class B04ChestLockerLifecycleGameTests {
                 require(level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT),
                     "readable detector did not power real lamp behind conductor");
                 host.loadAdditional(rejected, level.registryAccess());
-                require(host.hasUnreadableLockerSnapshot(), "rejection did not isolate Locker");
+                require(host.hasUnreadableB04StorageSnapshot(), "rejection did not isolate Locker");
             }).thenIdle(8).thenExecute(() -> {
                 require(!level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT),
                     "opaque Locker did not extinguish real lamp behind conductor");
                 host.loadAdditional(supported, level.registryAccess());
-                require(!host.hasUnreadableLockerSnapshot() && savedCovers.equals(host.attachments().savePersistent())
+                require(!host.hasUnreadableB04StorageSnapshot() && savedCovers.equals(host.attachments().savePersistent())
                     && host.getBlockState().getDirectSignal(level, pos, Direction.WEST) == 15,
                     "recovery did not restore stable detector state");
             }).thenIdle(8).thenExecute(() -> {
