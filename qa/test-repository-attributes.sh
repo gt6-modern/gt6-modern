@@ -35,7 +35,7 @@ assert_attribute() {
 
 run_contract() (
 for autocrlf in false true input; do
-    fixture="$temporary_root/$autocrlf"
+    fixture="$temporary_root/${contract_prefix:-normal}/$autocrlf"
     git_clean init --quiet --template= "$fixture"
     git_fixture config core.autocrlf "$autocrlf"
     cp -- "$repository_root/.gitattributes" "$fixture/.gitattributes"
@@ -79,6 +79,29 @@ for autocrlf in false true input; do
     done
     printf 'PASS: attributes and byte-preserving add/checkout (core.autocrlf=%s)\n' "$autocrlf"
 done
+
+# Reproduce the transition from an existing CRLF index blob to the new LF rule.
+# Raw object insertion models old committed bytes without applying new filters.
+for autocrlf in false true input; do
+    fixture="$temporary_root/${contract_prefix:-normal}/historical-$autocrlf"
+    git_clean init --quiet --template= "$fixture"
+    git_fixture config core.autocrlf "$autocrlf"
+    cp -- "$repository_root/.gitattributes" "$fixture/.gitattributes"
+    printf '{\r\n  "animation": {}\r\n}\r\n' > "$temporary_root/historical-crlf"
+    blob="$(git_fixture hash-object -w --stdin < "$temporary_root/historical-crlf")"
+    git_fixture update-index --add --cacheinfo "100644,$blob,historical.png.mcmeta"
+    git_fixture checkout-index --all
+    if git_fixture diff --quiet -- historical.png.mcmeta; then
+        printf 'FAIL: existing CRLF metadata did not expose the dirty-checkout regression\n' >&2
+        exit 1
+    fi
+    printf '{\n  "animation": {}\n}\n' > "$fixture/historical.png.mcmeta"
+    git_fixture add -- historical.png.mcmeta
+    rm -- "$fixture/historical.png.mcmeta"
+    git_fixture checkout-index --all
+    git_fixture diff --exit-code -- historical.png.mcmeta
+    printf 'PASS: existing CRLF metadata is clean only after scoped LF normalization (%s)\n' "$autocrlf"
+done
 )
 
 run_contract
@@ -95,7 +118,19 @@ cp -a -- "$sentinel" "$temporary_root/protected-before"
     export GIT_COMMON_DIR="$sentinel/worktree/.git"
     export GIT_WORK_TREE="$sentinel/worktree"
     export GIT_INDEX_FILE="$sentinel/index"
-    run_contract
+    contract_prefix=polluted run_contract
 )
 diff -r -- "$temporary_root/protected-before" "$sentinel"
 printf 'PASS: inherited Git directory/worktree/common-directory/index selectors leave sentinel unchanged\n'
+
+# Synthetic fixtures alone cannot catch pre-existing CRLF index blobs in the
+# real repository. Read tracked metadata from its index, never rewrite it.
+git_clean -C "$repository_root" ls-files -z -- '*.mcmeta' > "$temporary_root/metadata-paths"
+while IFS= read -r -d '' path; do
+    git_clean -C "$repository_root" cat-file blob ":$path" > "$temporary_root/metadata-blob"
+    if LC_ALL=C grep -q $'\r' "$temporary_root/metadata-blob"; then
+        printf 'FAIL: tracked metadata must be LF before checkout: %s\n' "$path" >&2
+        exit 1
+    fi
+done < "$temporary_root/metadata-paths"
+printf 'PASS: tracked metadata index blobs contain no CR bytes\n'
