@@ -23,14 +23,21 @@ jobs:
       - name: Check out sources
         uses: actions/checkout@v6
         with:
-          # The read-only legacy-reference submodule is intentionally NOT
-          # checked out: CI verifies the tracked generated artifacts are
-          # self-consistent without re-deriving them from legacy sources.
-          # (Rebased onto main 2026-09-03: the main-side CRLF legacy
-          # checkout steps were dropped here because CI no longer checks
-          # out the submodule; the wrapper jar SHA256 pin below is kept.)
+          # Initialize only the pinned reference below, with explicit LF handling.
           submodules: false
           fetch-depth: 1
+
+      - name: Check out pinned legacy reference for source verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          legacy_commit=3703e40308c8c030763fd6297dea8b210d2a77b1
+          test "$(git ls-tree --format='%(objectmode) %(objecttype) %(objectname)' HEAD -- legacy-reference)" = "160000 commit ${legacy_commit}"
+          # The source is verification input only; never run its build or scripts.
+          # LF checkout avoids host line-ending conversion; provenance digests
+          # continue to use the pinned Git blobs, not working-tree bytes.
+          git -c core.autocrlf=false -c core.eol=lf submodule update --init --depth 1 -- legacy-reference
+          test "$(git -C legacy-reference rev-parse HEAD)" = "${legacy_commit}"
 
       - name: Set up Java 21
         uses: actions/setup-java@v5
