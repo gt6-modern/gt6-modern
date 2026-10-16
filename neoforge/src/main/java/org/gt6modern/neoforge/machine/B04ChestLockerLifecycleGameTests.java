@@ -481,4 +481,111 @@ public final class B04ChestLockerLifecycleGameTests {
         sequence.thenSucceed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 200, batch = "b04_chest_locker_lifecycle")
+    public static void rejectedLockerCoversSurviveInitialLoadSaveAndCompleteRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            for (int mode = 0; mode < 3; mode++) {
+                clear(level, pos);
+                for (var drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3))) drop.discard();
+                var host = place(level, pos, entry(false, "lead"), Direction.NORTH);
+                fill(host, "retained Locker owner");
+                var first = host.locker().getItem(0).copy(); var last = host.locker().getItem(3).copy();
+                var supported = host.saveWithFullMetadata(level.registryAccess());
+                supported.getCompound("gt6modern_machine").put("covers", paidLockerController());
+                var incoming = supported.copy(); var machine = incoming.getCompound("gt6modern_machine");
+                switch (mode) {
+                    case 0 -> machine.getCompound("covers").getList("sides", net.minecraft.nbt.Tag.TAG_COMPOUND)
+                        .getCompound(0).putString("id", "missing:paid_cover");
+                    case 1 -> machine.putString("covers", "opaque paid covers");
+                    case 2 -> machine.getCompound("covers").putInt("schema_version", 99);
+                    default -> throw new AssertionError(mode);
+                }
+                var expected = machine.copy();
+                // This is a fresh native host, not an update retaining already loaded equipment.
+                var decoded = BlockEntity.loadStatic(pos, host.getBlockState(), incoming, level.registryAccess());
+                require(decoded instanceof MachineBlockEntity, "rejected Locker native decode failed");
+                level.removeBlockEntity(pos); level.setBlockEntity(decoded); host = (MachineBlockEntity) decoded;
+                require(host.hasUnreadableLockerSnapshot() && host.locker().isEmpty(), "initial rejected owner entered live inventory");
+                var saved = host.saveWithFullMetadata(level.registryAccess());
+                require(expected.equals(saved.get("gt6modern_machine")), "initial Locker save discarded equipment or paid cover");
+                host.loadAdditional(new CompoundTag(), level.registryAccess());
+                var partial = supported.copy(); partial.getCompound("gt6modern_machine").remove("catalog_locker");
+                host.loadAdditional(partial, level.registryAccess());
+                require(expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")), "partial update retired opaque owner");
+                decoded = BlockEntity.loadStatic(pos, host.getBlockState(), saved, level.registryAccess());
+                require(decoded instanceof MachineBlockEntity, "opaque Locker second native decode failed");
+                level.removeBlockEntity(pos); level.setBlockEntity(decoded); host = (MachineBlockEntity) decoded;
+                var cached = host.itemHandler(Direction.NORTH); var offered = named(Items.DIAMOND_BOOTS, 1, "blocked insert");
+                require(cached != null && !cached.isItemValid(0, offered), "opaque Locker advertises writable slot");
+                for (boolean simulate : new boolean[]{true, false}) require(ItemStack.matches(offered, cached.insertItem(0, offered, simulate)),
+                    "opaque Locker accepted equipment that cannot be persisted");
+                actor.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+                require(!host.locker().stillValid(actor) && !host.locker().swapWith(actor), "opaque Locker allowed equipment swap");
+                for (String role : new String[]{"wrench", "pincers", "crowbar"}) {
+                    actor.setItemInHand(InteractionHand.MAIN_HAND, tool(role)); var before = actor.getMainHandItem().copy();
+                    click(actor, pos, Direction.NORTH);
+                    require(ItemStack.matches(before, actor.getMainHandItem()), "opaque Locker charged " + role);
+                }
+                actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_PICKAXE));
+                var state = host.getBlockState();
+                require(!state.canHarvestBlock(level, pos, actor), "opaque Locker remains harvestable");
+                actor.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && level.getBlockState(pos).equals(state), "mining removed opaque Locker");
+                for (var interaction : new Explosion.BlockInteraction[]{Explosion.BlockInteraction.DESTROY, Explosion.BlockInteraction.DESTROY_WITH_DECAY}) {
+                    var center = Vec3.atCenterOf(pos); var shells = new ArrayList<ItemStack>();
+                    var explosion = new Explosion(level, null, center.x, center.y, center.z, 1, false, interaction);
+                    state.onExplosionHit(level, pos, explosion, (stack, where) -> shells.add(stack.copy()));
+                    state.getBlock().onBlockExploded(state, level, pos, explosion);
+                    require(level.getBlockEntity(pos) == host && shells.isEmpty(), "explosion discarded opaque Locker owner");
+                }
+                require(!state.getBlock().canEntityDestroy(state, level, pos, actor), "entity can destroy opaque Locker");
+                require(expected.equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine"))
+                    && level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3)).isEmpty(), "blocked operations changed owner or emitted drops");
+                host.loadAdditional(supported, level.registryAccess());
+                require(!host.hasUnreadableLockerSnapshot() && ItemStack.matches(first, host.locker().getItem(0))
+                    && ItemStack.matches(last, host.locker().getItem(3)), "complete recovery lost equipment components");
+                require(host.attachments().savePersistent().equals(paidLockerController()) && !cached.extractItem(0, 1, true).isEmpty(),
+                    "complete recovery did not restore paid cover or automation");
+                require(host.canUseStorage(actor) && host.locker().stillValid(actor), "complete recovery did not reopen player access");
+                level.destroyBlock(pos, true);
+                var drops = level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3));
+                for (var expectedItem : List.of(first, last, item("gt6modern:standalone_multi_item_technological_1005"))) {
+                    require(drops.stream().filter(e -> ItemStack.isSameItemSameComponents(e.getItem(), expectedItem))
+                        .mapToInt(e -> e.getItem().getCount()).sum() == expectedItem.getCount(), "recovered Locker lost or duplicated equipment/cover");
+                }
+            }
+        } finally { close(actor); clear(level, pos); }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, batch = "b04_chest_locker_lifecycle")
+    public static void rejectedLockerOwnerDisablesPreviouslyCachedEquipmentAndCoverPolicies(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var host = loadOldCovers(level, pos, place(level, pos, entry(false, "lead"), Direction.NORTH));
+            fill(host, "cached Locker owner");
+            var cached = host.itemHandler(null); var runtime = host.locker();
+            require(cached != null && !cached.getStackInSlot(3).isEmpty(), "cached Locker fixture was never live");
+            var supported = host.saveWithFullMetadata(level.registryAccess());
+            var before = runtime.save(level.registryAccess());
+            var bad = supported.copy(); bad.getCompound("gt6modern_machine").putString("covers", "opaque paid record");
+            host.loadAdditional(bad, level.registryAccess());
+            require(host.attachments().currentVisuals().isEmpty() && host.attachments().attachment(AttachmentSide.NORTH).isEmpty(),
+                "rejected Locker retained previous live cover policy");
+            for (boolean simulate : new boolean[]{true, false}) {
+                var boots = new ItemStack(Items.DIAMOND_BOOTS);
+                require(cached.getStackInSlot(3).isEmpty() && cached.extractItem(3, 1, simulate).isEmpty()
+                    && ItemStack.matches(boots, cached.insertItem(0, boots, simulate)), "cached handler bypassed opaque owner");
+            }
+            require(!runtime.stillValid(actor) && !runtime.swapWith(actor) && !host.lockerRunning(), "cached player or detector route bypassed opaque owner");
+            require(before.equals(runtime.save(level.registryAccess())) && bad.get("gt6modern_machine").equals(
+                host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")), "rejection changed live inventory or saved owner");
+            host.loadAdditional(supported, level.registryAccess());
+            require(!host.hasUnreadableLockerSnapshot() && runtime.stillValid(actor) && !cached.getStackInSlot(3).isEmpty()
+                && host.attachments().savePersistent().equals(paidLockerController()), "complete recovery did not reopen cached routes");
+        } finally { close(actor); clear(level, pos); }
+        helper.succeed();
+    }
+
 }

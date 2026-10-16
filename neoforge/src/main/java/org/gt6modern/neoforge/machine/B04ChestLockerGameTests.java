@@ -449,7 +449,17 @@ public final class B04ChestLockerGameTests {
                     var rejected = saved.copy(); rejected.getCompound("gt6modern_machine").putString("catalog_locker", "invalid");
                     rejected.getCompound("gt6modern_machine").remove("covers");
                     host.loadAdditional(rejected, level.registryAccess());
-                    require(stable.equals(host.attachments().savePersistent()), "rejected snapshot half-cleared detector");
+                    require(host.hasUnreadableLockerSnapshot()
+                        && rejected.get("gt6modern_machine").equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                        "rejected Locker owner was not retained whole");
+                    require(host.attachments().attachment(AttachmentSide.EAST).isEmpty()
+                        && host.getBlockState().getDirectSignal(level, pos, Direction.WEST) == 0,
+                        "rejected Locker owner retained an active detector");
+                    require(host.locker().isEmpty() == inverted, "rejected Locker owner altered retained inventory");
+                    host.loadAdditional(saved, level.registryAccess());
+                    require(!host.hasUnreadableLockerSnapshot() && stable.equals(host.attachments().savePersistent())
+                        && host.getBlockState().getDirectSignal(level, pos, Direction.WEST) == 15,
+                        "supported Locker owner failed complete detector recovery");
                     if (replace) {
                         var coverless = saved.copy(); coverless.getCompound("gt6modern_machine").remove("covers");
                         host.loadAdditional(coverless, level.registryAccess());

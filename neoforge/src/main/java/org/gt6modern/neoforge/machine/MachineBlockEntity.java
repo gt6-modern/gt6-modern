@@ -84,6 +84,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SideAttachmentComponent chestLegacyCovers;
     /** Whole rejected Chest snapshot, preserved without exposing stale inventory or paid covers. */
     private Tag chestUnreadableEnvelope;
+    private CompoundTag lockerUnreadableEnvelope;
     private boolean chestLockerExplosionApplied;
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
@@ -639,7 +640,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public boolean isMaterialChest() { return chestLockerVariant != null && chestLockerVariant.chest(); }
     public boolean isMaterialLocker() { return chestLockerVariant != null && chestLockerVariant.locker(); }
-    public boolean lockerRunning() { return isMaterialLocker() && locker != null && !locker.isEmpty(); }
+    public boolean lockerRunning() { return isMaterialLocker() && !hasUnreadableLockerSnapshot() && locker != null && !locker.isEmpty(); }
     public boolean lockerRunningPossible() { return lockerRunning(); }
     public boolean lockerRunningActively() { return lockerRunning(); }
     public boolean lockerRunningPassively() { return lockerRunning(); }
@@ -650,6 +651,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     public static void clientTick(Level level, BlockPos pos, BlockState state, MachineBlockEntity host) {
         if (host.chestOpeners != null) host.chestOpeners.clientTick();
     }
+    boolean hasUnreadableLockerSnapshot() { return lockerUnreadableEnvelope != null; }
+
     boolean hasUnreadableChestSnapshot() { return chestUnreadableEnvelope != null; }
     boolean hasChestLegacyCover(AttachmentSide side) {
         return !hasUnreadableChestSnapshot() && chestLegacyCovers != null && chestLegacyCovers.attachment(side).isPresent();
@@ -674,7 +677,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     // Minimal no-world seam for deterministic source-contract unit tests.
     void applyChestLockerExplosion(net.minecraft.util.RandomSource random, EnderGarbageItemPool pool) {
-        if (chestLockerVariant == null || chestLockerExplosionApplied || hasUnreadableChestSnapshot()) return;
+        if (chestLockerVariant == null || chestLockerExplosionApplied || hasUnreadableChestSnapshot() || hasUnreadableLockerSnapshot()) return;
         chestLockerExplosionApplied = true;
         net.minecraft.world.Container inventory = isMaterialChest() ? chest : locker;
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
@@ -894,6 +897,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
+        if (hasUnreadableLockerSnapshot()) return false;
         if (bottleCrate != null || isMaterialChest() || StorageInserterInteractions.handles(entry)) return false;
         if (mechanicalSafe != null) return mechanicalSafeUnreadableLiveCovers == null && side != toAttachmentSide(facing());
         if (keyLockedSafe != null) return side != toAttachmentSide(facing());
@@ -903,6 +907,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     public boolean canUseStorage(Player player) {
+        if (hasUnreadableLockerSnapshot()) return false;
         if (level == null || player == null) return false;
         if (isRemoved() || chunkUnloaded) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
@@ -928,6 +933,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     private boolean storageAutomationAllowed() {
+        if (hasUnreadableLockerSnapshot()) return false;
         if (isRemoved() || chunkUnloaded) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
         var chunk = serverLevel.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
@@ -1143,6 +1149,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** ISSUE-178 S1b / P12-E02 S2: installs a cover attachment on the given face. */
     public void installCover(Direction side, org.gt6modern.core.attachment.SideAttachment attachment) {
+        if (hasUnreadableLockerSnapshot()) throw new IllegalArgumentException("Unreadable Locker snapshot");
         if (enderGarbageBin != null || bottleCrate != null || isMaterialChest()) throw new IllegalArgumentException("This storage cannot host covers");
         attachments.install(toAttachmentSide(side), attachment);
     }
@@ -1822,6 +1829,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
+        if (blockEntity.hasUnreadableLockerSnapshot()) return;
         // Cached refunds must not be consumed while the complete saved envelope is opaque.
         if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
         // Do not consume cached pending covers while their complete disk envelope is opaque.
@@ -2695,6 +2703,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (lockerUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, lockerUnreadableEnvelope.copy());
+            return;
+        }
         if (chestUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, chestUnreadableEnvelope.copy());
             return;
@@ -2882,6 +2894,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** A rejected Locker update cannot replace just inventory or just the detector faces. */
     private void loadMaterialLockerSnapshot(CompoundTag machine, HolderLookup.Provider registries) {
+        // A partial update cannot retire the retained complete owner.
+        if (lockerUnreadableEnvelope != null && !machine.contains("catalog_locker")) return;
         SideAttachmentComponent stagedCovers;
         var stagedMain = new CatalogLockerRuntime(() -> { }, player -> false, () -> false);
         try {
@@ -2894,11 +2908,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 stagedMain.load(compound, registries);
             }
         } catch (Exception exception) {
-            LOGGER.warn("Ignoring invalid complete Locker snapshot for {}: {}", entry.id(), exception.getMessage());
+            lockerUnreadableEnvelope = machine.copy();
+            // Reject the atomic draft and disable previous live cover policies.
+            commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
+            setChanged();
+            LOGGER.warn("Preserving unreadable Locker snapshot for {} at {}: {}; access and removal blocked.",
+                entry.id(), getBlockPos(), exception.getMessage());
             return;
         }
         locker.load(stagedMain.save(registries), registries);
         commitStagedCovers(stagedCovers);
+        lockerUnreadableEnvelope = null;
+        setChanged(); // Publish restored detector/comparator state after leaving isolation.
     }
 
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
