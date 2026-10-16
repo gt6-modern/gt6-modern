@@ -124,10 +124,11 @@ class B00MachineIdentityTest {
             rowCount++;
         }
         assertEquals(1_387, rowCount);
-        // Pinned0c0cd6b0 two-wood baseline: minus the12 admitted wood entries and old Lead representative.
-        // Newly introduced59 safe IDs are excluded exactly; no other template expansion is permitted.
-        // This protects every field and the ordering of all unrelated shipped identities.
-        assertEquals("a3e9670e3b6ae98c6e9e91c9db92ac721b39fa79ce13c730f21334a9886ab5e3",
+        // Original Mechanical Safe baseline: a3e9670e3b6ae98c6e9e91c9db92ac721b39fa79ce13c730f21334a9886ab5e3.
+        // Re-pinned after the source-verified #404 corrections: 395 materialId,
+        // 159 input, 114 output and 38 capacity values; every other field/order is unchanged.
+        // Retains all 1,387 complete rows and the same 72 precise storage exclusions.
+        assertEquals("02252316f4f4eed63ee01972b964f0913e0523fa9dfbd16f42792c5784bfd1c7",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }

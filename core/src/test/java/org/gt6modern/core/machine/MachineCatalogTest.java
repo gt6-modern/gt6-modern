@@ -38,6 +38,29 @@ class MachineCatalogTest {
     }
 
     @Test
+    void generatedTierMaterialsAndEnergyValuesLoadWithoutTruncation() {
+        int materials = 0;
+        int boxes = 0;
+        for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {
+            if (entry.materialExpression().startsWith("MT.DATA.")) {
+                assertFalse(entry.materialId().isBlank(), entry.materialExpression());
+                materials++;
+            }
+            if (!entry.output().isEmpty()) assertTrue(Long.parseLong(entry.output()) > 0, entry.id().toString());
+            if (java.util.Set.of(894, 895, 970, 971, 1000, 1001).contains(entry.sourceLine())) {
+                int tier = entry.legacyId() >= 11170 ? 7 : entry.legacyId() % 10;
+                assertEquals(8L << (2 * tier), entry.input());
+                assertEquals(Long.toString(entry.input()), entry.output());
+                assertEquals(0L, entry.capacity());
+                boxes++;
+            }
+            if (entry.legacyId() == 17998) assertEquals(589_824_000L, entry.capacity());
+        }
+        assertEquals(395, materials);
+        assertEquals(42, boxes);
+    }
+
+    @Test
     void loadDefaultIsCached() {
         assertSame(MachineCatalog.loadDefault(), MachineCatalog.loadDefault());
     }
