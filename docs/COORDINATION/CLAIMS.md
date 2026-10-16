@@ -6478,3 +6478,8 @@ The 102 exact output paths below are #422's existing generated blockstate delta.
 - `neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/tool_machine/5500182.json`
 
 Registration is not execution permission for an occupied JVM lane. Preserve B00 terminal logs/XML/reports before any source switch; bind the actual composed commit and exact writer scope after reviewed integration. Official generation, compilation, JUnit, build, native and restart results remain unproven for the new composition until actually run. Changed official output must be reviewed and committed, then bindings refreshed before acceptance; final generation determinism requires two actual zero-change passes. Preserve the #418 cold-gas boundary and historical full-suite failures exactly. No B00/B04/B11 COMPLETE_ON_MAIN claim or relaxation of independent review/CI/merge requirements is made here.
+
+
+## B04 PR429 UI inventory gate repair — 2026-10-17 00:59 UTC+8
+
+同一 owner GPTdot，仅为 B00 固定主线验收依赖修复 PR #429 的实际 CI 阻断，B00 优先，不扩产品实现。精确窗口：`neoforge/build.gradle` 的 `verifyMachineUiExtractionGate` 将已存在的 `UsbSwitchScreen` 纳入严格八屏幕清单，并分别验证 `USB_SWITCH` / `HDD_SWITCH` 的既有绑定，保留全部旧检查；`docs/topics/UI_COMPONENT_AUDIT.md`、`docs/topics/ARCHITECTURE.md`、`docs/DECISIONS.md` 仅补 T113/D061 的实际 Mechanical Safe、USB/HDD screen 契约和 7→8 清单计数。不得修改生产 screen/menu、跳过或放宽门禁，不改其他审计结论。已验 885 源与旧证据保留，新 PR head 须独立复审和实际 CI，不冒称旧结果在新 head 重跑。
