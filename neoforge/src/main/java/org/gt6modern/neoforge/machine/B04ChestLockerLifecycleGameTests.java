@@ -145,7 +145,14 @@ public final class B04ChestLockerLifecycleGameTests {
                     for (var side : AttachmentSide.values()) require(!host.hasChestLegacyCover(side)
                         && host.attachments().attachment(side).isEmpty(), "coverless recovery installed or retained a cover");
                 } else {
-                    require(own.equals(host.saveWithFullMetadata(level.registryAccess())), "foreign Locker envelope changed host");
+                    require(host.hasUnreadableLockerSnapshot()
+                        && foreign.get("gt6modern_machine").equals(host.saveWithFullMetadata(level.registryAccess()).get("gt6modern_machine")),
+                        "foreign Locker owner was not retained whole");
+                    require(stale.getStackInSlot(0).isEmpty() && stale.extractItem(0, 1, false).isEmpty(),
+                        "foreign Locker owner exposes previous equipment");
+                    host.loadWithComponents(own, level.registryAccess());
+                    require(!host.hasUnreadableLockerSnapshot() && own.equals(host.saveWithFullMetadata(level.registryAccess())),
+                        "supported Locker owner failed complete recovery before removal");
                 }
                 var state = host.getBlockState(); level.destroyBlock(pos, true);
                 if (chest(entry)) require(host.chest().takeContentsForRemoval().isEmpty(), "Chest teardown replayed contents");
@@ -485,7 +492,7 @@ public final class B04ChestLockerLifecycleGameTests {
     public static void rejectedLockerCoversSurviveInitialLoadSaveAndCompleteRecovery(GameTestHelper helper) {
         var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
         try {
-            for (int mode = 0; mode < 3; mode++) {
+            for (int mode = 0; mode < 9; mode++) {
                 clear(level, pos);
                 for (var drop : level.getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(3))) drop.discard();
                 var host = place(level, pos, entry(false, "lead"), Direction.NORTH);
@@ -499,9 +506,15 @@ public final class B04ChestLockerLifecycleGameTests {
                         .getCompound(0).putString("id", "missing:paid_cover");
                     case 1 -> machine.putString("covers", "opaque paid covers");
                     case 2 -> machine.getCompound("covers").putInt("schema_version", 99);
+                    case 3 -> incoming.putString("gt6modern_machine", "opaque complete Locker owner");
+                    case 4 -> machine.putInt("schema_version", 99);
+                    case 5 -> machine.remove("machine_id");
+                    case 6 -> machine.putInt("machine_id", 123);
+                    case 7 -> machine.putString("machine_id", entry(false, "gold").id().toString());
+                    case 8 -> machine.remove("schema_version");
                     default -> throw new AssertionError(mode);
                 }
-                var expected = machine.copy();
+                var expected = incoming.get("gt6modern_machine").copy();
                 // This is a fresh native host, not an update retaining already loaded equipment.
                 var decoded = BlockEntity.loadStatic(pos, host.getBlockState(), incoming, level.registryAccess());
                 require(decoded instanceof MachineBlockEntity, "rejected Locker native decode failed");
@@ -586,6 +599,56 @@ public final class B04ChestLockerLifecycleGameTests {
                 && host.attachments().savePersistent().equals(paidLockerController()), "complete recovery did not reopen cached routes");
         } finally { close(actor); clear(level, pos); }
         helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 160, batch = "b04_chest_locker_lifecycle")
+    public static void lockerRecoveryNotifiesStableDetectorThroughConductorToRealLamp(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL);
+        var conductor = pos.east(); var lamp = pos.east(2);
+        var host = place(level, pos, entry(false, "gold"), Direction.UP);
+        Runnable cleanup = () -> { clear(level, lamp); clear(level, conductor); clear(level, pos); };
+        helper.testInfo.addListener(new GameTestListener() {
+            @Override public void testStructureLoaded(GameTestInfo info) { }
+            @Override public void testPassed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+            @Override public void testFailed(GameTestInfo info, GameTestRunner runner) { cleanup.run(); }
+            @Override public void testAddedForRerun(GameTestInfo oldInfo, GameTestInfo newInfo, GameTestRunner runner) { cleanup.run(); }
+        });
+        host.locker().setItem(0, named(Items.DIAMOND_BOOTS, 1, "stable restored detector"));
+        host.attachments().install(AttachmentSide.EAST, org.gt6modern.neoforge.attachment.Gt6Attachments.REGISTRY.require(
+            org.gt6modern.core.attachment.AttachmentId.gt6Modern("cover_detector_running_possible")).defaultAttachment());
+        host.attachments().refreshLockerRunningDetectors(true);
+        level.setBlockAndUpdate(conductor, Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(lamp, Blocks.REDSTONE_LAMP.defaultBlockState());
+        host.attachments().configureLockerRunningDetector(AttachmentSide.EAST, "cutter");
+        // Save the already-correct detector state. Recovery must notify consumers itself,
+        // without depending on a later tick changing that state or a manual neighbour update.
+        var supported = host.saveWithFullMetadata(level.registryAccess());
+        var savedCovers = supported.getCompound("gt6modern_machine").getCompound("covers").copy();
+        var sequence = helper.startSequence().thenIdle(8);
+        for (int mode = 0; mode < 2; mode++) {
+            var rejected = supported.copy();
+            if (mode == 0) rejected.getCompound("gt6modern_machine").putString("covers", "opaque cover");
+            else rejected.putString("gt6modern_machine", "opaque whole Locker");
+            sequence.thenExecute(() -> {
+                require(level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT),
+                    "readable detector did not power real lamp behind conductor");
+                host.loadAdditional(rejected, level.registryAccess());
+                require(host.hasUnreadableLockerSnapshot(), "rejection did not isolate Locker");
+            }).thenIdle(8).thenExecute(() -> {
+                require(!level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT),
+                    "opaque Locker did not extinguish real lamp behind conductor");
+                host.loadAdditional(supported, level.registryAccess());
+                require(!host.hasUnreadableLockerSnapshot() && savedCovers.equals(host.attachments().savePersistent())
+                    && host.getBlockState().getDirectSignal(level, pos, Direction.WEST) == 15,
+                    "recovery did not restore stable detector state");
+            }).thenIdle(8).thenExecute(() -> {
+                require(level.getBlockState(lamp).getValue(net.minecraft.world.level.block.RedstoneLampBlock.LIT),
+                    "complete recovery failed to notify real lamp behind conductor");
+                require(savedCovers.equals(host.attachments().savePersistent()),
+                    "recovery depended on a detector state transition instead of notifying restored output");
+            });
+        }
+        sequence.thenSucceed();
     }
 
 }

@@ -84,7 +84,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private SideAttachmentComponent chestLegacyCovers;
     /** Whole rejected Chest snapshot, preserved without exposing stale inventory or paid covers. */
     private Tag chestUnreadableEnvelope;
-    private CompoundTag lockerUnreadableEnvelope;
+    private Tag lockerUnreadableEnvelope;
     private boolean chestLockerExplosionApplied;
     private final IItemHandler chestItems;
     private final CatalogDrawerRuntime drawer;
@@ -2893,12 +2893,18 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
     /** A rejected Locker update cannot replace just inventory or just the detector faces. */
-    private void loadMaterialLockerSnapshot(CompoundTag machine, HolderLookup.Provider registries) {
-        // A partial update cannot retire the retained complete owner.
-        if (lockerUnreadableEnvelope != null && !machine.contains("catalog_locker")) return;
+    private void loadMaterialLockerSnapshot(Tag incoming, HolderLookup.Provider registries) {
         SideAttachmentComponent stagedCovers;
         var stagedMain = new CatalogLockerRuntime(() -> { }, player -> false, () -> false);
         try {
+            if (!(incoming instanceof CompoundTag machine)
+                    || !machine.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !machine.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !machine.contains(SCHEMA, Tag.TAG_INT)
+                    || machine.getInt(SCHEMA) != 1 && machine.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION) {
+                throw new IllegalArgumentException("Unsupported Locker envelope");
+            }
+            if (lockerUnreadableEnvelope != null && !machine.contains("catalog_locker")) return;
             stagedCovers = stageChestLockerCovers(machine.get("covers"));
             Tag main = machine.get("catalog_locker");
             if (main != null) {
@@ -2908,24 +2914,25 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 stagedMain.load(compound, registries);
             }
         } catch (Exception exception) {
-            lockerUnreadableEnvelope = machine.copy();
-            // Reject the atomic draft and disable previous live cover policies.
+            lockerUnreadableEnvelope = incoming.copy();
+            // Keep the atomic inventory draft rejected; disable its previous live policies.
             commitStagedCovers(new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { }));
-            setChanged();
-            LOGGER.warn("Preserving unreadable Locker snapshot for {} at {}: {}; access and removal blocked.",
-                entry.id(), getBlockPos(), exception.getMessage());
+            LOGGER.warn("Preserving unreadable Locker snapshot for {}: {}; access and removal blocked.", entry.id(), exception.getMessage());
             return;
         }
+        lockerUnreadableEnvelope = null;
         locker.load(stagedMain.save(registries), registries);
         commitStagedCovers(stagedCovers);
-        lockerUnreadableEnvelope = null;
-        setChanged(); // Publish restored detector/comparator state after leaving isolation.
     }
 
     private void loadMachineData(CompoundTag tag, HolderLookup.Provider registries) {
         // A missing root can be a partial update and retains the historical no-op contract.
         // Present unreadable data is different: never apply it, but retain its exact type and bytes.
         Tag rawMachine = tag.get(MACHINE_DATA);
+        if (isMaterialLocker() && rawMachine != null) {
+            loadMaterialLockerSnapshot(rawMachine, registries);
+            return;
+        }
         if (isMaterialChest() && rawMachine != null) {
             loadMaterialChestSnapshot(rawMachine, registries);
             return;
@@ -3123,10 +3130,6 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
 
         if (locker != null) {
-            if (isMaterialLocker()) {
-                loadMaterialLockerSnapshot(machine, registries);
-                return;
-            }
             if (!machine.contains("catalog_locker")) {
                 readCovers(machine);
                 return;
