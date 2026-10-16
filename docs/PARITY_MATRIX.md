@@ -633,6 +633,17 @@ PR409 second loader review of35d50e4c found unknown-outer/absent-inner loss and 
 
 PR409 live-cover P1 on c9461aa7 is corrected by a5621b1c: stage all present live covers before any Key snapshot commit; preserve the entire original envelope on type, registration, configuration/state or host-state decode failure. Valid absent layouts still clear cached covers, and front/pending recovery remains exact-once. Independent static review found no confirmed blocker. Combination77eaccb1/tree2f69d7ac compiled and passed Runtime14+MBE38, all21 ordinary keyed native cases in one unchanged-source invocation, and fresh three-process ABC. The prior formal/full Java results keep their old source bindings; this does not claim a new passing full repository gate. Details: [keyed stage report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md).
 
+
+Key Safe follow-up (2026-10-15, static candidate only): all60 actual tickers stop
+after legal cover/control work instead of producing fallback heat. Both pending
+paid-cover slots now reject lossy `sides` element types and wrong-type
+`host_state`, retaining raw data independently of valid live covers. One Java
+matrix and three ordinary native regression cases added; all JVM/native/build
+validation **NOT RUN** for this exact repair. See the Key stage report above.
+
+
+PR408 live-cover/tick correction candidate (2026-10-15): Safe-only live-cover quarantine preserves unsupported/malformed/unavailable paid records and deactivates cached attachments; supported reload restores the existing front recovery. Safe ticking exits before generic energy emission while retaining cover refresh and paid refunds. Added unit and native regressions cover malformed fresh/cached loads, raw-copy round trips, independent refunds, native removal/recovery, all 60 idle Safe tickers and a real neighboring heat receiver. These new regressions are prepared but not yet executed; previous validation remains bound to its original source. See the Mechanical Safe stage report.
+
 ## B04 material Bookshelves and Bottle Crates candidate (2026-10-12)
 
 Source-complete120-product candidate for fixed Loader L143/L144:60 exact material identities each, source forms/tool crafting, old Lead registry/default64 compatibility, source unmultiplied strength/metal sound/fire0, MAGICAL enchantment, casingMachine tint/overlay and shelf-frame-only GLOWING. Existing28-slot bookshelf and9-cell bottle runtimes retain their shared interactions, controls, automation and versioned lifecycle. Lead bottle-cover recovery is private and exact-ID portable payloads reject material swapping.

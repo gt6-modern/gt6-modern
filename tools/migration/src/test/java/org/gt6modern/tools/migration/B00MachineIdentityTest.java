@@ -155,22 +155,23 @@ class B00MachineIdentityTest {
             rowCount++;
         }
         assertEquals(1_382, rowCount);
-        // Frozen 58cfda486 baseline, excluding only the explicitly expanded families.
+        // Frozen 58cfda486 baseline, re-pinned only for source-verified #404 parameters.
+        // Exact family exclusions, full rows and ordering remain unchanged.
         // Historical wood/Safe/material-storage gates now also exclude the two old
         // Chest/Locker shells whose material and strength are resolved in this stage.
-        assertEquals("1b516ef4e65aec362ad5fece2aa87b16b666eb61626a6cbca8a92da185d5d8f2",
+        assertEquals("b78aab7dcfc0a875746618e67c8c4b00f476c927b77a6a1b731802893a2cb52f",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
         // Existing material-storage boundary still pins every other Safe/wood row,
         // aside from this stage's two resolved Chest/Locker representatives.
         assertEquals(1_514, materialUnchangedCount);
-        assertEquals("571a1e1e4ba066b446fefd7e2b88170ffcc9adcb088d554fcacf54e7a128cfa4",
+        assertEquals("01dbe4265d9aa9dac515c9bfbd9592b25c1cd34e4cbee906db5789f18fbe23d3",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
         // This stage's stronger independent gate excludes ONLY the two old shells
         // from 58cfda486: all other 1,634 rows remain byte-identical and ordered.
         assertEquals(1_634, chestLockerUnchangedCount);
-        assertEquals("1297b4ecaedc7973b76f2017de79cd085fd0837d972a2c956cbdfe2c64d7e0a4",
+        assertEquals("d828844b80c667ddd12e5cde72174d0e9a0a9b109e1d1e5964269a8cecd26bcb",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByChestLocker.toString().getBytes(StandardCharsets.UTF_8))));
     }

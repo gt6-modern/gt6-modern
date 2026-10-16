@@ -89,6 +89,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final CatalogDrawerRuntime drawer;
     private final CatalogLockerRuntime locker;
     private final CatalogMechanicalSafeRuntime mechanicalSafe;
+    private Tag mechanicalSafeUnreadableEnvelope;
+    private Tag mechanicalSafeUnreadableLiveCovers;
     private final CatalogKeyLockedSafeRuntime keyLockedSafe;
     /** Present unreadable keyed envelopes retain their original tag, never become fresh hosts. */
     private Tag keyLockedSafeUnreadableEnvelope;
@@ -322,7 +324,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.chestLockerVariant = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).orElse(null);
         this.chestOpeners = isMaterialChest() ? new MaterialChestOpeners(this) : null;
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
-            ? new CatalogMechanicalSafeRuntime(this::setChanged, this::canUseStorage) : null;
+            ? new CatalogMechanicalSafeRuntime(this::setChanged,
+                player -> mechanicalSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
         this.keyLockedSafe = CatalogKeyLockedSafeRuntime.handles(entry)
             ? new CatalogKeyLockedSafeRuntime(this::setChanged,
                 player -> keyLockedSafeUnreadableEnvelope == null && canUseStorage(player)) : null;
@@ -518,6 +521,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
 
+    boolean hasUnreadableMechanicalSafeState() {
+        return mechanicalSafeUnreadableEnvelope != null
+            || mechanicalSafe != null && mechanicalSafe.hasUnreadableWorldState();
+    }
+
     public net.minecraft.world.MenuProvider mechanicalSafeMenuProvider() {
         if (mechanicalSafe == null) return null;
         return new net.minecraft.world.SimpleMenuProvider(
@@ -699,7 +707,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     /** Unreadable paid-cover records must stay with the host until their codec is available. */
     boolean hasUnrecoverableMechanicalSafeCovers() {
-        return mechanicalSafeUnreadableLegacyCovers != null
+        return mechanicalSafeUnreadableLiveCovers != null || mechanicalSafeUnreadableLegacyCovers != null
             || mechanicalSafeUnreadableQuarantinedCovers != null || mechanicalSafeLegacyCoverOverflow;
     }
 
@@ -724,6 +732,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (!(payload instanceof CompoundTag compound)) {
                 throw new IllegalArgumentException("Pending covers are not a compound");
             }
+            validateMechanicalSafeCoverShape(compound);
             staged.loadPersistent(compound);
             return staged;
         } catch (Exception exception) {
@@ -772,6 +781,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (!(payload instanceof CompoundTag compound)) {
                 throw new IllegalArgumentException("Pending covers are not a compound");
             }
+            validateKeyLockedSafeCoverLayout(compound);
             staged.loadPersistent(compound);
             return staged;
         } catch (Exception exception) {
@@ -885,7 +895,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     @Override
     public boolean canInstallAttachment(AttachmentSide side) {
         if (bottleCrate != null || isMaterialChest() || StorageInserterInteractions.handles(entry)) return false;
-        if (mechanicalSafe != null || keyLockedSafe != null) return side != toAttachmentSide(facing());
+        if (mechanicalSafe != null) return mechanicalSafeUnreadableLiveCovers == null && side != toAttachmentSide(facing());
+        if (keyLockedSafe != null) return side != toAttachmentSide(facing());
         if (bookshelf != null) return AttachmentDirections.direction(side).getAxis() != facing().getAxis();
         if (hopper != null) return side == AttachmentSide.UP;
         return drawer == null || side != toAttachmentSide(facing());
@@ -1811,6 +1822,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         BlockState state,
         MachineBlockEntity blockEntity
     ) {
+        // Cached refunds must not be consumed while the complete saved envelope is opaque.
+        if (blockEntity.mechanicalSafeUnreadableEnvelope != null) return;
         // Do not consume cached pending covers while their complete disk envelope is opaque.
         if (blockEntity.keyLockedSafeUnreadableEnvelope != null) return;
         blockEntity.dropMechanicalSafeLegacyCovers(level, pos);
@@ -1929,6 +1942,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             });
             refreshMachineControl();
         }
+        // A Safe is a cover-ticking inventory, never a generic energy producer.
+        if (mechanicalSafe != null) return;
+        // Key safes retain legal cover/host-state work above, but never run the
+        // generic catalog shell's fallback heat production or receiver scan.
+        if (keyLockedSafe != null) return;
         if (portal != null) {
             // P12-E08 S3: legacy portals register on the first active tick and
             // re-evaluate their target periodically (aTimer % 100 == 5).
@@ -2383,7 +2401,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             machine.put("covers", bottleCrateLegacyCovers.savePersistent());
             return;
         }
-        if (hasCovers()) {
+        if (mechanicalSafeUnreadableLiveCovers != null) {
+            machine.put("covers", mechanicalSafeUnreadableLiveCovers.copy());
+        } else if (hasCovers()) {
             machine.put("covers", attachments.savePersistent());
         }
     }
@@ -2454,18 +2474,21 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     }
 
 
+    /** Shared keyed preflight: NBT getters must not normalize paid records into emptiness. */
+    private static void validateKeyLockedSafeCoverLayout(CompoundTag compound) {
+        if (!(compound.get("sides") instanceof net.minecraft.nbt.ListTag sides)
+                || !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND
+                || compound.contains("host_state") && !compound.contains("host_state", Tag.TAG_COMPOUND)) {
+            throw new IllegalArgumentException("Malformed keyed cover layout");
+        }
+    }
+
     /** Keyed full snapshots must validate paid live covers before any host-state commit. */
     private SideAttachmentComponent stageKeyLockedSafeLiveCovers(Tag payload) {
         var staged = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
         if (payload == null) return staged;
         if (payload instanceof CompoundTag compound) {
-            // The shared codec's getList fallback would otherwise silently turn a wrong
-            // element type into an empty layout; optional host_state must not lose its type.
-            if (!(compound.get("sides") instanceof net.minecraft.nbt.ListTag sides)
-                    || !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND
-                    || compound.contains("host_state") && !compound.contains("host_state", Tag.TAG_COMPOUND)) {
-                throw new IllegalArgumentException("Malformed keyed live-cover layout");
-            }
+            validateKeyLockedSafeCoverLayout(compound);
             staged.loadPersistent(compound);
         } else if (payload instanceof net.minecraft.nbt.ListTag legacy) {
             if (!legacy.isEmpty() && legacy.getElementType() != Tag.TAG_COMPOUND) {
@@ -2492,18 +2515,20 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * this only after the machine's own identity/schema validation, so a malformed or foreign save
      * never mutates the live cover state.
      */
-    private void readCovers(CompoundTag machine) {
+    private boolean readCovers(CompoundTag machine) {
         if (machine.contains("covers", Tag.TAG_COMPOUND)) {
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
             try {
+                if (mechanicalSafe != null) validateMechanicalSafeCoverShape(machine.getCompound("covers"));
                 staged.loadPersistent(machine.getCompound("covers"));
             } catch (Exception exception) {
                 LOGGER.warn("Skipping corrupt cover attachments for {}: {}",
                     entry.id(), exception.getMessage());
-                return;
+                return false;
             }
             commitStagedCovers(staged);
+            return true;
         } else if (machine.contains("covers", Tag.TAG_LIST)) {
             // Legacy payload carries identity only: restore the default attachment per face so
             // the machine still loads, and say that its configuration could not be recovered.
@@ -2511,7 +2536,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             if (!coverList.isEmpty() && coverList.getElementType() != Tag.TAG_COMPOUND) {
                 LOGGER.warn("Skipping legacy cover list with non-compound entries for {}",
                     entry.id());
-                return;
+                return false;
             }
             SideAttachmentComponent staged =
                 new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
@@ -2535,13 +2560,41 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             } catch (Exception exception) {
                 LOGGER.warn("Skipping legacy cover attachments for {}: {}",
                     entry.id(), exception.getMessage());
-                return;
+                return false;
             }
             commitStagedCovers(staged);
             if (!coverList.isEmpty()) {
                 LOGGER.warn("Upgraded legacy side+id cover payload for {}; the old format did "
                     + "not persist cover configuration", entry.id());
             }
+            return true;
+        }
+        return !machine.contains("covers");
+    }
+
+    /** Reject shapes that the shared legacy codec otherwise normalizes to empty/default state. */
+    private static void validateMechanicalSafeCoverShape(CompoundTag covers) {
+        if (covers.get("sides") instanceof net.minecraft.nbt.ListTag sides
+                && !sides.isEmpty() && sides.getElementType() != Tag.TAG_COMPOUND) {
+            throw new IllegalArgumentException("Safe cover sides are not compounds");
+        }
+        if (covers.contains("host_state") && !covers.contains("host_state", Tag.TAG_COMPOUND)) {
+            throw new IllegalArgumentException("Safe cover host state is not a compound");
+        }
+    }
+
+    /** The saved live record is authoritative, even when this version cannot interpret it. */
+    private void readMechanicalSafeCovers(CompoundTag machine) {
+        boolean readable = readCovers(machine);
+        mechanicalSafeUnreadableLiveCovers = readable ? null : machine.get("covers").copy();
+        if (!readable) LOGGER.warn("Preserving unreadable live Safe covers for {} at {}; new covers and removal "
+            + "are blocked until the attachment registration or supported payload is restored and reloaded.", entry.id(), getBlockPos());
+        if (!readable || !machine.contains("covers")) {
+            // Never expose cached covers for refund or accept new paid covers underneath an
+            // opaque record. A supported snapshot with no covers also replaces the old set.
+            var empty = new SideAttachmentComponent(Gt6Attachments.REGISTRY, () -> { });
+            attachments.loadPersistent(empty.savePersistent());
+            attachmentChanged();
         }
     }
 
@@ -2648,6 +2701,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         if (bottleCrateUnreadableEnvelope != null) {
             tag.put(MACHINE_DATA, bottleCrateUnreadableEnvelope.copy());
+            return;
+        }
+        if (mechanicalSafeUnreadableEnvelope != null) {
+            tag.put(MACHINE_DATA, mechanicalSafeUnreadableEnvelope.copy());
             return;
         }
         if (keyLockedSafeUnreadableEnvelope != null) {
@@ -2856,6 +2913,17 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             loadHistoricalBottleCrateSnapshot(rawMachine, registries);
             return;
         }
+        if (mechanicalSafe != null && rawMachine != null
+                && (!(rawMachine instanceof CompoundTag candidate)
+                    || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
+                    || !candidate.getString(MACHINE_ID).equals(entry.id().toString())
+                    || !candidate.contains(SCHEMA, Tag.TAG_INT)
+                    || candidate.getInt(SCHEMA) != 1 && candidate.getInt(SCHEMA) != PERSISTENCE_SCHEMA_VERSION)) {
+            mechanicalSafeUnreadableEnvelope = rawMachine.copy();
+            LOGGER.warn("Preserving unreadable Mechanical Safe envelope for {} at {}; access and removal blocked.",
+                entry.id(), getBlockPos());
+            return;
+        }
         if (keyLockedSafe != null && rawMachine != null
                 && (!(rawMachine instanceof CompoundTag candidate)
                     || !candidate.contains(MACHINE_ID, Tag.TAG_STRING)
@@ -2934,10 +3002,12 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             // Pre-runtime template saves have no safe payload and remain empty/unclaimed.
             // A present malformed payload is retained, with interaction denied, rather than unlocked.
             mechanicalSafe.restoreWorldState(machine.get("mechanical_safe"), registries);
+            // A supported envelope releases only the outer guard; malformed inner data stays opaque.
+            mechanicalSafeUnreadableEnvelope = null;
             // Saving/unloading before the refund tick must retain recovery. Successful
             // post-refund snapshots omit this field, so reload cannot issue it again.
             readMechanicalSafePendingCovers(machine);
-            readCovers(machine);
+            readMechanicalSafeCovers(machine);
             return;
         }
         if (bookshelf != null) {

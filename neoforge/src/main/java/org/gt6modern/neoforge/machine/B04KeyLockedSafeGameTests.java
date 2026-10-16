@@ -773,4 +773,150 @@ public final class B04KeyLockedSafeGameTests {
         } finally { close(actor); clear(level, pos); }
     }
 
+    /** Invoke the block's registered server ticker, including refund and visual work. */
+    private static void tickKeyedBlock(ServerLevel level, BlockPos pos, MachineBlockEntity host) {
+        var state = host.getBlockState();
+        var ticker = ((KeyLockedSafeBlock) state.getBlock()).getTicker(level, state,
+            org.gt6modern.neoforge.registration.Gt6BlockEntities.familyType(host.entry().family()));
+        require(ticker != null, "keyed block lost its server ticker");
+        ticker.tick(level, pos, state, host);
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 150)
+    public static void allSixtyRealTickersNeverProduceHeatOverflowOrDirtyIdleChunks(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var receiverPos = pos.above();
+        try {
+            require(entries().size() == 60 && entries().stream().anyMatch(e -> e.id().toString().equals(LEAD)),
+                "all sixty including the historical Lead alias must be exercised");
+            for (var entry : entries()) {
+                require(entry.energyAccepted().isBlank() && entry.energyEmitted().isBlank()
+                    && entry.input() == 0 && entry.capacity() == 0, "safe unexpectedly declares energy machinery");
+                clear(level, pos); level.setBlockAndUpdate(receiverPos, Blocks.AIR.defaultBlockState());
+                var host = place(level, pos, entry.id().toString(), Direction.NORTH);
+                var before = host.energyState(); var chunk = level.getChunkAt(pos);
+                long ticks = host.observedServerTicks();
+                chunk.setUnsaved(false);
+                // More than 4096/16 ticks reaches the old generic buffer overflow path.
+                for (int tick = 0; tick < 300; tick++) tickKeyedBlock(level, pos, host);
+                require(host.observedServerTicks() == ticks + 300, "registered ticker did not execute");
+                require(before.equals(host.energyState()) && host.lastEmittedUnits() == 0,
+                    "idle keyed safe generated, buffered or discarded fallback heat: " + entry.id());
+                require(!chunk.isUnsaved(), "idle safe ticker dirtied its chunk: " + entry.id());
+                chunk.setUnsaved(true);
+                level.setBlockAndUpdate(receiverPos, BuiltInRegistries.BLOCK.get(
+                    ResourceLocation.parse("gt6modern:machine/tool_machine/1000")).defaultBlockState());
+                var receiver = level.getBlockEntity(receiverPos);
+                var handler = level.getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                    receiverPos, Direction.DOWN);
+                require(receiver != null && handler != null && handler.receive(new org.gt6modern.core.energy.EnergyPacket(
+                    org.gt6modern.core.energy.StarterEnergyTypes.HEAT, 16, 1), true).acceptedPackets() == 1,
+                    "actual crucible must accept the fallback heat packet");
+                var thermal = receiver.saveWithoutMetadata(level.registryAccess()).getCompound("gt6modern_smeltery").getCompound("thermal").copy();
+                for (int tick = 0; tick < 4; tick++) tickKeyedBlock(level, pos, host);
+                require(before.equals(host.energyState()) && host.lastEmittedUnits() == 0,
+                    "keyed safe emitted fallback energy to a real receiver");
+                require(thermal.equals(receiver.saveWithoutMetadata(level.registryAccess())
+                    .getCompound("gt6modern_smeltery").getCompound("thermal")), "receiver gained heat from keyed safe");
+            }
+            helper.succeed();
+        } finally { level.getChunkAt(pos).setUnsaved(true); clear(level, pos); level.setBlockAndUpdate(receiverPos, Blocks.AIR.defaultBlockState()); }
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void keyedTickerPreservesLegalCoverHostStateAndVisualWork(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            var host = place(level, pos, LEAD, Direction.NORTH);
+            host.attachments().install(org.gt6modern.core.attachment.AttachmentSide.EAST,
+                org.gt6modern.neoforge.attachment.Gt6Attachments.COVER_CONTROLLER.defaultAttachment());
+            level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState());
+            tickKeyedBlock(level, pos, host);
+            require(host.attachments().hostState().stopped(), "legal unpowered controller was skipped");
+            level.setBlockAndUpdate(pos.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
+            tickKeyedBlock(level, pos, host);
+            require(!host.attachments().hostState().stopped(), "legal powered controller was skipped");
+            unlock(actor, pos, Direction.NORTH, -991887L);
+            tickKeyedBlock(level, pos, host);
+            require(host.getBlockState().getValue(MachineBlock.VISUAL_STATE) == MachineVisualState.ACTIVE,
+                "keyed visual synchronization was skipped");
+            require(host.energyState().storedUnits() == 0 && host.energyState().overflowDiscarded() == 0,
+                "legal cover work resumed fallback energy generation");
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); level.setBlockAndUpdate(pos.east(), Blocks.AIR.defaultBlockState()); }
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 150)
+    public static void malformedKeyedPendingShapesRetainLiveCoversAndRefundOnlyAfterRecovery(GameTestHelper helper) {
+        var level = helper.getLevel(); var pos = helper.absolutePos(REL); var actor = player(level, pos);
+        try {
+            for (int schema : new int[] {1, 2}) for (String field : java.util.List.of(
+                    "key_locked_safe_displaced_covers", "key_locked_safe_quarantined_covers")) for (boolean wrongSides : new boolean[] {false, true}) {
+                clear(level, pos); var host = place(level, pos, LEAD, Direction.NORTH);
+                host.loadAdditional(legacyKeyedLeadCoverSave(host, level), level.registryAccess());
+                unlock(actor, pos, Direction.NORTH, -991887L);
+                host.keyLockedSafe().setItem(14, new ItemStack(Items.DIAMOND, 7));
+                var input = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(input, level.registryAccess());
+                var machine = input.getCompound("gt6modern_machine"); machine.putInt("schema_version", schema);
+                var readable = machine.getCompound("key_locked_safe_displaced_covers").copy();
+                String other = field.equals("key_locked_safe_displaced_covers")
+                    ? "key_locked_safe_quarantined_covers" : "key_locked_safe_displaced_covers";
+                var raw = readable.copy();
+                if (wrongSides) {
+                    var strings = new net.minecraft.nbt.ListTag(); strings.add(net.minecraft.nbt.StringTag.valueOf("paid cover metadata"));
+                    raw.put("sides", strings);
+                } else raw.putString("host_state", "paid host metadata");
+                machine.put(field, raw.copy()); machine.put(other, readable.copy());
+                host.loadAdditional(input, level.registryAccess());
+                machine.getCompound(field).putString("caller_mutation", "must not leak");
+                require(!host.hasUnreadableKeyLockedSafeState() && host.hasUnrecoverableKeyLockedSafeCovers(),
+                    "independent pending error quarantined valid live state or was discarded");
+                requireFiveLegalKeyedCovers(host, Direction.NORTH);
+                require(click(actor, pos, Direction.NORTH).consumesAction(), "pending error blocked valid open menu"); actor.closeContainer();
+                actor.setItemInHand(InteractionHand.MAIN_HAND, key(0));
+                require(click(actor, pos, Direction.NORTH).consumesAction()
+                    && org.gt6modern.neoforge.item.DungeonKeyItem.getKeyId(actor.getMainHandItem()) == -991887L
+                    && actor.getMainHandItem().getCount() == 1 && host.keyLockedSafe().opened(),
+                    "pending recovery changed open-only blank cloning or toggled the safe");
+                unlock(actor, pos, Direction.NORTH, -991887L);
+                actor.setItemInHand(InteractionHand.MAIN_HAND, key(777));
+                require(!click(actor, pos, Direction.UP).consumesAction() && !host.keyLockedSafe().opened()
+                    && host.keyLockedSafe().keyId() == -991887L, "malformed pending bypassed the key gate");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                var energyBefore = host.energyState(); tickKeyedBlock(level, pos, host);
+                require(looseKeyedShutters(level, pos) == 1 && energyBefore.equals(host.energyState()),
+                    "readable independent refund failed or generic heat work ran");
+                var saved = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(saved, level.registryAccess());
+                require(raw.equals(saved.getCompound("gt6modern_machine").get(field))
+                    && !saved.getCompound("gt6modern_machine").contains(other), "opaque pending changed or readable refund persisted");
+                host.loadAdditional(saved, level.registryAccess()); tickKeyedBlock(level, pos, host);
+                require(looseKeyedShutters(level, pos) == 1, "readable refund replayed after reload");
+                requireFiveLegalKeyedCovers(host, Direction.NORTH);
+                require(host.keyLockedSafe().keyId() == -991887L && !host.keyLockedSafe().opened()
+                    && host.keyLockedSafe().getItem(14).getCount() == 7, "pending reload changed lock or inventory");
+                unlock(actor, pos, Direction.NORTH, -991887L);
+                var tool = wrench("wrench", "steel"); actor.setItemInHand(InteractionHand.MAIN_HAND, tool);
+                long damage = ToolItemStateAdapter.read(tool).orElseThrow().damage();
+                actor.gameMode.destroyBlock(pos);
+                require(level.getBlockEntity(pos) == host && ToolItemStateAdapter.read(tool).orElseThrow().damage() == damage,
+                    "unreadable paid record allowed harvest or charged a denied action");
+                var recover = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(recover, level.registryAccess());
+                require(raw.equals(recover.getCompound("gt6modern_machine").get(field)), "reload/tick lost exact opaque record");
+                recover.getCompound("gt6modern_machine").put(field, readable.copy()); host.loadAdditional(recover, level.registryAccess());
+                require(!host.hasUnrecoverableKeyLockedSafeCovers(), "supported pending record did not recover");
+                tickKeyedBlock(level, pos, host); require(looseKeyedShutters(level, pos) == 2, "recovered refund was not exactly one");
+                var paid = new net.minecraft.nbt.CompoundTag(); host.saveAdditional(paid, level.registryAccess());
+                require(!paid.getCompound("gt6modern_machine").contains(field), "paid recovery record survived drain");
+                host.loadAdditional(paid, level.registryAccess()); tickKeyedBlock(level, pos, host);
+                require(looseKeyedShutters(level, pos) == 2, "recovered refund replayed");
+                require(actor.gameMode.destroyBlock(pos) && level.isEmptyBlock(pos), "recovery did not restore open harvest");
+                require(ToolItemStateAdapter.read(tool).orElseThrow().damage() - damage == 400,
+                    "successful Lead harvest must pay the wrench fee exactly once");
+                require(looseKeyedShutters(level, pos) == 7 && host.keyLockedSafe().takeContentsForRemoval().isEmpty(),
+                    "live covers were lost or inventory removal replayed");
+                actor.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            }
+            helper.succeed();
+        } finally { close(actor); clear(level, pos); }
+    }
+
 }

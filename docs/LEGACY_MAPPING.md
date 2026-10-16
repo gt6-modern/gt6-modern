@@ -1028,6 +1028,9 @@ PR408 unreadable recovery follow-up: the versioned modern cover payload is stage
 
 See [candidate report](reports/B04-KEY-LOCKED-SAFE-STAGE-2026-10-12.md). Official1518-entry catalog/resource generation, repeat zero-delta,108 focused cases,11 native cases,3 distinct-process restart phases and final4432-case Java test/build passed. These are this candidate's own results; upstream/client/TCP/formal full-GameTest boundaries remain in the report.
 
+
+PR408 live-cover/tick correction (2026-10-15): pinned `gregapi/tileentity/base/TileEntityBase06Covers.onTickFirst`, `onTick`, `checkCoverValidity` and `gregapi/tileentity/inventories/MultiTileEntitySafe.allowCovers` remain REWRITE_PLATFORM. Mechanical Safe preserves its cover refresh/refund lifecycle without invoking generic energy generation. Unreadable modern live `covers` tags are preserved independently of recovery slots; Safe-only shape checks avoid lossy default decoding. No raw legacy NBT compatibility or broader storage-family completion is claimed.
+
 ## B04 material Bookshelves and Bottle Crates (2026-10-12 candidate)
 
 - `KEEP_LOGIC` / `TRANSLATE_MODEL`: pinned `Loader_MultiTileEntities.java:143–144,186–245` expands the same fixed 60 material calls into Bookshelf7100–7159 and Bottlecrate8600–8659, with exact source material expressions, unmultiplied H/R and nonmirrored tool recipes. Existing representative registry identities7100188/8600189 remain Lead; the118 new IDs equal their source IDs. `MaterialStorageVariant` limits dispatch to these two families; other material templates and GT17 wood stay unchanged.
