@@ -120,9 +120,11 @@ class B00MachineIdentityTest {
             rowCount++;
         }
         assertEquals(1_388, rowCount);
-        // Pinned pre-expansion eaf9af81: original TSV minus exactly the two corrected Oak representatives.
-        // This protects every field and the ordering of all unrelated shipped identities.
-        assertEquals("a082b1f1fb47eaa3154a54c07b918793caf3e6fa4bf94ff7b2eac14e41ba7639",
+        // Original pre-expansion eaf9af81 pin: a082b1f1fb47eaa3154a54c07b918793caf3e6fa4bf94ff7b2eac14e41ba7639.
+        // Re-pinned to #404 catalog dbc8ed88 after source verification of exactly 395 materialId,
+        // 159 input, 114 output and 38 capacity corrections; no other fields/order changed.
+        // Still hashes every field and the ordering of all 1,388 rows outside the same 12 storage IDs.
+        assertEquals("acb4afc0bc87cb5116db7881215e512b17973e984aae14ca6e9aa77cb047066b",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }
