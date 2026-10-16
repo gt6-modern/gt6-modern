@@ -2833,6 +2833,10 @@ All seven paths below are byte-identical assets from `GregTech6/gregtech6@3703e4
 | `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/safes/mechanical/overlay/side.png` | `src/main/resources/assets/gregtech/textures/blocks/machines/safes/mechanical/overlay/side.png` | `9530007bcf67b1bcd7246c12f3cc93d6c4794547b15038bcb45abb7418ac231f` |
 | `neoforge/src/main/resources/assets/gt6modern/textures/gui/mechanical_safe.png` | `src/main/resources/assets/gregtech/textures/gui/chests/15.png` | `e98f0b39414a50ecab0a96bfd7f37ff0e5620e0129f0646427c07a1ca7e812f6` |
 
+## B04 Key Locked Safe closed/open material presentation (2026-10-12 candidate)
+
+No new asset import. The existing twelve `assets/gt6modern/textures/block/machine/safes/keylocked/{colored,overlay,colored_open,overlay_open}/{front,back,side}.png` files are the pinned legacy non-logo CC0 art referenced by `MultiTileEntitySafeKeyLocked.java:114–139` (GT6 commit3703e40308c8c030763fd6297dea8b210d2a77b1). KeyLockedSafeAssetsTest pins all12 file hashes and dimensions. Closed/open models use the corresponding three faces with base-only material tint and six state rotations. The existing Mechanical Safe15-slot GUI is the same source ContainerClientDefault layout; its already-recorded asset is reused without modifying its bytes. This records actual wiring intent, not unperformed client visual evidence.
+
 ### S9 quantumenergizer quantum_laser (2026-10-13)
 
 Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 1.0 `LICENSE.assets`; no logo content). Authority is the class's own `CustomIcon` calls: MultiTileEntityQuantumEnergizerLaser (the quantum energizer lasers 10121-10125) declares `machines/quantumenergizer/quantum_laser/{colored,overlay,overlay_active}/{front,back,side}` and selects them by `aSide==mFacing?0 : aSide==OPOS[mFacing]?1 : 2`, the same S4 front/back/side shape with an active overlay layer that the electric laser uses. Unlike the converter-hosted lasers, these rows are hosted by the generic MachineBlock, so their idle/active blockstate variants do make the active model reachable.

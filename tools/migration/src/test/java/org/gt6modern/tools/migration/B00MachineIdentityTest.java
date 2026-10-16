@@ -16,7 +16,6 @@ import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Set;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -48,7 +47,7 @@ class B00MachineIdentityTest {
         });
 
         int totalDefinitions = catalog.getAsJsonArray("machineDefinitions").size();
-        assertEquals(1459, totalDefinitions, "total machineDefinitions count");
+        assertEquals(1518, totalDefinitions, "total machineDefinitions count");
 
         int axleCount = 0;
         int metalAxleCount = 0;
@@ -98,37 +97,40 @@ class B00MachineIdentityTest {
     }
 
     @Test
-    void twoWoodAndMechanicalSafeExpansionsKeepEveryOtherShippedCatalogRowByteIdentical()
+    void woodAndSafeExpansionsKeepEveryOtherShippedCatalogRowByteIdentical()
             throws IOException, NoSuchAlgorithmException {
         Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
         var generated = LegacyMachineCatalogGenerator.generate(root);
         String tsv = generated.files().get(
             "core/src/main/resources/org/gt6modern/core/machine/generated/machine-catalog.tsv");
-        Set<String> expandedStorageIds = new HashSet<>(Set.of("gt6modern:machine/storage_item/7000226",
+        Set<String> expandedStorageIds = Set.of("gt6modern:machine/storage_item/7000226",
             "gt6modern:machine/storage_item/7001", "gt6modern:machine/storage_item/7002",
             "gt6modern:machine/storage_item/7003", "gt6modern:machine/storage_item/7004",
             "gt6modern:machine/storage_item/7005",
             "gt6modern:machine/storage_item/8700229", "gt6modern:machine/storage_item/8701",
             "gt6modern:machine/storage_item/8702", "gt6modern:machine/storage_item/8703",
-            "gt6modern:machine/storage_item/8704", "gt6modern:machine/storage_item/8705"));
-        expandedStorageIds.add("gt6modern:machine/storage_item/2000179");
-        for (int id = 2001; id <= 2059; id++) expandedStorageIds.add("gt6modern:machine/storage_item/" + id);
-        assertEquals(72, expandedStorageIds.size());
+            "gt6modern:machine/storage_item/8704", "gt6modern:machine/storage_item/8705");
+        var allExpanded = new java.util.HashSet<>(expandedStorageIds);
+        allExpanded.add("gt6modern:machine/storage_item/2000179");
+        allExpanded.add("gt6modern:machine/storage_item/3000180");
+        for (int offset = 1; offset < 60; offset++) {
+            allExpanded.add("gt6modern:machine/storage_item/" + (2000 + offset));
+            allExpanded.add("gt6modern:machine/storage_item/" + (3000 + offset));
+        }
         StringBuilder unchanged = new StringBuilder("schemaVersion\t1\n");
         int rowCount = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))),
                 StandardCharsets.UTF_8);
-            if (expandedStorageIds.contains(id)) continue;
+            if (allExpanded.contains(id)) continue;
             unchanged.append(line).append('\n');
             rowCount++;
         }
-        assertEquals(1_387, rowCount);
-        // Original Mechanical Safe baseline: a3e9670e3b6ae98c6e9e91c9db92ac721b39fa79ce13c730f21334a9886ab5e3.
-        // Re-pinned after the source-verified #404 corrections: 395 materialId,
-        // 159 input, 114 output and 38 capacity values; every other field/order is unchanged.
-        // Retains all 1,387 complete rows and the same 72 precise storage exclusions.
-        assertEquals("02252316f4f4eed63ee01972b964f0913e0523fa9dfbd16f42792c5784bfd1c7",
+        assertEquals(1_386, rowCount);
+        // Original Key Safe baseline: 5fed0068bc15c3917e697e667d29aac247f44233088096417ed387fee854bcf2.
+        // Re-pinned after source-verified #404 materialId and energy corrections.
+        // Retains all 1,386 complete rows, ordering and the same 132 exact storage exclusions.
+        assertEquals("470492dccbc0b61686c995dd5ddba6709978a95f3ff795338ea3fa4e3f3fd179",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
     }

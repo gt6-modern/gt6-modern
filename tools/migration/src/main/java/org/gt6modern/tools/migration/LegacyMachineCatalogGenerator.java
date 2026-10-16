@@ -216,8 +216,8 @@ public final class LegacyMachineCatalogGenerator {
         Map<String, String> materialIds = materialIds(materialCatalog);
         List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds, parameters);
-        if (machines.size() != 1459) {
-            throw new IllegalArgumentException("Expected 1459 machine variants, found " + machines.size());
+        if (machines.size() != 1518) {
+            throw new IllegalArgumentException("Expected 1518 machine variants, found " + machines.size());
         }
         verifyFamiliesComplete(machines);
 
@@ -320,6 +320,7 @@ public final class LegacyMachineCatalogGenerator {
         List<MachineInfo> result = new ArrayList<>();
         Map<Integer, LoopExpansion> loopBodies = pinnedLoopBodies(lines);
         List<MechanicalSafeMaterial> safeMaterials = mechanicalSafeMaterials(lines, materialIds);
+        verifyKeyLockedSafeTemplate(lines.get(134));
         String aClass = "";
         String materialSymbol = "";
         for (int index = 0; index < lines.size(); index++) {
@@ -333,14 +334,16 @@ public final class LegacyMachineCatalogGenerator {
             if (!add.find()) continue;
             boolean vanillaBookshelf = index + 1 == VANILLA_BOOKSHELF_LINE;
             boolean mechanicalSafe = index + 1 == 134;
+            boolean keyLockedSafe = index + 1 == 135;
+            boolean materialSafe = mechanicalSafe || keyLockedSafe;
             boolean vanillaBottleCrates = index + 1 == 184;
             if (vanillaBottleCrates) verifyBottleCrateLoop(line);
             LoopExpansion expansion = vanillaBookshelf ? new LoopExpansion("i", 0, VANILLA_BOOKSHELF_WOODS.size())
                 : vanillaBottleCrates ? new LoopExpansion("i", 0, 6) : loopBodies.get(index);
-            int unrollCount = mechanicalSafe ? safeMaterials.size() - 1
+            int unrollCount = materialSafe ? safeMaterials.size() - 1
                 : expansion == null ? 0 : expansion.limit() - expansion.first() - 1;
             for (int unrollIndex = 0; unrollIndex <= unrollCount; unrollIndex++) {
-                String effectiveLine = mechanicalSafe || unrollIndex == 0 ? line
+                String effectiveLine = materialSafe || unrollIndex == 0 ? line
                     : expansion.unroll(line, expansion.first() + unrollIndex);
                 Matcher effectiveAdd = A_REGISTRY_ADD.matcher(effectiveLine);
                 if (!effectiveAdd.find()) {
@@ -358,8 +361,8 @@ public final class LegacyMachineCatalogGenerator {
                 String localisedName = stripQuotes(args.get(0));
                 String categoryName = args.get(1);
                 IdParse idParse = parseId(args.get(2), index + 1);
-                int legacyId = mechanicalSafe ? safeMaterials.get(unrollIndex).legacyId() : idParse.base();
-                boolean dynamicId = !mechanicalSafe && idParse.dynamic();
+                int legacyId = materialSafe ? safeMaterials.get(unrollIndex).legacyId() + (keyLockedSafe ? 1000 : 0) : idParse.base();
+                boolean dynamicId = !materialSafe && idParse.dynamic();
                 int creativeTabId = integer(args.get(3), "creative tab id", index + 1);
                 String actualClassArg = args.get(4);
                 if (actualClassArg.equals("aClass")) {
@@ -393,7 +396,7 @@ public final class LegacyMachineCatalogGenerator {
                     materialExpression = materialSymbol;
                     materialId = resolveMaterial(materialIds, parameters.materialSymbol(materialSymbol));
                 }
-                if (mechanicalSafe) {
+                if (materialSafe) {
                     materialExpression = safeMaterials.get(unrollIndex).materialExpression();
                     materialId = safeMaterials.get(unrollIndex).materialId();
                 }
@@ -434,7 +437,7 @@ public final class LegacyMachineCatalogGenerator {
                 boolean hidden = firstChar(effectiveLine, NBT_HIDDEN, "").equals("T");
                 String hardness = matchRaw(effectiveLine, NBT_HARDNESS, "").replace("F", "");
                 String resistance = matchRaw(effectiveLine, NBT_RESISTANCE, "").replace("F", "");
-                if (mechanicalSafe) {
+                if (materialSafe) {
                     hardness = safeMaterials.get(unrollIndex).hardness();
                     resistance = safeMaterials.get(unrollIndex).resistance();
                 }
@@ -447,6 +450,9 @@ public final class LegacyMachineCatalogGenerator {
                     + (dynamicId ? '-' + (index + 1) : "");
                 if (mechanicalSafe && legacyId == 2000) {
                     modernBlockId = "gt6modern:machine/storage_item/2000179";
+                }
+                if (keyLockedSafe && legacyId == 3000) {
+                    modernBlockId = "gt6modern:machine/storage_item/3000180";
                 }
                 if (vanillaBookshelf && unrollIndex == 0) {
                     modernBlockId = "gt6modern:machine/storage_item/7000226";
@@ -485,7 +491,16 @@ public final class LegacyMachineCatalogGenerator {
     private record MechanicalSafeMaterial(int legacyId, String materialExpression,
         String materialId, String hardness, String resistance) { }
 
-    /** Only L134 is expanded: the other metalset products retain their historical templates. */
+    private static void verifyKeyLockedSafeTemplate(String line) {
+        String source = line.replaceAll("\\s+", "");
+        if (!source.contains("3000+aID,2010,MultiTileEntitySafeKeyLocked.class,aMat.mToolQuality,16,aMachine,")
+                || !source.contains("NBT_HARDNESS,aHardness*2,NBT_RESISTANCE,aResistance*2,NBT_INV_SIZE,15")
+                || !source.contains("\"PGP\",\"OGS\",\"PGP\"")) {
+            throw new IllegalArgumentException("Pinned Key Locked Safe registration drifted at line 135");
+        }
+    }
+
+    /** L134/L135 use the same 60 calls; other metalset products retain their historical templates. */
     private static List<MechanicalSafeMaterial> mechanicalSafeMaterials(
             List<String> lines, Map<String, String> materialIds) {
         String source = lines.get(133).replaceAll("\\s+", "");

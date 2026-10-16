@@ -59,10 +59,12 @@ public final class Gt6Client {
         org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
             org.gt6modern.core.machine.MachineCatalogEntry entry =
                 block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
-                : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry() : null;
+                : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry()
+                : block.get() instanceof org.gt6modern.neoforge.machine.KeyLockedSafeBlock keySafeBlock ? keySafeBlock.entry() : null;
             if (entry != null) {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
+                    || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
@@ -81,10 +83,12 @@ public final class Gt6Client {
         org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
             org.gt6modern.core.machine.MachineCatalogEntry entry =
                 block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
-                : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry() : null;
+                : block.get() instanceof org.gt6modern.neoforge.machine.MechanicalSafeBlock safeBlock ? safeBlock.entry()
+                : block.get() instanceof org.gt6modern.neoforge.machine.KeyLockedSafeBlock keySafeBlock ? keySafeBlock.entry() : null;
             if (entry != null) {
                 if (org.gt6modern.neoforge.machine.CatalogMassStorageRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)
+                    || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
                     String material = entry.materialId();
                     int color = material.isEmpty()
