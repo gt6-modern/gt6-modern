@@ -216,8 +216,8 @@ public final class LegacyMachineCatalogGenerator {
         Map<String, String> materialIds = materialIds(materialCatalog);
         List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds, parameters);
-        if (machines.size() != 1518) {
-            throw new IllegalArgumentException("Expected 1518 machine variants, found " + machines.size());
+        if (machines.size() != 1636) {
+            throw new IllegalArgumentException("Expected 1636 machine variants, found " + machines.size());
         }
         verifyFamiliesComplete(machines);
 
@@ -321,6 +321,7 @@ public final class LegacyMachineCatalogGenerator {
         Map<Integer, LoopExpansion> loopBodies = pinnedLoopBodies(lines);
         List<MechanicalSafeMaterial> safeMaterials = mechanicalSafeMaterials(lines, materialIds);
         verifyKeyLockedSafeTemplate(lines.get(134));
+        verifyMaterialStorageTemplates(lines);
         String aClass = "";
         String materialSymbol = "";
         for (int index = 0; index < lines.size(); index++) {
@@ -336,14 +337,18 @@ public final class LegacyMachineCatalogGenerator {
             boolean mechanicalSafe = index + 1 == 134;
             boolean keyLockedSafe = index + 1 == 135;
             boolean materialSafe = mechanicalSafe || keyLockedSafe;
+            boolean materialBookshelf = index + 1 == 143;
+            boolean materialBottleCrate = index + 1 == 144;
+            boolean materialStorage = materialBookshelf || materialBottleCrate;
+            boolean materialProduct = materialSafe || materialStorage;
             boolean vanillaBottleCrates = index + 1 == 184;
             if (vanillaBottleCrates) verifyBottleCrateLoop(line);
             LoopExpansion expansion = vanillaBookshelf ? new LoopExpansion("i", 0, VANILLA_BOOKSHELF_WOODS.size())
                 : vanillaBottleCrates ? new LoopExpansion("i", 0, 6) : loopBodies.get(index);
-            int unrollCount = materialSafe ? safeMaterials.size() - 1
+            int unrollCount = materialProduct ? safeMaterials.size() - 1
                 : expansion == null ? 0 : expansion.limit() - expansion.first() - 1;
             for (int unrollIndex = 0; unrollIndex <= unrollCount; unrollIndex++) {
-                String effectiveLine = materialSafe || unrollIndex == 0 ? line
+                String effectiveLine = materialProduct || unrollIndex == 0 ? line
                     : expansion.unroll(line, expansion.first() + unrollIndex);
                 Matcher effectiveAdd = A_REGISTRY_ADD.matcher(effectiveLine);
                 if (!effectiveAdd.find()) {
@@ -361,8 +366,9 @@ public final class LegacyMachineCatalogGenerator {
                 String localisedName = stripQuotes(args.get(0));
                 String categoryName = args.get(1);
                 IdParse idParse = parseId(args.get(2), index + 1);
-                int legacyId = materialSafe ? safeMaterials.get(unrollIndex).legacyId() + (keyLockedSafe ? 1000 : 0) : idParse.base();
-                boolean dynamicId = !materialSafe && idParse.dynamic();
+                int legacyId = materialProduct ? safeMaterials.get(unrollIndex).legacyId()
+                    + (keyLockedSafe ? 1000 : materialBookshelf ? 5100 : materialBottleCrate ? 6600 : 0) : idParse.base();
+                boolean dynamicId = !materialProduct && idParse.dynamic();
                 int creativeTabId = integer(args.get(3), "creative tab id", index + 1);
                 String actualClassArg = args.get(4);
                 if (actualClassArg.equals("aClass")) {
@@ -396,7 +402,7 @@ public final class LegacyMachineCatalogGenerator {
                     materialExpression = materialSymbol;
                     materialId = resolveMaterial(materialIds, parameters.materialSymbol(materialSymbol));
                 }
-                if (materialSafe) {
+                if (materialProduct) {
                     materialExpression = safeMaterials.get(unrollIndex).materialExpression();
                     materialId = safeMaterials.get(unrollIndex).materialId();
                 }
@@ -441,6 +447,10 @@ public final class LegacyMachineCatalogGenerator {
                     hardness = safeMaterials.get(unrollIndex).hardness();
                     resistance = safeMaterials.get(unrollIndex).resistance();
                 }
+                if (materialStorage) {
+                    hardness = materialBottleCrate ? "0.5" : safeMaterials.get(unrollIndex).storageHardness();
+                    resistance = safeMaterials.get(unrollIndex).storageResistance();
+                }
                 String fuelmap = matchString(effectiveLine, NBT_FUELMAP, "");
                 String designs = matchRaw(effectiveLine, NBT_DESIGNS, "");
                 String flammability = matchRaw(effectiveLine, NBT_FLAMMABILITY, "");
@@ -453,6 +463,9 @@ public final class LegacyMachineCatalogGenerator {
                 }
                 if (keyLockedSafe && legacyId == 3000) {
                     modernBlockId = "gt6modern:machine/storage_item/3000180";
+                }
+                if (materialStorage && unrollIndex == 0) {
+                    modernBlockId = "gt6modern:machine/storage_item/" + (materialBookshelf ? "7100188" : "8600189");
                 }
                 if (vanillaBookshelf && unrollIndex == 0) {
                     modernBlockId = "gt6modern:machine/storage_item/7000226";
@@ -489,7 +502,20 @@ public final class LegacyMachineCatalogGenerator {
     }
 
     private record MechanicalSafeMaterial(int legacyId, String materialExpression,
-        String materialId, String hardness, String resistance) { }
+        String materialId, String hardness, String resistance, String storageHardness, String storageResistance) { }
+
+    private static void verifyMaterialStorageTemplates(List<String> lines) {
+        String shelf = lines.get(142).replaceAll("\\s+", "");
+        String crate = lines.get(143).replaceAll("\\s+", "");
+        if (!shelf.contains("7100+aID,32751,MultiTileEntityBookShelf.class,aMat.mToolQuality,16,aMachine,")
+                || !shelf.contains("NBT_HARDNESS,aHardness,NBT_RESISTANCE,aResistance")
+                || !shelf.contains("\"PTP\",\"sdh\",\"PTP\"")
+                || !crate.contains("8600+aID,32751,MultiTileEntityBottleCrate.class,0,16,aUtilMetal,")
+                || !crate.contains("NBT_HARDNESS,0.5F,NBT_RESISTANCE,aResistance")
+                || !crate.contains("\"CdC\",\"TCT\"")) {
+            throw new IllegalArgumentException("Pinned material storage registrations drifted at lines 143/144");
+        }
+    }
 
     private static void verifyKeyLockedSafeTemplate(String line) {
         String source = line.replaceAll("\\s+", "");
@@ -500,7 +526,7 @@ public final class LegacyMachineCatalogGenerator {
         }
     }
 
-    /** L134/L135 use the same 60 calls; other metalset products retain their historical templates. */
+    /** L134/L135/L143/L144 use these 60 calls; remaining products keep their historical templates. */
     private static List<MechanicalSafeMaterial> mechanicalSafeMaterials(
             List<String> lines, Map<String, String> materialIds) {
         String source = lines.get(133).replaceAll("\\s+", "");
@@ -524,9 +550,10 @@ public final class LegacyMachineCatalogGenerator {
             if (offset < 0 || offset >= 60 || !ids.add(offset) || materialId.isBlank()) {
                 throw new IllegalArgumentException("Invalid or repeated Mechanical Safe material at " + (index + 1));
             }
-            float hardness = Float.parseFloat(args.get(7).replace("F", "").trim()) * 2;
-            float resistance = Float.parseFloat(args.get(8).replace("F", "").trim()) * 2;
+            float hardness = Float.parseFloat(args.get(7).replace("F", "").trim());
+            float resistance = Float.parseFloat(args.get(8).replace("F", "").trim());
             result.add(new MechanicalSafeMaterial(2000 + offset, material, materialId,
+                Float.toString(hardness * 2), Float.toString(resistance * 2),
                 Float.toString(hardness), Float.toString(resistance)));
         }
         if (ids.size() != 60) throw new IllegalArgumentException("Expected 60 unique Mechanical Safe materials");

@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Test;
 
 class MachineCatalogTest {
     @Test
-    void loadsAll1518CatalogEntries() {
+    void loadsAll1636CatalogEntries() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
-        assertEquals(1_518, catalog.size());
+        assertEquals(1_636, catalog.size());
     }
 
     @Test

@@ -35,6 +35,10 @@ public final class CatalogBlockTagsProvider extends TagsProvider<Block> {
             tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_AXE).add(ResourceKey.create(
                 Registries.BLOCK, ResourceLocation.parse(wood.machineId())));
         }
+        for (var variant : org.gt6modern.core.machine.MaterialStorageVariant.all()) {
+            if (!variant.bookshelf()) tag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE).add(ResourceKey.create(
+                Registries.BLOCK, ResourceLocation.parse(variant.entry().id().toString())));
+        }
         catalog.activeForms().stream()
             .filter(form -> form.kind() == org.gt6modern.core.content.ContentKind.BLOCK)
             .forEach(form -> add("forms/" + form.path(), form.registryPath()));

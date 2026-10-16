@@ -27,6 +27,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.gt6modern.core.machine.MachineCatalogEntry;
+import org.gt6modern.core.machine.MaterialStorageVariant;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.attachment.SideAttachmentInteractions;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
@@ -84,7 +85,10 @@ public class MachineBlock extends BaseEntityBlock {
     }
 
     public MachineBlock(BlockBehaviour.Properties properties, MachineCatalogEntry entry) {
-        super(CatalogBookshelfRuntime.handles(entry)
+        super(MaterialStorageVariant.forEntry(entry).isPresent()
+            ? properties.sound(net.minecraft.world.level.block.SoundType.METAL).noOcclusion()
+                .strength(Float.parseFloat(entry.hardness()), Float.parseFloat(entry.resistance())).requiresCorrectToolForDrops()
+            : CatalogBookshelfRuntime.handles(entry)
             ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().strength(2.0F, 2.0F)
             : CatalogBottleCrateRuntime.handles(entry)
                 ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion() : properties);
@@ -188,6 +192,8 @@ public class MachineBlock extends BaseEntityBlock {
         if (entry != null && entry.legacyId() == 32710) {
             return java.util.List.of();
         }
+        if (builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return java.util.List.of();
         java.util.List<ItemStack> loot = super.getDrops(state, builder);
         if (CatalogBottleCrateRuntime.handles(entry)
                 && builder.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity host
@@ -355,6 +361,8 @@ public class MachineBlock extends BaseEntityBlock {
         net.minecraft.world.level.Explosion explosion,
         java.util.function.BiConsumer<ItemStack, BlockPos> dropConsumer) {
         MachineBlockEntity machine = level.getBlockEntity(pos) instanceof MachineBlockEntity be ? be : null;
+        if (machine != null && machine.hasUnreadableBottleCrateSnapshot()
+                && explosion.getBlockInteraction() != net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK) return;
         if (explosion.getBlockInteraction() == net.minecraft.world.level.Explosion.BlockInteraction.TRIGGER_BLOCK
             || machine == null || machine.massStorageRemoval() == null) {
             super.onExplosionHit(state, level, pos, explosion, dropConsumer);
@@ -568,13 +576,27 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public int getFlammability(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
-        return CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFlammability(state, level, pos, direction);
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return 0;
+        return MaterialStorageVariant.forEntry(entry).isPresent() ? 0
+            : CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFlammability(state, level, pos, direction);
     }
 
     @Override
     public int getFireSpreadSpeed(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
             net.minecraft.core.Direction direction) {
-        return CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFireSpreadSpeed(state, level, pos, direction);
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return 0;
+        return MaterialStorageVariant.forEntry(entry).isPresent() ? 0
+            : CatalogBookshelfRuntime.handles(entry) || CatalogBottleCrateRuntime.handles(entry) ? 150 : super.getFireSpreadSpeed(state, level, pos, direction);
+    }
+
+    @Override
+    public boolean canEntityDestroy(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos,
+            net.minecraft.world.entity.Entity entity) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity host
+                && host.hasUnreadableBottleCrateSnapshot()) return false;
+        return super.canEntityDestroy(state, level, pos, entity);
     }
 
     @Override
@@ -590,14 +612,69 @@ public class MachineBlock extends BaseEntityBlock {
     @Override
     public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player,
         boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.hasUnreadableBottleCrateSnapshot()) return false;
         if (!level.isClientSide && !player.isCreative() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.survivalSteam() != null && machine.survivalSteam().boiler != null
             && machine.survivalSteam().boiler.pressurizedBreak()) machine.survivalSteam().explode(level, pos);
-        return super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        ItemStack toolStack = player == null ? ItemStack.EMPTY : player.getMainHandItem();
+        var tool = isMaterialBookshelf() ? MechanicalSafeHarvest.tool(toolStack, state.getDestroySpeed(level, pos)) : null;
+        boolean removed = super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
+        if (removed && !level.isClientSide && player != null && !player.isCreative() && isMaterialBookshelf()) {
+            MechanicalSafeHarvest.pay(toolStack, tool, level.random);
+        }
+        return removed;
+    }
+
+    private boolean isMaterialBookshelf() {
+        return MaterialStorageVariant.forEntry(entry).filter(MaterialStorageVariant::bookshelf).isPresent();
+    }
+
+    @Override
+    public boolean canHarvestBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Player player) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.hasUnreadableBottleCrateSnapshot()) return false;
+        if (isMaterialBookshelf()) return player != null && MechanicalSafeHarvest.canHarvest(
+            entry, player.getMainHandItem(), state.getDestroySpeed(level, pos));
+        return super.canHarvestBlock(state, level, pos, player);
+    }
+
+    @Override public void playerDestroy(Level level, Player player, BlockPos pos, BlockState state,
+            BlockEntity blockEntity, ItemStack tool) {
+        if (!isMaterialBookshelf()) { super.playerDestroy(level, player, pos, state, blockEntity, tool); return; }
+        player.awardStat(net.minecraft.stats.Stats.BLOCK_MINED.get(this));
+        player.causeFoodExhaustion(0.005F);
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
+        var drops = new java.util.ArrayList<net.minecraft.world.entity.item.ItemEntity>();
+        if (level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOBLOCKDROPS)
+                && !level.restoringBlockSnapshots) {
+            for (ItemStack drop : Block.getDrops(state, server, pos, blockEntity, player, tool)) {
+                if (drop.isEmpty()) continue;
+                var entity = new net.minecraft.world.entity.item.ItemEntity(level,
+                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, drop);
+                entity.setDefaultPickUpDelay();
+                drops.add(entity);
+            }
+        }
+        var event = net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
+            new net.neoforged.neoforge.event.level.BlockDropsEvent(server, pos, state, blockEntity, drops, player, tool));
+        if (event.isCanceled()) return;
+        // GT_Tool_Wrench.canCollect applies to the shell loot, not breakBlock's loose contents.
+        // A depleted electric tool loses collection after its already-earned final harvest.
+        boolean collect = org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.read(player.getMainHandItem())
+            .map(current -> !current.electric() || current.storedEnergy() > 0).orElse(false);
+        for (var entity : event.getDrops()) {
+            if (collect) player.getInventory().add(entity.getItem());
+            if (!entity.getItem().isEmpty()) server.addFreshEntity(entity);
+        }
+        state.spawnAfterBreak(server, pos, tool, false);
+        if (event.getDroppedExperience() > 0) popExperience(server, pos, event.getDroppedExperience());
     }
 
     @Override
     public void onBlockExploded(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.Explosion explosion) {
+        if (level.getBlockEntity(pos) instanceof MachineBlockEntity machine
+                && machine.hasUnreadableBottleCrateSnapshot()) return;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine
             && machine.enderGarbageBin() != null) machine.enderGarbageBin().onExploded();
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MachineBlockEntity machine

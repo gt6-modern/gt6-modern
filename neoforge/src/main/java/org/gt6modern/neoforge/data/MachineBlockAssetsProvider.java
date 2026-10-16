@@ -41,6 +41,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            var materialStorage = org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry);
+            if (materialStorage.isPresent()) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, materialStorageModel(materialStorage.orElseThrow()), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             var bookshelf = org.gt6modern.core.machine.BookshelfVariant.forEntry(entry);
             if (bookshelf.isPresent()) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
@@ -249,6 +257,33 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     .replace("/colored/", "/colored_open/").replace("/overlay/", "/overlay_open/"));
             }
         }
+        return model;
+    }
+
+    /** Reuses the existing source frame geometry; only the base layer carries material tint. */
+    static JsonObject materialStorageModel(org.gt6modern.core.machine.MaterialStorageVariant variant) {
+        JsonObject model = variant.bookshelf() ? bookshelfModelJson("oak") : bottleCrateModel("oak");
+        String set = CompleteMaterialAppearance.require(variant.materialId()).textureSet().toLowerCase(java.util.Locale.ROOT);
+        String texture = "gt6modern:block/material_family/" + set + "/casingmachine";
+        JsonObject textures = model.getAsJsonObject("textures");
+        textures.remove("wood");
+        textures.addProperty("base", texture);
+        textures.addProperty("overlay", texture + "_overlay");
+        textures.addProperty("particle", "#base");
+        model.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonArray layers = new JsonArray();
+        for (var raw : model.getAsJsonArray("elements")) {
+            for (boolean overlay : new boolean[]{false, true}) {
+                JsonObject element = raw.getAsJsonObject().deepCopy();
+                for (var face : element.getAsJsonObject("faces").entrySet()) {
+                    JsonObject values = face.getValue().getAsJsonObject();
+                    values.addProperty("texture", overlay ? "#overlay" : "#base");
+                    if (!overlay) values.addProperty("tintindex", 0);
+                }
+                layers.add(element);
+            }
+        }
+        model.add("elements", layers);
         return model;
     }
 
