@@ -45,7 +45,7 @@ class StarterMachineVariantTranslationTest {
             assertTrue(english.containsKey(key), "missing en_us variant key: " + key);
             assertTrue(chinese.containsKey(key), "missing zh_cn variant key: " + key);
         }
-        assertEquals(1615, generated, "replayable machine variant count");
+        assertEquals(1735, generated, "replayable machine variant count");
     }
 
     @Test
@@ -94,7 +94,7 @@ class StarterMachineVariantTranslationTest {
             variantKeys++;
             assertFalse(key.contains("/"), "slash-normalized variant key: " + key);
         }
-        assertEquals(1615, variantKeys, "published variant keys");
+        assertEquals(1735, variantKeys, "published variant keys");
         assertEquals(
             "Automatic Hammer (Bronze)",
             en.value("machine.gt6modern.variant.machine.autotool.15001"));
@@ -111,7 +111,7 @@ class StarterMachineVariantTranslationTest {
             assertFalse(en.value(key).isBlank(), "blank en_us: " + key);
             assertFalse(zh.value(key).isBlank(), "blank zh_cn: " + key);
         }
-        assertEquals(1615, variantKeys, "published variant keys");
+        assertEquals(1735, variantKeys, "published variant keys");
         assertTrue(en.value("machine.gt6modern.variant.machine.energy_converter.1512")
             .contains("Steam Turbine"));
         assertTrue(zh.value("machine.gt6modern.variant.machine.basic_processing.20001")
@@ -199,6 +199,34 @@ class StarterMachineVariantTranslationTest {
                 assertTrue(value != null && !value.isBlank(), entry.id().toString());
                 for (String raw : java.util.List.of("aMat", "getLocal", "MT.", "ANY.", "+")) assertFalse(value.contains(raw), value);
             }
+        }
+    }
+
+    @Test void all120ChestLockerNamesAndInteractionHintsUseBothLocales() {
+        var english = StarterTranslations.catalog(StarterTranslations.EN_US);
+        var chinese = StarterTranslations.catalog(StarterTranslations.ZH_CN);
+        var variants = org.gt6modern.core.machine.MaterialChestLockerVariant.all();
+        assertEquals(120, variants.size());
+        for (var variant : variants) {
+            var entry = variant.entry(); assertTrue(StarterTranslations.hasMachineVariantKey(entry));
+            String key = StarterTranslations.machineVariantTranslationKey(entry);
+            String en = english.get(key); String zh = chinese.get(key);
+            assertTrue(variant.chest() ? en.endsWith(" Chest") : en.startsWith("Locker (") && en.endsWith(")"), en);
+            assertTrue(variant.chest() ? zh.endsWith("箱子") : zh.startsWith("装备柜（") && zh.endsWith("）"), zh);
+            for (String raw : java.util.List.of("aMat", "getLocal", "MT.", "ANY.", "+")) {
+                assertFalse(en.contains(raw), en); assertFalse(zh.contains(raw), zh);
+            }
+        }
+        assertEquals("Lead Chest", english.get("machine.gt6modern.variant.machine.storage_item.0177"));
+        assertEquals("铅箱子", chinese.get("machine.gt6modern.variant.machine.storage_item.0177"));
+        assertEquals("Locker (Lead)", english.get("machine.gt6modern.variant.machine.storage_item.7300183"));
+        assertEquals("装备柜（铅）", chinese.get("machine.gt6modern.variant.machine.storage_item.7300183"));
+        assertEquals("Tungsten Chest", english.get("machine.gt6modern.variant.machine.storage_item.26"));
+        assertEquals("Locker (Tungsten)", english.get("machine.gt6modern.variant.machine.storage_item.7326"));
+        for (String suffix : java.util.List.of("material_chest.pincers", "material_chest.wrench", "material_locker.interact")) {
+            String key = "tooltip.gt6modern." + suffix;
+            assertTrue(english.containsKey(key), key); assertTrue(chinese.containsKey(key), key);
+            assertFalse(english.get(key).isBlank()); assertFalse(chinese.get(key).isBlank());
         }
     }
 

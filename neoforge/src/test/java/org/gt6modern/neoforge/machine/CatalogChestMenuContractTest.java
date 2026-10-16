@@ -267,6 +267,20 @@ class CatalogChestMenuContractTest {
         assertEquals(2, calls.get());
     }
 
+    @Test void vanillaMenusActuallyCallOpenAndCloseCallbacks() {
+        AtomicInteger opens = new AtomicInteger(), closes = new AtomicInteger();
+        CatalogChestRuntime runtime = new CatalogChestRuntime(() -> {}, player -> true,
+            player -> opens.incrementAndGet(), player -> closes.incrementAndGet());
+        ChestMenu first = runtime.createMenu(1, new Inventory(null));
+        ChestMenu second = runtime.createMenu(2, new Inventory(null));
+        assertEquals(2, opens.get());
+        first.removed(null);
+        assertEquals(1, closes.get());
+        second.removed(null);
+        assertEquals(2, closes.get());
+        assertSame(runtime, second.getContainer());
+    }
+
     private static int chestCount(CatalogChestRuntime runtime, Item item) {
         int total = 0;
         for (int i = 0; i < CatalogChestRuntime.SLOT_COUNT; i++) {

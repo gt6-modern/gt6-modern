@@ -47,7 +47,7 @@ class B00MachineIdentityTest {
         });
 
         int totalDefinitions = catalog.getAsJsonArray("machineDefinitions").size();
-        assertEquals(1636, totalDefinitions, "total machineDefinitions count");
+        assertEquals(1754, totalDefinitions, "total machineDefinitions count");
 
         int axleCount = 0;
         int metalAxleCount = 0;
@@ -125,14 +125,28 @@ class B00MachineIdentityTest {
             materialStorageIds.add("gt6modern:machine/storage_item/" + (8600 + offset));
         }
         allExpanded.addAll(materialStorageIds);
+        var chestLockerIds = new java.util.HashSet<String>();
+        chestLockerIds.add("gt6modern:machine/storage_item/0177");
+        chestLockerIds.add("gt6modern:machine/storage_item/7300183");
+        for (int offset = 1; offset < 60; offset++) {
+            chestLockerIds.add("gt6modern:machine/storage_item/" + offset);
+            chestLockerIds.add("gt6modern:machine/storage_item/" + (7300 + offset));
+        }
+        allExpanded.addAll(chestLockerIds);
         StringBuilder unchanged = new StringBuilder("schemaVersion\t1\n");
         StringBuilder unchangedByMaterialStorage = new StringBuilder("schemaVersion\t1\n");
+        StringBuilder unchangedByChestLocker = new StringBuilder("schemaVersion\t1\n");
+        int chestLockerUnchangedCount = 0;
         int rowCount = 0;
         int materialUnchangedCount = 0;
         for (String line : tsv.lines().skip(1).toList()) {
             String id = new String(Base64.getUrlDecoder().decode(line.substring(0, line.indexOf('\t'))),
                 StandardCharsets.UTF_8);
-            if (!materialStorageIds.contains(id)) {
+            if (!chestLockerIds.contains(id)) {
+                unchangedByChestLocker.append(line).append('\n');
+                chestLockerUnchangedCount++;
+            }
+            if (!materialStorageIds.contains(id) && !chestLockerIds.contains(id)) {
                 unchangedByMaterialStorage.append(line).append('\n');
                 materialUnchangedCount++;
             }
@@ -140,17 +154,25 @@ class B00MachineIdentityTest {
             unchanged.append(line).append('\n');
             rowCount++;
         }
-        assertEquals(1_384, rowCount);
-        // Re-pinned only for source-verified #404 materialId/energy corrections.
-        // Original 1384-row digest: 11cf1192522d9991644567c6541fb51a34671856bedcad6b331594e646724b03.
-        assertEquals("235038cc2eddd1c357b059c38063632e40faa08af34368405d07afe7d582c5d0",
+        assertEquals(1_382, rowCount);
+        // Frozen 58cfda486 baseline, re-pinned only for source-verified #404 parameters.
+        // Exact family exclusions, full rows and ordering remain unchanged.
+        // Historical wood/Safe/material-storage gates now also exclude the two old
+        // Chest/Locker shells whose material and strength are resolved in this stage.
+        assertEquals("b78aab7dcfc0a875746618e67c8c4b00f476c927b77a6a1b731802893a2cb52f",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
-        // After the same #404 correction, the stronger gate still excludes ONLY material shells:
-        // every prior Safe, wood and unrelated row stays byte-identical and in the same order.
-        assertEquals(1_516, materialUnchangedCount);
-        assertEquals("9efbdfd503d912a85cefd3a411b2d9005f3c39a9781eaad17a1208c2f76b39cd",
+        // Existing material-storage boundary still pins every other Safe/wood row,
+        // aside from this stage's two resolved Chest/Locker representatives.
+        assertEquals(1_514, materialUnchangedCount);
+        assertEquals("01dbe4265d9aa9dac515c9bfbd9592b25c1cd34e4cbee906db5789f18fbe23d3",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
+        // This stage's stronger independent gate excludes ONLY the two old shells
+        // from 58cfda486: all other 1,634 rows remain byte-identical and ordered.
+        assertEquals(1_634, chestLockerUnchangedCount);
+        assertEquals("d828844b80c667ddd12e5cde72174d0e9a0a9b109e1d1e5964269a8cecd26bcb",
+            HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+                .digest(unchangedByChestLocker.toString().getBytes(StandardCharsets.UTF_8))));
     }
 }

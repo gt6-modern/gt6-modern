@@ -76,4 +76,39 @@ class LegacyMachineCatalogPinnedInputTest {
         assertEquals(expected.files(), LegacyMachineCatalogGenerator.generate(fixture).files(),
             "Dirty working-tree machine and wood loaders must not change generated output");
     }
+    @Test void chestLockerPinnedTemplatesRejectInputAndRecipeDrift() throws Exception {
+        Path root = Path.of(System.getProperty("gt6modern.repoRoot"));
+        List<String> lines;
+        try (var blobs = LegacyGitBlobDigests.open(root.resolve("legacy-reference"))) {
+            lines = new String(blobs.content(BlobDigestTestSupport.legacyCommit(root), LOADER), StandardCharsets.UTF_8)
+                .lines().toList();
+        }
+        var verify = LegacyMachineCatalogGenerator.class.getDeclaredMethod("verifyChestLockerTemplates", List.class);
+        verify.setAccessible(true);
+        verify.invoke(null, lines);
+        var replacements = java.util.Map.of(
+            "NBT_INV_SIZE, 54", "NBT_INV_SIZE, 53",
+            "OP.ring.dat(aMat)", "OP.plate.dat(aMat)",
+            "\"sPw\"", "\"wPs\"",
+            "aRegistry.getItem(aID)", "aRegistry.getItem(500+aID)",
+            "OD.craftingLeather", "OD.itemLeatherTreated",
+            "OP.casingMachine.dat(aMat)", "OP.casingSmall.dat(aMat)");
+        for (var replacement : replacements.entrySet()) {
+            var changed = new java.util.ArrayList<>(lines);
+            int index = lines.get(131).contains(replacement.getKey()) ? 131 : 137;
+            assertTrue(changed.get(index).contains(replacement.getKey()), replacement.getKey());
+            changed.set(index, changed.get(index).replace(replacement.getKey(), replacement.getValue()));
+            var failure = org.junit.jupiter.api.Assertions.assertThrows(java.lang.reflect.InvocationTargetException.class,
+                () -> verify.invoke(null, changed), replacement.getKey());
+            assertTrue(failure.getCause() instanceof IllegalArgumentException, replacement.getKey());
+        }
+        var offsets = new java.util.HashSet<Integer>();
+        for (String line : lines.subList(185, 245)) {
+            var args = line.substring(line.indexOf('(') + 1, line.lastIndexOf(')')).split(",");
+            assertEquals(10, args.length);
+            assertTrue(offsets.add(Integer.parseInt(args[6].trim())));
+        }
+        assertEquals(java.util.stream.IntStream.range(0, 60).boxed().collect(java.util.stream.Collectors.toSet()), offsets);
+    }
+
 }

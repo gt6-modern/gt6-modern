@@ -216,8 +216,8 @@ public final class LegacyMachineCatalogGenerator {
         Map<String, String> materialIds = materialIds(materialCatalog);
         List<String> loaderLines = loaderSource.lines().collect(java.util.stream.Collectors.toList());
         List<MachineInfo> machines = machines(loaderLines, materialIds, parameters);
-        if (machines.size() != 1636) {
-            throw new IllegalArgumentException("Expected 1636 machine variants, found " + machines.size());
+        if (machines.size() != 1754) {
+            throw new IllegalArgumentException("Expected 1754 machine variants, found " + machines.size());
         }
         verifyFamiliesComplete(machines);
 
@@ -322,6 +322,7 @@ public final class LegacyMachineCatalogGenerator {
         List<MechanicalSafeMaterial> safeMaterials = mechanicalSafeMaterials(lines, materialIds);
         verifyKeyLockedSafeTemplate(lines.get(134));
         verifyMaterialStorageTemplates(lines);
+        verifyChestLockerTemplates(lines);
         String aClass = "";
         String materialSymbol = "";
         for (int index = 0; index < lines.size(); index++) {
@@ -340,7 +341,10 @@ public final class LegacyMachineCatalogGenerator {
             boolean materialBookshelf = index + 1 == 143;
             boolean materialBottleCrate = index + 1 == 144;
             boolean materialStorage = materialBookshelf || materialBottleCrate;
-            boolean materialProduct = materialSafe || materialStorage;
+            boolean materialChest = index + 1 == 132;
+            boolean materialLocker = index + 1 == 138;
+            boolean chestLocker = materialChest || materialLocker;
+            boolean materialProduct = materialSafe || materialStorage || chestLocker;
             boolean vanillaBottleCrates = index + 1 == 184;
             if (vanillaBottleCrates) verifyBottleCrateLoop(line);
             LoopExpansion expansion = vanillaBookshelf ? new LoopExpansion("i", 0, VANILLA_BOOKSHELF_WOODS.size())
@@ -367,7 +371,7 @@ public final class LegacyMachineCatalogGenerator {
                 String categoryName = args.get(1);
                 IdParse idParse = parseId(args.get(2), index + 1);
                 int legacyId = materialProduct ? safeMaterials.get(unrollIndex).legacyId()
-                    + (keyLockedSafe ? 1000 : materialBookshelf ? 5100 : materialBottleCrate ? 6600 : 0) : idParse.base();
+                    + (materialChest ? -2000 : materialLocker ? 5300 : keyLockedSafe ? 1000 : materialBookshelf ? 5100 : materialBottleCrate ? 6600 : 0) : idParse.base();
                 boolean dynamicId = !materialProduct && idParse.dynamic();
                 int creativeTabId = integer(args.get(3), "creative tab id", index + 1);
                 String actualClassArg = args.get(4);
@@ -447,7 +451,7 @@ public final class LegacyMachineCatalogGenerator {
                     hardness = safeMaterials.get(unrollIndex).hardness();
                     resistance = safeMaterials.get(unrollIndex).resistance();
                 }
-                if (materialStorage) {
+                if (materialStorage || chestLocker) {
                     hardness = materialBottleCrate ? "0.5" : safeMaterials.get(unrollIndex).storageHardness();
                     resistance = safeMaterials.get(unrollIndex).storageResistance();
                 }
@@ -466,6 +470,9 @@ public final class LegacyMachineCatalogGenerator {
                 }
                 if (materialStorage && unrollIndex == 0) {
                     modernBlockId = "gt6modern:machine/storage_item/" + (materialBookshelf ? "7100188" : "8600189");
+                }
+                if (chestLocker && unrollIndex == 0) {
+                    modernBlockId = "gt6modern:machine/storage_item/" + (materialChest ? "0177" : "7300183");
                 }
                 if (vanillaBookshelf && unrollIndex == 0) {
                     modernBlockId = "gt6modern:machine/storage_item/7000226";
@@ -517,6 +524,19 @@ public final class LegacyMachineCatalogGenerator {
         }
     }
 
+    private static void verifyChestLockerTemplates(List<String> lines) {
+        String chest = lines.get(131).replaceAll("\\s+", "");
+        String locker = lines.get(137).replaceAll("\\s+", "");
+        if (!chest.contains("aID,32745,MultiTileEntityChest.class,0,16,aMetal,")
+                || !chest.contains("NBT_HARDNESS,aHardness,NBT_RESISTANCE,aResistance,NBT_INV_SIZE,54,NBT_TEXTURE,\"metalchest\"")
+                || !chest.contains("\"sPw\",\"RSR\",\"PPP\",'P',OP.plate.dat(aMat),'R',OP.ring.dat(aMat),'S',OP.stick.dat(aMat)")
+                || !locker.contains("7300+aID,32751,MultiTileEntityLocker.class,aMat.mToolQuality,16,aMachine,")
+                || !locker.contains("NBT_HARDNESS,aHardness,NBT_RESISTANCE,aResistance")
+                || !locker.contains("\"SdS\",\"LCL\",\"TMT\",'T',OP.screw.dat(aMat),'C',aRegistry.getItem(aID),'M',OP.casingMachine.dat(aMat),'S',OP.stick.dat(aMat),'L',OD.craftingLeather")) {
+            throw new IllegalArgumentException("Pinned Chest/Locker registrations drifted at lines 132/138");
+        }
+    }
+
     private static void verifyKeyLockedSafeTemplate(String line) {
         String source = line.replaceAll("\\s+", "");
         if (!source.contains("3000+aID,2010,MultiTileEntitySafeKeyLocked.class,aMat.mToolQuality,16,aMachine,")
@@ -526,7 +546,7 @@ public final class LegacyMachineCatalogGenerator {
         }
     }
 
-    /** L134/L135/L143/L144 use these 60 calls; remaining products keep their historical templates. */
+    /** L132/L134/L135/L138/L143/L144 use these 60 calls; remaining products keep their historical templates. */
     private static List<MechanicalSafeMaterial> mechanicalSafeMaterials(
             List<String> lines, Map<String, String> materialIds) {
         String source = lines.get(133).replaceAll("\\s+", "");

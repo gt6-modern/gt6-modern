@@ -36,10 +36,13 @@ public final class MassStorageRenderer<T extends BlockEntity>
 
 
     private final SideAttachmentRenderer<T> coversRenderer;
+    private final BlockEntityRendererProvider.Context context;
+    private MaterialChestRenderer chestRenderer;
     private final Font font;
     private final ItemRenderer itemRenderer;
 
     public MassStorageRenderer(BlockEntityRendererProvider.Context context) {
+        this.context = context;
         this.coversRenderer = new SideAttachmentRenderer<>(context);
         this.font = context.getFont();
         this.itemRenderer = context.getItemRenderer();
@@ -65,6 +68,12 @@ public final class MassStorageRenderer<T extends BlockEntity>
         if (!(blockEntity instanceof MachineBlockEntity machine)) {
             return;
         }
+        if (org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(machine.entry())
+                .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent()) {
+            if (chestRenderer == null) chestRenderer = new MaterialChestRenderer(context);
+            chestRenderer.render(machine, partialTick, poseStack, buffers, packedLight, packedOverlay);
+            return;
+        }
         if (machine.bookshelf() != null) {
             BookshelfRenderer.render(machine, poseStack, buffers, packedLight, packedOverlay);
             return;
@@ -82,6 +91,18 @@ public final class MassStorageRenderer<T extends BlockEntity>
             return;
         }
         renderUnsealed(machine, display, poseStack, buffers, packedLight, packedOverlay);
+    }
+
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox(T blockEntity) {
+        if (blockEntity instanceof MachineBlockEntity machine
+                && org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(machine.entry())
+                    .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent()) {
+            // Same single-chest envelope as vanilla: the open lid rises above and behind the block.
+            var pos = blockEntity.getBlockPos();
+            return net.minecraft.world.phys.AABB.encapsulatingFullBlocks(pos.offset(-1, 0, -1), pos.offset(1, 1, 1));
+        }
+        return BlockEntityRenderer.super.getRenderBoundingBox(blockEntity);
     }
 
     private static void renderDuctTape(

@@ -151,6 +151,47 @@ public final class SideAttachmentComponent {
         }
     }
 
+    /** Only the four pinned running detectors; no general catalog runtime activation. */
+    public static boolean isLockerRunningDetector(AttachmentCatalogEntry definition) {
+        return switch (definition.legacyClass()) {
+            case "CoverDetectorRunningPossible" -> definition.legacyIdentity().orElse("").equals("MultiItemTechnological:1015");
+            case "CoverDetectorRunningPassively" -> definition.legacyIdentity().orElse("").equals("MultiItemTechnological:1016");
+            case "CoverDetectorRunningActively" -> definition.legacyIdentity().orElse("").equals("MultiItemTechnological:1017");
+            case "CoverDetectorRunningSuccessfully" -> definition.legacyIdentity().orElse("").equals("MultiItemTechnological:1019");
+            default -> false;
+        };
+    }
+
+    public void refreshLockerRunningDetectors(boolean occupied) {
+        var metrics = new org.gt6modern.core.attachment.AttachmentMetrics(0, 0, 0, 0, occupied, 0, 0,
+            occupied, occupied, occupied, occupied, false, 0, 0, false, false);
+        boolean changedAny = false;
+        for (AttachmentSide side : AttachmentSide.values()) {
+            SideAttachment installed = attachments.attachment(side).orElse(null);
+            if (installed == null || !(registry.require(installed.id()) instanceof CatalogAttachmentBehavior catalog)
+                    || !isLockerRunningDetector(catalog.definition())) continue;
+            // Source saves a raw condition. Inversion is applied exactly once at the output query.
+            var evaluation = org.gt6modern.core.attachment.CatalogAttachmentRuntime.evaluate(
+                catalog.definition(), metrics.withSelectedMode(catalog.mode(installed)), false, catalog.outward(installed));
+            changedAny |= attachments.update(side, catalog.applyEvaluation(installed, evaluation), registry);
+        }
+        if (changedAny) changed.run();
+    }
+
+    public boolean configureLockerRunningDetector(AttachmentSide side, String action) {
+        SideAttachment installed = attachments.attachment(side).orElse(null);
+        if (installed == null || !(registry.require(installed.id()) instanceof CatalogAttachmentBehavior catalog)
+                || !isLockerRunningDetector(catalog.definition())) return false;
+        SideAttachment next;
+        if (action.equals("cutter")) {
+            next = installed.withState(installed.state().with("mode", Integer.toString(catalog.mode(installed) ^ 1)));
+        } else if (action.equals("screwdriver")) {
+            next = installed.withConfiguration(installed.configuration().with("inverted", catalog.inverted(installed) ? "0" : "1"));
+        } else return action.equals("magnifyingglass");
+        if (attachments.update(side, next, registry)) changed.run();
+        return true;
+    }
+
     public void install(AttachmentSide side, SideAttachment attachment) {
         attachments.install(side, attachment, registry);
         changed.run();

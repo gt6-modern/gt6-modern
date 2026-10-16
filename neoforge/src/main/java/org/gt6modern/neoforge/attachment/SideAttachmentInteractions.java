@@ -214,6 +214,27 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()) {
+            if (ToolItemStateAdapter.supportsAction(stack, "crowbar")) {
+                if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+                if (!lockerHost.canUseStorage(player) || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) return ItemInteractionResult.FAIL;
+                var paid = ToolItemStateAdapter.prepareUse(stack, "crowbar", 10000, level.random);
+                if (paid.isEmpty()) return ItemInteractionResult.FAIL;
+                if (component.remove(side).isEmpty()) return ItemInteractionResult.FAIL;
+                ToolItemStateAdapter.write(stack, paid.get());
+                ItemStack returned = returnedCover(installed);
+                if (!player.addItem(returned)) player.drop(returned, false);
+                player.getInventory().setChanged();
+                return ItemInteractionResult.SUCCESS;
+            }
+            if (runningDetector(installed)) {
+                return interactWithLockerDetector(stack, level, pos, player, side, component, installed, lockerHost);
+            }
+            if (incompatibleLockerController(installed.id())) {
+                return ItemInteractionResult.SUCCESS; // Preserve paid legacy cover for recovery, never configure it.
+            }
+        }
+
         if (component.isSelector(side)) {
             return interactWithSelector(
                 stack,
@@ -332,6 +353,37 @@ public final class SideAttachmentInteractions {
             return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    private static boolean runningDetector(SideAttachment attachment) {
+        return Gt6Attachments.CATALOG.get(attachment.id()).filter(SideAttachmentComponent::isLockerRunningDetector).isPresent();
+    }
+
+    private static boolean incompatibleLockerController(AttachmentId id) {
+        return Gt6Attachments.CATALOG.get(id).map(definition -> definition.legacyClass().startsWith("CoverController")
+            && !definition.legacyClass().equals("CoverControllerCovers")).orElse(false);
+    }
+
+    private static ItemInteractionResult interactWithLockerDetector(ItemStack stack, Level level, BlockPos pos,
+            Player player, AttachmentSide side, SideAttachmentComponent component, SideAttachment installed,
+            org.gt6modern.neoforge.machine.MachineBlockEntity host) {
+        String action = ToolItemStateAdapter.supportsAction(stack, "cutter") ? "cutter"
+            : ToolItemStateAdapter.supportsAction(stack, "screwdriver") ? "screwdriver"
+            : ToolItemStateAdapter.supportsAction(stack, "magnifyingglass") ? "magnifyingglass" : null;
+        if (action == null) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+        if (!host.canUseStorage(player) || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), stack)) return ItemInteractionResult.FAIL;
+        var paid = ToolItemStateAdapter.prepareUse(stack, action, action.equals("magnifyingglass") ? 1 : 1000, level.random);
+        if (paid.isEmpty() || !component.configureLockerRunningDetector(side, action)) return ItemInteractionResult.FAIL;
+        ToolItemStateAdapter.write(stack, paid.get());
+        player.getInventory().setChanged();
+        SideAttachment current = component.attachment(side).orElseThrow();
+        var behavior = (CatalogAttachmentBehavior) Gt6Attachments.REGISTRY.require(current.id());
+        if (!action.equals("screwdriver")) message(player, behavior.strong(current)
+            ? "message.gt6modern.cover.redstone_emitter.output_strong" : "message.gt6modern.cover.redstone_emitter.output_weak");
+        if (!action.equals("cutter")) message(player, behavior.inverted(current)
+            ? "message.gt6modern.cover.running_detector.when_false" : "message.gt6modern.cover.running_detector.when_true");
+        return ItemInteractionResult.SUCCESS;
     }
 
     private static ItemInteractionResult interactWithSelector(
@@ -544,6 +596,8 @@ public final class SideAttachmentInteractions {
                 || !player.mayUseItemAt(pos, AttachmentDirections.direction(side), ItemStack.EMPTY))) {
             return InteractionResult.PASS;
         }
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
+                && runningDetector(installed)) return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown()) {
             component.remove(side);
             if (selector) {
@@ -563,6 +617,8 @@ public final class SideAttachmentInteractions {
             return InteractionResult.SUCCESS;
         }
 
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
+                && incompatibleLockerController(installed.id())) return InteractionResult.SUCCESS;
         AttachmentFaceCoordinates.Cell cell = AttachmentFaceCoordinates.fromHit(
             direction,
             pos,
@@ -675,6 +731,10 @@ public final class SideAttachmentInteractions {
             return Gt6Attachments.REDSTONE_EMITTER.weakSignal(attachment);
         }
         AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
+                && runningDetector(attachment) && behavior instanceof CatalogAttachmentBehavior detector) {
+            return detector.progressScaleWeakSignal(attachment);
+        }
         return behavior instanceof CatalogAttachmentBehavior catalog
                 && catalog.isProgressScale()
             ? catalog.progressScaleWeakSignal(attachment)
@@ -700,6 +760,10 @@ public final class SideAttachmentInteractions {
             return Gt6Attachments.REDSTONE_EMITTER.strongSignal(attachment);
         }
         AttachmentBehavior behavior = Gt6Attachments.REGISTRY.require(attachment.id());
+        if (host instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost && lockerHost.isMaterialLocker()
+                && runningDetector(attachment) && behavior instanceof CatalogAttachmentBehavior detector) {
+            return detector.progressScaleStrongSignal(attachment);
+        }
         return behavior instanceof CatalogAttachmentBehavior catalog
                 && catalog.isProgressScale()
             ? catalog.progressScaleStrongSignal(attachment)
@@ -743,6 +807,8 @@ public final class SideAttachmentInteractions {
         if (!(blockEntity instanceof SideAttachmentHost host)) {
             return false;
         }
+        if (blockEntity instanceof org.gt6modern.neoforge.machine.MachineBlockEntity lockerHost
+                && lockerHost.isMaterialLocker() && incompatibleLockerController(id)) return false;
         return Gt6Attachments.CATALOG.get(id)
             .map(definition -> host.supportsAttachment(definition.hostRequirement())
                 && (!"CoverControllerRedstone".equals(definition.legacyClass())

@@ -1,8 +1,7 @@
 {
   "variants": {
     "facing=down": {
-      "model": "gt6modern:block/machine/storage_item/7300183",
-      "x": 90
+      "model": "gt6modern:block/machine/storage_item/locker_vertical"
     },
     "facing=east": {
       "model": "gt6modern:block/machine/storage_item/7300183",
@@ -16,8 +15,7 @@
       "y": 180
     },
     "facing=up": {
-      "model": "gt6modern:block/machine/storage_item/7300183",
-      "x": 270
+      "model": "gt6modern:block/machine/storage_item/locker_vertical"
     },
     "facing=west": {
       "model": "gt6modern:block/machine/storage_item/7300183",

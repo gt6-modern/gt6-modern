@@ -217,7 +217,7 @@ class MachineBlockEntityTest {
     void machineCatalogHasAllTwentySixFamilies() {
         MachineCatalog catalog = MachineCatalog.loadDefault();
         assertTrue(catalog.ofFamily(MachineFamily.BASIC_PROCESSING).size() >= 246);
-        assertEquals(1_636, catalog.size());
+        assertEquals(1_754, catalog.size());
     }
 
     @Test
@@ -276,7 +276,7 @@ class MachineBlockEntityTest {
         long solarEntries = catalog.entries().stream()
             .filter(MachineBlockEntity::isElectricSolarPanel).count();
         assertEquals(2, solarEntries);
-        assertEquals(1_636, catalog.size());
+        assertEquals(1_754, catalog.size());
         for (MachineCatalogEntry entry : catalog.entries()) {
             assertEquals(entry.legacyId() == 10050 || entry.legacyId() == 10051,
                 MachineBlockEntity.isElectricSolarPanel(entry), entry.id().toString());

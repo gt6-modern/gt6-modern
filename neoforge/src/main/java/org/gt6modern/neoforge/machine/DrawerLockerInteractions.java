@@ -43,7 +43,7 @@ final class DrawerLockerInteractions {
             return InteractionResult.PASS;
         }
 
-        Direction front = state.getValue(HorizontalDirectionalBlock.FACING);
+        Direction front = machine.locker() != null ? machine.facing() : state.getValue(HorizontalDirectionalBlock.FACING);
         if (hit.getDirection() != front) {
             return InteractionResult.PASS;
         }
@@ -80,6 +80,8 @@ final class DrawerLockerInteractions {
                 return InteractionResult.PASS;
             }
             if (locker.swapWith(player)) {
+                level.playSound(null, pos, net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK.value(),
+                    net.minecraft.sounds.SoundSource.BLOCKS, 1.0F, 1.0F);
                 player.getInventory().setChanged();
                 player.inventoryMenu.broadcastChanges();
                 player.containerMenu.broadcastChanges();

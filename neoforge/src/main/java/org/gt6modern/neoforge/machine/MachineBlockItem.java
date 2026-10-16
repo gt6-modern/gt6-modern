@@ -34,6 +34,8 @@ public class MachineBlockItem extends BlockItem {
         super(block, CatalogMechanicalSafeRuntime.handles(entry)
             ? properties.stacksTo(CatalogMechanicalSafeRuntime.maxItemStack(entry))
             : CatalogKeyLockedSafeRuntime.handles(entry) ? properties.stacksTo(CatalogKeyLockedSafeRuntime.maxItemStack(entry))
+            : org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
+                ? properties.stacksTo(org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).orElseThrow().maxItemStack())
             : org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                 ? properties.stacksTo(org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).orElseThrow().maxItemStack())
             : org.gt6modern.core.machine.BookshelfVariant.forEntry(entry)
@@ -96,6 +98,12 @@ public class MachineBlockItem extends BlockItem {
         java.util.List<Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
         if (CatalogKeyLockedSafeRuntime.handles(entry)) lines.add(Component.translatable("tooltip.gt6modern.key_locked_safe.key_controlled"));
+        org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).ifPresent(variant -> {
+            if (variant.chest()) {
+                lines.add(Component.translatable("tooltip.gt6modern.material_chest.pincers"));
+                lines.add(Component.translatable("tooltip.gt6modern.material_chest.wrench"));
+            } else lines.add(Component.translatable("tooltip.gt6modern.material_locker.interact"));
+        });
         if (FilterRuntime.supports(entry)) FilterInteractions.appendTooltips(lines);
         if (CatalogBookshelfRuntime.handles(entry)) BookshelfInteractions.appendTooltips(lines);
         if (CatalogBottleCrateRuntime.handles(entry)) {

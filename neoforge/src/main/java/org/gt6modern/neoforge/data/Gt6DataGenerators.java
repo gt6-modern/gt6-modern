@@ -184,6 +184,8 @@ public final class Gt6DataGenerators {
             new KeyLockedSafeCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new MaterialStorageCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
+            new ChestLockerCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
             new FluidPipelineCraftingRecipeProvider(event.getGenerator().getPackOutput())
