@@ -1,10 +1,10 @@
-# B00 当前主线验收证据收口候选 — 2026-10-16
+# B00 当前主线验收证据收口 — 2026-10-16 / 2026-10-17状态更新
 
 ## Task
-B00 — 恢复主线和统一基础契约。本报告供独立审查，尚未发布，不把 B00 标为 COMPLETE_ON_MAIN。证据固定于 main `805cf6ea5fc151641da3469c62f6193b2c43868c`，tree `0c09dc9c82fca2539f529ab46f279deaf0180bbe`。
+B00 — 恢复主线和统一基础契约。本报告初版已由 #434 独立审查并合入；下列运行证据保持原始提交归属。当前交付及完成状态依据见文末2026-10-17更新。原始补轮证据固定于 main `805cf6ea5fc151641da3469c62f6193b2c43868c`，tree `0c09dc9c82fca2539f529ab46f279deaf0180bbe`。
 
 ## Changed
-本轮只整理已有原始运行和官方比较结果，不改变产品、测试或验收流程。#325 的当前候选完整汇总及稳定性补证已具备；#423 仓库行尾缺陷仍有单文件修复未合入，#421 最终账本尚待更新。
+本轮只整理已有原始运行和官方比较结果，不改变产品、测试或验收流程。#325 的当前候选完整汇总及稳定性补证已具备；#423 仓库行尾缺陷已由 #433 修复合入；#421 最终账本评论待本次状态文档合入后更新。
 
 ## Legacy references
 固定 `legacy-reference`：`3703e40308c8c030763fd6297dea8b210d2a77b1`。本次未修改、规范化或重新运行 legacy 源。
@@ -63,18 +63,28 @@ ordinary profile 9项通过、跨真实JVM重启证据沿用各自明确署名�
 - **恢复既有交付/目录/能源/覆板/双模型及提供方合同**：沿用已合入#370/#374的七检查点恢复与独立审查；[恢复报告](https://github.com/gt6-modern/gt6-modern/blob/805cf6ea5fc151641da3469c62f6193b2c43868c/docs/reports/B00-FOUNDATION-RESTORATION-2026-10-03.md)的候选状态文字是历史，不作为当前状态。#424继续补齐目录材料/能量参数，#404已解决；当前完整build/native与上述差异映射保留其验收适用性。未发现新的B00产品合同缺口。
 - **生成器与产物一致**：上述两轮零变化和不变输入/产物映射满足。
 - **可靠测试基线/已知红逐ID追踪/可执行候选门**：#325本轮补证满足；专用ordinary/restart和B12外部失败有独立归属，不要求硬塞默认flat lane。
-- **仓库契约**：#396已交付；#423仍有Gt6Loot.java单文件LF修复待审合，属于当前唯一已确认B00修复余项。
-- **独立审查、合入与状态发布**：本最终报告仍为待审候选；#421及CLAIMS需据上述结果收尾。无需等待#389提案实现、纯维护重构或其他领域整包完成，亦不因此提前解锁B11/B13。
+- **仓库契约**：#396已交付；#423的Gt6Loot.java单文件LF修复已由#433审查合入，具体合并与CI证据见文末。
+- **独立审查、合入与状态发布**：本最终报告已由#434审查合入；本次更新CLAIMS完成行，#421最终归属评论在该状态提交合入后收尾。无需等待#389提案实现、纯维护重构或其他领域整包完成，亦不因此提前解锁B11/B13。
 
 ## Documentation updated
-仅准备本报告候选和#325评论草稿；未更改LEGACY_MAPPING、DECISIONS、PARITY_MATRIX或CLAIMS。
+初版仅发布本报告；本次同步既有CLAIMS的B00完成行，不改其他包。LEGACY_MAPPING、DECISIONS、PARITY_MATRIX及原始运行证据均不变。
 
 ## Risks / TODO
-- #325：当前完整运行/有效输入稳定性缺口已补齐；审查并发布可访问证据后可据其合同结案。不能宣称永无flaky。
-- #423：原Gt6Client已由#429修复；main805全仓55,485个明确LF blob只读检查仍发现Gt6Loot.java的47个CRLF。单文件纯换行修复待协调PR #432合入后推进，当前未修。固定legacy原始blob不归一化。
+- #325：当前完整运行/有效输入稳定性缺口已补齐，已按[结案证据](https://github.com/gt6-modern/gt6-modern/issues/325#issuecomment-6228113211)关闭。不能宣称永无flaky。
+- #423：原Gt6Client已由#429修复；main805全仓55,485个明确LF blob只读检查仍发现Gt6Loot.java的47个CRLF。这是修复前快照；该唯一余项现已随#433合入并关闭，见[补证](https://github.com/gt6-modern/gt6-modern/issues/423#issuecomment-6228112664)。固定legacy原始blob不归一化。
 - #389保持OPEN提案，不自行标implemented或not_planned。
 - #421需更新最终归属/证据账本，明确#396/#404已解决、维护提案不自动纳入DoD、跨包问题保留领域责任；聚合账本尚未向B11移交。
-- 本报告是当前证据收口候选，不是B00整包完成证明，不解锁B11/B13。
+- B00本包DoD已闭合，本次仅更新B00状态；其他包并未因此完成，B11/B13不解锁。
 
 ## Next task
-等待本报告审查发布和#423单路径修复的协调登记/审查合入；随后完成#421/CLAIMS最终账本。test/build/datagen映射已完成，不新增验证流程。
+本状态文档经独立审查合入后，发布#421最终归属账本评论并收口其承接问题。test/build/datagen映射已完成，不新增验证流程或自动开始下一包。
+
+
+## 2026-10-17 已合入交付与最终主线适用性
+
+- #432协调登记已合入 `39ed14769e187879c93b121e8034d63e36806be7`。
+- [#433](https://github.com/gt6-modern/gt6-modern/pull/433)最新审查head `776f3cfbaa3cb4f9083a3d0679d467a6ee3c0f6e`，合并为 `f89bcf46e06aa3e1300b9411a45926d50d49975a`。Gt6Loot.java仅47处CRLF→LF，blob `d207ae08059e222ba81082ea1a29027d3387fc97` → `b170362584c4816d48beb333390a2bb16c6daf9e`，2051→2004字节；无B09逻辑改动。autocrlf=false/true/input的独立实际checkout字节一致且diff干净。
+- #433的[官方CI run38977826378](https://github.com/gt6-modern/gt6-modern/actions/runs/38977826378)在上述精确head成功。原始JUnit XML artifact `12080088858`，ZIP SHA-256 `adbc8f372486c793f23fa8c265800089d8f2dc3b6abfc999c8184d924b24a774`：1017 suites、4936 tests（core2153、neoforge2428、migration352、localization3），failure/error/skip均0。这是修复分支的实际执行，不是把809历史结果重新署名。
+- [#434](https://github.com/gt6-modern/gt6-modern/pull/434)的报告head `21ecbf9e6aaa6d7a2a9e1bbf7df3e7d4a995116e`已审查，合并为当前基线 `3bb4bb706fc386e58a0a7a0d12c6a465a6d0076c`。
+- 精确compare 805→3bb仅三个路径：CLAIMS、本文及Gt6Loot.java。唯一Java变化是上述纯换行；生成器、生成产物、注册/profile、测试夹具、依赖和构建逻辑均不变。因此前述native等价双轮及datagen适用性保留；修复head CI提供最新完整build/JUnit实跑，报告合并只追加文档。当前状态候选也仅修改CLAIMS与本文，不更改任何执行输入。
+- 恢复七检查点、目录/词汇/提供方/配方转换、生成合同、可靠测试基线与仓库checkout合同已具备适用当前组合的独立审查和执行证据，B00本包完成。#421仅待本状态提交合入后的归属评论；#387/#389及纯维护建议保持开放/原领域，不是遗漏的B00必做实现。聚合账本继续由B00暂管，释放的是实现入口，未向B11交接。B11须B00–B10全部完成，B13须其完整前置满足，均不在本次解锁。
