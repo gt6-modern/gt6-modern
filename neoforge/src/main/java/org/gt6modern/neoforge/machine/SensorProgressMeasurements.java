@@ -10,13 +10,14 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import org.gt6modern.core.machine.sensor.SensorMeasurementKind;
 import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.transport.TransportKind;
+import org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity;
 import org.gt6modern.neoforge.transport.CatalogRedstoneRuntime;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /**
  * Progressmeter supports mass storage count/capacity, redstone progressValue/16000,
  * electric wire/cable packetsThisTick/packetBandwidth, item-pipe projected
- * current-window progress, fluid-pipe raw persisted epoch progress, and the
+ * current-window progress (including the independent Brass lane), fluid-pipe raw persisted epoch progress, and the
  * battery-box/crystal-charger host's internal machine buffer
  * energyStored/bufferMax (raw long, overshoot unchanged; not installed-item charge).
  * Reads the latest provider epoch without advancing. The item-pipe branch is
@@ -107,6 +108,11 @@ final class SensorProgressMeasurements {
         }
         if (blockEntity instanceof BatteryBoxBlockEntity box) {
             return new SensorReading(box.energyStored(), box.bufferMax());
+        }
+        if (blockEntity instanceof BrassItemPipeBlockEntity brass) {
+            return brass.getLevel() instanceof ServerLevel targetLevel
+                ? brass.progressSensorReading(targetLevel.getGameTime())
+                : SensorReading.ZERO;
         }
         if (blockEntity instanceof CatalogTransportBlockEntity transport) {
             CatalogRedstoneRuntime redstoneRuntime = transport.redstoneRuntime();

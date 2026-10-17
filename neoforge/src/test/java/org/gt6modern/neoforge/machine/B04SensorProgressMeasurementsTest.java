@@ -53,6 +53,19 @@ import org.junit.jupiter.api.Test;
  */
 class B04SensorProgressMeasurementsTest {
 
+    @Test
+    void brassProviderKeepsAbsentLevelAndRemovedSourceClosed() {
+        var brass = new org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity(
+            BlockPos.ZERO, Gt6Blocks.BRASS_ITEM_PIPE.get().defaultBlockState());
+        assertEquals(new SensorReading(0, 64), brass.progressSensorReading(42));
+        assertNull(brass.getLevel());
+        assertEquals(SensorReading.ZERO,
+            SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brass));
+        brass.setRemoved();
+        assertEquals(SensorReading.ZERO,
+            SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brass));
+    }
+
     private static final RegistryAccess REGISTRIES =
             RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 

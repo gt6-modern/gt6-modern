@@ -38,6 +38,41 @@ class BrassItemPipeBlockEntityTest {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 
     @Test
+    void progressReadsTransferCountWindowWithoutMutatingSavedState() {
+        BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        pipe.itemHandler(null).insertItem(0, new ItemStack(Items.COPPER_INGOT, 32), false);
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(0, 64),
+            pipe.progressSensorReading(40));
+        pipe.incrementTransferCounter(40);
+        CompoundTag before = pipe.savePipeData(REGISTRIES);
+        for (long time : new long[] {40, 59, 40}) {
+            assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(64, 64),
+                pipe.progressSensorReading(time));
+        }
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(0, 64),
+            pipe.progressSensorReading(60));
+        assertEquals(before, pipe.savePipeData(REGISTRIES),
+            "reading an expired window must not reset the real budget");
+        assertEquals(32, pipe.itemHandler(null).getStackInSlot(0).getCount());
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(64, 64),
+            pipe.progressSensorReading(40), "a projected read must not mutate the saved epoch");
+    }
+
+    @Test
+    void progressRestoresExistingCounterWithoutChangingPersistenceSchema() {
+        BrassItemPipeBlockEntity original = pipe(BlockPos.ZERO);
+        original.incrementTransferCounter(40);
+        CompoundTag saved = original.savePipeData(REGISTRIES);
+        BrassItemPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        restored.loadPipeData(saved, REGISTRIES);
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(64, 64),
+            restored.progressSensorReading(59));
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(0, 64),
+            restored.progressSensorReading(60));
+        assertEquals(saved, restored.savePipeData(REGISTRIES));
+    }
+
+    @Test
     void exposesPneumaticItemFamilyAndRejectsFluidPipeFamily() {
         BrassItemPipeBlockEntity first = pipe(BlockPos.ZERO);
         BrassItemPipeBlockEntity second = pipe(BlockPos.ZERO.east());

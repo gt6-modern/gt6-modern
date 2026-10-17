@@ -61,6 +61,69 @@ public final class B04ForwardedProgressSensorGameTests {
     public static final BlockPos SOURCE = RELAY.north();
     public static final BlockPos SENSOR = RELAY.south();
 
+    @GameTest(template = TEMPLATE, batch = BATCH, timeoutTicks = 100)
+    public static void brassProgressRealTransferAndWindowExpiry(GameTestHelper helper) {
+        BlockPos chestPos = SOURCE.north();
+        helper.setBlock(SOURCE,
+            org.gt6modern.neoforge.registration.Gt6Blocks.BRASS_ITEM_PIPE.get().defaultBlockState());
+        helper.setBlock(chestPos, Blocks.CHEST.defaultBlockState());
+        placeRelay(helper, 30255, Direction.NORTH, Direction.EAST);
+        var brass = (org.gt6modern.neoforge.transport.BrassItemPipeBlockEntity)
+            helper.getBlockEntity(SOURCE);
+        var chest = (net.minecraft.world.level.block.entity.ChestBlockEntity)
+            helper.getBlockEntity(chestPos);
+        long[] transferWindow = {Long.MIN_VALUE};
+
+        // Poll only this test's real world. Never register a global Post probe or change time/counters.
+        helper.startSequence()
+            .thenWaitUntil(() -> require(Math.floorMod(helper.getLevel().getGameTime(), 20) == 1,
+                "waiting for the start of a natural transfer window"))
+            .thenExecute(() -> {
+                require(chest.isEmpty(), "destination must start empty");
+                require(brass.itemHandler(Direction.UP).insertItem(0,
+                    new ItemStack(net.minecraft.world.item.Items.COPPER_INGOT, 32), false).isEmpty(),
+                    "Brass must accept the real source stack");
+            })
+            .thenWaitUntil(() -> require(chest.getItem(0).getCount() == 32,
+                "waiting for the production Brass ticker to transfer the stack"))
+            .thenExecute(() -> {
+                require(chest.getItem(0).is(net.minecraft.world.item.Items.COPPER_INGOT),
+                    "transport changed item identity");
+                require(brass.itemHandler(null).getStackInSlot(0).isEmpty(),
+                    "successful transfer must empty the source");
+                transferWindow[0] = Math.floorDiv(helper.getLevel().getGameTime(), 20);
+                var registries = helper.getLevel().registryAccess();
+                CompoundTag pipeBefore = brass.saveWithFullMetadata(registries);
+                CompoundTag chestBefore = chest.saveWithFullMetadata(registries);
+                for (int repeat = 0; repeat < 3; repeat++) {
+                    require(measure(helper, SOURCE.east(), Direction.WEST).equals(new SensorReading(64, 64)),
+                        "direct real-server reading must count one transfer, not 32 items");
+                    require(measure(helper, SENSOR, Direction.NORTH).equals(new SensorReading(64, 64)),
+                        "Universal relay must expose the same real transfer window");
+                }
+                require(pipeBefore.equals(brass.saveWithFullMetadata(registries)), "reads changed pipe NBT");
+                require(chestBefore.equals(chest.saveWithFullMetadata(registries)), "reads changed chest NBT");
+            })
+            .thenWaitUntil(() -> require(Math.floorDiv(helper.getLevel().getGameTime(), 20) > transferWindow[0],
+                "waiting for natural window expiry"))
+            .thenExecute(() -> {
+                require(measure(helper, SOURCE.east(), Direction.WEST).equals(new SensorReading(0, 64)),
+                    "direct reading must expire in the next natural window");
+                require(measure(helper, SENSOR, Direction.NORTH).equals(new SensorReading(0, 64)),
+                    "Universal reading must expire in the next natural window");
+                require(brass.itemHandler(null).getStackInSlot(0).isEmpty(), "source refilled unexpectedly");
+                int total = 0;
+                for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+                    ItemStack stack = chest.getItem(slot);
+                    require(stack.isEmpty() || stack.is(net.minecraft.world.item.Items.COPPER_INGOT),
+                        "unexpected destination item");
+                    total += stack.getCount();
+                }
+                require(total == 32, "natural window expiry must preserve all 32 items exactly once");
+            })
+            .thenSucceed();
+    }
+
     private B04ForwardedProgressSensorGameTests() {
     }
 
