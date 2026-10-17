@@ -3453,3 +3453,11 @@ plain, ambient lighting, existing source-coordinate single-chest geometry and
 cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
 The colored bytes match wood reinforcement; the distinct loot plain atlas is
 retained. The material Chest/Locker family remains exactly 180 entries.
+
+### S9 material_family blocksolid for the tool crossings (2026-10-17)
+
+The 39 tool crossing rows (MultiTileEntityCrossing) draw their shell from the material's own solid block texture: legacy calls `BlockTextureDefault.get(mMaterial, OP.blockSolid, mRGBa, glowing)`, which resolves to `materialicons/<SET>/blockSolid.png` plus `blockSolid_OVERLAY.png`, tinted by the material colour rather than by a per-row icon.
+
+No new asset is imported for this batch: `textures/block/material_family/<set>/blocksolid.png` and `blocksolid_overlay.png` are already packaged for all 41 sets (previously imported for the material storage family), and the crossing rows reuse them. The row's texture set is resolved at datagen time through `CompleteMaterialAppearance`, the same authority the material storage family uses, so the material-to-set mapping has one source.
+
+Row 1868 (`ANY.Quartz`) carries no material id in the catalog and falls back to the neutral `none` set.

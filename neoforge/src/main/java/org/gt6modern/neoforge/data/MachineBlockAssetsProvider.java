@@ -1158,6 +1158,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
+        // Tool crossings: eleven axis-aligned boxes tinted by the material's own colour. The
+        // texture comes from the material appearance set, so no per-row asset is needed.
+        if (entry.legacyClass().equals("MultiTileEntityCrossing")) {
+            // ANY.Quartz row 1868 carries no materialId, so fall back to the neutral set.
+            String crossingSet = entry.materialId() == null || entry.materialId().equals("-")
+                ? "none"
+                : CompleteMaterialAppearance.display(
+                    org.gt6modern.core.material.MaterialId.parse(entry.materialId())).textureSet()
+                    .toLowerCase(java.util.Locale.ROOT);
+            return new S9Model(s9CrossingJson(crossingSet), false);
+        }
         // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
         S7Texture overlay = S9_PLACEABLE_CUBEOVERLAY.get(tail);
         if (overlay != null) return new S9Model(s7CubeOverlayJson(overlay), false);
@@ -1553,6 +1564,58 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * Legacy crossing look (MultiTileEntityCrossing, the 39 tool crossing rows). The block is a
+     * flat cross-shaped table: eleven axis-aligned boxes that together form a low cross with a
+     * raised centre, drawn with the material's own solid block texture tinted by its colour.
+     *
+     * <p>Boxes transcribed from the pinned setBlockBounds2 (PX_P[n] = n, PX_N[n] = 16 - n), the
+     * default case being the centre plate:
+     * 0 the centre plate, 1-2 the two long arms, 3-10 the eight short arm segments.
+     */
+    private static JsonObject s9CrossingJson(String set) {
+        String base = "gt6modern:block/material_family/" + set + "/blocksolid";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base);
+        textures.addProperty("base", base);
+        textures.addProperty("overlay", base + "_overlay");
+        root.add("textures", textures);
+
+        int[][] boxes = {
+            {6, 1, 0, 10, 2, 16},     // 0 centre plate (default case)
+            {0, 1, 6, 6, 2, 10},      // 1 long arm, negative X
+            {10, 1, 6, 16, 2, 10},    // 2 long arm, positive X
+            {5, 2, 0, 6, 6, 5},       // 3
+            {5, 2, 11, 6, 6, 16},     // 4
+            {0, 2, 5, 6, 6, 6},       // 5
+            {10, 2, 5, 16, 6, 6},     // 6
+            {10, 2, 0, 11, 6, 5},     // 7
+            {10, 2, 11, 11, 6, 16},   // 8
+            {0, 2, 10, 6, 6, 11},     // 9
+            {10, 2, 10, 16, 6, 11},   // 10
+        };
+        JsonArray elements = new JsonArray();
+        for (boolean overlay : new boolean[]{false, true}) {
+            for (int[] b : boxes) {
+                JsonObject element = new JsonObject();
+                element.add("from", vec(b[0], b[1], b[2]));
+                element.add("to", vec(b[3], b[4], b[5]));
+                JsonObject faces = new JsonObject();
+                for (String dir : List.of("north", "south", "west", "east", "up", "down")) {
+                    JsonObject face = new JsonObject();
+                    face.addProperty("texture", overlay ? "#overlay" : "#base");
+                    if (!overlay) face.addProperty("tintindex", 0);
+                    faces.add(dir, face);
+                }
+                element.add("faces", faces);
+                elements.add(element);
+            }
+        }
+        root.add("elements", elements);
+        return root;
+    }
     /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */
     private static JsonObject s9CubeBottomTopJson(String dir) {
         String base = "gt6modern:block/machine/" + dir + "/";
