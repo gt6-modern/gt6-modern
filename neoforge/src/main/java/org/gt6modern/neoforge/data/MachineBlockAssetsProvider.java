@@ -877,6 +877,14 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // H03 S9 batch 5: dynamite (MultiTileEntityDynamite, machines/tools/dynamite) -
         // lit state swaps the whole base to colored_active (facing + machine_state channel).
         Map.entry("dynamite", new S4Family("tools/dynamite", "colored_active", "overlay_active", true))
+        ,
+        // MultiTileEntityAutoToolHammer / MultiTileEntityAutoToolIgniter. The hammer carries the
+        // full front/back/side set; the igniter names only front and side, so hasBack stays false
+        // and its back faces reuse the side texture.
+        Map.entry("autotool_hammer",
+            new S4Family("autotools/hammer", "colored", "overlay", true)),
+        Map.entry("autotool_igniter",
+            new S4Family("autotools/igniter", "colored", "overlay", false))
     );
 
     /**
@@ -2125,6 +2133,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(11161, "cryo_flux"), Map.entry(11162, "cryo_flux"), Map.entry(11163, "cryo_flux"),
         Map.entry(11164, "cryo_flux"), Map.entry(11165, "cryo_flux"),
         Map.entry(32104, "dynamite"), Map.entry(32712, "dynamite"), Map.entry(32713, "dynamite")
+        ,
+        // Auto tools: hammers 15001-15004 and igniters 15010-15015 (machines/autotools).
+        Map.entry(15001, "autotool_hammer"), Map.entry(15002, "autotool_hammer"),
+        Map.entry(15003, "autotool_hammer"), Map.entry(15004, "autotool_hammer"),
+        Map.entry(15010, "autotool_igniter"), Map.entry(15011, "autotool_igniter"),
+        Map.entry(15012, "autotool_igniter"), Map.entry(15013, "autotool_igniter"),
+        Map.entry(15014, "autotool_igniter"), Map.entry(15015, "autotool_igniter")
     );
 
     /** Legacy catalog id tail of a machine id path, or null when not numeric. */

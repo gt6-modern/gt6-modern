@@ -389,4 +389,68 @@ class MachineBlockAssetsProviderTest {
             }
         }
     }
+
+    /**
+     * The AutoTool hammer (15001-15004) and igniter (15010-15015) declare the S4 icon set in
+     * machines/autotools. The hammer names front/back/side; the igniter only front/side, so its
+     * family must report hasBack=false and its back faces reuse side.
+     */
+    @Test
+    void autoToolIdsResolveToTheirOwnCustomIconFamilies() {
+        var expected = new java.util.LinkedHashMap<Integer, String>();
+        expected.put(15001, "autotools/hammer");
+        expected.put(15002, "autotools/hammer");
+        expected.put(15003, "autotools/hammer");
+        expected.put(15004, "autotools/hammer");
+        expected.put(15010, "autotools/igniter");
+        expected.put(15011, "autotools/igniter");
+        expected.put(15012, "autotools/igniter");
+        expected.put(15013, "autotools/igniter");
+        expected.put(15014, "autotools/igniter");
+        expected.put(15015, "autotools/igniter");
+
+        for (var entry : expected.entrySet()) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/autotool/" + entry.getKey());
+            MachineBlockAssetsProvider.S4Family family = MachineBlockAssetsProvider.s4Family(id);
+            assertTrue(family != null, "no S4 family for " + entry.getKey());
+            assertEquals(entry.getValue(), family.dir(), "family dir for " + entry.getKey());
+            assertEquals("colored", family.baseActive(), "base layer for " + entry.getKey());
+            assertEquals("overlay", family.overlayActive(), "overlay layer for " + entry.getKey());
+        }
+        // Only the hammer names a back face; the igniter reuses side for it.
+        assertEquals(true, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/autotool/15001")).hasBack());
+        assertEquals(false, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/autotool/15010")).hasBack());
+        // A neighbouring non-autotool id must not claim the families.
+        assertEquals(null, MachineBlockAssetsProvider.s4Family(
+            ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/basic_processing/20001")));
+
+        // Every referenced texture must be packaged.
+        for (String dir : new String[] {"autotools/hammer", "autotools/igniter"}) {
+            for (String layer : new String[] {"colored", "overlay"}) {
+                for (String face : new String[] {"front", "back", "side"}) {
+                    String path = "/assets/gt6modern/textures/block/machine/" + dir + "/"
+                        + layer + "/" + face + ".png";
+                    if (!dir.endsWith("igniter") || !face.equals("back")) {
+                        try (java.io.InputStream stream =
+                                 MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                            assertTrue(stream != null, "missing imported texture: " + path);
+                        } catch (java.io.IOException exception) {
+                            throw new AssertionError(path, exception);
+                        }
+                    } else {
+                        // The igniter deliberately has no back art; its family reuses side.
+                        try (java.io.InputStream stream =
+                                 MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                            assertEquals(null, stream, "igniter must not ship a back file: " + path);
+                        } catch (java.io.IOException exception) {
+                            throw new AssertionError(path, exception);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
