@@ -1573,6 +1573,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * default case being the centre plate:
      * 0 the centre plate, 1-2 the two long arms, 3-10 the eight short arm segments.
      */
+    private static JsonArray vec(int x, int y, int z) {
+        JsonArray array = new JsonArray();
+        array.add(x); array.add(y); array.add(z);
+        return array;
+    }
     private static JsonObject s9CrossingJson(String set) {
         String base = "gt6modern:block/material_family/" + set + "/blocksolid";
         JsonObject root = new JsonObject();
