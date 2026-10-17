@@ -1161,12 +1161,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // Tool crossings: eleven axis-aligned boxes tinted by the material's own colour. The
         // texture comes from the material appearance set, so no per-row asset is needed.
         if (entry.legacyClass().equals("MultiTileEntityCrossing")) {
-            // ANY.Quartz row 1868 carries no materialId, so fall back to the neutral set.
-            String crossingSet = entry.materialId() == null || entry.materialId().equals("-")
-                ? "none"
-                : CompleteMaterialAppearance.display(
-                    org.gt6modern.core.material.MaterialId.parse(entry.materialId())).textureSet()
+            // ANY.Quartz row 1868 carries no usable material id (the catalog stores "-", and the
+            // parsed entry can carry a blank), so fall back to the neutral set instead of asking
+            // the material catalog about a value that is not a namespaced id.
+            String rawMaterial = entry.materialId();
+            String crossingSet = "none";
+            if (rawMaterial != null && rawMaterial.indexOf(':') > 0) {
+                crossingSet = CompleteMaterialAppearance.display(
+                    org.gt6modern.core.material.MaterialId.parse(rawMaterial)).textureSet()
                     .toLowerCase(java.util.Locale.ROOT);
+            }
             return new S9Model(s9CrossingJson(crossingSet), false);
         }
         // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
