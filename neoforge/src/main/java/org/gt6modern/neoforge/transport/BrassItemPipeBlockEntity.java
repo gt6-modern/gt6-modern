@@ -23,6 +23,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.gt6modern.core.machine.sensor.SensorReading;
+import org.gt6modern.core.transport.BrassItemPipeProgress;
 import org.gt6modern.core.transport.ItemPipeRouting;
 import org.gt6modern.core.transport.StarterTransportTypes;
 import org.gt6modern.core.transport.TransportNodeId;
@@ -149,8 +150,9 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
      * An expired window reads zero without resetting the persisted counter or dirtying the host.
      */
     public SensorReading progressSensorReading(long gameTime) {
-        long transfers = counterWindow == Math.floorDiv(gameTime, 20) ? transfersThisWindow : 0L;
-        return new SensorReading(transfers * 64L, TRANSFER_CAPACITY_PER_SECOND * 64L);
+        if (hasUnreadableRetrieverSnapshot()) return SensorReading.ZERO;
+        return BrassItemPipeProgress.reading(
+            counterWindow, transfersThisWindow, TRANSFER_CAPACITY_PER_SECOND, gameTime);
     }
 
     public int lastTransferredItems() {

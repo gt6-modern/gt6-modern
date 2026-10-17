@@ -1238,3 +1238,17 @@ updates retain their established contracts. No additional identity is enabled.
 - REWRITE_PLATFORM: loaded/current-host reads, existing zero-inclusive cover wrappers, vanilla two-call-site sided comparator adapter, actual-cycle termination and changed-output notifications. Existing schema1 facings, eight item/fluid profiles and sensor forwarding remain unchanged.
 - TRANSLATE_MODEL: source9-slot recipes1960/1975 use real SS26162 fluid and Pt25202 item medium pipes, SS quadruple casing/spring/gear/rotor, and registered30303 T3. Upstream circuit manufacture remains DEFERRED_RECIPE.
 - INTENTIONAL_CHANGE: directionless external30755 analog returns0; vanilla and GT directional consumers retain exact side semantics. Actual reentrant cycles fail closed. See the dated universal relay decision and stage report. No claim that all universal USB/control channels or the whole B04 package are complete.
+
+
+### B04 BasicProcessing phase-aware progress contract — 2026-10-17 (pending implementation)
+
+This pending implementation contract supersedes only the earlier paused all-active-phases tick-count proposal. It is not implementation evidence and does not complete B04/B07.
+
+| Pinned legacy symbol | Classification | Intended modern boundary |
+| --- | --- | --- |
+| MultiTileEntityBasicMachine:761–773,807–850,1018–1019 | TRANSLATE_MODEL / INTENTIONAL_CHANGE, pending | Pure BasicProcessingSnapshot projection uses p/d while processing and modern final work/work while output-blocked; D130 supplement records rounding/energy and zero-rate units. No recipe relookup or fabricated legacy work. |
+| MultiTileEntityBasicMachine:807,850,1018–1019 | REWRITE_PLATFORM, pending | MachineBlockEntity captures real COMPLETED returns from ordinary and formed-controller production ticks; a nonpersistent same-world gameTime marker exposes 1/1 for that world tick only, then current state applies. |
+| MultiTileEntityMultiBlockPart:199–213,480–490 | REWRITE_PLATFORM, pending | Existing binding/formed/structure/reverse-membership facts authorize a loaded-only part-to-real-controller read. No mode-bit restriction, new general route or read-time rebinding. Normal processing-controller recheck restores a recreated loaded part's missing binding. |
+| MultiTileEntityProgressmeter:43–58 and MultiTileEntitySensorTE Post pipeline | KEEP_LOGIC / INTENTIONAL_CHANGE, pending | Existing direct/universal forwarding and valid-reading pipeline remain. Unrepresentable modern raw blocked work is explicit no-sample, with no ring insertion or stale output; the last valid display is retained. This is distinct from the existing present ZERO for missing/unsupported sources. |
+
+The mapped existing real processing controller is Coke Oven 17000. Other B07 controllers without an implemented provider, the drill's separate progress, and full structural-package completion remain outstanding; this stage cannot infer support from catalog membership.
