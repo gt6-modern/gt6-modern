@@ -158,8 +158,8 @@ public final class B04ForwardedProgressSensorGameTests {
     }
 
     private static SensorReading measure(GameTestHelper helper, BlockPos sensor, Direction input) {
-        return SensorProgressMeasurements.measure(
-                KIND, helper.getLevel(), helper.absolutePos(sensor), input);
+        return presentProgressReading(SensorProgressMeasurements.measure(
+                KIND, helper.getLevel(), helper.absolutePos(sensor), input));
     }
 
     private static MachineBlockEntity machine(GameTestHelper helper, BlockPos pos) {
@@ -540,7 +540,7 @@ public final class B04ForwardedProgressSensorGameTests {
 
     private static void assertPreparedReads(GameTestHelper helper, Prepared p, boolean allow, int id) {
         require(p.expected().value() > 0, "id=" + id + " kind=" + p.kind() + " expected value must be > 0 but was " + p.expected().value());
-        require(SensorProgressMeasurements.measureSource(KIND, p.source()).equals(p.expected()),
+        require(presentProgressReading(SensorProgressMeasurements.measureSource(KIND, p.source())).equals(p.expected()),
                 "provider calibration id=" + id + " kind=" + p.kind());
         var registries = helper.getLevel().registryAccess();
         BlockEntity src = p.source();
@@ -883,7 +883,7 @@ public final class B04ForwardedProgressSensorGameTests {
 
             BlockEntity sourceBe = sourceEntity();
             SensorReading direct = progress(sourceBe);
-            SensorReading adapted = SensorProgressMeasurements.measure(measurement, level, sensorPos, Direction.NORTH);
+            SensorReading adapted = presentProgressReading(SensorProgressMeasurements.measure(measurement, level, sensorPos, Direction.NORTH));
             require(direct.equals(expected), "source raw expected " + expected + " got " + direct);
             require(adapted.equals(expected), "source adapter expected " + expected + " got " + adapted);
 
@@ -891,9 +891,9 @@ public final class B04ForwardedProgressSensorGameTests {
             CompoundTag snapshot = sourceBe.saveWithFullMetadata(registries);
             IFluidHandler handler = sourceAt(level, sourcePos);
             require(handler != null, "source adapter missing");
-            SensorReading firstRepeat = SensorProgressMeasurements.measure(measurement, level, sensorPos, Direction.NORTH);
+            SensorReading firstRepeat = presentProgressReading(SensorProgressMeasurements.measure(measurement, level, sensorPos, Direction.NORTH));
             FluidStack fluidFirst = handler.getFluidInTank(0).copy();
-            SensorReading secondRepeat = SensorProgressMeasurements.measure(measurement, level, sensorPos, Direction.NORTH);
+            SensorReading secondRepeat = presentProgressReading(SensorProgressMeasurements.measure(measurement, level, sensorPos, Direction.NORTH));
             FluidStack fluidSecond = handler.getFluidInTank(0).copy();
             require(firstRepeat.equals(secondRepeat), "repeat read drift");
             require(FluidStack.isSameFluidSameComponents(fluidFirst, fluidSecond)
@@ -990,7 +990,7 @@ public final class B04ForwardedProgressSensorGameTests {
             SensorReading reading = catalog.progressSensorReading();
             return requireNonNull(reading, "catalog progressSensorReading");
         }
-        return requireNonNull(SensorProgressMeasurements.measureSource(KIND, be), "measureSource");
+        return requireNonNull(presentProgressReading(SensorProgressMeasurements.measureSource(KIND, be)), "measureSource");
     }
     private static SensorReading requireNonNull(SensorReading reading, String what) {
         if (reading == null) {
@@ -1134,7 +1134,7 @@ public final class B04ForwardedProgressSensorGameTests {
             CompoundTag spawnerBefore = spawner.saveWithFullMetadata(level.registryAccess());
 
             for (int i = 0; i < 3; i++) {
-                SensorReading reading = SensorProgressMeasurements.measure(KIND, level, sensorPos, Direction.NORTH);
+                SensorReading reading = presentProgressReading(SensorProgressMeasurements.measure(KIND, level, sensorPos, Direction.NORTH));
                 require(reading.equals(expected), "reading mismatch expected " + expected + " got " + reading);
             }
 
@@ -1159,4 +1159,13 @@ public final class B04ForwardedProgressSensorGameTests {
         }
     }
 
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
+    }
 }

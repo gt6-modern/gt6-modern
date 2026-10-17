@@ -375,7 +375,7 @@ class B04ProgressSensorRuntimeTest {
         if (count > 0) {
             wire.accountAccepted(new org.gt6modern.core.energy.EnergyPacket(org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY, wire.maximumPacketSize(), count), count, false);
         }
-        return SensorProgressMeasurements.measureSource(org.gt6modern.core.machine.sensor.SensorMeasurementKind.PROGRESSMETER, host);
+        return presentProgressReading(SensorProgressMeasurements.measureSource(org.gt6modern.core.machine.sensor.SensorMeasurementKind.PROGRESSMETER, host));
     }
 
     @Test
@@ -490,4 +490,11 @@ class B04ProgressSensorRuntimeTest {
         assertTrue(restored.lastReading().isEmpty());
     }
 
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        org.junit.jupiter.api.Assertions.assertTrue(reading.isPresent(),
+            "existing progress source must remain representable");
+        return reading.orElseThrow();
+    }
 }

@@ -138,8 +138,10 @@ final class SensorRuntime {
      * measurement and for unsupported sources. Empty is deliberately distinct
      * from a measured {@code (0, 0)}: a supported kind reading a genuinely
      * absent relevant container produces a real {@code (0, 0)} reading, while an
-     * unsupported source never samples anything at all. For the TPS meter the
-     * reading stays empty until the first permitted 20-tick sample.
+     * unsupported source never samples anything at all. An unrepresentable
+     * processing-task measurement also clears availability without inserting a
+     * sample. For the TPS meter the reading stays empty until the first
+     * permitted 20-tick sample.
      */
     Optional<SensorReading> lastReading() {
         return Optional.ofNullable(lastReading);
@@ -285,12 +287,21 @@ final class SensorRuntime {
     /**
      * Server-post commit for the B04 progress meter. Called once per server
      * tick from the shared post phase. The actual source read is delegated to
-     * {@code SensorProgressMeasurements.measure}.
+     * {@code SensorProgressMeasurements.measure}. An unrepresentable blocked
+     * task clears availability and output without sampling or resetting the
+     * retained display, averaging ring or configuration.
      */
     boolean commitProgressPost(Level level, BlockPos pos, Direction connectionSide) {
         if (!isProgressMeter()) return false;
-        SensorReading reading = SensorProgressMeasurements.measure(kind, level, pos, connectionSide);
-        lastReading = reading;
+        Optional<SensorReading> measurement =
+            SensorProgressMeasurements.measure(kind, level, pos, connectionSide);
+        lastReading = measurement.orElse(null);
+        if (measurement.isEmpty()) {
+            int previousOutput = state.redstone();
+            state.clearRedstoneOutput();
+            return previousOutput != state.redstone();
+        }
+        SensorReading reading = measurement.orElseThrow();
         return state.tick(reading.value(), reading.max());
     }
 

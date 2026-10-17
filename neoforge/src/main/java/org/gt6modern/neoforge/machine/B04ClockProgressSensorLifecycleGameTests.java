@@ -659,7 +659,7 @@ public final class B04ClockProgressSensorLifecycleGameTests {
     }
 
     static SensorReading reading(BlockEntity source) {
-        return SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, source);
+        return presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, source));
     }
 
     static void expectSource(BlockEntity source, long value, long max) {
@@ -760,5 +760,14 @@ public final class B04ClockProgressSensorLifecycleGameTests {
         } catch (ReflectiveOperationException e) {
             throw new AssertionError(e);
         }
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }

@@ -3,6 +3,7 @@ package org.gt6modern.neoforge.machine;
 
 import com.mojang.logging.LogUtils;
 import java.util.Locale;
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -35,6 +36,7 @@ import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.EnergyTypeId;
 import org.gt6modern.core.energy.PacketEnergyBuffer;
 import org.gt6modern.core.energy.PacketEnergySnapshot;
+import org.gt6modern.core.machine.BasicProcessingTickResult;
 import org.gt6modern.core.machine.EnergyMachinePhase;
 import org.gt6modern.core.machine.EnergyMachineSnapshot;
 import org.gt6modern.core.machine.EnergyMachineState;
@@ -42,9 +44,11 @@ import org.gt6modern.core.machine.EnergyTickResult;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.core.machine.MachineFamily;
+import org.gt6modern.core.machine.ProcessingTickEvent;
 import org.gt6modern.core.machine.SolarPanelEnvironment;
 import org.gt6modern.core.machine.SolarPanelSnapshot;
 import org.gt6modern.core.machine.SolarPanelState;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.multiblock.BedrockDrillDeposit;
 import org.gt6modern.core.registry.NamespacedId;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
@@ -81,6 +85,9 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     private final PacketEnergyBuffer buffer;
     private final Gt6EnergyHandler nativeHandler;
     private final BasicProcessingMachineRuntime basicProcessing;
+    /** A real completion belongs only to this live source world and its current tick. */
+    private Long processingCompletedGameTime;
+    private ServerLevel processingCompletedLevel;
     private long observedServerTicks;
     /** NeoForge calls onChunkUnloaded() before setRemoved() on chunk unload; a pure unload must not schedule block updates. */
     private boolean chunkUnloaded;
@@ -634,6 +641,52 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     public BasicProcessingMachineRuntime basicProcessing() {
         return basicProcessing;
+    }
+
+    /** Read-only modern task progress; an invalid source stays a present absent-source ZERO. */
+    Optional<SensorReading> processingProgressReading() {
+        if (!storageAutomationAllowed()) return Optional.of(SensorReading.ZERO);
+        MachineBlockEntity source = this;
+        if (basicProcessing == null) {
+            if (entry.family() != MachineFamily.MULTIBLOCK_PART || !multiblockPart.isBound()) {
+                return Optional.of(SensorReading.ZERO);
+            }
+            var binding = multiblockPart.binding();
+            BlockPos controllerPos = BlockPos.of(binding.controllerPos());
+            ServerLevel serverLevel = (ServerLevel) level;
+            var chunk = serverLevel.getChunkSource().getChunkNow(
+                controllerPos.getX() >> 4, controllerPos.getZ() >> 4);
+            if (chunk == null
+                    || !(chunk.getBlockEntities().get(controllerPos) instanceof MachineBlockEntity controller)
+                    || controller.getLevel() != serverLevel || !controller.storageAutomationAllowed()
+                    || controller.basicProcessing == null || controller.multiblockController == null
+                    || !controller.multiblockController.definition().id().equals(binding.structureId())
+                    || !controller.multiblockController.formedState().formed()
+                    || !controller.multiblockController.isBound(getBlockPos().asLong())) {
+                return Optional.of(SensorReading.ZERO);
+            }
+            source = controller;
+        }
+        if (source.processingCompletedGameTime != null
+                && source.processingCompletedLevel == source.getLevel()
+                && source.processingCompletedLevel.getGameTime() == source.processingCompletedGameTime) {
+            return Optional.of(new SensorReading(1, 1));
+        }
+        return source.basicProcessing.state().progressReading();
+    }
+
+    private void recordProcessingResult(Level sourceLevel, BasicProcessingTickResult result) {
+        if (result.event() == ProcessingTickEvent.COMPLETED && sourceLevel instanceof ServerLevel serverLevel) {
+            processingCompletedGameTime = serverLevel.getGameTime();
+            processingCompletedLevel = serverLevel;
+        } else {
+            clearProcessingCompletion();
+        }
+    }
+
+    private void clearProcessingCompletion() {
+        processingCompletedGameTime = null;
+        processingCompletedLevel = null;
     }
 
     /** B04: true only when this is an ordinary single-block basic-processing machine. */
@@ -1550,11 +1603,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
     void commitSensorProgressPost() {
         if (sensor == null || !sensor.isProgressMeter()) return;
         int previousDisplayed = sensor.state().displayed();
+        boolean previouslyAvailable = sensor.lastReading().isPresent();
         boolean redstoneChanged = sensor.commitProgressPost(getLevel(), getBlockPos(), sensorInputFacing());
         boolean displayedChanged = sensor.state().displayed() != previousDisplayed;
+        boolean availabilityChanged = sensor.lastReading().isPresent() != previouslyAvailable;
         setChanged();
         Level level = getLevel();
-        if (displayedChanged) {
+        if (level != null && (displayedChanged || redstoneChanged || availabilityChanged)) {
             level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(),
                 net.minecraft.world.level.block.Block.UPDATE_CLIENTS);
         }
@@ -1806,6 +1861,10 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      * capability instead of only the controller-side link bookkeeping.
      */
     private void applyMultiblockPartBindings(Level level) {
+        if (basicProcessing != null && level instanceof ServerLevel serverLevel) {
+            applyProcessingPartBindings(serverLevel);
+            return;
+        }
         var diff = multiblockController.lastDiff();
         String structureId = multiblockController.definition().id();
         java.util.Map<Long, Integer> designs = partDesigns();
@@ -1828,6 +1887,43 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             BlockPos pos = BlockPos.of(partPos);
             if (level.getBlockEntity(pos) instanceof MachineBlockEntity part
                 && part.multiblockPart.isBound()) {
+                part.multiblockPart.detach();
+                part.setChanged();
+            }
+        }
+    }
+
+    /** Reassert reconstructed parts only during the controller's normal structure recheck. */
+    private void applyProcessingPartBindings(ServerLevel level) {
+        if (getLevel() != level || !storageAutomationAllowed()) return;
+        String structureId = multiblockController.definition().id();
+        if (multiblockController.formedState().formed()) {
+            for (var design : partDesigns().entrySet()) {
+                long partPos = design.getKey();
+                if (!multiblockController.isBound(partPos)) continue;
+                BlockPos pos = BlockPos.of(partPos);
+                var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+                if (chunk == null
+                        || !(chunk.getBlockEntities().get(pos) instanceof MachineBlockEntity part)
+                        || part.entry.family() != MachineFamily.MULTIBLOCK_PART
+                        || part.getLevel() != level || !part.storageAutomationAllowed()) continue;
+                var binding = org.gt6modern.core.multiblock.MultiblockPartBinding.of(
+                    structureId, getBlockPos().asLong(), design.getValue(), 0);
+                if (!binding.equals(part.multiblockPart.binding())) {
+                    part.multiblockPart.bind(binding);
+                    part.setChanged();
+                }
+            }
+        }
+        for (long partPos : multiblockController.lastDiff().removed()) {
+            BlockPos pos = BlockPos.of(partPos);
+            var chunk = level.getChunkSource().getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
+            if (chunk == null
+                    || !(chunk.getBlockEntities().get(pos) instanceof MachineBlockEntity part)
+                    || part.getLevel() != level || !part.storageAutomationAllowed()) continue;
+            var binding = part.multiblockPart.binding();
+            if (binding.bound() && binding.controllerPos() == getBlockPos().asLong()
+                    && structureId.equals(binding.structureId())) {
                 part.multiblockPart.detach();
                 part.setChanged();
             }
@@ -1919,6 +2015,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
      */
     @Override
     public void onChunkUnloaded() {
+        clearProcessingCompletion();
         this.chunkUnloaded = true;
         if (portalRelayAccess != null) {
             portalRelayAccess.releaseWatch();
@@ -1936,6 +2033,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
 
     @Override
     public void setRemoved() {
+        clearProcessingCompletion();
         boolean unloadOnly = this.chunkUnloaded;
         this.chunkUnloaded = false;
         if (portalRelayAccess != null) {
@@ -2172,11 +2270,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 return;
             }
             if (basicProcessing != null && multiblockController.formedState().formed()) {
-                basicProcessing.tick(
-                org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
-                    .index(level.registryAccess()),
-                level.registryAccess()
-                );
+                recordProcessingResult(level, basicProcessing.tick(
+                    org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
+                        .index(level.registryAccess()),
+                    level.registryAccess()
+                ));
             }
             // P12-E09 S5: formed energy/storage controllers emit their production through
             // the same generic shell path (probe/commit, overflow returned).
@@ -2222,11 +2320,11 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
             return;
         }
         if (basicProcessing != null) {
-            basicProcessing.tick(
+            recordProcessingResult(level, basicProcessing.tick(
                 org.gt6modern.neoforge.recipe.UniversalProcessingRecipeManager.instance()
                     .index(level.registryAccess()),
                 level.registryAccess()
-            );
+            ));
             return;
         }
         if (solar != null) {
@@ -3488,6 +3586,8 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         if (!stageCoversForBasic) {
             readCovers(machine);
         }
+        boolean legacyBasicValidated = basicProcessing != null && schemaVersion == 1
+            && !machine.contains(ENERGY);
         if (machine.contains(ENERGY, Tag.TAG_COMPOUND)) {
             try {
                 PacketEnergySnapshot snapshot = PacketEnergyNbt.read(machine.getCompound(ENERGY));
@@ -3500,6 +3600,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 } else {
                     buffer.restore(snapshot);
                 }
+                legacyBasicValidated = basicProcessing != null && schemaVersion == 1;
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn(
                     "Skipping corrupt machine energy for {}: {}",
@@ -3507,11 +3608,15 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
                 );
             }
         }
+        if (legacyBasicValidated) {
+            clearProcessingCompletion();
+        }
         boolean basicValidated = false;
         if (basicProcessing != null && schemaVersion >= 2
             && machine.contains(BASIC_PROCESSING, Tag.TAG_COMPOUND)) {
             try {
                 basicProcessing.load(machine.getCompound(BASIC_PROCESSING), registries);
+                clearProcessingCompletion();
                 basicValidated = true;
             } catch (IllegalArgumentException exception) {
                 LOGGER.warn(

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.machine;
 
+import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -24,7 +25,9 @@ import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
  * projected onto the actual authoritative server level game time (never an
  * invented time); the fluid and electric branches read the raw epoch value
  * without time normalization. Missing, removed and unsupported block entities
- * return SensorReading.ZERO. Never null.
+ * return a present SensorReading.ZERO. Basic-processing hosts and authorized
+ * parts expose the retained phase projection; only unrepresentable blocked work
+ * yields an empty reading. Never advances a provider or repairs a binding.
  */
 final class SensorProgressMeasurements {
 
@@ -40,27 +43,27 @@ final class SensorProgressMeasurements {
      * block entity is an extender/bridge relay host, the reading is forwarded one
      * hop through the production resolver to the relay's progress target.
      */
-    static SensorReading measure(SensorMeasurementKind kind, Level level, BlockPos sensorPos, Direction inputSide) {
+    static Optional<SensorReading> measure(SensorMeasurementKind kind, Level level, BlockPos sensorPos, Direction inputSide) {
         if (kind == null || !kind.isProgressFamily()) {
             throw new IllegalArgumentException("unsupported progress measurement kind: " + kind);
         }
         if (!(level instanceof ServerLevel serverLevel)) {
-            return SensorReading.ZERO;
+            return Optional.of(SensorReading.ZERO);
         }
         if (sensorPos == null || inputSide == null) {
-            return SensorReading.ZERO;
+            return Optional.of(SensorReading.ZERO);
         }
         BlockPos target = sensorPos.relative(inputSide);
         LevelChunk chunk = serverLevel.getChunkSource().getChunkNow(target.getX() >> 4, target.getZ() >> 4);
         if (chunk == null) {
-            return SensorReading.ZERO;
+            return Optional.of(SensorReading.ZERO);
         }
         BlockEntity blockEntity = chunk.getBlockEntities().get(target);
         if (blockEntity instanceof MachineBlockEntity machine && machine.extender() != null) {
             ExtenderTargetResolver.Target resolved =
                     ExtenderTargetResolver.progressTarget(machine, inputSide.getOpposite());
             return resolved == null
-                    ? SensorReading.ZERO
+                    ? Optional.of(SensorReading.ZERO)
                     : measureSource(kind, resolved.blockEntity());
         }
         return measureSource(kind, blockEntity);
@@ -81,57 +84,59 @@ final class SensorProgressMeasurements {
      * progress epoch, not normalized to the projected item window) and a
      * battery-box/crystal-charger host (its internal machine buffer
      * energyStored / bufferMax, raw long with overshoot unchanged, not the
-     * installed-item charge).</p>
+     * installed-item charge). Basic-processing hosts and authorized multiblock
+     * parts use the host's read-only phase projection, preserving empty when
+     * blocked work is outside the long range.</p>
      */
-    static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
+    static Optional<SensorReading> measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
         if (kind == null || !kind.isProgressFamily()) {
             throw new IllegalArgumentException("unsupported progress measurement kind: " + kind);
         }
         if (blockEntity == null || blockEntity.isRemoved()) {
-            return SensorReading.ZERO;
+            return Optional.of(SensorReading.ZERO);
         }
         if (blockEntity instanceof MachineBlockEntity machine) {
             CatalogMassStorageRuntime massStorage = machine.massStorage();
             if (massStorage != null) {
-                return new SensorReading(massStorage.wholeCount(), massStorage.capacity());
+                return Optional.of(new SensorReading(massStorage.wholeCount(), massStorage.capacity()));
             }
-            return SensorReading.ZERO;
+            return machine.processingProgressReading();
         }
         if (blockEntity instanceof BronzeDrumBlockEntity barrel) {
-            return barrel.progressSensorReading();
+            return Optional.of(barrel.progressSensorReading());
         }
         if (blockEntity instanceof CatalogFluidStorageBlockEntity storage) {
-            return storage.progressSensorReading();
+            return Optional.of(storage.progressSensorReading());
         }
         if (blockEntity instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity spawner) {
-            return new SensorReading(spawner.getSpawner().spawnDelay, Long.MAX_VALUE);
+            return Optional.of(new SensorReading(spawner.getSpawner().spawnDelay, Long.MAX_VALUE));
         }
         if (blockEntity instanceof BatteryBoxBlockEntity box) {
-            return new SensorReading(box.energyStored(), box.bufferMax());
+            return Optional.of(new SensorReading(box.energyStored(), box.bufferMax()));
         }
         if (blockEntity instanceof BrassItemPipeBlockEntity brass) {
-            return brass.getLevel() instanceof ServerLevel targetLevel
+            return Optional.of(brass.getLevel() instanceof ServerLevel targetLevel
                 ? brass.progressSensorReading(targetLevel.getGameTime())
-                : SensorReading.ZERO;
+                : SensorReading.ZERO);
         }
         if (blockEntity instanceof CatalogTransportBlockEntity transport) {
             CatalogRedstoneRuntime redstoneRuntime = transport.redstoneRuntime();
             if (redstoneRuntime != null) {
-                return new SensorReading(redstoneRuntime.progressValue(), REDSTONE_PROGRESS_MAX);
+                return Optional.of(new SensorReading(redstoneRuntime.progressValue(), REDSTONE_PROGRESS_MAX));
             }
             org.gt6modern.neoforge.transport.CatalogEnergyWireRuntime energyRuntime = transport.energyRuntime();
             if (energyRuntime != null) {
                 org.gt6modern.core.transport.energy.ElectricWireState wireState = energyRuntime.state();
-                return new SensorReading(wireState.packetsThisTick(), wireState.packetBandwidth());
+                return Optional.of(new SensorReading(wireState.packetsThisTick(), wireState.packetBandwidth()));
             }
             if (transport.definition().kind() == TransportKind.ITEM_PIPE) {
-                return transport.getLevel() instanceof ServerLevel targetLevel
+                return Optional.of(transport.getLevel() instanceof ServerLevel targetLevel
                     ? transport.itemPipeProgressReading(targetLevel.getGameTime())
                         .orElse(SensorReading.ZERO)
-                    : SensorReading.ZERO;
+                    : SensorReading.ZERO);
             }
-            return transport.fluidPipeProgressReading().orElse(SensorReading.ZERO);
+            return Optional.of(transport.fluidPipeProgressReading().orElse(SensorReading.ZERO));
         }
-        return SensorReading.ZERO;
+        return Optional.of(SensorReading.ZERO);
     }
 }

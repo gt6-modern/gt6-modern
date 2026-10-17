@@ -60,10 +60,10 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(new SensorReading(0, 64), brass.progressSensorReading(42));
         assertNull(brass.getLevel());
         assertEquals(SensorReading.ZERO,
-            SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brass));
+            presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brass)));
         brass.setRemoved();
         assertEquals(SensorReading.ZERO,
-            SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brass));
+            presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brass)));
     }
 
     private static final RegistryAccess REGISTRIES =
@@ -163,35 +163,35 @@ class B04SensorProgressMeasurementsTest {
     void nullAndWrongKindAreRejectedByMeasureSource() {
         MachineBlockEntity machine = newHost(MASS_IDS.get(0));
         assertThrows(IllegalArgumentException.class,
-                () -> SensorProgressMeasurements.measureSource(null, machine));
-        assertThrows(IllegalArgumentException.class, () -> SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.ITEMOMETER, machine));
-        assertThrows(IllegalArgumentException.class, () -> SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.FLUIDOMETER, machine));
+                () -> presentProgressReading(SensorProgressMeasurements.measureSource(null, machine)));
+        assertThrows(IllegalArgumentException.class, () -> presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.ITEMOMETER, machine)));
+        assertThrows(IllegalArgumentException.class, () -> presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.FLUIDOMETER, machine)));
     }
 
     @Test
     void nullAndWrongKindAreRejectedByMeasure() {
         assertThrows(IllegalArgumentException.class,
-                () -> SensorProgressMeasurements.measure(null, null, null, null));
-        assertThrows(IllegalArgumentException.class, () -> SensorProgressMeasurements.measure(
-                SensorMeasurementKind.FLUIDOMETER, null, BlockPos.ZERO, Direction.NORTH));
+                () -> presentProgressReading(SensorProgressMeasurements.measure(null, null, null, null)));
+        assertThrows(IllegalArgumentException.class, () -> presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.FLUIDOMETER, null, BlockPos.ZERO, Direction.NORTH)));
     }
 
     @Test
     void nullLevelAndNullSideYieldZero() {
-        assertEquals(SensorReading.ZERO, SensorProgressMeasurements.measure(
-                SensorMeasurementKind.PROGRESSMETER, null, BlockPos.ZERO, Direction.NORTH));
-        assertEquals(SensorReading.ZERO, SensorProgressMeasurements.measure(
-                SensorMeasurementKind.PROGRESSMETER, null, BlockPos.ZERO, null));
-        assertEquals(SensorReading.ZERO, SensorProgressMeasurements.measure(
-                SensorMeasurementKind.PROGRESSMETER, null, null, Direction.NORTH));
+        assertEquals(SensorReading.ZERO, presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.PROGRESSMETER, null, BlockPos.ZERO, Direction.NORTH)));
+        assertEquals(SensorReading.ZERO, presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.PROGRESSMETER, null, BlockPos.ZERO, null)));
+        assertEquals(SensorReading.ZERO, presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.PROGRESSMETER, null, null, Direction.NORTH)));
     }
 
     @Test
     void nullSourceYieldsZero() {
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, null));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, null)));
     }
 
     // ------------------------------------------------------------------
@@ -203,7 +203,7 @@ class B04SensorProgressMeasurementsTest {
         ChestBlockEntity chest = new ChestBlockEntity(BlockPos.ZERO, Blocks.CHEST.defaultBlockState());
         chest.setItem(0, new ItemStack(Items.STONE, 64));
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, chest));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, chest)));
     }
 
     @Test
@@ -211,7 +211,7 @@ class B04SensorProgressMeasurementsTest {
         SpawnerBlockEntity spawner =
                 new SpawnerBlockEntity(BlockPos.ZERO, Blocks.SPAWNER.defaultBlockState());
         assertEquals(new SensorReading(20L, Long.MAX_VALUE),
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, spawner));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, spawner)));
     }
 
     @Test
@@ -224,7 +224,7 @@ class B04SensorProgressMeasurementsTest {
         MachineBlockEntity machine = newHost(entry.id().toString());
         assertNull(machine.massStorage(), "selected host must not own a mass-storage runtime");
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine)));
     }
 
     @Test
@@ -238,7 +238,7 @@ class B04SensorProgressMeasurementsTest {
         assertTrue(transport.fluidPipeProgressReading().isEmpty(),
                 "logistics wire must not expose a fluid pipe progress bridge");
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, transport));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, transport)));
     }
 
     // ------------------------------------------------------------------
@@ -275,7 +275,7 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(reading, pipe.itemPipeProgressReading(42L),
                 "repeated item bridge reads must be stable");
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe)),
                 "absent authoritative level must project ZERO through the pure source seam");
     }
 
@@ -291,7 +291,7 @@ class B04SensorProgressMeasurementsTest {
         assertTrue(pipe.itemPipeProgressReading(42L).isEmpty(),
                 "fluid pipe must not expose an item pipe progress bridge");
         assertEquals(emptyReading,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe)),
                 "pure source seam must agree with the real fluid bridge empty reading");
 
         IFluidHandler handler = pipe.fluidHandler(Direction.UP);
@@ -311,7 +311,7 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(afterFill, pipe.fluidPipeProgressReading().orElseThrow(),
                 "repeated fluid bridge reads must be identical");
         assertEquals(afterFill,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, pipe)),
                 "pure source seam must agree with the real fluid bridge reading");
         assertEquals(pipe.pressureReading().orElseThrow().max(), afterFill.max(),
                 "fluid bridge max must match the pressureReading max (same total capacity)");
@@ -322,13 +322,13 @@ class B04SensorProgressMeasurementsTest {
         CatalogTransportBlockEntity itemPipe = newTransport(firstItemPipeLegacyId(), BlockPos.ZERO);
         itemPipe.setRemoved();
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, itemPipe),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, itemPipe)),
                 "removed item pipe must read zero through the pure source seam");
 
         CatalogTransportBlockEntity fluidPipe = newTransport(firstFluidPipeLegacyId(), BlockPos.ZERO);
         fluidPipe.setRemoved();
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, fluidPipe),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, fluidPipe)),
                 "removed fluid pipe must read zero through the pure source seam");
     }
 
@@ -338,14 +338,14 @@ class B04SensorProgressMeasurementsTest {
             MachineBlockEntity machine = newHost(id);
             machine.setRemoved();
             assertEquals(SensorReading.ZERO,
-                    SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine),
+                    presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine)),
                     "removed mass host must read zero for " + id);
         }
 
         CatalogTransportBlockEntity wire = newRedstoneWire(BlockPos.ZERO);
         wire.setRemoved();
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire)));
     }
 
     // ------------------------------------------------------------------
@@ -363,21 +363,21 @@ class B04SensorProgressMeasurementsTest {
             }
             int capacity = runtime.capacity();
 
-            SensorReading empty = SensorProgressMeasurements.measureSource(
-                    SensorMeasurementKind.PROGRESSMETER, machine);
+            SensorReading empty = presentProgressReading(SensorProgressMeasurements.measureSource(
+                    SensorMeasurementKind.PROGRESSMETER, machine));
             assertEquals(0L, empty.value(), "empty whole count for " + id);
             assertEquals((long) capacity, empty.max(), "capacity max for " + id);
 
             assertTrue(runtime.insert(dust(copper), false).isEmpty(), "dust must insert for " + id);
-            SensorReading positive = SensorProgressMeasurements.measureSource(
-                    SensorMeasurementKind.PROGRESSMETER, machine);
+            SensorReading positive = presentProgressReading(SensorProgressMeasurements.measureSource(
+                    SensorMeasurementKind.PROGRESSMETER, machine));
             assertEquals(1L, positive.value(), "positive whole count for " + id);
             assertEquals((long) capacity, positive.max(), "capacity max for " + id);
 
             ItemStack bulk = dust(copper).copyWithCount(capacity);
             runtime.insert(bulk, false);
-            SensorReading full = SensorProgressMeasurements.measureSource(
-                    SensorMeasurementKind.PROGRESSMETER, machine);
+            SensorReading full = presentProgressReading(SensorProgressMeasurements.measureSource(
+                    SensorMeasurementKind.PROGRESSMETER, machine));
             assertEquals((long) capacity, full.value(), "full whole count for " + id);
             assertEquals((long) capacity, full.max(), "full capacity max for " + id);
         }
@@ -399,8 +399,8 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(0, runtime.wholeCount(), "whole count must drop to zero");
         assertTrue(runtime.partialUnits() > 0L, "partial units must remain");
 
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, machine);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, machine));
         assertEquals(0L, reading.value(), "partial-only content must not read as whole items");
         assertEquals((long) runtime.capacity(), reading.max());
     }
@@ -431,8 +431,8 @@ class B04SensorProgressMeasurementsTest {
 
         // Registered-host source measurement after persistence roundtrip;
         // live-world activation is tested separately in native GameTests.
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, machine);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, machine));
         assertEquals((long) machine.massStorage().wholeCount(), reading.value());
         assertEquals(3L, reading.value(), "exactly the absorbed whole count");
         assertEquals((long) machine.massStorage().capacity(), reading.max(),
@@ -456,8 +456,8 @@ class B04SensorProgressMeasurementsTest {
         assertNull(machine.itemHandler(Direction.NORTH),
                 "shutter cover must gate the north item handler");
 
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, machine);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, machine));
         assertEquals(2L, reading.value(), "transfer gate must not suppress the raw reading");
         assertEquals((long) runtime.capacity(), reading.max());
     }
@@ -474,14 +474,14 @@ class B04SensorProgressMeasurementsTest {
             throw new AssertionError("redstone wire must expose a redstone runtime");
         }
 
-        SensorReading zero = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading zero = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(0L, zero.value());
         assertEquals(16000L, zero.max(), "progressmeter max must be 16000, not 15000");
 
         runtime.restoreLegacySignal(15);
-        SensorReading integer = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading integer = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         long fullRaw = 15L * org.gt6modern.core.transport.redstone.RedstoneWireLogic.MAX_RANGE;
         assertEquals(1000L * fullRaw / org.gt6modern.core.transport.redstone.RedstoneWireLogic.MAX_RANGE,
                 integer.value(), "full raw signal must read 15000");
@@ -492,8 +492,8 @@ class B04SensorProgressMeasurementsTest {
         tag.putLong("raw", 7L * org.gt6modern.core.transport.redstone.RedstoneWireLogic.MAX_RANGE
                 + org.gt6modern.core.transport.redstone.RedstoneWireLogic.MAX_RANGE / 2L);
         runtime.load(tag);
-        SensorReading fractional = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading fractional = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(1000L * runtime.rawSignal()
                 / org.gt6modern.core.transport.redstone.RedstoneWireLogic.MAX_RANGE,
                 fractional.value(), "fractional raw must read the exact scaled progress");
@@ -536,8 +536,8 @@ class B04SensorProgressMeasurementsTest {
         long partialBefore = runtime.partialUnits();
         int modeBefore = runtime.mode();
 
-        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine);
-        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine);
+        presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine));
+        presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, machine));
 
         CompoundTag after = machine.saveWithoutMetadata(REGISTRIES);
         assertEquals(before, after, "repeated reads must not mutate the machine serialization");
@@ -559,8 +559,8 @@ class B04SensorProgressMeasurementsTest {
         int visualBefore = runtime.visualSignal();
         int comparatorBefore = runtime.comparatorSignal();
 
-        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
-        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+        presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
+        presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
 
         CompoundTag after = wire.saveWithoutMetadata(REGISTRIES);
         assertEquals(before, after, "repeated reads must not mutate the wire serialization");
@@ -601,8 +601,8 @@ class B04SensorProgressMeasurementsTest {
             org.gt6modern.core.transport.energy.ElectricWireState state = runtime.state();
             assertTrue(state.packetBandwidth() > 0L, "bandwidth must be positive");
 
-            SensorReading empty = SensorProgressMeasurements.measureSource(
-                    SensorMeasurementKind.PROGRESSMETER, wire);
+            SensorReading empty = presentProgressReading(SensorProgressMeasurements.measureSource(
+                    SensorMeasurementKind.PROGRESSMETER, wire));
             assertEquals(0L, empty.value(), "empty epoch reads zero packets");
             assertEquals(state.packetBandwidth(), empty.max(), "empty max is packet bandwidth");
         }
@@ -624,8 +624,8 @@ class B04SensorProgressMeasurementsTest {
                 "accepting a single packet within bandwidth bills the accepted count");
         assertEquals(1L, state.packetsThisTick(), "epoch accumulates only accepted packets");
 
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(1L, reading.value(), "reading is the raw accepted packet count");
         assertEquals(bandwidth, reading.max(), "reading max stays packet bandwidth");
 
@@ -633,8 +633,8 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(0L, rejected, "zero accepted packets bill nothing");
         assertEquals(1L, state.packetsThisTick(), "rejection must not change the epoch");
 
-        SensorReading afterReject = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading afterReject = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(1L, afterReject.value(), "rejected call leaves the epoch unchanged");
     }
 
@@ -652,8 +652,8 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(0L, state.packetsThisTick(), "simulation must not advance packets");
         assertEquals(0L, state.wattsThisTick(), "simulation must not accumulate watts");
 
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(0L, reading.value(), "simulated epoch reads zero");
         assertEquals(state.packetBandwidth(), reading.max());
     }
@@ -678,15 +678,15 @@ class B04SensorProgressMeasurementsTest {
                 "accepted packets stay above bandwidth, not clamped");
         assertTrue(state.burnCounter() > 0, "over-bandwidth accounting registers burn");
 
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(state.packetsThisTick(), reading.value(),
                 "raw epoch above bandwidth is visible");
         assertEquals(bandwidth, reading.max(), "max stays bandwidth even when exceeded");
 
         state.advanceTick(11L);
-        SensorReading cleared = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading cleared = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(0L, cleared.value(), "adjacent advance clears the observed epoch");
     }
 
@@ -704,8 +704,8 @@ class B04SensorProgressMeasurementsTest {
         assertEquals(Long.MAX_VALUE, state.packetsThisTick(),
                 "packet epoch saturates at Long.MAX_VALUE");
 
-        SensorReading reading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, wire);
+        SensorReading reading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, wire));
         assertEquals(Long.MAX_VALUE, reading.value(), "raw epoch exposes saturated value");
         assertEquals(state.packetBandwidth(), reading.max());
 
@@ -747,8 +747,8 @@ class B04SensorProgressMeasurementsTest {
         int burnBefore = state.burnCounter();
         long contactBefore = state.contactDamage();
 
-        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
-        SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+        presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
+        presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
 
         assertEquals(packetsBefore, state.packetsThisTick(), "read must not change packets");
         assertEquals(wattsBefore, state.wattsThisTick(), "read must not change watts");
@@ -781,22 +781,29 @@ class B04SensorProgressMeasurementsTest {
             var state = wire.energyRuntime().state();
             state.advanceTick(10L);
             state.accountAccepted(new org.gt6modern.core.energy.EnergyPacket(org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY, state.maximumPacketSize(), 1L), 1L, false);
-            SensorReading reading1 = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
-            SensorReading reading2 = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            SensorReading reading1 = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
+            SensorReading reading2 = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
             assertEquals(new SensorReading(1L, state.packetBandwidth()), reading1);
             assertEquals(new SensorReading(1L, state.packetBandwidth()), reading2);
             assertEquals(state.maximumPacketSize(), state.wattsThisTick());
             assertNotEquals(reading1.value(), state.wattsThisTick());
             state.advanceTick(10L);
-            SensorReading stillSame = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            SensorReading stillSame = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
             assertEquals(1L, stillSame.value());
             state.advanceTick(11L);
-            SensorReading cleared = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire);
+            SensorReading cleared = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
             assertEquals(0L, cleared.value());
             assertEquals(state.packetBandwidth(), cleared.max());
             wire.setRemoved();
-            assertEquals(SensorReading.ZERO, SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire));
+            assertEquals(SensorReading.ZERO, presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire)));
         }
     }
 
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        org.junit.jupiter.api.Assertions.assertTrue(reading.isPresent(),
+            "existing progress source must remain representable");
+        return reading.orElseThrow();
+    }
 }

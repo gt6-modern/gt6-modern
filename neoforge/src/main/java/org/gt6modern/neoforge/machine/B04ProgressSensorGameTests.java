@@ -288,9 +288,9 @@ public final class B04ProgressSensorGameTests {
                     CompoundTag beforeBox = sourceSave(box, helper);
                     CompoundTag beforeRuntime = runtime.save(helper.getLevel().registryAccess());
                     CompoundTag beforeSensor = sourceSave(sensor, helper);
-                    SensorReading direct = SensorProgressMeasurements.measure(
+                    SensorReading direct = presentProgressReading(SensorProgressMeasurements.measure(
                             SensorMeasurementKind.PROGRESSMETER, helper.getLevel(), absSensor,
-                            Direction.NORTH);
+                            Direction.NORTH));
                     if (direct == null || direct.value() != 3L || direct.max() != capacity) {
                         throw new GameTestAssertException(
                                 "Direct measure expected (3," + capacity + ") but got " + direct);
@@ -308,9 +308,9 @@ public final class B04ProgressSensorGameTests {
                         throw new GameTestAssertException("Measure mutated sensor save data");
                     }
                     for (int i = 0; i < 20; i++) {
-                        SensorReading r = SensorProgressMeasurements.measure(
+                        SensorReading r = presentProgressReading(SensorProgressMeasurements.measure(
                                 SensorMeasurementKind.PROGRESSMETER, helper.getLevel(), absSensor,
-                                Direction.NORTH);
+                                Direction.NORTH));
                         if (r == null || r.value() != 3L || r.max() != capacity) {
                             throw new GameTestAssertException(
                                     "Repeated measure iteration " + i + " expected (3," + capacity
@@ -1203,4 +1203,13 @@ private static net.minecraft.nbt.CompoundTag progressLifecyclePanel(MachineBlock
         }
     }
 
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
+    }
 }

@@ -6,14 +6,23 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 import org.gt6modern.core.energy.StarterEnergyTypes;
+import org.gt6modern.core.fluid.FluidId;
+import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.material.MaterialId;
+import org.gt6modern.core.recipe.RecipeComponentPatch;
+import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.UniversalRecipeIndex;
 import org.gt6modern.core.recipe.rule.CatalogRecipeFormResolver;
 import org.gt6modern.core.recipe.rule.FormingRuleCatalog;
+import org.gt6modern.core.recipe.rule.OtherCokeOvenRuleDefinitions;
 import org.gt6modern.core.recipe.FluidProcessingRecipe;
 import org.gt6modern.core.recipe.StarterFluidProcessingRecipes;
 import org.gt6modern.core.recipe.StarterRecipeMaps;
+import org.gt6modern.core.registry.NamespacedId;
 import org.junit.jupiter.api.Test;
 
 class BasicProcessingConfigTest {
@@ -121,6 +130,49 @@ class BasicProcessingConfigTest {
                     recipe.itemOutputs());
             }
         }
+    }
+
+    @Test
+    void realCokeOvenAdmitsAndMatchesRegisteredCanonicalCoalRecipe() {
+        MachineCatalogEntry entry = MachineCatalog.loadDefault().getByLegacyId(17000).getFirst();
+        BasicProcessingConfig config = BasicProcessingConfig.fromCatalog(entry);
+        assertEquals(MachineFamily.MULTIBLOCK_PROCESSOR, entry.family());
+        assertEquals("MultiTileEntityCokeOven", entry.legacyClass());
+        assertEquals("CokeOven", entry.recipeMap());
+        assertEquals("gt6modern:recipe_map/cokeoven", entry.recipeMapId());
+        assertEquals("TU", entry.energyAccepted());
+        assertEquals(1, entry.input());
+        assertEquals(16, entry.parallel());
+        assertEquals(StarterRecipeMaps.COKE_OVEN, config.recipeMapId());
+        assertEquals("gt6modern:tu", config.acceptedEnergyType().toString());
+        assertEquals(1, config.minimumInputUnits());
+        assertEquals(1, config.recommendedInputUnits());
+        assertEquals(2, config.maximumInputUnits());
+        assertEquals(10_000, config.efficiencyBasisPoints());
+        assertEquals(16, config.parallelLimit());
+        assertFalse(config.parallelDuration());
+        assertTrue(config.timeUnit());
+
+        // FormingRecipeBootstrap registers this exact source domain. Canonical coal
+        // must be admitted and matched through the catalog-derived machine map.
+        var index = new UniversalRecipeIndex(OtherCokeOvenRuleDefinitions.additional24());
+        var coal = new RecipeItemStack(NamespacedId.parse("minecraft:coal"), 1,
+            Set.of(), Map.of(), RecipeComponentPatch.EMPTY, Optional.empty());
+        assertTrue(index.containsInput(config.recipeMapId(), coal));
+        var recipe = index.findMachineDriven(config.recipeMapId(), 0,
+            List.of(coal), List.of(), config.maximumInputUnits()).orElseThrow().recipe();
+        assertEquals("gt6modern:f04/other/coke_oven/source_0775", recipe.id().toString());
+        assertEquals(StarterRecipeMaps.COKE_OVEN, recipe.recipeMapId());
+        assertEquals(1, recipe.itemInputs().getFirst().itemCount());
+        assertEquals(3600, recipe.durationTicks());
+        assertEquals(StarterEnergyTypes.ELECTRICITY, recipe.energy().energyType());
+        assertEquals(0, recipe.energy().unitsPerTick());
+        assertEquals(List.of(CatalogRecipeFormResolver.resolve(
+            MaterialId.gt6Modern("coal_coke"), "gem", 1).orElseThrow()), recipe.itemOutputs());
+        assertEquals(List.of(10_000), recipe.outputChances());
+        assertEquals(List.of(), recipe.fluidInputs());
+        assertEquals(List.of(new FluidVolume(FluidId.parse("gt6modern:creosote"), 500)),
+            recipe.fluidOutputs());
     }
 
     @Test
