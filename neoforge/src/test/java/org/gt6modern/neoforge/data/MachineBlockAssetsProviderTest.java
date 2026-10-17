@@ -472,7 +472,8 @@ class MachineBlockAssetsProviderTest {
      */
     @Test
     void buildcraftLaserRowsResolveToTheFivePassBeamShape() throws IOException {
-        for (int tail = 10071; tail <= 10075; tail++) {
+        for (int i = 10071; i <= 10075; i++) {
+            int tail = i;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 "gt6modern", "machine/buildcraft_compat/" + tail);
             MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
