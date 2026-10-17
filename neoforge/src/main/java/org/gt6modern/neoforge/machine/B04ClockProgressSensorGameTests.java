@@ -133,7 +133,7 @@ public final class B04ClockProgressSensorGameTests {
             SensorReading direct = progress(be);
             require(direct.value() == 7L, "raw value for " + blockId + " expected7 got " + direct.value());
             require(direct.max() == 0L, "raw max for " + blockId + " expected0 got " + direct.max());
-            SensorReading adapted = SensorProgressMeasurements.measureSource(PROGRESSMETER, be);
+            SensorReading adapted = presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, be));
             require(direct.equals(adapted), "adapter disagreed for " + blockId);
         }
         CompoundTag after = be.saveWithFullMetadata(registries);
@@ -182,7 +182,7 @@ public final class B04ClockProgressSensorGameTests {
                 require(session.drain(1, IFluidHandler.FluidAction.SIMULATE).getAmount() == 1,
                     "session simulate for " + blockId);
                 require(progress(be).equals(new SensorReading(7, 0)), "session read mutated raw for " + blockId);
-                require(SensorProgressMeasurements.measureSource(PROGRESSMETER, be).equals(new SensorReading(7, 0)),
+                require(presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, be)).equals(new SensorReading(7, 0)),
                     "adapter mutated during session for " + blockId);
             }
 
@@ -238,7 +238,7 @@ public final class B04ClockProgressSensorGameTests {
 
         SensorReading direct = progress(be);
         require(direct.value() == 0L && direct.max() == 0L, "cell injected state not excluded direct -> " + direct);
-        SensorReading adapted = SensorProgressMeasurements.measureSource(PROGRESSMETER, be);
+        SensorReading adapted = presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, be));
         require(adapted.value() == 0L && adapted.max() == 0L, "cell injected state not excluded adapter -> " + adapted);
     }
 
@@ -485,7 +485,7 @@ public final class B04ClockProgressSensorGameTests {
         void observeSource() {
             BlockEntity sourceBe = sourceEntity();
             SensorReading direct = progress(sourceBe);
-            SensorReading adapted = SensorProgressMeasurements.measureSource(measurement, sourceBe);
+            SensorReading adapted = presentProgressReading(SensorProgressMeasurements.measureSource(measurement, sourceBe));
             require(direct.equals(expected), "source raw expected " + expected + " got " + direct);
             require(adapted.equals(expected), "source adapter expected " + expected + " got " + adapted);
 
@@ -605,7 +605,7 @@ public final class B04ClockProgressSensorGameTests {
             SensorReading reading = catalog.progressSensorReading();
             return requireNonNull(reading, "catalog progressSensorReading");
         }
-        return requireNonNull(SensorProgressMeasurements.measureSource(PROGRESSMETER, be), "measureSource");
+        return requireNonNull(presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, be)), "measureSource");
     }
 
     private static SensorReading requireNonNull(SensorReading reading, String what) {
@@ -703,7 +703,7 @@ public final class B04ClockProgressSensorGameTests {
 
             CompoundTag before = spawner.saveWithFullMetadata(helper.getLevel().registryAccess());
 
-            SensorReading first = SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner);
+            SensorReading first = presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner));
             require(first.value() == expectedLive,
                 "expected live int " + expectedLive + " got value " + first.value());
             require(first.max() == Long.MAX_VALUE,
@@ -711,7 +711,7 @@ public final class B04ClockProgressSensorGameTests {
             require(spawner.getSpawner().spawnDelay == expectedLive,
                 "measureSource mutated live spawnDelay " + spawner.getSpawner().spawnDelay);
 
-            SensorReading second = SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner);
+            SensorReading second = presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner));
             require(second.value() == expectedLive,
                 "second read expected " + expectedLive + " got " + second.value());
             require(second.max() == Long.MAX_VALUE,
@@ -906,10 +906,10 @@ public final class B04ClockProgressSensorGameTests {
                 "step " + step + " live spawnDelay expected " + expected.value()
                     + " got " + spawner.getSpawner().spawnDelay);
 
-            SensorReading before = SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner);
+            SensorReading before = presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner));
             require(before.value() == expected.value() && before.max() == expected.max(),
                 "step " + step + " raw expected " + expected + " got " + before);
-            SensorReading after = SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner);
+            SensorReading after = presentProgressReading(SensorProgressMeasurements.measureSource(PROGRESSMETER, spawner));
             require(after.value() == expected.value() && after.max() == expected.max(),
                 "step " + step + " second raw expected " + expected + " got " + after);
             require(spawner.getSpawner().spawnDelay == expected.value(),
@@ -936,5 +936,14 @@ public final class B04ClockProgressSensorGameTests {
                 }
             }
         }
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }

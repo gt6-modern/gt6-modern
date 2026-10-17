@@ -146,7 +146,7 @@ class B04ForwardedProgressMeasurementsTest {
         // The real provider exists, but an unplaced terminal has no authoritative server epoch.
         assertEquals(new SensorReading(0, 64), brassPipe.progressSensorReading(42));
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brassPipe));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brassPipe)));
     }
 
     @Test
@@ -274,7 +274,7 @@ class B04ForwardedProgressMeasurementsTest {
             MachineBlockEntity relay = newRelay(id);
             assertNotNull(relay.extender(), "runtime for relay " + id);
             assertEquals(SensorReading.ZERO,
-                    SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, relay),
+                    presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, relay)),
                     "relay leaf ZERO " + id);
         }
     }
@@ -284,7 +284,7 @@ class B04ForwardedProgressMeasurementsTest {
         ChestBlockEntity chest =
                 new ChestBlockEntity(BlockPos.ZERO, Blocks.CHEST.defaultBlockState());
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, chest));
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, chest)));
     }
 
     // ---- world entry argument gates --------------------------------
@@ -293,8 +293,15 @@ class B04ForwardedProgressMeasurementsTest {
     void worldEntryRejectsNullAndWrongKind() {
         Level none = null;
         assertThrows(IllegalArgumentException.class,
-                () -> SensorProgressMeasurements.measure(null, none, null, null));
-        assertThrows(IllegalArgumentException.class, () -> SensorProgressMeasurements.measure(
-                SensorMeasurementKind.FLUIDOMETER, none, null, null));
+                () -> presentProgressReading(SensorProgressMeasurements.measure(null, none, null, null)));
+        assertThrows(IllegalArgumentException.class, () -> presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.FLUIDOMETER, none, null, null)));
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        org.junit.jupiter.api.Assertions.assertTrue(reading.isPresent(),
+            "existing progress source must remain representable");
+        return reading.orElseThrow();
     }
 }

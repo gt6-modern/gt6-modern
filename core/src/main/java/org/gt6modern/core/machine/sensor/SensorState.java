@@ -77,6 +77,11 @@ public final class SensorState {
         return changed;
     }
 
+    /** Clears unavailable-measurement output without sampling or changing retained state. */
+    public void clearRedstoneOutput() {
+        redstone = 0;
+    }
+
     /** Legacy screwdriver behavior: advance the mode and drop the redstone output. */
     public void cycleMode() {
         mode = mode.next();

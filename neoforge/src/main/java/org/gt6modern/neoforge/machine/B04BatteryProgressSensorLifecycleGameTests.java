@@ -359,8 +359,8 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
     }
 
     static SensorReading measure(Fixture f) {
-        return SensorProgressMeasurements.measure(
-                SensorMeasurementKind.PROGRESSMETER, f.level, f.sensorPos, Direction.EAST);
+        return presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.PROGRESSMETER, f.level, f.sensorPos, Direction.EAST));
     }
 
     static void expectSensor(MachineBlockEntity sensor, long value, long max) {
@@ -485,8 +485,8 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
         BatteryBoxBlockEntity retainedSource = f.source;
         BlockPos relayPosFinal = f.relayPos;
 
-        require(SensorProgressMeasurements.measureSource(
-                        SensorMeasurementKind.PROGRESSMETER, retainedSource)
+        require(presentProgressReading(SensorProgressMeasurements.measureSource(
+                        SensorMeasurementKind.PROGRESSMETER, retainedSource))
                         .equals(new SensorReading(SEED_ENERGY, TIER0_BUFFER)),
                 "source leaf must be seed/buffer before drop");
 
@@ -590,8 +590,8 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
                         require(f.relay.extender().save().equals(relayNbt),
                                 "relay extender must stay unchanged");
                     }
-                    require(SensorProgressMeasurements.measureSource(
-                                    SensorMeasurementKind.PROGRESSMETER, retainedSource)
+                    require(presentProgressReading(SensorProgressMeasurements.measureSource(
+                                    SensorMeasurementKind.PROGRESSMETER, retainedSource))
                                     .equals(new SensorReading(SEED_ENERGY, TIER0_BUFFER)),
                             "retained source leaf must stay seed/buffer");
                 })
@@ -626,8 +626,8 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
         }
 
         require(!f.source.isRemoved(), "source must stay retained");
-        require(SensorProgressMeasurements.measureSource(
-                        SensorMeasurementKind.PROGRESSMETER, f.source)
+        require(presentProgressReading(SensorProgressMeasurements.measureSource(
+                        SensorMeasurementKind.PROGRESSMETER, f.source))
                         .equals(new SensorReading(SEED_ENERGY, TIER0_BUFFER)),
                 "held source leaf must stay seed/buffer");
         require(f.source.saveWithFullMetadata(level.registryAccess()).equals(sourceNbt),
@@ -735,8 +735,8 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
                 .thenExecute(() -> {
                     frozenSensor[0] = FrozenSensor.capture(oldSensor, oldDirty);
                     frozenSource[0] = FrozenSource.capture(oldSource, level);
-                    require(SensorProgressMeasurements.measureSource(
-                                    SensorMeasurementKind.PROGRESSMETER, oldSource)
+                    require(presentProgressReading(SensorProgressMeasurements.measureSource(
+                                    SensorMeasurementKind.PROGRESSMETER, oldSource))
                                     .equals(SensorReading.ZERO),
                             "removed source leaf must be ZERO");
                     if (f.hasRelay()) {
@@ -802,8 +802,8 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
                             "rebuilt total mismatch");
                     require(f.source.saveWithFullMetadata(level.registryAccess()).equals(sourceNbt),
                             "rebuilt source NBT must match snapshot");
-                    require(SensorProgressMeasurements.measureSource(
-                                    SensorMeasurementKind.PROGRESSMETER, f.source)
+                    require(presentProgressReading(SensorProgressMeasurements.measureSource(
+                                    SensorMeasurementKind.PROGRESSMETER, f.source))
                                     .equals(new SensorReading(SEED_ENERGY, TIER0_BUFFER)),
                             "rebuilt source leaf must be seed/buffer");
 
@@ -899,13 +899,22 @@ public final class B04BatteryProgressSensorLifecycleGameTests {
             require(source.isRemoved(), "source must be removed");
             require(nbt.equals(source.saveWithFullMetadata(level.registryAccess())),
                     "removed source NBT must be frozen");
-            require(SensorProgressMeasurements.measureSource(
-                    SensorMeasurementKind.PROGRESSMETER, source).equals(SensorReading.ZERO),
+            require(presentProgressReading(SensorProgressMeasurements.measureSource(
+                    SensorMeasurementKind.PROGRESSMETER, source)).equals(SensorReading.ZERO),
                     "removed source leaf must be ZERO");
             CompoundTag data = nbt.getCompound("gt6modern_battery_box");
             require(data.getLong("energy") == expectedEnergy,
                     "seed energy mismatch in frozen snapshot");
         }
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }
 

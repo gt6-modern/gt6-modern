@@ -571,11 +571,11 @@ public final class B04BatteryProgressSensorGameTests {
 
         long buffer = source.energyStored();
         SensorReading expected = new SensorReading(buffer, EXPECTED_MAX);
-        require(SensorProgressMeasurements.measureSource(
-            SensorMeasurementKind.PROGRESSMETER, source).equals(expected),
+        require(presentProgressReading(SensorProgressMeasurements.measureSource(
+            SensorMeasurementKind.PROGRESSMETER, source)).equals(expected),
             "measureSource max mismatch");
-        require(SensorProgressMeasurements.measure(
-            SensorMeasurementKind.PROGRESSMETER, probe.level, probe.sensorPos, probe.sensorInput)
+        require(presentProgressReading(SensorProgressMeasurements.measure(
+            SensorMeasurementKind.PROGRESSMETER, probe.level, probe.sensorPos, probe.sensorInput))
                 .equals(expected),
             "measure max mismatch");
         require(source.bufferMax() == EXPECTED_MAX, "bufferMax mismatch");
@@ -583,11 +583,11 @@ public final class B04BatteryProgressSensorGameTests {
         // repeated reads must not mutate source NBT or cell energy
         CompoundTag before = snapshot(source, probe.level);
         long beforeCell = cellEnergy(source);
-        require(SensorProgressMeasurements.measureSource(
-            SensorMeasurementKind.PROGRESSMETER, source).equals(expected),
+        require(presentProgressReading(SensorProgressMeasurements.measureSource(
+            SensorMeasurementKind.PROGRESSMETER, source)).equals(expected),
             "second measureSource mismatch");
-        require(SensorProgressMeasurements.measure(
-            SensorMeasurementKind.PROGRESSMETER, probe.level, probe.sensorPos, probe.sensorInput)
+        require(presentProgressReading(SensorProgressMeasurements.measure(
+            SensorMeasurementKind.PROGRESSMETER, probe.level, probe.sensorPos, probe.sensorInput))
                 .equals(expected),
             "second measure mismatch");
         CompoundTag after = snapshot(source, probe.level);
@@ -748,8 +748,8 @@ public final class B04BatteryProgressSensorGameTests {
         seedBuffer(source, level, 1234L);
         for (Direction side : Direction.values()) {
             BlockPos virtualPos = helper.absolutePos(sourcePos.relative(side));
-            SensorReading reading = SensorProgressMeasurements.measure(
-                    SensorMeasurementKind.PROGRESSMETER, level, virtualPos, side.getOpposite());
+            SensorReading reading = presentProgressReading(SensorProgressMeasurements.measure(
+                    SensorMeasurementKind.PROGRESSMETER, level, virtualPos, side.getOpposite()));
             require(reading.value() == 1234L && reading.max() == 10240L,
                     "face raw " + side);
         }
@@ -816,8 +816,8 @@ public final class B04BatteryProgressSensorGameTests {
         }
         require(large != source, "replacement distinct");
         require(source.isRemoved(), "old source removed");
-        SensorReading oldReading = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, source);
+        SensorReading oldReading = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, source));
         require(oldReading.value() == 0L && oldReading.max() == 0L,
                 "old source reading zero");
         sensor.commitSensorProgressPost();
@@ -936,14 +936,14 @@ public final class B04BatteryProgressSensorGameTests {
             try {
                 for (int rep = 0; rep < 8; rep++) {
                     for (Direction side : Direction.values()) {
-                        SensorReading leaf = SensorProgressMeasurements.measureSource(
-                                SensorMeasurementKind.PROGRESSMETER, source);
+                        SensorReading leaf = presentProgressReading(SensorProgressMeasurements.measureSource(
+                                SensorMeasurementKind.PROGRESSMETER, source));
                         SensorReading leafExpected = new SensorReading(5000, 10240);
                         require(leaf.value() == leafExpected.value() && leaf.max() == leafExpected.max(),
                                 "leaf reading must be 5000/10240");
-                        SensorReading world = SensorProgressMeasurements.measure(
+                        SensorReading world = presentProgressReading(SensorProgressMeasurements.measure(
                                 SensorMeasurementKind.PROGRESSMETER, helper.getLevel(),
-                                absSource.relative(side), side.getOpposite());
+                                absSource.relative(side), side.getOpposite()));
                         require(world.value() == leafExpected.value() && world.max() == leafExpected.max(),
                                 "world reading must match leaf at " + side);
                     }
@@ -994,7 +994,7 @@ public final class B04BatteryProgressSensorGameTests {
             sensor.sensorState().setAveragingLength(1);
 
             long rawMax = capacity;
-            SensorReading leaf = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, source);
+            SensorReading leaf = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, source));
             require(leaf.value() == seeded, "raw leaf value must retain long");
             require(leaf.max() == rawMax, "raw leaf max must retain long");
 
@@ -1061,7 +1061,7 @@ public final class B04BatteryProgressSensorGameTests {
         require(box.energyStored() == max + 7, "execute must overshoot buffer max");
 
         // This overshoot comes from a controlled fixture packet, not natural elapsed-time physics.
-        SensorReading raw = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, box);
+        SensorReading raw = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, box));
         require(raw.value() == max + 7, "adapter raw value must be max+7");
         require(raw.max() == 10240, "adapter raw max must remain 10240");
 
@@ -1080,7 +1080,7 @@ public final class B04BatteryProgressSensorGameTests {
         CompoundTag saved = snapshot(box, level);
         require(saved.getCompound("gt6modern_battery_box").getLong("energy") == max + 7, "saved energy must be max+7");
         box.loadWithComponents(saved, level.registryAccess());
-        SensorReading reloaded = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, box);
+        SensorReading reloaded = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, box));
         require(reloaded.value() == max, "reloaded raw value must be max");
         require(reloaded.max() == max, "reloaded raw max must be max");
 
@@ -1119,7 +1119,7 @@ public final class B04BatteryProgressSensorGameTests {
 
         helper.setBlock(sourcePos, Blocks.AIR);
         require(source.isRemoved(), "old source must be removed");
-        require(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, source).equals(SensorReading.ZERO), "old leaf must be ZERO");
+        require(presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, source)).equals(SensorReading.ZERO), "old leaf must be ZERO");
 
         BatteryBoxBlockEntity large = placeBox(helper, sourcePos, 10090, Direction.NORTH);
         seedBuffer(large, level, 1800);
@@ -1177,5 +1177,14 @@ public final class B04BatteryProgressSensorGameTests {
         require(sensor.sensorState().redstone() == 0, "cleared NOT_FULL must emit 0");
 
         helper.succeed();
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }

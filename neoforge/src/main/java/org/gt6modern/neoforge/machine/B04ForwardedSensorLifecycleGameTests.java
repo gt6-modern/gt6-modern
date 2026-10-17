@@ -288,8 +288,8 @@ public final class B04ForwardedSensorLifecycleGameTests {
             ExtenderTargetResolver.Target progressTarget = ExtenderTargetResolver.progressTarget(
             f.relay, Direction.WEST);
             require(progressTarget == null, "progressTarget should be null");
-            SensorReading progress = SensorProgressMeasurements.measure(
-            SensorMeasurementKind.PROGRESSMETER, f.level, sensorPos, Direction.EAST);
+            SensorReading progress = presentProgressReading(SensorProgressMeasurements.measure(
+            SensorMeasurementKind.PROGRESSMETER, f.level, sensorPos, Direction.EAST));
             require(progress.equals(SensorReading.ZERO), "progress not ZERO");
 
             // --- Replace third cell with BARREL filled with copper 7 ---
@@ -809,9 +809,9 @@ public final class B04ForwardedSensorLifecycleGameTests {
         for (int i = 0; i < 20; i++) {
             controlledTick(f.sensor);
             expect(f.sensor, 0, 65535);
-            require(SensorProgressMeasurements.measure(
+            require(presentProgressReading(SensorProgressMeasurements.measure(
             SensorMeasurementKind.PROGRESSMETER,
-            f.level, f.sensorPos, Direction.EAST).equals(SensorReading.ZERO),
+            f.level, f.sensorPos, Direction.EAST)).equals(SensorReading.ZERO),
             "progress self target no provider");
         }
         require(oldSource.isRemoved() && oldRelay.isRemoved(),
@@ -858,11 +858,20 @@ public final class B04ForwardedSensorLifecycleGameTests {
         require(controlledTick(f.sensor), "valid masked environment samples");
         expect(f.sensor, 773, 0);
         require(ExtenderTargetResolver.progressTarget(f.relay, Direction.WEST) == null, "progress still rejects portal");
-        require(SensorProgressMeasurements.measure(SensorMeasurementKind.PROGRESSMETER, f.level, f.sensorPos, Direction.EAST).equals(SensorReading.ZERO), "progress ZERO");
+        require(presentProgressReading(SensorProgressMeasurements.measure(SensorMeasurementKind.PROGRESSMETER, f.level, f.sensorPos, Direction.EAST)).equals(SensorReading.ZERO), "progress ZERO");
         require(portal.targetNodeId() == targetId, "pair unchanged");
         ChunkPos remoteChunk = new ChunkPos(remotePortalPos);
         require(f.level.getChunkSource().getChunkNow(remoteChunk.x, remoteChunk.z) == null, "downstream remains non-FULL");
         assertNoUnknownTicket(f.level, remoteChunk);
         helper.succeed();
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }

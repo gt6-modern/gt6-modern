@@ -83,8 +83,11 @@ public final class UniversalControlPorts {
         }
         @Override public SensorReading progress() {
             var target = progressTarget();
+            // The raw-control whitelist admits only always-representable leaves.
+            // Do not turn future processor overflow into a fabricated ZERO sample.
             return target == null ? SensorReading.ZERO
-                : SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, target.blockEntity());
+                : SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER,
+                    target.blockEntity()).orElseThrow();
         }
     }
 

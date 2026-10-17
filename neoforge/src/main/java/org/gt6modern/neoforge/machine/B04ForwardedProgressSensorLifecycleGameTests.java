@@ -212,13 +212,13 @@ public final class B04ForwardedProgressSensorLifecycleGameTests {
     }
 
     private static SensorReading reading(BlockEntity source) {
-        return SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, source);
+        return presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, source));
     }
 
     private static SensorReading measure(Fixture f) {
-        return SensorProgressMeasurements.measure(
-                SensorMeasurementKind.PROGRESSMETER, f.level, f.sensorPos, Direction.EAST);
+        return presentProgressReading(SensorProgressMeasurements.measure(
+                SensorMeasurementKind.PROGRESSMETER, f.level, f.sensorPos, Direction.EAST));
     }
 
     private static void expectSensor(MachineBlockEntity sensor, long value, long max) {
@@ -872,5 +872,14 @@ public final class B04ForwardedProgressSensorLifecycleGameTests {
                             "world measure mismatch");
                 })
                 .thenSucceed();
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }

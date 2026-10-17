@@ -6,6 +6,7 @@ import java.util.Objects;
 import java.util.Optional;
 import org.gt6modern.core.fluid.FluidVolume;
 import org.gt6modern.core.form.MaterialFormStack;
+import org.gt6modern.core.machine.sensor.SensorReading;
 import org.gt6modern.core.recipe.RecipeId;
 
 /** Immutable persistent state for the shared basic-processing lifecycle. */
@@ -64,6 +65,30 @@ public record BasicProcessingSnapshot(
             0,
             0
         );
+    }
+
+    /**
+     * Projects the retained task without advancing it or inferring completion.
+     * Processing (including a pause) uses ticks; blocked output uses final modern
+     * work, or advancement units when the stored energy rate is zero. A real
+     * completion pulse belongs to the world host, not this persistent snapshot.
+     *
+     * @return the phase reading, or empty when blocked positive-rate work cannot
+     *     be represented as a long
+     */
+    public Optional<SensorReading> progressReading() {
+        if (phase == ProcessingPhase.IDLE) {
+            return Optional.of(new SensorReading(0, 1));
+        }
+        if (phase == ProcessingPhase.PROCESSING) {
+            return Optional.of(new SensorReading(progressTicks, durationTicks));
+        }
+        if (energyUnitsPerTick > Long.MAX_VALUE / durationTicks) {
+            return Optional.empty();
+        }
+        long work = energyUnitsPerTick > 0
+            ? durationTicks * energyUnitsPerTick : durationTicks;
+        return Optional.of(new SensorReading(work, work));
     }
 
     private static <T> List<T> copy(String name, List<T> values) {

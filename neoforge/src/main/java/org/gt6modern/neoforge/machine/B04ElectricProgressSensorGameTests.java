@@ -187,7 +187,7 @@ public final class B04ElectricProgressSensorGameTests {
         require(state.wattsThisTick() == 14L, "wire watts " + state.wattsThisTick() + " expected 14");
         require(state.burnCounter() == 1, "wire burn " + state.burnCounter() + " expected 1");
 
-        SensorReading raw = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wireBe);
+        SensorReading raw = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wireBe));
         require(raw.value() == 2L, "raw value " + raw.value() + " expected 2");
         require(raw.max() == 1L, "raw max " + raw.max() + " expected 1");
         require(raw.value() > raw.max(), "raw " + raw.value() + " should exceed max " + raw.max() + " before burn removal");
@@ -195,7 +195,7 @@ public final class B04ElectricProgressSensorGameTests {
         long packetsSnapshot = state.packetsThisTick();
         long wattsSnapshot = state.wattsThisTick();
         int burnSnapshot = state.burnCounter();
-        SensorReading rawAgain = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wireBe);
+        SensorReading rawAgain = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wireBe));
         require(rawAgain.equals(raw), "adapter read not pure: " + rawAgain + " vs " + raw);
         require(state.packetsThisTick() == packetsSnapshot, "packets changed by pure read");
         require(state.wattsThisTick() == wattsSnapshot, "watts changed by pure read");
@@ -254,7 +254,7 @@ public final class B04ElectricProgressSensorGameTests {
         EnergyPacket offer = new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8L, 4L);
         require(cap.receive(offer, false).acceptedPackets() == 4L, "real accepted 4");
 
-        SensorReading raw = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wireBe);
+        SensorReading raw = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wireBe));
         require(raw.value() == 4L, "raw value " + raw.value() + " expected 4");
         require(raw.max() == 8L, "raw max " + raw.max() + " expected 8");
 
@@ -296,7 +296,7 @@ public final class B04ElectricProgressSensorGameTests {
         Gt6EnergyHandler cap2 = wireCap(helper, wire, Direction.WEST);
         require(cap2.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 8L, 1L), false).acceptedPackets() == 1L, "replacement accepted 1");
 
-        SensorReading raw2 = SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire2);
+        SensorReading raw2 = presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, wire2));
         require(raw2.value() == 1L, "replacement raw value " + raw2.value() + " expected 1");
         require(raw2.max() == 1L, "replacement raw max " + raw2.max() + " expected 1");
 
@@ -577,5 +577,14 @@ public final class B04ElectricProgressSensorGameTests {
             this.expectedStored = expectedStored;
             this.tickerBeforeReceive = tickerBeforeReceive;
         }
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        if (reading.isEmpty()) {
+            throw new net.minecraft.gametest.framework.GameTestAssertException(
+                "existing progress source must remain representable");
+        }
+        return reading.orElseThrow();
     }
 }

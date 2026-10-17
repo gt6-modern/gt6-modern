@@ -99,7 +99,7 @@ class B04ClockProgressMeasurementsTest {
 
             host.setRemoved();
             assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, host),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, host)),
                 "removed source ZERO " + id);
         }
         assertEquals(3, bronze, "dedicated BronzeDrumBlockEntity hosts");
@@ -249,7 +249,7 @@ class B04ClockProgressMeasurementsTest {
     }
 
     private static SensorReading sensorProgress(BlockEntity host) {
-        return SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, host);
+        return presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, host));
     }
 
     private static FluidTapTransactionalSource openTap(BlockEntity host, Direction side) {
@@ -267,5 +267,12 @@ class B04ClockProgressMeasurementsTest {
     private static void load(BlockEntity host, CompoundTag tag) {
         if (host instanceof BronzeDrumBlockEntity barrel) barrel.loadAdditional(tag, REGISTRIES);
         else ((CatalogFluidStorageBlockEntity) host).loadAdditional(tag, REGISTRIES);
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        org.junit.jupiter.api.Assertions.assertTrue(reading.isPresent(),
+            "existing progress source must remain representable");
+        return reading.orElseThrow();
     }
 }

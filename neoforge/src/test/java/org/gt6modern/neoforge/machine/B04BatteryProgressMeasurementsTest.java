@@ -128,7 +128,7 @@ class B04BatteryProgressMeasurementsTest {
     }
 
     private static SensorReading read(BatteryBoxBlockEntity box) {
-        return SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, box);
+        return presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, box));
     }
 
     /**
@@ -296,19 +296,19 @@ class B04BatteryProgressMeasurementsTest {
     @Test
     void nullRemovedAndAllNonProgressKindsBehave() {
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, null),
+                presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, null)),
                 "null source reads ZERO");
 
         BatteryBoxBlockEntity live = newBox(10080);
         assertThrows(IllegalArgumentException.class,
-                () -> SensorProgressMeasurements.measureSource(null, live),
+                () -> presentProgressReading(SensorProgressMeasurements.measureSource(null, live)),
                 "null kind must throw");
         for (SensorMeasurementKind kind : SensorMeasurementKind.values()) {
             if (kind.isProgressFamily()) {
                 continue;
             }
             assertThrows(IllegalArgumentException.class,
-                    () -> SensorProgressMeasurements.measureSource(kind, live),
+                    () -> presentProgressReading(SensorProgressMeasurements.measureSource(kind, live)),
                     "non-progress kind " + kind + " must throw for a progressmeter source");
         }
 
@@ -316,7 +316,7 @@ class B04BatteryProgressMeasurementsTest {
             BatteryBoxBlockEntity removed = newBox(legacyId);
             removed.setRemoved();
             assertEquals(SensorReading.ZERO,
-                    SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, removed),
+                    presentProgressReading(SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, removed)),
                     "removed host reads ZERO for legacy " + legacyId);
         }
     }
@@ -398,8 +398,8 @@ class B04BatteryProgressMeasurementsTest {
         CompoundTag payload = fixturePayload(10080, 5120L, 0, false, 0L, List.of());
         BatteryBoxBlockEntity box = loadFixture(payload);
         box.setRemoved();
-        SensorReading removed = SensorProgressMeasurements.measureSource(
-                SensorMeasurementKind.PROGRESSMETER, box);
+        SensorReading removed = presentProgressReading(SensorProgressMeasurements.measureSource(
+                SensorMeasurementKind.PROGRESSMETER, box));
         assertEquals(SensorReading.ZERO, removed, "removed source reads ZERO");
 
         SensorState state = new SensorState(SensorMode.FULL, 0);
@@ -480,8 +480,8 @@ class B04BatteryProgressMeasurementsTest {
                         .getCompound("gt6modern_passive_battery").getLong("energy"),
                 "passive battery persisted energy retained");
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(
-                        SensorMeasurementKind.PROGRESSMETER, reloadedPassive),
+                presentProgressReading(SensorProgressMeasurements.measureSource(
+                        SensorMeasurementKind.PROGRESSMETER, reloadedPassive)),
                 "passive EU cell host must not be a battery adapter source");
 
         // (b) Electric heater 10001: a real EnergyConverterBlockEntity, excluded from battery adapters.
@@ -501,8 +501,8 @@ class B04BatteryProgressMeasurementsTest {
                         .getCompound("gt6modern_energy_converter").getLong("storage"),
                 "converter persisted storage retained");
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(
-                        SensorMeasurementKind.PROGRESSMETER, reloadedConverter),
+                presentProgressReading(SensorProgressMeasurements.measureSource(
+                        SensorMeasurementKind.PROGRESSMETER, reloadedConverter)),
                 "energy converter host must not be a battery adapter source");
 
         // (c) Basic machine 20001: a real MachineBlockEntity with a basicProcessing stream, excluded.
@@ -512,8 +512,15 @@ class B04BatteryProgressMeasurementsTest {
         assertNotNull(((MachineBlockEntity) basicBe).basicProcessing(),
                 "legacy 20001 must expose a basicProcessing stream");
         assertEquals(SensorReading.ZERO,
-                SensorProgressMeasurements.measureSource(
-                        SensorMeasurementKind.PROGRESSMETER, basicBe),
+                presentProgressReading(SensorProgressMeasurements.measureSource(
+                        SensorMeasurementKind.PROGRESSMETER, basicBe)),
                 "basic processing machine host must not be a battery adapter source");
+    }
+
+    private static org.gt6modern.core.machine.sensor.SensorReading presentProgressReading(
+            java.util.Optional<org.gt6modern.core.machine.sensor.SensorReading> reading) {
+        org.junit.jupiter.api.Assertions.assertTrue(reading.isPresent(),
+            "existing progress source must remain representable");
+        return reading.orElseThrow();
     }
 }
