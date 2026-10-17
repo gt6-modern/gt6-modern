@@ -343,6 +343,12 @@ Commands/tests run and their results.
 ### Documentation updated
 Which of `LEGACY_MAPPING.md`, `DECISIONS.md`, `PARITY_MATRIX.md` changed.
 
+### Test reachability
+For every production class this task added or changed, name the test class that covers it (unit test or GameTest). List any uncovered class individually with the reason or the declared exemption; a pure datagen provider covered by the double-run zero-diff check is an accepted exemption. "Tests exist and pass" is not the same as "this class is reachable from a test". See `docs/WORKFLOW/CONVENTIONS.md` §9.1.
+
+### Duplication
+State whether this task introduced a second implementation of an existing capability. If it did, reference the `DECISIONS.md` entry that records why the duplication is necessary and what the convergence condition is. Existing duplication is not retroactively in scope. See `docs/WORKFLOW/CONVENTIONS.md` §9.2.
+
 ### Risks / TODO
 Only unresolved items relevant to the completed task.
 
