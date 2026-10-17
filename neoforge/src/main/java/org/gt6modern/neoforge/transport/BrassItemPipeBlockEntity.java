@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.gt6modern.core.machine.sensor.SensorReading;
+import org.gt6modern.core.transport.BrassItemPipeProgress;
 import org.gt6modern.core.transport.ItemPipeRouting;
 import org.gt6modern.core.transport.StarterTransportTypes;
 import org.gt6modern.core.transport.TransportNodeId;
@@ -140,6 +142,17 @@ public final class BrassItemPipeBlockEntity extends BlockEntity
                 return unavailableItemOwner() ? ItemStack.EMPTY : delegate.extractItem(slot, amount, simulate);
             }
         };
+    }
+
+    /**
+     * Read-only projection of the real stack-transfer budget in the supplied server epoch.
+     * Legacy PipeItem progress is transfer count * 64 / capacity * 64, not moved item count.
+     * An expired window reads zero without resetting the persisted counter or dirtying the host.
+     */
+    public SensorReading progressSensorReading(long gameTime) {
+        if (hasUnreadableRetrieverSnapshot()) return SensorReading.ZERO;
+        return BrassItemPipeProgress.reading(
+            counterWindow, transfersThisWindow, TRANSFER_CAPACITY_PER_SECOND, gameTime);
     }
 
     public int lastTransferredItems() {

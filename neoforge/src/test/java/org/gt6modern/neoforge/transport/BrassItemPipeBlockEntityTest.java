@@ -38,6 +38,70 @@ class BrassItemPipeBlockEntityTest {
         RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
 
     @Test
+    void progressReadsTransferCountWindowWithoutMutatingSavedState() {
+        BrassItemPipeBlockEntity pipe = pipe(BlockPos.ZERO);
+        pipe.itemHandler(null).insertItem(0, new ItemStack(Items.COPPER_INGOT, 32), false);
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(0, 64),
+            pipe.progressSensorReading(40));
+        pipe.incrementTransferCounter(40);
+        CompoundTag before = pipe.savePipeData(REGISTRIES);
+        for (long time : new long[] {40, 59, 40}) {
+            assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(64, 64),
+                pipe.progressSensorReading(time));
+        }
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(0, 64),
+            pipe.progressSensorReading(60));
+        assertEquals(before, pipe.savePipeData(REGISTRIES),
+            "reading an expired window must not reset the real budget");
+        assertEquals(32, pipe.itemHandler(null).getStackInSlot(0).getCount());
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(64, 64),
+            pipe.progressSensorReading(40), "a projected read must not mutate the saved epoch");
+    }
+
+    @Test
+    void progressRejectsFreshAndPreviouslyCountedQuarantinedOwnersUntilValidReplacement() {
+        for (boolean previouslyCounted : new boolean[] {false, true}) {
+            // Recovery stages a real Brass owner, so its block state must match that registered type.
+            BrassItemPipeBlockEntity pipe = new BrassItemPipeBlockEntity(BlockPos.ZERO,
+                org.gt6modern.neoforge.registration.Gt6Blocks.BRASS_ITEM_PIPE.get().defaultBlockState());
+            if (previouslyCounted) pipe.incrementTransferCounter(40);
+            CompoundTag valid = new CompoundTag();
+            pipe.saveAdditional(valid, REGISTRIES);
+            CompoundTag opaque = valid.copy();
+            // The exact paid identity is retained inside an invalid attachment envelope.
+            opaque.putString("gt6modern_attachments", "gt6modern:cover_retriever_item");
+            pipe.loadAdditional(opaque, REGISTRIES);
+            assertTrue(pipe.hasUnreadableRetrieverSnapshot());
+            assertEquals(org.gt6modern.core.machine.sensor.SensorReading.ZERO, pipe.progressSensorReading(40));
+            assertEquals(org.gt6modern.core.machine.sensor.SensorReading.ZERO, pipe.progressSensorReading(60));
+            CompoundTag retained = new CompoundTag();
+            pipe.saveAdditional(retained, REGISTRIES);
+            assertEquals(opaque, retained, "progress reads must preserve the complete opaque snapshot");
+            pipe.loadAdditional(valid, REGISTRIES);
+            assertFalse(pipe.hasUnreadableRetrieverSnapshot());
+            assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(previouslyCounted ? 64 : 0, 64),
+                pipe.progressSensorReading(40));
+            CompoundTag recovered = new CompoundTag();
+            pipe.saveAdditional(recovered, REGISTRIES);
+            assertEquals(valid, recovered, "valid replacement must restore the existing schema unchanged");
+        }
+    }
+
+    @Test
+    void progressRestoresExistingCounterWithoutChangingPersistenceSchema() {
+        BrassItemPipeBlockEntity original = pipe(BlockPos.ZERO);
+        original.incrementTransferCounter(40);
+        CompoundTag saved = original.savePipeData(REGISTRIES);
+        BrassItemPipeBlockEntity restored = pipe(BlockPos.ZERO);
+        restored.loadPipeData(saved, REGISTRIES);
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(64, 64),
+            restored.progressSensorReading(59));
+        assertEquals(new org.gt6modern.core.machine.sensor.SensorReading(0, 64),
+            restored.progressSensorReading(60));
+        assertEquals(saved, restored.savePipeData(REGISTRIES));
+    }
+
+    @Test
     void exposesPneumaticItemFamilyAndRejectsFluidPipeFamily() {
         BrassItemPipeBlockEntity first = pipe(BlockPos.ZERO);
         BrassItemPipeBlockEntity second = pipe(BlockPos.ZERO.east());

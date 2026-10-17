@@ -143,7 +143,8 @@ class B04ForwardedProgressMeasurementsTest {
             assertFalse(ExtenderTargetResolver.acceptsProgressTarget(profile, brassPipe),
                     "brass item pipe " + profile);
         }
-        // Brass has no invented provider: the existing leaf still reports ZERO.
+        // The real provider exists, but an unplaced terminal has no authoritative server epoch.
+        assertEquals(new SensorReading(0, 64), brassPipe.progressSensorReading(42));
         assertEquals(SensorReading.ZERO,
                 SensorProgressMeasurements.measureSource(SensorMeasurementKind.PROGRESSMETER, brassPipe));
     }
