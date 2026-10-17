@@ -728,8 +728,13 @@ drill passes Y relative to the dimension minimum into its legacy five-block gate
 rejects uninitialized floors and synchronizes cached floor BE block state before
 initializing the winning material. Controller acquisition uses modern
 `gt6modern:circuit6/7/8` tags: tier 6 directly includes technological item 30306
-and nests higher-tier tags; tiers 7/8 currently have no native producers, which
-B02 must supply against these IDs. The restored general ingredient codec does
+and nests higher-tier tags. Pinned `MultiItemTechnological.java:700–705`
+registers native circuits T1–T6 (30301–30306), not native T7–T9 identities.
+The existing tier 7/8 tags have no native providers; their acquisition requires
+a real, source-justified provider or a separately approved design decision,
+not an assumed B02 obligation to manufacture nonexistent native IDs.
+The same boundary leaves Robot Arm T7–T9 acquisition open while preserving all
+ten runtime profiles and the current native-circuit recipe tiers 0–6. The restored general ingredient codec does
 not automatically translate a literal legacy `gt:circuit`; the food
 `legacy_oredict` converter is separate. No runtime namespace change follows from
 the lost candidate's earlier naming choice. Spring visuals are a derived blockstate cache
