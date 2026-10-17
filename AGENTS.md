@@ -344,10 +344,10 @@ Commands/tests run and their results.
 Which of `LEGACY_MAPPING.md`, `DECISIONS.md`, `PARITY_MATRIX.md` changed.
 
 ### Test reachability
-For every production class this task added or changed, name the test class that covers it (unit test or GameTest). List any uncovered class individually with the reason or the declared exemption; a pure datagen provider covered by the double-run zero-diff check is an accepted exemption. "Tests exist and pass" is not the same as "this class is reachable from a test". See `docs/WORKFLOW/CONVENTIONS.md` §9.1.
+For every production class this task added or changed, name the test class **and the test method** that covers it — a filename alone is not enough. Use identifier-boundary matching, not bare substring, and do not count a class that merely appears in an import or as a parameter type. When the class has **10 or more public methods or the file is 200 lines or longer**, list the covering test per public method. List every uncovered class or method individually with the reason or the declared exemption; a pure datagen provider covered by the double-run zero-diff check, and a record/DTO with no testable behavior, are accepted exemptions. "Tests exist and pass" is not the same as "this class is reachable from a test". See `docs/WORKFLOW/CONVENTIONS.md` §9.1.
 
 ### Duplication
-State whether this task introduced a second implementation of an existing capability. If it did, reference the `DECISIONS.md` entry that records why the duplication is necessary and what the convergence condition is. Existing duplication is not retroactively in scope. See `docs/WORKFLOW/CONVENTIONS.md` §9.2.
+State whether this task introduced a **structural clone** — a second implementation of an existing capability where each copy is 100 lines or more, or where the duplicated body carries state, persistence, networking or registration logic. If it did, reference the `DECISIONS.md` entry that records why the duplication is necessary and what the convergence condition is. Mechanical small helpers (under 30 lines of stateless factory/constructor code) and `RuleCatalog` row tables are not blockers; record them only. Existing duplication is not retroactively in scope, and the bounded coexistence of the three transport lanes stays governed by D159. See `docs/WORKFLOW/CONVENTIONS.md` §9.2.
 
 ### Risks / TODO
 Only unresolved items relevant to the completed task.

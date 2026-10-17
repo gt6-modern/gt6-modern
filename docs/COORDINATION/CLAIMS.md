@@ -13,9 +13,9 @@
 5. 代码按包开分支和 PR，允许可审查的完整功能阶段；仍须独立审查。DELIVERED_PR 只表示候选待审，阶段合并不等于整包完成。达到整包 DoD 且当前 main 证据有效，才标 COMPLETE_ON_MAIN。
 6. 公共注册入口同一时段只设一个写入者，在“写入范围”栏登记；聚合账本由 B00 恢复 owner 暂管，显式交接后由 B11 集成者维护。
 7. **完结门槛（叠加在规则 5 之上）**：标 `COMPLETE_ON_MAIN` 前必须同时满足下列两项，缺任一项只能保持 `DELIVERED_PR`/`ACTIVE`。
-   - **测试可达**：本包新增/修改的每个生产类，都要能指明覆盖它的测试类（单元测试或 GameTest）；未覆盖的类须在包报告中逐类列出并说明理由或豁免（纯 datagen provider 由双跑零 diff 承担属可声明豁免）。判定方式见 `docs/WORKFLOW/CONVENTIONS.md` §9.1。
-   - **重复不增加**：本包不得引入同能力的第二份实现；确需并存时须在 `docs/DECISIONS.md` 记一条决定并写明收敛条件。存量重复不追溯，仅在本次实际触及该文件时顺带收敛，见 §9.2。
-   这两条是对既有工作的新增判据，不追溯已标 `COMPLETE_ON_MAIN` 的历史包（如 B00/B01 的既有缺口另由 Issue 承接）；它们不替代独立审查、test/build 与 GameTest 验收。
+   - **测试可达**：默认档——写出「新增/修改的生产类 -> 覆盖它的测试类 + 具体测试方法名」，判定用标识符边界检索，不能只写文件名、不能只算 import/参数类型出现。加强档（public 方法 >= 10 或文件 >= 200 行）——逐 public 方法列出覆盖它的测试方法。uncovered 的类/方法须在包报告中逐个说明理由或声明豁免（纯 datagen provider 由双跑零 diff 承担、无可测行为的纯 record/DTO 属可声明豁免）。详见 `docs/WORKFLOW/CONVENTIONS.md` §9.1。
+   - **重复不增加**：本包不得引入**结构性克隆**（同能力第二份实现且每份 >= 100 行，或重复体含状态/持久化/网络/注册逻辑）；确需并存须在 `docs/DECISIONS.md` 记决定并写明收敛条件。**机械小工具重复**（< 30 行纯工厂/构造辅助）与 **RuleCatalog 行表** 不构成阻塞，仅记账。运输三 lane 的有界共存以 D159 为准。详见 §9.2。
+   这两条是对既有工作的新增判据，不追溯已标 `COMPLETE_ON_MAIN` 的历史包（如 B00/B01 的既有缺口另由 Issue 承接）；不追溯在途 `ACTIVE` 包已登记的写入窗口；不替代独立审查、test/build 与 GameTest 验收。
 
 状态定义：OPEN 可领；ACTIVE 实现中；PARTIAL 部分交付且暂停实现；DELIVERED_PR 待独立审查/合并；GATED 缺前置；BLOCKED 有明确阻塞；COMPLETE_ON_MAIN 完整交付且当前主线验收成立。继续写入的 PARTIAL/DELIVERED_PR 必须转 ACTIVE。
 
