@@ -875,7 +875,8 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
-        if (isMaterialChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
+        if ((isMaterialChest() || CatalogChestRuntime.isLootChest(entry))
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
             host.recheckMaterialChestOpeners();
         }
         super.tick(state, level, pos, random);
@@ -894,7 +895,8 @@ public class MachineBlock extends BaseEntityBlock {
     ) {
         if (entry == null) return null;
         if (level.isClientSide) {
-            if (!isMaterialChest() || type != Gt6BlockEntities.familyType(entry.family())) return null;
+            if (!(isMaterialChest() || CatalogChestRuntime.isLootChest(entry))
+                    || type != Gt6BlockEntities.familyType(entry.family())) return null;
             return (tickLevel, tickPos, tickState, tickEntity) -> MachineBlockEntity.clientTick(
                 tickLevel, tickPos, tickState, (MachineBlockEntity) tickEntity);
         }
