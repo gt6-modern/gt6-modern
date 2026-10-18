@@ -39,7 +39,10 @@ Do not guess legacy behavior when the source can be inspected.
 The Owner-approved plan effective 2026-10-03 is
 [`docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`](docs/PLANS/PROJECT-DELIVERY-2026-10-03.md):
 **B00–B11** are the twelve base-content delivery packages, **B12** is optional
-compatibility, and **B13** is release hardening. Claim work only in the current
+compatibility, and **B13** is release hardening. **MP01** is the Owner-approved
+independent later real-multiplayer acceptance task (2026-10-18), outside
+implementation-package completion; see the active plan for its boundary.
+Claim work only in the current
 board at the top of [`docs/COORDINATION/CLAIMS.md`](docs/COORDINATION/CLAIMS.md).
 
 The old forty `P12-*` packages, 32–50 package-count rule, 3/5/10-task batches,
