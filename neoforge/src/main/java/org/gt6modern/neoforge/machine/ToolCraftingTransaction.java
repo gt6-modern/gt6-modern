@@ -34,6 +34,9 @@ public final class ToolCraftingTransaction {
         }
         return grid;
     }
+    static CraftingInput selectionInput(ToolCraftingTableBlockEntity table) {
+        return CraftingInput.of(3, 3, recipeGrid(table, snapshot(table)));
+    }
     public static ItemStack preview(ToolCraftingTableBlockEntity table) {
         var level = table.getLevel();
         if (level == null || level.isClientSide) return ItemStack.EMPTY;
@@ -43,16 +46,16 @@ public final class ToolCraftingTransaction {
     }
     public static boolean craft(ToolCraftingTableBlockEntity table, Player player, ToolCraftingTableMenu menu) {
         var level = table.getLevel();
-        if (level == null || level.isClientSide || !menu.stillValid(player) || player.isSpectator()) return false;
+        if (level == null || level.isClientSide || player.containerMenu != menu || !menu.stillValid(player) || player.isSpectator()) return false;
         List<ItemStack> original = snapshot(table);
         List<ItemStack> working = original.stream().map(ItemStack::copy)
             .collect(java.util.stream.Collectors.toCollection(ArrayList::new));
         var positioned = CraftingInput.ofPositioned(3, 3, recipeGrid(table, working));
         var input = positioned.input();
-        var found = level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level);
+        var found = menu.recipeForCraft(input);
         if (found.isEmpty()) return false;
         ItemStack output = found.get().value().assemble(input, level.registryAccess());
-        if (output.isEmpty()) return false;
+        if (output.isEmpty() || !menu.matchesSelectedOutput(output)) return false;
         ItemStack cursor = menu.getCarried().copy();
         if (!cursor.isEmpty() && !ItemStack.isSameItemSameComponents(cursor, output)) return false;
         if ((long) cursor.getCount() + output.getCount() > output.getMaxStackSize()) return false;

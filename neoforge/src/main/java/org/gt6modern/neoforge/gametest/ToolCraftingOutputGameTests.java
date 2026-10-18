@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import org.gt6modern.neoforge.machine.ToolCraftingTableMenu;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -33,11 +35,12 @@ public final class ToolCraftingOutputGameTests {
         table.inventory().setStackInSlot(21, new ItemStack(Items.OAK_LOG));
         player.gameMode.useItemOn(player, helper.getLevel(), ItemStack.EMPTY, InteractionHand.MAIN_HAND,
             new BlockHitResult(Vec3.atCenterOf(absolute).add(0, .5, 0), Direction.UP, absolute, false));
-        var menu = player.containerMenu;
+        var menu = (ToolCraftingTableMenu) player.containerMenu;
         int output = java.util.stream.IntStream.range(0, menu.slots.size())
             .filter(index -> menu.slots.get(index).x == 135 && menu.slots.get(index).y == 64)
             .findFirst().orElseThrow(() -> new GameTestAssertException("crafting output slot is not present"));
-        menu.clicked(output, 0, ClickType.PICKUP, player);
+        menu.broadcastChanges();
+        menu.clickMenuButton(player, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
         ItemStack carried = menu.getCarried();
         if (!carried.is(Items.OAK_PLANKS) || carried.getCount() != 2) {
             throw new GameTestAssertException("actual table output click did not craft the source two oak planks");

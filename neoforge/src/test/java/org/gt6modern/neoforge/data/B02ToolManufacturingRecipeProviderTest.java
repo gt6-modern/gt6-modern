@@ -19,7 +19,7 @@ class B02ToolManufacturingRecipeProviderTest {
         var folder = root.resolve("data/gt6modern/recipe/b02");
         List<Path> paths;
         try (var files = Files.walk(root)) { paths = files.filter(Files::isRegularFile).sorted().toList(); }
-        assertEquals(2, paths.size());
+        assertEquals(3, paths.size());
         var before = new java.util.ArrayList<String>();
         for (var path : paths) before.add(Files.readString(path));
         var stone = read(folder, "stone_hardhammer");
@@ -36,7 +36,16 @@ class B02ToolManufacturingRecipeProviderTest {
         assertEquals("craftingToolHardHammer", head.getAsJsonObject("key").getAsJsonObject("h").get("tool").getAsString());
         assertEquals("gt6modern:form_tool_head_hammer", head.getAsJsonObject("result").get("id").getAsString());
         assertEquals("gt6modern:iron", head.getAsJsonObject("result").getAsJsonObject("components").get("gt6modern:material_id").getAsString());
-        for (var name : List.of("stone_hardhammer", "iron_hammer_head")) {
+        var iron = read(folder, "iron_hardhammer");
+        assertEquals("gt6modern:source_shapeless", iron.get("type").getAsString());
+        var ingredients = iron.getAsJsonArray("ingredients");
+        assertEquals(2, ingredients.size());
+        var headInput = ingredients.get(0).getAsJsonObject().getAsJsonObject("ingredient");
+        assertEquals("gt6modern:form_tool_head_hammer", headInput.get("items").getAsString());
+        assertEquals("gt6modern:iron", headInput.getAsJsonObject("components").get("gt6modern:material_id").getAsString());
+        assertEquals("minecraft:stick", ingredients.get(1).getAsJsonObject().getAsJsonObject("ingredient").get("item").getAsString());
+        assertHammer(iron, "iron", 25600);
+        for (var name : List.of("stone_hardhammer", "iron_hammer_head", "iron_hardhammer")) {
             var source = read(folder, name).getAsJsonObject("source");
             assertEquals(4, source.size());
             assertTrue(source.get("sourceEntryKey").getAsString().endsWith("@3703e40308c8c030763fd6297dea8b210d2a77b1"));
