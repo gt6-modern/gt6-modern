@@ -1261,5 +1261,9 @@ and the52 `Loader_MultiTileEntities.kinetic` axle registrations map to
 (REWRITE_PLATFORM). Base09's explicit mask/paid wrench/reciprocal connections,
 Base11's straight-axis restriction and Base04's overload pop-off supply the
 platform behavior. `MultiTileEntityTachometer.mTransferredLast` remains a
-read-only downstream contract, not B04 dispatch in this stage. Prepared source
-and tests are unexecuted; see the [candidate report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+read-only downstream contract, not B04 dispatch in this stage. Exact-source
+compilation, focused tests, eight ordinary native cases and independent A/B/C
+restart acceptance pass. The report binds results to executed tree `bcae5857`
+and unchanged Java hashes; documentation heads have different trees. Latest-head
+review/official CI and merge gates remain separate, and B03 stays incomplete.
+See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
