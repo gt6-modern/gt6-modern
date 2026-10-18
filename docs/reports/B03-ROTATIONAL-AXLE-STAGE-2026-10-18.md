@@ -4,9 +4,11 @@
 
 Owner GPTdot; branch `agent/dot/b03-power-storage`; coordinated base
 `e09112988e7cc8a321130df5a5fc85b36f5d8c85`. This report describes a source-prepared
-candidate. Compilation, JUnit, native tests, independent restart processes,
-full test/build and independent review are **NOT_RUN**. No delivery or completion
-claim follows from this document. B03 remains ACTIVE.
+candidate. Main/test compilation, focused checks, eight ordinary native cases
+and independent A/B/C restart acceptance now pass on the source identified below.
+Independent static review is clear. Latest-head Codex review, official required CI
+and merge requirements are separate gates. No whole-package completion follows;
+B03 remains ACTIVE.
 
 ## Source and profile evidence
 
@@ -89,10 +91,58 @@ server-side tests, not independent connected multiplayer clients.
 
 ## Validation
 
-`git diff --check`: PASS during source preparation. All Java/Gradle/native and
-restart execution: NOT_RUN, awaiting root's single-JVM lane. Existing accepted
-resource/heap driver and final-source binding are mandatory. No generated files
-were changed. No actual client rotation-animation observation is claimed.
+Executed source: local `8c14aa1ae7a159198bd2669377537e3278a172f4`, remote
+`f52ef3fa4a71ec831e5a8ca797b35d7707cb9c7a`, exact tree
+`bcae5857c23ffa575d04e745619f3b2d633f77a4`. Subsequent evidence-only documentation
+commits do not change the Java hashes listed below; their Git trees are different
+and are not presented as the original executed tree.
+
+- `git diff --check`: PASS.
+- `focused-r2`: main/test compilation PASS; `B03AxleRuntimeTest` 5/5 newly executed,
+  zero skips/failures/errors. Unchanged `RotationalAxleStateTest` 5/5 was retained
+  by Gradle UP-TO-DATE from the prior successful run, not freshly executed.
+- `native-r2`: 8/8 ordinary native cases PASS. This includes real paid placement,
+  denied reciprocal/remote wrench permissions with no payment, real crank and
+  finite cell/motor world-water removal, publication/axis/overload behavior,
+  actual unloaded chunk plus removed old owner, and paired marked/unmarked
+  paid-cover rejection → save → fresh-owner quarantine → valid recovery.
+- `restart-A-r3`, `restart-B-r3`, `restart-C-r3`: PASS in three independent
+  server processes. Each server exited 0 after save-all flush and stop. Shared
+  persisted run `59b16164-fca6-486b-95b5-1a01256dd388`; process UUIDs:
+  A `d433fc46-e6f0-4d33-9ed4-15faae88fd11`,
+  B `6ea377be-e0db-4c0a-a945-84625654dbc5`,
+  C `237404b0-b685-486a-8156-1c2fa7eaa492`.
+  A published genuine 16 RU and saved the configured mask. B restored mask48
+  with zero transient telemetry, revoked the removed handler and observed exactly
+  one actual axle drop with entity tracking loaded/ticking. C found the axle
+  still removed, exactly one recovered item and no replayed drops.
+
+Raw native evidence retains complete server logs, RCON command/results, exact
+structure metadata, official result-marker observations, source hashes, process
+arguments and terminal summaries. Runs used the managed JDK21/Gradle launcher,
+one worker, 1 GiB Gradle heap and 2560 MiB server heap, with RAM/disk floors.
+No full local suite, real connected multiplayer or client-animation observation
+is claimed. No generated resources changed.
+
+The initial `restart-B-r1` failure is retained rather than rewritten: synchronous
+chunk block loading preceded entity-section readiness. Saved entity NBT contained
+exactly one axle item at `(45216.5640,200.5253,45216.5013)`, age0, despite the immediate
+query missing it. The fixture now waits for actual entity tracking before exact
+count/no-replay assertions; product drop semantics and count1 were not weakened.
+`restart-A-r2` passed alone before subsequent product review fixes; it is not
+counted as a complete ABC run or evidence for the final source.
+
+### Executed Java source SHA-256
+
+- `core/src/main/java/org/gt6modern/core/transport/energy/RotationalAxleState.java`: `9e3ebc4708fce5f253ddbc8020ab0e4d65bede1d4440d0361afb22761c23d47f`
+- `core/src/test/java/org/gt6modern/core/transport/energy/RotationalAxleStateTest.java`: `e325c1011a2aa256a47b5562c57f7c3d5bebc450a9525535944c9316a9b1e3b0`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogAxleRuntime.java`: `78867b5949390112634a468c509e02c3e6fedfc5a34a5511fd29e91d0b470082`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlock.java`: `e182dbf8430f98343fd629975d421803460df63cf945ef30f02b56b2e336968e`
+- `neoforge/src/main/java/org/gt6modern/neoforge/transport/CatalogTransportBlockEntity.java`: `b423916ccfdb5d4275b67e4db56aaa2548047760ee27ce14bd0346c6d806076f`
+- `neoforge/src/main/java/org/gt6modern/neoforge/machine/HandCrankBlockEntity.java`: `fea481169541aed8f6426772bf460033642799264176409f003c43e7a310517c`
+- `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B03AxleTransferGameTests.java`: `456b0f2625416106fc6343d06b11d6ff30e25cb244b7ddbb2bbce148a9ee1913`
+- `neoforge/src/main/java/org/gt6modern/neoforge/gametest/B03AxleLifecycleGameTests.java`: `d718aea6c0dabded83cf26351ea3498518400a37a5c0ead71a54744ec7d0da97`
+- `neoforge/src/test/java/org/gt6modern/neoforge/transport/B03AxleRuntimeTest.java`: `d6f1a3971615e0b65e0f058f93dba5cc9aaf3f7f756243a3d91cd994979a93a9`
 
 ## Independent-review corrections
 
@@ -111,7 +161,7 @@ Review identified three issues corrected in the next candidate:
   placement cases cover solid obstruction, blocked peer cover, permitted peer
   reciprocity and replaceable-air placement, including persisted masks and payment.
 
-These added regressions remain NOT_RUN until the single-JVM lane is granted.
+These regressions passed in the final-source runs listed above.
 
 ## Remaining B03 work
 
@@ -139,5 +189,6 @@ Placement and wrench changes share a player permission preflight for the owner,
 direct reciprocal peer and perpendicular peers that would be disconnected. The
 selected peer is always checked even when currently disconnected. Native regression
 cases cover denied direct/remote peers, unchanged connection masks and unpaid tools,
-then authorized connection and denied reciprocal disconnection. These new checks
-and save-to-fresh-owner regressions require final-source execution and review.
+then authorized connection and denied reciprocal disconnection. These checks and
+save-to-fresh-owner regressions passed final-source execution and independent static
+review; latest-head repository review and official CI remain separate requirements.
