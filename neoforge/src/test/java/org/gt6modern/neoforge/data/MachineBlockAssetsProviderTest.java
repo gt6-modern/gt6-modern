@@ -6,6 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
+import java.io.IOException;
+import org.gt6modern.core.machine.MachineCatalog;
+import org.gt6modern.core.machine.MachineCatalogEntry;
+import com.google.gson.JsonArray;
 import org.junit.jupiter.api.Test;
 
 class MachineBlockAssetsProviderTest {
@@ -388,5 +392,46 @@ class MachineBlockAssetsProviderTest {
                 }
             }
         }
+    }
+
+    /**
+     * The thirteen multiblock_energy mains this batch owns resolve through S9_MULTIBLOCK_MAINS to
+     * their own NBT_TEXTURE directory, and their colored layer carries the per-material tint
+     * while the overlay layer does not.
+     */
+    @Test
+    void remainingMultiblockEnergyMainsResolveTheirNbtTextureDirectories() throws IOException {
+        int[][] groups = {{17197, 17197}, {17211, 17214}, {17221, 17224}, {17231, 17234}};
+        String[] dirs = {"largeheatexchanger", "largeturbine", "largedynamo", "gasturbine"};
+        int checked = 0;
+        for (int g = 0; g < groups.length; g++) {
+            for (int tail = groups[g][0]; tail <= groups[g][1]; tail++) {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                    "gt6modern", "machine/multiblock_energy/" + tail);
+                MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                    entryFor(tail), id);
+                assertTrue(model != null, "no S9 model for " + tail);
+                assertEquals(true, model.facing(), "mains are facing machines: " + tail);
+                JsonObject json = model.json();
+                JsonObject textures = json.getAsJsonObject("textures");
+                assertTrue(!textures.has("all"), id + " must not fall through to the placeholder");
+                assertEquals("gt6modern:block/machine/multiblockmains/" + dirs[g] + "/colored/side",
+                    textures.get("side").getAsString(), "side of " + tail);
+                // The base pass is tinted per material; the overlay pass is not.
+                JsonArray elements = json.getAsJsonArray("elements");
+                assertEquals(2, elements.size(), "base plus overlay: " + tail);
+                assertTrue(elements.get(0).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject("north").has("tintindex"), "base must be tinted: " + tail);
+                assertTrue(!elements.get(1).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + tail);
+                checked++;
+            }
+        }
+        assertEquals(13, checked, "the thirteen multiblock energy mains");
+    }
+
+    private static MachineCatalogEntry entryFor(int tail) {
+        return MachineCatalog.loadDefault().entries().stream()
+            .filter(e -> e.id().path().endsWith("/" + tail)).findFirst().orElseThrow();
     }
 }
