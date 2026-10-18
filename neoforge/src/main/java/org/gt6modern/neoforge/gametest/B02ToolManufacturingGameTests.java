@@ -107,6 +107,20 @@ public final class B02ToolManufacturingGameTests {
         ItemStack prospector = craft(fixture, grid);
         require(prospector.is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
             ResourceLocation.parse("gt6modern:prospector"))), "real head did not craft Prospector");
+        require(prospector.getDamageValue() == 0 && prospector.getMaxDamage() == 256,
+            "manufactured Prospector must start with D148 durability");
+        player.setItemInHand(InteractionHand.MAIN_HAND, prospector);
+        var stonePos = new BlockPos(4, 1, 3);
+        helper.setBlock(stonePos, Blocks.STONE);
+        var absoluteStone = helper.absolutePos(stonePos);
+        var useResult = prospector.useOn(new net.minecraft.world.item.context.UseOnContext(player,
+            InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(absoluteStone),
+                Direction.UP, absoluteStone, false)));
+        require(useResult == net.minecraft.world.InteractionResult.CONSUME,
+            "actually manufactured Prospector did not perform its stone probe");
+        require(player.getMainHandItem().getCount() == 1 && player.getMainHandItem().is(prospector.getItem())
+            && player.getMainHandItem().getDamageValue() == 10 && prospector.getMaxDamage() == 256,
+            "actually manufactured Prospector did not preserve D148 durability and10 paid wear");
         return worn.copy();
     }
 
