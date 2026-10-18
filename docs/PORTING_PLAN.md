@@ -4,6 +4,11 @@
 > [PROJECT-DELIVERY-2026-10-03.md](PLANS/PROJECT-DELIVERY-2026-10-03.md)
 > for package boundaries, dependencies and acceptance: B00–B11 are twelve base
 > packages, B12 is optional compatibility, and B13 is release hardening.
+> Owner update 2026-10-18: [MP01](PLANS/PROJECT-DELIVERY-2026-10-03.md#mp01)
+> independently owns all later real-multiplayer acceptance. Implementation
+> package closure, including B04 and B11, does not wait on MP01; final release
+> consumes its applicable candidate evidence. Server-authority/runtime correctness
+> and existing unit/integration/GameTests remain implementation responsibilities.
 > New claims belong only in the current board at the top of
 > [CLAIMS.md](COORDINATION/CLAIMS.md). ACTIVE implementation packages have no
 > repository-wide numeric cap; dependencies, accountable ownership, exact write
@@ -1615,12 +1620,18 @@ Phase 12 is complete only when:
 - the base progression is obtainable and machine-consumable end to end;
 - all registry, assets, localization and provenance inventories have zero gap;
 - deterministic unit/integration/GameTests, clean build, dedicated server,
-  save/chunk/multiplayer tests and graphical client validation pass;
+  save/chunk tests and applicable graphical client validation pass;
 - the exact tested JAR and coverage-ledger digest are recorded;
 - broad GT6 parity is no longer `NOT_STARTED` in `PARITY_MATRIX.md`.
 
+Real-multiplayer acceptance formerly listed here is owned and tracked independently
+by MP01 under the 2026-10-18 Owner decision. B11/T129 integration delivery may
+close without MP01 completion; that does not assert multiplayer acceptance or
+release readiness. The final overall/release evidence must include applicable
+MP01 results. Neither MP01 activation nor B11 closure waits on the other.
+
 The former first T127 batch therefore proves only the migration pipeline.
-Phase 13 must not begin before T129 passes.
+Phase 13 must not begin before the B11/T129 integration requirements above pass.
 
 ---
 
@@ -1669,7 +1680,10 @@ Repeated:
 
 ## T142 — Multiplayer soak tests
 
-Focus on concurrency/duplication.
+Focus on concurrency/duplication. Execution and evidence belong to the single
+independent [MP01 task](PLANS/PROJECT-DELIVERY-2026-10-03.md#mp01), together with
+all real multiplayer smoke/concurrent-session acceptance. This retained T ID
+is a coverage reference, not a second claim or implementation-package gate.
 
 ## T143 — Performance profiling
 
@@ -1694,7 +1708,7 @@ Every missing legacy subsystem must be either:
 Required:
 - clean build/test;
 - dedicated server load;
-- multiplayer smoke;
+- applicable release-candidate MP01 multiplayer smoke/concurrency/soak evidence;
 - no known critical dupe;
 - versioned saves;
 - documented licenses/provenance;
@@ -1752,7 +1766,9 @@ Release gates T140–T145 satisfied.
 
 The delivery package is the unit of ownership and completion. Use the B00–B13
 boundaries in `docs/PLANS/PROJECT-DELIVERY-2026-10-03.md`; B00–B11 are the
-twelve base packages. There is no 32–50 package-count requirement. Each package
+twelve base packages. MP01 is the explicitly Owner-approved independent later
+multiplayer acceptance task in the same current board. There is no 32–50
+package-count requirement. Each package
 has one accountable owner in the current CLAIMS board, a defined dependency
 boundary and full runtime/presentation acceptance criteria. ACTIVE implementation
 packages have no repository-wide numeric cap; dependencies and exact write-scope
@@ -1773,7 +1789,9 @@ after its full acceptance boundary has been independently reviewed, merged
 and verified on main. Do not force an entire package into one oversized PR.
 
 Do not create project tasks solely for a file, ledger key range, audit batch,
-test-only slice, agent role or an even division of work. Necessary supporting
+test-only slice, agent role or an even division of work. The specifically approved
+MP01 boundary is defined by the active plan; it does not authorize other test-only
+microtasks. Necessary supporting
 checks and fixes stay with the responsible package. If a genuinely separate
 delivery boundary is discovered, update the current plan and old-to-new mapping
 before claiming it; do not revive historical T/P12 micro-slices.

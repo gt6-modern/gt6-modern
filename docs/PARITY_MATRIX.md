@@ -1,5 +1,20 @@
 # GT6 Modern Parity Matrix
 
+## Current multiplayer acceptance ownership — 2026-10-18
+
+The Owner moved all real multiplayer acceptance to the single independent later
+[MP01 task](PLANS/PROJECT-DELIVERY-2026-10-03.md#mp01). This supersedes only the
+ownership/gate interpretation of historical multiplayer-pending statements below,
+not their measured results. B04 and all other implementation packages, including
+B11 integration delivery, can close their own applicable scope independently of
+MP01. Server authority, permissions, conservation, unit/integration/GameTests,
+dedicated-server runtime and save/chunk correctness remain package requirements.
+Real clients, concurrent sessions, disconnect/reconnect and multiplayer soak
+remain unproven until MP01 supplies candidate-bound evidence; existing simulated
+player tests are not promoted to real multiplayer PASS. MP01 is currently GATED
+and unowned; no test was run by this documentation change. Final overall/release
+acceptance consumes its applicable results. See CLAIMS for current ownership.
+
 ## B00 normal-world repair follow-up (open, 2026-10-05)
 
 [PR #370](https://github.com/gt6-modern/gt6-modern/pull/370) was externally merged at head `7ca8613`, without the then-uncommitted repair candidate. The follow-up on `agent/dot/b00-native-acceptance-repairs`, based on main `a10db9a1a6631e8dd5db6f2b25f128f4961536fd` after B10/#371, carries the bounded DungeonGT anchor/own-chunk/shelf repairs, restored colored full-block dispatch and barrel nozzle adapter. The follow-up PR is tracked in [CLAIMS](COORDINATION/CLAIMS.md). Source mappings and remaining B09 terrain/shelf/Corridor3 and B04 item-1005 boundaries are recorded in [LEGACY_MAPPING](LEGACY_MAPPING.md#b00-runtime-repair-mapping-bounded-2026-10-05) and [DECISIONS](DECISIONS.md#b00-normal-world-repair-and-retained-ownership-boundaries-2026-10-05). Item 1025 remains cover-only.
@@ -167,7 +182,7 @@ Statuses:
 | Bulk localization workflow | `TESTED` | M6 | T124-T126/D064: deterministic catalog/diff/reconciliation/QA outputs preserve 100 human Chinese values, report no batch gaps/collisions, and document resource-pack contributions |
 | Large/advanced machines | `NOT_STARTED` | M6 | subsystem batches |
 | Phase 12 semantic inventory closure | `CORE_MODEL` | M6 | T128/D069-D072: deterministic ledger and fail-closed T129 task are implemented; after T127C it has 2,402 terminal, 1,290 partial and 25,427 unreviewed entries, so no Phase 12 completion claim is made |
-| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus server, persistence, multiplayer and graphical validation must pass before compatibility work |
+| Phase 12 full-content exit gate | `NOT_STARTED` | M6 | T129: all GT6-owned content and progression plus applicable server, persistence and graphical validation must pass for B11 integration delivery before compatibility work; real multiplayer acceptance is independently tracked in MP01 for final overall/release evidence |
 | EMI/JEI | `NOT_STARTED` | M6 | isolated compat |
 | Jade | `NOT_STARTED` | M6 | isolated compat |
 | AE2/other integrations | `NOT_STARTED` | M7 | optional integrations |
