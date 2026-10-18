@@ -49,6 +49,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private static final String DISABLED_OUTPUTS = "disabled_outputs";
 
     private static final String AXLE_DATA = "gt6modern_axle";
+    private static final String AXLE_QUARANTINE = "gt6modern_axle_quarantined";
     private CompoundTag unreadableAxleSnapshot;
     public boolean hasUnreadableAxleState() { return unreadableAxleSnapshot != null; }
 
@@ -528,11 +529,10 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        if (axle != null && (tag.contains(AXLE_DATA) || hasUnreadableAxleState())) {
+        if (axle != null) {
             loadAxleOwner(tag, registries);
             return;
         }
-        if (axle != null) axle.loadLegacy();
         boolean guarded = hasUnreadableRetrieverSnapshot()
             || java.util.Arrays.stream(org.gt6modern.core.attachment.AttachmentSide.values()).anyMatch(side ->
                 attachments.attachment(side).map(cover -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(cover.id())).orElse(false))
@@ -628,8 +628,15 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     private void loadAxleOwner(CompoundTag tag, HolderLookup.Provider registries) {
+        // Presence (even an unknown marker value/type) means opaque ownership, never valid legacy.
+        if (tag.contains(AXLE_QUARANTINE)) {
+            retainRejectedAxleOwner(tag, registries);
+            return;
+        }
         try {
-            if (!tag.contains(AXLE_DATA, Tag.TAG_COMPOUND) || !tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND)
+            boolean legacy = !tag.contains(AXLE_DATA) && !hasUnreadableAxleState();
+            if ((!legacy && !tag.contains(AXLE_DATA, Tag.TAG_COMPOUND))
+                    || !tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND)
                     || !tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Incomplete axle owner");
             boolean retriever = org.gt6modern.neoforge.attachment.RetrieverCoverSamples.containsRetriever(tag.get(ATTACHMENTS));
             if (retriever) org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateOwnerEnvelope(tag, true, registries);
@@ -640,16 +647,27 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                 staged.saveAdditional(normalized, registries);
                 org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateEngineRoundTrip(tag, normalized);
             }
+            // A missing axle envelope is legacy only after the complete old owner validates.
             // All semantic fields validate before any live connection, latch or paid cover changes.
+            if (legacy) axle.loadLegacy();
             loadReadable(tag, registries);
             unreadableAxleSnapshot = null;
         } catch (RuntimeException invalid) {
-            if (unreadableAxleSnapshot == null) {
-                CompoundTag retained = saveWithoutMetadata(registries).copy();
-                retained.merge(tag.copy());
-                unreadableAxleSnapshot = retained;
-            }
+            retainRejectedAxleOwner(tag, registries);
         }
+    }
+
+    private void retainRejectedAxleOwner(CompoundTag tag, HolderLookup.Provider registries) {
+        if (unreadableAxleSnapshot != null) return;
+        CompoundTag retained = saveWithoutMetadata(registries).copy();
+        // Replace each incoming field whole: recursive merge could repair invalid nested fields.
+        for (String key : tag.getAllKeys()) retained.put(key, tag.get(key).copy());
+        if (!tag.contains(AXLE_DATA)) retained.remove(AXLE_DATA);
+        if (!tag.contains(TRANSPORT_DATA)) retained.remove(TRANSPORT_DATA);
+        // Missing attachments retain only already-owned data, equally for marked and unmarked rejection.
+        // Preserve an incoming marker verbatim, including an unknown value/type.
+        if (!tag.contains(AXLE_QUARANTINE)) retained.putBoolean(AXLE_QUARANTINE, true);
+        unreadableAxleSnapshot = retained;
     }
 
     /** A rejected opaque recovery never applies even one live owner field. */

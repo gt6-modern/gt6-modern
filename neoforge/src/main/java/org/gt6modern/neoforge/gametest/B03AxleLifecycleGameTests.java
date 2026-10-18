@@ -92,7 +92,8 @@ public final class B03AxleLifecycleGameTests {
         require(paid.isEmpty() && owner.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.UP).isPresent(),
             "real paid cover installation failed");
         var installed = owner.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.UP).orElseThrow();
-        CompoundTag raw = owner.saveWithoutMetadata(helper.getLevel().registryAccess());
+        CompoundTag valid = owner.saveWithoutMetadata(helper.getLevel().registryAccess());
+        CompoundTag raw = valid.copy();
         raw.getCompound("gt6modern_axle").putInt("schema", 900);
         owner.loadWithComponents(raw, helper.getLevel().registryAccess());
         require(owner.hasUnreadableAxleState(), "future axle schema not quarantined");
@@ -126,6 +127,36 @@ public final class B03AxleLifecycleGameTests {
             helper.absolutePos(pos), player, true, owner.getBlockState().getFluidState()), "opaque player break allowed");
         require(owner.nativeEnergyHandler(Direction.NORTH).receive(PACKET, false).acceptedPackets() == 0,
             "opaque axle accepted RU");
+        // A partial incoming owner must not swallow the paid live cover or become valid legacy on reload.
+        for (boolean marked : new boolean[]{false, true}) {
+            owner.loadWithComponents(valid, helper.getLevel().registryAccess());
+            require(!owner.hasUnreadableAxleState(), "complete replacement failed to recover paid owner");
+            CompoundTag partial = valid.copy();
+            partial.remove("gt6modern_axle"); partial.remove("gt6modern_attachments");
+            if (marked) partial.putString("gt6modern_axle_quarantined", "opaque future rejection marker");
+            owner.loadWithComponents(partial, helper.getLevel().registryAccess());
+            require(owner.hasUnreadableAxleState(), "missing paid owner fields were accepted");
+            CompoundTag rejected = owner.saveWithoutMetadata(helper.getLevel().registryAccess());
+            require(rejected.contains("gt6modern_axle_quarantined")
+                && valid.get("gt6modern_attachments").equals(rejected.get("gt6modern_attachments")),
+                "partial rejection swallowed paid attachment ownership");
+            if (marked) require(partial.get("gt6modern_axle_quarantined").equals(rejected.get("gt6modern_axle_quarantined")),
+                "incoming marker value or type changed");
+            var fresh = new CatalogTransportBlockEntity(helper.absolutePos(pos), owner.getBlockState());
+            fresh.loadWithComponents(rejected, helper.getLevel().registryAccess());
+            require(fresh.hasUnreadableAxleState()
+                && rejected.equals(fresh.saveWithoutMetadata(helper.getLevel().registryAccess())),
+                "fresh owner legitimized or changed opaque paid fallback");
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            player.setShiftKeyDown(true);
+            require(owner.getBlockState().useWithoutItem(helper.getLevel(), player, hit) == net.minecraft.world.InteractionResult.FAIL
+                && player.getInventory().countItem(coverItem) == 0, "partial quarantine returned a duplicate cover");
+            fresh.loadWithComponents(valid, helper.getLevel().registryAccess());
+            require(!fresh.hasUnreadableAxleState()
+                && !fresh.saveWithoutMetadata(helper.getLevel().registryAccess()).contains("gt6modern_axle_quarantined")
+                && fresh.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.UP).orElseThrow().equals(installed),
+                "full valid replacement did not recover the original paid cover");
+        }
         helper.succeed();
     }
 

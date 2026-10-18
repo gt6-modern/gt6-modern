@@ -102,7 +102,7 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
             net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
         super.setPlacedBy(level, pos, state, placer, stack);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner
-                && owner.axleRuntime() != null) owner.axleRuntime().placed();
+                && owner.axleRuntime() != null) owner.axleRuntime().placed(placer instanceof Player player ? player : null, stack);
     }
 
     @Override

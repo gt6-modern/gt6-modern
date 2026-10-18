@@ -67,6 +67,47 @@ class B03AxleRuntimeTest {
             assertEquals(0, target.axleRotationReading().orElseThrow().value());
         }
     }
+    @Test void missingAxleEnvelopeAcceptsOnlyACompleteValidLegacyOwner() {
+        CompoundTag legacy = owner().saveWithoutMetadata(REGISTRIES);
+        legacy.remove("gt6modern_axle");
+        var migrated = owner();
+        assertDoesNotThrow(() -> migrated.loadWithComponents(legacy, REGISTRIES));
+        assertFalse(migrated.hasUnreadableAxleState());
+        assertTrue(migrated.saveWithoutMetadata(REGISTRIES).contains("gt6modern_axle"));
+        for (String corruption : new String[]{"schema", "identity", "covers", "missing_transport", "missing_covers", "missing_schema", "missing_id", "missing_signal"}) {
+            CompoundTag raw = legacy.copy();
+            switch (corruption) {
+                case "schema" -> raw.getCompound("gt6modern_transport").putInt("schema_version", 99);
+                case "identity" -> raw.getCompound("gt6modern_transport").putInt("legacy_id", 24800);
+                case "covers" -> raw.putString("gt6modern_attachments", "opaque paid cover data");
+                case "missing_transport" -> raw.remove("gt6modern_transport");
+                case "missing_covers" -> raw.remove("gt6modern_attachments");
+                case "missing_schema" -> raw.getCompound("gt6modern_transport").remove("schema_version");
+                case "missing_id" -> raw.getCompound("gt6modern_transport").remove("legacy_id");
+                default -> raw.getCompound("gt6modern_transport").remove("redstone_signal");
+            }
+            var target = owner();
+            assertDoesNotThrow(() -> target.loadWithComponents(raw, REGISTRIES), corruption);
+            assertTrue(target.hasUnreadableAxleState(), corruption);
+            CompoundTag kept = target.saveWithoutMetadata(REGISTRIES);
+            assertFalse(kept.contains("gt6modern_axle"), "opaque legacy must retain missing envelope");
+            for (String key : raw.getAllKeys()) assertEquals(raw.get(key), kept.get(key), corruption + ": " + key);
+            var reloaded = owner();
+            assertDoesNotThrow(() -> reloaded.loadWithComponents(kept, REGISTRIES));
+            assertTrue(reloaded.hasUnreadableAxleState(), "fresh owner silently normalized " + corruption);
+            assertEquals(kept, reloaded.saveWithoutMetadata(REGISTRIES));
+            reloaded.loadWithComponents(legacy, REGISTRIES);
+            assertTrue(reloaded.hasUnreadableAxleState());
+            reloaded.loadWithComponents(migrated.saveWithoutMetadata(REGISTRIES), REGISTRIES);
+            assertFalse(reloaded.hasUnreadableAxleState());
+            assertFalse(reloaded.saveWithoutMetadata(REGISTRIES).contains("gt6modern_axle_quarantined"));
+            target.loadWithComponents(legacy, REGISTRIES);
+            assertTrue(target.hasUnreadableAxleState(), "legacy input cannot clear an existing quarantine");
+            assertEquals(kept, target.saveWithoutMetadata(REGISTRIES));
+            target.loadWithComponents(migrated.saveWithoutMetadata(REGISTRIES), REGISTRIES);
+            assertFalse(target.hasUnreadableAxleState());
+        }
+    }
     @Test void detachedAndCachedHandlersCannotFabricateTransfersOrProbeActivity() {
         var entity = owner();
         assertNull(entity.nativeEnergyHandler(null));

@@ -83,6 +83,70 @@ public final class B03AxleTransferGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public void placementAndWrenchAuthorizeEveryReciprocalAxle(GameTestHelper helper) {
+        var level = helper.getLevel();
+        BlockPos target = helper.absolutePos(new BlockPos(3, 2, 3)), peer = target.west(), remote = peer.north();
+        var denied = new java.util.HashSet<BlockPos>();
+        var player = new net.minecraft.world.entity.player.Player(level, BlockPos.ZERO, 0,
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "axle-permissions")) {
+            @Override public boolean isSpectator() { return false; }
+            @Override public boolean isCreative() { return false; }
+            @Override public boolean isLocalPlayer() { return true; }
+            @Override public boolean mayUseItemAt(BlockPos pos, Direction face, net.minecraft.world.item.ItemStack stack) {
+                return !denied.contains(pos);
+            }
+        };
+        player.setPos(target.getCenter().add(2, 0, 0));
+        var block = Gt6Blocks.catalogTransportBlocks().get(ResourceLocation.parse(
+            "gt6modern:transport/rotational_axle/24810")).get();
+        for (boolean denyRemote : new boolean[]{false, true}) {
+            level.setBlockAndUpdate(target, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(peer, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(remote, Blocks.AIR.defaultBlockState());
+            level.setBlockAndUpdate(peer, denyRemote ? axle(24810, Direction.NORTH) : block.defaultBlockState());
+            if (denyRemote) level.setBlockAndUpdate(remote, axle(24810, Direction.NORTH));
+            denied.clear(); denied.add(denyRemote ? remote : peer);
+            var peerOwner = (CatalogTransportBlockEntity) level.getBlockEntity(peer);
+            int peerBefore = peerOwner.axleRuntime().connections();
+            var stack = new net.minecraft.world.item.ItemStack(block.asItem());
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, stack);
+            var placementHit = new net.minecraft.world.phys.BlockHitResult(peer.getCenter().add(.5, 0, 0), Direction.EAST, peer, false);
+            if (!((net.minecraft.world.item.BlockItem) block.asItem()).place(new net.minecraft.world.item.context.BlockPlaceContext(
+                    player, net.minecraft.world.InteractionHand.MAIN_HAND, stack, placementHit)).consumesAction())
+                throw new GameTestAssertException("allowed new-position placement failed");
+            var owner = (CatalogTransportBlockEntity) level.getBlockEntity(target);
+            if (owner.axleRuntime().connections() != 0 || peerOwner.axleRuntime().connections() != peerBefore)
+                throw new GameTestAssertException("placement mutated a protected reciprocal axle");
+            var tool = new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                ResourceLocation.parse("gt6modern:standalone_tool_wrench")));
+            org.gt6modern.neoforge.machine.tool.ToolItemStateAdapter.write(tool,
+                new org.gt6modern.core.machine.tool.ToolItemState(1,
+                    org.gt6modern.core.material.MaterialId.gt6Modern("steel"), org.gt6modern.core.material.MaterialId.gt6Modern("spruce"),
+                    100000, 0, 0, 0, 0, "default"));
+            var paidBefore = tool.copy();
+            player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, tool);
+            var hit = new net.minecraft.world.phys.BlockHitResult(target.getCenter().add(-.5, 0, 0), Direction.WEST, target, false);
+            if (owner.getBlockState().useItemOn(tool, level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit)
+                    != net.minecraft.world.ItemInteractionResult.FAIL
+                    || owner.axleRuntime().connections() != 0 || peerOwner.axleRuntime().connections() != peerBefore
+                    || !net.minecraft.world.item.ItemStack.matches(paidBefore, tool))
+                throw new GameTestAssertException("denied reciprocal wrench changed state or charged tool");
+            denied.clear();
+            if (owner.getBlockState().useItemOn(tool, level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit)
+                    != net.minecraft.world.ItemInteractionResult.SUCCESS
+                    || !owner.axleRuntime().connected(Direction.WEST) || !peerOwner.axleRuntime().connected(Direction.EAST))
+                throw new GameTestAssertException("authorized reciprocal wrench did not connect");
+            denied.add(peer); paidBefore = tool.copy();
+            if (owner.getBlockState().useItemOn(tool, level, player, net.minecraft.world.InteractionHand.MAIN_HAND, hit)
+                    != net.minecraft.world.ItemInteractionResult.FAIL
+                    || !owner.axleRuntime().connected(Direction.WEST) || !peerOwner.axleRuntime().connected(Direction.EAST)
+                    || !net.minecraft.world.item.ItemStack.matches(paidBefore, tool))
+                throw new GameTestAssertException("denied reciprocal disconnection changed state or tool");
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE, timeoutTicks = 650)
     public void realPlayerPulsesThroughWoodenAxleRemoveOneWaterSource(GameTestHelper helper) {
         BlockPos crank = new BlockPos(2, 2, 3), axle = crank.east(), pump = axle.east(), water = pump.east();

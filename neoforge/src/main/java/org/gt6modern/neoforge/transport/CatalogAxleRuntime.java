@@ -139,18 +139,20 @@ public final class CatalogAxleRuntime {
         owner.getLevel().sendBlockUpdated(owner.getBlockPos(), owner.getBlockState(), owner.getBlockState(), Block.UPDATE_CLIENTS);
     }
 
-    public void placed() {
+    public void placed(Player player, ItemStack stack) {
         if (!live() || owner.getLevel().isClientSide) return;
         // Placement geometry carries intent only. Start disconnected and commit only validated faces.
         // Saved masks are restored through load(), which does not invoke this placement callback.
         int requested = connections;
         connections = 0;
         projectConnections();
-        for (Direction face : Direction.values()) if ((requested & bit(face)) != 0) setConnection(face, true, true);
+        for (Direction face : Direction.values()) if ((requested & bit(face)) != 0 && playerMayChange(player, stack, face, true))
+            setConnection(face, true, true);
         for (Direction face : Direction.values()) {
             BlockEntity other = current(owner.getLevel(), owner.getBlockPos().relative(face));
             if (other instanceof CatalogTransportBlockEntity transport && transport.axleRuntime() != null
-                    && transport.axleRuntime().connected(face.getOpposite())) setConnection(face, true, true);
+                    && transport.axleRuntime().connected(face.getOpposite())
+                    && playerMayChange(player, stack, face, true)) setConnection(face, true, true);
         }
         changed();
     }
@@ -212,6 +214,30 @@ public final class CatalogAxleRuntime {
         return true;
     }
 
+    /** Authorize the owner, direct reciprocal peer, and every perpendicular peer being disconnected. */
+    private boolean playerMayChange(Player player, ItemStack tool, Direction face, boolean connect) {
+        Level level = owner.getLevel();
+        if (player == null || !live() || player.level() != level || player.isSpectator() || !player.mayBuild()
+                || !level.mayInteract(player, owner.getBlockPos())
+                || !player.mayUseItemAt(owner.getBlockPos(), face, tool)) return false;
+        // The selected face is always checked, including a currently disconnected peer.
+        for (Direction changed : Direction.values()) {
+            if (changed != face && (!connect || !connected(changed) || changed.getAxis() == face.getAxis())) continue;
+            BlockPos neighbor = owner.getBlockPos().relative(changed);
+            if (!level.mayInteract(player, neighbor) || !player.mayUseItemAt(neighbor, changed.getOpposite(), tool))
+                return false;
+        }
+        BlockEntity neighbor = current(level, owner.getBlockPos().relative(face));
+        if (connect && neighbor instanceof CatalogTransportBlockEntity transport && transport.axleRuntime() != null)
+            for (Direction old : Direction.values()) {
+                if (!transport.axleRuntime().connected(old) || old.getAxis() == face.getAxis()) continue;
+                BlockPos affected = transport.getBlockPos().relative(old);
+                if (!level.mayInteract(player, affected) || !player.mayUseItemAt(affected, old.getOpposite(), tool))
+                    return false;
+            }
+        return true;
+    }
+
     public ItemInteractionResult useWrench(ItemStack tool, Player player, BlockHitResult hit) {
         if (!ToolItemStateAdapter.supportsAction(tool, "wrench")) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         Level level = owner.getLevel();
@@ -224,20 +250,7 @@ public final class CatalogAxleRuntime {
             hit.getLocation().x - owner.getBlockPos().getX(), hit.getLocation().y - owner.getBlockPos().getY(),
             hit.getLocation().z - owner.getBlockPos().getZ());
         if (face == null || !canChange(face, !connected(face))) return ItemInteractionResult.FAIL;
-        for (Direction changed : Direction.values()) {
-            if (changed != face && (!connected(changed) || changed.getAxis() == face.getAxis())) continue;
-            BlockPos neighbor = owner.getBlockPos().relative(changed);
-            if (!level.mayInteract(player, neighbor) || !player.mayUseItemAt(neighbor, changed.getOpposite(), tool))
-                return ItemInteractionResult.FAIL;
-        }
-        BlockEntity neighbor = current(level, owner.getBlockPos().relative(face));
-        if (neighbor instanceof CatalogTransportBlockEntity transport && transport.axleRuntime() != null)
-            for (Direction old : Direction.values()) {
-                if (!transport.axleRuntime().connected(old) || old.getAxis() == face.getAxis()) continue;
-                BlockPos affected = transport.getBlockPos().relative(old);
-                if (!level.mayInteract(player, affected) || !player.mayUseItemAt(affected, old.getOpposite(), tool))
-                    return ItemInteractionResult.FAIL;
-            }
+        if (!playerMayChange(player, tool, face, !connected(face))) return ItemInteractionResult.FAIL;
         if (level.isClientSide) return ItemInteractionResult.SUCCESS;
         var paid = ToolItemStateAdapter.prepareUse(tool, "wrench", 10_000, level.random);
         if (paid.isEmpty() || paid.get().damage() > paid.get().maximumDurability()) return ItemInteractionResult.FAIL;

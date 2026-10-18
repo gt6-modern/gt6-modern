@@ -121,3 +121,23 @@ Only existing1102/1202 specializations consume actual solid-fuel/boiler state;
 other unreplaced energy shells remain incomplete. B02 manufacturing and B04
 sensors keep their separate owners and gates. The copied compatibility energy
 model is not evidence of full power-network gameplay.
+
+## Rejected-owner persistence and reciprocal permissions
+
+The axle-only `gt6modern_axle_quarantined` field is present only in rejected
+snapshots. Its presence, including an unknown value/type, keeps a fresh owner
+opaque. It is not a new valid-save schema or a migration version. Complete valid
+replacement data without the marker may recover a quarantined owner; an incomplete
+legacy-looking record cannot. Valid complete legacy owners without axle data still
+migrate normally. Rejected incoming fields replace whole top-level fields, never
+recursively merge nested compounds. Missing axle/transport fields stay missing.
+When a partial incoming record omits attachments, only already-owned live attachment
+data is retained as a fallback, and the rejection marker prevents that fallback
+from turning the record into accepted legacy. It creates no new covers or drops.
+
+Placement and wrench changes share a player permission preflight for the owner,
+direct reciprocal peer and perpendicular peers that would be disconnected. The
+selected peer is always checked even when currently disconnected. Native regression
+cases cover denied direct/remote peers, unchanged connection masks and unpaid tools,
+then authorized connection and denied reciprocal disconnection. These new checks
+and save-to-fresh-owner regressions require final-source execution and review.
