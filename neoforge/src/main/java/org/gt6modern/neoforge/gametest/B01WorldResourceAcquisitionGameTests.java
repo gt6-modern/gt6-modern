@@ -35,6 +35,7 @@ import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.UniversalRecipeMatch;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.ToolCraftingTableBlockEntity;
 import org.gt6modern.neoforge.machine.ToolCraftingTableMenu;
@@ -411,7 +412,15 @@ public final class B01WorldResourceAcquisitionGameTests {
             plates.setCount(4);
             require(machine.itemHandler(Direction.UP).insertItem(0, plates, false).isEmpty(),
                 "real Welder did not admit four dense titanium plates");
-            var energy = machine.nativeEnergyHandler(Direction.UP);
+            var energy = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                helper.absolutePos(pos), Direction.UP);
+            for (Direction side : Direction.values()) {
+                if (side != Direction.UP) {
+                    require(helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                            helper.absolutePos(pos), side) == null,
+                        "real Welder exposed native light input on forbidden face " + side);
+                }
+            }
             require(energy != null, "real Welder has no native light input");
             require(energy.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 64, 512), false)
                     .acceptedPackets() == 0,
@@ -428,7 +437,10 @@ public final class B01WorldResourceAcquisitionGameTests {
             require(state.durationTicks() == 512 && state.energyUnitsPerTick() == 64
                     && state.batchCount() == 1,
                 "real Welder changed the source wall work or batch size");
-        }).thenIdle(520).thenExecute(() -> {
+            requireWelderWorkBoundary(machine, 1);
+        }).thenIdle(510).thenExecute(() -> {
+            requireWelderWorkBoundary((MachineBlockEntity) helper.getBlockEntity(pos), 511);
+        }).thenIdle(1).thenExecute(() -> {
             var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
             requireEmptyInputs(machine, "completed Welder");
             require(machine.basicProcessing().recipeSelector() == 10,
@@ -483,6 +495,18 @@ public final class B01WorldResourceAcquisitionGameTests {
         clickOutput(menu, fixture.player);
         require(menu.getCarried().isEmpty(),
             "empty table duplicated " + outputId + " on repeated output click");
+    }
+
+    private static void requireWelderWorkBoundary(MachineBlockEntity machine, long workTicks) {
+        require(machine.basicProcessing().state().progressTicks() == workTicks,
+            "Welder did not advance exactly one work tick per world tick at " + workTicks);
+        require(machine.basicProcessing().energyBuffer().storedUnits() == (512 - workTicks) * 64,
+            "Welder did not consume exactly 64 LU per work tick at " + workTicks);
+        var output = machine.itemHandler(Direction.DOWN);
+        for (int slot = 0; slot < output.getSlots(); slot++) {
+            require(output.getStackInSlot(slot).isEmpty(),
+                "Welder published output before work tick 512");
+        }
     }
 
     private static void requireEmptyInputs(MachineBlockEntity machine, String context) {

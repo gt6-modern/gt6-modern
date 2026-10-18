@@ -76,6 +76,7 @@ public final class Gt6Client {
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
+                    || org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)
                     || org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {
@@ -143,6 +144,7 @@ public final class Gt6Client {
                     || org.gt6modern.neoforge.machine.CatalogKeyLockedSafeRuntime.handles(entry)
                     || org.gt6modern.core.machine.MaterialStorageVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).isPresent()
+                    || org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)
                     || org.gt6modern.core.machine.MaterialDrawerMassVariant.forEntry(entry).isPresent()
                     || org.gt6modern.core.machine.MaterialHopperVariant.forEntry(entry).isPresent()
                     || org.gt6modern.neoforge.machine.CatalogEnderGarbageBinRuntime.handles(entry)) {

@@ -27,6 +27,7 @@ import org.gt6modern.core.attachment.AttachmentId;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import org.gt6modern.neoforge.attachment.AttachmentDirections;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.machine.CatalogChestRuntime;
 import org.gt6modern.neoforge.machine.MassStorageDisplayState;
 import org.gt6modern.neoforge.machine.CatalogMassStorageRuntime;
 
@@ -68,7 +69,8 @@ public final class MassStorageRenderer<T extends BlockEntity>
         if (!(blockEntity instanceof MachineBlockEntity machine)) {
             return;
         }
-        if (org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(machine.entry())
+        if (CatalogChestRuntime.isLootChest(machine.entry())
+                || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(machine.entry())
                 .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent()) {
             if (chestRenderer == null) chestRenderer = new MaterialChestRenderer(context);
             chestRenderer.render(machine, partialTick, poseStack, buffers, packedLight, packedOverlay);
@@ -96,8 +98,9 @@ public final class MassStorageRenderer<T extends BlockEntity>
     @Override
     public net.minecraft.world.phys.AABB getRenderBoundingBox(T blockEntity) {
         if (blockEntity instanceof MachineBlockEntity machine
-                && org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(machine.entry())
-                    .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent()) {
+                && (CatalogChestRuntime.isLootChest(machine.entry())
+                    || org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(machine.entry())
+                        .filter(org.gt6modern.core.machine.MaterialChestLockerVariant::chest).isPresent())) {
             // Same single-chest envelope as vanilla: the open lid rises above and behind the block.
             var pos = blockEntity.getBlockPos();
             return net.minecraft.world.phys.AABB.encapsulatingFullBlocks(pos.offset(-1, 0, -1), pos.offset(1, 1, 1));
