@@ -7789,7 +7789,7 @@
   "gui.gt6modern.machine.progress": "Progress: %1$s / %2$s",
   "gui.gt6modern.sensor.averaging": "Average: %1$s samples",
   "gui.gt6modern.tool_crafting.result_selection.next": "Next crafting result",
-  "gui.gt6modern.tool_crafting.result_selection.position": "%s / %s",
+  "gui.gt6modern.tool_crafting.result_selection.position": "%s of %s",
   "gui.gt6modern.tool_crafting.result_selection.previous": "Previous crafting result",
   "gui.gt6modern.usb_switch": "USB Switch",
   "item.gt6modern.aerotheum_bucket": "Zephyrean Aerotheum Bucket",

@@ -7789,7 +7789,7 @@
   "gui.gt6modern.machine.progress": "进度：%1$s / %2$s",
   "gui.gt6modern.sensor.averaging": "平均窗口：%1$s 个采样",
   "gui.gt6modern.tool_crafting.result_selection.next": "下一个合成结果",
-  "gui.gt6modern.tool_crafting.result_selection.position": "%s / %s",
+  "gui.gt6modern.tool_crafting.result_selection.position": "第%s/%s项",
   "gui.gt6modern.tool_crafting.result_selection.previous": "上一个合成结果",
   "gui.gt6modern.usb_switch": "USB 切换器",
   "item.gt6modern.aerotheum_bucket": "GT6流体：Zephyrean Aerotheum桶",
