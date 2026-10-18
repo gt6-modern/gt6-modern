@@ -54,7 +54,9 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerF04BlockColors);
         modEventBus.addListener(Gt6Client::registerF04ItemColors);
         modEventBus.addListener(Gt6Client::registerMassStorageBlockColors);
+        modEventBus.addListener(Gt6Client::registerMultiblockMainBlockColors);
         modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
+        modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
     }
 
     private static void registerMassStorageBlockColors(
@@ -88,6 +90,42 @@ public final class Gt6Client {
         });
     }
 
+    /**
+     * The multiblock_energy mains are registered with distinct materials (the heat exchanger, the
+     * three turbine tiers, the dynamo tiers and the large boiler), and their models carry a
+     * tintindex on the colored layer only, so the static shell is drawn tinted per material.
+     */
+    private static void registerMultiblockMainBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            org.gt6modern.core.machine.MachineCatalogEntry entry =
+                block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
+                : null;
+            if (entry == null || entry.family() != org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY) return;
+            String material = entry.materialId();
+            if (material.isEmpty() || material.indexOf(':') < 0) return;
+            int color = org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                org.gt6modern.core.material.MaterialId.parse(material)).argb();
+            event.register((state, world, pos, tint) -> tint == 0 ? color : -1, block.get());
+        });
+    }
+
+    private static void registerMultiblockMainItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            org.gt6modern.core.machine.MachineCatalogEntry entry =
+                block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock ? machineBlock.entry()
+                : null;
+            if (entry == null || entry.family() != org.gt6modern.core.machine.MachineFamily.MULTIBLOCK_ENERGY) return;
+            String material = entry.materialId();
+            if (material.isEmpty() || material.indexOf(':') < 0) return;
+            int color = org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+                org.gt6modern.core.material.MaterialId.parse(material)).argb();
+            event.register((stack, tint) -> tint == 0 ? color : -1, block.get().asItem());
+        });
+    }
     private static void registerMassStorageItemColors(
         net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
     ) {

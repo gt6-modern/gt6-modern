@@ -1114,11 +1114,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     record S9Model(JsonObject json, boolean facing) {}
 
-    private static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
+    static S9Model s9Model(MachineCatalogEntry entry, ResourceLocation id) {
         boolean s9Family = entry.family() == MachineFamily.STORAGE_ITEM
             || entry.family() == MachineFamily.MULTIBLOCK_STORAGE || entry.family() == MachineFamily.MULTIBLOCK_PROCESSOR
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
-            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE;
+            || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE
+            // Turbine/dynamo/heat-exchanger mains resolve through S9_MULTIBLOCK_MAINS too.
+            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY;
         if (!s9Family) return null;
         if (org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)) {
             return new S9Model(s9FacingJson("safes/mechanical", false, true), true);
@@ -1148,7 +1150,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (facingSet != null) return new S9Model(s9FacingJson(facingSet.dir(), facingSet.bottomTop(),
             tail == 6200187 || (tail >= 6983 && tail <= 6999)), true);
         String main = S9_MULTIBLOCK_MAINS.get(tail);
-        if (main != null) return new S9Model(s9MultiBlockMainJson(main), true);
+        if (main != null) return new S9Model(s9MultiBlockMainJson(main, isTintedMain(tail)), true);
         String part = S9_PART_CUBES.get(tail);
         if (part != null) return new S9Model(s7CubeOverlayJson(new S7Texture(part, "top", "bottom", "side", false)), false);
         S9CubeBottomTop bottomTop = S9_CUBE_BOTTOM_TOP.get(tail);
@@ -1381,6 +1383,20 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      */
     private static final Map<Integer, String> S9_MULTIBLOCK_MAINS = buildS9MultiBlockMains();
 
+    /**
+     * The multiblock_energy mains registered with distinct materials: the large heat exchanger
+     * 17197, steam turbines 17211-17214, large dynamos 17221-17224 and gas turbines 17231-17234,
+     * plus the large boiler 17201-17205 which its own branch maps. Their colored layer must carry
+     * the per-material tint or every tier renders the same grey.
+     */
+    static boolean isTintedMain(int tail) {
+        return tail == 17197
+            || (tail >= 17201 && tail <= 17205)
+            || (tail >= 17211 && tail <= 17214)
+            || (tail >= 17221 && tail <= 17224)
+            || (tail >= 17231 && tail <= 17234);
+    }
+
     private static Map<Integer, String> buildS9MultiBlockMains() {
         Map<Integer, String> map = new java.util.HashMap<>();
         map.put(17001, "tankwood");
@@ -1393,6 +1409,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         map.put(17997, "logisticscore");
         map.put(17998, "lightningrod");
         map.put(17999, "bedrockdrill");
+        // Multiblock energy mains: NBT_TEXTURE names, legacy spelling (no underscores). The
+        // large boiler 17201-17205 belongs to its own branch and is added there.
+        map.put(17197, "largeheatexchanger");
+        for (int i = 17211; i <= 17214; i++) map.put(i, "largeturbine");
+        for (int i = 17221; i <= 17224; i++) map.put(i, "largedynamo");
+        for (int i = 17231; i <= 17234; i++) map.put(i, "gasturbine");
         return Map.copyOf(map);
     }
 
@@ -1462,7 +1484,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * colored bottom/top/side base plus overlay, with the dedicated colored_front/overlay_front
      * set on the facing side. No active variants (structure state has no D145 channel).
      */
-    private static JsonObject s9MultiBlockMainJson(String dir) {
+    private static JsonObject s9MultiBlockMainJson(String dir) { return s9MultiBlockMainJson(dir, false); }
+
+    /**
+     * The multiblock_energy mains are registered with distinct materials, so their colored layer
+     * carries the per-material tint while the overlay stays untinted.
+     */
+    private static JsonObject s9MultiBlockMainJson(String dir, boolean tintBase) {
         String base = "gt6modern:block/machine/multiblockmains/" + dir + "/";
         JsonObject root = new JsonObject();
         root.addProperty("render_type", "minecraft:cutout_mipped");
@@ -1491,6 +1519,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                if (tintBase && !overlay) face.addProperty("tintindex", 0);
                 face.addProperty("cullface", side);
                 faces.add(side, face);
             }
@@ -1610,7 +1639,6 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
-                if (tintBase && !overlay) face.addProperty("tintindex", 0);
                 face.addProperty("cullface", side);
                 faces.add(side, face);
             }
