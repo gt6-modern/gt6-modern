@@ -434,4 +434,34 @@ class MachineBlockAssetsProviderTest {
         return MachineCatalog.loadDefault().entries().stream()
             .filter(e -> e.id().path().endsWith("/" + tail)).findFirst().orElseThrow();
     }
+
+    /**
+     * The five large-boiler mains 17201-17205 resolve through S9_MULTIBLOCK_MAINS to their own
+     * NBT_TEXTURE directory, with the colored layer tinted per material and the overlay untinted.
+     */
+    @Test
+    void largeBoilerMainsUseTheNbtTextureMultiblockMainsShape() throws IOException {
+        for (int tail = 17201; tail <= 17205; tail++) {
+            int id = tail;
+            ResourceLocation loc = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/multiblock_energy/" + id);
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                MachineCatalog.loadDefault().entries().stream()
+                    .filter(e -> e.id().path().endsWith("/" + id)).findFirst().orElseThrow(),
+                loc);
+            assertTrue(model != null, "no S9 model for " + id);
+            assertEquals(true, model.facing(), "mains are facing machines: " + id);
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), loc + " must not fall through to the placeholder");
+            assertEquals("gt6modern:block/machine/multiblockmains/largeboiler/colored/side",
+                textures.get("side").getAsString(), "side of " + id);
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(2, elements.size(), "base plus overlay: " + id);
+            assertTrue(elements.get(0).getAsJsonObject().getAsJsonObject("faces")
+                .getAsJsonObject("north").has("tintindex"), "base must be tinted: " + id);
+            assertTrue(!elements.get(1).getAsJsonObject().getAsJsonObject("faces")
+                .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
+        }
+    }
 }
