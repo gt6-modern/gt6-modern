@@ -156,6 +156,15 @@ public final class CatalogChestRuntime implements Container {
         return entry != null && "MultiTileEntityChest".equals(entry.legacyClass());
     }
 
+    /** Standalone L151 loot chest, deliberately outside the 180 material Chest/Locker family. */
+    public static boolean isLootChest(MachineCatalogEntry entry) {
+        return handles(entry) && entry.family() == org.gt6modern.core.machine.MachineFamily.STORAGE_ITEM
+            && entry.id().toString().equals("gt6modern:machine/storage_item/32745")
+            && entry.legacyId() == 32745 && entry.sourceLine() == 151
+            && entry.materialExpression().equals("MT.Stone") && entry.materialId().equals("gt6modern:stone")
+            && entry.texture().equals("lootchest");
+    }
+
     // ------------------------------------------------------------------
     // Container view
     // ------------------------------------------------------------------

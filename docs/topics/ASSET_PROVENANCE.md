@@ -3428,3 +3428,24 @@ Same pinned source and license (`3703e40308c8c030763fd6297dea8b210d2a77b1`, CC0 
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/multiblockmains/largeboiler/overlay/bottom.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/multiblockmains/largeboiler/overlay/bottom.png` SHA-256 `F1C5FA5625303BA20B7BF175EB94DCC5A25E4A2ED2DAA79082CEE56628247E32`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/multiblockmains/largeboiler/overlay/side.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/multiblockmains/largeboiler/overlay/side.png` SHA-256 `F1C5FA5625303BA20B7BF175EB94DCC5A25E4A2ED2DAA79082CEE56628247E32`
   - `legacy-reference/src/main/resources/assets/gregtech/textures/blocks/machines/multiblockmains/largeboiler/overlay/top.png` -> `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/multiblockmains/largeboiler/overlay/top.png` SHA-256 `F1C5FA5625303BA20B7BF175EB94DCC5A25E4A2ED2DAA79082CEE56628247E32`
+
+## B04 standalone Mossy Stone Chest sheets (#458, 2026-10-18)
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`
+`LICENSE.assets`/`COPYING.assets` dedicate these non-logo assets under CC0-1.0.
+Both 64×64 images were inspected and copied byte-for-byte. Source paths are under
+`src/main/resources/assets/gregtech/textures/model/gt.multitileentity/`;
+modern paths are under
+`neoforge/src/main/resources/assets/gt6modern/textures/block/machine/chests/`.
+
+| Source | Modern | SHA-256 |
+| --- | --- | --- |
+| `lootchest.colored.png` | `loot_colored.png` | `2173d8eee124c6c2256c953af27bca7fe25abe5de5e138d4ba2121aef538c1cc` |
+| `lootchest.plain.png` | `loot_plain.png` | `680cad00851d1929123b40cd3897483009eb36e15993afc965288ebd5ddec15e` |
+
+Loader L151 binds the standalone 32745 chest to `MT.Stone` and `lootchest`.
+`MaterialChestRenderer` consumes the pair with Stone tint on colored and white on
+plain, ambient lighting, existing source-coordinate single-chest geometry and
+cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
+The colored bytes match wood reinforcement; the distinct loot plain atlas is
+retained. The material Chest/Locker family remains exactly 180 entries.
