@@ -155,20 +155,28 @@ public final class B03AxleLifecycleGameTests {
         ServerLevel level = helper.getLevel(); retain(level); CompoundTag marker = readMarker(level);
         require(marker.getString("phase").equals("prepared") && !marker.getString("prepare").isEmpty()
             && !marker.getString("prepare").equals(PROCESS), "restart needs independent process A/B");
-        var owner = (CatalogTransportBlockEntity) level.getBlockEntity(RESTART);
-        require(owner != null && owner.axleRuntime().connections() == 48, "restart lost connection mask");
-        require(owner.axleRotationReading().orElseThrow().value() == 0, "restart restored transient energy counter");
-        var cached = owner.nativeEnergyHandler(Direction.WEST);
-        var item = owner.getBlockState().getBlock().asItem();
-        level.destroyBlock(RESTART, true);
-        require(cached.receive(PACKET, false).acceptedPackets() == 0, "removed restart handle still live");
-        var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(RESTART).inflate(2));
-        long count = drops.stream().filter(drop -> drop.getItem().is(item)).mapToLong(drop -> drop.getItem().getCount()).sum();
-        require(count == 1, "restart destruction must yield one axle");
-        ((Container) level.getBlockEntity(MARKER)).setItem(1, new ItemStack(item));
-        drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
-        marker.putString("remove", PROCESS); marker.putString("phase", "removed"); writeMarker(level, marker);
-        helper.startSequence().thenIdle(10).thenExecute(() -> {
+        // Loaded block data is not yet an accessible entity section after a cold restart.
+        helper.startSequence().thenWaitUntil(() -> require(
+            level.areEntitiesLoaded(ChunkPos.asLong(RESTART)) && level.isPositionEntityTicking(RESTART),
+            "waiting for restart chunk entity tracking")).thenExecute(() -> {
+            var owner = (CatalogTransportBlockEntity) level.getBlockEntity(RESTART);
+            require(owner != null && owner.axleRuntime().connections() == 48, "restart lost connection mask");
+            require(owner.axleRotationReading().orElseThrow().value() == 0, "restart restored transient energy counter");
+            var cached = owner.nativeEnergyHandler(Direction.WEST);
+            var item = owner.getBlockState().getBlock().asItem();
+            level.destroyBlock(RESTART, true);
+            require(cached.receive(PACKET, false).acceptedPackets() == 0, "removed restart handle still live");
+            var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(RESTART).inflate(2));
+            long count = drops.stream().filter(drop -> drop.getItem().is(item)).mapToLong(drop -> drop.getItem().getCount()).sum();
+            com.mojang.logging.LogUtils.getLogger().info(
+                "B03_AXLE_RESTART_DROP count={} entities={} source={} loaded={} ticking={}", count,
+                drops.stream().map(drop -> drop.getItem() + " at " + drop.position()).toList(), RESTART,
+                level.areEntitiesLoaded(ChunkPos.asLong(RESTART)), level.isPositionEntityTicking(RESTART));
+            require(count == 1, "restart destruction must yield one axle; observed " + count);
+            ((Container) level.getBlockEntity(MARKER)).setItem(1, new ItemStack(item));
+            drops.forEach(net.minecraft.world.entity.item.ItemEntity::discard);
+            marker.putString("remove", PROCESS); marker.putString("phase", "removed"); writeMarker(level, marker);
+        }).thenIdle(10).thenExecute(() -> {
             require(level.isEmptyBlock(RESTART), "removed axle reappeared");
             level.getChunkSource().save(true);
             com.mojang.logging.LogUtils.getLogger().info("B03_AXLE_RESTART_REMOVED process={} run={}", PROCESS, marker.getString("run"));
@@ -180,7 +188,9 @@ public final class B03AxleLifecycleGameTests {
         require(marker.getString("phase").equals("removed") && !marker.getString("remove").isEmpty()
             && !marker.getString("remove").equals(PROCESS) && !marker.getString("prepare").equals(PROCESS),
             "restart verification needs independent process C");
-        helper.startSequence().thenIdle(15).thenExecute(() -> {
+        helper.startSequence().thenWaitUntil(() -> require(
+            level.areEntitiesLoaded(ChunkPos.asLong(RESTART)) && level.isPositionEntityTicking(RESTART),
+            "waiting for second-restart entity tracking")).thenIdle(15).thenExecute(() -> {
             require(level.isEmptyBlock(RESTART), "removed axle restored after second restart");
             require(((Container) level.getBlockEntity(MARKER)).getItem(1).getCount() == 1, "recovered axle lost or duplicated");
             require(level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, new AABB(RESTART).inflate(2)).isEmpty(),
