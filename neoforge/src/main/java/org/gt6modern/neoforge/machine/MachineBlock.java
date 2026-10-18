@@ -61,7 +61,7 @@ public class MachineBlock extends BaseEntityBlock {
     public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
         // Base07 declares maximum opacity even though aUtilWood is not an opaque normal cube.
         if (org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry).isPresent()) return 15;
-        if (CatalogBottleCrateRuntime.handles(entry) || isMaterialChest()) return 0;
+        if (CatalogBottleCrateRuntime.handles(entry) || isMaterialChest() || CatalogChestRuntime.isLootChest(entry)) return 0;
         if (CatalogEnderGarbageBinRuntime.handles(entry)) return 3;
         if (entry != null && entry.legacyClass().equals("MultiTileEntityLuminometer")) {
             return 0;
@@ -107,7 +107,8 @@ public class MachineBlock extends BaseEntityBlock {
             : CatalogBookshelfRuntime.handles(entry)
             ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion().strength(2.0F, 2.0F)
             : CatalogBottleCrateRuntime.handles(entry)
-                ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion() : properties);
+                ? properties.sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()
+                : CatalogChestRuntime.isLootChest(entry) ? properties.noOcclusion() : properties);
         this.machineId = entry.id();
         this.entry = entry;
         registerDefaultState(
@@ -875,7 +876,8 @@ public class MachineBlock extends BaseEntityBlock {
 
     @Override protected void tick(BlockState state, net.minecraft.server.level.ServerLevel level, BlockPos pos,
             net.minecraft.util.RandomSource random) {
-        if (isMaterialChest() && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
+        if ((isMaterialChest() || CatalogChestRuntime.isLootChest(entry))
+                && level.getBlockEntity(pos) instanceof MachineBlockEntity host) {
             host.recheckMaterialChestOpeners();
         }
         super.tick(state, level, pos, random);
@@ -894,7 +896,8 @@ public class MachineBlock extends BaseEntityBlock {
     ) {
         if (entry == null) return null;
         if (level.isClientSide) {
-            if (!isMaterialChest() || type != Gt6BlockEntities.familyType(entry.family())) return null;
+            if (!(isMaterialChest() || CatalogChestRuntime.isLootChest(entry))
+                    || type != Gt6BlockEntities.familyType(entry.family())) return null;
             return (tickLevel, tickPos, tickState, tickEntity) -> MachineBlockEntity.clientTick(
                 tickLevel, tickPos, tickState, (MachineBlockEntity) tickEntity);
         }

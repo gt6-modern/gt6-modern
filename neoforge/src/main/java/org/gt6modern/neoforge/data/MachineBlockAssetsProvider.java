@@ -40,6 +40,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             chestLockerAssets.resolve("models/block/machine/storage_item/metal_chest_closed.json")));
         writes.add(DataProvider.saveStable(cache, materialChestClosedModel(true),
             chestLockerAssets.resolve("models/block/machine/storage_item/wood_chest_closed.json")));
+        writes.add(DataProvider.saveStable(cache, materialChestClosedModel("loot"),
+            chestLockerAssets.resolve("models/block/machine/storage_item/loot_chest_closed.json")));
         writes.add(DataProvider.saveStable(cache, materialLockerModel(true),
             chestLockerAssets.resolve("models/block/machine/storage_item/locker_vertical.json")));
         writes.add(DataProvider.saveStable(cache, materialDrawerModel(true),
@@ -67,6 +69,15 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, UsbSwitchAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
                 writes.add(DataProvider.saveStable(cache, itemJson(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
+            if (org.gt6modern.neoforge.machine.CatalogChestRuntime.isLootChest(entry)) {
+                writes.add(DataProvider.saveStable(cache, bookshelfBlockstateJson(id),
+                    chestLockerAssets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, materialChestWorldModel("loot"),
+                    chestLockerAssets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, materialChestItemModel("loot"),
+                    chestLockerAssets.resolve("models/item/" + path + ".json")));
                 continue;
             }
             var chestLocker = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry);
@@ -320,13 +331,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return model;
     }
 
-    /** Empty world shell: the shared storage renderer owns the complete animated metal chest. */
+    /** Empty world shell: the shared storage renderer owns the complete animated single chest. */
     static JsonObject materialChestWorldModel() { return materialChestWorldModel(false); }
 
     static JsonObject materialChestWorldModel(boolean wood) {
+        return materialChestWorldModel(wood ? "wood" : "metal");
+    }
+
+    static JsonObject materialChestWorldModel(String sheet) {
         JsonObject model = new JsonObject();
         JsonObject textures = new JsonObject();
-        textures.addProperty("particle", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_colored");
+        textures.addProperty("particle", "gt6modern:block/machine/chests/" + sheet + "_colored");
         model.add("textures", textures);
         model.add("elements", new JsonArray());
         return model;
@@ -335,8 +350,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject materialChestItemModel() { return materialChestItemModel(false); }
 
     static JsonObject materialChestItemModel(boolean wood) {
+        return materialChestItemModel(wood ? "wood" : "metal");
+    }
+
+    static JsonObject materialChestItemModel(String sheet) {
         JsonObject model = new JsonObject();
-        model.addProperty("parent", "gt6modern:block/machine/storage_item/" + (wood ? "wood" : "metal") + "_chest_closed");
+        model.addProperty("parent", "gt6modern:block/machine/storage_item/" + sheet + "_chest_closed");
         return model;
     }
 
@@ -344,12 +363,16 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     static JsonObject materialChestClosedModel() { return materialChestClosedModel(false); }
 
     static JsonObject materialChestClosedModel(boolean wood) {
+        return materialChestClosedModel(wood ? "wood" : "metal");
+    }
+
+    static JsonObject materialChestClosedModel(String sheet) {
         JsonObject model = new JsonObject();
         model.addProperty("parent", "minecraft:block/block");
         model.addProperty("render_type", "minecraft:cutout");
         JsonObject textures = new JsonObject();
-        textures.addProperty("base", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_colored");
-        textures.addProperty("overlay", "gt6modern:block/machine/chests/" + (wood ? "wood" : "metal") + "_plain");
+        textures.addProperty("base", "gt6modern:block/machine/chests/" + sheet + "_colored");
+        textures.addProperty("overlay", "gt6modern:block/machine/chests/" + sheet + "_plain");
         textures.addProperty("particle", "#base");
         model.add("textures", textures);
         JsonArray elements = new JsonArray();
@@ -1103,10 +1126,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
      * MultiTileEntityExtender with machines/extenders/&lt;name&gt;/colored/{in,out,side}) and
      * the long item pipeline endpoint 10060 (MultiTileEntityLongDistancePipelineItem,
      * machines/pipelines/item).
-     * Intentional differences: the three chest rows (0177 metalchest, 500178 woodchest,
-     * 32745 lootchest) keep the placeholder - legacy renders them through the
-     * MultiTileEntityModelChest TESR with 64x64 entity-model sheets, not block textures,
-     * and no D145 chest geometry exists yet; the safes' colored_open/overlay_open sets
+     * The metal/wood material chests and standalone 32745 lootchest bypass this path:
+     * their 64x64 source sheets use the animated single-chest renderer and closed item models.
+     * Intentional differences in this fallback: the safes' colored_open/overlay_open sets
      * are not ported (the lid state is player-driven, D145 has no open channel);
      * bookshelf plank variants and bottle-crate bottle fills render as the D136 material
      * placeholder. MultiTileEntityMassStorageBarrel/Box texture sets are shared by every

@@ -356,7 +356,7 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         this.advancedButton = AdvancedButtonRuntime.handles(entry) ? new AdvancedButtonRuntime(this) : null;
         this.usbSwitch = UsbSwitchRuntime.handles(entry) ? new UsbSwitchRuntime(this) : null;
         this.chestLockerVariant = org.gt6modern.core.machine.MaterialChestLockerVariant.forEntry(entry).orElse(null);
-        this.chestOpeners = isMaterialChest() ? new MaterialChestOpeners(this) : null;
+        this.chestOpeners = (isMaterialChest() || CatalogChestRuntime.isLootChest(entry)) ? new MaterialChestOpeners(this) : null;
         this.mechanicalSafe = CatalogMechanicalSafeRuntime.handles(entry)
             ? new CatalogMechanicalSafeRuntime(this::setChanged,
                 player -> mechanicalSafeUnreadableEnvelope == null && canUseStorage(player)) : null;

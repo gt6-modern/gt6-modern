@@ -14,6 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.gt6modern.core.machine.MaterialChestLockerVariant;
 import org.gt6modern.neoforge.data.CompleteMaterialAppearance;
 import org.gt6modern.neoforge.machine.MachineBlockEntity;
+import org.gt6modern.neoforge.machine.CatalogChestRuntime;
 
 /** The source single chest's two sheets and moving lid; no double-chest or holiday behavior. */
 public final class MaterialChestRenderer {
@@ -21,6 +22,8 @@ public final class MaterialChestRenderer {
     static final ResourceLocation PLAIN = ResourceLocation.parse("gt6modern:textures/block/machine/chests/metal_plain.png");
     static final ResourceLocation WOOD_COLORED = ResourceLocation.parse("gt6modern:textures/block/machine/chests/wood_colored.png");
     static final ResourceLocation WOOD_PLAIN = ResourceLocation.parse("gt6modern:textures/block/machine/chests/wood_plain.png");
+    static final ResourceLocation LOOT_COLORED = ResourceLocation.parse("gt6modern:textures/block/machine/chests/loot_colored.png");
+    static final ResourceLocation LOOT_PLAIN = ResourceLocation.parse("gt6modern:textures/block/machine/chests/loot_plain.png");
     private final ModelPart bottom;
     private final ModelPart lid;
     private final ModelPart lock;
@@ -42,6 +45,12 @@ public final class MaterialChestRenderer {
 
     public void render(MachineBlockEntity machine, float partialTick, PoseStack poses,
             MultiBufferSource buffers, int light, int overlay) {
+        if (CatalogChestRuntime.isLootChest(machine.entry())) {
+            render(poses, buffers, machine.facing(), machine.materialChestLid(partialTick),
+                CompleteMaterialAppearance.require(org.gt6modern.core.material.MaterialId.parse(machine.entry().materialId())).argb(),
+                light, overlay, LOOT_COLORED, LOOT_PLAIN);
+            return;
+        }
         var variant = MaterialChestLockerVariant.forEntry(machine.entry()).orElseThrow();
         render(poses, buffers, machine.facing(), machine.materialChestLid(partialTick),
             CompleteMaterialAppearance.require(variant.materialId()).argb(), light, overlay, variant.woodChest());
@@ -54,6 +63,12 @@ public final class MaterialChestRenderer {
 
     void render(PoseStack poses, MultiBufferSource buffers, Direction facing, float openness,
             int materialColor, int light, int overlay, boolean wood) {
+        render(poses, buffers, facing, openness, materialColor, light, overlay,
+            wood ? WOOD_COLORED : COLORED, wood ? WOOD_PLAIN : PLAIN);
+    }
+
+    void render(PoseStack poses, MultiBufferSource buffers, Direction facing, float openness,
+            int materialColor, int light, int overlay, ResourceLocation colored, ResourceLocation plain) {
         poses.pushPose();
         try {
             poses.translate(0.5F, 0.5F, 0.5F);
@@ -63,8 +78,8 @@ public final class MaterialChestRenderer {
             poses.scale(1, -1, -1);
             float angle = lidAngle(openness);
             // Neither sheet is emissive, including the source GLOWING materials.
-            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(wood ? WOOD_COLORED : COLORED)), angle, materialColor | 0xff000000, light, overlay);
-            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(wood ? WOOD_PLAIN : PLAIN)), angle, 0xffffffff, light, overlay);
+            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(colored)), angle, materialColor | 0xff000000, light, overlay);
+            renderLayer(poses, buffers.getBuffer(RenderType.entityCutout(plain)), angle, 0xffffffff, light, overlay);
         } finally {
             poses.popPose();
         }

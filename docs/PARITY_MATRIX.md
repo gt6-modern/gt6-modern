@@ -927,6 +927,43 @@ The earlier `focused-r1` null-level notification failure and `native-normal-coke
 
 Brass #439 and coordination #440/#449 are merged. Published product head `3a9e0eab9f7c`, tree-identical to local `fa5512dbebea`, has successful official full test/build evidence from attempt 2 above. PR #447 still needs review of the final documentation changes and the normal merge gates. No recipe/resource/registration, processing arithmetic, general planner/save change, generic framework or new B07 structure is included. Missing real B07 providers, real multiplayer/disconnect acceptance and the remaining B04 package are still open; this stage closes no aggregate ledger. Pinned Bedrock Drill 17999 has no ITileEntityProgress provider; direct and valid-part Progressmeter reads remain present 0/0. This preserves unsupported behavior, not an outstanding provider.
 
+### B04 standalone loot chest visual candidate (#458, 2026-10-18)
+
+32745 has a dedicated source-sheet selection in the existing chest renderer,
+Stone-colored inventory/world layers, empty world shell and closed item model.
+Existing opener construction, client animation tick and scheduled server recheck
+include this standalone entry while the 180-member material-family contract and
+32745 paid-cover/save behavior remain unchanged. New automated coverage targets
+four facings, ambient colored/plain layers, source UVs, exact PNG bytes, compact
+transient sync and actual server menu interruptions. This entry currently records
+verified candidate evidence on base `e09112988e7cc8a321130df5a5fc85b36f5d8c85`,
+implementation tree `181cffe8d0aafd6fb4fa68c4efbc586e9f102163` (2026-10-18):
+48 focused tests pass (3 core family + 45 NeoForge; no failures/errors/skips),
+including unchanged chest-family/assets, world-host and cover/packet regressions.
+Two official `:neoforge:runData` runs pass: all 51,767 product files match prepared
+bytes, repeat delta is zero, and the only main-relative generated changes are
+32745 blockstate/block/item JSON and `loot_chest_closed.json`. All existing
+material-family and unrelated resource bytes remain unchanged.
+The single dedicated-server native case
+`standalonelootmenussyncandscheduledrecheckclosesinterruptedviewers` passes with
+exact structure metadata and official lime result marker, followed by save-all
+flush and normal stop (exit 0). This proves real menu/opener-count transitions,
+distant/interrupted cleanup and compact sync without inventory mutation. The
+renderer dispatch test covers the closed loot chest; the save-roundtrip test
+starts with zero openers. Neither is claimed as actively-open save/render proof.
+Hosted CI run [39128842237](https://github.com/gt6-modern/gt6-modern/actions/runs/39128842237)
+on initial head `18172a35a6752f725445b4d776d4242c53d52663` failed the deterministic
+visual-family manifest freshness test (4,970 tests, one failure). The derived
+manifest is now regenerated with the unchanged official script: only 32745 moves
+from plain-cube to machine-oriented counts. `node qa/derive-visual-families.js
+--check` passes. Review follow-up also gives standalone loot the existing chest
+non-occlusion/light behavior without changing collision or support. Eleven
+focused tests pass after these fixes (LootChestAssets 3, VisualFamiliesManifest 4,
+ChestLockerAssets 4; zero failures/errors/skips), including metal/wood/loot light
+and occlusion checks and unchanged loot collision/support. The earlier native
+and datagen evidence above predates this follow-up; new-head hosted CI remains
+pending. Manual client visuals were waived by the user and have not been observed.
+
 ## B03 rotational axle candidate — 2026-10-18
 
 Real52-profile RU axle routing, spin-up, committed telemetry, configured straight

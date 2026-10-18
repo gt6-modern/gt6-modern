@@ -1253,6 +1253,18 @@ Implemented in PR #447, superseding only the earlier paused all-active-phases ti
 
 The mapped existing real processing controller is Coke Oven 17000. Its `cokeoven` → `coke_oven` BasicProcessingConfig alias repairs the existing catalog/source_0775 routing mismatch; real canonical-coal admission/matching and a full 3,600-tick native recipe passed. This correction is not an INTENTIONAL_CHANGE. The D130 modern-work/zero-rate/no-sample differences above remain intentional and do not claim numerical legacy-work compatibility. Other B07 controllers without an implemented provider, real multiplayer/disconnect acceptance and full structural-package completion remain outstanding; support is not inferred from catalog membership. Pinned Bedrock Drill 17999 has no ITileEntityProgress provider; direct and valid-part Progressmeter reads remain present 0/0. This preserves unsupported behavior, not an outstanding provider.
 
+### B04 standalone loot chest presentation (#458, 2026-10-18)
+
+REWRITE_PLATFORM: pinned `Loader_MultiTileEntities.java:151` registers standalone
+32745 / `MultiTileEntityChest` / `MT.Stone` / `lootchest` independently of the
+L132/L133/L138 material families. Its two sheets and nested
+`MultiTileEntityChest.MultiTileEntityRendererChest` / `MultiTileEntityModelChest`
+map to the existing single-chest renderer and closed item model, with a finite
+standalone identity predicate. `MultiTileEntityChest.onTick` lid increments and
+sound thresholds reuse the existing transient opener controller; native menus,
+compact viewer count and scheduled rechecks now include 32745. No material-family
+membership, persistent storage/paid-cover policy, recipe or tag changes.
+
 ## B03 rotational axle candidate — 2026-10-18
 
 Pinned3703 `MultiTileEntityAxle.transferRotations/addToEnergyTransferred/onTick2`
