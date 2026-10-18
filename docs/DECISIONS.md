@@ -1362,3 +1362,17 @@ yet, matching D-batch treatment of the other multiblock mains.
 channel, not a re-import.
 
 **Links.** docs/topics/ASSET_PROVENANCE.md (S9 multiblockmains large heat exchanger, turbines, dynamos)
+### D176 - The large boiler's live barometer overlay is not ported (2026-10-11)
+
+**Context.** MultiTileEntityLargeBoiler renders the multiblockmains shell from its NBT_TEXTURE set
+and swaps in a barometer overlay while the boiler runs.
+
+**Decision.** This batch renders the static colored/colored_front/overlay/overlay_front layers for
+17201-17205 and tints the colored layer per material. The live barometer swap is not ported: the
+modern multiblock shell has no running-state channel on the block model, matching the treatment of
+the turbine and dynamo mains in the preceding decision.
+
+**Consequence.** The art is packaged already, so closing the gap later needs only the state
+channel, not a re-import.
+
+**Links.** docs/topics/ASSET_PROVENANCE.md (S9 multiblockmains largeboiler)

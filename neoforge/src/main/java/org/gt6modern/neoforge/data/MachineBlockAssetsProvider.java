@@ -1412,6 +1412,8 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         // Multiblock energy mains: NBT_TEXTURE names, legacy spelling (no underscores). The
         // large boiler 17201-17205 belongs to its own branch and is added there.
         map.put(17197, "largeheatexchanger");
+        // The large boiler 17201-17205 (MultiTileEntityLargeBoiler, NBT_TEXTURE "largeboiler").
+        for (int i = 17201; i <= 17205; i++) map.put(i, "largeboiler");
         for (int i = 17211; i <= 17214; i++) map.put(i, "largeturbine");
         for (int i = 17221; i <= 17224; i++) map.put(i, "largedynamo");
         for (int i = 17231; i <= 17234; i++) map.put(i, "gasturbine");
