@@ -963,3 +963,7 @@ ChestLockerAssets 4; zero failures/errors/skips), including metal/wood/loot ligh
 and occlusion checks and unchanged loot collision/support. The earlier native
 and datagen evidence above predates this follow-up; new-head hosted CI remains
 pending. Manual client visuals were waived by the user and have not been observed.
+
+## B02 crafting-result selection stage evidence — 2026-10-18
+
+[PR #467](https://github.com/gt6-modern/gt6-modern/pull/467) implements D177 while retaining both original Iron-head + vanilla-stick costs and D148 stats. Seven selector/lifecycle native cases plus thirteen existing transaction/manufacturing and three B01 consumer cases pass (23/23), including actual stale packet handling after reload+broadcast, isolated real-player menus, revision boundaries, paid tool/remainder conservation and duplicate rejection. Focused provider/source tests pass3/3; official datagen twice changes only the registered recipe/translations/derivations, with zero second-run bytes. Initial native22/23 failure and its mock-player fixture correction are retained in the stage report. Full hosted CI was NOT_RUN on the prior published selector head; updated-head mandatory CI/review and corrected dependency #462 remain required. B02 is ACTIVE, not complete. These native cases are not MP01 independent TCP acceptance. Client rendering is NOT_OBSERVED; manual visual acceptance was waived by the owner. Exact candidate binding and evidence limits are in `docs/reports/B02-CRAFTING-RESULT-SELECTION-2026-10-18.md`.
