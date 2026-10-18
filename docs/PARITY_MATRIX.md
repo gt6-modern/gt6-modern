@@ -926,3 +926,13 @@ The earlier `focused-r1` null-level notification failure and `native-normal-coke
 #### Remaining gates and package boundary
 
 Brass #439 and coordination #440/#449 are merged. Published product head `3a9e0eab9f7c`, tree-identical to local `fa5512dbebea`, has successful official full test/build evidence from attempt 2 above. PR #447 still needs review of the final documentation changes and the normal merge gates. No recipe/resource/registration, processing arithmetic, general planner/save change, generic framework or new B07 structure is included. Missing real B07 providers, real multiplayer/disconnect acceptance and the remaining B04 package are still open; this stage closes no aggregate ledger. Pinned Bedrock Drill 17999 has no ITileEntityProgress provider; direct and valid-part Progressmeter reads remain present 0/0. This preserves unsupported behavior, not an outstanding provider.
+
+## B03 rotational axle candidate — 2026-10-18
+
+Source preparation adds real52-profile RU axle routing, spin-up, committed
+telemetry, configured straight connections, overload and versioned owner
+persistence. Current-main profile/source comparison and whitespace checks pass;
+Java, native, physical unload, three-process restart, full test/build and review
+are NOT_RUN. Native crank and finite-cell/motor actual-pump cases are prepared,
+not observed results. No B03/B04/B11 completion or all52 acquisition claim.
+See the [candidate report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).

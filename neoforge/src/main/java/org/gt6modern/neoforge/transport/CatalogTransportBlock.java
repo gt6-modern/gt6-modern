@@ -46,13 +46,13 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
 
     public TransportCatalogEntry definition() { return definition; }
     private static boolean unreadableRetriever(net.minecraft.world.level.BlockGetter level, BlockPos pos) {
-        return level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState());
+        return level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableAxleState() || owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState());
     }
     @Override
     protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
             net.minecraft.world.level.storage.loot.LootParams.Builder builder) {
         if (builder.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
-                instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState())) return java.util.List.of();
+                instanceof CatalogTransportBlockEntity owner && (owner.hasUnreadableAxleState() || owner.hasUnreadableRetrieverSnapshot() || owner.hasUnreadablePressureValveState())) return java.util.List.of();
         return super.getDrops(state, builder);
     }
     @Override
@@ -91,6 +91,21 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
     }
 
     @Override
+    public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext context) {
+        return definition.kind() == org.gt6modern.core.transport.TransportKind.ROTATIONAL_AXLE
+            ? TransportConnectionGeometry.withConnection(defaultBlockState(), context.getClickedFace().getOpposite(), true)
+            : super.getStateForPlacement(context);
+    }
+
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state,
+            net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner
+                && owner.axleRuntime() != null) owner.axleRuntime().placed();
+    }
+
+    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         TransportConnectionGeometry.addProperties(builder);
     }
@@ -124,13 +139,23 @@ public final class CatalogTransportBlock extends BaseEntityBlock {
         ItemStack stack, BlockState state, Level level, BlockPos pos,
         Player player, InteractionHand hand, BlockHitResult hit
     ) {
-        return SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
+        if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity axleOwner
+                && axleOwner.axleRuntime() != null && axleOwner.hasUnreadableAxleState())
+            return ItemInteractionResult.FAIL;
+        var cover = SideAttachmentInteractions.useItemOn(stack, level, pos, player, hit);
+        if (cover != ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return cover;
+        if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity owner && owner.axleRuntime() != null)
+            return owner.axleRuntime().useWrench(stack, player, hit);
+        return cover;
     }
 
 @Override
     protected InteractionResult useWithoutItem(
         BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit
     ) {
+        if (level.getBlockEntity(pos) instanceof CatalogTransportBlockEntity axleOwner
+                && axleOwner.axleRuntime() != null && axleOwner.hasUnreadableAxleState())
+            return InteractionResult.FAIL;
         InteractionResult attachmentResult =
             SideAttachmentInteractions.useWithoutItem(level, pos, player, hit);
         if (attachmentResult != InteractionResult.PASS) return attachmentResult;
@@ -324,6 +349,10 @@ static void refreshConnections(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) return;
         net.minecraft.world.level.chunk.LevelChunk selfChunk = CatalogItemPipeRuntime.loadedChunk(level, pos);
         BlockEntity self = selfChunk == null ? null : selfChunk.getBlockEntities().get(pos);
+        if (self instanceof CatalogTransportBlockEntity catalog && catalog.axleRuntime() != null) {
+            catalog.axleRuntime().projectConnections();
+            return;
+        }
         BlockState updated = state;
         for (Direction side : Direction.values()) {
             BlockPos neighborPos = pos.relative(side);

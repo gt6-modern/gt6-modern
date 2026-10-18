@@ -1252,3 +1252,14 @@ Implemented in PR #447, superseding only the earlier paused all-active-phases ti
 | MultiTileEntityProgressmeter:43–58 and MultiTileEntitySensorTE Post pipeline | KEEP_LOGIC / INTENTIONAL_CHANGE | Existing direct/universal forwarding and valid-reading pipeline remain. Unrepresentable modern raw blocked work is explicit no-sample, with no ring insertion or stale output; the last valid display is retained. This is distinct from the existing present ZERO for missing/unsupported sources. |
 
 The mapped existing real processing controller is Coke Oven 17000. Its `cokeoven` → `coke_oven` BasicProcessingConfig alias repairs the existing catalog/source_0775 routing mismatch; real canonical-coal admission/matching and a full 3,600-tick native recipe passed. This correction is not an INTENTIONAL_CHANGE. The D130 modern-work/zero-rate/no-sample differences above remain intentional and do not claim numerical legacy-work compatibility. Other B07 controllers without an implemented provider, real multiplayer/disconnect acceptance and full structural-package completion remain outstanding; support is not inferred from catalog membership. Pinned Bedrock Drill 17999 has no ITileEntityProgress provider; direct and valid-part Progressmeter reads remain present 0/0. This preserves unsupported behavior, not an outstanding provider.
+
+## B03 rotational axle candidate — 2026-10-18
+
+Pinned3703 `MultiTileEntityAxle.transferRotations/addToEnergyTransferred/onTick2`
+and the52 `Loader_MultiTileEntities.kinetic` axle registrations map to
+`RotationalAxleState` (KEEP_LOGIC / TRANSLATE_MODEL) and `CatalogAxleRuntime`
+(REWRITE_PLATFORM). Base09's explicit mask/paid wrench/reciprocal connections,
+Base11's straight-axis restriction and Base04's overload pop-off supply the
+platform behavior. `MultiTileEntityTachometer.mTransferredLast` remains a
+read-only downstream contract, not B04 dispatch in this stage. Prepared source
+and tests are unexecuted; see the [candidate report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
