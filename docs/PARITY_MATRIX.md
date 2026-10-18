@@ -951,5 +951,15 @@ flush and normal stop (exit 0). This proves real menu/opener-count transitions,
 distant/interrupted cleanup and compact sync without inventory mutation. The
 renderer dispatch test covers the closed loot chest; the save-roundtrip test
 starts with zero openers. Neither is claimed as actively-open save/render proof.
-Full hosted test/build CI remains pending. Manual client visuals were waived by
-the user and have not been observed.
+Hosted CI run [39128842237](https://github.com/gt6-modern/gt6-modern/actions/runs/39128842237)
+on initial head `18172a35a6752f725445b4d776d4242c53d52663` failed the deterministic
+visual-family manifest freshness test (4,970 tests, one failure). The derived
+manifest is now regenerated with the unchanged official script: only 32745 moves
+from plain-cube to machine-oriented counts. `node qa/derive-visual-families.js
+--check` passes. Review follow-up also gives standalone loot the existing chest
+non-occlusion/light behavior without changing collision or support. Eleven
+focused tests pass after these fixes (LootChestAssets 3, VisualFamiliesManifest 4,
+ChestLockerAssets 4; zero failures/errors/skips), including metal/wood/loot light
+and occlusion checks and unchanged loot collision/support. The earlier native
+and datagen evidence above predates this follow-up; new-head hosted CI remains
+pending. Manual client visuals were waived by the user and have not been observed.

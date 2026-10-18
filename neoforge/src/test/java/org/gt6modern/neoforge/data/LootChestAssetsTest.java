@@ -36,6 +36,25 @@ class LootChestAssetsTest {
             json("blockstates/machine/storage_item/32745.json"));
     }
 
+    @Test void lootDoesNotOccludeOrBlockLightWhileCollisionAndSupportStayUnchanged() {
+        var world = net.minecraft.world.level.EmptyBlockGetter.INSTANCE;
+        var pos = net.minecraft.core.BlockPos.ZERO;
+        for (String tail : java.util.List.of("0177", "500178", "32745")) {
+            var block = org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().get(
+                net.minecraft.resources.ResourceLocation.parse("gt6modern:machine/storage_item/" + tail)).get();
+            var state = block.defaultBlockState();
+            assertFalse(state.canOcclude(), tail);
+            assertFalse(state.isSolidRender(world, pos), tail);
+            assertEquals(0, state.getLightBlock(world, pos), tail);
+            if (tail.equals("32745")) {
+                var full = new net.minecraft.world.phys.AABB(0, 0, 0, 1, 1, 1);
+                assertEquals(full, state.getShape(world, pos).bounds());
+                assertEquals(full, state.getCollisionShape(world, pos).bounds());
+                for (var face : net.minecraft.core.Direction.values()) assertTrue(state.isFaceSturdy(world, pos, face));
+            }
+        }
+    }
+
     @Test void bothLootAtlasesRetainPinnedCc0SourceBytes() throws Exception {
         for (var source : Map.of("colored", "2173d8eee124c6c2256c953af27bca7fe25abe5de5e138d4ba2121aef538c1cc",
                 "plain", "680cad00851d1929123b40cd3897483009eb36e15993afc965288ebd5ddec15e").entrySet()) {
