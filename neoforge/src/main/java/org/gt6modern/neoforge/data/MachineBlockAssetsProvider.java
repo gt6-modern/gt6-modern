@@ -1639,6 +1639,7 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                     : side.equals("up") ? "top" : side.equals("down") ? "bottom" : "side";
                 JsonObject face = new JsonObject();
                 face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
+                if (tintBase && !overlay) face.addProperty("tintindex", 0);
                 face.addProperty("cullface", side);
                 faces.add(side, face);
             }
