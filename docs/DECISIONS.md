@@ -923,7 +923,7 @@ The new controlled loaded-malformed-pair case and fresh 338 NeoForge focused tes
 - **Sources and validation:** GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1: gregapi/tileentity/connectors/MultiTileEntityPipeFluid.java:74–75,105–145,229–258,279–336,519–520; gregapi/data/CS.java:135; gregapi/data/FL.java:788–804; gregapi/util/WD.java:403–413; gregapi/tileentity/machines/MultiTileEntitySensorTE.java:124–138; gregtech/tileentity/sensors/MultiTileEntityThermometer.java:44–66. Implementation and actual evidence are recorded in the [stage report](reports/B04-FLUID-PIPE-THERMAL-STAGE-2026-10-11.md). This decision does not complete B04 or waive any validation gate.
 
 
-### D176 - The imported active overlays and per-material tints are not reachable yet (2026-10-12)
+### D179 - The imported active overlays and per-material tints are not reachable yet (2026-10-12)
 
 **Context.** This batch routes the electric lasers (10101-10105) and the electric laser absorbers (10151-10155) through the S4 tables, which emits both the idle model and an `<id>_active` model, and imports each family's `overlay_active` layer. Mapping the multiblock_energy mains likewise gives every tier the same `s9MultiBlockMainJson` shell while their imported `colored` layers are grayscale tint masks.
 
