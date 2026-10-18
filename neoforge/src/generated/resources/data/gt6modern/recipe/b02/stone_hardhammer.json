@@ -1,0 +1,48 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "S": {
+      "ingredient": {
+        "item": "minecraft:stick"
+      }
+    },
+    "X": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:stone"
+        },
+        "items": "gt6modern:form_rock_gt"
+      }
+    }
+  },
+  "mirrored": true,
+  "pattern": [
+    "XX ",
+    "XXS",
+    "XX "
+  ],
+  "result": {
+    "components": {
+      "gt6modern:tool_state": {
+        "damage": 0,
+        "energy_capacity": 0,
+        "maximum_durability": 1600,
+        "mode": "hardhammer",
+        "primary_material": "gt6modern:stone",
+        "secondary_material": "gt6modern:wood",
+        "stored_energy": 0,
+        "version": 1,
+        "voltage": 0
+      }
+    },
+    "count": 1,
+    "id": "gt6modern:standalone_tool_hardhammer"
+  },
+  "source": {
+    "legacyLines": "285",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "HARDHAMMER",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L285#HARDHAMMER@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
