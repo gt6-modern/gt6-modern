@@ -177,6 +177,8 @@ public final class Gt6DataGenerators {
             new B01WorldResourceRecipeProvider(event.getGenerator().getPackOutput())
         );
         event.getGenerator().addProvider(event.includeServer(),
+            new B02ToolManufacturingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new ConveyorCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
             new PumpCoverCraftingRecipeProvider(event.getGenerator().getPackOutput()));

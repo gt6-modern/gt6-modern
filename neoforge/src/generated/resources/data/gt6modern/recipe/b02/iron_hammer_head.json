@@ -1,0 +1,32 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "I": {
+      "ingredient": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "h": {
+      "tool": "craftingToolHardHammer"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "II ",
+    "IIh",
+    "II "
+  ],
+  "result": {
+    "components": {
+      "gt6modern:material_id": "gt6modern:iron"
+    },
+    "count": 1,
+    "id": "gt6modern:form_tool_head_hammer"
+  },
+  "source": {
+    "legacyLines": "327",
+    "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+    "legacySymbol": "HARDHAMMER",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L327#HARDHAMMER@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}
