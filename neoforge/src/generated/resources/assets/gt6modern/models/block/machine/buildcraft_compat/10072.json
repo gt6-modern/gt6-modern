@@ -1,6 +1,193 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#front",
+          "tintindex": 0
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#back",
+          "tintindex": 0
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#laser_side"
+        },
+        "east": {
+          "texture": "#laser_side"
+        },
+        "north": {
+          "texture": "#laser_front"
+        },
+        "south": {
+          "texture": "#laser_front"
+        },
+        "up": {
+          "texture": "#laser_side"
+        },
+        "west": {
+          "texture": "#laser_side"
+        }
+      },
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#laser1"
+        },
+        "east": {
+          "texture": "#laser1"
+        },
+        "north": {
+          "texture": "#laser1"
+        },
+        "south": {
+          "texture": "#laser1"
+        },
+        "up": {
+          "texture": "#laser1"
+        },
+        "west": {
+          "texture": "#laser1"
+        }
+      },
+      "from": [
+        5,
+        5,
+        5
+      ],
+      "to": [
+        11,
+        11,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#laser2"
+        },
+        "east": {
+          "texture": "#laser2"
+        },
+        "north": {
+          "texture": "#laser2"
+        },
+        "south": {
+          "texture": "#laser2"
+        },
+        "up": {
+          "texture": "#laser2"
+        },
+        "west": {
+          "texture": "#laser2"
+        }
+      },
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "to": [
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#laser3"
+        },
+        "east": {
+          "texture": "#laser3"
+        },
+        "north": {
+          "texture": "#laser3"
+        },
+        "south": {
+          "texture": "#laser3"
+        },
+        "up": {
+          "texture": "#laser3"
+        },
+        "west": {
+          "texture": "#laser3"
+        }
+      },
+      "from": [
+        7,
+        7,
+        7
+      ],
+      "to": [
+        9,
+        9,
+        9
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout_mipped",
   "textures": {
-    "all": "minecraft:block/iron_block"
+    "back": "gt6modern:block/machine/lasers/laser_buildcraft/colored/back",
+    "front": "gt6modern:block/machine/lasers/laser_buildcraft/colored/front",
+    "laser1": "gt6modern:block/machine/lasers/laser_buildcraft/laser1",
+    "laser2": "gt6modern:block/machine/lasers/laser_buildcraft/laser2",
+    "laser3": "gt6modern:block/machine/lasers/laser_buildcraft/laser3",
+    "laser_front": "gt6modern:block/machine/lasers/laser_buildcraft/colored/laser_front",
+    "laser_side": "gt6modern:block/machine/lasers/laser_buildcraft/colored/laser_side",
+    "overlay_back": "gt6modern:block/machine/lasers/laser_buildcraft/overlay/back",
+    "overlay_front": "gt6modern:block/machine/lasers/laser_buildcraft/overlay/front",
+    "overlay_laser_front": "gt6modern:block/machine/lasers/laser_buildcraft/overlay/laser_front",
+    "overlay_laser_side": "gt6modern:block/machine/lasers/laser_buildcraft/overlay/laser_side",
+    "overlay_side": "gt6modern:block/machine/lasers/laser_buildcraft/overlay/side",
+    "particle": "gt6modern:block/machine/lasers/laser_buildcraft/colored/side",
+    "side": "gt6modern:block/machine/lasers/laser_buildcraft/colored/side"
   }
 }
