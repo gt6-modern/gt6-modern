@@ -72,9 +72,9 @@
     },
     {
       "family": "single-variant",
-      "representative": "machine/boiler_tank/1200",
-      "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
-      "members": 253,
+      "representative": "bumblelyzer",
+      "blockstate": "assets/gt6modern/blockstates/bumblelyzer.json",
+      "members": 258,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -82,7 +82,7 @@
       "family": "top-bottom-side",
       "representative": "bumble_hive",
       "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
-      "members": 57,
+      "members": 52,
       "screenshot": null,
       "status": "pending-real-client"
     }
