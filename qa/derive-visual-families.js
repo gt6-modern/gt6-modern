@@ -18,7 +18,7 @@ const modelDir = path.join(repo, 'neoforge/src/generated/resources/assets/gt6mod
 
 function readJson(p) { return JSON.parse(fs.readFileSync(p, 'utf8')); }
 
-function classify(state, parents, modelRefs) {
+function classify(state, parents, modelRefs, elementModels) {
   if (state.multipart) return 'multipart-connection';
   const variants = Object.keys(state.variants || {});
   const n = variants.length;
@@ -33,11 +33,25 @@ function classify(state, parents, modelRefs) {
     return variants.some(v => v.includes('facing'))
       ? 'machine-oriented' : 'rotated-multi-variant';
   }
+  // B10 tool crossings (MultiTileEntityCrossing) are an eleven-box sparse table drawn from the
+  // material's own solid block texture: a low, tinted cutout shell that fills only the bottom
+  // third of the block. They cluster on their own so the capture lane loads one of them instead
+  // of the boiler tank that happens to sort first in single-variant.
+  if (n === 1 && elementModels.length > 0 && elementModels.every(isLowTintedTable)) {
+    return 'low-tinted-table';
+  }
   if (parent === 'minecraft:block/block') return 'custom-element-cutout';
   if (parent.includes('cube_bottom_top')) return 'top-bottom-side';
   if (parent.includes('cube_all')) return 'plain-cube';
   if (parent.includes('cross')) return 'cross-plant';
   return n > 1 ? 'multi-variant' : 'single-variant';
+}
+
+function isLowTintedTable(model) {
+  const elements = model.elements;
+  if (!elements || elements.length < 11) return false;
+  if (!elements.some(element => Object.values(element.faces || {}).some(face => face.tintindex !== undefined))) return false;
+  return elements.every(element => element.from[1] >= 0 && element.to[1] <= 6);
 }
 
 const families = new Map();
@@ -49,6 +63,7 @@ function classifyOne(id, state) {
     for (const m of [].concat(v)) modelRefs.add(typeof m === 'string' ? m : m.model);
   }
   const parents = [];
+  const elementModels = [];
   for (const ref of modelRefs) {
     if (!ref) continue;
     const rel = ref.replace('gt6modern:block/', '');
@@ -56,12 +71,14 @@ function classifyOne(id, state) {
     if (fs.existsSync(p)) {
       // R3: malformed model input is fail-closed - a broken reference must
       // abort the derivation, never silently drop the parent signal.
-      parents.push(readJson(p).parent || '');
+      const model = readJson(p);
+      parents.push(model.parent || '');
+      if (model.elements) elementModels.push(model);
     } else if (ref.startsWith('minecraft:')) {
       parents.push(ref.replace('minecraft:block/', 'minecraft:'));
     }
   }
-  const family = classify(state, parents, modelRefs);
+  const family = classify(state, parents, modelRefs, elementModels);
   if (!families.has(family)) families.set(family, []);
   families.get(family).push(id);
 }
