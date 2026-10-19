@@ -57,6 +57,48 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerMultiblockMainBlockColors);
         modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
         modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
+        modEventBus.addListener(Gt6Client::registerCrossingBlockColors);
+        modEventBus.addListener(Gt6Client::registerCrossingItemColors);
+    }
+
+    /**
+     * The 39 tool crossings draw their shell from the material's solid block texture with a
+     * tintindex on every base face, so without a tint source they render neutral grey. Legacy
+     * tints them with the material colour ({@code BlockTextureDefault.get(..., mRGBa, glowing)});
+     * row 1868 carries no material id and keeps the neutral white so its texture is unmodified.
+     */
+    private static void registerCrossingBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (!(block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock)) return;
+            if (!isToolCrossing(machineBlock.entry())) return;
+            int color = crossingTint(machineBlock.entry());
+            event.register((state, world, pos, tint) -> tint == 0 ? color : -1, block.get());
+        });
+    }
+
+    private static void registerCrossingItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (!(block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock)) return;
+            if (!isToolCrossing(machineBlock.entry())) return;
+            int color = crossingTint(machineBlock.entry());
+            event.register((stack, tint) -> tint == 0 ? color : -1, block.get().asItem());
+        });
+    }
+
+    static boolean isToolCrossing(org.gt6modern.core.machine.MachineCatalogEntry entry) {
+        return entry != null && entry.legacyClass().equals("MultiTileEntityCrossing");
+    }
+
+    /** Namespaced material ids resolve through the shared appearance authority; anything else is neutral. */
+    static int crossingTint(org.gt6modern.core.machine.MachineCatalogEntry entry) {
+        String material = entry == null ? null : entry.materialId();
+        if (material == null || material.indexOf(':') <= 0) return 0xFFFFFFFF;
+        return org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+            org.gt6modern.core.material.MaterialId.parse(material)).argb();
     }
 
     private static void registerMassStorageBlockColors(
