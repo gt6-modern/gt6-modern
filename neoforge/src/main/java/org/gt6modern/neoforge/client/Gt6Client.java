@@ -55,8 +55,59 @@ public final class Gt6Client {
         modEventBus.addListener(Gt6Client::registerF04ItemColors);
         modEventBus.addListener(Gt6Client::registerMassStorageBlockColors);
         modEventBus.addListener(Gt6Client::registerMultiblockMainBlockColors);
+        modEventBus.addListener(Gt6Client::registerBuildcraftLaserBlockColors);
         modEventBus.addListener(Gt6Client::registerMassStorageItemColors);
         modEventBus.addListener(Gt6Client::registerMultiblockMainItemColors);
+        modEventBus.addListener(Gt6Client::registerBuildcraftLaserItemColors);
+    }
+
+    /**
+     * Legacy MultiTileEntityLaserBuildcraft getTexture2 (pinned 3703e403 L124-131): the body's
+     * colored layer is multiplied by the row's mRGBa, and the core's colored layer plus the three
+     * beam sprites by the constant MT.Diamond.fRGBaSolid. The overlay layers are not modulated.
+     * The blockstate/model carry no machine_state channel, so the five rows keep one static look
+     * (D178 records the running/beam gating difference).
+     */
+    private static final int BUILDCRAFT_LASER_FIRST = 10071;
+    private static final int BUILDCRAFT_LASER_LAST = 10075;
+
+    /** MT.java:1358 Diamond = diamond(8300, "Diamond", 200, 255, 255, ...); alpha is ignored by the source. */
+    private static final int BUILDCRAFT_LASER_DIAMOND_TINT = 0xFFC8FFFF;
+
+    private static boolean isBuildcraftLaser(int legacyId) {
+        return legacyId >= BUILDCRAFT_LASER_FIRST && legacyId <= BUILDCRAFT_LASER_LAST;
+    }
+
+    private static void forEachBuildcraftLaser(java.util.function.BiConsumer<
+        net.minecraft.world.level.block.Block, org.gt6modern.core.machine.MachineCatalogEntry> action) {
+        org.gt6modern.neoforge.registration.Gt6Blocks.machineBlocks().forEach((id, block) -> {
+            if (!(block.get() instanceof org.gt6modern.neoforge.machine.MachineBlock machineBlock)) return;
+            var entry = machineBlock.entry();
+            if (entry == null || entry.family() != org.gt6modern.core.machine.MachineFamily.BUILDCRAFT_COMPAT
+                || !isBuildcraftLaser(entry.legacyId())) return;
+            action.accept(block.get(), entry);
+        });
+    }
+
+    private static int buildcraftLaserTint(String materialId, int tint) {
+        if (tint == 1) return BUILDCRAFT_LASER_DIAMOND_TINT;
+        if (tint != 0 || materialId.isEmpty()) return -1;
+        return org.gt6modern.neoforge.data.CompleteMaterialAppearance.display(
+            org.gt6modern.core.material.MaterialId.parse(materialId)).argb();
+    }
+
+    static void registerBuildcraftLaserBlockColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Block event
+    ) {
+        forEachBuildcraftLaser((block, entry) -> event.register(
+            (state, world, pos, tint) -> buildcraftLaserTint(entry.materialId(), tint), block));
+    }
+
+    static void registerBuildcraftLaserItemColors(
+        net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item event
+    ) {
+        forEachBuildcraftLaser((block, entry) -> event.register(
+            (stack, tint) -> buildcraftLaserTint(entry.materialId(), tint), block.asItem()));
     }
 
     private static void registerMassStorageBlockColors(
