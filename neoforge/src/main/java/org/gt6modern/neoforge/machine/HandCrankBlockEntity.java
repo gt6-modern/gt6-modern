@@ -53,6 +53,7 @@ public final class HandCrankBlockEntity extends BlockEntity {
     }
 
     void tickServer(Level level) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel server)) return;
         if (!playerPulsePending) {
             if (state.active()) {
                 state.clearActive();
@@ -65,8 +66,19 @@ public final class HandCrankBlockEntity extends BlockEntity {
         if (packet.isEmpty()) return;
         Direction facing = getBlockState().getValue(HandCrankBlock.FACING);
         EnergyPacket emitted = packet.orElseThrow();
+        BlockPos targetPos = getBlockPos().relative(facing);
+        // A pending click never loads an adjacent chunk, and a stale owner cannot emit.
+        var ownChunk = server.getChunkSource().getChunkNow(getBlockPos().getX() >> 4, getBlockPos().getZ() >> 4);
+        var targetChunk = server.getChunkSource().getChunkNow(targetPos.getX() >> 4, targetPos.getZ() >> 4);
+        if (isRemoved() || ownChunk == null || ownChunk.getBlockEntities().get(getBlockPos()) != this
+                || targetChunk == null) { stateChanged(); return; }
+        var targetEntity = targetChunk.getBlockEntities().get(targetPos);
+        var targetState = targetChunk.getBlockState(targetPos);
+        if (targetEntity != null && targetEntity.isRemoved() || targetState.hasBlockEntity() && targetEntity == null) {
+            stateChanged(); return;
+        }
         var target = level.getCapability(
-            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, getBlockPos().relative(facing), facing.getOpposite()
+            Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, targetPos, targetState, targetEntity, facing.getOpposite()
         );
         if (target != null) deliver(target, emitted);
         stateChanged();

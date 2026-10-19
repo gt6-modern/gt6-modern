@@ -48,6 +48,11 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     private static final String DISABLED_INPUTS = "disabled_inputs";
     private static final String DISABLED_OUTPUTS = "disabled_outputs";
 
+    private static final String AXLE_DATA = "gt6modern_axle";
+    private static final String AXLE_QUARANTINE = "gt6modern_axle_quarantined";
+    private CompoundTag unreadableAxleSnapshot;
+    public boolean hasUnreadableAxleState() { return unreadableAxleSnapshot != null; }
+
     private CompoundTag unreadablePressureValveSnapshot;
     private boolean omitEmptyPressureValveForgeData;
     private long observedServerTicks;
@@ -79,6 +84,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     );
     private final CatalogItemPipeRuntime itemPipe;
     private final CatalogFluidPipeRuntime fluidPipe;
+    private final CatalogAxleRuntime axle;
     private final CatalogEnergyWireRuntime energyWire;
     private final CatalogLaserWireRuntime laserWire;
     private final CatalogRedstoneRuntime redstoneWire;
@@ -108,6 +114,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                         && !org.gt6modern.neoforge.attachment.PumpCoverHosts.current(server, this)
             )
             : null;
+        axle = definition.kind() == TransportKind.ROTATIONAL_AXLE ? new CatalogAxleRuntime(this) : null;
         energyWire = CatalogEnergyWireRuntime.supports(definition.kind())
             ? new CatalogEnergyWireRuntime(this)
             : null;
@@ -212,6 +219,13 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         return fluidPipe == null ? Optional.empty() : Optional.of(fluidPipe.temperatureReading());
     }
 
+    public CatalogAxleRuntime axleRuntime() { return axle; }
+
+    /** Raw committed prior-host-tick RU units; querying never advances accounting. */
+    public Optional<SensorReading> axleRotationReading() {
+        return axle == null || hasUnreadableAxleState() ? Optional.empty() : Optional.of(axle.reading());
+    }
+
     public CatalogEnergyWireRuntime energyRuntime() { return energyWire; }
 
     public CatalogLaserWireRuntime laserRuntime() { return laserWire; }
@@ -223,6 +237,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     public Gt6EnergyHandler nativeEnergyHandler(Direction side) {
+        if (axle != null) return axle.handler(side);
         if (energyWire != null) return energyWire.handler(side);
         if (laserWire != null) return laserWire.handler(side);
         return null;
@@ -244,13 +259,14 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     @Override
     public boolean canConnectTransport(Direction side, TransportNodeHost neighbor) {
-        if (hasUnreadableRetrieverSnapshot() || side == null || !pressureValveFaceOpen(side)) {
+        if (hasUnreadableAxleState() || hasUnreadableRetrieverSnapshot() || side == null || !pressureValveFaceOpen(side)) {
             return false;
         }
         if (definition.kind() == TransportKind.ITEM_PIPE
             && !(neighbor instanceof CatalogTransportBlockEntity)) {
             return false;
         }
+        if (axle != null && !axle.allows(side)) return false;
         return !(org.gt6modern.neoforge.attachment.PressureValveCoverHosts.hasValve(this, side)
                 && neighbor instanceof BlockEntity be && org.gt6modern.neoforge.attachment.PumpCoverHosts.isFluidPipe(be))
             && attachments.accessPolicy(AttachmentDirections.attachmentSide(side)).allowsConnection()
@@ -289,8 +305,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public static void serverTick(
         Level level, BlockPos pos, BlockState state, CatalogTransportBlockEntity entity
     ) {
-        if (entity.hasUnreadableRetrieverSnapshot() || entity.hasUnreadablePressureValveState()) return;
+        if (entity.hasUnreadableAxleState() || entity.hasUnreadableRetrieverSnapshot() || entity.hasUnreadablePressureValveState()) return;
         entity.observedServerTicks++;
+        if (entity.axle != null) entity.axle.tick();
         // beginTick() resets the compatibility reserve/energy layer only; it is not real
         // item accounting for the item pipe runtime.
         entity.runtime.beginTick();
@@ -346,6 +363,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     @Override public void onLoad() {
         super.onLoad();
         Level actualLevel = getLevel();
+        if (axle != null && actualLevel != null && !actualLevel.isClientSide) axle.projectConnections();
         if (actualLevel == null || actualLevel.isClientSide || redstoneWire == null) {
             return;
         }
@@ -467,6 +485,12 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        if (unreadableAxleSnapshot != null) {
+            setComponents(net.minecraft.core.component.DataComponentMap.EMPTY);
+            for (String key : java.util.List.copyOf(tag.getAllKeys())) tag.remove(key);
+            tag.merge(unreadableAxleSnapshot.copy());
+            return;
+        }
         if (unreadableRetrieverSnapshot != null) {
             // saveWithoutMetadata writes components after this hook. Empty its optional
             // projection so that final engine write cannot overwrite the retained raw field.
@@ -491,6 +515,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
         data.putInt(REDSTONE_SIGNAL, redstoneSignal());
         tag.put(TRANSPORT_DATA, data);
         tag.put(ATTACHMENTS, attachments.savePersistent());
+        if (axle != null) tag.put(AXLE_DATA, axle.save());
         if (itemPipe != null) {
             tag.put(ITEM_PIPE_DATA, itemPipe.save(registries));
         }
@@ -504,6 +529,10 @@ public final class CatalogTransportBlockEntity extends BlockEntity
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        if (axle != null) {
+            loadAxleOwner(tag, registries);
+            return;
+        }
         boolean guarded = hasUnreadableRetrieverSnapshot()
             || java.util.Arrays.stream(org.gt6modern.core.attachment.AttachmentSide.values()).anyMatch(side ->
                 attachments.attachment(side).map(cover -> org.gt6modern.core.attachment.RetrieverCoverState.isRetriever(cover.id())).orElse(false))
@@ -591,7 +620,54 @@ public final class CatalogTransportBlockEntity extends BlockEntity
                 level.getChunkSource().getLightEngine().checkBlock(getBlockPos());
             }
         }
+        if (axle != null && tag.contains(AXLE_DATA)) {
+            if (!tag.contains(AXLE_DATA, Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Axle envelope must be compound");
+            axle.load(tag.getCompound(AXLE_DATA));
+        }
         applyAttachmentVisuals(tag);
+    }
+
+    private void loadAxleOwner(CompoundTag tag, HolderLookup.Provider registries) {
+        // Presence (even an unknown marker value/type) means opaque ownership, never valid legacy.
+        if (tag.contains(AXLE_QUARANTINE)) {
+            retainRejectedAxleOwner(tag, registries);
+            return;
+        }
+        try {
+            boolean legacy = !tag.contains(AXLE_DATA) && !hasUnreadableAxleState();
+            if ((!legacy && !tag.contains(AXLE_DATA, Tag.TAG_COMPOUND))
+                    || !tag.contains(TRANSPORT_DATA, Tag.TAG_COMPOUND)
+                    || !tag.contains(ATTACHMENTS, Tag.TAG_COMPOUND)) throw new IllegalArgumentException("Incomplete axle owner");
+            boolean retriever = org.gt6modern.neoforge.attachment.RetrieverCoverSamples.containsRetriever(tag.get(ATTACHMENTS));
+            if (retriever) org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateOwnerEnvelope(tag, true, registries);
+            var staged = new CatalogTransportBlockEntity(getBlockPos(), getBlockState());
+            staged.loadReadable(tag.copy(), registries);
+            if (retriever) {
+                CompoundTag normalized = new CompoundTag();
+                staged.saveAdditional(normalized, registries);
+                org.gt6modern.neoforge.attachment.RetrieverCoverSamples.validateEngineRoundTrip(tag, normalized);
+            }
+            // A missing axle envelope is legacy only after the complete old owner validates.
+            // All semantic fields validate before any live connection, latch or paid cover changes.
+            if (legacy) axle.loadLegacy();
+            loadReadable(tag, registries);
+            unreadableAxleSnapshot = null;
+        } catch (RuntimeException invalid) {
+            retainRejectedAxleOwner(tag, registries);
+        }
+    }
+
+    private void retainRejectedAxleOwner(CompoundTag tag, HolderLookup.Provider registries) {
+        if (unreadableAxleSnapshot != null) return;
+        CompoundTag retained = saveWithoutMetadata(registries).copy();
+        // Replace each incoming field whole: recursive merge could repair invalid nested fields.
+        for (String key : tag.getAllKeys()) retained.put(key, tag.get(key).copy());
+        if (!tag.contains(AXLE_DATA)) retained.remove(AXLE_DATA);
+        if (!tag.contains(TRANSPORT_DATA)) retained.remove(TRANSPORT_DATA);
+        // Missing attachments retain only already-owned data, equally for marked and unmarked rejection.
+        // Preserve an incoming marker verbatim, including an unknown value/type.
+        if (!tag.contains(AXLE_QUARANTINE)) retained.putBoolean(AXLE_QUARANTINE, true);
+        unreadableAxleSnapshot = retained;
     }
 
     /** A rejected opaque recovery never applies even one live owner field. */
@@ -641,6 +717,7 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.put(ATTACHMENT_VISUALS, attachments.createVisualUpdateTag());
+        if (axle != null && !hasUnreadableAxleState()) tag.put(AXLE_DATA, axle.save());
         if (itemPipe != null) {
             org.gt6modern.core.transport.CatalogItemPipeState.Snapshot snapshot =
                 itemPipe.state().snapshot();
@@ -668,6 +745,9 @@ public final class CatalogTransportBlockEntity extends BlockEntity
     }
 
     @Override public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        if (axle != null && level != null && level.isClientSide && tag.contains(AXLE_DATA, Tag.TAG_COMPOUND)) {
+            try { axle.load(tag.getCompound(AXLE_DATA)); } catch (IllegalArgumentException invalid) { return; }
+        }
         applyAttachmentVisuals(tag);
         applyItemPipeSides(tag);
         if (redstoneWire != null && tag.contains(REDSTONE_WIRE_DATA, Tag.TAG_COMPOUND)) {
