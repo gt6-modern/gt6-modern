@@ -1142,7 +1142,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
             || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE
             // Turbine/dynamo/heat-exchanger mains resolve through S9_MULTIBLOCK_MAINS too.
-            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY;
+            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY
+            // Miniature portals (vanilla frame + pane textures, see s9MiniPortalJson).
+            || entry.family() == MachineFamily.PORTAL;
         if (!s9Family) return null;
         if (org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)) {
             return new S9Model(s9FacingJson("safes/mechanical", false, true), true);
@@ -1158,6 +1160,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
+        // Miniature portals: thirteen boxes, the pane plus twelve frame strips, with the vanilla
+        // textures the legacy subclasses copy (frame, portal). Row -> {frame, portal}.
+        String[] miniPortal = S9_MINI_PORTALS.get(tail);
+        if (miniPortal != null) {
+            return new S9Model(s9MiniPortalJson(miniPortal[0], miniPortal[1]), false);
+        }
         // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
         S7Texture overlay = S9_PLACEABLE_CUBEOVERLAY.get(tail);
         if (overlay != null) return new S9Model(s7CubeOverlayJson(overlay), false);
@@ -1553,6 +1561,94 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * Legacy miniature portal look (MultiTileEntityMiniPortal, the 19 portal rows). Thirteen
+     * boxes: pass 0 is the inner pane drawn with the portal texture, passes 1-12 are the twelve
+     * frame strips drawn with the frame texture.
+     *
+     * <p>The textures are vanilla: every subclass copies its frame and pane straight from a
+     * Minecraft block through BlockTextureCopied (Blocks.portal, obsidian, glowstone, ...), and
+     * the mod-compat variants resolve through ST.block(mod, name, Blocks.portal), which falls
+     * back to the vanilla portal when that mod is absent. So this shape needs no imported asset
+     * and simply references minecraft: names.
+     */
+    private static JsonObject s9MiniPortalJson(String frame, String portal) {
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", "minecraft:block/" + frame);
+        textures.addProperty("frame", "minecraft:block/" + frame);
+        textures.addProperty("portal", "minecraft:block/" + portal);
+        root.add("textures", textures);
+
+        int[][] bounds = {
+            {1, 1, 1, 15, 15, 15},
+            {0, 0, 0, 16, 2, 2},
+            {0, 2, 0, 2, 14, 2},
+            {0, 0, 0, 2, 16, 0},
+            {14, 0, 0, 16, 16, 0},
+            {14, 2, 0, 16, 14, 2},
+            {0, 14, 0, 16, 16, 0},
+            {0, 14, 0, 16, 16, 2},
+            {0, 2, 14, 16, 14, 16},
+            {0, 0, 14, 16, 16, 16},
+            {0, 14, 14, 16, 16, 16},
+            {14, 2, 14, 16, 14, 16},
+            {14, 14, 0, 16, 16, 0},
+        };
+        JsonArray elements = new JsonArray();
+        for (int i = 0; i < bounds.length; i++) {
+            JsonObject element = new JsonObject();
+            element.add("from", vec(bounds[i][0], bounds[i][1], bounds[i][2]));
+            element.add("to", vec(bounds[i][3], bounds[i][4], bounds[i][5]));
+            JsonObject faces = new JsonObject();
+            for (String dir : List.of("north", "south", "west", "east", "up", "down")) {
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", i == 0 ? "#portal" : "#frame");
+                faces.add(dir, face);
+            }
+            element.add("faces", faces);
+            elements.add(element);
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    private static JsonArray vec(int x, int y, int z) {
+        JsonArray array = new JsonArray();
+        array.add(x); array.add(y); array.add(z);
+        return array;
+    }
+
+    /**
+     * Miniature portal rows -> the vanilla textures each legacy subclass copies: {frame, portal}.
+     * Extracted from getFrameTexture/getPortalTexture and their BlockTextureCopied declarations;
+     * the mod-compat rows resolve through ST.block(mod, name, Blocks.portal), so the vanilla
+     * portal is the correct fallback once that mod is absent.
+     */
+    private static final Map<Integer, String[]> S9_MINI_PORTALS = Map.ofEntries(
+        // id 32766 / 32000..: frame texture, pane texture. Pane is the vanilla nether portal
+        // animation for every row (the legacy classes all copy Blocks.portal for it).
+        Map.entry(32766, new String[]{"obsidian", "nether_portal"}),
+        Map.entry(32000, new String[]{"end_portal_frame_top", "nether_portal"}),
+        Map.entry(32001, new String[]{"grass_block_side", "nether_portal"}),
+        Map.entry(32002, new String[]{"stone", "nether_portal"}),
+        Map.entry(32005, new String[]{"nether_portal", "nether_portal"}),
+        Map.entry(32006, new String[]{"stone", "nether_portal"}),
+        Map.entry(32015, new String[]{"glowstone", "nether_portal"}),
+        Map.entry(32051, new String[]{"bedrock", "nether_portal"}),
+        Map.entry(32096, new String[]{"stone_bricks", "nether_portal"}),
+        Map.entry(32097, new String[]{"mossy_cobblestone", "nether_portal"}),
+        Map.entry(32098, new String[]{"mossy_cobblestone", "nether_portal"}),
+        Map.entry(32099, new String[]{"mossy_cobblestone", "nether_portal"}),
+        Map.entry(32100, new String[]{"mossy_cobblestone", "nether_portal"}),
+        Map.entry(32101, new String[]{"mossy_cobblestone", "nether_portal"}),
+        Map.entry(32052, new String[]{"oak_planks", "nether_portal"}),
+        Map.entry(32053, new String[]{"oak_planks", "nether_portal"}),
+        Map.entry(32054, new String[]{"quartz_block_side", "nether_portal"}),
+        Map.entry(32003, new String[]{"bedrock", "nether_portal"}),
+        Map.entry(32004, new String[]{"stone_bricks", "nether_portal"})
+    );
     /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */
     private static JsonObject s9CubeBottomTopJson(String dir) {
         String base = "gt6modern:block/machine/" + dir + "/";

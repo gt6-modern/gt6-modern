@@ -464,4 +464,39 @@ class MachineBlockAssetsProviderTest {
                 .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
         }
     }
+
+    /**
+     * The nineteen miniature portal rows build a thirteen-box frame plus pane from vanilla
+     * textures: the legacy subclasses copy their frame and pane straight from Minecraft blocks,
+     * and the mod-compat rows fall back to the vanilla portal pane when their mod is absent.
+     */
+    @Test
+    void miniPortalRowsUseTheThirteenBoxVanillaFrameShape() throws IOException {
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (int idx = 0; idx < entries.size(); idx++) {
+            MachineCatalogEntry entry = entries.get(idx);
+            if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
+            assertTrue(model != null, "no S9 model for " + entry.id().path());
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), "id " + id + " must not fall through to the placeholder");
+            assertTrue(textures.get("frame").getAsString().startsWith("minecraft:block/"),
+                "frame must be a vanilla texture: " + id);
+            assertTrue(textures.get("portal").getAsString().startsWith("minecraft:block/"),
+                "pane must be a vanilla texture: " + id);
+            assertEquals(13, json.getAsJsonArray("elements").size(), "boxes of " + id);
+            assertEquals("#portal", json.getAsJsonArray("elements").get(0).getAsJsonObject()
+                .getAsJsonObject("faces").getAsJsonObject("north").get("texture").getAsString(),
+                "pane box of " + id);
+            assertEquals("#frame", json.getAsJsonArray("elements").get(1).getAsJsonObject()
+                .getAsJsonObject("faces").getAsJsonObject("north").get("texture").getAsString(),
+                "frame box of " + id);
+            checked++;
+        }
+        assertEquals(19, checked, "the nineteen miniature portals");
+    }
 }
