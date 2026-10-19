@@ -59,18 +59,32 @@ class VisualFamiliesManifestTest {
         }
         assertEquals(EXPECTED_FAMILIES, seen.stream().sorted().toList(),
             "family census must match the derivation script");
-        // R1: the census must cover the FULL blockstate surface including
-        // the machine/ and transport/ subtrees (3,245 blockstates total).
+        // R1: the census must cover the FULL blockstate surface including the
+        // machine/ and transport/ subtrees (3,178 of the 9,868 blockstates).
+        // The former check asked whether some *representative* id contained "/".
+        // That was only ever a proxy for this rule, and it was too strong: the
+        // derivation picks the lexicographically-first member, so a machine
+        // family whose first member is a top-level block loses the proxy while
+        // keeping every machine member in the census (the bumblelyzer analyzer
+        // did exactly that). Check the membership directly instead: the parsed
+        // census must account for every generated blockstate on disk, and the
+        // machine/ and transport/ subtrees must contribute to it. A derivation
+        // that stopped recursing into machine/ would keep the on-disk count while
+        // the census total fell short, so the guard keeps its discriminating power.
         assertTrue(members >= 3240, "member census covers the full blockstate surface");
         assertTrue(
             manifest.has("skipped") && manifest.getAsJsonArray("skipped").isEmpty(),
             "no blockstate may be silently skipped (skips are recorded in manifest.skipped)"
         );
-        boolean subtreeRepresentative = manifest.getAsJsonArray("families").asList().stream()
-            .map(e -> e.getAsJsonObject().get("representative").getAsString())
-            .anyMatch(id -> id.contains("/"));
-        assertTrue(subtreeRepresentative,
-            "at least one representative comes from the machine/ or transport/ subtree");
+        assertEquals(
+            countGeneratedBlockstates(),
+            members,
+            "census members must equal every generated blockstate, machine/ and transport/ included"
+        );
+        assertTrue(
+            countBlockstatesUnder("machine") > 0 && countBlockstatesUnder("transport") > 0,
+            "the census source carries the machine/ and transport/ subtrees"
+        );
     }
 
     @Test
@@ -165,6 +179,36 @@ class VisualFamiliesManifestTest {
             throw new IllegalStateException("repository root not found above " + System.getProperty("user.dir"));
         }
         return dir;
+    }
+
+    /**
+     * Counts the generated blockstates the derivation walks. The derivation reads the
+     * unpacked generation output, so this is the census input rather than a classpath
+     * resource view (the machine/ and transport/ subtrees are 3,178 of the 9,868 files).
+     */
+    private static long countGeneratedBlockstates() throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates");
+        assertTrue(Files.isDirectory(root), "generated blockstate directory present: " + root);
+        try (var paths = Files.walk(root)) {
+            return paths.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .count();
+        }
+    }
+
+    /** Counts the generated blockstates under one subtree of the census source. */
+    private static long countBlockstatesUnder(String subtree) throws IOException {
+        Path root = repoRoot().resolve(
+            "neoforge/src/generated/resources/assets/gt6modern/blockstates/" + subtree);
+        if (!Files.isDirectory(root)) {
+            return 0;
+        }
+        try (var paths = Files.walk(root)) {
+            return paths.filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().endsWith(".json"))
+                .count();
+        }
     }
 
     private static boolean resourceNonEmpty(String path) throws IOException {
