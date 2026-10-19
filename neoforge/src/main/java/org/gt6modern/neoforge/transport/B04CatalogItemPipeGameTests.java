@@ -171,7 +171,9 @@ public void catalogHopperInputsAreConsumedByRealCanner(GameTestHelper helper) {
     helper.startSequence()
         .thenIdle(1)
         .thenExecute(() -> {
-            var received = machine.nativeEnergyHandler(Direction.NORTH).receive(
+            var energy = helper.getLevel().getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, machine.getBlockPos(), machine.facing().getOpposite());
+            require(energy != null, "source Canner rear energy capability missing");
+            var received = energy.receive(
                 new org.gt6modern.core.energy.EnergyPacket(org.gt6modern.core.energy.StarterEnergyTypes.ELECTRICITY, 32, 16), false);
             require(received.acceptedPackets() == 16, "EU admission");
         })

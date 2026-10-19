@@ -4,7 +4,7 @@
 
 B01 — 世界资源与勘探开采，继续 #380 已合成果的整包收口；本轮内部阶段补齐取得端点的真实消费者验收，不新增交付包。历史映射为 P12-G03 基岩钻/探矿与 B01 端点配方。
 
-实施分支 `agent/dot/b01-world-resources-closure`，认领与恢复基线为 `e09112988e7cc8a321130df5a5fc85b36f5d8c85`，基线 tree `cb167ef22f806c835b07816dd3070553cafec05c`。本报告保留首轮定向原生验收及其对应候选；审查后加强的测试已于 r7 重新运行通过，官方全量 CI 与整包主线收口仍待完成。
+实施分支 `agent/dot/b01-world-resources-closure`，认领与恢复基线为 `e09112988e7cc8a321130df5a5fc85b36f5d8c85`，基线 tree `cb167ef22f806c835b07816dd3070553cafec05c`。本报告保留首轮定向原生验收及其对应候选；审查后的加强测试及完整下游 fixture 修正已于 r8 分段重新通过，官方最终组合提交全量 CI 与整包主线收口仍待完成。
 
 ## Changed
 
@@ -50,7 +50,7 @@ None。现有人工客户端视觉豁免继续适用；未实际观察客户端�
 - 服务端上限 2560 MiB、Gradle 1 GiB、单 worker、不并行；RAM/磁盘 2 GiB 下限。B01 已在 r5 正常退出后释放 JVM lane。JUnit/full test/build 与 datagen 尚无本轮通过声明；全量门可由精确提交的官方 CI 提供。
 - 旧 B01 验收报告的计数、世界摘要及 JAR 摘要只属于其已记录候选，不作为本轮结果。
 
-### PR #462 审查修正（尚未重新运行）
+### PR #462 首次审查修正与 r6 历史记录
 
 - `52e6dce31f7d57b4512e9e6cdae125df072ab150` 的两项 P2 指出首轮只在 +520 tick 观察最终结果、且直接调用 block entity 能量端口。r5 的 13/13 PASS 仍是该旧候选的真实记录，但不足以证明逐 tick 耗能边界及 NeoForge capability 注册/侧面约束。
 - 已将 Welder 测试改为通过 level 的 `Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY` 取得上面端口，并要求其他五面不可用。固定 legacy `Loader_MultiTileEntities.java:1491` 与当前 `machine-catalog.json` 的 20332 行均声明 `SBIT_U`；现有 `MachineEnergySides` 的 NORTH 朝向旋转保留 UP。
@@ -65,6 +65,19 @@ None。现有人工客户端视觉豁免继续适用；未实际观察客户端�
 - 每项结果均绑定精确前后结构 metadata 和原生 lime 标记。服务器正常保存/停止并退出 0。原始证据 `/workspace/shared/b01-validation-20261018/native-r7`，包括各源码 SHA256、执行 commit/tree、JVM 身份、命令、RCON/server 日志及世界。r1–r6 历史原样保留；此结果不冒称全量测试或整包完成。
 - 本次 native 后仅追加报告，不更改已测试代码；发布时核对远端树与本地一致并记录 commit metadata 差异。官方全量 CI 与最新 head 复审仍待完成。
 
+### r8 六 fixture 兼容修正与完整定向回归（2026-10-19）
+
+- 旧远端 `891e691ce7d2f3e0e9a34b95ece8e7c389a43ee1` 的官方 CI `39139200565` / job `117709936145` 实际运行 NeoForge 2446 tests，失败两项：`MachineAttachmentHostTest.connectionBlockingCoverGatesEnergyEvenWhenBasicProcessingIsPresent`（line189）与 `MachineAttachmentPlatformTest.connectionBlockingCoverGatesEnergyOnEveryEarlyReturnFamily`（line150）。这是实际 fixture 断言失败，保留原日志，不记为基础设施失败。Codex P1 同时指出其他 native fixture 使用禁面。
+- 全 caller 审计覆盖 `nativeEnergyHandler` 与 level `NATIVE_PACKET_ENERGY`，确认六文件窄窗口；#468 合入 `6e95d091e94aa6e101389eacb65ea7edd229e4c4` 后实施。正确生产 guard、null probe、能量预算、原生 timeout、消费和覆板 negative 断言不变。
+- `B04PumpCoverWorldGameTests` 三处 Mixer20351 改实际 level DOWN capability；包含两个 `mixerNeighborPolicy` 派生用例。`B04CatalogItemPipeGameTests` 与共享 `B04BasicProcessingProgressSensorGameTests.supplyCanner` 改 Canner20161 实际 rear capability。`B04ItemPipelineAcquisitionGameTests.charge` 显式区分 Welder20333 UP 与 Bender20123 rear；所有 lookup 显式 nonnull。
+- 两个 unit 覆板 fixture 在 Crusher20021 的 source rear 安装/检查 shutter；Platform 仅改变 20021 的侧面，保留其他 family 和 `gated >= 2`，并新增 basic baseline nonnull，防止被静默 skip。Pinned `Loader_MultiTileEntities.java` 的 20021/20123/20161 行1300/1357/1379 均为 `SBIT_B`；20333 行1492 为 `SBIT_U`，20351 行1504 为 `SBIT_D`，与当前 catalog 一致。
+- 冻结实际执行提交 `6e827cb040d313b4d42cbb7c5343cba80fbe0f86`，tree `06aa08efd44fe5d112cf97df1af39784ede7b5a8`。scoped compile 与完整 Host/Platform 两 unit 类 **16/16 PASS**（5+11）；XML 保存。最低可用 RAM 3,423,703,040 bytes。
+- native-r8 首进程完成 **22 PASS** 后，可用 RAM 2,119,094,272 bytes 跌破 2 GiB guard，正常保存/停止 exit0。制造链已开始但观察未完成，记 incomplete；当时 unload/ABC 尚未运行。所有原始日志/世界保留，不把资源停止算断言失败。
+- 同源、相同 2560 MiB server / 1 GiB Gradle / 单worker、原 timeout/断言的新进程 native-r8-tail 补齐制造链与 physical-unload **2/2 PASS**，正常退出0。与前22项合计 **24/24**，含原15项、新增四 Mixer、item-pipe Canner、两 progress Canner、实际 Welder/Bender制造消费链及共享 helper 的物理 unload。
+- 独立 JVM A/B/C 共用全新持久世界，**3/3 PASS**，各自保存/停止 exit0。保留每阶段原始 region 与只读 NBT 解码：同 run `9ff90034-7706-435b-bf42-8f6a695c8cca`，三个不同 PROCESS/PROCESS_START，阶段依次 `A_PREPARED`、`B_COMPLETED`、`C_VERIFIED_NO_REPLAY`。B/C 使用原方块与磁盘状态，未重建 fixture/注入 NBT；仅观察官方 marker chunk，不强制加载生命周期目标。
+- 总计 **16/16 unit + 27/27 targeted native**。所有结果绑定冻结源码/树/命令、前后精确 test metadata、官方 lime marker 与 JVM 身份。证据 `/workspace/shared/b01-validation-20261019`；外部驱动 `run-b01-fixtures-r8.py` / tail 与 ABC wrapper；此前 r1–r7 原样保留。无全量 native aggregate 通过声明。
+- 验证终态后，干净整合已合 B03 main `2786350f1cbbbbf9d77d585ee947f5c945e14184`，组合提交 `ed441a3f2f8031a6e0407b38ef30a35d62b75390` / tree `9082d7b1a57a513c4870109e0b3b61b0cc72bf27`，无冲突、B01与六 fixture 源码未改变；之后仅更新本报告。最终组合提交由新 head 官方 CI 验证，不能把上面的 pre-integration native 结果冒称最终组合全量通过。发布后请求 code/security 复审。
+
 ## Documentation updated
 
 新增本报告。`LEGACY_MAPPING.md`、`DECISIONS.md`、`PARITY_MATRIX.md` 未修改；本轮测试落实既有语义，未新增玩法决定。历史报告原样保留。
@@ -72,7 +85,7 @@ None。现有人工客户端视觉豁免继续适用；未实际观察客户端�
 ## Risks / TODO
 
 - 本轮三个新增消费者测试及原七项已通过；仍须完成适用的当前候选/主线资源、掉落、持久化、固定 seed/config/声明生成顺序三维度验收、必要全量检查、独立审查及合并。
-- B02 的真实制造输出集成仍待其提供方交付。首链约定为实际石硬锤 → 六铁锭支付 400 磨损制作铁锤头 → B01 探矿器。此报告写入时该新 B02 提供方未进入本分支，不创建假的制造链。
+- B02 首链提供方 #461 已进入本分支；实际石硬锤 → 六铁锭支付 400 磨损制作铁锤头 → B01 探矿器的 selector/普通菜单取得及实际使用联调由依赖本 PR 的 #467 负责。保留来源冲突处理，不复制其尚未合入的 selector hunks。
 - 致密钛板已有 forming 配方定义；定义存在不等于已验证完整生存制造/消费链。钨钢部件、钛致密机壳、技术部件和最低 circuit6 同样须逐项核对实际提供方，不等待 B02 整包关闭、不新增廉价旁路。
 - 本阶段不声明 B01 COMPLETE_ON_MAIN，不解锁 B11。
 

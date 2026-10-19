@@ -120,8 +120,9 @@ public final class B04BasicProcessingProgressSensorGameTests {
     }
 
     static void supplyCanner(MachineBlockEntity source, int packets) {
-        var accepted = source.nativeEnergyHandler(Direction.NORTH)
-            .receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, packets), false);
+        var energy = source.getLevel().getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, source.getBlockPos(), source.facing().getOpposite());
+        require(energy != null, "source Canner rear energy capability missing");
+        var accepted = energy.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, packets), false);
         require(accepted.acceptedPackets() == packets, "real native EU input must accept the supply");
     }
 

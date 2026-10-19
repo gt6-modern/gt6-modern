@@ -1268,3 +1268,18 @@ membership, persistent storage/paid-cover policy, recipe or tag changes.
 ## B02 D177 same-material result selection — 2026-10-18
 
 Pinned `Loader_Tools.java:333` and `AdvancedCraftingTool.java:64–137` map to `B02ToolManufacturingRecipeProvider`'s Iron-head + vanilla-stick Iron hardhammer (Iron primary, Wood handle, durability25600). D148's same-input Prospector and both original material/cost contracts are preserved. D177's owner-approved modern selection is implemented in `ToolCraftingTableMenu`, `ToolCraftingTableScreen` and the existing paid `ToolCraftingTransaction` path: independent menu previews, current native holders and revision-checked selection/payment. `RM.ToolHeads` remains a display-map reference, not an operational machine claim. [PR #467](https://github.com/gt6-modern/gt6-modern/pull/467) depends on #462; targeted evidence does not establish whole-B02 completion or replace latest-head hosted gates.
+
+## B03 rotational axle candidate — 2026-10-18
+
+Pinned3703 `MultiTileEntityAxle.transferRotations/addToEnergyTransferred/onTick2`
+and the52 `Loader_MultiTileEntities.kinetic` axle registrations map to
+`RotationalAxleState` (KEEP_LOGIC / TRANSLATE_MODEL) and `CatalogAxleRuntime`
+(REWRITE_PLATFORM). Base09's explicit mask/paid wrench/reciprocal connections,
+Base11's straight-axis restriction and Base04's overload pop-off supply the
+platform behavior. `MultiTileEntityTachometer.mTransferredLast` remains a
+read-only downstream contract, not B04 dispatch in this stage. Exact-source
+compilation, focused tests, eight ordinary native cases and independent A/B/C
+restart acceptance pass. The report binds results to executed tree `bcae5857`
+and unchanged Java hashes; documentation heads have different trees. Latest-head
+review/official CI and merge gates remain separate, and B03 stays incomplete.
+See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).

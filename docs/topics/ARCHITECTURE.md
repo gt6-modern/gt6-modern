@@ -891,3 +891,15 @@ Acceptance is layered:
 New world-dependent behavior should add a scenario under `qa/scenarios`.
 Human testing is reserved for visual quality, subjective input feel and a small
 number of milestone multiplayer checks, not repeated after every task.
+
+### B03 actual axle transport candidate (2026-10-18)
+
+`CatalogAxleRuntime` supplies only ROTATIONAL_AXLE entries with a physical
+straight RU route through current loaded owners. Core state owns the source's
+spin-up/accepted-power/overload and previous-host-tick accounting. Configured
+connections persist independently of automatic transport discovery; existing
+six-face geometry projects them. Real consumers are the existing dedicated
+converters, rotational pumps and actual BasicProcessing runtimes. Generic
+energy shells and relay forwarding stay outside this finite stage. The optional
+raw axle reading does not itself wire a sensor or advance accounting. Source
+preparation is not verified runtime delivery; see the B03 axle candidate report.
