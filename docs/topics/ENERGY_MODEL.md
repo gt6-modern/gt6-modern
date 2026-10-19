@@ -332,5 +332,10 @@ overloaded segment while billing the original offer. `mTransferredLast` is
 prior-host-tick absolute speed×accepted power, not instantaneous nominal speed.
 No getter, probe or save grants a fresh energy pulse. Current supported terminal
 scope is dedicated converters, rotational pumps and real BasicProcessing only.
-Custom gearboxes and other deferred providers remain incomplete. All candidate
-Java/native/restart validation remains NOT_RUN pending the serialized lane.
+Custom gearboxes and other deferred providers remain incomplete. The executed
+source passed compilation/focused tests, eight ordinary native cases and three
+independent A/B/C restart processes; see the exact-source bindings and retained
+failed-run history in [the stage report](../reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+Official CI passed 4,977 tests on `69d32c4` and 4,984 on integration head `9799d26`.
+Later source changes require their own validation and latest-head review/CI;
+these stage results do not complete B03.

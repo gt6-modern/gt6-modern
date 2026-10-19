@@ -2,7 +2,6 @@
 package org.gt6modern.neoforge.transport;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -75,18 +74,22 @@ public final class CatalogAxleRuntime {
 
     private long route(Direction entry, EnergyPacket packet) {
         List<CatalogAxleRuntime> path = new ArrayList<>();
-        HashSet<BlockPos> visited = new HashSet<>();
         CatalogAxleRuntime node = this;
         long accepted = 0;
-        while (node != null && node.live() && node.allows(entry) && node.state.ready()
-                && visited.add(node.owner.getBlockPos())) {
+        while (node != null && node.live() && node.allows(entry) && node.state.ready()) {
             path.add(node);
             node.state.rotate(packet.signedSize(), entry.getAxisDirection() == Direction.AxisDirection.POSITIVE);
             if (node.state.spinningUp()) { accepted = packet.packetCount(); break; }
             Direction exit = entry.getOpposite();
             if (!node.allows(exit)) break;
             Level level = node.owner.getLevel();
-            BlockPos nextPos = node.owner.getBlockPos().relative(exit);
+            BlockPos pos = node.owner.getBlockPos();
+            BlockPos nextPos = pos.relative(exit);
+            // Entry stays fixed: every step advances on one axis, so no visited set is needed.
+            // Reject integer wraparound as well, without allocating per-segment hash entries.
+            if ((long) nextPos.getX() - pos.getX() != exit.getStepX()
+                    || (long) nextPos.getY() - pos.getY() != exit.getStepY()
+                    || (long) nextPos.getZ() - pos.getZ() != exit.getStepZ()) break;
             BlockEntity next = current(level, nextPos);
             if (next instanceof CatalogTransportBlockEntity transport) {
                 node = transport.axleRuntime();
