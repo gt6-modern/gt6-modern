@@ -40,8 +40,23 @@ class B04TransportSensorRuntimeTest {
         assertTrue(runtime.lastReading().isEmpty());
     }
 
+    @Test
+    void tachometerNormalTickDoesNotSampleOrAdvanceHistory() {
+        SensorRuntime runtime = new SensorRuntime("MultiTileEntityTachometer");
+        runtime.state().setAveragingLength(3);
+        int before = runtime.state().averagingIndex();
+        assertTrue(runtime.supportsMeasurement());
+        assertTrue(runtime.isPostTickMeasurement());
+        assertTrue(runtime.isTransportFlowMeter());
+        assertFalse(runtime.isTpsMeter());
+        for (int i = 0; i < 5; i++) assertFalse(runtime.tick(null, BlockPos.ZERO, Direction.UP));
+        org.junit.jupiter.api.Assertions.assertEquals(before, runtime.state().averagingIndex());
+        assertFalse(runtime.sampledThisTick());
+        assertTrue(runtime.lastReading().isEmpty());
+    }
+
     // ------------------------------------------------------------------
-    // Dirty-marking checks for both flow sensors via the real host seam.
+    // Dirty-marking checks for all flow sensors via the real host seam.
     // ------------------------------------------------------------------
 
     private static java.lang.reflect.Method tickServerMethod() throws NoSuchMethodException {
@@ -83,7 +98,7 @@ class B04TransportSensorRuntimeTest {
     @Test
     void flowMetersOrdinaryTickDoesNotDirty() throws Exception {
         for (String legacy : new String[] {
-                "MultiTileEntityElectrometer", "MultiTileEntityLaserometer"}) {
+                "MultiTileEntityElectrometer", "MultiTileEntityLaserometer", "MultiTileEntityTachometer"}) {
             MachineBlockEntity host = sensorHost(legacy);
             java.util.concurrent.atomic.AtomicInteger changed = new java.util.concurrent.atomic.AtomicInteger();
             host.observeChangedForTest(changed::incrementAndGet);
@@ -98,7 +113,7 @@ class B04TransportSensorRuntimeTest {
     @Test
     void flowMetersPostCommitDirtyUnchangedZeroReading() throws Exception {
         for (String legacy : new String[] {
-                "MultiTileEntityElectrometer", "MultiTileEntityLaserometer"}) {
+                "MultiTileEntityElectrometer", "MultiTileEntityLaserometer", "MultiTileEntityTachometer"}) {
             MachineBlockEntity host = sensorHost(legacy);
             host.sensorState().setAveragingLength(3);
             java.util.concurrent.atomic.AtomicInteger changed = new java.util.concurrent.atomic.AtomicInteger();

@@ -91,13 +91,12 @@ class B04SensorMeasurementKindTest {
     }
 
     /**
-     * The full supported catalog surface is exactly nineteen legacyIds: the enum
-     * exposes nineteen mapped constants, and each of those constants maps to one
-     * actual catalog entry, while the two unsupported sensor entries
-     * (GeigerCounter 31020 and Tachometer 31019) resolve to empty.
+     * The full supported catalog surface is exactly twenty legacyIds: the enum
+     * exposes twenty mapped constants, and each of those constants maps to one
+     * actual catalog entry, while the unsupported GeigerCounter 31020 resolves to empty.
      */
     @Test
-    void exactlyNineteenSupportedCatalogSensorEntries() {
+    void exactlyTwentySupportedCatalogSensorEntries() {
         List<MachineCatalogEntry> sensors = MachineCatalog.loadDefault().ofFamily(MachineFamily.SENSOR);
         assertEquals(21, sensors.size(), "the SENSOR catalog must expose exactly 21 entries");
 
@@ -118,6 +117,7 @@ class B04SensorMeasurementKindTest {
                 Map.entry(31016, SensorMeasurementKind.TPS_METER),
                 Map.entry(31017, SensorMeasurementKind.PLAYER_COUNTER),
                 Map.entry(31018, SensorMeasurementKind.PROGRESSMETER),
+                Map.entry(31019, SensorMeasurementKind.TACHOMETER),
                 Map.entry(31021, SensorMeasurementKind.LASEROMETER),
                 Map.entry(31022, SensorMeasurementKind.KILO_BUCKETOMETER),
                 Map.entry(31023, SensorMeasurementKind.KILO_GIBBLOMETER));
@@ -127,15 +127,15 @@ class B04SensorMeasurementKindTest {
                 .collect(Collectors.toMap(MachineCatalogEntry::legacyId,
                         entry -> SensorMeasurementKind.ofLegacyClass(entry.legacyClass()).orElseThrow()));
 
-        assertEquals(19, expected.size(), "the expected identity map must list exactly nineteen mappings");
-        assertEquals(19, SensorMeasurementKind.values().length,
-                "SensorMeasurementKind must expose exactly nineteen constants");
-        assertEquals(19, actual.size(), "exactly nineteen catalog SENSOR entries must resolve to a mapped kind");
+        assertEquals(20, expected.size(), "the expected identity map must list exactly twenty mappings");
+        assertEquals(20, SensorMeasurementKind.values().length,
+                "SensorMeasurementKind must expose exactly twenty constants");
+        assertEquals(20, actual.size(), "exactly twenty catalog SENSOR entries must resolve to a mapped kind");
         assertEquals(expected, actual, "every supported SENSOR catalog legacyId must map to its exact kind");
 
         for (MachineCatalogEntry entry : sensors) {
             Optional<SensorMeasurementKind> resolved = SensorMeasurementKind.ofLegacyClass(entry.legacyClass());
-            if (entry.legacyId() == 31019 || entry.legacyId() == 31020) {
+            if (entry.legacyId() == 31020) {
                 assertTrue(resolved.isEmpty(),
                         "unsupported sensor legacyId " + entry.legacyId() + " must resolve to empty");
             } else {
@@ -144,7 +144,7 @@ class B04SensorMeasurementKindTest {
             }
         }
 
-        assertTrue(!actual.containsKey(31019), "Tachometer 31019 must not resolve to a kind");
+        assertEquals(SensorMeasurementKind.TACHOMETER, actual.get(31019));
         assertTrue(!actual.containsKey(31020), "GeigerCounter 31020 must not resolve to a kind");
     }
 

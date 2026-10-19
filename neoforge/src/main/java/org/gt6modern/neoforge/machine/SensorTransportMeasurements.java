@@ -14,10 +14,10 @@ import org.gt6modern.core.transport.energy.LaserWireState;
 import org.gt6modern.neoforge.transport.CatalogTransportBlockEntity;
 
 /**
- * Transport-flow measurement (electrometer / laserometer). Pure read-only
+ * Transport-flow measurement (electrometer / laserometer / tachometer). Pure read-only
  * look at the transport block entity neighbouring the sensor on its input side.
  * No chunk force-loading, no capability lookup, no mutation, no temporal
- * freshness inference: values are taken from the wire state's last-tick
+ * freshness inference: values are taken from the transport provider's last-tick
  * telemetry as-is.
  */
 final class SensorTransportMeasurements {
@@ -25,7 +25,7 @@ final class SensorTransportMeasurements {
     private SensorTransportMeasurements() {}
 
     /**
-     * Measure a transport-flow reading. Only the two transport-flow kinds are
+     * Measure a transport-flow reading. Only the transport-flow kinds are
      * supported; anything else throws. A non-server or null level yields ZERO.
      */
     static SensorReading measure(SensorMeasurementKind kind, Level level, BlockPos sensorPos, Direction inputSide) {
@@ -47,8 +47,8 @@ final class SensorTransportMeasurements {
     /**
      * Pure leaf reading source. Rejects a wrong kind with
      * {@link IllegalArgumentException}; a null, removed or non-transport
-     * block entity, or a missing runtime for the requested wire type, yields
-     * ZERO. A present runtime is mapped through the corresponding wire
+     * block entity, or a missing runtime for the requested transport type, yields
+     * ZERO. A present runtime is mapped through the corresponding transport
      * reading helper.
      */
     static SensorReading measureSource(SensorMeasurementKind kind, BlockEntity blockEntity) {
@@ -60,6 +60,9 @@ final class SensorTransportMeasurements {
         }
         if (!(blockEntity instanceof CatalogTransportBlockEntity transport)) {
             return SensorReading.ZERO;
+        }
+        if (kind == SensorMeasurementKind.TACHOMETER) {
+            return transport.axleRotationReading().orElse(SensorReading.ZERO);
         }
         if (kind == SensorMeasurementKind.ELECTROMETER) {
             var runtime = transport.energyRuntime();

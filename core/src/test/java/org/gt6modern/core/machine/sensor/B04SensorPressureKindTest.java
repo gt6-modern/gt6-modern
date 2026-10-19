@@ -188,7 +188,7 @@ class B04SensorPressureKindTest {
                 SensorMeasurementKind.FLUIDOMETER, SensorMeasurementKind.BUCKETOMETER,
                 SensorMeasurementKind.KILO_BUCKETOMETER);
         EnumSet<SensorMeasurementKind> transportFlowFamily = EnumSet.of(
-                SensorMeasurementKind.ELECTROMETER, SensorMeasurementKind.LASEROMETER);
+                SensorMeasurementKind.ELECTROMETER, SensorMeasurementKind.LASEROMETER, SensorMeasurementKind.TACHOMETER);
         EnumSet<SensorMeasurementKind> weightFamily = EnumSet.of(
                 SensorMeasurementKind.WEIGHTOMETER_LIGHT, SensorMeasurementKind.WEIGHTOMETER_MEDIUM,
                 SensorMeasurementKind.WEIGHTOMETER_HEAVY,

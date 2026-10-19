@@ -1283,3 +1283,7 @@ restart acceptance pass. The report binds results to executed tree `bcae5857`
 and unchanged Java hashes; documentation heads have different trees. Latest-head
 review/official CI and merge gates remain separate, and B03 stays incomplete.
 See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+
+## B04 Tachometer axle-source integration — 2026-10-19
+
+Pinned3703 `MultiTileEntityTachometer.java:42–56` axle branch maps to the exact TACHOMETER transport-flow kind and existing `CatalogTransportBlockEntity.axleRotationReading()` adapter (KEEP_LOGIC / TRANSLATE_MODEL / REWRITE_PLATFORM). `MultiTileEntityAxle.java:90–96,105–130` publishes prior-host-tick accepted RU units `abs(speed)*acceptedPower`; maximum remains `maxSpeed*maxPower`. Existing shared Post, one-hop forwarding, loaded-only identity, averaging/save, compact display and redstone contracts are reused unchanged. The distinct gearbox branch and31019 full survival acquisition from `Loader_MultiTileEntities.java:1998` remain DROP_PENDING. No recipe substitute or new intentional difference. See [stage report](reports/B04-TACHOMETER-AXLE-STAGE-2026-10-19.md) for source-bound validation, manual visuals NOT_OBSERVED under the Owner exemption, and separate MP01 scope. This evidence supersedes earlier historical statements that31019 is entirely undispatched only for the real axle source; it does not close B04.
