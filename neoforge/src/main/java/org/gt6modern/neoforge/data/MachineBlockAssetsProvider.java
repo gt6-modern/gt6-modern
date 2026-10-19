@@ -1560,14 +1560,29 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /** Legacy setBlockBounds2 case 2-4: the beams leave the front by 0.99 blocks (-15.84 px). */
+    private static final float LASER_BEAM_OUTSIDE = -15.84F;
+
     /**
      * Legacy BuildCraft laser look (MultiTileEntityLaserBuildcraft, 10071-10075). Five render
-     * passes, all axis aligned to the block facing:
-     * pass 0 the main body (a slab on the facing side), pass 1 the small central core, and
-     * passes 2-4 the three emissive beams that run from the core out past the block on the
-     * facing axis, using the animated laser1/laser2/laser3 sprites (frametime 2).
-     * The beams are only drawn while the machine runs; the static model keeps them so the
-     * block model stays a single file, and the running state is a separate visual concern.
+     * passes, all axis aligned to the block facing; the model's north side is the legacy front
+     * and the blockstate supplies the rotation:
+     * pass 0 the body, a half-depth slab on the half opposite the front (setBlockBounds2 case 0:
+     * PX_P[8:0] to PX_N[8:0] on the facing axis, i.e. 8..16 when the front is -Z, and full 0..16 on
+     * the two lateral axes); pass 1 the central core
+     * (case 1: 4..12 on every axis); passes 2-4 the three beams, one pixel narrower each, that
+     * run from the core out past the front face (cases 2-4: -0.99 blocks on the facing axis,
+     * lateral 5/6/7 to 11/10/9).
+     * Texture layers follow getTexture2: the body and the core carry a colored plus an overlay
+     * icon pair, so each emits the overlay as a coincident second element. The core skips its
+     * back face (getTexture2 returns null on OPOS[mFacing]) and the beams skip both along-axis
+     * faces (ALONG_AXIS guard), so no beam end caps are drawn. The beams pair laser3/laser2/
+     * laser1 with the 5..11, 6..10 and 7..9 boxes in that order (sLasers[renderPass-2]).
+     * Tint: the body colored layer carries the row's catalog material (tint 0) and the core
+     * colored layer the constant Diamond RGBa (tint 1, MT.Diamond.fRGBaSolid); the overlay layers
+     * and the laser sprites stay untinted. The beams are drawn unconditionally: legacy gates
+     * passes 2-4 on mActivity.mState != 0 and these five rows have no runtime state channel, so
+     * the static model is the legacy running look (D180).
      */
     private static JsonObject s9LaserBuildcraftJson() {
         String base = "gt6modern:block/machine/lasers/laser_buildcraft/";
@@ -1591,61 +1606,80 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         root.add("textures", textures);
 
         JsonArray elements = new JsonArray();
-        // pass 0: body slab on the facing side (legacy box: 0..8 on the facing axis).
-        JsonObject body = new JsonObject();
-        body.add("from", vec(0, 0, 0));
-        body.add("to", vec(16, 16, 16));
-        JsonObject bodyFaces = new JsonObject();
-        for (String side : List.of("north", "south", "west", "east", "up", "down")) {
-            String name = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
-            bodyFaces.add(side, face("#" + name, "#overlay_" + name, side));
-        }
-        body.add("faces", bodyFaces);
-        elements.add(body);
-
-        // pass 1: the small central core (legacy box 4..12 on every axis).
-        elements.add(box(4, 4, 4, 12, 12, 12, "#laser_front", "#laser_side"));
-
-        // passes 2-4: the three beams, each one pixel wider than the last, running from the
-        // core out past the block face (legacy: -0.99 on the negative side, +1.99 on the
-        // positive one, i.e. the beam leaves the block on the facing axis).
+        // pass 0: body half-depth slab on the back half of the facing axis, colored + overlay.
+        laserLayers(elements, new float[]{0, 0, 8, 16, 16, 16}, 0, "front", "back", "side",
+            List.of(), List.of("south", "west", "east", "up", "down"));
+        // pass 1: central core, colored + overlay, no back face.
+        laserLayers(elements, new float[]{4, 4, 4, 12, 12, 12}, 1, "laser_front", null, "laser_side",
+            List.of("south"), List.of());
+        // passes 2-4: widest box first, paired with sLasers[0]=laser3 down to laser1.
         int[][] beams = {{5, 11}, {6, 10}, {7, 9}};
-        for (int i = 0; i < beams.length; i++) {
-            String sprite = "#laser" + (i + 1);
-            elements.add(box(beams[i][0], beams[i][0], beams[i][0],
-                beams[i][1], beams[i][1], beams[i][1], sprite, sprite));
+        for (int beam = 0; beam < beams.length; beam++) {
+            laserBeam(elements, beams[beam], "#laser" + (3 - beam), 1);
         }
         root.add("elements", elements);
         return root;
     }
 
-    /** A full box element with one texture on every face. */
-    private static JsonObject box(int x0, int y0, int z0, int x1, int y1, int z1,
-                                  String front, String side) {
+    /**
+     * One colored element plus its coincident overlay element for the same box. {@code back} is
+     * null when the layer has no back face, and {@code culled} names the faces lying on the block
+     * boundary so they keep the vanilla cull hint.
+     */
+    private static void laserLayers(JsonArray elements, float[] bounds, int tintIndex,
+                                    String front, String back, String side,
+                                    List<String> skipped, List<String> culled) {
+        for (boolean overlay : new boolean[]{false, true}) {
+            JsonObject element = new JsonObject();
+            element.add("from", vecF(bounds[0], bounds[1], bounds[2]));
+            element.add("to", vecF(bounds[3], bounds[4], bounds[5]));
+            JsonObject faces = new JsonObject();
+            for (String dir : List.of("north", "south", "west", "east", "up", "down")) {
+                if (skipped.contains(dir)) continue;
+                String name = dir.equals("north") ? front : dir.equals("south") ? back : side;
+                JsonObject face = new JsonObject();
+                face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + name);
+                if (!overlay) face.addProperty("tintindex", tintIndex);
+                if (culled.contains(dir)) face.addProperty("cullface", dir);
+                faces.add(dir, face);
+            }
+            element.add("faces", faces);
+            elements.add(element);
+        }
+    }
+
+    /**
+     * One beam box: lateral bounds on the two side axes, the outside overhang plus the PX_N
+     * inner bound on the facing (Z) axis. A single sprite on the four lateral faces, no end
+     * caps. The sprite carries the constant Diamond RGBa like the core: getTexture2's default
+     * branch wraps sLasers[renderPass-2] in BlockTextureDefault.get(icon, MT.Diamond.fRGBaSolid).
+     */
+    private static void laserBeam(JsonArray elements, int[] lateral, String sprite, int tintIndex) {
         JsonObject element = new JsonObject();
-        element.add("from", vec(x0, y0, z0));
-        element.add("to", vec(x1, y1, z1));
+        element.add("from", vecF(lateral[0], lateral[0], LASER_BEAM_OUTSIDE));
+        element.add("to", vecF(lateral[1], lateral[1], lateral[1]));
         JsonObject faces = new JsonObject();
-        for (String dir : List.of("north", "south", "west", "east", "up", "down")) {
-            boolean along = dir.equals("north") || dir.equals("south");
-            faces.add(dir, face(along ? front : side, null, null));
+        for (String dir : List.of("west", "east", "up", "down")) {
+            JsonObject face = new JsonObject();
+            face.addProperty("texture", sprite);
+            face.addProperty("tintindex", tintIndex);
+            faces.add(dir, face);
         }
         element.add("faces", faces);
-        return element;
+        elements.add(element);
     }
 
-    /** A face entry; the overlay texture is emitted as a second entry when present. */
-    private static JsonObject face(String texture, String overlay, String cull) {
-        JsonObject face = new JsonObject();
-        face.addProperty("texture", texture);
-        if (cull != null) face.addProperty("cullface", cull);
-        if (overlay != null) face.addProperty("tintindex", 0);
-        return face;
-    }
-
-    private static JsonArray vec(int x, int y, int z) {
+    /**
+     * Model-space vector. Integral components are emitted as integers so the JSON keeps the same
+     * shape as every other generated model; only the fractional beam overhang (-0.99 blocks, i.e.
+     * -15.84 px) is written as a decimal.
+     */
+    private static JsonArray vecF(float x, float y, float z) {
         JsonArray array = new JsonArray();
-        array.add(x); array.add(y); array.add(z);
+        for (float value : new float[]{x, y, z}) {
+            if (value == Math.rint(value)) array.add((int) value);
+            else array.add(value);
+        }
         return array;
     }
     /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */

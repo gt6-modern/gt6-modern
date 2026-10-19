@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.ResourceLocation;
 import java.io.IOException;
+import java.util.List;
 import org.gt6modern.core.machine.MachineCatalog;
 import org.gt6modern.core.machine.MachineCatalogEntry;
 import com.google.gson.JsonArray;
@@ -467,8 +468,9 @@ class MachineBlockAssetsProviderTest {
 
     /**
      * The five BuildCraft laser rows 10071-10075 declare thirteen CustomIcons and a five-pass
-     * layout (body, central core, three beams), so they use their own generator rather than any
-     * of the S4/S7 cube shapes.
+     * layout, so they use their own generator rather than any of the S4/S7 cube shapes.
+     * Authority: pinned MultiTileEntityLaserBuildcraft setBlockBounds2 L111-121 (passes) and
+     * getTexture2 L123-131 (layers/tints). Every box is asserted per coordinate, not by count.
      */
     @Test
     void buildcraftLaserRowsResolveToTheFivePassBeamShape() throws IOException {
@@ -490,14 +492,75 @@ class MachineBlockAssetsProviderTest {
                 textures.get("front").getAsString(), "front of " + tail);
             assertEquals("gt6modern:block/machine/lasers/laser_buildcraft/laser1",
                 textures.get("laser1").getAsString(), "laser1 of " + tail);
+            // Every declared texture alias must be a packaged id: the 13 source CustomIcons
+            // plus the particle alias.
+            for (var texture : textures.entrySet()) {
+                assertTrue(texture.getValue().getAsString()
+                    .startsWith("gt6modern:block/machine/lasers/laser_buildcraft/"),
+                    "undeclared texture " + texture.getKey() + " in " + tail);
+            }
 
-            // Five render passes: body, core, and the three beams.
-            assertEquals(5, json.getAsJsonArray("elements").size(), "passes of " + tail);
-            // The beams are one pixel narrower each, so their boxes must differ.
             JsonArray elements = json.getAsJsonArray("elements");
-            String last = elements.get(4).getAsJsonObject().getAsJsonArray("to").toString();
-            String third = elements.get(2).getAsJsonObject().getAsJsonArray("to").toString();
-            assertTrue(!last.equals(third), "beam boxes must differ in size: " + tail);
+            // pass 0 (body) x2 layers + pass 1 (core) x2 layers + three beams.
+            assertEquals(7, elements.size(), "element count of " + tail);
+
+            // pass 0: half-depth slab on the facing (Z) axis at 8..16 (the half behind the front;
+            // legacy case 0 maps PX_P[8:0] to PX_N[8:0]), full 0..16 on the two lateral axes.
+            assertBounds(elements.get(0), 0, 0, 8, 16, 16, 16, "body colored " + tail);
+            assertBounds(elements.get(1), 0, 0, 8, 16, 16, 16, "body overlay " + tail);
+            assertFaceTexture(elements.get(0), "north", "#front", "body front " + tail);
+            assertFaceTexture(elements.get(0), "south", "#back", "body back " + tail);
+            assertFaceTexture(elements.get(0), "up", "#side", "body up " + tail);
+            assertFaceTexture(elements.get(1), "north", "#overlay_front", "body overlay front " + tail);
+            assertFaceTexture(elements.get(1), "south", "#overlay_back", "body overlay back " + tail);
+            assertFaceTexture(elements.get(1), "up", "#overlay_side", "body overlay up " + tail);
+            // Only the boundary faces of the slab cull; the internal front cut at z=8 does not.
+            assertTrue(!element(elements.get(0)).getAsJsonObject("faces")
+                .getAsJsonObject("north").has("cullface"), "body front is an interior cut: " + tail);
+            assertTrue(element(elements.get(0)).getAsJsonObject("faces")
+                .getAsJsonObject("south").has("cullface"), "body back lies on the block boundary: " + tail);
+
+            // pass 1: 4..12 core, no back face, colored + overlay.
+            assertBounds(elements.get(2), 4, 4, 4, 12, 12, 12, "core colored " + tail);
+            assertBounds(elements.get(3), 4, 4, 4, 12, 12, 12, "core overlay " + tail);
+            assertFaceTexture(elements.get(2), "north", "#laser_front", "core front " + tail);
+            assertFaceTexture(elements.get(2), "west", "#laser_side", "core side " + tail);
+            assertFaceTexture(elements.get(3), "north", "#overlay_laser_front", "core overlay front " + tail);
+            assertTrue(!element(elements.get(2)).getAsJsonObject("faces").has("south"),
+                "legacy getTexture2 draws no core back face: " + tail);
+            assertTrue(!element(elements.get(3)).getAsJsonObject("faces").has("south"),
+                "legacy getTexture2 draws no core overlay back face: " + tail);
+
+            // passes 2-4: lateral 5..11 / 6..10 / 7..9, facing axis from -0.99 blocks to PX_N.
+            int[][] lateral = {{5, 11}, {6, 10}, {7, 9}};
+            for (int beam = 0; beam < 3; beam++) {
+                JsonObject box = element(elements.get(4 + beam));
+                assertBounds(box, lateral[beam][0], lateral[beam][0], -15.84F,
+                    lateral[beam][1], lateral[beam][1], lateral[beam][1], "beam " + beam + " of " + tail);
+                // sLasers[renderPass-2]: widest box gets laser3.
+                assertFaceTexture(elements.get(4 + beam), "west",
+                    "#laser" + (3 - beam), "beam " + beam + " sprite of " + tail);
+                // ALONG_AXIS guard: no beam end caps on the facing axis.
+                assertTrue(!box.getAsJsonObject("faces").has("north")
+                    && !box.getAsJsonObject("faces").has("south"),
+                    "beam " + beam + " must not draw along-axis caps: " + tail);
+            }
+            // The three beams differ in their lateral bounds, so no two boxes are nested copies.
+            assertTrue(!element(elements.get(4)).getAsJsonArray("to")
+                .equals(element(elements.get(5)).getAsJsonArray("to")), "beams are distinct: " + tail);
+            assertTrue(!element(elements.get(5)).getAsJsonArray("to")
+                .equals(element(elements.get(6)).getAsJsonArray("to")), "beams are distinct: " + tail);
+
+            // Tint: body colored layer is material tint 0, core colored layer and the three beam
+            // sprites the constant Diamond tint 1 (getTexture2 L127-128 pass MT.Diamond.fRGBaSolid
+            // to both), overlays untinted (sOverlays is read with no colour argument).
+            assertTint(elements.get(0), 0, "body colored " + tail);
+            assertTint(elements.get(1), null, "body overlay " + tail);
+            assertTint(elements.get(2), 1, "core colored " + tail);
+            assertTint(elements.get(3), null, "core overlay " + tail);
+            for (int beam = 0; beam < 3; beam++) {
+                assertTint(elements.get(4 + beam), 1, "beam " + beam + " of " + tail);
+            }
 
             // Every referenced texture must be packaged, including the animated sprites.
             for (String tex : new String[] {"colored/front", "colored/back", "colored/side",
@@ -510,5 +573,54 @@ class MachineBlockAssetsProviderTest {
                     assertTrue(stream != null, "missing imported texture: " + path);
                 }
             }
+            // The overlay icons must actually be referenced by the elements, not merely declared.
+            java.util.Set<String> used = new java.util.HashSet<>();
+            for (int e = 0; e < elements.size(); e++) {
+                for (var face : element(elements.get(e)).getAsJsonObject("faces").entrySet()) {
+                    used.add(face.getValue().getAsJsonObject().get("texture").getAsString());
+                }
+            }
+            for (String alias : new String[] {"#overlay_front", "#overlay_back", "#overlay_side",
+                "#overlay_laser_front", "#overlay_laser_side"}) {
+                assertTrue(used.contains(alias), "overlay texture never used: " + alias + " in " + tail);
+            }
+        }
+    }
+
+    private static JsonObject element(com.google.gson.JsonElement element) {
+        return element.getAsJsonObject();
+    }
+
+    private static void assertBounds(com.google.gson.JsonElement element, float x0, float y0, float z0,
+                                     float x1, float y1, float z1, String what) {
+        JsonObject box = element(element);
+        assertEquals(List.of(x0, y0, z0), numbers(box.getAsJsonArray("from")), "from of " + what);
+        assertEquals(List.of(x1, y1, z1), numbers(box.getAsJsonArray("to")), "to of " + what);
+    }
+
+    private static List<Float> numbers(JsonArray array) {
+        List<Float> values = new java.util.ArrayList<>();
+        for (var value : array) values.add(value.getAsFloat());
+        return values;
+    }
+
+    private static void assertFaceTexture(com.google.gson.JsonElement element, String side,
+                                          String texture, String what) {
+        JsonObject faces = element(element).getAsJsonObject("faces");
+        assertTrue(faces.has(side), what + ": missing face " + side);
+        assertEquals(texture, faces.getAsJsonObject(side).get("texture").getAsString(), what);
+    }
+
+    private static void assertTint(com.google.gson.JsonElement element, Integer tint, String what) {
+        for (var face : element(element).getAsJsonObject("faces").entrySet()) {
+            var value = face.getValue().getAsJsonObject();
+            if (tint == null) {
+                assertTrue(!value.has("tintindex"), what + ": face " + face.getKey() + " must not be tinted");
+            } else {
+                assertTrue(value.has("tintindex"), what + ": face " + face.getKey() + " must be tinted");
+                assertEquals(tint.intValue(), value.get("tintindex").getAsInt(),
+                    what + ": tint of face " + face.getKey());
+            }
+        }
     }
 }
