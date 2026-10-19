@@ -186,10 +186,10 @@ class MachineAttachmentHostTest {
     void connectionBlockingCoverGatesEnergyEvenWhenBasicProcessingIsPresent() {
         MachineBlockEntity entity = machine();
         assertNotNull(entity.basicProcessing(), "the fixture must be a basic-processing machine");
-        assertNotNull(entity.nativeEnergyHandler(Direction.NORTH),
-            "baseline: this machine accepts energy on NORTH");
-        entity.installCover(Direction.NORTH, blockingShutter());
-        assertNull(entity.nativeEnergyHandler(Direction.NORTH),
+        assertNotNull(entity.nativeEnergyHandler(entity.facing().getOpposite()),
+            "baseline: this machine accepts energy on its source rear");
+        entity.installCover(entity.facing().getOpposite(), blockingShutter());
+        assertNull(entity.nativeEnergyHandler(entity.facing().getOpposite()),
             "the cover policy must be evaluated before the basicProcessing early return");
     }
 

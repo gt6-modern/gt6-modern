@@ -30,10 +30,13 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import org.gt6modern.core.content.MaterialFormKeys;
+import org.gt6modern.core.energy.EnergyPacket;
 import org.gt6modern.core.energy.StarterEnergyTypes;
 import org.gt6modern.core.recipe.RecipeItemStack;
 import org.gt6modern.core.recipe.RecipeMapId;
 import org.gt6modern.core.recipe.UniversalRecipeMatch;
+import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
+import org.gt6modern.neoforge.machine.MachineBlockEntity;
 import org.gt6modern.neoforge.machine.ToolCraftingTableBlockEntity;
 import org.gt6modern.neoforge.machine.ToolCraftingTableMenu;
 import org.gt6modern.neoforge.recipe.ItemStackRecipeAdapter;
@@ -205,6 +208,18 @@ public final class B01WorldResourceAcquisitionGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public void bedrockDrillControllerCraftingConsumesInputsExactlyOnce(GameTestHelper helper) {
+        craftExactlyOnce(helper, List.of(
+            tech(30502), tech(12045), tech(30502),
+            circuit6(helper), materialStack("titanium", "casing_machine_dense"), circuit6(helper),
+            materialStack("tungstensteel", "gear_gt"),
+            materialStack("tungstensteel", "tool_head_drill"),
+            materialStack("tungstensteel", "gear_gt")),
+            "gt6modern:machine/multiblock_processor/17999");
+        helper.succeed();
+    }
+
     // ---- Bedrock drill head -------------------------------------------------
 
     @GameTest(template = TEMPLATE, timeoutTicks = 40)
@@ -269,6 +284,22 @@ public final class B01WorldResourceAcquisitionGameTests {
                     "gt6modern", "machine/multiblock_part/18103"))),
             "head assemble did not return the registered drill head item");
         require(assembled.getCount() == 1, "head assemble count was not 1");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 40)
+    public void bedrockDrillHeadCraftingConsumesInputsExactlyOnce(GameTestHelper helper) {
+        craftExactlyOnce(helper, List.of(
+            new ItemStack(Items.DIAMOND),
+            materialStack("tungstensteel", "tool_head_drill"),
+            new ItemStack(Items.DIAMOND),
+            materialStack("tungstensteel", "gear_gt"),
+            materialStack("tungstensteel", "casing_machine_dense"),
+            materialStack("tungstensteel", "gear_gt"),
+            new ItemStack(Items.DIAMOND),
+            materialStack("tungstensteel", "tool_head_drill"),
+            new ItemStack(Items.DIAMOND)),
+            "gt6modern:machine/multiblock_part/18103");
         helper.succeed();
     }
 
@@ -368,7 +399,122 @@ public final class B01WorldResourceAcquisitionGameTests {
         helper.succeed();
     }
 
+    /** Actual world ticker and published recipe; the dense plates are endpoint inputs. */
+    @GameTest(template = TEMPLATE, timeoutTicks = 600)
+    public void denseTitaniumWallRealWelderConsumesInputsAndLightExactlyOnce(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        helper.setBlock(pos, Gt6Blocks.machineBlocks().get(ResourceLocation.parse(
+            "gt6modern:machine/basic_processing/20332")).get().defaultBlockState());
+        helper.startSequence().thenIdle(1).thenExecute(() -> {
+            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            machine.basicProcessing().setRecipeSelector(10);
+            ItemStack plates = materialStack("titanium", "plate_dense");
+            plates.setCount(4);
+            require(machine.itemHandler(Direction.UP).insertItem(0, plates, false).isEmpty(),
+                "real Welder did not admit four dense titanium plates");
+            var energy = helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                helper.absolutePos(pos), Direction.UP);
+            for (Direction side : Direction.values()) {
+                if (side != Direction.UP) {
+                    require(helper.getLevel().getCapability(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+                            helper.absolutePos(pos), side) == null,
+                        "real Welder exposed native light input on forbidden face " + side);
+                }
+            }
+            require(energy != null, "real Welder has no native light input");
+            require(energy.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 64, 512), false)
+                    .acceptedPackets() == 0,
+                "real Welder accepted EU instead of its source LU supply");
+            var received = energy.receive(new EnergyPacket(StarterEnergyTypes.LIGHT, 64, 512), false);
+            require(received.acceptedPackets() == 512 && !received.overcharged(),
+                "real Welder did not accept exactly 32768 LU");
+        }).thenIdle(1).thenExecute(() -> {
+            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            var state = machine.basicProcessing().state();
+            require(state.selectedRecipeId().orElseThrow().toString()
+                    .equals("gt6modern:welder/b01_dense_titanium_wall"),
+                "real Welder did not start the published B01 wall recipe");
+            require(state.durationTicks() == 512 && state.energyUnitsPerTick() == 64
+                    && state.batchCount() == 1,
+                "real Welder changed the source wall work or batch size");
+            requireWelderWorkBoundary(machine, 1);
+        }).thenIdle(510).thenExecute(() -> {
+            requireWelderWorkBoundary((MachineBlockEntity) helper.getBlockEntity(pos), 511);
+        }).thenIdle(1).thenExecute(() -> {
+            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            requireEmptyInputs(machine, "completed Welder");
+            require(machine.basicProcessing().recipeSelector() == 10,
+                "Welder consumed or changed the non-consuming selector");
+            require(machine.basicProcessing().energyBuffer().storedUnits() == 0,
+                "Welder did not consume exactly 512 times 64 LU");
+            var output = machine.itemHandler(Direction.DOWN);
+            int count = 0;
+            for (int slot = 0; slot < output.getSlots(); slot++) {
+                ItemStack stack = output.extractItem(slot, 64, false);
+                if (stack.isEmpty()) continue;
+                require(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()
+                        .equals("gt6modern:machine/multiblock_part/18026"),
+                    "Welder produced an unexpected item");
+                count += stack.getCount();
+            }
+            require(count == 1, "Welder did not produce exactly one dense titanium wall");
+        }).thenIdle(20).thenExecute(() -> {
+            var machine = (MachineBlockEntity) helper.getBlockEntity(pos);
+            requireEmptyInputs(machine, "empty Welder");
+            var output = machine.itemHandler(Direction.DOWN);
+            for (int slot = 0; slot < output.getSlots(); slot++) {
+                require(output.getStackInSlot(slot).isEmpty(),
+                    "Welder duplicated the extracted wall without fresh inputs");
+            }
+            require(machine.basicProcessing().energyBuffer().storedUnits() == 0,
+                "empty Welder created energy");
+        }).thenSucceed();
+    }
+
     // ---- Fixture helpers -----------------------------------------------------
+
+    private static void craftExactlyOnce(GameTestHelper helper, List<ItemStack> inputs,
+            String outputId) {
+        Fixture fixture = place(helper);
+        ToolCraftingTableMenu menu = open(fixture);
+        for (int slot = 0; slot < inputs.size(); slot++) {
+            fixture.table.inventory().setStackInSlot(21 + slot, inputs.get(slot));
+        }
+        menu.broadcastChanges();
+        clickOutput(menu, fixture.player);
+        ItemStack acquired = menu.getCarried().copy();
+        require(acquired.getCount() == 1
+                && BuiltInRegistries.ITEM.getKey(acquired.getItem()).toString().equals(outputId),
+            "actual table did not craft exactly one " + outputId);
+        for (int slot = 0; slot < inputs.size(); slot++) {
+            require(fixture.table.inventory().getStackInSlot(21 + slot).isEmpty(),
+                "actual table did not consume source grid slot " + slot + " for " + outputId);
+        }
+        menu.setCarried(ItemStack.EMPTY);
+        menu.broadcastChanges();
+        clickOutput(menu, fixture.player);
+        require(menu.getCarried().isEmpty(),
+            "empty table duplicated " + outputId + " on repeated output click");
+    }
+
+    private static void requireWelderWorkBoundary(MachineBlockEntity machine, long workTicks) {
+        require(machine.basicProcessing().state().progressTicks() == workTicks,
+            "Welder did not advance exactly one work tick per world tick at " + workTicks);
+        require(machine.basicProcessing().energyBuffer().storedUnits() == (512 - workTicks) * 64,
+            "Welder did not consume exactly 64 LU per work tick at " + workTicks);
+        var output = machine.itemHandler(Direction.DOWN);
+        for (int slot = 0; slot < output.getSlots(); slot++) {
+            require(output.getStackInSlot(slot).isEmpty(),
+                "Welder published output before work tick 512");
+        }
+    }
+
+    private static void requireEmptyInputs(MachineBlockEntity machine, String context) {
+        var inputs = machine.itemHandler(Direction.UP);
+        for (int slot = 0; slot < inputs.getSlots(); slot++) {
+            require(inputs.getStackInSlot(slot).isEmpty(), context + " retained input slot " + slot);
+        }
+    }
 
     private static Fixture place(GameTestHelper helper) {
         helper.setBlock(TABLE, Gt6Blocks.machineBlocks().get(

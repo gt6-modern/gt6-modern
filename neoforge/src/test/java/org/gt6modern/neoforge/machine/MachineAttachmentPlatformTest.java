@@ -139,12 +139,16 @@ class MachineAttachmentPlatformTest {
         // 1102/1202 = survival-steam shells, 17999 = bedrock drill, 20021 = basic processing.
         for (int legacyId : new int[]{1102, 1202, 17999, 20021}) {
             MachineBlockEntity entity = machine(legacyId);
-            if (entity.nativeEnergyHandler(Direction.NORTH) == null) {
+            Direction side = legacyId == 20021 ? entity.facing().getOpposite() : Direction.NORTH;
+            if (legacyId == 20021) {
+                assertNotNull(entity.nativeEnergyHandler(side), "basic processing must expose its source rear");
+            }
+            if (entity.nativeEnergyHandler(side) == null) {
                 continue; // this shell exposes no energy route on this face at all
             }
             gated++;
-            entity.installCover(Direction.NORTH, blockingShutter());
-            assertNull(entity.nativeEnergyHandler(Direction.NORTH),
+            entity.installCover(side, blockingShutter());
+            assertNull(entity.nativeEnergyHandler(side),
                 "the cover policy must gate energy before the early return of legacy id " + legacyId);
         }
         assertTrue(gated >= 2,
