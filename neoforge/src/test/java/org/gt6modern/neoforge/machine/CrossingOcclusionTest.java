@@ -54,8 +54,9 @@ class CrossingOcclusionTest {
         var shape = crossing.getCollisionShape(crossing.defaultBlockState(), EmptyBlockGetter.INSTANCE, BlockPos.ZERO,
             net.minecraft.world.phys.shapes.CollisionContext.empty());
         assertTrue(!shape.isEmpty(), "crossing collision stays the untouched inherited full shape");
+        // VoxelShape coordinates are block units: the inherited full cube is 0..1 on every axis.
         assertEquals(0.0, shape.min(net.minecraft.core.Direction.Axis.X), 1.0e-6);
-        assertEquals(16.0, shape.max(net.minecraft.core.Direction.Axis.X), 1.0e-6);
+        assertEquals(1.0, shape.max(net.minecraft.core.Direction.Axis.X), 1.0e-6);
         assertEquals(1.0, shape.max(net.minecraft.core.Direction.Axis.Y), 1.0e-6);
     }
 

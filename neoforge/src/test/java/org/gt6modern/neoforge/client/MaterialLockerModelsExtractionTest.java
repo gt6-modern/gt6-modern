@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.client;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -23,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.model.IQuadTransformer;
 import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite;
 import org.gt6modern.core.machine.MachineCatalogEntry;
@@ -68,6 +68,8 @@ class MaterialLockerModelsExtractionTest {
             if (loopWrapped) {
                 wrapped++;
                 assertQuadsEqual(fromLoop, fromEntryPoint, "wrapped " + key);
+                var quads = fromEntryPoint.getQuads(null, Direction.NORTH, RandomSource.create(0));
+                assertLighting(quads.get(0), quads.get(1), true);
             } else {
                 assertQuadsEqual(fromLoop, fromEntryPoint, "ambient " + key);
             }
@@ -92,6 +94,8 @@ class MaterialLockerModelsExtractionTest {
         for (var key : originals.keySet()) {
             assertNotSame(originals.get(key), models.get(key), "wrapped: " + key);
             assertQuadsEqual(originals.get(key), models.get(key), "glowing " + key);
+            var wrapped = models.get(key).getQuads(null, Direction.NORTH, RandomSource.create(0));
+            assertLighting(wrapped.get(0), wrapped.get(1), true);
         }
         assertEquals(block.getStateDefinition().getPossibleStates().size() + 1, models.size(),
             "one wrap per block state plus the inventory model");
@@ -116,8 +120,32 @@ class MaterialLockerModelsExtractionTest {
                 BakedQuad b = second.get(index);
                 assertEquals(a.getTintIndex(), b.getTintIndex(), label);
                 assertEquals(a.getDirection(), b.getDirection(), label);
-                assertArrayEquals(a.getVertices(), b.getVertices(), "quad vertices for " + label);
+                assertSameGeometry(a, b, label);
             }
+        }
+    }
+
+    /** Compare every vertex attribute except the packed light, which the wrapper deliberately rewrites. */
+    private static void assertSameGeometry(BakedQuad a, BakedQuad b, String label) {
+        int[] first = a.getVertices();
+        int[] second = b.getVertices();
+        assertEquals(first.length, second.length, "vertex stride for " + label);
+        for (int vertex = 0; vertex < 4; vertex++) {
+            int offset = vertex * IQuadTransformer.STRIDE;
+            for (int attribute = 0; attribute < IQuadTransformer.STRIDE; attribute++) {
+                if (attribute == IQuadTransformer.UV2) continue;
+                assertEquals(first[offset + attribute], second[offset + attribute],
+                    "vertex " + vertex + " attribute " + attribute + " for " + label);
+            }
+        }
+    }
+
+    /** The wrapper lights tintindex-0 quads and leaves every untinted layer at the ambient light value. */
+    private static void assertLighting(BakedQuad base, BakedQuad overlay, boolean baseLit) {
+        for (int vertex = 0; vertex < 4; vertex++) {
+            int offset = vertex * IQuadTransformer.STRIDE + IQuadTransformer.UV2;
+            assertEquals(baseLit ? 0x00f000f0 : 0, base.getVertices()[offset], "base pass lighting");
+            assertEquals(0, overlay.getVertices()[offset], "overlay keeps ambient light");
         }
     }
 
