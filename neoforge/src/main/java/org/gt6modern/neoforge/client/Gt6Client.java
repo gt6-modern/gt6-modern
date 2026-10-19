@@ -40,7 +40,8 @@ public final class Gt6Client {
         FilterModels::install,
         MaterialBookshelfModels::install,
         MaterialLockerModels::install,
-        AdvancedButtonModels::install);
+        AdvancedButtonModels::install,
+        CrossingModels::install);
 
     public static void bootstrap(IEventBus modEventBus) {
         TreePlantColors.bootstrap(modEventBus);
