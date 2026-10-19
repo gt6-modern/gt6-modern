@@ -66,7 +66,7 @@ public final class Gt6Client {
      * colored layer is multiplied by the row's mRGBa, and the core's colored layer plus the three
      * beam sprites by the constant MT.Diamond.fRGBaSolid. The overlay layers are not modulated.
      * The blockstate/model carry no machine_state channel, so the five rows keep one static look
-     * (D178 records the running/beam gating difference).
+     * (D180 records the running/beam gating difference).
      */
     private static final int BUILDCRAFT_LASER_FIRST = 10071;
     private static final int BUILDCRAFT_LASER_LAST = 10075;
