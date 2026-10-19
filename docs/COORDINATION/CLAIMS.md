@@ -7057,3 +7057,103 @@ Acceptance: rerun both affected unit classes and all named native consumers, inc
 ### B02 D177 manual client visual acceptance waiver — Owner clarification 2026-10-18
 
 The Owner subsequently stated: “客户端视觉验收   不用你做了”, and clarified cloud-computer use: “你继续用你的电脑吧，我点错了 不是让你用我的电脑测试的意思”. This explicit instruction supersedes the earlier D177 selection-stage sentence “This registration does not waive B02 client acceptance.” only for the assistant's manual client visual acceptance work. The unperformed manual visual observations remain NOT_OBSERVED, not PASS; do not invent screenshots, client observations or completed keyboard/language/resource-reload visual checks. Record the Owner waiver consistently in the D177 implementation evidence/report/parity entries already registered for B02. All automated tests, server behavior, payment/selection/concurrency and lifecycle acceptance, required CI, independent review and dependency gates remain in force. This clarification does not authorize use of the user's computer or waive other owners' unrelated acceptance. It resolves PR467 review r4307830246's documentation contradiction without changing product behavior or historical results.
+
+
+## B03 single-block steam-turbine stage window — 2026-10-19
+
+Same B03 owner GPTdot; internal functional stage, no new package row. Coordination branch agent/dot/b03-steam-turbine-scope; implementation branch agent/dot/b03-steam-turbine. Implementation starts only after this registration merges and root hands off the precise window. B01/B02 active validation has priority.
+Base dependency: merged axle PR463, main2786350f. Aim: finite fuel1102 → boiler1202 → turbine1512 → real axle → pump16001, plus the complete 15 single-block turbine configurations. No generic free-energy shell.
+
+## Source and units
+Pinned3703: gregtech/tileentity/energy/converters/MultiTileEntityTurbineSteam.java:48–138; gregapi/tileentity/energy/TileEntityBase10EnergyConverter.java:70–81 and conversion/injection; TileEntityBase11Motor.java reversal/tool payment; gregtech/loaders/b/Loader_MultiTileEntities.java:793–812; gregapi/data/MT.java:3690; gregapi/data/CS.java:240.
+Catalog numeric input already incorporates STEAM_PER_EU=2. For recommended input I: minimum I/2, maximum2I, tank8I, threshold2min=I. Drain whole tank at threshold; floor(steam/2) storage energy now and the same next tick, with source converter ratio/waste behavior. Preserve pending next-tick energy and modulo200 distilled-water counter. Back-only steam input, front-only signed RU, four perpendicular sides discharge distilled water in source order; unaccepted water is discarded by source. No fluid drain capability.
+
+Each recipe is TwT/GSG/TMT: w paid wrench, S stick_long1, G gear_gt2, M casing_machine_double1 of chassis material; T rotor4 of rotor material. ANY.Steel remains the full supported source-equivalence predicate for every steel chassis ingredient, not just display material steel.
+
+|ID|Chassis recipe material|Rotor|Input steam mB|Output RU|
+|---|---|---|---:|---:|
+|1512|bronze|bronze|48|16|
+|1515|bronze|brass|72|24|
+|1518|bronze|invar|96|32|
+|1522|ANY.Steel|ANY.Steel|192|64|
+|1525|ANY.Steel|chromium|288|96|
+|1527|ANY.Steel|ironwood|384|128|
+|1528|ANY.Steel|steeleaf|384|128|
+|1529|ANY.Steel|thaumium|384|128|
+|1530|titanium|titanium|768|256|
+|1531|titanium|fiery_steel|768|256|
+|1535|titanium|aluminium|1152|384|
+|1538|titanium|magnalium|1536|512|
+|1540|tungstensteel|void_metal|2304|768|
+|1545|tungstensteel|trinitanium|3072|1024|
+|1548|tungstensteel|graphene|6144|2048|
+
+Modern catalog display material for ANY.Steel chassis is gt6modern:steel; other chassis IDs are bronze/titanium/tungstensteel. Rotor IDs are the names above prefixed gt6modern:, except ANY.Steel resolved through supported material equivalence.
+
+## Supply dependency, not a completion claim
+B02 owner confirms only #461 stone hardhammer → paid iron hammer head → prospector has accepted manufacturing evidence; #467 iron hardhammer selection is not merged yet. No bronze stick_long, gear_gt, casing_machine_double or bronze/brass/invar rotor survival-production chain has been accepted. All higher-tier supplies likewise lack stage evidence. Existing WelderRuleDefinitions has rotor (four curved plates+ring) and double casing (six double plates+two long sticks or four sticks); ExtruderRuleDefinitions:29–44 uses mold suffixes2/23 (not arbitrary numeric selectors); :156–187 requires nonconsumed technological_10002/10202 for long sticks or10023/10223 for gears. FormingCraftingRecipeProvider contains mold recipe generation, but its exact ingredients/tool chain still requires acquisition proof. Welder requires LU rate16 and SMITHABLE/non-FLAMMABLE/non-ANTIMATTER material predicates; easy-heatable branches remain. Extruder machine/RU supply, Welder machine/LU supply, molds, curved plates/rings/double plates and initial alloy forms have not been accepted in B02’s actual chain. alloy-rules.tsv has bronze/brass. Definitions are not proof of acquisition. Runtime and supplied-input manufacturing tests can proceed; end-to-end resource→parts→turbine remains an explicit B02 supply dependency, never replaced by cheaper recipes.
+
+## Exclusive new files
+core/src/main/java/org/gt6modern/core/machine/SteamTurbine.java
+core/src/test/java/org/gt6modern/core/machine/SteamTurbineTest.java
+neoforge/src/main/java/org/gt6modern/neoforge/machine/SteamTurbineBlock.java
+neoforge/src/main/java/org/gt6modern/neoforge/machine/SteamTurbineBlockEntity.java
+neoforge/src/test/java/org/gt6modern/neoforge/machine/SteamTurbineBlockEntityTest.java
+neoforge/src/test/java/org/gt6modern/neoforge/registration/SteamTurbineRegistrationTest.java
+neoforge/src/test/java/org/gt6modern/neoforge/data/SteamTurbineAssetsTest.java
+neoforge/src/main/java/org/gt6modern/neoforge/gametest/B03SteamTurbineGameTests.java
+neoforge/src/main/java/org/gt6modern/neoforge/gametest/B03SteamTurbineLifecycleGameTests.java
+neoforge/src/main/java/org/gt6modern/neoforge/data/B03SteamTurbineRecipeProvider.java
+neoforge/src/test/java/org/gt6modern/neoforge/data/B03SteamTurbineRecipeProviderTest.java
+docs/reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md
+
+## Exact shared production windows
+neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6Blocks.java: imports and catalog dispatch only for legacyClass MultiTileEntityTurbineSteam; retain all other branches.
+neoforge/src/main/java/org/gt6modern/neoforge/registration/Gt6BlockEntities.java: dedicated turbine type registration and exact15 block set, associated imports only.
+neoforge/src/main/java/org/gt6modern/neoforge/machine/Gt6MachineCapabilities.java: dedicated turbine fluid/packet capability registrations, associated import and stale turbine-shell comment only.
+neoforge/src/main/java/org/gt6modern/neoforge/data/Gt6DataGenerators.java: new B03SteamTurbineRecipeProvider invocation only.
+docs/topics/ENERGY_MODEL.md and docs/topics/ARCHITECTURE.md: turbine-specific source/runtime contracts only.
+docs/LEGACY_MAPPING.md and docs/PARITY_MATRIX.md: serial B03 turbine stage append only.
+No existing shared test file modification is required: the new registration/assets/platform tests cover the exact15 dispatch boundary while old tests run unchanged. Any newly discovered shared test conflict must return for coordination rather than silently expand.
+
+## Visual decision and exact resource window
+Retain accepted D145 two-state idle/active channel and existing slow-clockwise rs artwork; no new speed/direction visual enum, model, texture or translation. New block declares six-valued FACING plus existing MachineBlock.VISUAL_STATE; its own server tick projects genuine activity. Current generator MachineBlockAssetsProvider.java:173–180 calls blockDefinedBlockstateJson; :2357–2400 already emits six facings×two states from the block definition. Therefore NO production write window in MachineBlockAssetsProvider.java is needed. Existing model/item/PNG bytes stay unchanged.
+Only generated blockstates below change from4×2 to6×2; recipe JSONs below are new. Official datagen twice must produce only these30 files and repeat zero delta.
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1512.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1512.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1515.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1515.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1518.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1518.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1522.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1522.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1525.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1525.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1527.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1527.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1528.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1528.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1529.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1529.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1530.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1530.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1531.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1531.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1535.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1535.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1538.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1538.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1540.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1540.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1545.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1545.json
+neoforge/src/generated/resources/assets/gt6modern/blockstates/machine/energy_converter/1548.json
+neoforge/src/generated/resources/data/gt6modern/recipe/b03/steam_turbine_1548.json
+
+## Acceptance and limits
+Independent15-row numeric/material/source recipe fixtures; simulation and actual fill, threshold/capacity/rounding, stopped/input/output sides, two-tick conversion, signed CW/CCW, tool payment/permission, mode and source overload. Do not expose synthetic steam-packet input as a substitute for fluid consumption. Validate protected cover access and saved paid data, valid legacy migration, future/malformed rejection, stale-owner capability revocation.
+Actual finite fuel/water chain1102→1202→1512→axle→16001 must demonstrate steam debit and physical water removal, starvation/stopping, six directions, disconnect/replacement, physical chunk eviction and independent-process ABC with a pending second-half energy tick. Old-runtime evidence never substitutes for changed-source acceptance.
+Focused core/platform tests, finite all15 registration/asset/recipe tests, native gameplay, two datagens, official final-head build/CI, latest code/security review and resolved findings. Resource-to-parts survival supply remains separately evidenced; no whole15 acquisition claim without it. Client/manual and multiplayer follow active accepted exemptions/MP01, never label unobserved as PASS.
+Do not modify B02 processing, MachineBlockEntity, SurvivalSteamRuntime, EnergyConverterLogic, CoveredEnergyBlockEntity, generic attachment helpers, axle runtime or B04 transport. These are consumed dependencies. No new nuclear/multiblock/MU/QU/gearbox or broad thermal-family implementation. Any demonstrated required extra hunk returns for a narrow registration first.
+
+Shared-file serialization: Gt6Blocks dispatch is locked to the exact legacyClass MultiTileEntityTurbineSteam predicate and the15 listed IDs; Gt6BlockEntities/Gt6MachineCapabilities turbine-only registration must preserve every other current owner's registration. Gt6DataGenerators adds only this provider invocation. Coordinate before publishing any overlapping registration hunk; never replace shared files from a stale branch. PR469 Tachometer writes separate sensor files and does not share these production hunks. No change to that pending scope or its head is part of this registration.
