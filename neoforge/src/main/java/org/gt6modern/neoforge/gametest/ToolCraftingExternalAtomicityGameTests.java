@@ -59,7 +59,7 @@ public final class ToolCraftingExternalAtomicityGameTests {
         withRecipe(helper, "two_water", Items.WATER_BUCKET, Items.WATER_BUCKET, () -> {
             ToolCraftingTableMenu menu = open(fixture);
             menu.broadcastChanges();
-            menu.clicked(33, 0, ClickType.PICKUP, fixture.player);
+            menu.clickMenuButton(fixture.player, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
             ItemStack first = fixture.table.inventory().getStackInSlot(35);
             ItemStack second = fixture.table.inventory().getStackInSlot(36);
             require(menu.getCarried().is(Items.CLAY)
@@ -91,7 +91,7 @@ public final class ToolCraftingExternalAtomicityGameTests {
         withRecipe(helper, "two_honey", Items.HONEY_BOTTLE, Items.HONEY_BOTTLE, () -> {
             ToolCraftingTableMenu menu = open(fixture);
             menu.broadcastChanges();
-            menu.clicked(33, 0, ClickType.PICKUP, fixture.player);
+            menu.clickMenuButton(fixture.player, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
             require(menu.getCarried().isEmpty()
                 && fixture.table.inventory().getStackInSlot(35).is(Items.HONEY_BOTTLE)
                 && fixture.table.inventory().getStackInSlot(35).getCount() == 3

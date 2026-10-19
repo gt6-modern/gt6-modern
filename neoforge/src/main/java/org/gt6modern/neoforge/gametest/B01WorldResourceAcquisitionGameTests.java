@@ -101,6 +101,10 @@ public final class B01WorldResourceAcquisitionGameTests {
         fixture.table.inventory().setStackInSlot(21, materialStack("iron", "tool_head_hammer"));
         fixture.table.inventory().setStackInSlot(22, new ItemStack(Items.STICK));
         menu.broadcastChanges();
+        var prospectorItem = BuiltInRegistries.ITEM.get(ResourceLocation.parse("gt6modern:prospector"));
+        for (int i = 0; i < menu.matchingResultCount() && !menu.getSlot(33).getItem().is(prospectorItem); i++)
+            require(menu.clickMenuButton(fixture.player, menu.resultRequest(ToolCraftingTableMenu.NEXT_RESULT)),
+                "explicit Prospector selection rejected");
         clickOutput(menu, fixture.player);
 
         require(fixture.table.inventory().getStackInSlot(21).isEmpty()
@@ -538,7 +542,7 @@ public final class B01WorldResourceAcquisitionGameTests {
 
     private static void clickOutput(ToolCraftingTableMenu menu,
             net.minecraft.server.level.ServerPlayer player) {
-        menu.clicked(33, 0, ClickType.PICKUP, player);
+        menu.clickMenuButton(player, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
     }
 
     private static CraftingRecipe craftingRecipe(GameTestHelper helper, ResourceLocation id) {

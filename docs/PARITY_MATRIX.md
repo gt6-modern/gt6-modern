@@ -964,6 +964,10 @@ and occlusion checks and unchanged loot collision/support. The earlier native
 and datagen evidence above predates this follow-up; new-head hosted CI remains
 pending. Manual client visuals were waived by the user and have not been observed.
 
+## B02 crafting-result selection stage evidence — 2026-10-18
+
+[PR #467](https://github.com/gt6-modern/gt6-modern/pull/467) implements D177 while retaining both original Iron-head + vanilla-stick costs and D148 stats. Seven selector/lifecycle native cases plus thirteen existing transaction/manufacturing and three B01 consumer cases pass (23/23), including actual stale packet handling after reload+broadcast, isolated real-player menus, revision boundaries, paid tool/remainder conservation and duplicate rejection. Focused provider/source tests pass3/3; official datagen twice changes only the registered recipe/translations/derivations, with zero second-run bytes. Initial native22/23 failure and its mock-player fixture correction are retained in the stage report. Hosted CI137 on `1d2de272` ran 4,974 tests with three failures (two B01 dependency fixtures and one selector translation lock). The selector translation correction at `accfa494` passes the unchanged asset-lock/provider tests 8/8 and official generation checks; final mandatory CI/review and corrected dependency #462 remain required. B02 is ACTIVE, not complete. These native cases are not MP01 independent TCP acceptance. Client rendering is NOT_OBSERVED; only the assistant's manual client visual acceptance is waived by the [merged Owner clarification](https://github.com/gt6-modern/gt6-modern/blob/6e95d091e94aa6e101389eacb65ea7edd229e4c4/docs/COORDINATION/CLAIMS.md#b02-d177-manual-client-visual-acceptance-waiver--owner-clarification-2026-10-18). Automated UI/resource checks and server/CI/review gates remain required. Exact candidate binding and evidence limits are in `docs/reports/B02-CRAFTING-RESULT-SELECTION-2026-10-18.md`.
+
 ## B03 rotational axle candidate — 2026-10-18
 
 Real52-profile RU axle routing, spin-up, committed telemetry, configured straight
@@ -978,3 +982,8 @@ review, official required CI and merge requirements remain separate gates. The
 full local suite, real connected multiplayer and client animation were not run.
 No B03/B04/B11 completion or all52 acquisition claim follows.
 See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
+
+
+### B02 selector dependency integration evidence — 2026-10-19
+
+Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, preserving the full B03 axle stage and both ledger appends. Combined exact selector commit `3f581df4` / tree `f5da0cc2` passes 24 focused tests and 23 targeted native cases, with zero skips and clean server exit0. The two former B01 unit failures are corrected; CI137 remains historical failed evidence. No gameplay/generated change follows these checks. Latest combined-head hosted CI/review and #462-first merge order remain required. Manual visuals remain NOT_OBSERVED under the recorded Owner waiver. See the B02 selection stage report for exact dependency/source binding and preserved prelaunch harness failure.

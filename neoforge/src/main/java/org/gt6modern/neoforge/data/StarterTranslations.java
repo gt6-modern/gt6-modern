@@ -4237,6 +4237,12 @@ public final class StarterTranslations {
     }
 
     private static void addBootstrapTranslations(Map<String, String> translations, String locale) {
+        translations.put("gui.gt6modern.tool_crafting.result_selection.previous",
+            locale.equals(ZH_CN) ? "上一个合成结果" : "Previous crafting result");
+        translations.put("gui.gt6modern.tool_crafting.result_selection.next",
+            locale.equals(ZH_CN) ? "下一个合成结果" : "Next crafting result");
+        translations.put("gui.gt6modern.tool_crafting.result_selection.position",
+            locale.equals(ZH_CN) ? "第%s/%s项" : "%s of %s");
         switch (locale) {
             case EN_US -> {
                 translations.put("transport.gt6modern.rotational_axle", "%1$s %2$s Rotational Axle");
