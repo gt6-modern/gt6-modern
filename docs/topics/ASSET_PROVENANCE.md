@@ -3453,3 +3453,23 @@ plain, ambient lighting, existing source-coordinate single-chest geometry and
 cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
 The colored bytes match wood reinforcement; the distinct loot plain atlas is
 retained. The material Chest/Locker family remains exactly 180 entries.
+
+## B10 miniature portals: zero new assets (#455, 2026-10-20)
+
+Pinned `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1` was inspected; this batch
+imports **no new file**. The nineteen `MultiTileEntityMiniPortal` subclasses copy their frame and
+pane from blocks that this repository already ships or that are vanilla:
+
+- the pane is `Blocks.portal` on every row, mapped to the vanilla
+  `minecraft:block/nether_portal` animated texture (the 1.7.10 `portal` name does not exist in
+  1.21.1);
+- frames resolve to vanilla `obsidian`, `glowstone`, `bedrock`, `mossy_cobblestone`,
+  `oak_planks`, `stone`, `stone_bricks`, `cracked_stone_bricks`, `quartz_block_side`,
+  `grass_block_top` and `end_portal_frame_top`, all reached through the subclasses'
+  `ST.block(mod, name, <replacement>)` fallbacks;
+- the Atum row (32005) uses `BlocksGT.Limestone` (`BlockStones` L93, the `STONE` face), which is
+  the already-imported CC0 stone host
+  `neoforge/src/main/resources/assets/gt6modern/textures/block/legacy/stone_hosts/gt.stone.limestone/stone.png`
+  recorded in the `legacy/stone_hosts` row above (P12-H02, B1 screen closed 2026-09-11).
+
+No texture byte changed, so no new SHA-256 entry is due. See D181.

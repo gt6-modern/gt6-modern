@@ -466,37 +466,191 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
-     * The nineteen miniature portal rows build a thirteen-box frame plus pane from vanilla
-     * textures: the legacy subclasses copy their frame and pane straight from Minecraft blocks,
-     * and the mod-compat rows fall back to the vanilla portal pane when their mod is absent.
+     * The nineteen miniature portal rows reproduce {@code MultiTileEntityMiniPortal.sBlockBounds}
+     * box for box. Every coordinate is asserted, not just the element count: the previous lock
+     * counted thirteen elements and passed while four of them were zero-thickness
+     * {@code z: 0->0} planes that sheared the model, so a count is not evidence of shape.
+     *
+     * <p>Expected bounds are the pinned source's {@code PX_P[n] = n/16} / {@code PX_N[n] =
+     * 1 - n/16} pixel values, written out independently of the generator table so that editing
+     * one coordinate in either place fails here.
      */
     @Test
-    void miniPortalRowsUseTheThirteenBoxVanillaFrameShape() throws IOException {
+    void miniPortalRowsUseTheThirteenSourceBoxes() throws IOException {
+        int[][] expected = {
+            {1, 1, 1, 15, 15, 15},   // pass 0 pane, L283
+            {0, 0, 0, 16, 2, 2},     // pass 1, L285
+            {0, 2, 0, 2, 14, 2},     // pass 2, L286
+            {0, 0, 0, 2, 2, 16},     // pass 3, L287
+            {14, 0, 0, 16, 2, 16},   // pass 4, L288
+            {14, 2, 0, 16, 14, 2},   // pass 5, L289
+            {0, 14, 0, 2, 16, 16},   // pass 6, L290
+            {0, 14, 0, 16, 16, 2},   // pass 7, L291
+            {0, 2, 14, 2, 14, 16},   // pass 8, L292
+            {0, 0, 14, 16, 2, 16},   // pass 9, L293
+            {0, 14, 14, 16, 16, 16}, // pass 10, L294
+            {14, 2, 14, 16, 14, 16}, // pass 11, L295
+            {14, 14, 0, 16, 16, 16}, // pass 12, L296
+        };
         var entries = MachineCatalog.loadDefault().entries();
         int checked = 0;
-        for (int idx = 0; idx < entries.size(); idx++) {
-            MachineCatalogEntry entry = entries.get(idx);
+        for (MachineCatalogEntry entry : entries) {
             if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 "gt6modern", entry.id().path());
             MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
             assertTrue(model != null, "no S9 model for " + entry.id().path());
             JsonObject json = model.json();
-            JsonObject textures = json.getAsJsonObject("textures");
-            assertTrue(!textures.has("all"), "id " + id + " must not fall through to the placeholder");
-            assertTrue(textures.get("frame").getAsString().startsWith("minecraft:block/"),
-                "frame must be a vanilla texture: " + id);
-            assertTrue(textures.get("portal").getAsString().startsWith("minecraft:block/"),
-                "pane must be a vanilla texture: " + id);
-            assertEquals(13, json.getAsJsonArray("elements").size(), "boxes of " + id);
-            assertEquals("#portal", json.getAsJsonArray("elements").get(0).getAsJsonObject()
-                .getAsJsonObject("faces").getAsJsonObject("north").get("texture").getAsString(),
-                "pane box of " + id);
-            assertEquals("#frame", json.getAsJsonArray("elements").get(1).getAsJsonObject()
-                .getAsJsonObject("faces").getAsJsonObject("north").get("texture").getAsString(),
-                "frame box of " + id);
+            assertTrue(!json.getAsJsonObject("textures").has("all"),
+                "id " + id + " must not fall through to the placeholder");
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(13, elements.size(), "boxes of " + id);
+            for (int pass = 0; pass < expected.length; pass++) {
+                JsonObject element = elements.get(pass).getAsJsonObject();
+                int[] from = ints(element.getAsJsonArray("from"));
+                int[] to = ints(element.getAsJsonArray("to"));
+                for (int axis = 0; axis < 3; axis++) {
+                    assertEquals(expected[pass][axis], from[axis],
+                        "pass " + pass + " from[" + axis + "] of " + id);
+                    assertEquals(expected[pass][axis + 3], to[axis],
+                        "pass " + pass + " to[" + axis + "] of " + id);
+                    assertTrue(to[axis] > from[axis],
+                        "pass " + pass + " axis " + axis + " must span, not be a plane: " + id);
+                }
+            }
             checked++;
         }
         assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
+    /**
+     * The pane must render in the translucent pass: its texture is the animated semi-transparent
+     * nether portal, which {@code cutout_mipped} would alpha-test into opaque speckle.
+     */
+    @Test
+    void miniPortalRowsRenderThePaneTranslucently() throws IOException {
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (MachineCatalogEntry entry : entries) {
+            if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            JsonObject json = MachineBlockAssetsProvider.s9Model(entry, id).json();
+            assertEquals("minecraft:translucent", json.get("render_type").getAsString(),
+                "render type of " + id);
+            JsonArray elements = json.getAsJsonArray("elements");
+            for (int pass = 0; pass < 13; pass++) {
+                JsonObject faces = elements.get(pass).getAsJsonObject().getAsJsonObject("faces");
+                String expectedTexture = pass == 0 ? "#portal" : "#frame";
+                for (int side = 0; side < FACES.size(); side++) {
+                    boolean rendered = MINI_PORTAL_SIDES[pass][side];
+                    assertEquals(rendered, faces.has(FACES.get(side)),
+                        "pass " + pass + " face " + FACES.get(side) + " of " + id);
+                    if (rendered) {
+                        assertEquals(expectedTexture,
+                            faces.getAsJsonObject(FACES.get(side)).get("texture").getAsString(),
+                            "pass " + pass + " face " + FACES.get(side) + " of " + id);
+                    }
+                }
+            }
+            checked++;
+        }
+        assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
+    /** Source face order: SIDE_Y_NEG, SIDE_Y_POS, SIDE_Z_NEG, SIDE_Z_POS, SIDE_X_NEG, SIDE_X_POS. */
+    private static final java.util.List<String> FACES =
+        java.util.List.of("down", "up", "north", "south", "west", "east");
+
+    /** {@code MultiTileEntityMiniPortal.sRenderedSides} L300-313, pass order, source side order. */
+    private static final boolean[][] MINI_PORTAL_SIDES = {
+        {true, true, true, true, true, true},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+        {true, true, false, false, true, true},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, true, true, false, false},
+        {true, true, true, true, false, false},
+        {false, false, true, true, true, true},
+        {true, true, false, false, true, true},
+    };
+
+    /**
+     * Every row's frame and pane texture, read from its own subclass's
+     * {@code getFrameTexture}/{@code getPortalTexture} declaration in the pinned source, including
+     * the {@code ST.block(mod, name, <replacement>)} third argument for the mod-compat rows.
+     * Three rows are the #455 counterexamples: Erebus 32002 falls back to stone (not the portal),
+     * Aroma 32096 to stone bricks, Atum 32005 to the GT limestone stone host.
+     */
+    @Test
+    void miniPortalRowsCarryTheirOwnSubclassTextures() throws IOException {
+        java.util.Map<String, String[]> expected = java.util.Map.ofEntries(
+            java.util.Map.entry("32766", new String[]{
+                "minecraft:block/obsidian", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32000", new String[]{
+                "minecraft:block/end_portal_frame_top", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32001", new String[]{
+                "minecraft:block/grass_block_top", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32002", new String[]{
+                "minecraft:block/stone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32005", new String[]{
+                "gt6modern:block/legacy/stone_hosts/gt.stone.limestone/stone",
+                "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32006", new String[]{
+                "minecraft:block/stone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32015", new String[]{
+                "minecraft:block/glowstone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32051", new String[]{
+                "minecraft:block/bedrock", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32096", new String[]{
+                "minecraft:block/stone_bricks", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32097", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32098", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32099", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32100", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32101", new String[]{
+                "minecraft:block/mossy_cobblestone", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32052", new String[]{
+                "minecraft:block/oak_planks", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32053", new String[]{
+                "minecraft:block/oak_planks", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32054", new String[]{
+                "minecraft:block/quartz_block_side", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32003", new String[]{
+                "minecraft:block/bedrock", "minecraft:block/nether_portal"}),
+            java.util.Map.entry("32004", new String[]{
+                "minecraft:block/cracked_stone_bricks", "minecraft:block/nether_portal"})
+        );
+        var entries = MachineCatalog.loadDefault().entries();
+        int checked = 0;
+        for (MachineCatalogEntry entry : entries) {
+            if (entry.family() != org.gt6modern.core.machine.MachineFamily.PORTAL) continue;
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", entry.id().path());
+            String tail = id.getPath().substring(id.getPath().lastIndexOf('/') + 1);
+            String[] textures = expected.get(tail);
+            assertTrue(textures != null, "unexpected portal row " + id);
+            JsonObject json = MachineBlockAssetsProvider.s9Model(entry, id).json()
+                .getAsJsonObject("textures");
+            assertEquals(textures[0], json.get("frame").getAsString(), "frame of " + id);
+            assertEquals(textures[1], json.get("portal").getAsString(), "pane of " + id);
+            assertEquals(textures[0], json.get("particle").getAsString(), "particle of " + id);
+            checked++;
+        }
+        assertEquals(19, checked, "the nineteen miniature portals");
+    }
+
+    private static int[] ints(JsonArray array) {
+        int[] values = new int[array.size()];
+        for (int i = 0; i < values.length; i++) values[i] = array.get(i).getAsInt();
+        return values;
     }
 }
