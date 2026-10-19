@@ -61,6 +61,7 @@ public enum SensorMeasurementKind {
     THERMOMETER("MultiTileEntityThermometer", 1L),
     ELECTROMETER("MultiTileEntityElectrometer", 1L),
     LASEROMETER("MultiTileEntityLaserometer", 1L),
+    TACHOMETER("MultiTileEntityTachometer", 1L),
     WEIGHTOMETER_LIGHT("MultiTileEntityWeightometerLight", 1L),
     WEIGHTOMETER_MEDIUM("MultiTileEntityWeightometerMedium", 1L),
     WEIGHTOMETER_HEAVY("MultiTileEntityWeightometerHeavy", 1L),
@@ -116,12 +117,12 @@ public enum SensorMeasurementKind {
     }
 
     /**
-     * True only for the two transport-flow families added in B04 phase 1:
-     * {@link #ELECTROMETER} (EU) and {@link #LASEROMETER} (LU). These are
+     * True only for the transport-flow families: {@link #ELECTROMETER} (EU),
+     * {@link #LASEROMETER} (LU), and {@link #TACHOMETER} (RU). These are
      * post-tick flows only and are never container-backed.
      */
     public boolean isTransportFlowFamily() {
-        return this == ELECTROMETER || this == LASEROMETER;
+        return this == ELECTROMETER || this == LASEROMETER || this == TACHOMETER;
     }
 
     /**
