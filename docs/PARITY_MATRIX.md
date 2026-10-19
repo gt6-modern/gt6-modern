@@ -963,3 +963,18 @@ ChestLockerAssets 4; zero failures/errors/skips), including metal/wood/loot ligh
 and occlusion checks and unchanged loot collision/support. The earlier native
 and datagen evidence above predates this follow-up; new-head hosted CI remains
 pending. Manual client visuals were waived by the user and have not been observed.
+
+## B03 rotational axle candidate — 2026-10-18
+
+Real52-profile RU axle routing, spin-up, committed telemetry, configured straight
+connections, overload and versioned owner persistence have exact-source evidence:
+compilation PASS; platform5/5 newly executed and unchanged core5/5 retained by
+Gradle UP-TO-DATE; ordinary native8/8 PASS including actual crank and finite-cell /
+motor water removal, protected reciprocal operations, physical unload/reload and
+paid-cover quarantine; independent A/B/C restart PASS with exact drop1/no replay.
+Executed tree `bcae5857` is distinguished from subsequent documentation-only trees
+by per-file Java hashes. Independent static review is clear; latest-head repository
+review, official required CI and merge requirements remain separate gates. The
+full local suite, real connected multiplayer and client animation were not run.
+No B03/B04/B11 completion or all52 acquisition claim follows.
+See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md).
