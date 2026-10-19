@@ -1,0 +1,171 @@
+# B02 low-tier hand-forming survival stage — 2026-10-19
+
+Status: local acceptance passed; final-head hosted CI/review pending. B02 remains ACTIVE. The
+registered scope was merged in #471; implementation starts from main
+`561b3a3664998a43394950d23cb88cc0050543f1` (tree
+`03bc1c143b687cbe475fbaff30ce0f13f5241206`). No whole-B02, B01 or B03 completion
+is implied by this bounded stage.
+
+## Source behavior and architecture
+
+Pinned reference: `GregTech6/gregtech6@3703e40308c8c030763fd6297dea8b210d2a77b1`.
+The existing `B02ToolManufacturingRecipeProvider` adds six recipes using the
+existing native source-crafting serializers and paid tool-state components.
+It was already registered; `Gt6DataGenerators` is unchanged. The three previously
+shipped B02 recipe files must remain byte-for-byte unchanged. No shared runtime,
+core recipe rule, menu, registry, translation or asset is changed.
+
+| Recipe | Source | Exact cost and result |
+| --- | --- | --- |
+| `b02/stone_anvil` | `Loader_MultiTileEntities.java:2185`; `MultiTileEntityRegistry.java:208` | Source rows `RRR`, `hR `, `RRR`, no mirror: seven vanilla Stone plus 400 hardhammer wear → one Stone anvil 32025, initial durability 10000. No Iron input. |
+| `b02/flint_knife` | `Loader_Tools.java:256–258` | Wood-handle branch, mirrored `SX`: one wooden stick + one Flint → one Flint/Wood knife, durability 4800. The separate rock-knife loop is Obsidian-only; there is no Stone knife recipe. |
+| `b02/iron_file_head` | `Loader_Tools.java:304,401–558` | Rows ` P `, ` Pk`, no mirror: two Iron plates + 100 knife wear → one material-tagged Iron file head. First-registration/toolTypes>0 listener and not-antimatter/not-Wood/not-coated/types≥2/quality≤2 gates retained. |
+| `b02/iron_file` | `Loader_Tools.java:347`; `AdvancedCraftingTool.java:85–132` | One actual Iron file head + Wood stick, shapeless → one Iron/Wood file, durability 25600. The Pb registration argument is only the display sample. |
+| `b02/iron_stick` | `Loader_Recipes_Handlers.java:418`; `Loader_OreProcessing.java:512–554` | Rows `X `, ` f`, no mirror: one Iron ingot + 400 file wear → **one** Iron stick. Not-antimatter/not-coated gate; no two-rod shortcut. |
+| `b02/iron_wrench` | `Loader_Tools.java:310,451` | Rows `PhP`, ` P `, ` P `, no mirror: four Iron plates + 400 hardhammer wear → one Iron/Iron wrench, durability 25600. `mUseNormalHandle=false`; no wooden handle. |
+
+`MT.java:582,1058`, `MultiItemTool.java:182`, `ToolStats` and the Knife/File/Wrench/
+HardHammer stats supply material durability, multipliers and container costs.
+The existing crafting adapter preserves final-use material scraps, including
+1–25 Stone scraps when a real Stone hammer reaches 1600 paid wear. Wrench
+container use costs 800; the existing axle consumer's 10000-work action costs
+100. Those adapters are not modified.
+
+Existing `AnvilRuleDefinitions` source175/193/208/214 supplies Iron ingot → double
+ingot → plate, plate → curved plate, and stick → ring. Iron's smithable/self-forging
+material predicates remain enforced. Source `MultiTileEntityAnvil.java:95–133`
+and the current runtime use `Long.MAX_VALUE` recipe lookup; Stone does not have
+an Iron-tier gate. All these recipes have 4096 raw work. Without buffs, each
+operation returns 10000 work, charges 100 actual hammer durability and exhausts
+the 10000-durability Stone anvil. Every exhausted anvil disappears and drops
+48–63 Stone scraps. Plate/ring recipe scraps are separate partial per-item rolls,
+not guaranteed full stacks. No artificial durability, haste or cheaper anvil
+is used to make the successful chain pass.
+
+## Native fixture boundary and exact accounting
+
+The main case starts with a real unbuffed Survival server player and an existing
+GT crafting-table fixture. It places natural Oak Log, Stone, Coal Ore, Iron Ore,
+Gravel and B01 Stone surface-rock fixtures, then exercises their actual harvest
+or collection behavior. This establishes acquisition **from placed fixtures**;
+it does not establish natural generation, exploration or a fresh-world all-tech
+playthrough. The crafting table is supplied as an existing consumer, not claimed
+as manufactured by this stage.
+
+- Eighteen harvested logs become planks/sticks through native RecipeManager
+  selection and legal D177 TAKE transactions. Vanilla wooden and Stone pickaxes
+  are manufactured and really wear while harvesting; none of the six new outputs
+  or intermediate Iron forms is seeded. The existing log recipe yields two planks
+  per log: 36 planks pay eight for stick crafting, three for the wooden pickaxe,
+  and 24 for three single chests, leaving one plank. Each chest is actually
+  crafted and placed, with 27 ordinary slots. Scrap stacks retain the source
+  maximum18: 16 anvils can yield1008 Stone scraps, plus at most65 Iron recipe
+  scraps, so three chests provide enough capacity for every allowed roll. Native
+  ChestMenu QUICK_MOVE transfers preserve material totals after each operation;
+  the final ledger checks every scrap remains in physical storage. No inventory
+  slot/stack limit is increased and no debris is discarded.
+- 126 Stone harvests supply six cobblestone for two Stone pickaxes, eight for the
+  manufactured vanilla furnace, and 112 that are smelted into Stone. Twenty-one
+  Iron Ore harvests supply raw Iron; 17 mined coal fuel actual furnace ticks for
+  the 112 Stone and 21 Iron ingots. The test drives the ordinary furnace ticker
+  directly to avoid waiting for real-time cooking; it never writes timers,
+  progress, output or free fuel. Gravel uses ordinary unenchanted loot rolls.
+- Six collected B01 Stone rocks and a derived wooden stick manufacture the real
+  Stone hardhammer. The first Stone anvil is crafted before an Iron tool and
+  consumes no Iron. Six acquired Iron ingots then form a paid hammer head and
+  the D177-selected Iron/Wood hammer. The worn Stone hammer is physically retained.
+- Fourteen ingots and fourteen new one-shot anvils produce seven Iron plates.
+  One plate and a fifteenth anvil make a curved plate. Two plates and the actual
+  manufactured Flint knife make a file head; a Wood stick completes the file.
+  The final ingot and 400 file wear make one stick; a sixteenth anvil makes one ring.
+  Four remaining plates and 400 hardhammer wear make the Iron/Iron wrench.
+- Exact full-chain costs: **21 Iron ingots, 112 smelted Stone, 16 Stone anvils**;
+  Stone hammer damage800, Iron hammer damage8000, knife damage100, file damage400.
+  The produced wrench changes exactly one connection on an explicitly supplied
+  existing B03 axle fixture and pays100 wear, after an Adventure-mode denial is
+  shown to preserve the connection/tool. Acquisition of that axle remains B03.
+- Actual player inventories are saved, cleared and restored between manufacturing
+  stages. A separate case manually breaks a fresh crafted anvil containing two
+  actual Iron ingots, collects normal self-loot plus both contents, restores the
+  inventory, replaces the same fresh block and successfully forms once. It never
+  revives an exhausted anvil.
+- Current-revision rejection cases cover wrong material, wrong slot, extra input,
+  Spectator permission and deliberately invalid fully-broken tool state. That
+  altered state exists only in the rejection fixture; no successful survival
+  operation uses modified durability. Bottom-face and Spectator anvil interactions
+  leave both physical inputs and durability unchanged. A separate zero-Iron case
+  crafts four anvils using four actual400-wear Stone-hammer uses; its exact final
+  use returns an anvil plus source scraps, with no tool/output duplication.
+
+## Validation
+
+- Candidate r2 compilation passed. Focused tests:25 passed, zero failures/errors/
+  skips. Official datagen passed twice:51776 generated files; the first run added
+  exactly the six authorized recipes with no previous changes, and the second
+  changed no bytes.
+- Native r1 stopped at the2GiB available-memory guard before any case began;
+  all eight were NOT_RUN. Save/stop completed normally.
+- Native r2 used this worktree's verified official Java argv, classpath and71962
+  hashed compiled inputs, without a resident Gradle process. All eight cases
+  reached terminal markers: three new lifecycle cases and all four old anvil
+  regressions passed; the complete chain failed on real inventory capacity.
+  The source scrap stack size is18, not64. The preserved failed player's NBT
+  has35 occupied inventory slots after seven operations. The test incorrectly
+  tried to retain all16 anvils' scrap in that inventory. This is a fixture
+  resource-budget failure; it did not justify changing production stack limits.
+  Server exit0, with normal save/stop at2026-10-19T07:00:47Z.
+- Candidate r3 corrects that fixture with the three fully paid chests and native
+  transfers described above. Compilation and focused25/25 tests passed; all
+  **eight native cases passed** on2026-10-19, with exact structure metadata and
+  official lime result markers. The server saved and stopped normally at
+  10:50:08Z, exit0. Frozen case names/count and all original resource, wear and
+  output assertions remain. r3 independently reviewed CLEAR before execution.
+- r3's five-Java-file patch SHA256 is
+  `6f9aaeab894a6b749ed08d55efc9e2519352068f56fa60ebf1fa386ac2fcea36`.
+  The changed Survival GameTest SHA256 is
+  `fb4d29e1ef1a85383aac25e9e4f0d9fe782bc09bdf72468a8891ea748cda9bb6`;
+  the other four Java files and all recipe outputs remain r2-identical.
+  The exact official prepared-launch/71962-input receipt SHA256 is
+  `c94a5eb7df5631eee3b06b98e9f8276b6ba73c18416c8ef34964df7200846cee`.
+  Runtime retained the2560m heap and2GiB RAM/disk guard. Removing the resident
+  Gradle process changed launch overhead only, not official argv/classpath or
+  compiled product inputs. Each run's actual source and manifests are retained.
+- Original native-r1 guard stop, native-r2 failure and both saved worlds remain
+  preserved alongside native-r3, validation-r1 (compile/focused/two datagens),
+  and validation-r3 (compile/focused). No failed receipt was replaced by a pass.
+  The retained original-evidence archive SHA256 is
+  `095585d82637f0da294448465a50a56eb00c93c5be0cd41de769e49ca54c2fcc`.
+- Full local `test`/`build` were not run in the shared JVM lane. Mandatory final-head
+  hosted test/build and latest-head Codex code/security review remain pending.
+  No merge-ready claim is made until those gates complete.
+
+The frozen native set contains four new cases and four existing anvil regressions:
+
+1. `naturalmaterialsreachpaidironwrenchcurvedplateandring`
+2. `freshanvilbreakreacquireandinventoryrestoreconservecontents`
+3. `invalidmaterialslotpermissionandbrokentoolcannotpayorcraft`
+4. `fourthpaidanvilcraftbreaksactualstonehammerintosourcescrap`
+5. `anviltopplayeractionacceptsandreturnsitsinput`
+6. `actualhammercombinestwosourcecopperingotsandchargesbothtoolandanvil`
+7. `actualsideclickreturnsoddremainderthensplitstherestacrosstwoslots`
+8. `actualtopacceptsvanillaironthroughitslegacymaterialalias`
+
+The provider test checks exactly nine outputs, literal source whitespace and
+mirror flags, material/handle/count/state, the three existing output bytes and
+stable rerun bytes. The source-parity test inspects the complete enclosing
+handle/material/listener conditions rather than isolated recipe lines.
+Official datagen is required twice with whole-generated-tree manifests: exactly
+six new recipe JSONs on the first run, no previous byte changes, then zero changes.
+Mandatory full test/build CI and latest-head independent review remain gates.
+
+## Remaining scope and observation limits
+
+No intentional gameplay difference is introduced. D177's previously approved
+result-selection behavior is reused unchanged. The stage provides low-tier
+manufactured forms and usable tools to B01/B03; it does not close Bronze/Brass
+alloying, powered forming, turbine-rotor supply, Titanium/TungstenSteel parts,
+all tool/material families or B02 as a package.
+
+Client visuals remain **NOT_OBSERVED** under the retained Owner waiver. Automated
+runtime/resource/CI requirements are not waived. In-process Survival players and
+permission regressions are not MP01 real-network multiplayer acceptance.
