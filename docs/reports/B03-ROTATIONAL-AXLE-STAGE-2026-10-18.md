@@ -192,3 +192,35 @@ cases cover denied direct/remote peers, unchanged connection masks and unpaid to
 then authorized connection and denied reciprocal disconnection. These checks and
 save-to-fresh-owner regressions passed final-source execution and independent static
 review; latest-head repository review and official CI remain separate requirements.
+
+## Review follow-up — 2026-10-19
+
+The earlier validation and Java hashes above remain evidence for their stated
+source. Integration head `9799d269ce9f2f0bd031921b68caf0957d4054a5` passed official
+CI run [39139468452](https://github.com/gt6-modern/gt6-modern/actions/runs/39139468452)
+with 4,984 tests. Subsequent review identified stale ENERGY_MODEL status and a
+redundant per-packet visited HashSet. Both were corrected within this stage.
+
+New executed source: local `4bc30d27f65ae7d1f2d706f8a9ff5ef44370d7eb`, remote
+`9a40b138f8fbda92fd4faeab07e00bd361d216da`, tree
+`efd548aa70344da417991df08797016c4b79f811`. CatalogAxleRuntime SHA-256 is now
+`100f16f60b289cf11f99c498e28778a9e583cb74caccf0a046d02ae92db79222`; all other B03 Java files retain their hashes above.
+Entry remains fixed throughout routing, so every opposite-face step advances
+monotonically on one axis. Long coordinate-delta checks reject integer wraparound
+without per-segment hash allocation. The reverse unwind list and signed packet,
+spin-up, acceptance and overload accounting are unchanged. Independent static
+review found no issue in this narrow follow-up.
+
+- Compilation and focused platform tests: PASS, B03AxleRuntimeTest 5/5 newly
+  executed; unchanged RotationalAxleStateTest 5/5 retained by Gradle UP-TO-DATE.
+- All eight ordinary native cases: PASS on this exact tree, including finite
+  motor conservation, all six physical directions, overload/stale handle, real
+  chunk unload/reload and paid-cover quarantine. Server exit 0; source clean.
+- Raw evidence: `b03-validation-20261019/focused-r3` and `native-r3`.
+- Independent A/B/C was not repeated after this routing-only change. The earlier
+  three-process PASS remains bound to tree `bcae5857`; persistence/test source
+  is unchanged. Full local suite and real connected multiplayer remain unrun.
+
+Any subsequent report-only commit has a distinct tree but identical B03 Java to
+`efd548aa`. Latest-head repository reviews and official CI remain required.
+B03 as a whole remains incomplete.
