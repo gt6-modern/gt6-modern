@@ -57,8 +57,26 @@ public class MachineBlock extends BaseEntityBlock {
         }
     }
 
+    /**
+     * Source crossings are an eleven-box sparse table: MultiTileEntityCrossing declares no opaque
+     * face, no solid side and no light opacity, so the full block shape must not cull neighbours.
+     * The predicate is a string compare on the cached catalog entry, never a catalog scan.
+     */
+    private boolean isToolCrossing() {
+        return entry != null && entry.legacyClass().equals("MultiTileEntityCrossing");
+    }
+
+    @Override
+    protected net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(
+        BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos
+    ) {
+        return isToolCrossing() ? net.minecraft.world.phys.shapes.Shapes.empty() : super.getOcclusionShape(state, level, pos);
+    }
+
     @Override
     public int getLightBlock(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos) {
+        // Tool crossings are an eleven-box sparse table (MultiTileEntityCrossing getLightOpacity NONE).
+        if (isToolCrossing()) return 0;
         // Base07 declares maximum opacity even though aUtilWood is not an opaque normal cube.
         if (org.gt6modern.core.machine.ItemBarrelBoxVariant.forEntry(entry).isPresent()) return 15;
         if (CatalogBottleCrateRuntime.handles(entry) || isMaterialChest() || CatalogChestRuntime.isLootChest(entry)) return 0;
