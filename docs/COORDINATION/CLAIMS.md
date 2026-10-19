@@ -7059,6 +7059,40 @@ Acceptance: rerun both affected unit classes and all named native consumers, inc
 The Owner subsequently stated: “客户端视觉验收   不用你做了”, and clarified cloud-computer use: “你继续用你的电脑吧，我点错了 不是让你用我的电脑测试的意思”. This explicit instruction supersedes the earlier D177 selection-stage sentence “This registration does not waive B02 client acceptance.” only for the assistant's manual client visual acceptance work. The unperformed manual visual observations remain NOT_OBSERVED, not PASS; do not invent screenshots, client observations or completed keyboard/language/resource-reload visual checks. Record the Owner waiver consistently in the D177 implementation evidence/report/parity entries already registered for B02. All automated tests, server behavior, payment/selection/concurrency and lifecycle acceptance, required CI, independent review and dependency gates remain in force. This clarification does not authorize use of the user's computer or waive other owners' unrelated acceptance. It resolves PR467 review r4307830246's documentation contradiction without changing product behavior or historical results.
 
 
+## B04 Tachometer axle-provider window — 2026-10-19
+
+Dependency satisfied by reviewed/validated PR463 merged at2786350f1cbbbbf9d77d585ee947f5c945e14184. Same B04 owner GPTdot, internal functional stage only. Coordination branch agent/dot/b04-tachometer-scope; implementation branch agent/dot/b04-tachometer-axle. Implementation waits for this registration's merge and root handoff; B01/B02 active validation has priority. No additional package row.
+
+Production narrow writes:
+- core/src/main/java/org/gt6modern/core/machine/sensor/SensorMeasurementKind.java: add TACHOMETER("MultiTileEntityTachometer",1L) and include in isTransportFlowFamily only.
+- neoforge/src/main/java/org/gt6modern/neoforge/machine/SensorTransportMeasurements.java: Tachometer dispatch reads existing axleRotationReading only; retain other sensor kinds.
+
+Existing tests, only affected kind/routing expectations and focused regressions:
+- core/src/test/java/org/gt6modern/core/machine/sensor/B04SensorMeasurementKindTest.java
+- core/src/test/java/org/gt6modern/core/machine/sensor/B04TransportSensorKindTest.java
+- core/src/test/java/org/gt6modern/core/machine/sensor/B04SensorPressureKindTest.java
+- neoforge/src/test/java/org/gt6modern/neoforge/machine/B04TransportSensorRuntimeTest.java
+
+New files:
+- neoforge/src/test/java/org/gt6modern/neoforge/machine/B04TachometerMeasurementsTest.java
+- neoforge/src/main/java/org/gt6modern/neoforge/machine/B04TachometerGameTests.java
+- neoforge/src/main/java/org/gt6modern/neoforge/machine/B04TachometerLifecycleGameTests.java
+- docs/reports/B04-TACHOMETER-AXLE-STAGE-2026-10-19.md
+
+Documentation: root-serialized stage-only EOF evidence in docs/LEGACY_MAPPING.md and docs/PARITY_MATRIX.md; no new intentional difference assumed. Exact source references: pinned MultiTileEntityTachometer42–56, MultiTileEntityAxle90–96/105–130/166–167, Loader_MultiTileEntities1998. Measure real axle RU last-tick abs(speed)*acceptedPower against maxSpeed*maxPower; this is not RPM. Reuse existing Post sampling, single-hop relay, loaded-only observation, save and redstone contracts. Do not change MachineBlockEntity, PostTickEvents, axle runtime, energy algorithms or add synthetic provider behavior. Acquisition chain remains missing; no cheap substitute or package-complete claim.
+
+Acceptance:
+1. Catalog31019 maps to TACHOMETER/divisor1/transport-flow-only, mapped count19→20;31020, unknown and FQCN remain unsupported. Existing EU/LU classifications/readings stay unchanged.
+2. Ordinary sensor tick does not sample/advance ring/dirty state. Real server Post commits31019 through the existing chain, including unchanged samples dirtying persisted averaging state. Reads never advance/reset axle accounting or use a synthetic freshness clock.
+3. Real placed crank→axle→small rotational pump and finite battery→motor→axle→pump chains prove provider-equal readings, correct source debit, actual water removal/1000mB output and redstone/lamp response through actual ticks/events. Both RU signs yield absolute accepted units; cover startup consumption, sustained/short/refused transfer, simulation and repeated reads. After next publication on stop, value becomes0 with rated positive max; distinguish published previous-tick data from current counters.
+4. Six sensor input orientations/output faces retain no output toward input and existing DISPLAY/PERCENT/comparison/SCALE/FULL/NOT_FULL, averaging, hex, setpoint and compact numeric synchronization. Reuse unchanged shared mode tests; new native case proves31019 dispatch and actual consumer output.
+5. Null/missing/wrong source, generic gearbox shell and unreadable/quarantined axle cannot fabricate source/max. Idle real axle is(0,ratedMax), absent source preserves existing(0,0) and FULL0>=0 behavior. Removal/replacement/overload invalidates old host identity.
+6. Existing universal extender/bridge single-hop relay works with a real axle; inventory/fluid-only relay cannot gain mechanical forwarding, chains/self-loops reject. Missing source/relay chunks never force-load or gain tickets; resolve current loaded identity.
+7. Fresh BE restoration preserves mode/setpoint/averaging/input/front facings and compact sync. True physical unload/reload prunes/re-registers Post hosts. Independent dedicated-server restart verifies persisted sensor history and Post recovery while axle transient telemetry/impulses do not survive; do not confuse saved averaging history with newly measured source values or reuse old server/host instances.
+8. Regress existing EU/LU transport sensors, Post lifecycle/dirty state, shared mode/panel/save, forwarding and463 real axle chains. Under root's exclusive JVM lane, focused tests, affected native/lifecycle/restart, ./gradlew test and ./gradlew build must pass against identified final candidate; latest-head independent review, official CI and conflict/merge gates remain. No asset/generation output change is expected or registered.
+Source detail: pinned MultiTileEntitySensorTE.java124–160 defines Post sampling/averaging/eight modes/redstone. MultiTileEntityGearBox.java182–217 with max mMaxThroughPut*16 remains unsupported until B03 supplies a real provider. Manual client visuals remain NOT_OBSERVED under the Owner exemption, not a substitute for automated resource/display checks. MP01 real multiplayer remains separate. This stage claims only axle-source functional integration, not gearbox integration or31019 survival crafting; retain those acquisition/provider gaps explicitly.
+
+
 ## B03 single-block steam-turbine stage window — 2026-10-19
 
 Same B03 owner GPTdot; internal functional stage, no new package row. Coordination branch agent/dot/b03-steam-turbine-scope; implementation branch agent/dot/b03-steam-turbine. Implementation starts only after this registration merges and root hands off the precise window. B01/B02 active validation has priority.
