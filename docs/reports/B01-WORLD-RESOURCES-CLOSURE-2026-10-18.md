@@ -92,3 +92,15 @@ None。现有人工客户端视觉豁免继续适用；未实际观察客户端�
 ## Next task
 
 继续同一 B01 的运行验收和 B02 提供方集成；不启动其他交付包。
+
+### 当前 main ordinary9 原始证据恢复（2026-10-19）
+
+- #462 最终提交 `7afc024210950437a12a2ba3c15cc10b10ee239c` 的官方 CI142（run `39202591788`）成功；下载并解析 artifact `12165560067` 的 1,025 份原始 XML：4,984 tests，0 failure/error/skip。ZIP SHA256 `974d6b8b41c1a4b19f04447493f1161a50b1eacfdd687ce97d6d58db1dc06a4e` 与 GitHub digest 一致。同提交 code/security 审核完成且无未解决问题；#462 已合入 `d1186113e15c15fa20da722b2c19f03cb1f0339d`，生产 guard、六 fixture 与报告逐 blob 等于受审候选。
+- 本次 ordinary 验收使用后续已合 selector 的干净 main `76cde87338d3d37027844e8b35b8b88fdf05aa87`，tree `b05ef5980f53c2aa6f6931c45e0093953217e57e`，pinned legacy `3703e40308c8c030763fd6297dea8b210d2a77b1`。没有新增或修改产品/测试。配置为现有 `ordinary` profile、seed `602214076000`、正常 noise 地形与 `doFireTick=true`；原测试 timeout 和所有断言不变。
+- r9 与 cached retry 均在测试前被 2 GiB 可用内存守卫停止，零测试；r10 实际启动第一项自然主世界基岩钻，观察未完成即资源停止，准确记录为 1 started/incomplete、0 completed、8 NOTRUN。其未及时刷新摘要导致的早期“零 started”误报已另存 correction receipt。r11 因外部驱动把已正确为 stone 的 anchor 幂等 no-op 当作失败，零测试。各轮均保存/正常退出，原始日志未覆盖，不作为产品断言失败。
+- r10 同会话 RSS 采样确认辅助 Gradle daemon/launcher 开销。随后直接执行官方 `runAcceptanceServer` 已生成并实际使用的 server 子进程 argv：同 JDK21、DevLaunch、98 项 classpath、VM/program args、modFolders 和原 runtime/server 工作目录；启动前逐哈希核对 71,891 个编译/资源/参数输入。只移除 Gradle 父进程，server `Xmx2560m` 与 2 GiB RAM/disk 守卫保持。r12 只在外部驱动增加 anchor 实际 block predicate 的幂等确认与 started 状态即时存盘；原 y120、测试 metadata/marker 坐标不变。保存区块只读解码确认被中断钻机能量/润滑剂/输出均空、天然地板未替换，可按原测试重入。
+- r12 A 进程 **8/8 PASS**：主世界/下界自然基岩钻生命周期、天然树叶/木棍、两项既有 fire/storage 检查、G04 自然矿石卸载后生存开采、G02 天然地表材料标记卸载后拾取/破坏、树产品真实重启准备。保存/停止 exit0 后，B 新进程同世界 **1/1 PASS**：实际树产品重启验证。日志实际值 `bagResin=1`、`mapleCup=250`、`blueberry=2`、`repeatNoDuplicate=true`。
+- 合计 **9/9 PASS**。A/B server PID 分别 112/2397；A 保存后与 B 启动前 `level.dat` SHA256 同为 `696b5f018de7e2ff5b80e0e79bbd15f572e8e39ea9939a5a287d19399459edf4`。所有 case 都有精确前后结构 metadata、原生 lime 标记与唯一初始化观察回执。A/B 最低可用内存分别 2,615,648,256 / 2,479,804,416 bytes；均正常保存并退出0，末采样无本会话 Java，外层 wrapper exit0。最终源码树保持干净。
+- 原始证据位于 `/workspace/shared/b01-validation-20261019/ordinary-prepare-r12`、`ordinary-verify-r12` 和保留世界 `ordinary-runtime-r9`；逐文件摘要与进程/同世界绑定见 `ordinary-r12-receipt.json`。外部 driver `run-b01-ordinary-r12-prepared.py` SHA256 `dd398cc2c4cd2d9d7872a5f861721007d2c9a9af311e0f2e4496b744bec3783a`。旧 r9–r11 与 correction receipt 同时保留。
+- 证据适用性只读核对：恢复的 `885571c` 对当前候选，core/NeoForge worldgen、自然基岩 fixture、BedrockDrillRuntime 与 QA 共 231 文件字节相同；旧三维审计结果按原 source/config/顺序保持历史归属。当前可用备份仅含历史 summary，引用的旧 ordinary/audit raw 未恢复；本次重新建立的是 ordinary9 raw，不冒称重跑完整三维 exact audit。最终包验收待高级供材闭合后再评估适用缺口，不因 main SHA 变化机械重跑整世界。
+- B02 高级部件实际制造供材仍开放；本节不声明完整生存制造链或 B01 `COMPLETE_ON_MAIN`，不解锁 B11。手动客户端视觉既有豁免和独立 MP01 边界不变。
