@@ -22,7 +22,7 @@ import org.gt6modern.core.Gt6ModernCore;
  * for the basic-machines family (legacy {@code MultiTileEntityBasicMachine} resolves
  * {@code colored/<face>} and {@code overlay/<face>}). The imported animated
  * {@code overlay_active/front.png.mcmeta} sheet is not wired: these blockstates carry no
- * machine-state channel yet, so idle and running share the static overlay (D178).</p>
+ * machine-state channel yet, so idle and running share the static overlay (D183).</p>
  *
  * <p>The two Bumbliary tool blocks are a different legacy art family
  * ({@code machines/tools/bumbliary}, MTEs 32741/32007) that this batch does not import, so
