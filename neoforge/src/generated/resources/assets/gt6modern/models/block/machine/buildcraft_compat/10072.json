@@ -13,7 +13,6 @@
           "tintindex": 0
         },
         "north": {
-          "cullface": "north",
           "texture": "#front",
           "tintindex": 0
         },
@@ -36,7 +35,7 @@
       "from": [
         0,
         0,
-        0
+        8
       ],
       "to": [
         16,
@@ -47,22 +46,61 @@
     {
       "faces": {
         "down": {
-          "texture": "#laser_side"
+          "cullface": "down",
+          "texture": "#overlay_side"
         },
         "east": {
-          "texture": "#laser_side"
+          "cullface": "east",
+          "texture": "#overlay_side"
         },
         "north": {
-          "texture": "#laser_front"
+          "texture": "#overlay_front"
         },
         "south": {
-          "texture": "#laser_front"
+          "cullface": "south",
+          "texture": "#overlay_back"
         },
         "up": {
-          "texture": "#laser_side"
+          "cullface": "up",
+          "texture": "#overlay_side"
         },
         "west": {
-          "texture": "#laser_side"
+          "cullface": "west",
+          "texture": "#overlay_side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        8
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#laser_side",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#laser_side",
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#laser_front",
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#laser_side",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#laser_side",
+          "tintindex": 1
         }
       },
       "from": [
@@ -79,28 +117,55 @@
     {
       "faces": {
         "down": {
-          "texture": "#laser1"
+          "texture": "#overlay_laser_side"
         },
         "east": {
-          "texture": "#laser1"
+          "texture": "#overlay_laser_side"
         },
         "north": {
-          "texture": "#laser1"
-        },
-        "south": {
-          "texture": "#laser1"
+          "texture": "#overlay_laser_front"
         },
         "up": {
-          "texture": "#laser1"
+          "texture": "#overlay_laser_side"
         },
         "west": {
-          "texture": "#laser1"
+          "texture": "#overlay_laser_side"
+        }
+      },
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        12,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#laser3",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#laser3",
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#laser3",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#laser3",
+          "tintindex": 1
         }
       },
       "from": [
         5,
         5,
-        5
+        -15.84
       ],
       "to": [
         11,
@@ -111,28 +176,26 @@
     {
       "faces": {
         "down": {
-          "texture": "#laser2"
+          "texture": "#laser2",
+          "tintindex": 1
         },
         "east": {
-          "texture": "#laser2"
-        },
-        "north": {
-          "texture": "#laser2"
-        },
-        "south": {
-          "texture": "#laser2"
+          "texture": "#laser2",
+          "tintindex": 1
         },
         "up": {
-          "texture": "#laser2"
+          "texture": "#laser2",
+          "tintindex": 1
         },
         "west": {
-          "texture": "#laser2"
+          "texture": "#laser2",
+          "tintindex": 1
         }
       },
       "from": [
         6,
         6,
-        6
+        -15.84
       ],
       "to": [
         10,
@@ -143,28 +206,26 @@
     {
       "faces": {
         "down": {
-          "texture": "#laser3"
+          "texture": "#laser1",
+          "tintindex": 1
         },
         "east": {
-          "texture": "#laser3"
-        },
-        "north": {
-          "texture": "#laser3"
-        },
-        "south": {
-          "texture": "#laser3"
+          "texture": "#laser1",
+          "tintindex": 1
         },
         "up": {
-          "texture": "#laser3"
+          "texture": "#laser1",
+          "tintindex": 1
         },
         "west": {
-          "texture": "#laser3"
+          "texture": "#laser1",
+          "tintindex": 1
         }
       },
       "from": [
         7,
         7,
-        7
+        -15.84
       ],
       "to": [
         9,
