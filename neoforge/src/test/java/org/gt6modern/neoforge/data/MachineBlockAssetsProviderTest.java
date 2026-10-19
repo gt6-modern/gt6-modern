@@ -464,4 +464,50 @@ class MachineBlockAssetsProviderTest {
                 .getAsJsonObject("north").has("tintindex"), "overlay must not be tinted: " + id);
         }
     }
+
+    /**
+     * The five BuildCraft laser rows 10071-10075 declare thirteen CustomIcons and a five-pass
+     * layout (body, central core, three beams), so they use their own generator rather than any
+     * of the S4/S7 cube shapes.
+     */
+    @Test
+    void buildcraftLaserRowsResolveToTheFivePassBeamShape() throws IOException {
+        for (int tail = 10071; tail <= 10075; tail++) {
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                "gt6modern", "machine/buildcraft_compat/" + tail);
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(
+                MachineCatalog.loadDefault().entries().stream()
+                    .filter(e -> e.id().path().endsWith("/" + tail)).findFirst().orElseThrow(),
+                id);
+            assertTrue(model != null, "no S9 model for " + tail);
+            assertTrue(model.facing(), "buildcraft lasers are facing machines: " + tail);
+
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), "id " + tail + " must not fall through to the placeholder");
+            assertEquals("gt6modern:block/machine/lasers/laser_buildcraft/colored/front",
+                textures.get("front").getAsString(), "front of " + tail);
+            assertEquals("gt6modern:block/machine/lasers/laser_buildcraft/laser1",
+                textures.get("laser1").getAsString(), "laser1 of " + tail);
+
+            // Five render passes: body, core, and the three beams.
+            assertEquals(5, json.getAsJsonArray("elements").size(), "passes of " + tail);
+            // The beams are one pixel narrower each, so their boxes must differ.
+            JsonArray elements = json.getAsJsonArray("elements");
+            String last = elements.get(4).getAsJsonObject().getAsJsonArray("to").toString();
+            String third = elements.get(2).getAsJsonObject().getAsJsonArray("to").toString();
+            assertTrue(!last.equals(third), "beam boxes must differ in size: " + tail);
+
+            // Every referenced texture must be packaged, including the animated sprites.
+            for (String tex : new String[] {"colored/front", "colored/back", "colored/side",
+                "colored/laser_front", "colored/laser_side", "overlay/front", "overlay/back",
+                "overlay/side", "overlay/laser_front", "overlay/laser_side",
+                "laser1", "laser2", "laser3"}) {
+                String path = "/assets/gt6modern/textures/block/machine/lasers/laser_buildcraft/"
+                    + tex + ".png";
+                try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                    assertTrue(stream != null, "missing imported texture: " + path);
+                }
+            }
+    }
 }

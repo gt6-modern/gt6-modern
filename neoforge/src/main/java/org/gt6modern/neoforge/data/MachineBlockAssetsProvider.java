@@ -1142,7 +1142,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             || entry.family() == MachineFamily.MULTIBLOCK_PART || entry.family() == MachineFamily.NUCLEAR_REACTOR
             || entry.family() == MachineFamily.GEAR_BOX || entry.family() == MachineFamily.PLACEABLE
             // Turbine/dynamo/heat-exchanger mains resolve through S9_MULTIBLOCK_MAINS too.
-            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY;
+            || entry.family() == MachineFamily.MULTIBLOCK_ENERGY
+            // BuildCraft laser rows 10071-10075 (five-pass beam geometry, see s9LaserBuildcraftJson).
+            || entry.family() == MachineFamily.BUILDCRAFT_COMPAT;
         if (!s9Family) return null;
         if (org.gt6modern.neoforge.machine.CatalogMechanicalSafeRuntime.handles(entry)) {
             return new S9Model(s9FacingJson("safes/mechanical", false, true), true);
@@ -1158,6 +1160,11 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         if (entry.family() == MachineFamily.GEAR_BOX) return new S9Model(s9PlainCubeJson("gearbox/gearbox"), false);
         Integer tail = machineTail(id);
         if (tail == null) return null;
+        // BuildCraft laser rows: five passes (body, core, three beams) on the facing axis.
+        if (entry.family() == MachineFamily.BUILDCRAFT_COMPAT
+            && tail >= 10071 && tail <= 10075) {
+            return new S9Model(s9LaserBuildcraftJson(), true);
+        }
         // H03 S9 batch 5: placeable rows (CustomIcon authority per class, see map javadoc).
         S7Texture overlay = S9_PLACEABLE_CUBEOVERLAY.get(tail);
         if (overlay != null) return new S9Model(s7CubeOverlayJson(overlay), false);
@@ -1553,6 +1560,94 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         return root;
     }
 
+    /**
+     * Legacy BuildCraft laser look (MultiTileEntityLaserBuildcraft, 10071-10075). Five render
+     * passes, all axis aligned to the block facing:
+     * pass 0 the main body (a slab on the facing side), pass 1 the small central core, and
+     * passes 2-4 the three emissive beams that run from the core out past the block on the
+     * facing axis, using the animated laser1/laser2/laser3 sprites (frametime 2).
+     * The beams are only drawn while the machine runs; the static model keeps them so the
+     * block model stays a single file, and the running state is a separate visual concern.
+     */
+    private static JsonObject s9LaserBuildcraftJson() {
+        String base = "gt6modern:block/machine/lasers/laser_buildcraft/";
+        JsonObject root = new JsonObject();
+        root.addProperty("render_type", "minecraft:cutout_mipped");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("particle", base + "colored/side");
+        textures.addProperty("front", base + "colored/front");
+        textures.addProperty("back", base + "colored/back");
+        textures.addProperty("side", base + "colored/side");
+        textures.addProperty("overlay_front", base + "overlay/front");
+        textures.addProperty("overlay_back", base + "overlay/back");
+        textures.addProperty("overlay_side", base + "overlay/side");
+        textures.addProperty("laser_front", base + "colored/laser_front");
+        textures.addProperty("laser_side", base + "colored/laser_side");
+        textures.addProperty("overlay_laser_front", base + "overlay/laser_front");
+        textures.addProperty("overlay_laser_side", base + "overlay/laser_side");
+        textures.addProperty("laser1", base + "laser1");
+        textures.addProperty("laser2", base + "laser2");
+        textures.addProperty("laser3", base + "laser3");
+        root.add("textures", textures);
+
+        JsonArray elements = new JsonArray();
+        // pass 0: body slab on the facing side (legacy box: 0..8 on the facing axis).
+        JsonObject body = new JsonObject();
+        body.add("from", vec(0, 0, 0));
+        body.add("to", vec(16, 16, 16));
+        JsonObject bodyFaces = new JsonObject();
+        for (String side : List.of("north", "south", "west", "east", "up", "down")) {
+            String name = side.equals("north") ? "front" : side.equals("south") ? "back" : "side";
+            bodyFaces.add(side, face("#" + name, "#overlay_" + name, side));
+        }
+        body.add("faces", bodyFaces);
+        elements.add(body);
+
+        // pass 1: the small central core (legacy box 4..12 on every axis).
+        elements.add(box(4, 4, 4, 12, 12, 12, "#laser_front", "#laser_side"));
+
+        // passes 2-4: the three beams, each one pixel wider than the last, running from the
+        // core out past the block face (legacy: -0.99 on the negative side, +1.99 on the
+        // positive one, i.e. the beam leaves the block on the facing axis).
+        int[][] beams = {{5, 11}, {6, 10}, {7, 9}};
+        for (int i = 0; i < beams.length; i++) {
+            String sprite = "#laser" + (i + 1);
+            elements.add(box(beams[i][0], beams[i][0], beams[i][0],
+                beams[i][1], beams[i][1], beams[i][1], sprite, sprite));
+        }
+        root.add("elements", elements);
+        return root;
+    }
+
+    /** A full box element with one texture on every face. */
+    private static JsonObject box(int x0, int y0, int z0, int x1, int y1, int z1,
+                                  String front, String side) {
+        JsonObject element = new JsonObject();
+        element.add("from", vec(x0, y0, z0));
+        element.add("to", vec(x1, y1, z1));
+        JsonObject faces = new JsonObject();
+        for (String dir : List.of("north", "south", "west", "east", "up", "down")) {
+            boolean along = dir.equals("north") || dir.equals("south");
+            faces.add(dir, face(along ? front : side, null, null));
+        }
+        element.add("faces", faces);
+        return element;
+    }
+
+    /** A face entry; the overlay texture is emitted as a second entry when present. */
+    private static JsonObject face(String texture, String overlay, String cull) {
+        JsonObject face = new JsonObject();
+        face.addProperty("texture", texture);
+        if (cull != null) face.addProperty("cullface", cull);
+        if (overlay != null) face.addProperty("tintindex", 0);
+        return face;
+    }
+
+    private static JsonArray vec(int x, int y, int z) {
+        JsonArray array = new JsonArray();
+        array.add(x); array.add(y); array.add(z);
+        return array;
+    }
     /** Legacy iconset cube look (MultiTileEntityAneutronicFusion getTexture2 SIDES_VERTICAL). */
     private static JsonObject s9CubeBottomTopJson(String dir) {
         String base = "gt6modern:block/machine/" + dir + "/";
