@@ -66,7 +66,9 @@ public final class B04PumpCoverWorldGameTests {
         helper.startSequence().thenIdle(3).thenExecute(()->{
             require(host.itemHandler(Direction.UP).insertItem(0,rice,false).isEmpty(),"real mixer rice admission");
             require(from.fill(new FluidStack(Fluids.WATER,250),IFluidHandler.FluidAction.EXECUTE)==250,"real source water");
-            probe[0]=new Probe(helper,100,tick->host.nativeEnergyHandler(Direction.NORTH).receive(
+            var energy=f.level.getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,host.getBlockPos(),Direction.DOWN);
+            require(energy!=null,"source Mixer DOWN energy capability missing");
+            probe[0]=new Probe(helper,100,tick->energy.receive(
                 new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1),false),tick->{});
         }).thenWaitUntil(()->probe[0].await()).thenExecute(()->{
             require(amount(from)==0 && amount(host.basicProcessing().fluids().inputView())==0,"Pump-fed water consumed by actual processing");
@@ -141,7 +143,7 @@ public final class B04PumpCoverWorldGameTests {
                     require(mixer.itemHandler(Direction.UP).insertItem(0,rice,false).isEmpty(),"real rice admitted while mixer is off");
                     seeded[0]=true;
                 }
-                var energy=mixer.nativeEnergyHandler(Direction.NORTH);
+                var energy=f.level.getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,mixer.getBlockPos(),Direction.DOWN);
                 require(energy!=null,"1005 keeps the real energy connection available");
                 var received=energy.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY,32,1),false);
                 require(received.acceptedPackets()==0 && received.storedUnits()==0 && !received.overcharged(),"1005 rejects native EU without storing or burning it");
@@ -428,8 +430,9 @@ public final class B04PumpCoverWorldGameTests {
         helper.startSequence().thenIdle(3).thenExecute(() -> {
             require(mixer.itemHandler(Direction.UP).insertItem(0, item("gt6modern:standalone_multi_item_food_12007"), false).isEmpty(), "native rice input");
             require(fluid(f.level, pos, Direction.WEST).fill(new FluidStack(Fluids.WATER, 250), IFluidHandler.FluidAction.EXECUTE) == 250, "native mixer water");
-            probe[0] = new Probe(helper, 100, tick -> mixer.nativeEnergyHandler(Direction.NORTH)
-                .receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false), tick -> require(amount(target) == 0, "adjacent policy denies actual recipe output"));
+            var energy = f.level.getCapability(org.gt6modern.neoforge.energy.Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY, mixer.getBlockPos(), Direction.DOWN);
+            require(energy != null, "source Mixer DOWN energy capability missing");
+            probe[0] = new Probe(helper, 100, tick -> energy.receive(new EnergyPacket(StarterEnergyTypes.ELECTRICITY, 32, 1), false), tick -> require(amount(target) == 0, "adjacent policy denies actual recipe output"));
         }).thenWaitUntil(() -> probe[0].await()).thenExecute(() -> {
             var output = mixer.basicProcessing().fluids().outputView().getFluidInTank(0);
             require(output.getAmount() == 250 && BuiltInRegistries.FLUID.getKey(output.getFluid()).equals(ResourceLocation.parse("gt6modern:ricewater")), "real processing output retained while neighbor rejects");

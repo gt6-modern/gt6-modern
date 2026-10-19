@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.gametest;
 
+import org.gt6modern.neoforge.machine.ToolCraftingTableMenu;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -74,7 +76,7 @@ public final class B02ToolManufacturingLifecycleGameTests {
             .matches(B02ToolManufacturingGameTests.input(grid), helper.getLevel()), "broken tool accepted for head manufacture");
         for (int i = 0; i < 9; i++) fixture.table().inventory().setStackInSlot(21 + i, grid.get(i));
         fixture.menu().broadcastChanges();
-        fixture.menu().clicked(33, 0, net.minecraft.world.inventory.ClickType.PICKUP, player);
+        fixture.menu().clickMenuButton(player, fixture.menu().resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
         check(fixture.menu().getCarried().isEmpty(), "broken tool produced native crafting output");
         check(fixture.table().inventory().getStackInSlot(21).getCount() == 1, "failed broken-tool craft consumed ingots");
         helper.succeed();

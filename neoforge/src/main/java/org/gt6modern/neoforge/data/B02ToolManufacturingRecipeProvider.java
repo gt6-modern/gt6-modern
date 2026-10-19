@@ -40,8 +40,16 @@ public final class B02ToolManufacturingRecipeProvider implements DataProvider {
         headResult.add("components", material);
         head.add("result", headResult);
 
+        // D177: the GT crafting table now explicitly selects between this source output
+        // and D148's unchanged Prospector for the same head and ordinary wooden stick.
+        var iron = recipe(333, "gt6modern:source_shapeless");
+        var ingredients = new JsonArray();
+        ingredients.add(material("iron", "tool_head_hammer"));
+        ingredients.add(item("minecraft:stick"));
+        iron.add("ingredients", ingredients);
+        iron.add("result", hammer("iron"));
         return CompletableFuture.allOf(save(cache, "stone_hardhammer", stone),
-            save(cache, "iron_hammer_head", head));
+            save(cache, "iron_hammer_head", head), save(cache, "iron_hardhammer", iron));
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String name, JsonObject recipe) {

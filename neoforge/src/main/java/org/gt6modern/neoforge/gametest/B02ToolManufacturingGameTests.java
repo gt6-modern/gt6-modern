@@ -100,11 +100,7 @@ public final class B02ToolManufacturingGameTests {
         grid = emptyGrid();
         grid.set(0, head);
         grid.set(8, new ItemStack(Items.STICK));
-        var selected = helper.getLevel().getRecipeManager().getRecipeFor(
-            net.minecraft.world.item.crafting.RecipeType.CRAFTING, input(grid), helper.getLevel()).orElseThrow();
-        require(selected.id().equals(ResourceLocation.parse("gt6modern:b01/prospector")),
-            "ordinary RecipeManager must select the preserved Prospector recipe");
-        ItemStack prospector = craft(fixture, grid);
+        ItemStack prospector = craft(fixture, grid, "gt6modern:prospector");
         require(prospector.is(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
             ResourceLocation.parse("gt6modern:prospector"))), "real head did not craft Prospector");
         require(prospector.getDamageValue() == 0 && prospector.getMaxDamage() == 256,
@@ -135,17 +131,27 @@ public final class B02ToolManufacturingGameTests {
             (ToolCraftingTableMenu) player.containerMenu);
     }
     static ItemStack craft(Fixture fixture, List<ItemStack> grid) {
+        return craft(fixture, grid, null);
+    }
+    private static ItemStack craft(Fixture fixture, List<ItemStack> grid, String selectedItem) {
         for (int i = 0; i < 9; i++) fixture.table.inventory().setStackInSlot(21 + i, grid.get(i));
         fixture.menu.broadcastChanges();
+        if (selectedItem != null) {
+            var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(selectedItem));
+            for (int i = 0; i < fixture.menu.matchingResultCount() && !fixture.menu.getSlot(33).getItem().is(item); i++)
+                require(fixture.menu.clickMenuButton(fixture.player,
+                    fixture.menu.resultRequest(ToolCraftingTableMenu.NEXT_RESULT)), "explicit result selection rejected");
+            require(fixture.menu.getSlot(33).getItem().is(item), "preserved Prospector is not selectable");
+        }
         fixture.menu.clicked(33, 0, ClickType.QUICK_MOVE, fixture.player);
         require(fixture.menu.getCarried().isEmpty(), "unsupported shift-click must not take output");
         for (int i = 0; i < 9; i++) require(ItemStack.matches(grid.get(i), fixture.table.inventory().getStackInSlot(21 + i)),
             "unsupported shift-click changed crafting inputs");
-        fixture.menu.clicked(33, 0, ClickType.PICKUP, fixture.player);
+        fixture.menu.clickMenuButton(fixture.player, fixture.menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
         ItemStack result = fixture.menu.getCarried().copy();
         require(!result.isEmpty() && result.getCount() == 1, "native crafting transaction did not yield exactly one output");
         fixture.menu.setCarried(ItemStack.EMPTY);
-        fixture.menu.clicked(33, 0, ClickType.PICKUP, fixture.player);
+        fixture.menu.clickMenuButton(fixture.player, fixture.menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
         require(fixture.menu.getCarried().isEmpty(), "repeated result click duplicated an output");
         return result;
     }

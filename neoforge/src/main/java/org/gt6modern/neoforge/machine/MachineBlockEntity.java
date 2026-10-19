@@ -1310,7 +1310,13 @@ public final class MachineBlockEntity extends BlockEntity implements SideAttachm
         }
         // ISSUE-178 S1c: the cover connection policy already gated this method at its entry
         // (P12-E02 S2 moved it before every family-specific early return).
-        if (basicProcessing != null) return nativeHandler;
+        if (basicProcessing != null) {
+            if (entry.family() == MachineFamily.BASIC_PROCESSING && side != null
+                && !org.gt6modern.core.machine.MachineEnergySides.sideAllowed(
+                    org.gt6modern.core.machine.MachineEnergySides.parseLegacyMask(entry.energyAcceptedSides()),
+                    facing().ordinal(), side.ordinal())) return null;
+            return nativeHandler;
+        }
         if (!isEnergyFamily(entry.family())) return null;
         // GT energy handlers are receive-only. Solar generation actively queries its
         // neighbour during the server tick and must never masquerade as a receiver.

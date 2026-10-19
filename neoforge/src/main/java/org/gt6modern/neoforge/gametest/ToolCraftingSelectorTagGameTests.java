@@ -86,7 +86,7 @@ public final class ToolCraftingSelectorTagGameTests {
         int output = java.util.stream.IntStream.range(0, menu.slots.size())
             .filter(index -> menu.slots.get(index).x == 135 && menu.slots.get(index).y == 64)
             .findFirst().orElseThrow(() -> new GameTestAssertException("crafting output slot is not present"));
-        menu.clicked(output, 0, net.minecraft.world.inventory.ClickType.PICKUP, fixture.player);
+        menu.clickMenuButton(fixture.player, menu.resultRequest(ToolCraftingTableMenu.TAKE_RESULT));
         require(menu.getCarried().is(Items.OAK_SLAB) && menu.getCarried().getCount() == 6,
             "mixed source grid did not craft through the selector's horizontal-three layout");
         for (int slot = 21; slot <= 29; slot++) require(fixture.table.inventory().getStackInSlot(slot).isEmpty(),
