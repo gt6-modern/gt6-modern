@@ -86,11 +86,21 @@ function walk(dir, prefix) {
 walk(bsDir, '');
 
 const sorted = name => families.get(name).slice().sort();
+const out = path.join(repo, 'docs/reports/screenshots');
+const screenshotFile = name => 't127h-family-' + name + '.png';
+// Capture status is DERIVED, never hand-written: a family is `captured` exactly
+// when the lane published its PNG into the tracked screenshot directory. The
+// manifest stays byte-exact generator output, so the freshness gate still holds
+// while a real capture run can be recorded without anyone editing this file.
+const captureStatus = name => fs.existsSync(path.join(out, screenshotFile(name)))
+  ? { screenshot: screenshotFile(name), status: 'captured' }
+  : { screenshot: null, status: 'pending-real-client' };
+
 const manifest = {
   schemaVersion: 1,
   generatedBy: 'qa/derive-visual-families.js',
   source: 'neoforge/src/generated/resources/assets/gt6modern/blockstates (recursive: includes machine/ and transport/ subtrees)',
-  policy: 'one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png (the tracked manifest itself is NEVER mutated by a capture run - freshness is byte-exact against this generator, so a run flipping entries here would fail node qa/derive-visual-families.js --check). Entries conceptually stay pending until the PNG for their family exists in that directory; capture progress is recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). This Windows host cannot run the Xvfb lane (Docker unusable per t4 findings); a Linux host run publishes the PNGs directly.',
+  policy: 'one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png. This manifest is NEVER hand-edited and NEVER mutated by a capture run - freshness is byte-exact against this generator; status and screenshot are derived from whether that PNG exists, so a capture run changes them only by publishing the PNG and regenerating (node qa/derive-visual-families.js). Capture progress is also recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). The lane is verified runnable inside the Linux gt6-builder container with Xvfb + Mesa llvmpipe software GL (see .tmp/reports/I-visual-qa-feasibility.md); it needs a dedicated server on 127.0.0.1:25576 with RCON 25596 in addition to the client.',
   captureCommand: 'bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family',
   skipped: skipped,
   families: [...families.keys()].sort((a, b) => a.localeCompare(b)).map(name => ({
@@ -98,11 +108,9 @@ const manifest = {
     representative: sorted(name)[0],
     blockstate: 'assets/gt6modern/blockstates/' + sorted(name)[0] + '.json',
     members: families.get(name).length,
-    screenshot: null,
-    status: 'pending-real-client',
+    ...captureStatus(name),
   })),
 };
-const out = path.join(repo, 'docs/reports/screenshots');
 fs.mkdirSync(out, { recursive: true });
 const manifestPath = path.join(out, 'visual-families-manifest.json');
 const serialized = JSON.stringify(manifest, null, 2) + '\n';
