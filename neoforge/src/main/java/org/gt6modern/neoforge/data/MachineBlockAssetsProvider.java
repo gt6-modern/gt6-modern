@@ -1369,7 +1369,17 @@ public final class MachineBlockAssetsProvider implements DataProvider {
         Map.entry(30500, new S7Texture("extenders/bridge_inv", "side", "side", "side", false)),
         Map.entry(30501, new S7Texture("extenders/bridge_tank", "side", "side", "side", false)),
         Map.entry(30502, new S7Texture("extenders/bridge_inv_tank", "side", "side", "side", false)),
-        Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false))
+        Map.entry(30755, new S7Texture("extenders/bridge_universal", "side", "side", "side", false)),
+        // B10 bumble rows: MultiTileEntityBumbliary / MultiTileEntityBumbliaryAdvanced
+        // (machines/tools/bumbliary{,_adv}/colored|overlay/{bottom,top,sides}) and
+        // MultiTileEntityBumbleHive (nature/bumblehive/colored|overlay/{bottom,top,side}).
+        // All three getTexture2 bodies index FACES_TBS[aSide] and never read the facing,
+        // so neither row is a front/back set; the hive's legacy leaf name is singular
+        // "side" while both bumbliaries use "sides", and the per-row side name keeps
+        // that as-is instead of unifying it.
+        Map.entry(32741, new S7Texture("tools/bumbliary", "top", "bottom", "sides", false)),
+        Map.entry(32007, new S7Texture("tools/bumbliary_adv", "top", "bottom", "sides", false)),
+        Map.entry(32755, new S7Texture("nature/bumblehive", "top", "bottom", "side", false))
     );
 
     // Path segments in these tables become ResourceLocation paths (see s9PlaceableJson),

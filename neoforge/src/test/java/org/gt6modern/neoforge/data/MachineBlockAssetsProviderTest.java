@@ -430,6 +430,95 @@ class MachineBlockAssetsProviderTest {
         assertEquals(13, checked, "the thirteen multiblock energy mains");
     }
 
+    /**
+     * B10: the three remaining Bumble placeable rows resolve to the source CustomIcon sets
+     * instead of the cube_all/iron_block placeholder.
+     *
+     * <p>Authority for every expectation is the pinned legacy class body, not the task brief.
+     * All three {@code getTexture2} implementations are the identical
+     * {@code BlockTextureMulti.get(BlockTextureDefault.get(sColoreds[FACES_TBS[aSide]], mRGBa),
+     * BlockTextureDefault.get(sOverlays[FACES_TBS[aSide]]))} expression, i.e. they index the
+     * top/bottom/side triple and never read a facing state, so {@code facing} is false for all
+     * three and the shared cube-overlay shell is the right shape. The leaf names differ on
+     * purpose: both bumbliaries declare {@code .../colored/sides} while the hive declares
+     * {@code nature/bumblehive/colored/side} (singular). Unifying them would break one row.
+     */
+    @Test
+    void bumbleRowsResolveToTheirSourceCustomIconSets() throws IOException {
+        // tail -> {family dir, side leaf, class name}; the side leaf is the row-specific one.
+        var expected = new java.util.LinkedHashMap<Integer, String[]>();
+        expected.put(32741, new String[] {"tools/bumbliary", "sides", "MultiTileEntityBumbliary"});
+        expected.put(32007, new String[] {"tools/bumbliary_adv", "sides", "MultiTileEntityBumbliaryAdvanced"});
+        expected.put(32755, new String[] {"nature/bumblehive", "side", "MultiTileEntityBumbleHive"});
+        assertEquals(3, expected.size(), "three bumble rows");
+
+        for (var row : expected.entrySet()) {
+            int tail = row.getKey();
+            String dir = row.getValue()[0];
+            String sideLeaf = row.getValue()[1];
+            var id = ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/placeable/" + tail);
+            MachineCatalogEntry entry = entryFor(tail);
+            assertEquals(row.getValue()[2], entry.legacyClass(), "legacy class of " + tail);
+
+            MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
+            assertTrue(model != null, "no S9 model for " + tail);
+            // FACES_TBS has no facing channel, so the blockstate must not rotate: a true here
+            // would emit facingBlockstateJsonForBlock for a block that has no FACING property.
+            assertEquals(false, model.facing(), "the bumble rows are not facing machines: " + tail);
+
+            JsonObject json = model.json();
+            JsonObject textures = json.getAsJsonObject("textures");
+            assertTrue(!textures.has("all"), id + " must not fall through to the placeholder");
+            String base = "gt6modern:block/machine/" + dir + "/";
+            assertEquals(base + "colored/top", textures.get("top").getAsString(), "top of " + tail);
+            assertEquals(base + "colored/bottom", textures.get("bottom").getAsString(), "bottom of " + tail);
+            assertEquals(base + "colored/" + sideLeaf, textures.get("side").getAsString(), "side of " + tail);
+            assertEquals(base + "overlay/top", textures.get("overlay_top").getAsString(), "overlay top of " + tail);
+            assertEquals(base + "overlay/bottom", textures.get("overlay_bottom").getAsString(),
+                "overlay bottom of " + tail);
+            assertEquals(base + "overlay/" + sideLeaf, textures.get("overlay_side").getAsString(),
+                "overlay side of " + tail);
+
+            // Two passes: the colored base carries the material tint, the overlay does not.
+            JsonArray elements = json.getAsJsonArray("elements");
+            assertEquals(2, elements.size(), "colored plus overlay: " + tail);
+            for (String face : new String[] {"north", "south", "east", "west", "up", "down"}) {
+                var baseFace = elements.get(0).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject(face);
+                assertTrue(baseFace.get("texture").getAsString().startsWith("#")
+                    && !baseFace.get("texture").getAsString().startsWith("#overlay_"),
+                    "base pass must use the colored layer on " + face + " of " + tail);
+                var overlayFace = elements.get(1).getAsJsonObject().getAsJsonObject("faces")
+                    .getAsJsonObject(face);
+                assertEquals("#overlay_" + (face.equals("up") ? "top" : face.equals("down") ? "bottom" : "side"),
+                    overlayFace.get("texture").getAsString(), "overlay pass on " + face + " of " + tail);
+            }
+
+            // Every referenced texture must actually be packaged, otherwise the model is valid
+            // JSON that bakes to the missing-texture placeholder.
+            for (String layer : new String[] {"colored", "overlay"}) {
+                for (String face : new String[] {"top", "bottom", sideLeaf}) {
+                    String path = "/assets/gt6modern/textures/block/machine/" + dir
+                        + "/" + layer + "/" + face + ".png";
+                    try (java.io.InputStream stream = MachineBlockAssetsProviderTest.class.getResourceAsStream(path)) {
+                        assertTrue(stream != null, "missing imported texture: " + path);
+                    }
+                }
+            }
+        }
+
+        // Neighbouring rows must not be hijacked by the three new entries: the fluid-tap
+        // 32728 keeps its own set, and the coin 32700 keeps its bottom/top shape.
+        assertEquals("gt6modern:block/machine/tools/tap/colored/side", MachineBlockAssetsProvider.s9Model(
+            entryFor(32728), ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/placeable/32728"))
+            .json().getAsJsonObject("textures").get("side").getAsString());
+        assertTrue(MachineBlockAssetsProvider.s9Model(
+            entryFor(32700), ResourceLocation.fromNamespaceAndPath("gt6modern", "machine/placeable/32700"))
+            .json().getAsJsonObject("textures").get("side").getAsString()
+            .startsWith("gt6modern:block/machine/placeablesets/coin/"),
+            "the coin row must keep its own iconset set");
+    }
+
     private static MachineCatalogEntry entryFor(int tail) {
         return MachineCatalog.loadDefault().entries().stream()
             .filter(e -> e.id().path().endsWith("/" + tail)).findFirst().orElseThrow();
