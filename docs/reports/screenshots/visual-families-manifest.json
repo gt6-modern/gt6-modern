@@ -11,64 +11,64 @@
       "representative": "bedrock_indicator_alpine_catchfly",
       "blockstate": "assets/gt6modern/blockstates/bedrock_indicator_alpine_catchfly.json",
       "members": 26,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-cross-plant.png",
+      "status": "captured"
     },
     {
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
       "members": 6432,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-custom-element-cutout.png",
+      "status": "captured"
     },
     {
       "family": "liquid-fallback",
       "representative": "gas_natural_gas",
       "blockstate": "assets/gt6modern/blockstates/gas_natural_gas.json",
       "members": 9,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-liquid-fallback.png",
+      "status": "captured"
     },
     {
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
       "members": 1293,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-machine-oriented.png",
+      "status": "captured"
     },
     {
       "family": "multi-variant",
       "representative": "fluid_spring",
       "blockstate": "assets/gt6modern/blockstates/fluid_spring.json",
       "members": 121,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-multi-variant.png",
+      "status": "captured"
     },
     {
       "family": "multipart-connection",
       "representative": "brass_item_pipe",
       "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
       "members": 2,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-multipart-connection.png",
+      "status": "captured"
     },
     {
       "family": "plain-cube",
       "representative": "bale_crop",
       "blockstate": "assets/gt6modern/blockstates/bale_crop.json",
       "members": 1653,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-plain-cube.png",
+      "status": "captured"
     },
     {
       "family": "rotatable-pillar",
       "representative": "bluemahoe_beam",
       "blockstate": "assets/gt6modern/blockstates/bluemahoe_beam.json",
       "members": 22,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-rotatable-pillar.png",
+      "status": "captured"
     },
     {
       "family": "single-variant",
@@ -83,8 +83,8 @@
       "representative": "bumble_hive",
       "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
       "members": 57,
-      "screenshot": null,
-      "status": "pending-real-client"
+      "screenshot": "t127h-family-top-bottom-side.png",
+      "status": "captured"
     }
   ]
 }
