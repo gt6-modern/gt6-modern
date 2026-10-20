@@ -17,6 +17,12 @@ tmp_out_energy/
 /tasks_check.txt
 /Task
 .gradle-ci-home/
+# Per-copy build caches kept out of the user's global ~/.gradle so a sandboxed
+# session does not need write access there (E:\src\GT6-LOCAL-DEV-GUIDE.md §4).
+# The guide names it ".gradle-cache"; keep both spellings ignored so following
+# the guide never leaves an untracked directory behind.
+.gradle-cache/
+.gradle-user-home/
 .agent-teams/
 .tmp/
 # .superpowers/ 临时会话产物不入库；仅已跟踪的历史报告保留（docs/topics/REPO-HOUSEKEEPING.md）
