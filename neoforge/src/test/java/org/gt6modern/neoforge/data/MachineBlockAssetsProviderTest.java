@@ -462,8 +462,11 @@ class MachineBlockAssetsProviderTest {
 
             MachineBlockAssetsProvider.S9Model model = MachineBlockAssetsProvider.s9Model(entry, id);
             assertTrue(model != null, "no S9 model for " + tail);
-            // FACES_TBS has no facing channel, so the blockstate must not rotate: a true here
-            // would emit facingBlockstateJsonForBlock for a block that has no FACING property.
+            // FACES_TBS has no facing channel, so the emitted blockstate must not rotate.
+            // Note the scope of this assertion: the S9_PLACEABLE_CUBEOVERLAY branch hardcodes
+            // S9Model(..., false), so it asserts the OUTCOME (the row renders unrotated) and
+            // does not prove the S7Texture.facing component is read — in this branch it is
+            // inert, exactly as it is for every other row of that map.
             assertEquals(false, model.facing(), "the bumble rows are not facing machines: " + tail);
 
             JsonObject json = model.json();
