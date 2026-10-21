@@ -152,6 +152,12 @@ public final class Gt6BlockEntities {
             Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
                 .filter(block -> block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock).toList()), null
         ));
+    public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.SteamTurbineBlockEntity>> STEAM_TURBINE =
+        Gt6Registries.BLOCK_ENTITY_TYPES.register("steam_turbine", () -> new BlockEntityType<>(
+            org.gt6modern.neoforge.machine.SteamTurbineBlockEntity::new,
+            Set.copyOf(Gt6Blocks.machineBlocks().values().stream().map(Supplier::get)
+                .filter(block -> block instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock).toList()), null
+        ));
     public static final Supplier<BlockEntityType<org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity>> PASSIVE_BATTERY =
         Gt6Registries.BLOCK_ENTITY_TYPES.register("passive_battery", () -> new BlockEntityType<>(
             org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity::new,
@@ -352,6 +358,9 @@ public final class Gt6BlockEntities {
         }
         if (block instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock) {
             return new org.gt6modern.neoforge.machine.EnergyConverterBlockEntity(pos, state);
+        }
+        if (block instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock) {
+            return new org.gt6modern.neoforge.machine.SteamTurbineBlockEntity(pos, state);
         }
         if (block instanceof org.gt6modern.neoforge.machine.PassiveBatteryBlock) {
             return new org.gt6modern.neoforge.machine.PassiveBatteryBlockEntity(pos, state);

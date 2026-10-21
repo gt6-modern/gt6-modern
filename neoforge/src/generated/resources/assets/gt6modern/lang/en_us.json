@@ -15957,6 +15957,8 @@
   "message.gt6modern.steam_engine.rear_input_only": "Steam can only enter through the rear face.",
   "message.gt6modern.steam_engine.resumed": "Steam engine resumed.",
   "message.gt6modern.steam_engine.stopped": "Steam engine stopped.",
+  "message.gt6modern.steam_turbine.clockwise": "Clockwise",
+  "message.gt6modern.steam_turbine.counterclockwise": "Counterclockwise",
   "message.gt6modern.thermal.temperature": "Temperature: %1$s K",
   "tooltip.gt6modern.advanced_button.recovery": "Unreadable original data preserved; this button is inactive and retains its data when removed.",
   "tooltip.gt6modern.advanced_button.tools": "Screwdriver: duration; cutter: strength; soft hammer: inversion; monkey wrench: mode; chisel: design. Sneak for alternate settings.",
