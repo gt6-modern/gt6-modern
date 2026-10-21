@@ -15957,6 +15957,8 @@
   "message.gt6modern.steam_engine.rear_input_only": "蒸汽只能从蒸汽机背面输入。",
   "message.gt6modern.steam_engine.resumed": "蒸汽机已恢复运行。",
   "message.gt6modern.steam_engine.stopped": "蒸汽机已停止。",
+  "message.gt6modern.steam_turbine.clockwise": "顺时针",
+  "message.gt6modern.steam_turbine.counterclockwise": "逆时针",
   "message.gt6modern.thermal.temperature": "温度：%1$s K",
   "tooltip.gt6modern.advanced_button.recovery": "无法读取的原始数据已保留；此按钮停用，拆下后仍保留数据。",
   "tooltip.gt6modern.advanced_button.tools": "螺丝刀：时长；剪线钳：强度；软锤：反向；活动扳手：模式；凿子：图案。潜行以调整另一设置。",

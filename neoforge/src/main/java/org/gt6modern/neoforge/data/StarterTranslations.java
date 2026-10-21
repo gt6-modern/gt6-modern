@@ -49,6 +49,10 @@ public final class StarterTranslations {
         translations.put("tooltip.gt6modern.ender_garbage_bin.limits", locale.equals(ZH_CN)
             ? "黑名单物品与超出池容量的部分会被销毁" : "Blacklisted items and amounts beyond the pool limits are lost");
         addFilterTranslations(translations, locale);
+        translations.put("message.gt6modern.steam_turbine.clockwise", locale.equals(ZH_CN)
+            ? "顺时针" : "Clockwise");
+        translations.put("message.gt6modern.steam_turbine.counterclockwise", locale.equals(ZH_CN)
+            ? "逆时针" : "Counterclockwise");
         translations.put("message.gt6modern.thermal.temperature", locale.equals(ZH_CN)
             ? "温度：%1$s K" : "Temperature: %1$s K");
         translations.put("gui.gt6modern.sensor.averaging", locale.equals(ZH_CN)

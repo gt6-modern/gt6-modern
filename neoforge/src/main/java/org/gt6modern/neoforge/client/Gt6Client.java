@@ -278,6 +278,10 @@ public final class Gt6Client {
             Gt6BlockEntities.ENERGY_CONVERTER.get(),
             SideAttachmentRenderer::new
         );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.STEAM_TURBINE.get(),
+            SideAttachmentRenderer::new
+        );
         // P12-E02 S2: machines host covers too, so their family shells need the same renderer.
         for (org.gt6modern.core.machine.MachineFamily family
             : org.gt6modern.core.machine.MachineFamily.values()) {

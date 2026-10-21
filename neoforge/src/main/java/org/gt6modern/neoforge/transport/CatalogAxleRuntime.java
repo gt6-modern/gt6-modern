@@ -26,6 +26,7 @@ import org.gt6modern.neoforge.attachment.SideAttachmentHost;
 import org.gt6modern.neoforge.energy.Gt6EnergyCapabilities;
 import org.gt6modern.neoforge.energy.Gt6EnergyHandler;
 import org.gt6modern.neoforge.machine.EnergyConverterBlockEntity;
+import org.gt6modern.neoforge.machine.SteamTurbineBlockEntity;
 import org.gt6modern.neoforge.machine.HandCrankBlock;
 import org.gt6modern.neoforge.machine.HandCrankBlockEntity;
 import org.gt6modern.neoforge.machine.SensorPanelInteractions;
@@ -184,6 +185,8 @@ public final class CatalogAxleRuntime {
             return crank.getBlockState().getValue(HandCrankBlock.FACING) == face.getOpposite();
         if (other instanceof EnergyConverterBlockEntity converter
                 && converter.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION, face.getOpposite())) return true;
+        if (other instanceof SteamTurbineBlockEntity turbine
+                && turbine.emitsEnergyTo(StarterEnergyTypes.KINETIC_ROTATION, face.getOpposite())) return true;
         return chunk.getBlockState(target).isAir() || !chunk.getFluidState(target).isEmpty()
             || endpoint(level, target, face.getOpposite()) != null;
     }

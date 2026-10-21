@@ -992,6 +992,26 @@ Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, pres
 
 31019 dispatch now reads real previous-tick axle RU and rating through the B03 provider;20/21 sensor catalog kinds are supported. Ordinary tick does not sample; real Post commits flow samples, including unchanged dirty history. Real crank and finite battery/motor→axle→pump and redstone consumer acceptance, signed/short/refused/simulated offers, six-face output, forwarding, saved/compact state, physical teardown and independent JVM restart have individually source-bound results in the [stage report](reports/B04-TACHOMETER-AXLE-STAGE-2026-10-19.md). Recorded results:322 focused tests PASS on r1;31 native cases PASS on r4; corrected restart-only r5 A/B both PASS in distinct saved-world server processes, each exit0. Production/unit bytes are unchanged across those snapshots; normal-case logic is unchanged between r4 and r5; prior fixture failures and their corrections remain in the report. Mandatory final-head official test/build and latest-head Codex review remain publication/merge gates, not inferred local results. Gearbox measurement and31019 survival acquisition remain incomplete; no all-B04/main-complete claim. Manual client visuals remain NOT_OBSERVED under Owner exemption; MP01 remains independent.
 
+## B03 steam-turbine stage candidate (2026-10-19)
+
+Fifteen single-block turbine rows have a dedicated runtime and source assembly
+provider. Verified semantics include real rear steam, two-half conversion and
+save/reload, local200 condensate, signed front RU, ordered/discarded water,
+source modes/waste, paid tools and localized direction feedback, current-owner
+revocation, all six idle axle-configuration directions and old outer-ID/cover
+persistence. Focused67 tests pass; official repeated datagen/reviewed-content
+generation is byte-stable. Frozen r12 passes native9/9, including a paid turbine
+BlockItem and natural registered ticker with exactly192mB finite steam. Existing
+finite coal→boiler→turbine→actual axle→physical pump and physical eviction cases
+also pass. The earlier independent same-world A/B/C restart PASS remains bound
+to r9, whose production/lifecycle bytes are unchanged; it is not mislabeled as
+an r12 process run. The [stage report](reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md)
+binds source hashes, retains failed fixtures and lists actual per-method coverage.
+The host-coexistence decision scope/entry and final exact-head review/CI remain
+open, so the stage is not ready for merge. B02 resource-to-parts/tool supply
+remains open. Manual client visuals are NOT_OBSERVED under the Owner waiver;
+MP01 real multiplayer is independent.
+
 ## B04 Tachometer source assembly/reset stage — 2026-10-19
 
 Sensor31019 receives the exact nine-ingredient, non-mirrored source assembly and one-input canonical-default reset. Existing D177 TAKE and source serializers own payment/matching; no handheld tool-wear substitution or state-copy reset. Bounded native acceptance covers paid assembly→actual placement→real crank/axle/Post→lamp and customized-stack reset→default placement, with wrong-material/glass and stale/extra-input rejection. Focused10/10 and final new-native4/4 pass; three unchanged regressions passed in the initial run. Double official datagen adds only two recipes with zero second-run byte changes. Initial two fixture-assertion failures and the resource-guard stop remain recorded; full CI/latest-head review are still pending merge gates. See [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md). Supplied10004/material fixtures leave B02 manufacturing dependencies open. Gearbox/Geiger/MP01 remain outside this stage; B04 stays ACTIVE and manual client observation stays NOT_OBSERVED under the existing waiver.
