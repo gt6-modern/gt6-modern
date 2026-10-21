@@ -206,3 +206,32 @@ The post-integration `:neoforge:test --tests
 org.gt6modern.neoforge.data.B02ToolManufacturingRecipeProviderTest` also passed
 1/1 with0 failures/errors/skips; platform main/test compilation succeeded.
 Thus this repair's narrow validation is9/9, not a replacement for full CI.
+
+## B04 assembly coexistence integration (2026-10-21)
+
+The validated B04 #489 candidate `01a418891823206381d3b389bf40594ba9711f3a`
+was integrated additively using verified common base
+`90bb6d5230bb2dd25fefa02696e403d680ac8b36`. There were no conflicts. All B02
+production/recipe bytes match `c77b7897baade776ce426fa887b7db7738fc51aa`; all
+B04 production/recipe/registration bytes match its reviewed candidate. Both
+ledger sections, every existing provider and #487 scope remain present.
+Independent integration review is CLEAR; merge order is #489 then #474.
+
+The first two combined provider attempts stopped at the unchanged2GiB resource
+floor before a complete result. Their logs remain retained and do not count as
+passes. An external Gradle init script then bounded the actual test/data worker
+at1536MiB and the Gradle daemon at512MiB without changing repository build files,
+assertions or the resource floor. Both provider classes passed4/4, zero
+failures/errors/skips. Two official `:neoforge:runData` runs exited0; all51793
+non-cache generated files match the pre-run integrated inputs byte-for-byte,
+and the second run has zero content delta. Only ignored `.cache` bookkeeping
+changed. This is current combined-provider/datagen evidence, not a new native
+survival or multiplayer run. Earlier native evidence remains attributed above.
+
+Intermediate-head CI162/run39661451093 was submitted on `c77b7897`; the final-head
+run will supersede it once dispatched under the workflow's existing cancel-in-progress policy.
+Its actual terminal result will be retained separately when available; no old or cancelled run is
+counted as final-head full test/build evidence.
+
+The combined tree also re-ran the migration audit and both source-parity classes:
+8/8 PASS, zero failures/errors/skips; combined focused total is12/12.

@@ -231,6 +231,8 @@ public final class Gt6DataGenerators {
         event.getGenerator().addProvider(event.includeServer(),
             new UsbSwitchCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(event.includeServer(),
+            new TachometerCraftingRecipeProvider(event.getGenerator().getPackOutput()));
+        event.getGenerator().addProvider(event.includeServer(),
             new BottleCrateCraftingRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
             event.includeServer(),
