@@ -1409,3 +1409,44 @@ Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, pres
 - **Decision:** Retain the two hosts for this stage. The turbine requires source-paid wrench/reversal/plunger/magnifier interactions, unreadable-owner interaction and player-break vetoes, six-direction `FACING` plus D145 `VISUAL_STATE`, and its dedicated fluid-turbine owner/ticker. The existing converter remains the packet-to-packet host. Unifying them here would change the established converter family outside the registered turbine window. Shared cover persistence, attachment state/interactions and tool payment continue to use `CoveredEnergyBlockEntity`, `SideAttachmentComponent`, `SideAttachmentInteractions` and `ToolItemStateAdapter`; no second cover framework is introduced.
 - **Convergence condition:** When a future change requires synchronously modifying the shared public lifecycle in both hosts, first register a joint exact write window to evaluate a shared host skeleton with regression coverage for both hosts. Re-review this coexistence before introducing a third equivalent host. Until that registered change is ready, check applicable lifecycle corrections against both hosts; do not use this decision to authorize a broad refactor in the current turbine stage.
 - **Boundary and evidence:** This decision does not change turbine arithmetic, paid recipes, persistence identities, D145 artwork, existing converter behavior, supply dependencies, or independent review/test/build gates. The source contracts and current validation attribution are in the [active B03 turbine report](reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md) and [registered turbine CLAIMS window](COORDINATION/CLAIMS.md#b03-single-block-steam-turbine-stage-window--2026-10-19). B02 parts acquisition and MP01 real-network acceptance remain separate.
+
+### D180 — B10 BuildCraft assembly laser: five-pass beam geometry, catalog tint and the batch-state beam gate (2026-10-20)
+
+**Context.** Legacy `MultiTileEntityLaserBuildcraft` (pinned `3703e40308c8c030763fd6297dea8b210d2a77b1`,
+`src/main/java/gregtech/tileentity/energy/converters/MultiTileEntityLaserBuildcraft.java`) renders 10071-10075
+through five render passes. `setBlockBounds2` L111-121 defines the boxes: pass 0 is the body, `PX_P[8:0]` to
+`PX_N[8:0]` on the facing axis and full 0..16 on the two lateral axes (a half-depth slab); pass 1 is the core,
+4..12 on every axis; passes 2-4 are the beams, lateral 5/6/7 to 11/10/9 and the facing axis from -0.99 blocks
+through `PX_N[5/6/7]`, i.e. the beam leaves the block on its facing side. `getTexture2` L123-131 supplies the
+layers: pass 0 is `BlockTextureMulti(sColoreds[tIndex] x mRGBa, sOverlays[tIndex])`, pass 1 is the same pair with
+`MT.Diamond.fRGBaSolid` and no `OPOS[mFacing]` (back) face at all, and passes 2-4 use `sLasers[renderPass-2]` x
+`MT.Diamond.fRGBaSolid` on every face whose side is not along the facing axis, so the beams have no end caps.
+`sColoreds`/`sOverlays` are the two five-entry icon arrays at L134-150.
+
+**Decision.** The modern model emits exactly that geometry in one static JSON model, oriented north and rotated by
+the existing `facing` blockstate: 7 elements (body colored + body overlay, core colored + core overlay, three
+beams); body 0..16 x 0..16 x 8..16 on the facing (Z) axis, i.e. the half opposite the front, because legacy
+case 0 maps PX_P[8:0] to PX_N[8:0] and the slab always sits behind the facing side; core 4..12 on all three axes
+without a back face; beams
+at lateral 5..11 / 6..10 / 7..9 running from -15.84 to that same lateral bound on Z, with no north/south caps. Tint
+is per layer and matches the source multipliers: tintindex 0 on the body colored faces (the row material, resolved
+through `CompleteMaterialAppearance` from the catalog `materialId`); tintindex 1 on the core colored faces and on
+the three beam sprites (`MT.Diamond.fRGBaSolid` = RGB 200/255/255, MT.java:1358); no tintindex on either overlay
+layer. The two color handlers are registered in `Gt6Client` for the five `BUILDCRAFT_COMPAT` ids only. The
+per-block paint override (`NBT_COLOR`, written from the material by `MultiTileEntityClassContainer` L51) is not
+ported: these rows are not player-paintable machines in this batch, and the catalog material is the only color
+authority.
+
+**Intentional difference (batch state).** Legacy `usesRenderPass2` L105-108 draws passes 2-4 only while
+`mActivity.mState != 0`, i.e. the beams appear only while the machine is actively firing at a BuildCraft laser
+target. The five catalog rows have no processing runtime and no `machine_state` channel, so the modern model is
+the running look and the beams are always drawn; the idle look (body + core only) is not reachable. This is a
+bounded difference: closing it needs only a `machine_state` blockstate channel plus an `_idle` model variant that
+omits the three beam elements, with no new art. Recorded here rather than left implicit, and it is not a tint
+concern.
+
+**Consequence.** All thirteen imported CustomIcons are referenced by generated faces, so the "13 overlay textures
+unused" defect cannot recur silently; `MachineBlockAssetsProviderTest` asserts element count, every box
+coordinate, the overlay face references, the tint indices and the absent beam end caps for all five rows.
+
+**Links.** `docs/topics/ASSET_PROVENANCE.md` (lasers/laser_buildcraft), `docs/reports/B-451-fix.md`.
