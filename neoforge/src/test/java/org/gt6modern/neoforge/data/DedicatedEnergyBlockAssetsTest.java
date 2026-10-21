@@ -38,7 +38,7 @@ class DedicatedEnergyBlockAssetsTest {
         List.of("north", "south", "west", "east", "up", "down");
 
     private static final List<String> GENERIC_CLASSES = List.of(
-        "MultiTileEntityMagnetElectric", "MultiTileEntityTurbineSteam");
+        "MultiTileEntityMagnetElectric");
 
     private JsonObject readState(String namespace, String path) throws Exception {
         Path file = output.resolve("assets").resolve(namespace).resolve("blockstates").resolve(path + ".json");
@@ -184,7 +184,7 @@ class DedicatedEnergyBlockAssetsTest {
                 assertModelResolves(path, variants.getAsJsonObject(key).get("model").getAsString());
             }
         }
-        assertEquals(20, genericCount, "generic turbine/electromagnet catalog identity count");
+        assertEquals(5, genericCount, "generic electromagnet catalog identity count");
 
         MachineCatalogEntry basic = null;
         for (MachineCatalogEntry entry : MachineCatalog.loadDefault().entries()) {

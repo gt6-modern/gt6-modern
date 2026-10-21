@@ -903,3 +903,17 @@ converters, rotational pumps and actual BasicProcessing runtimes. Generic
 energy shells and relay forwarding stay outside this finite stage. The optional
 raw axle reading does not itself wire a sensor or advance accounting. Source
 preparation is not verified runtime delivery; see the B03 axle candidate report.
+
+### B03 steam-turbine host boundary
+
+`core.machine.SteamTurbine` owns the source tank threshold, deferred two-pass
+conversion, capacitor/waste rules, signed rotation, mode and modulo200
+condensate counter. NeoForge's dedicated `SteamTurbineBlockEntity` owns real
+sided fluid admission, the current-owner lifetime gate, cover policies,
+front-neighbour RU emission, ordered water discharge, paid tool callbacks and
+versioned save adaptation. Its block exposes six-valued facing and the
+existing D145 idle/active property; existing models/textures are reused.
+Registration selects exactly the fifteen turbine rows, including old generic
+outer-ID factory migration. The axle's only new dispatch is a turbine-specific
+front-producer predicate for configuration; its routing and consumer list are
+unchanged. Supplied part fixtures do not establish B02 survival acquisition.
