@@ -3514,3 +3514,18 @@ shared `s7CubeOverlayJson` generator emits no `tintindex`, and legacy's default
 `mRGBa` is `CS.UNCOLORED` (`0xFFFFFF`), so the colored layer composites over
 white and the art renders exactly as authored. Legacy's optional per-tile paint
 (`TileEntityBase07Paintable.paint`/`mRGBa`) is not ported. Decision record: D184.
+
+The same 18 sprites serve **both** the three catalog shell rows above and the
+three player-facing functional blocks (`gt6modern:bumbliary`,
+`bumbliary_advanced`, `bumble_hive`), because one legacy id currently has two
+registrations on `main` (catalog shell family and functional family). The
+functional side is wired through `BumbliaryAssetsProvider`
+(`bumbliary`, `bumbliary_advanced`) and `BumbleHiveAssetsProvider`
+(`bumble_hive`), both emitting the same colored+overlay shell via
+`BeeCubeModel.coloredOverlayCube`. No second copy of the art is imported: the
+leaf spelling differs per family (`sides` for the two bumbliaries, `side` for
+the hive) and is carried as a parameter, not normalised. The three older
+project-original `textures/block/bumble_hive/{top,bottom,side}.png` are no longer
+referenced by any model; they are left in the tree for a separate housekeeping
+decision. The duplicate registration itself is tracked as a separate issue and is
+not resolved by this import.
