@@ -172,6 +172,9 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
             MachineCatalogEntry entry = converter.entry();
             return entry.id().toString();
         }
+        if (block instanceof SteamTurbineBlock turbine) {
+            return turbine.entry().id().toString();
+        }
         return null;
     }
 

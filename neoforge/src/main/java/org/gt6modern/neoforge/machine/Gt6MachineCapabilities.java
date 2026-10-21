@@ -140,9 +140,13 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.BATTERY_BOX.get(), BatteryBoxBlockEntity::itemHandler);
         // P12-E06 S4: the dedicated packet-to-packet converter BE owns its family
         // conversion. The family-wide registration above keeps serving the converter
-        // identities still on the generic shell (steam turbine, liquid motor, electromagnet).
+        // identities still on the generic shell (liquid motor, electromagnet).
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.ENERGY_CONVERTER.get(), EnergyConverterBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK,
+            Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::fluidHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::nativeEnergyHandler);
         // P12-E06 S5: the dedicated passive battery BE owns the single-block battery
         // rows (BatteryEU/AdvEU/LU, Power Cells). The ZPM stays on the generic shell
         // because the modern family catalog has no QU family yet.

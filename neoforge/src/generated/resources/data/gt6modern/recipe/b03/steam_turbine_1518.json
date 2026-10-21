@@ -1,0 +1,60 @@
+{
+  "type": "gt6modern:source_crafting",
+  "key": {
+    "G": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:bronze"
+        },
+        "items": "gt6modern:form_gear_gt"
+      }
+    },
+    "M": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:bronze"
+        },
+        "items": "gt6modern:form_casing_machine_double"
+      }
+    },
+    "S": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:bronze"
+        },
+        "items": "gt6modern:form_stick_long"
+      }
+    },
+    "T": {
+      "ingredient": {
+        "type": "neoforge:components",
+        "components": {
+          "gt6modern:material_id": "gt6modern:invar"
+        },
+        "items": "gt6modern:form_rotor"
+      }
+    },
+    "w": {
+      "tool": "craftingToolWrench"
+    }
+  },
+  "mirrored": false,
+  "pattern": [
+    "TwT",
+    "GSG",
+    "TMT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "gt6modern:machine/energy_converter/1518"
+  },
+  "source": {
+    "legacyLines": "796",
+    "legacyPath": "src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java",
+    "legacySymbol": "aRegistry.add",
+    "sourceEntryKey": "source/src/main/java/gregtech/loaders/b/Loader_MultiTileEntities.java#L796#aRegistry.add@3703e40308c8c030763fd6297dea8b210d2a77b1"
+  }
+}

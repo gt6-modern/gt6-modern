@@ -169,3 +169,40 @@ all tool/material families or B02 as a package.
 Client visuals remain **NOT_OBSERVED** under the retained Owner waiver. Automated
 runtime/resource/CI requirements are not waived. In-process Survival players and
 permission regressions are not MP01 real-network multiplayer acceptance.
+
+## 2026-10-21 CI audit compatibility repair
+
+PR #474 was marked ready with Owner continuation; both Codex code and security
+reviews completed without findings on `65a2a7eda98e42afcfe89c76db20ace6861c4a92`.
+Hosted CI155/run39649840408 nevertheless **FAILED**: raw artifact12369019117
+contains1026 XML files,4986 tests,1 failure,0 errors and0 skips. Its ZIP SHA256 is
+`8909ce1fe245a152e0d7416a7ef6d548fd469d132471a024803ba73be1f708fe`.
+The only failure was `ToolsCraftBAuditTest`'s historical assertion that none of
+the ten tools had any runtime recipe; B02 now supplies the real Iron file.
+
+The #487 registered repair preserves all ten historical UNREVIEWED ledger keys
+and all nine other tools' no-recipe assertions. It requires exactly one complete
+Iron/Wood file JSON, including component-aware head input, count, full tool state
+and pinned source provenance. It neither marks the dynamic all-material family
+complete nor changes production behavior, recipe resources or paid-tool costs.
+Independent static review found no P1/P2 issues before application.
+
+Current main `7f159b8931983fc8c7ca5f923dbaf9bffaa4ff86` was integrated by a clean
+three-way merge using GitHub-confirmed merge base
+`561b3a3664998a43394950d23cb88cc0050543f1`; B03/B04 work and all coordination
+entries are preserved. Focused migration audit plus both B02 source-parity
+classes passed8/8 with0 failures/errors/skips under the existing2GiB resource
+floor. The first command used nonexistent project path `:tools:migration:test`
+and stopped before tests; corrected `:migration:test` resolves to
+`:migration-tools:test` and passed. Original failure logs and raw XML remain
+retained rather than overwritten by this successful narrow run.
+
+The earlier25 focused and8/8 native evidence remains attributed to its original
+candidate; no native rerun or double datagen rerun is claimed for this test-only
+repair/main integration. Latest-head Codex reviews and full hosted test/build
+remain mandatory before merge; old-head clean reviews cannot satisfy them.
+
+The post-integration `:neoforge:test --tests
+org.gt6modern.neoforge.data.B02ToolManufacturingRecipeProviderTest` also passed
+1/1 with0 failures/errors/skips; platform main/test compilation succeeded.
+Thus this repair's narrow validation is9/9, not a replacement for full CI.

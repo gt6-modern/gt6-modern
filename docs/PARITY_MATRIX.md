@@ -993,3 +993,27 @@ See the [stage evidence report](reports/B03-ROTATIONAL-AXLE-STAGE-2026-10-18.md)
 ### B02 selector dependency integration evidence — 2026-10-19
 
 Complete corrected #462 head `7afc0242` and main `2786350f` are integrated, preserving the full B03 axle stage and both ledger appends. Combined exact selector commit `3f581df4` / tree `f5da0cc2` passes 24 focused tests and 23 targeted native cases, with zero skips and clean server exit0. The two former B01 unit failures are corrected; CI137 remains historical failed evidence. No gameplay/generated change follows these checks. Latest combined-head hosted CI/review and #462-first merge order remain required. Manual visuals remain NOT_OBSERVED under the recorded Owner waiver. See the B02 selection stage report for exact dependency/source binding and preserved prelaunch harness failure.
+
+## B04 Tachometer axle-source integration — 2026-10-19
+
+31019 dispatch now reads real previous-tick axle RU and rating through the B03 provider;20/21 sensor catalog kinds are supported. Ordinary tick does not sample; real Post commits flow samples, including unchanged dirty history. Real crank and finite battery/motor→axle→pump and redstone consumer acceptance, signed/short/refused/simulated offers, six-face output, forwarding, saved/compact state, physical teardown and independent JVM restart have individually source-bound results in the [stage report](reports/B04-TACHOMETER-AXLE-STAGE-2026-10-19.md). Recorded results:322 focused tests PASS on r1;31 native cases PASS on r4; corrected restart-only r5 A/B both PASS in distinct saved-world server processes, each exit0. Production/unit bytes are unchanged across those snapshots; normal-case logic is unchanged between r4 and r5; prior fixture failures and their corrections remain in the report. Mandatory final-head official test/build and latest-head Codex review remain publication/merge gates, not inferred local results. Gearbox measurement and31019 survival acquisition remain incomplete; no all-B04/main-complete claim. Manual client visuals remain NOT_OBSERVED under Owner exemption; MP01 remains independent.
+
+## B03 steam-turbine stage candidate (2026-10-19)
+
+Fifteen single-block turbine rows have a dedicated runtime and source assembly
+provider. Verified semantics include real rear steam, two-half conversion and
+save/reload, local200 condensate, signed front RU, ordered/discarded water,
+source modes/waste, paid tools and localized direction feedback, current-owner
+revocation, all six idle axle-configuration directions and old outer-ID/cover
+persistence. Focused67 tests pass; official repeated datagen/reviewed-content
+generation is byte-stable. Frozen r12 passes native9/9, including a paid turbine
+BlockItem and natural registered ticker with exactly192mB finite steam. Existing
+finite coal→boiler→turbine→actual axle→physical pump and physical eviction cases
+also pass. The earlier independent same-world A/B/C restart PASS remains bound
+to r9, whose production/lifecycle bytes are unchanged; it is not mislabeled as
+an r12 process run. The [stage report](reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md)
+binds source hashes, retains failed fixtures and lists actual per-method coverage.
+The host-coexistence decision scope/entry and final exact-head review/CI remain
+open, so the stage is not ready for merge. B02 resource-to-parts/tool supply
+remains open. Manual client visuals are NOT_OBSERVED under the Owner waiver;
+MP01 real multiplayer is independent.
