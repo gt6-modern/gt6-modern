@@ -1308,3 +1308,7 @@ Pinned3703 `MultiTileEntityTachometer.java:42–56` axle branch maps to the exac
   remains separate from these supplied-input assemblies.
 
 Candidate implementation and verification status: [stage report](reports/B03-STEAM-TURBINE-STAGE-2026-10-19.md).
+
+## B04 Tachometer source assembly/reset stage — 2026-10-19
+
+`Loader_MultiTileEntities.java:1998` (pinned3703e403): **TRANSLATE_MODEL** for source `WGW/YXY/WPW` component-aware assembly, **KEEP_LOGIC** for fresh canonical identity reset via existing fixed-output `SourceShapelessRecipe`. Registration preserves full Brass gears, four RedAlloy fine wires, TinAlloy double plate, colorless glass and consumed handheld10004. No measurement/runtime rewrite. Handheld10004 manufacturing (`MultiItemRandomTools.java:537`) remains B02 **DEFERRED_RECIPE** dependency; supplied assembly fixtures are not survival acquisition closure. Validation status and exact test reachability are in [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md); this does not close B04.

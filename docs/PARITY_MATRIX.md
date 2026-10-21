@@ -1011,3 +1011,7 @@ The host-coexistence decision scope/entry and final exact-head review/CI remain
 open, so the stage is not ready for merge. B02 resource-to-parts/tool supply
 remains open. Manual client visuals are NOT_OBSERVED under the Owner waiver;
 MP01 real multiplayer is independent.
+
+## B04 Tachometer source assembly/reset stage — 2026-10-19
+
+Sensor31019 receives the exact nine-ingredient, non-mirrored source assembly and one-input canonical-default reset. Existing D177 TAKE and source serializers own payment/matching; no handheld tool-wear substitution or state-copy reset. Bounded native acceptance covers paid assembly→actual placement→real crank/axle/Post→lamp and customized-stack reset→default placement, with wrong-material/glass and stale/extra-input rejection. Focused10/10 and final new-native4/4 pass; three unchanged regressions passed in the initial run. Double official datagen adds only two recipes with zero second-run byte changes. Initial two fixture-assertion failures and the resource-guard stop remain recorded; full CI/latest-head review are still pending merge gates. See [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md). Supplied10004/material fixtures leave B02 manufacturing dependencies open. Gearbox/Geiger/MP01 remain outside this stage; B04 stays ACTIVE and manual client observation stays NOT_OBSERVED under the existing waiver.
