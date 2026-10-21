@@ -1318,3 +1318,8 @@ Candidate implementation and verification status: [stage report](reports/B03-STE
 ## B04 Tachometer source assembly/reset stage — 2026-10-19
 
 `Loader_MultiTileEntities.java:1998` (pinned3703e403): **TRANSLATE_MODEL** for source `WGW/YXY/WPW` component-aware assembly, **KEEP_LOGIC** for fresh canonical identity reset via existing fixed-output `SourceShapelessRecipe`. Registration preserves full Brass gears, four RedAlloy fine wires, TinAlloy double plate, colorless glass and consumed handheld10004. No measurement/runtime rewrite. Handheld10004 manufacturing (`MultiItemRandomTools.java:537`) remains B02 **DEFERRED_RECIPE** dependency; supplied assembly fixtures are not survival acquisition closure. Validation status and exact test reachability are in [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md); this does not close B04.
+
+
+## B02 actual-supplier crafting wear repair — verification blocked (2026-10-21)
+
+Pinned AdvancedCraftingTable407–413/435–476 actual-slot container semantics are translated in ToolCraftingTransaction: per-slot actual supplier validation/remainder, original sequential routing and priority, recipe-owned ordinary ingredient behavior. Nine new native methods plus14 existing regressions are registered, but the red reproduction and fixed23-case run remain BLOCKED by the unchanged2GiB memory guard. Compilation/static review are not runtime PASS; old CI163 does not validate this changed product. See the hand-forming stage report for exact red source, retained attempts and remaining latest-head CI/review/native gates. B02 is not complete.

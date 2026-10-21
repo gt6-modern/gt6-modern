@@ -235,3 +235,37 @@ counted as final-head full test/build evidence.
 
 The combined tree also re-ran the migration audit and both source-parity classes:
 8/8 PASS, zero failures/errors/skips; combined focused total is12/12.
+
+
+## Actual-supplier tool wear repair — 2026-10-21 (native verification blocked)
+
+PR474 security discussion4341222815 identified a real transaction error: the displayed pristine tool supplied the recipe remainder even when storage supplied a worn tool. Source `gregapi/tileentity/tools/MultiTileEntityAdvancedCraftingTable.java:407–413,435–476` chooses actual suppliers in order and obtains their containers from the consumed slot. PR490 registered this narrow repair and merged at `05e15fe904c08e5b628ef5da4026b014541e6d8a`; the integration into this candidate changed only CLAIMS, preserving all B03/B04 product bytes.
+
+`ToolCraftingTransaction.craft` now validates each eligible actual supplier against the selected recipe, computes that slot's remainder from a copied effective input, and immediately routes the remainder in the original sequence. It preserves legitimate same-craft remainder reuse, slot-release order, fluid refill planning, cursor/revision checks and existing inventory/adjacent simulation/commit semantics. The final actual input must still match and assemble the selected output. `supplyingSlot` retains own excess-grid, other excess-grid21–29, storage70–35, consumption20–0, then last-grid21–29 order, while trying the next supplier when the selected recipe rejects a candidate. There is no global broken-tool rejection or global tool-state wear; ordinary ingredients keep the recipe's own consumption semantics. No general external-handler rollback, new recipe API, provider or source serializer is introduced.
+
+Current dynamically registered shapeless crafting-tool recipes are the Saw + distinct wood-item recovery family (`VanillaNativeRecipeDefinitions`, source623–636); generated source-shapeless recipes have no tool ingredients. No currently supported recipe with overlapping tool/ordinary ingredient assignment was found. This repair does not claim a general proof for arbitrary third-party recipes with side-effecting or ambiguous remainder APIs. Whole-input remainder calls create copies; only the current slot's result is retained. Random draw sequence identity is not claimed.
+
+### Frozen native verification and method reachability
+
+Nine new methods in `B02ToolSupplyWearGameTests` cover the two changed production methods through actual Survival menus and revision-bearing TAKE, not direct transaction calls:
+
+1. `storedFilePaysItsOwnAccumulatedWearWithoutRepairingOrSpendingTemplate`: actual `b02/iron_stick`, stored5000 →5400 →5800, exact ingots/output, pristine grid and tool conservation.
+2. `finalStoredFileUseReturnsIronScrapAndKeepsPristineTemplate`: final usable supplier breaks into correct-material1–7 scrap.
+3. `brokenStorageFileCannotMaskNextLegalSupplierOrBeResurrected`: recipe-specific rejection of broken supplier with legal later fallback.
+4. `rejectedCursorAndStaleRequestsCannotMutateActualSuppliers`: incompatible/full cursor and stale revision rejection, then valid payment.
+5. `oneStoredStackSuppliesMultipleRecipeSlotsWithoutDoubleSpending`: actual plank-to-stick recipe pays a shared storage stack exactly twice.
+6. `nativeShapelessWoodRecoveryChargesActualStoredSaw`: actual native wood recovery charges the supplied Saw rather than the pristine template.
+7. `sameCraftReusesStoredToolRemainderAndAccumulatesWear`: two tool positions reuse one physical supplier's remainder within the same TAKE.
+8. `ordinaryIngredientConsumesWornAndBrokenToolsWithoutToolWear`: ordinary ingredient consumption is not confused with a crafting-tool role.
+9. `sourceSupplyPriorityPreservesGridExcessAndChargesEachLegalToolSupplier`: legal stackable plank inputs test both excess-grid branches; differentiated-wear unstackable files test storage/consumption/last-grid ordering. Charged candidates are explicitly removed between transactions to expose the next tier. No illegal stack-of-two tool is claimed as playable input.
+
+Cases7–8 use narrowly isolated temporary SourceCraftingRecipe fixtures because no current production recipe has those combinations. They run through the real RecipeManager/menu and restore the original recipe set in `finally`; they are transaction regressions, not production recipes or acquisition evidence. Cases1–6 and9 use actual recipes with explicit supplied/worn input fixtures. The new nine methods plus14 unchanged source-lifecycle, supply, external-atomicity and D177 regressions form the frozen23-case list. All23 remain **BLOCKED / NOT RUN** on this revision; the source-based coverage above is planned reachability, not observed execution.
+
+### Actual validation evidence and remaining gates
+
+- Reproducible test-only red source: local commit `61226a201c55406371bfe4ef5db2648412003b46`, tree `13cb8ad365df6fb4fc1554339670927a13b8f234`. It contains the new native tests and unchanged original transaction. It compiled successfully through the official runAcceptanceServer preparation task. The final candidate retains that test source; replay the red source separately before testing the fixed candidate.
+- Three bounded native launch attempts on that unchanged product used1792,1536 and1280MiB heaps with SerialGC. All stopped during startup at the unchanged2GiB available-memory guard (2104016896,2089922560 and2118221824 bytes respectively), executed zero test methods, and exited143 after terminating only the owned server. They are resource-blocked attempts, **not observed red assertion failures**. Original logs, source/compiled launch proofs and driver receipts are retained; prepared binary proofs are historical and must be regenerated if their inputs are recompiled.
+- The fixed production and new test class completed `compileJava`/`compileTestJava`. A focused SourceCraftingRecipeTest/SourceShapelessRecipeTest invocation with1536MiB test-worker heap and512MiB Gradle daemon was also stopped by the same guard before JUnit XML existed. It is **not a focused PASS**. An earlier invocation failed before task execution because of an incorrect external init-script path; the path was corrected, and that initial failure is retained.
+- Independent static review of the actual transaction and all nine new native methods is clear. It does not replace runtime validation.
+- CI163 on old head72c9e933 passed1034 XML /5019 tests with zero failures/errors/skips before this repair. It remains historical evidence, not proof for the changed transaction. Exact-new-head full test/build CI and Codex code/security review are required after publication.
+- Merge remains blocked until the preserved red candidate actually reproduces the defect, the fixed candidate passes the frozen23 native methods, latest-head full CI succeeds, and the security finding plus any new review findings are resolved. Do not resolve discussion4341222815 merely because this unverified fix is present. B02 remains ACTIVE; supplied inputs, B01 advanced manufacturing and MP01 boundaries are unchanged.
