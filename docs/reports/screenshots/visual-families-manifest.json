@@ -18,7 +18,7 @@
       "family": "custom-element-cutout",
       "representative": "alexandrite_ore",
       "blockstate": "assets/gt6modern/blockstates/alexandrite_ore.json",
-      "members": 6432,
+      "members": 6435,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -72,9 +72,9 @@
     },
     {
       "family": "single-variant",
-      "representative": "bumble_hive",
-      "blockstate": "assets/gt6modern/blockstates/bumble_hive.json",
-      "members": 259,
+      "representative": "machine/boiler_tank/1200",
+      "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
+      "members": 256,
       "screenshot": null,
       "status": "pending-real-client"
     },

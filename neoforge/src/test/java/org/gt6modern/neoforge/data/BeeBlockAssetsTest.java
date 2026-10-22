@@ -65,6 +65,10 @@ class BeeBlockAssetsTest {
             // coloured element plus a coincident overlay element
             assertEquals(2, model.getAsJsonArray("elements").size(),
                 path + " needs a base and an overlay element");
+            // The BlockItem delegates to this model, so the root must keep the standard
+            // block display transforms; elements without a parent inherit none.
+            assertEquals("minecraft:block/block", model.get("parent").getAsString(),
+                path + " must inherit the standard block display transforms");
         }
     }
 
@@ -83,6 +87,8 @@ class BeeBlockAssetsTest {
             textures.get("overlay_side").getAsString());
         assertFalse(model.toString().contains("block/bumble_hive/"),
             "the hive must no longer use the project-original bumble_hive textures");
+        assertEquals("minecraft:block/block", model.get("parent").getAsString(),
+            "the hive item must inherit the standard block display transforms");
         assertEquals(2, model.getAsJsonArray("elements").size());
     }
 

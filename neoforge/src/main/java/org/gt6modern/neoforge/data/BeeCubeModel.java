@@ -30,6 +30,13 @@ final class BeeCubeModel {
     static JsonObject coloredOverlayCube(String dir, String top, String bottom, String side) {
         String base = Gt6ModernCore.MOD_ID + ":block/machine/" + dir + "/";
         JsonObject root = new JsonObject();
+        // The three BlockItems delegate straight to this model (models/item/<id>.json has
+        // parent models/block/<id>.json), so the root has to keep the standard block display
+        // transforms. A model with `elements` but no parent inherits NOTHING, and the item
+        // then renders untransformed in the GUI, on the ground, in the hand and in item
+        // frames. The previous cube_bottom_top parent supplied those; minecraft:block/block
+        // supplies exactly the same set without contributing any elements of its own.
+        root.addProperty("parent", "minecraft:block/block");
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/" + side);
