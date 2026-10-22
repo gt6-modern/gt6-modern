@@ -104,15 +104,6 @@ public final class BumbliaryAssetsProvider implements DataProvider {
         return root;
     }
 
-    /**
-     * D184/D187: the two Bumbliary variants carry the pinned legacy
-     * {@code machines/tools/bumbliary[ _adv]} colored+overlay art, the same layered shape the
-     * five Bumblelyzer tiers use. Before this they still emitted the vanilla beehive
-     * placeholder, so the player-facing block was the placeholder while the catalog shell row
-     * had the art - the inversion D184 Decision (2) was written to remove.
-     */
-
-    /** Vanilla beehive placeholder, retained only as the reference the layer replaced. */
     private static JsonObject placeholderBlockModelJson() {
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", "minecraft:block/beehive_side");
