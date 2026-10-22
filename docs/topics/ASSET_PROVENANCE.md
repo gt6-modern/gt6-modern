@@ -3469,7 +3469,8 @@ Windows working tree). Each `sha256` below is the **raw SHA-256 of the PNG file
 bytes**, reproducible with `sha256sum <path>` or `Get-FileHash -Algorithm
 SHA256`. It is deliberately not a Git object id: `git hash-object --no-filters`
 produces a 40-character SHA-1 over the blob object, which would not reproduce
-this table. No
+this table. No `.mcmeta` file belongs to this family, so the CRLF caveat recorded
+for the `.mcmeta` rows elsewhere does not apply here.
 
 The destination tree mirrors the legacy directory names exactly. Note the
 deliberate asymmetry: both bumbliaries name their side face `sides`, while the
