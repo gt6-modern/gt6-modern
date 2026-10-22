@@ -129,17 +129,20 @@ public final class VanillaResourcePackTextures {
         Path root = repositoryRoot();
         // The ModDevGradle artifact for the configured NeoForm/Minecraft version is
         // authoritative when present: it is exactly the pack this build targets.
+        String pinned = pinnedMinecraftVersion();
         List<Path> artifactDirs = List.of(
             root.resolve("neoforge/build/moddev/artifacts"),
             root.resolve("build/moddev/artifacts"));
         for (Path dir : artifactDirs) {
-            Path found = findFirst(dir, "-client-extra-", ".jar");
+            // The build directory is reusable too: a stale artifact from another Minecraft
+            // version would otherwise be preferred over the cache fallback and validated
+            // silently, while the `stone` control still passes. Check its version first.
+            Path found = findVersionedArtifact(dir, pinned);
             if (found != null) {
                 return found;
             }
         }
         // Fallback: the reusable Gradle cache, restricted to the pinned version.
-        String pinned = pinnedMinecraftVersion();
         Path gradleCache = Path.of(System.getProperty("user.home"), ".gradle/caches/neoformruntime");
         Path found = findVersionedClientJar(gradleCache, pinned, root);
         if (found != null) {
@@ -157,6 +160,35 @@ public final class VanillaResourcePackTextures {
      * {@code version.json} reports the pinned version. Returns null when the cache
      * holds no client jar for that version - never an arbitrary other version.
      */
+    /**
+     * A {@code *-client-extra-*.jar} under {@code dir} whose embedded {@code version.json}
+     * reports the pinned version. Returns null when the build directory holds no artifact for
+     * that version - a stale artifact from another Minecraft version must not be preferred,
+     * because the {@code stone} control would still pass while a different pack was validated.
+     */
+    private static Path findVersionedArtifact(Path dir, String pinned) {
+        if (dir == null || !Files.isDirectory(dir)) {
+            return null;
+        }
+        List<Path> candidates;
+        try (Stream<Path> paths = Files.walk(dir, 3)) {
+            candidates = paths
+                .filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().contains("-client-extra-"))
+                .filter(path -> path.getFileName().toString().endsWith(".jar"))
+                .sorted()
+                .toList();
+        } catch (IOException exception) {
+            return null;
+        }
+        for (Path candidate : candidates) {
+            if (pinned.equals(readVersionId(candidate))) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
     private static Path findVersionedClientJar(Path dir, String pinned, Path root) {
         if (dir == null || !Files.isDirectory(dir)) {
             return null;
@@ -202,22 +234,6 @@ public final class VanillaResourcePackTextures {
         }
     }
 
-    private static Path findFirst(Path dir, String mustContain, String mustEndWith) {
-        if (dir == null || !Files.isDirectory(dir)) {
-            return null;
-        }
-        try (Stream<Path> paths = Files.walk(dir, 3)) {
-            return paths
-                .filter(Files::isRegularFile)
-                .filter(path -> path.getFileName().toString().contains(mustContain))
-                .filter(path -> path.getFileName().toString().endsWith(mustEndWith))
-                .sorted()
-                .findFirst()
-                .orElse(null);
-        } catch (IOException exception) {
-            return null;
-        }
-    }
 
     private static Path repositoryRoot() {
         String configured = System.getProperty("gt6modern.repoRoot");
