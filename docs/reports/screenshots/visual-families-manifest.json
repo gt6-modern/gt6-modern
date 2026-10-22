@@ -51,8 +51,8 @@
       "representative": "brass_item_pipe",
       "blockstate": "assets/gt6modern/blockstates/brass_item_pipe.json",
       "members": 2,
-      "screenshot": "t127h-family-multipart-connection.png",
-      "status": "captured"
+      "screenshot": null,
+      "status": "pending-real-client"
     },
     {
       "family": "plain-cube",

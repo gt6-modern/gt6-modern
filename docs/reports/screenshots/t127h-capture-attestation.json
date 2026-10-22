@@ -34,12 +34,6 @@
       "screenshot": "t127h-family-multi-variant.png",
       "sha256": "9d887a6b31a0b60bff007b7f2ebb49b277113f658ab55eb637493023470c816b"
     },
-    "multipart-connection": {
-      "representative": "brass_item_pipe",
-      "status": "passed",
-      "screenshot": "t127h-family-multipart-connection.png",
-      "sha256": "bebab85e5d850bc34114eaaad5c5b6c3c5dd2a76bc99f70c8f471da2e30d73e0"
-    },
     "plain-cube": {
       "representative": "bale_crop",
       "status": "passed",
