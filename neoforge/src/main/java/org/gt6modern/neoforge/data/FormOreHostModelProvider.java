@@ -61,7 +61,7 @@ public final class FormOreHostModelProvider implements DataProvider {
      * name produced a missing-texture model. {@code cube_all} hosts get the same
      * name on every face, so their models are byte-identical to before.
      */
-    private static JsonObject oreModel(FormOreHostCatalog.HostTextures host) {
+    static JsonObject oreModel(FormOreHostCatalog.HostTextures host) {
         boolean column = !host.end().equals(host.side());
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", host.particle());

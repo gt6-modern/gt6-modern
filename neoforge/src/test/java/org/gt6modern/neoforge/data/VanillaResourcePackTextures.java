@@ -1,12 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package org.gt6modern.neoforge.data;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
@@ -91,8 +96,39 @@ public final class VanillaResourcePackTextures {
         return Set.copyOf(names);
     }
 
+    /**
+     * The Minecraft version this project pins, read from {@code gradle.properties}.
+     *
+     * <p>The fallback cache scan below must select a client jar for THIS version.
+     * Picking the lexicographically first {@code minecraft_*_client.jar} in a shared
+     * Gradle cache would still satisfy the positive {@code stone} control while
+     * validating a completely different version's resource pack, so the guard would
+     * quietly stop meaning anything on any machine that has other MC versions cached.
+     */
+    private static String pinnedMinecraftVersion() {
+        Path props = repositoryRoot().resolve("gradle.properties");
+        try (BufferedReader reader = Files.newBufferedReader(props, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String trimmed = line.trim();
+                if (trimmed.startsWith("minecraft_version=")) {
+                    String value = trimmed.substring("minecraft_version=".length()).trim();
+                    if (!value.isEmpty()) {
+                        return value;
+                    }
+                }
+            }
+        } catch (IOException exception) {
+            throw new AssertionError(
+                "could not read the pinned Minecraft version from " + props, exception);
+        }
+        throw new AssertionError("no minecraft_version in " + props);
+    }
+
     private static Path locateResourceJar() {
         Path root = repositoryRoot();
+        // The ModDevGradle artifact for the configured NeoForm/Minecraft version is
+        // authoritative when present: it is exactly the pack this build targets.
         List<Path> artifactDirs = List.of(
             root.resolve("neoforge/build/moddev/artifacts"),
             root.resolve("build/moddev/artifacts"));
@@ -102,15 +138,68 @@ public final class VanillaResourcePackTextures {
                 return found;
             }
         }
+        // Fallback: the reusable Gradle cache, restricted to the pinned version.
+        String pinned = pinnedMinecraftVersion();
         Path gradleCache = Path.of(System.getProperty("user.home"), ".gradle/caches/neoformruntime");
-        Path found = findFirst(gradleCache, "minecraft_", "_client.jar");
+        Path found = findVersionedClientJar(gradleCache, pinned, root);
         if (found != null) {
             return found;
         }
         throw new AssertionError(
-            "cannot locate the vanilla client resource pack; expected a "
-                + "*-client-extra-*.jar under " + artifactDirs.get(0)
-                + " (run :neoforge:createMinecraftArtifacts first)");
+            "cannot locate the vanilla client resource pack for Minecraft " + pinned
+                + "; expected a *-client-extra-*.jar under " + artifactDirs.get(0)
+                + " (run :neoforge:createMinecraftArtifacts first) or a cached"
+                + " minecraft_" + pinned + "_client.jar");
+    }
+
+    /**
+     * Find a cached {@code minecraft_<version>_client.jar}, or a jar whose embedded
+     * {@code version.json} reports the pinned version. Returns null when the cache
+     * holds no client jar for that version - never an arbitrary other version.
+     */
+    private static Path findVersionedClientJar(Path dir, String pinned, Path root) {
+        if (dir == null || !Files.isDirectory(dir)) {
+            return null;
+        }
+        List<Path> candidates;
+        try (Stream<Path> paths = Files.walk(dir, 6)) {
+            candidates = paths
+                .filter(Files::isRegularFile)
+                .filter(path -> path.getFileName().toString().startsWith("minecraft_"))
+                .filter(path -> path.getFileName().toString().endsWith("_client.jar"))
+                .sorted()
+                .toList();
+        } catch (IOException exception) {
+            return null;
+        }
+        for (Path candidate : candidates) {
+            String name = candidate.getFileName().toString();
+            if (name.contains("_" + pinned + "_")) {
+                return candidate;
+            }
+            String reported = readVersionId(candidate);
+            if (pinned.equals(reported)) {
+                return candidate;
+            }
+        }
+        return null;
+    }
+
+    /** The {@code id} of a client jar's {@code version.json}, or null when unreadable. */
+    private static String readVersionId(Path jar) {
+        try (ZipFile zip = new ZipFile(jar.toFile())) {
+            ZipEntry entry = zip.getEntry("version.json");
+            if (entry == null) {
+                return null;
+            }
+            try (InputStream stream = zip.getInputStream(entry)) {
+                String json = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+                Matcher matcher = Pattern.compile("\"id\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+                return matcher.find() ? matcher.group(1) : null;
+            }
+        } catch (IOException exception) {
+            return null;
+        }
     }
 
     private static Path findFirst(Path dir, String mustContain, String mustEndWith) {

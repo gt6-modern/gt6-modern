@@ -57,6 +57,66 @@ class FormOreHostModelsTest {
         return ids;
     }
 
+// ------------------------------------------------- D185 provider-vs-tree lock
+
+    /**
+     * The provider must still produce the tree, not merely once have produced it.
+     *
+     * <p>The other assertions here parse the checked-in models, so a provider edit
+     * that changed the face split while the committed JSON was left alone would keep
+     * this suite green and only fail a datagen-diff run that CI does not perform.
+     * This test renders each model from {@link FormOreHostModelProvider} itself and
+     * compares it, field for field, with the committed file.</p>
+     */
+    @Test
+    void providerOutputEqualsTheCommittedModels() {
+        assertVanillaPackIsReadable();
+        int compared = 0;
+        for (String id : generatedFormOreBlockModels()) {
+            JsonObject produced = FormOreHostModelProvider.oreModel(
+                FormOreHostCatalog.hostTextures(id));
+            JsonObject committed = blockModel(id);
+            assertEquals(
+                normalize(produced), normalize(committed),
+                "generated model for " + id + " no longer matches what the provider "
+                    + "emits; run :neoforge:runData and commit the result");
+            compared++;
+        }
+        assertTrue(compared >= 70, "provider-vs-tree lock covered too few blocks: " + compared);
+    }
+
+    /**
+     * Key-order-insensitive view of a model. {@code saveStable} serialises whatever
+     * insertion order the provider used, so comparing raw strings would fail on a
+     * harmless reordering while still catching a changed texture or element.
+     */
+    private static String normalize(JsonObject model) {
+        StringBuilder builder = new StringBuilder();
+        appendSorted(builder, model, "");
+        return builder.toString();
+    }
+
+    private static void appendSorted(StringBuilder builder, com.google.gson.JsonElement element,
+        String path) {
+        if (element.isJsonObject()) {
+            builder.append(path).append('{');
+            List<String> keys = new ArrayList<>();
+            element.getAsJsonObject().keySet().forEach(keys::add);
+            keys.sort(String::compareTo);
+            for (String key : keys) {
+                appendSorted(builder, element.getAsJsonObject().get(key), path + "/" + key);
+            }
+            builder.append('}');
+        } else if (element.isJsonArray()) {
+            int index = 0;
+            for (var child : element.getAsJsonArray()) {
+                appendSorted(builder, child, path + "[" + index++ + "]");
+            }
+        } else {
+            builder.append(path).append('=').append(element.toString()).append(';');
+        }
+    }
+
     private static void assertVanillaPackIsReadable() {
         assertTrue(VanillaResourcePackTextures.blockTextureExists(CONTROL_VANILLA_TEXTURE),
             "the vanilla resource pack did not yield its control texture "
