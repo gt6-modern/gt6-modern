@@ -52,7 +52,7 @@ public final class StarterTranslations {
         translations.put("message.gt6modern.custom_gearbox.missing_gear", locale.equals(ZH_CN) ? "背包中没有对应材料的齿轮！" : "No gear of the corresponding material in your inventory!");
         translations.put("message.gt6modern.custom_gearbox.accepts", locale.equals(ZH_CN) ? "输入面：%1$s" : "Accepts from %1$s");
         translations.put("message.gt6modern.custom_gearbox.emits", locale.equals(ZH_CN) ? "输出面：%1$s" : "Emits to %1$s");
-        translations.put("message.gt6modern.custom_gearbox.rotation", locale.equals(ZH_CN) ? "%1$s RU/t" : "%1$s RU/t");
+        translations.put("message.gt6modern.custom_gearbox.rotation", locale.equals(ZH_CN) ? "旋转功率：%1$s RU/t" : "%1$s RU/t");
         translations.put("message.gt6modern.custom_gearbox.invalid", locale.equals(ZH_CN) ? "齿轮啮合错误！" : "Gears are interlocked improperly!");
         translations.put("message.gt6modern.custom_gearbox.jammed", locale.equals(ZH_CN) ? "齿轮啮合正确，但已卡死！" : "Gears are interlocked properly, but jammed!");
         translations.put("message.gt6modern.custom_gearbox.valid", locale.equals(ZH_CN) ? "齿轮啮合正确。" : "Gears are interlocked properly.");

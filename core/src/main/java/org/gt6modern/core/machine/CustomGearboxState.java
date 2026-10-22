@@ -145,18 +145,24 @@ public final class CustomGearboxState {
         if (jammed || !gearsWork()) currentPower = 0;
         long before = currentPower;
         if (usedGear && currentPower > 0) {
+            int deferredSides = 0;
             boolean progress = true;
             while (progress) {
                 progress = false;
                 long usable = Math.max(1, currentPower / 3);
                 for (int i = 0; i < 6; i++) {
                     int side = (order + i) % 6;
-                    if ((inputSides & (1 << side)) != 0) continue;
+                    if (((inputSides | deferredSides) & (1 << side)) != 0) continue;
                     long speed = outputSpeed(side);
                     if (speed == 0) continue;
                     long offered = Math.min(usable, currentPower);
                     long used = offer(output, side, speed, offered);
                     currentPower -= used;
+                    // A legal handler can accept only one packet per call indefinitely. Treat
+                    // short acceptance as backpressure for this tick, not permission to spin.
+                    // Full acceptors retain the source's geometric /3 redistribution; residue
+                    // keeps the existing fresh-input wake rule. See D188, decision 5.
+                    if (used < offered) deferredSides |= 1 << side;
                     if (currentPower == 0) { progress = false; break; }
                     if (used > 0) progress = true;
                 }

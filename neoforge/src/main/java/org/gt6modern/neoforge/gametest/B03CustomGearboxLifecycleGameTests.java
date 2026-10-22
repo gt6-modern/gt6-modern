@@ -51,6 +51,10 @@ public final class B03CustomGearboxLifecycleGameTests {
         require(use(level,pos,Direction.UP,player,tool("monkey_wrench")).consumesAction(),"paid lifecycle axis");
         cover(level,pos,player,Direction.NORTH);
         var owner=(CustomGearboxBlockEntity)level.getBlockEntity(pos);
+        var packet=owner.getUpdatePacket();
+        require(packet!=null&&packet.getTag().equals(owner.getUpdateTag(level.registryAccess()))
+            &&packet.getTag().getInt("gear_configuration")==152&&!packet.getTag().contains(DATA),
+            "live owner update packet lost validated assembly/covers or exposed running owner data");
         require(owner.nativeEnergyHandler(Direction.WEST).receive(RU,false).acceptedPackets()==2,"pending gearbox input rejected");
         // Machine on/off is the actual cover/controller API; retain a stopped configuration,
         // while the committed running packets remain transient and must not survive save.
@@ -134,6 +138,10 @@ public final class B03CustomGearboxLifecycleGameTests {
     @GameTest(template=TEMPLATE,timeoutTicks=40,batch="b03_gearbox_lifecycle")
     public void realExplosionEntriesPreserveOpaqueOwnersWithoutDropsButDestroyRecoveredBoxes(GameTestHelper helper) {
         var level=helper.getLevel();
+        var destroyers=new net.minecraft.world.entity.Entity[]{
+            net.minecraft.world.entity.EntityType.WITHER.create(level),
+            net.minecraft.world.entity.EntityType.ENDER_DRAGON.create(level)};
+        for(var entity:destroyers)require(entity!=null,"real boss entity creation failed");
         var modes=new net.minecraft.world.level.Explosion.BlockInteraction[]{
             net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
             net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY};
@@ -148,6 +156,13 @@ public final class B03CustomGearboxLifecycleGameTests {
             require(fresh instanceof CustomGearboxBlockEntity,"opaque explosion fixture owner missing");level.setBlockEntity(fresh);
             var quarantined=(CustomGearboxBlockEntity)fresh;require(quarantined.hasUnreadableState(),"explosion fixture not quarantined");
             var before=quarantined.saveWithoutMetadata(level.registryAccess());var state=level.getBlockState(pos);
+            // Wither calls this state hook before destroyBlock; Dragon reaches it through CommonHooks.
+            // Real entity instances are not added to the world: this tests the removal gate, not boss AI.
+            for(var entity:destroyers) {
+                require(!state.canEntityDestroy(level,pos,entity),"boss destruction accepted opaque gearbox: "+entity.getType());
+                require(level.getBlockEntity(pos)==quarantined&&level.getBlockState(pos).equals(state)
+                    &&before.equals(quarantined.saveWithoutMetadata(level.registryAccess())),"boss destruction probe changed opaque owner");
+            }
             var center=pos.getCenter();var drops=new java.util.ArrayList<ItemStack>();
             for(var mode:modes) {
                 var explosion=new net.minecraft.world.level.Explosion(level,null,center.x,center.y,center.z,1,false,mode);
@@ -161,6 +176,7 @@ public final class B03CustomGearboxLifecycleGameTests {
             }
             quarantined.loadWithComponents(supported,level.registryAccess());
             require(!quarantined.hasUnreadableState(),"supported recovery remained opaque");
+            for(var entity:destroyers)require(state.canEntityDestroy(level,pos,entity),"supported gearbox became boss-proof: "+entity.getType());
             state.onExplosionHit(level,pos,new net.minecraft.world.level.Explosion(level,null,center.x,center.y,center.z,1,false,modes[variant]),
                 (stack,where)->drops.add(stack.copy()));
             require(level.isEmptyBlock(pos)&&level.getBlockEntity(pos)==null,"supported gearbox became explosion-proof");

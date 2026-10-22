@@ -88,7 +88,9 @@ class CustomGearboxBlockEntityTest {
         var host = owner(24779); host.configure(5);
         var update = host.getUpdateTag(REGISTRIES);
         assertEquals(5, update.getInt("gear_configuration")); assertFalse(update.contains(CustomGearboxBlockEntity.DATA));
-        assertNotNull(host.getUpdatePacket()); host.handleUpdateTag(update, REGISTRIES);
+        // Network packet construction requires a real Level; the lifecycle fixture asserts
+        // getUpdatePacket and the exact transmitted tag on its live owner instead.
+        host.handleUpdateTag(update, REGISTRIES);
         update.putInt("gear_configuration", -1); host.handleUpdateTag(update, REGISTRIES);
         assertEquals(5, host.configuration());
     }

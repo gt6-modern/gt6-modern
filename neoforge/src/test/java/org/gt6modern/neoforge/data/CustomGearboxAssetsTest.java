@@ -2,8 +2,6 @@
 package org.gt6modern.neoforge.data;
 
 import static org.junit.jupiter.api.Assertions.*;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
@@ -48,14 +46,19 @@ class CustomGearboxAssetsTest {
     }
 
     @Test void sixImportedResourcesHaveSourceFrameSizesAndOneTickAnimation() throws Exception {
-        Path root = Path.of("src/main/resources/assets/gt6modern/textures/block/machine/gearbox");
+        String root = "/assets/gt6modern/textures/block/machine/gearbox/";
         for (String name : new String[]{"gearbox_axle", "gear", "gear_clockwise", "gear_counterclockwise"}) {
-            var image = javax.imageio.ImageIO.read(root.resolve(name + ".png").toFile());
-            assertNotNull(image); assertEquals(16, image.getWidth());
-            assertEquals(name.contains("clockwise") ? 64 : 16, image.getHeight());
+            try (var stream = getClass().getResourceAsStream(root + name + ".png")) {
+                assertNotNull(stream, name); var image = javax.imageio.ImageIO.read(stream);
+                assertNotNull(image); assertEquals(16, image.getWidth());
+                assertEquals(name.contains("clockwise") ? 64 : 16, image.getHeight());
+            }
             if (name.contains("clockwise")) {
-                var json = com.google.gson.JsonParser.parseString(Files.readString(root.resolve(name + ".png.mcmeta")));
-                assertEquals(1, json.getAsJsonObject().getAsJsonObject("animation").get("frametime").getAsInt());
+                try (var stream = getClass().getResourceAsStream(root + name + ".png.mcmeta")) {
+                    assertNotNull(stream, name + ".png.mcmeta");
+                    var json = com.google.gson.JsonParser.parseString(new String(stream.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));
+                    assertEquals(1, json.getAsJsonObject().getAsJsonObject("animation").get("frametime").getAsInt());
+                }
             }
         }
     }

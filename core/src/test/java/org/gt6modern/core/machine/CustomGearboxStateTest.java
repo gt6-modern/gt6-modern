@@ -159,6 +159,77 @@ class CustomGearboxStateTest {
         assertEquals(2, inject(state, 0, 16, 2));
     }
 
+    @Test void onePacketPerCallDefersItsFaceAndRetainsLongLimitResidueUntilFreshInputWakesIt() {
+        for (long sign : new long[]{-1, 1}) {
+            var state = state(5);
+            assertEquals(Long.MAX_VALUE, inject(state, 0, sign, Long.MAX_VALUE));
+            var calls = new AtomicInteger();
+            state.tick((side, speed, packets) -> {
+                assertEquals(2, side);
+                assertEquals(1, Math.abs(speed));
+                assertTrue(calls.incrementAndGet() <= 1, "short acceptor must not be retried this tick");
+                return 1;
+            });
+            assertEquals(1, calls.get());
+            assertEquals(1, state.transferredLast());
+            assertEquals(Long.MAX_VALUE - 1, state.currentPower());
+            state.tick((side, speed, packets) -> { fail("dormant residue needs fresh input"); return 0; });
+            assertEquals(0, state.transferredLast());
+            assertEquals(Long.MAX_VALUE - 1, state.currentPower());
+            assertEquals(0, inject(state, 0, sign, 1));
+            calls.set(0);
+            state.tick((side, speed, packets) -> {
+                assertTrue(calls.incrementAndGet() <= 109);
+                return packets;
+            });
+            assertEquals(109, calls.get());
+            assertEquals(Long.MAX_VALUE - 1, state.transferredLast());
+            assertEquals(0, state.currentPower());
+            assertEquals(1, inject(state, 0, sign, 1));
+        }
+    }
+
+    @Test void fullAcceptorsKeepGeometricWholePacketDrainIncludingTheLastTwoPackets() {
+        long[] amounts = {1, 2, 3, Long.MAX_VALUE};
+        int[] expectedCalls = {1, 2, 3, 109};
+        for (int i = 0; i < amounts.length; i++) {
+            var state = state(5);
+            assertEquals(amounts[i], inject(state, 0, 1, amounts[i]));
+            var calls = new AtomicInteger();
+            var delivered = new AtomicLong();
+            state.tick((side, speed, packets) -> {
+                assertTrue(calls.incrementAndGet() <= 109);
+                delivered.addAndGet(packets);
+                return packets;
+            });
+            assertEquals(expectedCalls[i], calls.get());
+            assertEquals(amounts[i], delivered.get());
+            assertEquals(amounts[i], state.transferredLast());
+            assertEquals(0, state.currentPower());
+        }
+    }
+
+    @Test void partialAndRefusingFacesDoNotThrottleAFullAcceptorOrLoseWholePackets() {
+        var state = state(15);
+        assertEquals(Long.MAX_VALUE, inject(state, 0, -1, Long.MAX_VALUE));
+        int[] calls = new int[6];
+        long[] delivered = new long[6];
+        state.tick((side, speed, packets) -> {
+            assertTrue(++calls[side] <= (side == 3 ? 109 : 1));
+            long accepted = side == 1 ? 1 : side == 2 ? 0 : packets;
+            delivered[side] += accepted;
+            return accepted;
+        });
+        assertEquals(1, calls[1]);
+        assertEquals(1, calls[2]);
+        assertTrue(calls[3] > 0 && calls[3] <= 109);
+        assertEquals(1, delivered[1]);
+        assertEquals(0, delivered[2]);
+        assertEquals(Long.MAX_VALUE - 1, delivered[3]);
+        assertEquals(Long.MAX_VALUE, state.transferredLast());
+        assertEquals(0, state.currentPower());
+    }
+
     @Test void noConsumerDoesNotSpinAndOrderRotatesBetweenRounds() {
         var state = state(15);
         inject(state, 0, 16, 12);
