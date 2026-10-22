@@ -713,36 +713,36 @@ done
 # Attestation binds each family to the representative this run actually placed,
 # the PNG it published, that PNG's sha256, and the commit under test.
 commit_sha="$(git -C "$repository_root" rev-parse HEAD 2>/dev/null || printf 'unknown')"
-python3 - "$attestation" "$families_report" "$publish_dir" "$commit_sha" <<'PYATT'
-import hashlib, json, os, sys
+NODE_NO_WARNINGS=1 node - "$attestation" "$families_report" "$publish_dir" "$commit_sha" <<'JSATT'
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 
-att_path, report, publish_dir, commit = sys.argv[1:5]
-families = {}
-with open(report, encoding="utf-8") as handle:
-    for row in handle:
-        row = row.rstrip("\n")
-        if not row:
-            continue
-        family, representative, png = row.split("\t")
-        digest = hashlib.sha256(open(os.path.join(publish_dir, png), "rb").read()).hexdigest()
-        families[family] = {
-            "representative": representative,
-            "status": "passed",
-            "screenshot": png,
-            "sha256": digest,
-        }
-doc = {
-    "schemaVersion": 1,
-    "generatedBy": "qa/run-visual-qa.sh (publish step)",
-    "commit": commit,
-    "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
-    "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
-    "families": families,
+const [attPath, report, publishDir, commit] = process.argv.slice(2);
+const families = {};
+// Strip a possible CR so a CRLF families report cannot smuggle a trailing \r into
+// the PNG filename (the failure would be an ENOENT at publish time).
+for (const row of fs.readFileSync(report, 'utf8').split(/\r?\n/)) {
+  if (!row) continue;
+  const [family, representative, png] = row.split('\t');
+  const digest = crypto.createHash('sha256')
+    .update(fs.readFileSync(path.join(publishDir, png)))
+    .digest('hex');
+  families[family] = { representative, status: 'passed', screenshot: png, sha256: digest };
 }
-with open(att_path, "w", encoding="utf-8") as handle:
-    json.dump(doc, handle, indent=2, sort_keys=True)
-    handle.write("\n")
-PYATT
+const doc = {
+  schemaVersion: 1,
+  generatedBy: 'qa/run-visual-qa.sh (publish step)',
+  commit,
+  note: 'One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.',
+  sha256Contract: 'Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.',
+  families,
+};
+const sorted = {};
+for (const key of Object.keys(families).sort()) sorted[key] = families[key];
+doc.families = sorted;
+fs.writeFileSync(attPath, JSON.stringify(doc, null, 2) + '\n');
+JSATT
 printf 'capture_attestation=%s\n' "$attestation" >> "$report_directory/summary.txt"
 printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
 
