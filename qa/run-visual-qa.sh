@@ -655,7 +655,6 @@ if [[ -n ${GT6_VISUAL_SERVER_LOG:-} ]]; then
     fi
 fi
 
-printf 'status=passed\n' > "$report_directory/summary.txt"
 if [[ -n ${GT6_VISUAL_MRPACK:-} ]]; then
     printf 'compatibility_pack=%s\n' "$(basename -- "$GT6_VISUAL_MRPACK")" \
         >> "$report_directory/summary.txt"
@@ -722,9 +721,15 @@ const [attPath, report, publishDir, commit] = process.argv.slice(2);
 const families = {};
 // Strip a possible CR so a CRLF families report cannot smuggle a trailing \r into
 // the PNG filename (the failure would be an ENOENT at publish time).
+// Families the lane cannot actually evidence yet. The loop clears the area and places
+// one block, so a conditional multipart block is only captured disconnected - that
+// proves the fallback appearance, not the family's defining behaviour. Attesting them
+// would make the next run restore a claim that was deliberately withdrawn.
+const NOT_ATTESTABLE = new Set(['multipart-connection']);
 for (const row of fs.readFileSync(report, 'utf8').split(/\r?\n/)) {
   if (!row) continue;
   const [family, representative, png] = row.split('\t');
+  if (NOT_ATTESTABLE.has(family)) continue;
   const digest = crypto.createHash('sha256')
     .update(fs.readFileSync(path.join(publishDir, png)))
     .digest('hex');
@@ -745,5 +750,17 @@ fs.writeFileSync(attPath, JSON.stringify(doc, null, 2) + '\n');
 JSATT
 printf 'capture_attestation=%s\n' "$attestation" >> "$report_directory/summary.txt"
 printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
+
+# The attestation just changed, and derive-visual-families.js serialises its commit
+# and attested counts into the tracked manifest. Regenerate before declaring PASS,
+# or --check and VisualFamiliesManifestTest fail on every successful run.
+if ! node "$repository_root/qa/derive-visual-families.js" >> "$report_directory/derive.log" 2>&1; then
+    fail 'Could not regenerate the visual-family manifest after writing the capture attestation'
+fi
+node "$repository_root/qa/derive-visual-families.js" --check >> "$report_directory/derive.log" 2>&1 \
+    || fail 'The regenerated manifest does not match the deterministic derivation'
+
+# Written last: everything above must have succeeded for the run to claim a pass.
+printf 'status=passed\n' > "$report_directory/summary.txt"
 
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"
