@@ -49,7 +49,9 @@ public final class BumbliaryAssetsProvider implements DataProvider {
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (String path : BUMBLIARY_VARIANTS) {
-            writes.add(DataProvider.saveStable(cache, blockstateJson(path), blockstatePath(path)));
+            // D187: BumbliaryBlock declares no FACING property, so a facing-keyed blockstate
+            // would have no state to match. These two keep the single default variant.
+            writes.add(DataProvider.saveStable(cache, defaultBlockstateJson(path), blockstatePath(path)));
             // The Bumbliary art set is not imported on this branch (it belongs to the
             // bumbliary/bumblehive batch), so these two keep the vanilla beehive placeholder.
             writes.add(DataProvider.saveStable(cache, placeholderBlockModelJson(), blockModelPath(path)));
@@ -74,6 +76,17 @@ public final class BumbliaryAssetsProvider implements DataProvider {
      * `front` to north. Y rotation follows the vanilla convention for a north-authored
      * model: north 0, east 90, south 180, west 270.
      */
+    /** Single default variant for a block with no facing property. */
+    static JsonObject defaultBlockstateJson(String path) {
+        JsonObject variant = new JsonObject();
+        variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + path);
+        JsonObject variants = new JsonObject();
+        variants.add("", variant);
+        JsonObject root = new JsonObject();
+        root.add("variants", variants);
+        return root;
+    }
+
     static JsonObject blockstateJson(String path) {
         JsonObject variants = new JsonObject();
         String[] facings = {"north", "east", "south", "west"};

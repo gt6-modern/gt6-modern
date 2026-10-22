@@ -33,16 +33,21 @@ import org.gt6modern.neoforge.registration.Gt6BumbleItems;
 public final class BeeBlockColors {
 
     /**
-     * Legacy {@code MT.DATA.Electric_T[1..5]} for MTE 20541-20545, in tier order. Legacy names
-     * them {@code TinAlloy, SteelGalvanized, Al, StainlessSteel, Cr}; the modern material ids
-     * are the spelled-out forms.
+     * Legacy {@code MT.DATA.Electric_T[1..5]} for MTE 20541-20545, in tier order.
+     *
+     * <p>Authority is {@code migration/generated/machine-catalog.json}, which records each
+     * row's {@code materialExpression} plus the resolved {@code materialId}: 20541 =
+     * {@code Electric_T[1]} = steel_galvanized, then aluminium, stainless_steel, chromium,
+     * titanium for 20545 = {@code [5]}. The array literal starts at index 0 ({@code TinAlloy})
+     * while the voltage tiers begin at <b>[1]</b>, so reading it from its first element shifts
+     * every tier down by one - which is exactly the mistake this comment exists to prevent.</p>
      */
-    private static final String[] LEGACY_TIER_MATERIALS = {
-        "tin_alloy",
+    private static final String[] TIER_MATERIALS = {
         "steel_galvanized",
         "aluminium",
         "stainless_steel",
         "chromium",
+        "titanium",
     };
 
     private BeeBlockColors() {
@@ -51,8 +56,8 @@ public final class BeeBlockColors {
     /** The base-pass tint for one Bumblelyzer; white for any other block. */
     public static int tint(Block block) {
         if (block instanceof BumblelyzerBlock bumblelyzer) {
-            int tier = Math.min(Math.max(bumblelyzer.tier(), 1), LEGACY_TIER_MATERIALS.length);
-            return argb(LEGACY_TIER_MATERIALS[tier - 1]);
+            int tier = Math.min(Math.max(bumblelyzer.tier(), 1), TIER_MATERIALS.length);
+            return argb(TIER_MATERIALS[tier - 1]);
         }
         return 0xFFFFFFFF;
     }
