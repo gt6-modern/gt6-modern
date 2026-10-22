@@ -6,7 +6,7 @@
   "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
   "skipped": [],
   "captureAttestation": {
-    "commit": "cb6bc5c4e6247b9eb6e2974224297380bb633072",
+    "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
     "recordedFamilies": 9,
     "capturedFamilies": 9
   },

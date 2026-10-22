@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "generatedBy": "qa/run-visual-qa.sh (publish step)",
-  "commit": "cb6bc5c4e6247b9eb6e2974224297380bb633072",
+  "commit": "d379779c91a49d14199b0bb27cd0e717ec0b8dd4",
   "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
   "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
   "families": {

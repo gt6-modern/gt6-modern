@@ -700,19 +700,25 @@ fi
 # point, so only a run that reaches here can record a family as captured.
 publish_dir="$repository_root/docs/reports/screenshots"
 attestation="$publish_dir/t127h-capture-attestation.json"
+# Stage into the run's own directory first. Nothing is written into the tracked
+# tree until the staged attestation has been validated by the derivation, so a
+# failing derive/--check cannot leave a status=passed attestation behind.
+staged_dir="$report_directory/publish-staging"
+rm -rf "$staged_dir"
+mkdir -p "$staged_dir"
 published=0
 for png in "$screenshot_directory"/t127h-family-*.png; do
     [[ -e $png ]] || continue
-    cp "$png" "$publish_dir/"
+    cp "$png" "$staged_dir/"
     published=$((published + 1))
 done
 [[ $published -eq $expected_families ]] \
-    || fail "published $published family PNGs, expected $expected_families"
+    || fail "staged $published family PNGs, expected $expected_families"
 
 # Attestation binds each family to the representative this run actually placed,
 # the PNG it published, that PNG's sha256, and the commit under test.
 commit_sha="$(git -C "$repository_root" rev-parse HEAD 2>/dev/null || printf 'unknown')"
-NODE_NO_WARNINGS=1 node - "$attestation" "$families_report" "$publish_dir" "$commit_sha" <<'JSATT'
+NODE_NO_WARNINGS=1 node - "$staged_dir/t127h-capture-attestation.json" "$families_report" "$staged_dir" "$commit_sha" <<'JSATT'
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
@@ -754,13 +760,17 @@ printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
 # The attestation just changed, and derive-visual-families.js serialises its commit
 # and attested counts into the tracked manifest. Regenerate before declaring PASS,
 # or --check and VisualFamiliesManifestTest fail on every successful run.
+# Staging succeeded: commit it into the tracked tree, then let the derivation read it.
+cp "$staged_dir"/t127h-family-*.png "$publish_dir/" 2>/dev/null || true
+cp "$staged_dir/t127h-capture-attestation.json" "$attestation"
 if ! node "$repository_root/qa/derive-visual-families.js" >> "$report_directory/derive.log" 2>&1; then
-    fail 'Could not regenerate the visual-family manifest after writing the capture attestation'
+    fail 'Could not regenerate the visual-family manifest after publishing the capture attestation'
 fi
 node "$repository_root/qa/derive-visual-families.js" --check >> "$report_directory/derive.log" 2>&1 \
     || fail 'The regenerated manifest does not match the deterministic derivation'
 
 # Written last: everything above must have succeeded for the run to claim a pass.
-printf 'status=passed\n' > "$report_directory/summary.txt"
+# Appended, not truncated - the fields accumulated above are the run's evidence.
+printf 'status=passed\n' >> "$report_directory/summary.txt"
 
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"
