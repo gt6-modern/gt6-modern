@@ -133,6 +133,14 @@ const captureStatus = (name, representative) => {
     : { screenshot: null, status: 'pending-real-client' };
 };
 
+// Which commit the surviving captures were taken at. Derived, so the manifest
+// states the provenance of its own screenshots instead of relying on an untracked
+// report. A capture recorded at an older commit is not auto-expired: the PNG hash
+// and representative checks already catch the cases where the image would
+// mislead, and "the code moved" is not by itself a reason to discard a verified
+// render. Recording the commit makes the gap visible to a reviewer.
+const capturedAt = typeof attestation.commit === 'string' ? attestation.commit : null;
+
 const manifest = {
   schemaVersion: 1,
   generatedBy: 'qa/derive-visual-families.js',
@@ -140,6 +148,12 @@ const manifest = {
   policy: 'one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png. This manifest is NEVER hand-edited and NEVER mutated by a capture run - freshness is byte-exact against this generator; status and screenshot are derived from whether that PNG exists, so a capture run changes them only by publishing the PNG and regenerating (node qa/derive-visual-families.js). Capture progress is also recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). The lane is verified runnable inside the Linux gt6-builder container with Xvfb + Mesa llvmpipe software GL (see .tmp/reports/I-visual-qa-feasibility.md); it needs a dedicated server on 127.0.0.1:25576 with RCON 25596 in addition to the client.',
   captureCommand: 'bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family',
   skipped: skipped,
+  captureAttestation: {
+    commit: capturedAt,
+    recordedFamilies: Object.keys(attestation.families || {}).length,
+    capturedFamilies: [...families.keys()].filter(
+      name => captureStatus(name, sorted(name)[0]).status === 'captured').length,
+  },
   families: [...families.keys()].sort((a, b) => a.localeCompare(b)).map(name => {
     const representative = sorted(name)[0];
     return {

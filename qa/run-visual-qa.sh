@@ -636,13 +636,6 @@ PYCOUNT
 captured_families="$(wc -l < "$families_report")"
 [[ $captured_families -eq $expected_families ]] \
     || fail "Family capture loop covered $captured_families of $expected_families manifest families"
-# R3: publish the captures into the tracked screenshot directory ONLY - the
-# manifest stays the pristine generator output (freshness gate stays green).
-publish_dir="$repository_root/docs/reports/screenshots"
-for png in "$screenshot_directory"/t127h-family-*.png; do
-    [[ -e $png ]] || continue
-    cp "$png" "$publish_dir/"
-done
 
 stop_client_gracefully
 
@@ -698,4 +691,59 @@ printf 't127_bulk_material_inventory_visual=passed\n' >> "$report_directory/summ
 if [[ -n ${GT6_VISUAL_SERVER_LOG:-} ]]; then
     printf 'server_gt6_stack_trace_scan=passed\n' >> "$report_directory/summary.txt"
 fi
+# R3: publish the captures into the tracked screenshot directory ONLY - the
+# manifest stays the pristine generator output (freshness gate stays green).
+#
+# Ordering matters here. This step runs AFTER every gate above, not before:
+# publishing first left all ten PNGs in the tracked directory even when the lane
+# then failed its missing-model/texture gate, so "the file exists" could not tell
+# a passing capture from a failed run. The attestation is written at the same
+# point, so only a run that reaches here can record a family as captured.
+publish_dir="$repository_root/docs/reports/screenshots"
+attestation="$publish_dir/t127h-capture-attestation.json"
+published=0
+for png in "$screenshot_directory"/t127h-family-*.png; do
+    [[ -e $png ]] || continue
+    cp "$png" "$publish_dir/"
+    published=$((published + 1))
+done
+[[ $published -eq $expected_families ]] \
+    || fail "published $published family PNGs, expected $expected_families"
+
+# Attestation binds each family to the representative this run actually placed,
+# the PNG it published, that PNG's sha256, and the commit under test.
+commit_sha="$(git -C "$repository_root" rev-parse HEAD 2>/dev/null || printf 'unknown')"
+python3 - "$attestation" "$families_report" "$publish_dir" "$commit_sha" <<'PYATT'
+import hashlib, json, os, sys
+
+att_path, report, publish_dir, commit = sys.argv[1:5]
+families = {}
+with open(report, encoding="utf-8") as handle:
+    for row in handle:
+        row = row.rstrip("\n")
+        if not row:
+            continue
+        family, representative, png = row.split("\t")
+        digest = hashlib.sha256(open(os.path.join(publish_dir, png), "rb").read()).hexdigest()
+        families[family] = {
+            "representative": representative,
+            "status": "passed",
+            "screenshot": png,
+            "sha256": digest,
+        }
+doc = {
+    "schemaVersion": 1,
+    "generatedBy": "qa/run-visual-qa.sh (publish step)",
+    "commit": commit,
+    "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
+    "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
+    "families": families,
+}
+with open(att_path, "w", encoding="utf-8") as handle:
+    json.dump(doc, handle, indent=2, sort_keys=True)
+    handle.write("\n")
+PYATT
+printf 'capture_attestation=%s\n' "$attestation" >> "$report_directory/summary.txt"
+printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
+
 printf '[GT6 visual QA] PASS: %s\n' "$screenshot_directory"

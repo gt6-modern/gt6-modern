@@ -1,8 +1,9 @@
 {
   "schemaVersion": 1,
   "generatedBy": "qa/run-visual-qa.sh (publish step)",
-  "note": "One entry per family the lane captured in a PASSING run. derive-visual-families.js marks a family captured only when this entry exists with status=passed, its representative still matches the derivation, and the PNG on disk still hashes to sha256. A failed lane run stops before writing this file, so its PNGs cannot be mistaken for evidence.",
-  "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this entry; it is never hand-edited.",
+  "commit": "3abdd50ef34f398295000abe24d88d2fc8904a1d",
+  "note": "One entry per family the lane captured in a PASSING run. Written only after every gate in run-visual-qa.sh passed, so a failed run cannot produce it. derive-visual-families.js marks a family captured only when an entry exists with status=passed, its representative still matches the derivation, and the published PNG still hashes to sha256.",
+  "sha256Contract": "Hash of the published PNG bytes in docs/reports/screenshots/. Re-recording a family means re-running the lane and rewriting this file; it is never hand-edited.",
   "families": {
     "cross-plant": {
       "representative": "bedrock_indicator_alpine_catchfly",

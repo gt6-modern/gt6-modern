@@ -5,6 +5,11 @@
   "policy": "one representative screenshot per family, published by the qa/run-visual-qa.sh capture lane as docs/reports/screenshots/t127h-family-<family>.png. This manifest is NEVER hand-edited and NEVER mutated by a capture run - freshness is byte-exact against this generator; status and screenshot are derived from whether that PNG exists, so a capture run changes them only by publishing the PNG and regenerating (node qa/derive-visual-families.js). Capture progress is also recorded by the lane into its own report artifacts (neoforge/build/visual-qa/report/t127h-visual-families.txt). The lane is verified runnable inside the Linux gt6-builder container with Xvfb + Mesa llvmpipe software GL (see .tmp/reports/I-visual-qa-feasibility.md); it needs a dedicated server on 127.0.0.1:25576 with RCON 25596 in addition to the client.",
   "captureCommand": "bash qa/run-visual-qa.sh   # Linux + Xvfb lane; iterates .families[].representative and captures t127h-family-<family>.png per family",
   "skipped": [],
+  "captureAttestation": {
+    "commit": "3abdd50ef34f398295000abe24d88d2fc8904a1d",
+    "recordedFamilies": 9,
+    "capturedFamilies": 9
+  },
   "families": [
     {
       "family": "cross-plant",
