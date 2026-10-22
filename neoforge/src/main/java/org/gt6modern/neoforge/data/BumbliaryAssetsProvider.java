@@ -50,6 +50,8 @@ public final class BumbliaryAssetsProvider implements DataProvider {
         List<CompletableFuture<?>> writes = new ArrayList<>();
         for (String path : BUMBLIARY_VARIANTS) {
             writes.add(DataProvider.saveStable(cache, blockstateJson(path), blockstatePath(path)));
+            // The Bumbliary art set is not imported on this branch (it belongs to the
+            // bumbliary/bumblehive batch), so these two keep the vanilla beehive placeholder.
             writes.add(DataProvider.saveStable(cache, placeholderBlockModelJson(), blockModelPath(path)));
             writes.add(DataProvider.saveStable(cache, itemModelJson(path), itemModelPath(path)));
         }
@@ -66,17 +68,38 @@ public final class BumbliaryAssetsProvider implements DataProvider {
         return "Bumbliary block assets: " + Gt6ModernCore.MOD_ID;
     }
 
-    private static JsonObject blockstateJson(String path) {
-        JsonObject variant = new JsonObject();
-        variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + path);
+    /**
+     * D187: the body art has distinct front/back/left/right sprites, so the blockstate
+     * rotates the single model through the four horizontal facings instead of pinning
+     * `front` to north. Y rotation follows the vanilla convention for a north-authored
+     * model: north 0, east 90, south 180, west 270.
+     */
+    static JsonObject blockstateJson(String path) {
         JsonObject variants = new JsonObject();
-        variants.add("", variant);
+        String[] facings = {"north", "east", "south", "west"};
+        int[] rotations = {0, 90, 180, 270};
+        for (int i = 0; i < facings.length; i++) {
+            JsonObject variant = new JsonObject();
+            variant.addProperty("model", Gt6ModernCore.MOD_ID + ":block/" + path);
+            if (rotations[i] != 0) {
+                variant.addProperty("y", rotations[i]);
+            }
+            variants.add("facing=" + facings[i], variant);
+        }
         JsonObject root = new JsonObject();
         root.add("variants", variants);
         return root;
     }
 
-    /** Vanilla beehive placeholder for the two Bumbliary tool blocks. */
+    /**
+     * D184/D187: the two Bumbliary variants carry the pinned legacy
+     * {@code machines/tools/bumbliary[ _adv]} colored+overlay art, the same layered shape the
+     * five Bumblelyzer tiers use. Before this they still emitted the vanilla beehive
+     * placeholder, so the player-facing block was the placeholder while the catalog shell row
+     * had the art - the inversion D184 Decision (2) was written to remove.
+     */
+
+    /** Vanilla beehive placeholder, retained only as the reference the layer replaced. */
     private static JsonObject placeholderBlockModelJson() {
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", "minecraft:block/beehive_side");
@@ -95,7 +118,16 @@ public final class BumbliaryAssetsProvider implements DataProvider {
      * MTE 20541-20545).
      */
     private static JsonObject bumblelyzerBlockModelJson() {
-        String base = "gt6modern:block/machine/basicmachines/bumblelyzer/";
+        return layeredBlockModelJson("basicmachines/bumblelyzer");
+    }
+
+    /**
+     * Layered colored+overlay model over one imported art directory under
+     * {@code textures/block/machine}. Shared by the five Bumblelyzer tiers and the two
+     * Bumbliary variants, which render the same shape over different directories.
+     */
+    static JsonObject layeredBlockModelJson(String artDirectory) {
+        String base = "gt6modern:block/machine/" + artDirectory + "/";
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/front");
         for (String side : FACES) {
@@ -131,6 +163,12 @@ public final class BumbliaryAssetsProvider implements DataProvider {
             JsonObject face = new JsonObject();
             face.addProperty("texture", "#" + (overlay ? "overlay_" : "") + textureName);
             face.addProperty("cullface", side);
+            if (!overlay) {
+                // D187: only the base pass is tinted. The colored/* sprites are greyscale
+                // masks meant to be multiplied by the body material colour; the overlay is
+                // composited without a material multiplier in legacy, so it stays untinted.
+                face.addProperty("tintindex", 0);
+            }
             faces.add(side, face);
         }
         element.add("faces", faces);

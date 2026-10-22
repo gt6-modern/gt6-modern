@@ -7,14 +7,17 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import org.gt6modern.neoforge.registration.Gt6BlockEntities;
 
@@ -36,6 +39,23 @@ public final class BumblelyzerBlock extends BaseEntityBlock {
             throw new IllegalArgumentException("Bumblelyzer tier must be 1..5: " + tier);
         }
         this.tier = tier;
+        // D187: the body art is directional (distinct front/back/left/right sprites) and the
+        // legacy rows declare side-specific IO, so the block carries a horizontal facing.
+        registerDefaultState(stateDefinition.any()
+            .setValue(HorizontalDirectionalBlock.FACING, HorizontalMachineFacing.DEFAULT_FACING));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(
+        StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        HorizontalMachineFacing.defineFacing(builder);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(
+            HorizontalDirectionalBlock.FACING, HorizontalMachineFacing.facingFor(context));
     }
 
     /** 1..5, mirroring the legacy Electric_T voltage tiers (NBT_INPUT 32..8192). */

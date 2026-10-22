@@ -34,7 +34,7 @@
       "family": "machine-oriented",
       "representative": "asphalt_slab",
       "blockstate": "assets/gt6modern/blockstates/asphalt_slab.json",
-      "members": 1298,
+      "members": 1303,
       "screenshot": null,
       "status": "pending-real-client"
     },
@@ -72,9 +72,9 @@
     },
     {
       "family": "single-variant",
-      "representative": "bumblelyzer",
-      "blockstate": "assets/gt6modern/blockstates/bumblelyzer.json",
-      "members": 258,
+      "representative": "machine/boiler_tank/1200",
+      "blockstate": "assets/gt6modern/blockstates/machine/boiler_tank/1200.json",
+      "members": 253,
       "screenshot": null,
       "status": "pending-real-client"
     },
