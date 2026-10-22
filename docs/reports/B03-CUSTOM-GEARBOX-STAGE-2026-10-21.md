@@ -17,7 +17,7 @@ Pin: `3703e40308c8c030763fd6297dea8b210d2a77b1`.
 | Source contract | Modern owner / classification |
 |---|---|
 | `MultiTileEntityGearBox.java:65–83`, world/item configuration and jam | `CustomGearboxBlockEntity`, `CustomGearboxBlock`: TRANSLATE_MODEL; world schema1 with identity/covers, item Version1 assembly only. Running RU/rotation never persisted. |
-| Same file `onToolClick2:104–178` | `CustomGearboxInteractions`: KEEP_LOGIC / REWRITE_PLATFORM; real server permission and tool/material payment, gear return, axle toggle, jam, magnifier, canonical hand tachometer10004. |
+| Same file `onToolClick2:104–178` | `CustomGearboxInteractions`: KEEP_LOGIC / REWRITE_PLATFORM, with magnifier-only INTENTIONAL_CHANGE in D188; real server permission and tool/material payment, gear return, axle toggle, jam, magnifier, canonical hand tachometer10004. |
 | Same file `onTick2:182–224`, rotations/checkGears, `doInject:347–410` | `CustomGearboxState`: KEEP_LOGIC; all256 assemblies, signed rotations, invalid-interlock loss, conflicting-input jam, lowest-speed loss, rotating whole-packet output with at most3 geometrical outputs, remainder refusal, free-axis passthrough and ten-tick overspeed grace. |
 | Same file side/energy/visual contracts | Dedicated block/BE/native capability; loaded-current-owner checks, side covers and existing controls; reload-owned six-face baked model with item components and clockwise/counterclockwise animation. REWRITE_PLATFORM. |
 | `Loader_MultiTileEntities.kinetic` thirteen box and medium registrations; `MT` and `ANY.Steel` | `CustomGearboxDefinition`, `B03CustomGearboxRecipeProvider`: TRANSLATE_MODEL.26 exact source assemblies, including both Steel long-stick alternatives and Steel casing alternatives. |
@@ -34,7 +34,7 @@ The existing `MachineBlockAssetsProvider` is the sole writer: a13-ID early dispa
 
 ## Explicit safety differences
 
-[D188](../DECISIONS.md#d188--custom-gearbox-representable-packet-accounting-and-local-self-return-safety) records these deliberate safety differences. The long aggregation boundary accepts only the whole packets representable together at the selected minimum speed. It does not throw/wrap from two independently valid large inputs and does not impose an arbitrary throughput or callback-count cap. Normal source-size inputs retain the source algorithm; signed/minimum-speed/partial-acceptance tests describe the mathematical boundary rather than claiming Java-overflow equivalence.
+[D188](../DECISIONS.md#d188--custom-gearbox-packet-accounting-local-self-return-and-diagnostic-safety) records these deliberate safety differences. The magnifier-only diagnostic safety difference deliberately retains accepted RU rather than copying the source `checkGears` reset; paid soft-hammer/configuration resets are unchanged. The long aggregation boundary accepts only the whole packets representable together at the selected minimum speed. It does not throw/wrap from two independently valid large inputs and does not impose an arbitrary throughput or callback-count cap. Normal source-size inputs retain the source algorithm; signed/minimum-speed/partial-acceptance tests describe the mathematical boundary rather than claiming Java-overflow equivalence.
 
 The remainder refusal is boolean: unlike the source byte, it does not wrap on the256th blocked wakeup and overwrite unpaid old energy. The255/256/257 boundary preserves and later releases exactly the original buffer.
 
@@ -69,7 +69,7 @@ The tool-table native case uses an actual in-grid supplier and does not cover a 
 
 ## Declared native reachability (all NOT_RUN)
 
-Both GameTest holder classes use registered annotations and the existing source-owned template. Ordinary cases are the following15 methods; the two manual methods require separate JVMs and saved-world carryover. Helper methods `box`, `part`, `install`, `cover`, `tick` are used only by those fixtures and operate actual blocks, components, tool interaction and native receivers. Lifecycle `prepare`, `restored`, `load`, `writeMarker`, `readMarker` are reached by physical eviction/drop/restart cases; no production API is widened for them.
+Both GameTest holder classes use registered annotations and the existing source-owned template. Ordinary cases are the following18 methods; the two manual methods require separate JVMs and saved-world carryover. Helper methods `box`, `part`, `install`, `cover`, `tick` are used only by those fixtures and operate actual blocks, components, tool interaction and native receivers. Lifecycle `prepare`, `restored`, `load`, `writeMarker`, `readMarker` are reached by physical eviction/drop/restart cases; no production API is widened for them.
 
 - `sourceCreativeAssemblyDoesNotConsumeGearOrToolDurability`
 - `allThirteenPayRealGearAndAxisToolsAndExposeOnlyConfiguredSides`
@@ -88,6 +88,18 @@ Both GameTest holder classes use registered annotations and the existing source-
 - `futureWrongTypeAndOutOfRangeItemAssembliesRefusePlacementWithoutLosingPaidGears`
 - `prepareGearboxRestart` — manual independent-process phase
 - `verifyGearboxRestartNoTransientReplay` — manual independent-process phase
+
+## PR492 review follow-up — 2026-10-22
+
+Initial published head `f60e5e1f67d0eb671ca0d308405eaee8abbf1a7f` received three Codex findings. This follow-up fixes each within the registered stage and retains the Draft/native gate. Independent static narrow review found no additional P1/P2, but is **not execution or latest-head Codex approval**.
+
+| Finding / changed entry | Actual regression reachability |
+| --- | --- |
+| 4352132036: `CoveredEnergyBlock.useItemOn/useWithoutItem` gate server authority before any generic cover install, adjustment or removal | `B03CustomGearboxGameTests#coverAuthorityProtectsGearboxAndBothExistingHostsWithoutBlockingAuthorizedUse`: actual gearbox/converter/turbine, spectator/mayBuild/mayUse denial, unchanged paid item/owner/inventory, then authorized paid install, real emitter UI adjustment and exactly-one refund. Calls `level.mayInteract` too; the fixture does not simulate server spawn-protection denial. |
+| 4352132053: `CustomGearboxBlockEntity.recheckGears` / magnifier action reads geometry instead of reconfiguring | `CustomGearboxBlockEntityTest#diagnosticRecheckPreservesRetainedPacketsAndTelemetryInsteadOfReconfiguring`; native `#paidMagnifierKeepsRefusedRuUntilARealPumpConsumesIt`: paid tool wear, unchanged owner/rotation, real pump receives retained48 RU, and valid/jammed/invalid diagnostic keys. D188 Decision4 records the intentional difference from source `checkGears:271–275`, not source equivalence. |
+| 4352132067: `CustomGearboxBlock.onExplosionHit/onBlockExploded` stops unreadable owners before vanilla loot/removal | `B03CustomGearboxLifecycleGameTests#realExplosionEntriesPreserveOpaqueOwnersWithoutDropsButDestroyRecoveredBoxes`: future/wrong-type payload exact preservation through both actual destruction entry points, DESTROY and DESTROY_WITH_DECAY, no cover/item duplication; supported restored owner still destroys and drops one shell plus one paid cover. |
+
+These three methods add to the earlier15 ordinary native declarations: **18 ordinary +2 manual restart cases**, all **NOT_RUN**. New NeoForge unit/native source is also **not locally compiled or executed**: available RAM fell to2,068,000kB, below the unchanged2GiB floor, so the guard prevented startup with zero tasks. Historical `compile-final-r5` PASS belongs only to the initial product head. Formal CI169/run39831978903 is likewise attributed only to `f60e5e1`; it was still running at18:47UTC and cannot validate this follow-up. Latest-head formal CI and both reviews are required after publication. No new datagen/provider/model/resource code changed in this follow-up; earlier official generation results remain separately recorded, not relabeled as runtime tests.
 
 ## Identifier-bound test reachability (final candidate)
 

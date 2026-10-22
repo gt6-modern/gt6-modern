@@ -132,6 +132,48 @@ public final class B03CustomGearboxLifecycleGameTests {
     }
 
     @GameTest(template=TEMPLATE,timeoutTicks=40,batch="b03_gearbox_lifecycle")
+    public void realExplosionEntriesPreserveOpaqueOwnersWithoutDropsButDestroyRecoveredBoxes(GameTestHelper helper) {
+        var level=helper.getLevel();
+        var modes=new net.minecraft.world.level.Explosion.BlockInteraction[]{
+            net.minecraft.world.level.Explosion.BlockInteraction.DESTROY,
+            net.minecraft.world.level.Explosion.BlockInteraction.DESTROY_WITH_DECAY};
+        for(int variant=0;variant<2;variant++) {
+            BlockPos pos=helper.absolutePos(new BlockPos(2+2*variant,3,3));var owner=prepare(helper,pos);
+            var supported=owner.saveWithFullMetadata(level.registryAccess());var opaque=supported.copy();
+            if(variant==0) {
+                opaque.getCompound(DATA).putInt("schema_version",2);
+                opaque.getCompound(DATA).putByteArray("future_payload",new byte[]{3,-7,11,0});
+            } else opaque.putString(DATA,"opaque-wrong-type-payload");
+            level.removeBlockEntity(pos);var fresh=BlockEntity.loadStatic(pos,box(24809),opaque,level.registryAccess());
+            require(fresh instanceof CustomGearboxBlockEntity,"opaque explosion fixture owner missing");level.setBlockEntity(fresh);
+            var quarantined=(CustomGearboxBlockEntity)fresh;require(quarantined.hasUnreadableState(),"explosion fixture not quarantined");
+            var before=quarantined.saveWithoutMetadata(level.registryAccess());var state=level.getBlockState(pos);
+            var center=pos.getCenter();var drops=new java.util.ArrayList<ItemStack>();
+            for(var mode:modes) {
+                var explosion=new net.minecraft.world.level.Explosion(level,null,center.x,center.y,center.z,1,false,mode);
+                state.onExplosionHit(level,pos,explosion,(stack,where)->drops.add(stack.copy()));
+                require(level.getBlockEntity(pos)==quarantined&&level.getBlockState(pos).equals(state)
+                    &&before.equals(quarantined.saveWithoutMetadata(level.registryAccess())),"vanilla explosion entry erased/changed opaque owner");
+                state.getBlock().onBlockExploded(state,level,pos,explosion);
+                require(level.getBlockEntity(pos)==quarantined&&level.getBlockState(pos).equals(state)
+                    &&before.equals(quarantined.saveWithoutMetadata(level.registryAccess())),"direct explosion removal erased/changed opaque owner");
+                require(drops.isEmpty()&&level.getEntitiesOfClass(ItemEntity.class,new AABB(pos)).isEmpty(),"opaque explosion refunded shell/gear/cover");
+            }
+            quarantined.loadWithComponents(supported,level.registryAccess());
+            require(!quarantined.hasUnreadableState(),"supported recovery remained opaque");
+            state.onExplosionHit(level,pos,new net.minecraft.world.level.Explosion(level,null,center.x,center.y,center.z,1,false,modes[variant]),
+                (stack,where)->drops.add(stack.copy()));
+            require(level.isEmptyBlock(pos)&&level.getBlockEntity(pos)==null,"supported gearbox became explosion-proof");
+            require(drops.size()==1&&drops.getFirst().is(box(24809).getBlock().asItem())&&drops.getFirst().getCount()==1,
+                "supported explosion changed ordinary box loot");
+            var loose=level.getEntitiesOfClass(ItemEntity.class,new AABB(pos));
+            require(loose.stream().filter(entity->entity.getItem().is(Gt6Items.REDSTONE_EMITTER_COVER.get()))
+                .mapToInt(entity->entity.getItem().getCount()).sum()==1,"supported explosion lost/duplicated paid cover");
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=40,batch="b03_gearbox_lifecycle")
     public void futureWrongTypeAndOutOfRangeItemAssembliesRefusePlacementWithoutLosingPaidGears(GameTestHelper helper) {
         var level=helper.getLevel();BlockPos pos=helper.absolutePos(new BlockPos(3,3,3));
         level.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());

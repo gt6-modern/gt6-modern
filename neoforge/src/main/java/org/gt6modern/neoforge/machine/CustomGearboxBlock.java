@@ -81,6 +81,15 @@ public final class CustomGearboxBlock extends CoveredEnergyBlock {
         boolean willHarvest, net.minecraft.world.level.material.FluidState fluid) {
         return allowsInteraction(level, pos) && super.onDestroyedByPlayer(state, level, pos, player, willHarvest, fluid);
     }
+    @Override protected void onExplosionHit(BlockState state, Level level, BlockPos pos,
+        net.minecraft.world.level.Explosion explosion, java.util.function.BiConsumer<ItemStack, BlockPos> drops) {
+        // Vanilla prepares loot before the removal hook; preserve opaque owners before either step.
+        if (allowsInteraction(level, pos)) super.onExplosionHit(state, level, pos, explosion, drops);
+    }
+    @Override public void onBlockExploded(BlockState state, Level level, BlockPos pos,
+        net.minecraft.world.level.Explosion explosion) {
+        if (allowsInteraction(level, pos)) super.onBlockExploded(state, level, pos, explosion);
+    }
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.item.Item.TooltipContext context,
         java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);

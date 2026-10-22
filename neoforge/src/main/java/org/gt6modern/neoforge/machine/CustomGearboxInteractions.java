@@ -82,9 +82,9 @@ final class CustomGearboxInteractions {
                 player.displayClientMessage(Component.translatable("message.gt6modern.custom_gearbox.rotation", host.state().transferredLast()), false);
             }
             case "magnifyingglass" -> {
-                host.recheckGears();
+                boolean valid = host.recheckGears();
                 player.displayClientMessage(Component.translatable("message.gt6modern.custom_gearbox."
-                    + (!host.state().gearsWork() ? "invalid" : host.state().jammed() ? "jammed" : "valid")), false);
+                    + (!valid ? "invalid" : host.state().jammed() ? "jammed" : "valid")), false);
             }
             default -> throw new IllegalStateException("Unknown gearbox action");
         }

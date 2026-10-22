@@ -77,6 +77,86 @@ public final class B03CustomGearboxGameTests {
         CustomGearboxBlockEntity.serverTick(host.getLevel(),host.getBlockPos(),host.getBlockState(),host);
     }
 
+    @GameTest(template=TEMPLATE,timeoutTicks=50,batch="b03_gearbox")
+    public void coverAuthorityProtectsGearboxAndBothExistingHostsWithoutBlockingAuthorizedUse(GameTestHelper helper) {
+        var level=helper.getLevel();var pos=helper.absolutePos(new BlockPos(3,3,3));
+        var allowed=helper.makeMockPlayer(GameType.SURVIVAL);allowed.setPos(pos.getCenter().add(2,0,0));
+        var converter=Gt6Blocks.machineBlocks().values().stream().map(java.util.function.Supplier::get)
+            .filter(b->b instanceof org.gt6modern.neoforge.machine.EnergyConverterBlock).findFirst().orElseThrow();
+        var turbine=Gt6Blocks.machineBlocks().values().stream().map(java.util.function.Supplier::get)
+            .filter(b->b instanceof org.gt6modern.neoforge.machine.SteamTurbineBlock).findFirst().orElseThrow();
+        for(var state:List.of(box(24809),converter.defaultBlockState(),turbine.defaultBlockState())) {
+            level.setBlockAndUpdate(pos,state);
+            var host=(org.gt6modern.neoforge.machine.CoveredEnergyBlockEntity)level.getBlockEntity(pos);
+            for(int mode=0;mode<3;mode++) {
+                final int deniedMode=mode;
+                var denied=new Player(level,pos,0,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"cover-denied")) {
+                    public boolean isSpectator(){return deniedMode==0;} public boolean isCreative(){return false;}
+                    public boolean isLocalPlayer(){return true;}
+                    @Override public boolean mayUseItemAt(BlockPos p,Direction side,ItemStack item){return deniedMode!=2;}
+                };
+                denied.getAbilities().mayBuild=mode!=1;denied.setPos(pos.getCenter().add(2,0,0));
+                var item=new ItemStack(Gt6Items.REDSTONE_EMITTER_COVER.get());var before=item.copy();
+                require(!use(level,pos,Direction.UP,denied,item).consumesAction()&&ItemStack.matches(before,item)
+                    &&host.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.UP).isEmpty(),"denied generic cover install "+mode);
+                cover(level,pos,allowed,Direction.UP);
+                var ui=new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(pos.getX()+.125,pos.getY()+1,pos.getZ()+.125),Direction.UP,pos,false);
+                var snapshot=host.saveWithFullMetadata(level.registryAccess());
+                denied.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+                for(boolean sneak:new boolean[]{false,true}) {
+                    denied.setShiftKeyDown(sneak);
+                    require(!state.useWithoutItem(level,denied,ui).consumesAction()
+                        &&snapshot.equals(host.saveWithFullMetadata(level.registryAccess()))
+                        &&denied.getInventory().items.stream().allMatch(ItemStack::isEmpty),"denied cover toggle/removal mutated or refunded "+mode);
+                }
+                allowed.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);allowed.setShiftKeyDown(false);
+                require(state.useWithoutItem(level,allowed,ui).consumesAction()&&state.getSignal(level,pos,Direction.DOWN)==15,
+                    "authorized ordinary cover adjustment failed");
+                allowed.setShiftKeyDown(true);
+                require(state.useWithoutItem(level,allowed,hit(pos,Direction.UP)).consumesAction()
+                    &&host.attachments().attachment(org.gt6modern.core.attachment.AttachmentSide.UP).isEmpty(),"authorized cover removal failed");
+                require(allowed.getInventory().items.stream().filter(i->i.is(Gt6Items.REDSTONE_EMITTER_COVER.get())).mapToInt(ItemStack::getCount).sum()==1,"authorized cover refund not exactly one");
+                allowed.getInventory().clearContent();allowed.setShiftKeyDown(false);
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template=TEMPLATE,timeoutTicks=50,batch="b03_gearbox")
+    public void paidMagnifierKeepsRefusedRuUntilARealPumpConsumesIt(GameTestHelper helper) {
+        var level=helper.getLevel();var pos=helper.absolutePos(new BlockPos(3,3,3));level.setBlockAndUpdate(pos,box(24809));
+        var messages=new java.util.ArrayList<String>();
+        var player=new Player(level,pos,0,new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(),"gearbox-inspect")) {
+            public boolean isSpectator(){return false;} public boolean isCreative(){return false;}
+            public boolean isLocalPlayer(){return true;}
+            @Override public void displayClientMessage(net.minecraft.network.chat.Component message,boolean overlay) {
+                if(message.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents translated)
+                    messages.add(translated.getKey());
+            }
+        };player.setPos(pos.getCenter().add(2,0,0));
+        install(level,pos,player,"wood_treated",Direction.WEST,Direction.SOUTH);
+        var host=(CustomGearboxBlockEntity)level.getBlockEntity(pos);var receiver=host.nativeEnergyHandler(Direction.WEST);
+        require(receiver.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION,16,3),false).acceptedPackets()==3,"initial RU missing");
+        tick(host);var saved=host.saveWithFullMetadata(level.registryAccess());int rotation=host.rotationData();
+        var lens=tool("magnifying_glass");
+        for(int i=0;i<2;i++)require(use(level,pos,Direction.UP,player,lens).consumesAction(),"paid magnifier refused");
+        require(messages.equals(List.of("message.gt6modern.custom_gearbox.valid","message.gt6modern.custom_gearbox.valid")),"valid diagnostic changed");
+        require(ToolItemStateAdapter.read(lens).orElseThrow().damage()==2&&saved.equals(host.saveWithFullMetadata(level.registryAccess()))
+            &&rotation==host.rotationData(),"inspection payment or visible state changed incorrectly");
+        level.setBlockAndUpdate(pos.south(),B03AxleTransferGameTests.pump(Direction.SOUTH));
+        require(receiver.receive(new EnergyPacket(StarterEnergyTypes.KINETIC_ROTATION,16,1),false).acceptedPackets()==0,"diagnostic lost remainder and accepted replacement");
+        tick(host);var pump=(RotationalPumpBlockEntity)level.getBlockEntity(pos.south());
+        require(pump.state().storedRu()==48&&host.rotationReading().value()==48,"diagnostic destroyed previously accepted RU");
+        require(use(level,pos,Direction.UP,player,tool("softhammer")).consumesAction(),"paid jam toggle failed");
+        require(use(level,pos,Direction.UP,player,lens).consumesAction()
+            &&messages.getLast().equals("message.gt6modern.custom_gearbox.jammed"),"jammed diagnostic changed");
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());level.setBlockAndUpdate(pos,box(24809));
+        install(level,pos,player,"wood_treated",Direction.WEST,Direction.EAST);
+        require(use(level,pos,Direction.UP,player,lens).consumesAction()
+            &&messages.getLast().equals("message.gt6modern.custom_gearbox.invalid"),"invalid diagnostic changed");
+        helper.succeed();
+    }
+
     @GameTest(template=TEMPLATE,timeoutTicks=40,batch="b03_gearbox")
     public void sourceCreativeAssemblyDoesNotConsumeGearOrToolDurability(GameTestHelper helper) {
         var level=helper.getLevel();var player=helper.makeMockPlayer(GameType.CREATIVE);

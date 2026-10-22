@@ -69,7 +69,8 @@ public final class CustomGearboxBlockEntity extends CoveredEnergyBlockEntity {
         gearbox.configure(configuration); changedConfiguration();
     }
     void toggleJam() { boolean jam = !gearbox.jammed(); gearbox.configure(configuration()); gearbox.setJammed(jam); changedConfiguration(); }
-    void recheckGears() { boolean jam = gearbox.jammed(); gearbox.configure(configuration()); gearbox.setJammed(jam); changedConfiguration(); }
+    // Geometry is computed from the current assembly, not cached: inspection must not reset accepted RU.
+    boolean recheckGears() { return gearbox.gearsWork(); }
     private boolean connected(Direction side) {
         if (side == null) return false;
         int axis = gearbox.axleAxis();

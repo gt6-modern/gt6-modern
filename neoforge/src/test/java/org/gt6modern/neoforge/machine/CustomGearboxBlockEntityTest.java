@@ -92,4 +92,22 @@ class CustomGearboxBlockEntityTest {
         update.putInt("gear_configuration", -1); host.handleUpdateTag(update, REGISTRIES);
         assertEquals(5, host.configuration());
     }
+    @Test void diagnosticRecheckPreservesRetainedPacketsAndTelemetryInsteadOfReconfiguring() {
+        var host = owner(24779); host.configure(5);
+        assertEquals(3, host.state().inject(0, 16, 3, false, (s,v,n) -> 0).acceptedPackets());
+        host.state().tick((s,v,n) -> 0);
+        long power=host.state().currentPower(), speed=host.state().currentSpeed();
+        int rotations=host.rotationData(), inputs=host.state().lastInputSides();
+        assertTrue(host.recheckGears()); assertTrue(host.recheckGears());
+        assertEquals(power,host.state().currentPower()); assertEquals(speed,host.state().currentSpeed());
+        assertEquals(rotations,host.rotationData()); assertEquals(inputs,host.state().lastInputSides());
+        assertEquals(0,host.rotationReading().value()); assertFalse(host.state().jammed());
+        assertEquals(0,host.state().inject(0,16,1,false,(s,v,n)->0).acceptedPackets());
+        host.state().tick((s,v,n)->n);
+        assertEquals(48,host.rotationReading().value()); assertEquals(0,host.state().currentPower());
+        assertTrue(host.recheckGears()); assertEquals(48,host.rotationReading().value());
+        host.state().setJammed(true); assertTrue(host.recheckGears()); assertTrue(host.state().jammed());
+        host.configure(21); assertFalse(host.recheckGears());
+    }
+
 }
