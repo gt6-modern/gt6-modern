@@ -52,6 +52,13 @@ public final class MachineBlockAssetsProvider implements DataProvider {
                 entry.id().namespace(), entry.id().path()
             );
             String path = id.getPath(); // e.g. machine/autotool/15001
+            if (CustomGearboxAssets.handles(entry)) {
+                Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.model(entry), assets.resolve("models/block/" + path + ".json")));
+                writes.add(DataProvider.saveStable(cache, CustomGearboxAssets.item(id), assets.resolve("models/item/" + path + ".json")));
+                continue;
+            }
             if (org.gt6modern.neoforge.machine.AdvancedButtonRuntime.handles(entry)) {
                 Path assets = output.getOutputFolder(PackOutput.Target.RESOURCE_PACK).resolve(Gt6ModernCore.MOD_ID);
                 writes.add(DataProvider.saveStable(cache, AdvancedButtonAssets.blockstate(id), assets.resolve("blockstates/" + path + ".json")));

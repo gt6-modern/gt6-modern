@@ -175,6 +175,9 @@ public abstract class CoveredEnergyBlockEntity extends BlockEntity implements Si
         if (block instanceof SteamTurbineBlock turbine) {
             return turbine.entry().id().toString();
         }
+        if (block instanceof CustomGearboxBlock gearbox) {
+            return gearbox.entry().id().toString();
+        }
         return null;
     }
 

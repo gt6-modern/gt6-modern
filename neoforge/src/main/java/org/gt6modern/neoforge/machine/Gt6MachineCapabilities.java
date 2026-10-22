@@ -147,6 +147,8 @@ public final class Gt6MachineCapabilities {
             Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::fluidHandler);
         event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
             Gt6BlockEntities.STEAM_TURBINE.get(), SteamTurbineBlockEntity::nativeEnergyHandler);
+        event.registerBlockEntity(Gt6EnergyCapabilities.NATIVE_PACKET_ENERGY,
+            Gt6BlockEntities.CUSTOM_GEARBOX.get(), CustomGearboxBlockEntity::nativeEnergyHandler);
         // P12-E06 S5: the dedicated passive battery BE owns the single-block battery
         // rows (BatteryEU/AdvEU/LU, Power Cells). The ZPM stays on the generic shell
         // because the modern family catalog has no QU family yet.

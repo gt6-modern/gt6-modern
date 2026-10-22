@@ -49,6 +49,24 @@ public final class StarterTranslations {
         translations.put("tooltip.gt6modern.ender_garbage_bin.limits", locale.equals(ZH_CN)
             ? "黑名单物品与超出池容量的部分会被销毁" : "Blacklisted items and amounts beyond the pool limits are lost");
         addFilterTranslations(translations, locale);
+        translations.put("message.gt6modern.custom_gearbox.missing_gear", locale.equals(ZH_CN) ? "背包中没有对应材料的齿轮！" : "No gear of the corresponding material in your inventory!");
+        translations.put("message.gt6modern.custom_gearbox.accepts", locale.equals(ZH_CN) ? "输入面：%1$s" : "Accepts from %1$s");
+        translations.put("message.gt6modern.custom_gearbox.emits", locale.equals(ZH_CN) ? "输出面：%1$s" : "Emits to %1$s");
+        translations.put("message.gt6modern.custom_gearbox.rotation", locale.equals(ZH_CN) ? "%1$s RU/t" : "%1$s RU/t");
+        translations.put("message.gt6modern.custom_gearbox.invalid", locale.equals(ZH_CN) ? "齿轮啮合错误！" : "Gears are interlocked improperly!");
+        translations.put("message.gt6modern.custom_gearbox.jammed", locale.equals(ZH_CN) ? "齿轮啮合正确，但已卡死！" : "Gears are interlocked properly, but jammed!");
+        translations.put("message.gt6modern.custom_gearbox.valid", locale.equals(ZH_CN) ? "齿轮啮合正确。" : "Gears are interlocked properly.");
+        translations.put("tooltip.gt6modern.custom_gearbox.speed", locale.equals(ZH_CN) ? "最大转速：%1$s RU" : "Maximum speed: %1$s RU");
+        translations.put("tooltip.gt6modern.custom_gearbox.wrench", locale.equals(ZH_CN) ? "扳手：安装或拆卸背包中的齿轮" : "Wrench: install or remove gears from your inventory");
+        translations.put("tooltip.gt6modern.custom_gearbox.monkeywrench", locale.equals(ZH_CN) ? "活动扳手：改变轴方向" : "Monkey wrench: change axle direction");
+        translations.put("tooltip.gt6modern.custom_gearbox.softhammer", locale.equals(ZH_CN) ? "软锤：切换卡死状态；放大镜：查看啮合" : "Soft hammer: toggle jam; magnifying glass: inspect interlock");
+        translations.put("direction.gt6modern.down", locale.equals(ZH_CN) ? "下" : "Down");
+        translations.put("direction.gt6modern.up", locale.equals(ZH_CN) ? "上" : "Up");
+        translations.put("direction.gt6modern.north", locale.equals(ZH_CN) ? "北" : "North");
+        translations.put("direction.gt6modern.south", locale.equals(ZH_CN) ? "南" : "South");
+        translations.put("direction.gt6modern.west", locale.equals(ZH_CN) ? "西" : "West");
+        translations.put("direction.gt6modern.east", locale.equals(ZH_CN) ? "东" : "East");
+
         translations.put("message.gt6modern.steam_turbine.clockwise", locale.equals(ZH_CN)
             ? "顺时针" : "Clockwise");
         translations.put("message.gt6modern.steam_turbine.counterclockwise", locale.equals(ZH_CN)

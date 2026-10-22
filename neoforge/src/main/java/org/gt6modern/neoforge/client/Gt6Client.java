@@ -36,6 +36,7 @@ public final class Gt6Client {
     static final List<BakedModelInstaller> BAKED_MODEL_INSTALLERS = List.of(
         CellModels::install,
         ToolMoldModels::install,
+        CustomGearboxModels::install,
         ToolJuicerModels::install,
         FilterModels::install,
         MaterialBookshelfModels::install,
@@ -280,6 +281,10 @@ public final class Gt6Client {
         );
         event.registerBlockEntityRenderer(
             Gt6BlockEntities.STEAM_TURBINE.get(),
+            SideAttachmentRenderer::new
+        );
+        event.registerBlockEntityRenderer(
+            Gt6BlockEntities.CUSTOM_GEARBOX.get(),
             SideAttachmentRenderer::new
         );
         // P12-E02 S2: machines host covers too, so their family shells need the same renderer.

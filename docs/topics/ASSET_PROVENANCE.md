@@ -3453,3 +3453,16 @@ plain, ambient lighting, existing source-coordinate single-chest geometry and
 cubic lid hinge. Its closed item model uses the same source UVs and tint rule.
 The colored bytes match wood reinforcement; the distinct loot plain atlas is
 retained. The material Chest/Locker family remains exactly 180 entries.
+
+## B03 custom gearbox six-face overlays (2026-10-22)
+
+Source repository `GregTech6/gregtech6`, pinned commit `3703e40308c8c030763fd6297dea8b210d2a77b1`; source directory `src/main/resources/assets/gregtech/textures/blocks/iconsets/`. `LICENSE.assets` declares these non-logo mechanical textures CC0 1.0. Existing `gearbox.png` is reused unchanged and byte-matches pinned `GEARBOX.png`. PNGs inspected: mechanical axle/gear artwork, no logo. All six imported resources byte-match the pinned source; both animation metadata files already use LF.
+
+| Pinned source file | Destination under `neoforge/src/main/resources/assets/gt6modern/textures/block/machine/gearbox/` | Pinned source SHA-256 |
+|---|---|---|
+| `GEARBOX_AXLE.png` | `gearbox_axle.png` | `fc371914834fefc47d2e8f9d99cbe8a2fddb8b1e6e65cdd061675bcaf19812f9` |
+| `GEAR.png` | `gear.png` | `92d0ef64d1d8ba362452a6edc9dda236c6749d2ce18db7b72c81c45c87706db2` |
+| `GEAR_CLOCKWISE.png` | `gear_clockwise.png` | `0f21211109241a93f6e8a69c4a0e3c63f1d4f60351f6ca298998b8c7281b9a2d` |
+| `GEAR_CLOCKWISE.png.mcmeta` | `gear_clockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
+| `GEAR_COUNTERCLOCKWISE.png` | `gear_counterclockwise.png` | `95354cb9ba21dba5dabcef52166a8e90e3fc7dc14b61067ee356ab131b569594` |
+| `GEAR_COUNTERCLOCKWISE.png.mcmeta` | `gear_counterclockwise.png.mcmeta` | `0bd43575154509602b758f82f1332e6528cf6d143a62d1a1cc83a80d335beb12` |
