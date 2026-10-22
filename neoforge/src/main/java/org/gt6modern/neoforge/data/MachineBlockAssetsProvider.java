@@ -1001,6 +1001,12 @@ public final class MachineBlockAssetsProvider implements DataProvider {
     private static JsonObject s7CubeOverlayJson(S7Texture t) {
         String base = "gt6modern:block/machine/" + t.dir() + "/";
         JsonObject root = new JsonObject();
+        // A model with `elements` and no parent inherits no display transforms, so every
+        // BlockItem using it - including the catalog `machine/placeable/*` rows - rendered
+        // untransformed in inventories, on the ground and in the hand.
+        // minecraft:block/block supplies that standard set without contributing an element
+        // of its own, so world rendering is unchanged.
+        root.addProperty("parent", "minecraft:block/block");
         root.addProperty("render_type", "minecraft:cutout_mipped");
         JsonObject textures = new JsonObject();
         textures.addProperty("particle", base + "colored/" + t.side());

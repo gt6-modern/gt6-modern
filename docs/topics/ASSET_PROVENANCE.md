@@ -3465,10 +3465,11 @@ involved: all 18 sprites are machine-shell icon layers. Source paths below are
 relative to the legacy repository's `src/main/resources`; modern paths are
 relative to `neoforge/src/main/resources/assets/gt6modern`. Every file was
 copied byte-for-byte from `git archive` of the pinned commit (not from a
-Windows working tree), and each `sha256` below is the committed blob hash
-(`git hash-object --no-filters`), which equals the PNG file bytes. No
-`.mcmeta` file belongs to this family, so the CRLF caveat recorded for
-`.mcmeta` rows does not apply here.
+Windows working tree). Each `sha256` below is the **raw SHA-256 of the PNG file
+bytes**, reproducible with `sha256sum <path>` or `Get-FileHash -Algorithm
+SHA256`. It is deliberately not a Git object id: `git hash-object --no-filters`
+produces a 40-character SHA-1 over the blob object, which would not reproduce
+this table. No
 
 The destination tree mirrors the legacy directory names exactly. Note the
 deliberate asymmetry: both bumbliaries name their side face `sides`, while the
