@@ -761,13 +761,42 @@ printf 'captured_families=%s\n' "$published" >> "$report_directory/summary.txt"
 # and attested counts into the tracked manifest. Regenerate before declaring PASS,
 # or --check and VisualFamiliesManifestTest fail on every successful run.
 # Staging succeeded: commit it into the tracked tree, then let the derivation read it.
-cp "$staged_dir"/t127h-family-*.png "$publish_dir/" 2>/dev/null || true
+# Every staged PNG must actually land. Swallowing cp's failure here would let a run
+# report PASS while some family's evidence was never published: the derivation would
+# simply mark that family pending, --check would validate the new state, and the
+# summary would still claim a pass.
+for staged_png in "$staged_dir"/t127h-family-*.png; do
+    [[ -e $staged_png ]] || continue
+    cp "$staged_png" "$publish_dir/" \
+        || fail "Could not publish $(basename "$staged_png") into $publish_dir"
+done
+# The derivation reads the tracked directory, so publishing and validating cannot be
+# split. Back up what is there first and restore it on any failure, so a lane that does
+# not reach PASS leaves the tracked evidence exactly as it found it.
+manifest_path="$publish_dir/visual-families-manifest.json"
+restore_publication() {
+    if [[ -f $report_directory/publish-backup/attestation.json ]]; then
+        cp "$report_directory/publish-backup/attestation.json" "$attestation"
+    else
+        rm -f "$attestation"
+    fi
+    if [[ -f $report_directory/publish-backup/manifest.json ]]; then
+        cp "$report_directory/publish-backup/manifest.json" "$manifest_path"
+    fi
+}
+mkdir -p "$report_directory/publish-backup"
+[[ -f $attestation ]]   && cp "$attestation"   "$report_directory/publish-backup/attestation.json"
+[[ -f $manifest_path ]] && cp "$manifest_path" "$report_directory/publish-backup/manifest.json"
+
 cp "$staged_dir/t127h-capture-attestation.json" "$attestation"
 if ! node "$repository_root/qa/derive-visual-families.js" >> "$report_directory/derive.log" 2>&1; then
+    restore_publication
     fail 'Could not regenerate the visual-family manifest after publishing the capture attestation'
 fi
-node "$repository_root/qa/derive-visual-families.js" --check >> "$report_directory/derive.log" 2>&1 \
-    || fail 'The regenerated manifest does not match the deterministic derivation'
+if ! node "$repository_root/qa/derive-visual-families.js" --check >> "$report_directory/derive.log" 2>&1; then
+    restore_publication
+    fail 'The regenerated manifest does not match the deterministic derivation'
+fi
 
 # Written last: everything above must have succeeded for the run to claim a pass.
 # Appended, not truncated - the fields accumulated above are the run's evidence.
