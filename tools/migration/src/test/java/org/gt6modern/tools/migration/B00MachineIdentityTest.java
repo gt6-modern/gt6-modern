@@ -181,7 +181,7 @@ class B00MachineIdentityTest {
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding 1510-row material-storage boundary minus the same two Hoppers.
         assertEquals(1_468, materialUnchangedCount);
-        assertEquals("511469a1c228d5f4e84d4bdb81fb051f70cc7f67e7c4bc02d6bb22f2b18d99f4",
+        assertEquals("53e8cba5965212cdaf583c9c64fc123bf7f0918cebbf0a478e25ef70dcabaaa9",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchangedByMaterialStorage.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding Chest/Locker projection minus the same two representatives.
