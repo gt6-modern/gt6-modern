@@ -207,9 +207,9 @@
     },
     {
       "sourceEntryKey": "energy_transport/multitileentitylaserbuildcraft-ecbf88dbd8c614af",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10071",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityLaserBuildcraft is now represented by the T127E machine catalog under family buildcraft_compat with concrete world behavior.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -1097,9 +1097,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentitycoolerflux-adc681fca3077bf1",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11161",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityCoolerFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -1238,9 +1238,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentitydynamoflux-b6c23739d8adcdd1",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11111",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityDynamoFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -1299,9 +1299,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentityengineflux-70e0e873966a2f4c",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11011",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityEngineFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -1733,9 +1733,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentityheaterflux-7edd58fb122ad248",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11001",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityHeaterFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -1895,9 +1895,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentitylaserbuildcraft-9e61c0dd1fe5e915",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10071",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityLaserBuildcraft is represented by the data-driven machine catalog under family buildcraft_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -1916,9 +1916,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentitylaserflux-a668dc9a9d817a40",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11101",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityLaserFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -2047,9 +2047,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentitymagnetflux-a4e06f84891342b7",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11031",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityMagnetFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -2389,9 +2389,9 @@
     },
     {
       "sourceEntryKey": "machines/multitileentitymotorflux-aeecf488dfd38724",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11021",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine class MultiTileEntityMotorFlux is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15538,9 +15538,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-824-c35-180d1c7c5f7238a0",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11001",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Heater (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityHeaterFlux, id 11001) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15549,9 +15549,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-825-c35-bb11fca639783fe4",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11002",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Heater (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityHeaterFlux, id 11002) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15560,9 +15560,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-826-c35-12a6b4852e10d654",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11003",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Heater (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityHeaterFlux, id 11003) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15571,9 +15571,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-827-c35-560a30b1b3c2fe74",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11004",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Heater (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityHeaterFlux, id 11004) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15582,9 +15582,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-828-c35-f6fdc37f595a32f8",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11005",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Heater (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityHeaterFlux, id 11005) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15643,9 +15643,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-840-c35-9b32e1104068b914",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11011",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Engine (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityEngineFlux, id 11011) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15654,9 +15654,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-841-c35-1ec9af95d81e4c13",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11012",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Engine (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityEngineFlux, id 11012) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15665,9 +15665,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-842-c35-1e647ef4da1824e4",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11013",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Engine (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityEngineFlux, id 11013) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15676,9 +15676,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-843-c35-fe24d166947a6258",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11014",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Engine (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityEngineFlux, id 11014) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15687,9 +15687,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-844-c35-707d687b3d4e0a0b",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11015",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Engine (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityEngineFlux, id 11015) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15748,9 +15748,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-856-c35-2cc1979d1373a6de",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11021",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Motor (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityMotorFlux, id 11021) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15759,9 +15759,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-857-c35-7f6d6058d9acf882",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11022",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Motor (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityMotorFlux, id 11022) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15770,9 +15770,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-858-c35-50fa52901439c83c",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11023",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Motor (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityMotorFlux, id 11023) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15781,9 +15781,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-859-c35-673a43c90c918890",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11024",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Motor (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityMotorFlux, id 11024) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15792,9 +15792,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-860-c35-ff06fab80efb5ba8",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11025",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Motor (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityMotorFlux, id 11025) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15853,9 +15853,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-872-c35-3a256159f0cc19d6",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11031",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Magnet (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityMagnetFlux, id 11031) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15864,9 +15864,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-873-c35-6067cd92078d4cad",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11032",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Magnet (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityMagnetFlux, id 11032) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15875,9 +15875,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-874-c35-1d33b518eea3b9a9",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11033",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Magnet (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityMagnetFlux, id 11033) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15886,9 +15886,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-875-c35-60f51a02edaf8d1a",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11034",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Magnet (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityMagnetFlux, id 11034) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -15897,9 +15897,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-876-c35-1a1423743574168c",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11035",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Magnet (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityMagnetFlux, id 11035) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16108,9 +16108,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-921-c35-dd44fc32b379d3b8",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10071",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Buildcraft Assembly Laser (\"               +VN[1]+\") (legacy class MultiTileEntityLaserBuildcraft, id 10071) is represented by the data-driven machine catalog under family buildcraft_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16119,9 +16119,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-922-c35-f318eec289e92065",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10072",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Buildcraft Assembly Laser (\"               +VN[2]+\") (legacy class MultiTileEntityLaserBuildcraft, id 10072) is represented by the data-driven machine catalog under family buildcraft_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16130,9 +16130,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-923-c35-b4f6739e2dee27fa",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10073",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Buildcraft Assembly Laser (\"               +VN[3]+\") (legacy class MultiTileEntityLaserBuildcraft, id 10073) is represented by the data-driven machine catalog under family buildcraft_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16141,9 +16141,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-924-c35-af12a2c06ca8cfd1",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10074",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Buildcraft Assembly Laser (\"               +VN[4]+\") (legacy class MultiTileEntityLaserBuildcraft, id 10074) is represented by the data-driven machine catalog under family buildcraft_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16152,9 +16152,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-925-c35-477365bb7d601c17",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/buildcraft_compat/10075",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Buildcraft Assembly Laser (\"               +VN[5]+\") (legacy class MultiTileEntityLaserBuildcraft, id 10075) is represented by the data-driven machine catalog under family buildcraft_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16213,9 +16213,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-937-c35-a89eadc0b108981b",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11101",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Laser (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityLaserFlux, id 11101) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16224,9 +16224,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-938-c35-039d2917129fee44",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11102",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Laser (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityLaserFlux, id 11102) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16235,9 +16235,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-939-c35-eecca824daa106fd",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11103",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Laser (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityLaserFlux, id 11103) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16246,9 +16246,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-940-c35-4acfa9272cfe9279",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11104",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Laser (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityLaserFlux, id 11104) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16257,9 +16257,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-941-c35-78da24762c653626",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11105",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Laser (\"                    +aMat.getLocal()+\") (legacy class MultiTileEntityLaserFlux, id 11105) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16318,9 +16318,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-953-c35-197732b1e61959b9",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11111",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Dynamo (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityDynamoFlux, id 11111) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16329,9 +16329,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-954-c35-1f9c6333d1f328a9",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11112",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Dynamo (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityDynamoFlux, id 11112) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16340,9 +16340,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-955-c35-be83d0b6f7aa27bb",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11113",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Dynamo (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityDynamoFlux, id 11113) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16351,9 +16351,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-956-c35-71fe6defb7561d7f",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11114",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Dynamo (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityDynamoFlux, id 11114) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16362,9 +16362,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-957-c35-9998bafeb245cb9e",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11115",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Flux Dynamo (\"                   +aMat.getLocal()+\") (legacy class MultiTileEntityDynamoFlux, id 11115) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16543,9 +16543,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-992-c35-1622bfc8cbae5790",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11161",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Thermofluxic Cooler (\"           +aMat.getLocal()+\") (legacy class MultiTileEntityCoolerFlux, id 11161) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16554,9 +16554,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-993-c35-045d880abf563e63",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11162",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Thermofluxic Cooler (\"           +aMat.getLocal()+\") (legacy class MultiTileEntityCoolerFlux, id 11162) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16565,9 +16565,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-994-c35-08b29dc0041a591e",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11163",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Thermofluxic Cooler (\"           +aMat.getLocal()+\") (legacy class MultiTileEntityCoolerFlux, id 11163) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16576,9 +16576,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-995-c35-bf5ffa0e02d28661",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11164",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Thermofluxic Cooler (\"           +aMat.getLocal()+\") (legacy class MultiTileEntityCoolerFlux, id 11164) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
@@ -16587,9 +16587,9 @@
     },
     {
       "sourceEntryKey": "multitile_registrations/src-main-java-gregtech-loaders-b-loader_multitileentities.java-996-c35-a0f6235aab96e024",
-      "resolution": "PHASE_13_COMPAT",
+      "resolution": "DROP_PENDING",
       "target": "gt6modern:machine/flux_compat/11165",
-      "decision": "D073",
+      "decision": "D188",
       "evidence": "Machine variant Thermofluxic Cooler (\"           +aMat.getLocal()+\") (legacy class MultiTileEntityCoolerFlux, id 11165) is represented by the data-driven machine catalog under family flux_compat with deterministic side/energy/recipe parameters.",
       "testEvidence": [
         "LegacyMachineCatalogGeneratorTest",
