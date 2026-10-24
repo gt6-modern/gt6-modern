@@ -177,6 +177,29 @@ class MachineBlockAssetsProviderTest {
     }
 
     /**
+     * D188 (#495 option 1): the 40 compatibility rows are not registered, so datagen
+     * must not emit their blockstate/model/item-model resources. The historical PNG
+     * textures stay packaged; only the generated JSON surface is withdrawn.
+     */
+    @Test
+    void compatibilityFamiliesProduceNoGeneratedResources() {
+        for (String family : new String[] {"buildcraft_compat", "flux_compat"}) {
+            for (String path : new String[] {
+                "/assets/gt6modern/blockstates/machine/" + family + "/10071.json",
+                "/assets/gt6modern/models/block/machine/" + family + "/11001.json",
+                "/assets/gt6modern/models/item/machine/" + family + "/11001.json",
+                "/data/gt6modern/loot_table/blocks/machine/" + family + "/11001.json"
+            }) {
+                assertEquals(null, getClass().getResource(path),
+                    "D188 generated resource must be absent: " + path);
+            }
+        }
+        // Historical source textures remain available for provenance.
+        assertTrue(getClass().getResource(
+            "/assets/gt6modern/textures/block/machine/heaters/heat_flux/colored/front.png") != null);
+    }
+
+    /**
      * The burning_* / hot_fluid generators are the only S4 families whose legacy icon sets
      * name all six faces (bottom, top, left, front, right, back). Routing them through the
      * front/back/side S4 shape lost three of those faces: their dirs have no side.png, so

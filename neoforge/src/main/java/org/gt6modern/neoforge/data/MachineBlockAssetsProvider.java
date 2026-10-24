@@ -48,6 +48,9 @@ public final class MachineBlockAssetsProvider implements DataProvider {
             chestLockerAssets.resolve("models/block/machine/storage_item/drawer_vertical.json")));
         for (MachineCatalogEntry entry : catalog.entries()) {
             if (Gt6Blocks.isTreeHole(entry) || Gt6Blocks.isSapBag(entry)) continue; // Specialized CC0 tree geometry provider.
+            // D188: no generated blockstate/model/item model for the 40 rows that
+            // have no modern registration; their historical PNGs stay in the tree.
+            if (!entry.family().isModernRegistrationEligible()) continue;
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 entry.id().namespace(), entry.id().path()
             );
