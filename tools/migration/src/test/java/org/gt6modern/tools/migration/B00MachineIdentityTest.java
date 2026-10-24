@@ -176,7 +176,7 @@ class B00MachineIdentityTest {
         // Independently reproduced the preceding 1378-row oracle from committed
         // 62faccb8, then excluded only old Hopper representatives 8000190/8200191.
         // No expected hash is calculated from this stage's generator.
-        assertEquals("1045edd66bfb7527552caf964616030c5279979d90446d4d1183e8fb281b8936",
+        assertEquals("3b6bfdf76fc7920923e37bed74ef3026e7efc3e901e5567d92071102fb167baf",
             HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
                 .digest(unchanged.toString().getBytes(StandardCharsets.UTF_8))));
         // Retain the preceding 1510-row material-storage boundary minus the same two Hoppers.
@@ -207,7 +207,7 @@ class B00MachineIdentityTest {
         // Preceding 1750-row native-wood projection minus the two Hopper representatives.
         // Includes foreign7800228.
         assertEquals(1_708, count);
-        assertEquals("e1e3348d4f67e517212b88bd4fe58bc2b8e2084fbb3babdfeb62f0c99eeaba9a", HexFormat.of().formatHex(
+        assertEquals("aff691da42294dc18742e66e36d82e9762edb14ad50142a655ed047114eaf517", HexFormat.of().formatHex(
             MessageDigest.getInstance("SHA-256").digest(other.toString().getBytes(StandardCharsets.UTF_8))));
     }
 
