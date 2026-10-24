@@ -1314,3 +1314,15 @@ Candidate implementation and verification status: [stage report](reports/B03-STE
 ## B04 Tachometer source assembly/reset stage — 2026-10-19
 
 `Loader_MultiTileEntities.java:1998` (pinned3703e403): **TRANSLATE_MODEL** for source `WGW/YXY/WPW` component-aware assembly, **KEEP_LOGIC** for fresh canonical identity reset via existing fixed-output `SourceShapelessRecipe`. Registration preserves full Brass gears, four RedAlloy fine wires, TinAlloy double plate, colorless glass and consumed handheld10004. No measurement/runtime rewrite. Handheld10004 manufacturing (`MultiItemRandomTools.java:537`) remains B02 **DEFERRED_RECIPE** dependency; supplied assembly fixtures are not survival acquisition closure. Validation status and exact test reachability are in [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md); this does not close B04.
+
+## B04 nineteen sensor assembly/reset stage — 2026-10-23
+
+Pinned `Loader_MultiTileEntities.java:1979–1995,1997,1999` at3703e403:
+**TRANSLATE_MODEL** for the nineteen original non-mirrored assemblies using
+existing material/vanilla/native wire providers; **KEEP_LOGIC** for their fixed
+same-identity canonical resets. Existing core rule descriptors and NeoForge
+SourceCrafting/SourceShapeless/D177 payment own the behavior; no runtime sensor
+rewrite. Handheld10000/10003 and compact sensor12141 manufacturing remain B02
+dependencies. Tachometer31019 and Geiger31020 are excluded. Validation is pending,
+not a supplied-fixture survival or whole-B04 completion claim; see the
+[stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).

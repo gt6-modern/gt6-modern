@@ -1015,3 +1015,16 @@ MP01 real multiplayer is independent.
 ## B04 Tachometer source assembly/reset stage — 2026-10-19
 
 Sensor31019 receives the exact nine-ingredient, non-mirrored source assembly and one-input canonical-default reset. Existing D177 TAKE and source serializers own payment/matching; no handheld tool-wear substitution or state-copy reset. Bounded native acceptance covers paid assembly→actual placement→real crank/axle/Post→lamp and customized-stack reset→default placement, with wrong-material/glass and stale/extra-input rejection. Focused10/10 and final new-native4/4 pass; three unchanged regressions passed in the initial run. Double official datagen adds only two recipes with zero second-run byte changes. Initial two fixture-assertion failures and the resource-guard stop remain recorded; full CI/latest-head review are still pending merge gates. See [the stage report](reports/B04-TACHOMETER-ASSEMBLY-RESET-STAGE-2026-10-19.md). Supplied10004/material fixtures leave B02 manufacturing dependencies open. Gearbox/Geiger/MP01 remain outside this stage; B04 stays ACTIVE and manual client observation stays NOT_OBSERVED under the existing waiver.
+
+## B04 nineteen sensor assembly/reset stage — 2026-10-23
+
+Candidate nineteen source assemblies and nineteen canonical resets preserve
+literal shape/cost, four RedAlloy fine wires, TinAlloy double plates/bolts,
+real ANY alternatives, native copper electric wire, small Brass gear, consumed
+handhelds and default output state. Existing D177 and sensor consumers are reused.
+All compile/unit/datagen/native/full-CI and final review gates for this candidate
+are pending; no runtime PASS or B04 closure is asserted. Upstream10000/10003/12141
+and material manufacture stay B02 dependencies; PR474 actual-supplier integration
+is required before final acceptance. Tachometer31019 is unchanged, Geiger is B08,
+and MP01/manual-visual boundaries remain separate. See the
+[stage report](testing/B04-SENSOR-ASSEMBLY-RESET-2026-10-21.md).
