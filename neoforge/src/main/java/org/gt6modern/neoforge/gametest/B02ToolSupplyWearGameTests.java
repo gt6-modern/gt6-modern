@@ -25,7 +25,8 @@ public final class B02ToolSupplyWearGameTests {
         ItemStack pristine = fixture.table().inventory().getStackInSlot(25).copy();
         take(fixture);
         check(damage(fixture.table().inventory().getStackInSlot(70)) == 5_400,
-            "stored file must pay 5000+400 wear, not reset to template wear");
+            "stored file must pay 5000+400 wear, not reset to template wear; actual="
+                + damage(fixture.table().inventory().getStackInSlot(70)));
         take(fixture);
         check(damage(fixture.table().inventory().getStackInSlot(70)) == 5_800,
             "second actual supplier use must accumulate another400 wear");
@@ -140,12 +141,21 @@ public final class B02ToolSupplyWearGameTests {
         fixture.table().inventory().setStackInSlot(22, pristine.copy());
         fixture.table().inventory().setStackInSlot(70, file(helper, 5_000));
         withTestRecipe(helper, "two_tool_uses", "ff", toolIngredient(), () -> {
+            // Two files also match vanilla repair; explicitly select this transaction fixture.
+            fixture.menu().broadcastChanges();
+            for (int i = 0; i < fixture.menu().matchingResultCount()
+                    && !fixture.menu().getSlot(33).getItem().is(Items.CLAY); i++) {
+                check(fixture.menu().clickMenuButton(fixture.player(),
+                    fixture.menu().resultRequest(ToolCraftingTableMenu.NEXT_RESULT)), "fixture selection rejected");
+            }
+            check(fixture.menu().getSlot(33).getItem().is(Items.CLAY), "two-tool transaction fixture not selected");
             take(fixture);
             check(damage(fixture.table().inventory().getStackInSlot(70)) == 5_800,
                 "same craft must reuse the actual remainder and pay two400 uses");
             check(ItemStack.matches(pristine, fixture.table().inventory().getStackInSlot(21))
                 && ItemStack.matches(pristine, fixture.table().inventory().getStackInSlot(22)), "two-slot craft spent templates");
-            check(toolCount(fixture) == 3 && fixture.menu().getCarried().getCount() == 1,
+            check(toolCount(fixture) == 3 && fixture.menu().getCarried().is(Items.CLAY)
+                && fixture.menu().getCarried().getCount() == 1,
                 "two-slot remainder reuse duplicated tool/output");
         });
         helper.succeed();
