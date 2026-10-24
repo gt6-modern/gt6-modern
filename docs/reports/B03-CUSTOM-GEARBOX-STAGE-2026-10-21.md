@@ -2,6 +2,8 @@
 
 ## Status and supply boundary
 
+**Current integration boundary (2026-10-24):** frozen tree `57a0dd110092f54bc97763b43758e807e07ad722` is now published as `b07819b6d00574cfc485ab847a2617a3e082e75e`. Its complete local test/build result is5072 tests, zero failures/errors/skips (core2205, NeoForge2510, migration354, localization3; localization was an exact Gradle cache hit), with raw XML retained separately. This candidate additionally incorporates main `7f682d98d7c3add6b2f225a8cbc0874e7c307be8`: merged B02 hand-forming/actual-supplier wear work and the D188 exact-forty registration scope. Those upstream bytes and ledger entries are preserved, not reimplemented here. The prior59 native checks and two datagen passes remain attributed to b078/frozen inputs; combined supplier/native checks and latest integrated-head formal CI/reviews are pending. No new compatibility product is included.
+
 **Latest recovered-candidate evidence (2026-10-24):** core22/0, platform compile, two official datagen runs with complete-tree zero diff, and59 scoped native checks PASS (20 gearbox +39 required old-host regressions). Final published-head full-unit/build CI and renewed Codex code/security reviews remain pending; this is not merge-ready. The dated historical ledger below is retained, with current execution receipts in the recovery section. Manual client visuals remain NOT_OBSERVED under the existing exemption.
 
 **Candidate, not delivered.** Scope PR491 is merged at `3e12d38fccd9a75b1f08f811471e9b6593a9a52e`; its passing review/CI covered authorization only. Product branch is `agent/dot/b03-custom-gearboxes`. Issue350 and whole B03 remain open. This stage does not close B00/B02/B04, survival manufacturing, MP01, or the remaining power/storage families.
@@ -459,3 +461,10 @@ Exact assertion-success markers from the real server logs:
 All20 newly declared gearbox checks (18 ordinary +2 manual restart phases) and all39 registered shared-host regressions (36 ordinary +3 existing turbine restart phases) are accounted above. `node qa/derive-visual-families.js --check` also passed:10 families,9868 blocks,0 skipped. Current diff against immutable main38557b8 is95 paths, all within the registered122-path window; no compatibility product, old host BE, tool transaction or axis identity migration was added.
 
 The local JVM lane was released to B04 after processD exited. Latest published-head full-unit/build CI and renewed independent Codex reviews remain required. B02 actual-supplier backup-tool composition and MP01 remain separately tracked; these scoped checks do not turn supplied inputs into a survival acquisition closure.
+
+
+### Published frozen-tree validation receipt and dependency integration
+
+- Local full `test build` on exact57a0dd completed exit0 in630.29s, with2GiB floor unchanged and minimum available3272470528 bytes. Raw1045 XML files account5072 tests, zero failures/errors/skips. Evidence ZIP SHA256 `4d9b3cf00716be7d75afd2b7759c9c4d212b0c848c95a1d4927416e352fcbaa5`; separate native/datagen recovery ZIP SHA256 `f4006a0e90cdcfd53ad0066470f32ce8314fa34a50ce22f50bd5e2fe4a4665bc`. Both are retained persistently, including failed/inconclusive attempts.
+- Main7f682 contains18 changed paths relative to38557. All15 non-overlapping upstream files use their exact merged Git blobs; the three shared ledgers retain the complete upstream blobs plus the unchanged B03 additions. The actual-supplier transaction fix is upstream blob `810d20a6eab136ab19d101ef8c3f8ba9ed9162ba`, not a B03 rewrite. The B03 gameplay/asset/source-test bytes are unchanged.
+- This integration needs its own latest-head Codex code/security review, formal full test/build CI, and the actual paid-chain/tool-supplier composition check. The older head's passing results are not relabeled as proof of the changed dependency combination.

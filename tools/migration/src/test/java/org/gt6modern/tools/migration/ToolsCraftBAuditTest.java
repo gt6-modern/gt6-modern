@@ -139,7 +139,7 @@ class ToolsCraftBAuditTest {
     }
 
     @Test
-    void modernIdentitiesExistButCannotCarryLegacyCraftingResultSemantics() throws IOException {
+    void modernIdentitiesRetainHistoricalAuditExceptExactB02IronFile() throws IOException {
         String legacy = Files.readString(root().resolve(
             "legacy-reference/src/main/java/gregapi/recipes/AdvancedCraftingTool.java"
         ), StandardCharsets.UTF_8);
@@ -183,9 +183,60 @@ class ToolsCraftBAuditTest {
 
         List<String> recipeDocuments = recipeDocuments();
         for (ExpectedTool expected : EXPECTED.values()) {
-            assertFalse(recipeDocuments.stream().anyMatch(document ->
-                document.contains(expected.modernToolId())
-            ), "unexpected runtime recipe for " + expected.modernToolId());
+            List<JsonElement> matchingRecipes = recipeDocuments.stream()
+                .filter(document -> document.contains(expected.modernToolId()))
+                .map(JsonParser::parseString).toList();
+            if (expected.modernToolId().equals("gt6modern:standalone_tool_file")) {
+                // B02 implements this one Iron/Wood specialization, not the full
+                // material-dynamic T128 family. Keep the ten historical keys UNREVIEWED.
+                assertEquals(List.of(JsonParser.parseString("""
+                    {
+                      "type": "gt6modern:source_shapeless",
+                      "ingredients": [
+                        {
+                          "ingredient": {
+                            "type": "neoforge:components",
+                            "components": {
+                              "gt6modern:material_id": "gt6modern:iron"
+                            },
+                            "items": "gt6modern:form_tool_head_file"
+                          }
+                        },
+                        {
+                          "ingredient": {
+                            "item": "minecraft:stick"
+                          }
+                        }
+                      ],
+                      "result": {
+                        "components": {
+                          "gt6modern:tool_state": {
+                            "damage": 0,
+                            "energy_capacity": 0,
+                            "maximum_durability": 25600,
+                            "mode": "file",
+                            "primary_material": "gt6modern:iron",
+                            "secondary_material": "gt6modern:wood",
+                            "stored_energy": 0,
+                            "version": 1,
+                            "voltage": 0
+                          }
+                        },
+                        "count": 1,
+                        "id": "gt6modern:standalone_tool_file"
+                      },
+                      "source": {
+                        "legacyLines": "347",
+                        "legacyPath": "src/main/java/gregtech/loaders/a/Loader_Tools.java",
+                        "legacySymbol": "FILE",
+                        "sourceEntryKey": "source/src/main/java/gregtech/loaders/a/Loader_Tools.java#L347#FILE@3703e40308c8c030763fd6297dea8b210d2a77b1"
+                      }
+                    }
+                    """)), matchingRecipes, "only the exact B02 Iron file recipe is implemented");
+            } else {
+                assertTrue(matchingRecipes.isEmpty(),
+                    "unexpected runtime recipe for " + expected.modernToolId());
+            }
         }
     }
 
