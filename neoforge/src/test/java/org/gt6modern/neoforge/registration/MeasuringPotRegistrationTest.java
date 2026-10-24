@@ -51,7 +51,7 @@ class MeasuringPotRegistrationTest {
                 assertTrue(Gt6BlockEntities.familyType(MachineFamily.FLUID_TANK).isValid(Gt6Blocks.machineBlocks().get(id).get().defaultBlockState()));
             }
         }
-        assertEquals(MachineCatalog.loadDefault().size(), Gt6Blocks.machineBlocks().size());
+        // D188: the 40 external-mod compatibility rows are not registered.`r`n        assertEquals(MachineCatalog.loadDefault().entries().stream()`r`n            .filter(entry -> entry.family().isModernRegistrationEligible()).count(),`r`n            Gt6Blocks.machineBlocks().size());
     }
 
     @Test
